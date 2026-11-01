@@ -1,0 +1,6199 @@
+{
+ "name": "Scallywag Nights - Miami real-world map",
+ "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+ "units": "metre",
+ "axes": "x=east, z=south (three.js z = -north), y=up",
+ "anchor": {
+  "lat": 25.7657173,
+  "lon": -80.2195252,
+  "source": "osm node n99117796",
+  "label": "SW 8th St x SW 15th Ave"
+ },
+ "bbox_wgs84": [
+  25.735,
+  -80.245,
+  25.79,
+  -80.185
+ ],
+ "bbox_local": [
+  [
+   -2556.194,
+   3402.711
+  ],
+  [
+   3462.687,
+   -2690.636
+  ]
+ ],
+ "chunk_size": 250.0,
+ "chunks": {
+  "-10,12": {
+   "roads": 18,
+   "paths": 19,
+   "buildings": 46,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "-11,13": {
+   "roads": 11,
+   "paths": 2,
+   "buildings": 3,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 3
+  },
+  "-11,12": {
+   "roads": 12,
+   "paths": 7,
+   "buildings": 3,
+   "water": 0,
+   "parks": 3,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 6
+  },
+  "-10,13": {
+   "roads": 12,
+   "paths": 22,
+   "buildings": 39,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-10,11": {
+   "roads": 14,
+   "paths": 21,
+   "buildings": 65,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-10,9": {
+   "roads": 4,
+   "paths": 29,
+   "buildings": 86,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-11,10": {
+   "roads": 2,
+   "paths": 9,
+   "buildings": 24,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 4
+  },
+  "-10,10": {
+   "roads": 9,
+   "paths": 37,
+   "buildings": 91,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "-11,11": {
+   "roads": 4,
+   "paths": 6,
+   "buildings": 14,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "-10,6": {
+   "roads": 35,
+   "paths": 58,
+   "buildings": 59,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 41
+  },
+  "-11,5": {
+   "roads": 15,
+   "paths": 28,
+   "buildings": 16,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-10,5": {
+   "roads": 6,
+   "paths": 53,
+   "buildings": 94,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "-10,7": {
+   "roads": 11,
+   "paths": 19,
+   "buildings": 72,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-10,8": {
+   "roads": 8,
+   "paths": 33,
+   "buildings": 94,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "-11,6": {
+   "roads": 8,
+   "paths": 4,
+   "buildings": 17,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "-11,7": {
+   "roads": 5,
+   "paths": 3,
+   "buildings": 21,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "-11,8": {
+   "roads": 5,
+   "paths": 7,
+   "buildings": 23,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 1
+  },
+  "-10,3": {
+   "roads": 12,
+   "paths": 26,
+   "buildings": 93,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 11
+  },
+  "-10,4": {
+   "roads": 9,
+   "paths": 39,
+   "buildings": 95,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 15
+  },
+  "-11,3": {
+   "roads": 3,
+   "paths": 23,
+   "buildings": 15,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 10
+  },
+  "-11,4": {
+   "roads": 14,
+   "paths": 34,
+   "buildings": 18,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 13
+  },
+  "-8,13": {
+   "roads": 24,
+   "paths": 27,
+   "buildings": 30,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "-9,13": {
+   "roads": 13,
+   "paths": 21,
+   "buildings": 40,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "-7,11": {
+   "roads": 33,
+   "paths": 22,
+   "buildings": 64,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "-8,12": {
+   "roads": 40,
+   "paths": 20,
+   "buildings": 49,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 23
+  },
+  "-8,11": {
+   "roads": 43,
+   "paths": 53,
+   "buildings": 14,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 1,
+   "controls": 49
+  },
+  "-7,13": {
+   "roads": 7,
+   "paths": 5,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 8
+  },
+  "-9,11": {
+   "roads": 30,
+   "paths": 45,
+   "buildings": 33,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 1,
+   "controls": 35
+  },
+  "-9,12": {
+   "roads": 11,
+   "paths": 14,
+   "buildings": 67,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "-7,12": {
+   "roads": 7,
+   "paths": 0,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-5,11": {
+   "roads": 13,
+   "paths": 3,
+   "buildings": 79,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 10
+  },
+  "-6,11": {
+   "roads": 8,
+   "paths": 2,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "-5,12": {
+   "roads": 12,
+   "paths": 12,
+   "buildings": 55,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "-6,13": {
+   "roads": 7,
+   "paths": 1,
+   "buildings": 49,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "-5,13": {
+   "roads": 9,
+   "paths": 7,
+   "buildings": 33,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 6
+  },
+  "-6,12": {
+   "roads": 6,
+   "paths": 0,
+   "buildings": 72,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "-4,13": {
+   "roads": 4,
+   "paths": 10,
+   "buildings": 7,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 8
+  },
+  "-8,10": {
+   "roads": 39,
+   "paths": 26,
+   "buildings": 63,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 32
+  },
+  "-8,9": {
+   "roads": 21,
+   "paths": 38,
+   "buildings": 62,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "-9,10": {
+   "roads": 7,
+   "paths": 27,
+   "buildings": 116,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-7,10": {
+   "roads": 21,
+   "paths": 24,
+   "buildings": 49,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 10
+  },
+  "-7,9": {
+   "roads": 7,
+   "paths": 24,
+   "buildings": 74,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-8,8": {
+   "roads": 27,
+   "paths": 33,
+   "buildings": 72,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 25
+  },
+  "-7,8": {
+   "roads": 15,
+   "paths": 42,
+   "buildings": 85,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "-9,9": {
+   "roads": 4,
+   "paths": 29,
+   "buildings": 88,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "-6,8": {
+   "roads": 36,
+   "paths": 55,
+   "buildings": 74,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "-6,9": {
+   "roads": 15,
+   "paths": 49,
+   "buildings": 78,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 18
+  },
+  "-5,9": {
+   "roads": 36,
+   "paths": 50,
+   "buildings": 69,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 30
+  },
+  "-6,10": {
+   "roads": 31,
+   "paths": 43,
+   "buildings": 57,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 27
+  },
+  "-5,10": {
+   "roads": 32,
+   "paths": 54,
+   "buildings": 36,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 38
+  },
+  "-5,8": {
+   "roads": 19,
+   "paths": 43,
+   "buildings": 83,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 22
+  },
+  "-3,12": {
+   "roads": 31,
+   "paths": 14,
+   "buildings": 32,
+   "water": 0,
+   "parks": 5,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 10
+  },
+  "-3,13": {
+   "roads": 24,
+   "paths": 4,
+   "buildings": 31,
+   "water": 1,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 1
+  },
+  "-4,11": {
+   "roads": 6,
+   "paths": 1,
+   "buildings": 40,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 3
+  },
+  "-2,11": {
+   "roads": 14,
+   "paths": 6,
+   "buildings": 51,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-4,12": {
+   "roads": 22,
+   "paths": 7,
+   "buildings": 50,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 5
+  },
+  "-2,12": {
+   "roads": 8,
+   "paths": 3,
+   "buildings": 71,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 6
+  },
+  "-1,12": {
+   "roads": 6,
+   "paths": 0,
+   "buildings": 35,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "-3,10": {
+   "roads": 5,
+   "paths": 0,
+   "buildings": 49,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 7
+  },
+  "-3,11": {
+   "roads": 11,
+   "paths": 0,
+   "buildings": 50,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 7
+  },
+  "-3,9": {
+   "roads": 12,
+   "paths": 16,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 6
+  },
+  "-3,8": {
+   "roads": 14,
+   "paths": 19,
+   "buildings": 82,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 9
+  },
+  "-4,10": {
+   "roads": 10,
+   "paths": 2,
+   "buildings": 43,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 7
+  },
+  "-4,8": {
+   "roads": 16,
+   "paths": 34,
+   "buildings": 72,
+   "water": 0,
+   "parks": 3,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 16
+  },
+  "-4,9": {
+   "roads": 10,
+   "paths": 10,
+   "buildings": 67,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 8
+  },
+  "-2,9": {
+   "roads": 9,
+   "paths": 2,
+   "buildings": 65,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 4
+  },
+  "-2,10": {
+   "roads": 5,
+   "paths": 0,
+   "buildings": 62,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 10
+  },
+  "-1,9": {
+   "roads": 10,
+   "paths": 9,
+   "buildings": 55,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "0,10": {
+   "roads": 18,
+   "paths": 6,
+   "buildings": 28,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "1,10": {
+   "roads": 36,
+   "paths": 31,
+   "buildings": 6,
+   "water": 0,
+   "parks": 2,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 18
+  },
+  "1,11": {
+   "roads": 23,
+   "paths": 24,
+   "buildings": 5,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "-1,11": {
+   "roads": 16,
+   "paths": 10,
+   "buildings": 40,
+   "water": 1,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-1,8": {
+   "roads": 54,
+   "paths": 33,
+   "buildings": 34,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 40
+  },
+  "0,9": {
+   "roads": 11,
+   "paths": 10,
+   "buildings": 46,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-1,10": {
+   "roads": 9,
+   "paths": 1,
+   "buildings": 51,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "1,9": {
+   "roads": 12,
+   "paths": 3,
+   "buildings": 34,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "0,8": {
+   "roads": 11,
+   "paths": 6,
+   "buildings": 35,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 7
+  },
+  "-7,7": {
+   "roads": 19,
+   "paths": 32,
+   "buildings": 79,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 13
+  },
+  "-9,6": {
+   "roads": 28,
+   "paths": 17,
+   "buildings": 63,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 22
+  },
+  "-7,6": {
+   "roads": 18,
+   "paths": 31,
+   "buildings": 69,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "-8,7": {
+   "roads": 52,
+   "paths": 21,
+   "buildings": 33,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 29
+  },
+  "-8,5": {
+   "roads": 22,
+   "paths": 29,
+   "buildings": 83,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 22
+  },
+  "-8,6": {
+   "roads": 49,
+   "paths": 33,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 48
+  },
+  "-9,7": {
+   "roads": 15,
+   "paths": 22,
+   "buildings": 75,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "-9,8": {
+   "roads": 6,
+   "paths": 31,
+   "buildings": 90,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "-6,6": {
+   "roads": 21,
+   "paths": 51,
+   "buildings": 58,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 38
+  },
+  "-5,6": {
+   "roads": 33,
+   "paths": 29,
+   "buildings": 60,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 39
+  },
+  "-5,7": {
+   "roads": 16,
+   "paths": 30,
+   "buildings": 79,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-6,7": {
+   "roads": 16,
+   "paths": 59,
+   "buildings": 74,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "-4,6": {
+   "roads": 18,
+   "paths": 30,
+   "buildings": 56,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 29
+  },
+  "-8,4": {
+   "roads": 15,
+   "paths": 18,
+   "buildings": 75,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 13
+  },
+  "-8,3": {
+   "roads": 40,
+   "paths": 30,
+   "buildings": 61,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 39
+  },
+  "-9,3": {
+   "roads": 8,
+   "paths": 26,
+   "buildings": 97,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-9,4": {
+   "roads": 14,
+   "paths": 23,
+   "buildings": 98,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 11
+  },
+  "-9,5": {
+   "roads": 15,
+   "paths": 42,
+   "buildings": 101,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 16
+  },
+  "-7,3": {
+   "roads": 14,
+   "paths": 35,
+   "buildings": 79,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "-7,4": {
+   "roads": 5,
+   "paths": 18,
+   "buildings": 88,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "-7,5": {
+   "roads": 5,
+   "paths": 26,
+   "buildings": 91,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-5,3": {
+   "roads": 14,
+   "paths": 33,
+   "buildings": 102,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 22
+  },
+  "-5,4": {
+   "roads": 15,
+   "paths": 31,
+   "buildings": 70,
+   "water": 0,
+   "parks": 6,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 23
+  },
+  "-6,5": {
+   "roads": 16,
+   "paths": 55,
+   "buildings": 79,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 30
+  },
+  "-6,3": {
+   "roads": 13,
+   "paths": 30,
+   "buildings": 105,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 15
+  },
+  "-5,5": {
+   "roads": 11,
+   "paths": 35,
+   "buildings": 82,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 16
+  },
+  "-6,4": {
+   "roads": 17,
+   "paths": 53,
+   "buildings": 94,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "-2,6": {
+   "roads": 27,
+   "paths": 39,
+   "buildings": 64,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 30
+  },
+  "-3,6": {
+   "roads": 19,
+   "paths": 25,
+   "buildings": 68,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-2,8": {
+   "roads": 28,
+   "paths": 23,
+   "buildings": 57,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 9
+  },
+  "-3,7": {
+   "roads": 17,
+   "paths": 29,
+   "buildings": 104,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 12
+  },
+  "-2,7": {
+   "roads": 7,
+   "paths": 26,
+   "buildings": 103,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "-3,5": {
+   "roads": 21,
+   "paths": 52,
+   "buildings": 53,
+   "water": 0,
+   "parks": 4,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 24
+  },
+  "-4,5": {
+   "roads": 5,
+   "paths": 25,
+   "buildings": 65,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-2,5": {
+   "roads": 22,
+   "paths": 24,
+   "buildings": 66,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "-4,7": {
+   "roads": 4,
+   "paths": 29,
+   "buildings": 91,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "0,7": {
+   "roads": 16,
+   "paths": 26,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "1,6": {
+   "roads": 40,
+   "paths": 58,
+   "buildings": 48,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 55
+  },
+  "-1,6": {
+   "roads": 53,
+   "paths": 24,
+   "buildings": 36,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 38
+  },
+  "0,6": {
+   "roads": 32,
+   "paths": 23,
+   "buildings": 62,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 22
+  },
+  "1,7": {
+   "roads": 4,
+   "paths": 12,
+   "buildings": 63,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 3
+  },
+  "-1,5": {
+   "roads": 17,
+   "paths": 29,
+   "buildings": 101,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 18
+  },
+  "1,8": {
+   "roads": 4,
+   "paths": 0,
+   "buildings": 48,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 4
+  },
+  "-1,7": {
+   "roads": 24,
+   "paths": 40,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "0,5": {
+   "roads": 14,
+   "paths": 34,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "-3,4": {
+   "roads": 21,
+   "paths": 30,
+   "buildings": 97,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 12
+  },
+  "-4,4": {
+   "roads": 8,
+   "paths": 65,
+   "buildings": 58,
+   "water": 0,
+   "parks": 5,
+   "landuse": 5,
+   "transit": 0,
+   "controls": 22
+  },
+  "-3,3": {
+   "roads": 13,
+   "paths": 33,
+   "buildings": 101,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 18
+  },
+  "-4,3": {
+   "roads": 19,
+   "paths": 38,
+   "buildings": 102,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 13
+  },
+  "-2,3": {
+   "roads": 29,
+   "paths": 50,
+   "buildings": 85,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 35
+  },
+  "-2,4": {
+   "roads": 25,
+   "paths": 53,
+   "buildings": 77,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 30
+  },
+  "0,3": {
+   "roads": 7,
+   "paths": 27,
+   "buildings": 100,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "1,5": {
+   "roads": 10,
+   "paths": 38,
+   "buildings": 64,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 18
+  },
+  "1,4": {
+   "roads": 8,
+   "paths": 38,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "1,3": {
+   "roads": 7,
+   "paths": 43,
+   "buildings": 77,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "-1,4": {
+   "roads": 16,
+   "paths": 32,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 14
+  },
+  "0,4": {
+   "roads": 10,
+   "paths": 27,
+   "buildings": 67,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "-1,3": {
+   "roads": 4,
+   "paths": 29,
+   "buildings": 105,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-10,0": {
+   "roads": 34,
+   "paths": 25,
+   "buildings": 19,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "-10,2": {
+   "roads": 5,
+   "paths": 29,
+   "buildings": 102,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "-10,1": {
+   "roads": 14,
+   "paths": 43,
+   "buildings": 51,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "-11,0": {
+   "roads": 12,
+   "paths": 12,
+   "buildings": 9,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "-11,1": {
+   "roads": 14,
+   "paths": 21,
+   "buildings": 15,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "-11,2": {
+   "roads": 16,
+   "paths": 29,
+   "buildings": 17,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 9
+  },
+  "-10,-3": {
+   "roads": 31,
+   "paths": 26,
+   "buildings": 66,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 32
+  },
+  "-11,-3": {
+   "roads": 15,
+   "paths": 13,
+   "buildings": 11,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 9
+  },
+  "-11,-1": {
+   "roads": 13,
+   "paths": 27,
+   "buildings": 16,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 12
+  },
+  "-11,-2": {
+   "roads": 3,
+   "paths": 9,
+   "buildings": 17,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "-10,-2": {
+   "roads": 4,
+   "paths": 22,
+   "buildings": 97,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "-10,-1": {
+   "roads": 8,
+   "paths": 48,
+   "buildings": 99,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 34
+  },
+  "-10,-4": {
+   "roads": 29,
+   "paths": 27,
+   "buildings": 40,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 15
+  },
+  "-10,-5": {
+   "roads": 7,
+   "paths": 29,
+   "buildings": 71,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "-10,-6": {
+   "roads": 11,
+   "paths": 31,
+   "buildings": 74,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 18
+  },
+  "-10,-7": {
+   "roads": 25,
+   "paths": 18,
+   "buildings": 44,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 23
+  },
+  "-11,-7": {
+   "roads": 6,
+   "paths": 5,
+   "buildings": 20,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 7
+  },
+  "-11,-8": {
+   "roads": 3,
+   "paths": 8,
+   "buildings": 23,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 4
+  },
+  "-10,-8": {
+   "roads": 12,
+   "paths": 26,
+   "buildings": 48,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 18
+  },
+  "-8,0": {
+   "roads": 40,
+   "paths": 36,
+   "buildings": 56,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 47
+  },
+  "-7,0": {
+   "roads": 36,
+   "paths": 71,
+   "buildings": 48,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 52
+  },
+  "-9,0": {
+   "roads": 58,
+   "paths": 54,
+   "buildings": 37,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 46
+  },
+  "-8,2": {
+   "roads": 19,
+   "paths": 20,
+   "buildings": 69,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 18
+  },
+  "-8,1": {
+   "roads": 24,
+   "paths": 26,
+   "buildings": 61,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "-9,1": {
+   "roads": 31,
+   "paths": 31,
+   "buildings": 88,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 13
+  },
+  "-9,2": {
+   "roads": 13,
+   "paths": 24,
+   "buildings": 95,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 9
+  },
+  "-7,2": {
+   "roads": 16,
+   "paths": 42,
+   "buildings": 78,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 17
+  },
+  "-7,1": {
+   "roads": 10,
+   "paths": 31,
+   "buildings": 79,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "-5,1": {
+   "roads": 14,
+   "paths": 29,
+   "buildings": 97,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 16
+  },
+  "-5,0": {
+   "roads": 71,
+   "paths": 42,
+   "buildings": 57,
+   "water": 0,
+   "parks": 0,
+   "landuse": 14,
+   "transit": 0,
+   "controls": 54
+  },
+  "-6,0": {
+   "roads": 20,
+   "paths": 34,
+   "buildings": 57,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "-5,2": {
+   "roads": 9,
+   "paths": 28,
+   "buildings": 98,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 18
+  },
+  "-6,1": {
+   "roads": 13,
+   "paths": 30,
+   "buildings": 103,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 10
+  },
+  "-4,0": {
+   "roads": 99,
+   "paths": 46,
+   "buildings": 43,
+   "water": 0,
+   "parks": 7,
+   "landuse": 7,
+   "transit": 0,
+   "controls": 75
+  },
+  "-6,2": {
+   "roads": 8,
+   "paths": 29,
+   "buildings": 80,
+   "water": 0,
+   "parks": 5,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "-8,-3": {
+   "roads": 46,
+   "paths": 60,
+   "buildings": 17,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 51
+  },
+  "-7,-1": {
+   "roads": 21,
+   "paths": 55,
+   "buildings": 54,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 43
+  },
+  "-8,-2": {
+   "roads": 23,
+   "paths": 31,
+   "buildings": 62,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "-8,-1": {
+   "roads": 41,
+   "paths": 50,
+   "buildings": 22,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 38
+  },
+  "-9,-3": {
+   "roads": 21,
+   "paths": 39,
+   "buildings": 54,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 29
+  },
+  "-9,-2": {
+   "roads": 8,
+   "paths": 25,
+   "buildings": 102,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "-9,-1": {
+   "roads": 10,
+   "paths": 52,
+   "buildings": 76,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 32
+  },
+  "-7,-2": {
+   "roads": 9,
+   "paths": 35,
+   "buildings": 57,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 22
+  },
+  "-6,-3": {
+   "roads": 37,
+   "paths": 48,
+   "buildings": 63,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 40
+  },
+  "-5,-3": {
+   "roads": 31,
+   "paths": 55,
+   "buildings": 36,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 44
+  },
+  "-5,-1": {
+   "roads": 31,
+   "paths": 31,
+   "buildings": 58,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 36
+  },
+  "-6,-2": {
+   "roads": 7,
+   "paths": 45,
+   "buildings": 99,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "-5,-2": {
+   "roads": 31,
+   "paths": 35,
+   "buildings": 59,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 30
+  },
+  "-6,-1": {
+   "roads": 12,
+   "paths": 28,
+   "buildings": 63,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-7,-3": {
+   "roads": 20,
+   "paths": 31,
+   "buildings": 6,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "-4,-3": {
+   "roads": 15,
+   "paths": 36,
+   "buildings": 67,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "-4,-2": {
+   "roads": 21,
+   "paths": 26,
+   "buildings": 72,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-3,1": {
+   "roads": 6,
+   "paths": 33,
+   "buildings": 112,
+   "water": 0,
+   "parks": 1,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 18
+  },
+  "-3,0": {
+   "roads": 28,
+   "paths": 53,
+   "buildings": 81,
+   "water": 0,
+   "parks": 0,
+   "landuse": 6,
+   "transit": 0,
+   "controls": 42
+  },
+  "-3,2": {
+   "roads": 20,
+   "paths": 44,
+   "buildings": 96,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 17
+  },
+  "-2,2": {
+   "roads": 24,
+   "paths": 61,
+   "buildings": 92,
+   "water": 0,
+   "parks": 0,
+   "landuse": 5,
+   "transit": 0,
+   "controls": 27
+  },
+  "-2,1": {
+   "roads": 16,
+   "paths": 44,
+   "buildings": 97,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 26
+  },
+  "-2,0": {
+   "roads": 24,
+   "paths": 38,
+   "buildings": 99,
+   "water": 0,
+   "parks": 0,
+   "landuse": 5,
+   "transit": 0,
+   "controls": 39
+  },
+  "-4,1": {
+   "roads": 21,
+   "paths": 43,
+   "buildings": 61,
+   "water": 0,
+   "parks": 3,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 21
+  },
+  "-4,2": {
+   "roads": 5,
+   "paths": 22,
+   "buildings": 105,
+   "water": 0,
+   "parks": 2,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 8
+  },
+  "-1,2": {
+   "roads": 4,
+   "paths": 31,
+   "buildings": 109,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "0,2": {
+   "roads": 6,
+   "paths": 29,
+   "buildings": 94,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "0,1": {
+   "roads": 8,
+   "paths": 57,
+   "buildings": 92,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 30
+  },
+  "1,2": {
+   "roads": 7,
+   "paths": 45,
+   "buildings": 84,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "1,1": {
+   "roads": 5,
+   "paths": 50,
+   "buildings": 84,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 25
+  },
+  "1,0": {
+   "roads": 9,
+   "paths": 46,
+   "buildings": 93,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 22
+  },
+  "-1,1": {
+   "roads": 14,
+   "paths": 32,
+   "buildings": 114,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 12
+  },
+  "-1,0": {
+   "roads": 15,
+   "paths": 47,
+   "buildings": 83,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 26
+  },
+  "0,0": {
+   "roads": 23,
+   "paths": 35,
+   "buildings": 69,
+   "water": 0,
+   "parks": 2,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 22
+  },
+  "-2,-2": {
+   "roads": 27,
+   "paths": 38,
+   "buildings": 58,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "-2,-3": {
+   "roads": 38,
+   "paths": 41,
+   "buildings": 46,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 44
+  },
+  "-3,-3": {
+   "roads": 28,
+   "paths": 33,
+   "buildings": 45,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 34
+  },
+  "-3,-1": {
+   "roads": 29,
+   "paths": 50,
+   "buildings": 66,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 38
+  },
+  "-2,-1": {
+   "roads": 20,
+   "paths": 30,
+   "buildings": 66,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 36
+  },
+  "-4,-1": {
+   "roads": 9,
+   "paths": 20,
+   "buildings": 88,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 12
+  },
+  "-3,-2": {
+   "roads": 14,
+   "paths": 51,
+   "buildings": 89,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 33
+  },
+  "0,-1": {
+   "roads": 27,
+   "paths": 37,
+   "buildings": 62,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "-1,-1": {
+   "roads": 14,
+   "paths": 36,
+   "buildings": 77,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 24
+  },
+  "1,-1": {
+   "roads": 24,
+   "paths": 48,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 34
+  },
+  "-1,-3": {
+   "roads": 19,
+   "paths": 73,
+   "buildings": 65,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 39
+  },
+  "1,-3": {
+   "roads": 34,
+   "paths": 50,
+   "buildings": 50,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 40
+  },
+  "0,-3": {
+   "roads": 15,
+   "paths": 31,
+   "buildings": 81,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "1,-2": {
+   "roads": 13,
+   "paths": 29,
+   "buildings": 77,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "-1,-2": {
+   "roads": 7,
+   "paths": 43,
+   "buildings": 80,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "0,-2": {
+   "roads": 7,
+   "paths": 33,
+   "buildings": 96,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-8,-4": {
+   "roads": 40,
+   "paths": 32,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 40
+  },
+  "-8,-5": {
+   "roads": 25,
+   "paths": 35,
+   "buildings": 55,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 29
+  },
+  "-8,-6": {
+   "roads": 19,
+   "paths": 16,
+   "buildings": 79,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 15
+  },
+  "-7,-4": {
+   "roads": 12,
+   "paths": 37,
+   "buildings": 81,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "-9,-6": {
+   "roads": 15,
+   "paths": 38,
+   "buildings": 67,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 34
+  },
+  "-7,-5": {
+   "roads": 8,
+   "paths": 42,
+   "buildings": 98,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "-7,-6": {
+   "roads": 10,
+   "paths": 34,
+   "buildings": 81,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-9,-5": {
+   "roads": 17,
+   "paths": 25,
+   "buildings": 75,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 18
+  },
+  "-9,-4": {
+   "roads": 24,
+   "paths": 17,
+   "buildings": 33,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 3
+  },
+  "-5,-4": {
+   "roads": 37,
+   "paths": 39,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 35
+  },
+  "-5,-6": {
+   "roads": 22,
+   "paths": 34,
+   "buildings": 48,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 29
+  },
+  "-5,-5": {
+   "roads": 19,
+   "paths": 24,
+   "buildings": 75,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "-6,-4": {
+   "roads": 22,
+   "paths": 36,
+   "buildings": 68,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 32
+  },
+  "-6,-5": {
+   "roads": 7,
+   "paths": 25,
+   "buildings": 114,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 15
+  },
+  "-4,-5": {
+   "roads": 9,
+   "paths": 49,
+   "buildings": 91,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "-4,-4": {
+   "roads": 16,
+   "paths": 43,
+   "buildings": 66,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 36
+  },
+  "-6,-6": {
+   "roads": 7,
+   "paths": 12,
+   "buildings": 110,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 5
+  },
+  "-9,-7": {
+   "roads": 30,
+   "paths": 46,
+   "buildings": 56,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 55
+  },
+  "-9,-8": {
+   "roads": 19,
+   "paths": 20,
+   "buildings": 66,
+   "water": 2,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 18
+  },
+  "-8,-7": {
+   "roads": 29,
+   "paths": 36,
+   "buildings": 64,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 50
+  },
+  "-8,-8": {
+   "roads": 30,
+   "paths": 23,
+   "buildings": 74,
+   "water": 2,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 18
+  },
+  "-9,-9": {
+   "roads": 31,
+   "paths": 15,
+   "buildings": 15,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 12
+  },
+  "-8,-9": {
+   "roads": 23,
+   "paths": 9,
+   "buildings": 9,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 6
+  },
+  "-7,-8": {
+   "roads": 21,
+   "paths": 16,
+   "buildings": 82,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 15
+  },
+  "-7,-7": {
+   "roads": 16,
+   "paths": 24,
+   "buildings": 82,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "-10,-9": {
+   "roads": 12,
+   "paths": 14,
+   "buildings": 34,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 6
+  },
+  "-5,-7": {
+   "roads": 26,
+   "paths": 43,
+   "buildings": 52,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 45
+  },
+  "-5,-8": {
+   "roads": 34,
+   "paths": 44,
+   "buildings": 22,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 32
+  },
+  "-6,-7": {
+   "roads": 13,
+   "paths": 30,
+   "buildings": 76,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 30
+  },
+  "-4,-7": {
+   "roads": 19,
+   "paths": 43,
+   "buildings": 77,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 31
+  },
+  "-6,-8": {
+   "roads": 21,
+   "paths": 12,
+   "buildings": 63,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 8
+  },
+  "-5,-9": {
+   "roads": 18,
+   "paths": 12,
+   "buildings": 36,
+   "water": 1,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 9
+  },
+  "-2,-5": {
+   "roads": 17,
+   "paths": 22,
+   "buildings": 84,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "-3,-5": {
+   "roads": 11,
+   "paths": 12,
+   "buildings": 98,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 10
+  },
+  "-2,-6": {
+   "roads": 23,
+   "paths": 36,
+   "buildings": 66,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "-2,-4": {
+   "roads": 40,
+   "paths": 53,
+   "buildings": 57,
+   "water": 0,
+   "parks": 5,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 51
+  },
+  "-3,-4": {
+   "roads": 21,
+   "paths": 46,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 39
+  },
+  "-4,-6": {
+   "roads": 5,
+   "paths": 24,
+   "buildings": 80,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "-3,-6": {
+   "roads": 5,
+   "paths": 56,
+   "buildings": 89,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 33
+  },
+  "1,-4": {
+   "roads": 51,
+   "paths": 63,
+   "buildings": 22,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 51
+  },
+  "-1,-4": {
+   "roads": 29,
+   "paths": 55,
+   "buildings": 47,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 51
+  },
+  "0,-4": {
+   "roads": 26,
+   "paths": 28,
+   "buildings": 49,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "0,-6": {
+   "roads": 13,
+   "paths": 36,
+   "buildings": 23,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "-1,-6": {
+   "roads": 8,
+   "paths": 61,
+   "buildings": 1,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "0,-5": {
+   "roads": 13,
+   "paths": 31,
+   "buildings": 60,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "-1,-5": {
+   "roads": 13,
+   "paths": 60,
+   "buildings": 55,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 38
+  },
+  "1,-5": {
+   "roads": 22,
+   "paths": 41,
+   "buildings": 50,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 37
+  },
+  "1,-6": {
+   "roads": 15,
+   "paths": 43,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 31
+  },
+  "-2,-8": {
+   "roads": 63,
+   "paths": 39,
+   "buildings": 23,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "-2,-9": {
+   "roads": 16,
+   "paths": 14,
+   "buildings": 5,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 7
+  },
+  "-3,-7": {
+   "roads": 16,
+   "paths": 29,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 25
+  },
+  "-2,-7": {
+   "roads": 32,
+   "paths": 41,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 37
+  },
+  "-4,-9": {
+   "roads": 18,
+   "paths": 1,
+   "buildings": 36,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "-4,-8": {
+   "roads": 22,
+   "paths": 20,
+   "buildings": 40,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "-3,-8": {
+   "roads": 22,
+   "paths": 25,
+   "buildings": 58,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 15
+  },
+  "-3,-9": {
+   "roads": 19,
+   "paths": 18,
+   "buildings": 29,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "-1,-8": {
+   "roads": 16,
+   "paths": 27,
+   "buildings": 42,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "-1,-7": {
+   "roads": 39,
+   "paths": 34,
+   "buildings": 66,
+   "water": 0,
+   "parks": 3,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "1,-7": {
+   "roads": 50,
+   "paths": 55,
+   "buildings": 35,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 56
+  },
+  "0,-7": {
+   "roads": 28,
+   "paths": 61,
+   "buildings": 24,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 28
+  },
+  "1,-9": {
+   "roads": 70,
+   "paths": 58,
+   "buildings": 4,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 34
+  },
+  "-1,-9": {
+   "roads": 12,
+   "paths": 13,
+   "buildings": 12,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 4
+  },
+  "0,-9": {
+   "roads": 47,
+   "paths": 34,
+   "buildings": 4,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "0,-8": {
+   "roads": 18,
+   "paths": 53,
+   "buildings": 11,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 15
+  },
+  "1,-8": {
+   "roads": 19,
+   "paths": 10,
+   "buildings": 7,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 8
+  },
+  "-10,-10": {
+   "roads": 8,
+   "paths": 36,
+   "buildings": 50,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "-10,-11": {
+   "roads": 3,
+   "paths": 8,
+   "buildings": 54,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "-8,-10": {
+   "roads": 15,
+   "paths": 26,
+   "buildings": 54,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "-9,-11": {
+   "roads": 25,
+   "paths": 21,
+   "buildings": 50,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 15
+  },
+  "-9,-10": {
+   "roads": 31,
+   "paths": 22,
+   "buildings": 38,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 35
+  },
+  "-8,-11": {
+   "roads": 16,
+   "paths": 12,
+   "buildings": 36,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 9
+  },
+  "-7,-11": {
+   "roads": 12,
+   "paths": 7,
+   "buildings": 21,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "-7,-10": {
+   "roads": 12,
+   "paths": 25,
+   "buildings": 64,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "-6,-10": {
+   "roads": 17,
+   "paths": 11,
+   "buildings": 19,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "-5,-10": {
+   "roads": 16,
+   "paths": 14,
+   "buildings": 26,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "-7,-9": {
+   "roads": 17,
+   "paths": 9,
+   "buildings": 19,
+   "water": 2,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 3
+  },
+  "-4,-11": {
+   "roads": 10,
+   "paths": 7,
+   "buildings": 16,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 7
+  },
+  "-5,-11": {
+   "roads": 10,
+   "paths": 5,
+   "buildings": 11,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 4
+  },
+  "-2,-11": {
+   "roads": 9,
+   "paths": 17,
+   "buildings": 60,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 17
+  },
+  "-2,-10": {
+   "roads": 48,
+   "paths": 31,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "-3,-10": {
+   "roads": 22,
+   "paths": 6,
+   "buildings": 13,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 8
+  },
+  "-4,-10": {
+   "roads": 6,
+   "paths": 8,
+   "buildings": 19,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 3
+  },
+  "-3,-11": {
+   "roads": 4,
+   "paths": 13,
+   "buildings": 65,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 7
+  },
+  "0,-10": {
+   "roads": 44,
+   "paths": 43,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 33
+  },
+  "-1,-10": {
+   "roads": 44,
+   "paths": 37,
+   "buildings": 19,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 37
+  },
+  "-1,-11": {
+   "roads": 20,
+   "paths": 20,
+   "buildings": 40,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "0,-11": {
+   "roads": 27,
+   "paths": 16,
+   "buildings": 11,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 13
+  },
+  "1,-10": {
+   "roads": 48,
+   "paths": 42,
+   "buildings": 4,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 34
+  },
+  "2,11": {
+   "roads": 31,
+   "paths": 46,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 15
+  },
+  "2,8": {
+   "roads": 11,
+   "paths": 5,
+   "buildings": 45,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 17
+  },
+  "2,10": {
+   "roads": 32,
+   "paths": 24,
+   "buildings": 11,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 5
+  },
+  "8,8": {
+   "roads": 14,
+   "paths": 20,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 11,
+   "transit": 0,
+   "controls": 9
+  },
+  "10,8": {
+   "roads": 16,
+   "paths": 33,
+   "buildings": 1,
+   "water": 1,
+   "parks": 0,
+   "landuse": 17,
+   "transit": 0,
+   "controls": 8
+  },
+  "9,8": {
+   "roads": 11,
+   "paths": 21,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 10
+  },
+  "11,8": {
+   "roads": 14,
+   "paths": 27,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 10,
+   "transit": 0,
+   "controls": 14
+  },
+  "2,7": {
+   "roads": 18,
+   "paths": 20,
+   "buildings": 35,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 2,
+   "controls": 11
+  },
+  "3,6": {
+   "roads": 21,
+   "paths": 37,
+   "buildings": 50,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 18
+  },
+  "3,7": {
+   "roads": 21,
+   "paths": 46,
+   "buildings": 23,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 25
+  },
+  "3,8": {
+   "roads": 19,
+   "paths": 11,
+   "buildings": 7,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 14
+  },
+  "2,5": {
+   "roads": 27,
+   "paths": 60,
+   "buildings": 56,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 38
+  },
+  "2,6": {
+   "roads": 47,
+   "paths": 60,
+   "buildings": 57,
+   "water": 0,
+   "parks": 0,
+   "landuse": 6,
+   "transit": 0,
+   "controls": 40
+  },
+  "3,5": {
+   "roads": 16,
+   "paths": 38,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "4,7": {
+   "roads": 9,
+   "paths": 14,
+   "buildings": 40,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 9
+  },
+  "6,6": {
+   "roads": 79,
+   "paths": 56,
+   "buildings": 16,
+   "water": 0,
+   "parks": 0,
+   "landuse": 31,
+   "transit": 0,
+   "controls": 55
+  },
+  "5,6": {
+   "roads": 61,
+   "paths": 29,
+   "buildings": 20,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 36
+  },
+  "4,5": {
+   "roads": 34,
+   "paths": 45,
+   "buildings": 49,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 30
+  },
+  "5,5": {
+   "roads": 42,
+   "paths": 58,
+   "buildings": 37,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 34
+  },
+  "6,5": {
+   "roads": 52,
+   "paths": 25,
+   "buildings": 34,
+   "water": 0,
+   "parks": 0,
+   "landuse": 28,
+   "transit": 0,
+   "controls": 37
+  },
+  "4,6": {
+   "roads": 21,
+   "paths": 16,
+   "buildings": 18,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 7
+  },
+  "3,4": {
+   "roads": 30,
+   "paths": 41,
+   "buildings": 55,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 19
+  },
+  "2,4": {
+   "roads": 20,
+   "paths": 38,
+   "buildings": 59,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "2,3": {
+   "roads": 22,
+   "paths": 55,
+   "buildings": 63,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 24
+  },
+  "3,3": {
+   "roads": 23,
+   "paths": 30,
+   "buildings": 65,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "4,4": {
+   "roads": 24,
+   "paths": 48,
+   "buildings": 39,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 50
+  },
+  "6,3": {
+   "roads": 13,
+   "paths": 32,
+   "buildings": 66,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "5,3": {
+   "roads": 15,
+   "paths": 36,
+   "buildings": 59,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 39
+  },
+  "6,4": {
+   "roads": 12,
+   "paths": 33,
+   "buildings": 49,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 2,
+   "controls": 19
+  },
+  "5,4": {
+   "roads": 17,
+   "paths": 41,
+   "buildings": 57,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 22
+  },
+  "4,3": {
+   "roads": 23,
+   "paths": 50,
+   "buildings": 64,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 25
+  },
+  "7,6": {
+   "roads": 27,
+   "paths": 6,
+   "buildings": 2,
+   "water": 0,
+   "parks": 5,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 8
+  },
+  "7,5": {
+   "roads": 33,
+   "paths": 11,
+   "buildings": 26,
+   "water": 0,
+   "parks": 1,
+   "landuse": 10,
+   "transit": 0,
+   "controls": 22
+  },
+  "7,7": {
+   "roads": 11,
+   "paths": 5,
+   "buildings": 3,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "6,7": {
+   "roads": 15,
+   "paths": 9,
+   "buildings": 0,
+   "water": 1,
+   "parks": 1,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 1
+  },
+  "7,4": {
+   "roads": 33,
+   "paths": 22,
+   "buildings": 39,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 4,
+   "controls": 27
+  },
+  "8,5": {
+   "roads": 35,
+   "paths": 5,
+   "buildings": 14,
+   "water": 0,
+   "parks": 2,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 10
+  },
+  "9,4": {
+   "roads": 46,
+   "paths": 7,
+   "buildings": 12,
+   "water": 0,
+   "parks": 3,
+   "landuse": 22,
+   "transit": 0,
+   "controls": 19
+  },
+  "8,4": {
+   "roads": 18,
+   "paths": 17,
+   "buildings": 47,
+   "water": 0,
+   "parks": 0,
+   "landuse": 9,
+   "transit": 0,
+   "controls": 12
+  },
+  "8,3": {
+   "roads": 8,
+   "paths": 16,
+   "buildings": 44,
+   "water": 0,
+   "parks": 1,
+   "landuse": 5,
+   "transit": 3,
+   "controls": 11
+  },
+  "9,3": {
+   "roads": 11,
+   "paths": 15,
+   "buildings": 16,
+   "water": 0,
+   "parks": 0,
+   "landuse": 9,
+   "transit": 0,
+   "controls": 6
+  },
+  "7,3": {
+   "roads": 11,
+   "paths": 24,
+   "buildings": 58,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 2,
+   "controls": 13
+  },
+  "10,3": {
+   "roads": 56,
+   "paths": 47,
+   "buildings": 12,
+   "water": 0,
+   "parks": 1,
+   "landuse": 16,
+   "transit": 0,
+   "controls": 40
+  },
+  "11,3": {
+   "roads": 37,
+   "paths": 12,
+   "buildings": 8,
+   "water": 1,
+   "parks": 4,
+   "landuse": 5,
+   "transit": 0,
+   "controls": 17
+  },
+  "12,3": {
+   "roads": 12,
+   "paths": 5,
+   "buildings": 2,
+   "water": 0,
+   "parks": 0,
+   "landuse": 6,
+   "transit": 0,
+   "controls": 5
+  },
+  "2,0": {
+   "roads": 9,
+   "paths": 36,
+   "buildings": 106,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "2,1": {
+   "roads": 7,
+   "paths": 38,
+   "buildings": 89,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "2,2": {
+   "roads": 15,
+   "paths": 54,
+   "buildings": 38,
+   "water": 0,
+   "parks": 3,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 34
+  },
+  "3,1": {
+   "roads": 18,
+   "paths": 49,
+   "buildings": 80,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 28
+  },
+  "3,2": {
+   "roads": 20,
+   "paths": 36,
+   "buildings": 58,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 18
+  },
+  "3,0": {
+   "roads": 8,
+   "paths": 39,
+   "buildings": 90,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "4,1": {
+   "roads": 13,
+   "paths": 51,
+   "buildings": 62,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "5,1": {
+   "roads": 34,
+   "paths": 58,
+   "buildings": 63,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 22
+  },
+  "6,1": {
+   "roads": 12,
+   "paths": 46,
+   "buildings": 72,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 27
+  },
+  "4,2": {
+   "roads": 18,
+   "paths": 45,
+   "buildings": 66,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 20
+  },
+  "6,2": {
+   "roads": 12,
+   "paths": 31,
+   "buildings": 70,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "5,2": {
+   "roads": 19,
+   "paths": 46,
+   "buildings": 78,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 23
+  },
+  "5,0": {
+   "roads": 14,
+   "paths": 22,
+   "buildings": 60,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "6,0": {
+   "roads": 14,
+   "paths": 34,
+   "buildings": 60,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 32
+  },
+  "4,0": {
+   "roads": 16,
+   "paths": 38,
+   "buildings": 109,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 25
+  },
+  "2,-1": {
+   "roads": 31,
+   "paths": 59,
+   "buildings": 50,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 49
+  },
+  "2,-3": {
+   "roads": 9,
+   "paths": 34,
+   "buildings": 56,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 25
+  },
+  "2,-2": {
+   "roads": 10,
+   "paths": 33,
+   "buildings": 73,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 19
+  },
+  "3,-1": {
+   "roads": 20,
+   "paths": 34,
+   "buildings": 58,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "4,-1": {
+   "roads": 28,
+   "paths": 67,
+   "buildings": 37,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 57
+  },
+  "3,-2": {
+   "roads": 13,
+   "paths": 26,
+   "buildings": 86,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "3,-3": {
+   "roads": 15,
+   "paths": 26,
+   "buildings": 68,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "5,-1": {
+   "roads": 20,
+   "paths": 40,
+   "buildings": 37,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "4,-2": {
+   "roads": 19,
+   "paths": 52,
+   "buildings": 83,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "6,-2": {
+   "roads": 19,
+   "paths": 52,
+   "buildings": 72,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 34
+  },
+  "6,-1": {
+   "roads": 38,
+   "paths": 59,
+   "buildings": 51,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 43
+  },
+  "4,-3": {
+   "roads": 13,
+   "paths": 41,
+   "buildings": 68,
+   "water": 0,
+   "parks": 2,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 23
+  },
+  "5,-2": {
+   "roads": 14,
+   "paths": 51,
+   "buildings": 52,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 23
+  },
+  "5,-3": {
+   "roads": 10,
+   "paths": 24,
+   "buildings": 54,
+   "water": 0,
+   "parks": 3,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "6,-3": {
+   "roads": 16,
+   "paths": 32,
+   "buildings": 76,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 25
+  },
+  "7,1": {
+   "roads": 23,
+   "paths": 42,
+   "buildings": 42,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 23
+  },
+  "8,0": {
+   "roads": 19,
+   "paths": 44,
+   "buildings": 17,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 26
+  },
+  "8,1": {
+   "roads": 80,
+   "paths": 69,
+   "buildings": 16,
+   "water": 0,
+   "parks": 0,
+   "landuse": 8,
+   "transit": 0,
+   "controls": 70
+  },
+  "7,2": {
+   "roads": 26,
+   "paths": 21,
+   "buildings": 33,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 22
+  },
+  "8,2": {
+   "roads": 29,
+   "paths": 41,
+   "buildings": 20,
+   "water": 0,
+   "parks": 0,
+   "landuse": 10,
+   "transit": 0,
+   "controls": 27
+  },
+  "9,0": {
+   "roads": 45,
+   "paths": 56,
+   "buildings": 23,
+   "water": 0,
+   "parks": 8,
+   "landuse": 10,
+   "transit": 1,
+   "controls": 48
+  },
+  "9,2": {
+   "roads": 33,
+   "paths": 37,
+   "buildings": 5,
+   "water": 0,
+   "parks": 2,
+   "landuse": 5,
+   "transit": 2,
+   "controls": 24
+  },
+  "9,1": {
+   "roads": 24,
+   "paths": 56,
+   "buildings": 11,
+   "water": 0,
+   "parks": 4,
+   "landuse": 1,
+   "transit": 7,
+   "controls": 34
+  },
+  "7,0": {
+   "roads": 12,
+   "paths": 16,
+   "buildings": 53,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 6
+  },
+  "10,1": {
+   "roads": 40,
+   "paths": 32,
+   "buildings": 14,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 31
+  },
+  "10,2": {
+   "roads": 34,
+   "paths": 44,
+   "buildings": 18,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 2,
+   "controls": 45
+  },
+  "10,0": {
+   "roads": 22,
+   "paths": 48,
+   "buildings": 21,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 3,
+   "controls": 46
+  },
+  "11,0": {
+   "roads": 28,
+   "paths": 25,
+   "buildings": 14,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 33
+  },
+  "11,1": {
+   "roads": 46,
+   "paths": 49,
+   "buildings": 14,
+   "water": 0,
+   "parks": 1,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 51
+  },
+  "11,2": {
+   "roads": 26,
+   "paths": 37,
+   "buildings": 16,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 23
+  },
+  "8,-3": {
+   "roads": 30,
+   "paths": 35,
+   "buildings": 6,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 26
+  },
+  "8,-1": {
+   "roads": 63,
+   "paths": 49,
+   "buildings": 12,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 59
+  },
+  "7,-1": {
+   "roads": 55,
+   "paths": 26,
+   "buildings": 32,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 37
+  },
+  "8,-2": {
+   "roads": 19,
+   "paths": 67,
+   "buildings": 9,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "9,-1": {
+   "roads": 38,
+   "paths": 66,
+   "buildings": 11,
+   "water": 0,
+   "parks": 13,
+   "landuse": 6,
+   "transit": 0,
+   "controls": 48
+  },
+  "7,-2": {
+   "roads": 22,
+   "paths": 27,
+   "buildings": 36,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 28
+  },
+  "9,-3": {
+   "roads": 48,
+   "paths": 29,
+   "buildings": 7,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 6,
+   "controls": 22
+  },
+  "7,-3": {
+   "roads": 10,
+   "paths": 22,
+   "buildings": 41,
+   "water": 0,
+   "parks": 2,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 11
+  },
+  "10,-2": {
+   "roads": 37,
+   "paths": 52,
+   "buildings": 5,
+   "water": 0,
+   "parks": 1,
+   "landuse": 3,
+   "transit": 4,
+   "controls": 20
+  },
+  "11,-1": {
+   "roads": 29,
+   "paths": 46,
+   "buildings": 7,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 3,
+   "controls": 56
+  },
+  "10,-1": {
+   "roads": 29,
+   "paths": 44,
+   "buildings": 12,
+   "water": 0,
+   "parks": 1,
+   "landuse": 1,
+   "transit": 2,
+   "controls": 29
+  },
+  "10,-3": {
+   "roads": 57,
+   "paths": 52,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 12,
+   "controls": 37
+  },
+  "11,-3": {
+   "roads": 53,
+   "paths": 54,
+   "buildings": 9,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 2,
+   "controls": 34
+  },
+  "11,-2": {
+   "roads": 35,
+   "paths": 36,
+   "buildings": 11,
+   "water": 0,
+   "parks": 2,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 34
+  },
+  "9,-2": {
+   "roads": 13,
+   "paths": 14,
+   "buildings": 6,
+   "water": 0,
+   "parks": 1,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 2
+  },
+  "3,-4": {
+   "roads": 40,
+   "paths": 47,
+   "buildings": 27,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 41
+  },
+  "3,-6": {
+   "roads": 11,
+   "paths": 36,
+   "buildings": 68,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 36
+  },
+  "2,-4": {
+   "roads": 22,
+   "paths": 45,
+   "buildings": 23,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 35
+  },
+  "4,-6": {
+   "roads": 22,
+   "paths": 33,
+   "buildings": 22,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 20
+  },
+  "2,-5": {
+   "roads": 15,
+   "paths": 22,
+   "buildings": 90,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 15
+  },
+  "3,-5": {
+   "roads": 13,
+   "paths": 34,
+   "buildings": 62,
+   "water": 0,
+   "parks": 7,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "4,-5": {
+   "roads": 21,
+   "paths": 41,
+   "buildings": 65,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 26
+  },
+  "2,-6": {
+   "roads": 7,
+   "paths": 23,
+   "buildings": 93,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 10
+  },
+  "4,-4": {
+   "roads": 40,
+   "paths": 56,
+   "buildings": 35,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 49
+  },
+  "6,-4": {
+   "roads": 26,
+   "paths": 47,
+   "buildings": 30,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 33
+  },
+  "5,-6": {
+   "roads": 45,
+   "paths": 25,
+   "buildings": 21,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "6,-6": {
+   "roads": 39,
+   "paths": 44,
+   "buildings": 21,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 39
+  },
+  "5,-4": {
+   "roads": 12,
+   "paths": 28,
+   "buildings": 33,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 14
+  },
+  "5,-5": {
+   "roads": 19,
+   "paths": 36,
+   "buildings": 55,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "6,-5": {
+   "roads": 21,
+   "paths": 47,
+   "buildings": 14,
+   "water": 1,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 29
+  },
+  "2,-9": {
+   "roads": 41,
+   "paths": 31,
+   "buildings": 6,
+   "water": 1,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 22
+  },
+  "2,-7": {
+   "roads": 20,
+   "paths": 27,
+   "buildings": 25,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "3,-9": {
+   "roads": 26,
+   "paths": 61,
+   "buildings": 21,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 33
+  },
+  "3,-7": {
+   "roads": 21,
+   "paths": 28,
+   "buildings": 18,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "2,-8": {
+   "roads": 7,
+   "paths": 32,
+   "buildings": 36,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 10
+  },
+  "3,-8": {
+   "roads": 6,
+   "paths": 22,
+   "buildings": 48,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "4,-9": {
+   "roads": 24,
+   "paths": 58,
+   "buildings": 43,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 38
+  },
+  "5,-9": {
+   "roads": 26,
+   "paths": 40,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 1,
+   "controls": 22
+  },
+  "5,-7": {
+   "roads": 29,
+   "paths": 31,
+   "buildings": 10,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 31
+  },
+  "5,-8": {
+   "roads": 36,
+   "paths": 76,
+   "buildings": 31,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 34
+  },
+  "6,-8": {
+   "roads": 17,
+   "paths": 33,
+   "buildings": 16,
+   "water": 0,
+   "parks": 4,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 23
+  },
+  "6,-7": {
+   "roads": 20,
+   "paths": 28,
+   "buildings": 31,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "4,-8": {
+   "roads": 14,
+   "paths": 29,
+   "buildings": 63,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "4,-7": {
+   "roads": 9,
+   "paths": 34,
+   "buildings": 45,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 16
+  },
+  "6,-9": {
+   "roads": 27,
+   "paths": 17,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 11
+  },
+  "8,-6": {
+   "roads": 25,
+   "paths": 48,
+   "buildings": 8,
+   "water": 0,
+   "parks": 1,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 32
+  },
+  "7,-4": {
+   "roads": 48,
+   "paths": 56,
+   "buildings": 9,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 22
+  },
+  "9,-4": {
+   "roads": 44,
+   "paths": 56,
+   "buildings": 13,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 20,
+   "controls": 47
+  },
+  "7,-5": {
+   "roads": 39,
+   "paths": 59,
+   "buildings": 8,
+   "water": 0,
+   "parks": 1,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 31
+  },
+  "8,-5": {
+   "roads": 65,
+   "paths": 81,
+   "buildings": 4,
+   "water": 1,
+   "parks": 1,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 60
+  },
+  "9,-5": {
+   "roads": 35,
+   "paths": 53,
+   "buildings": 7,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 5,
+   "controls": 44
+  },
+  "8,-4": {
+   "roads": 72,
+   "paths": 41,
+   "buildings": 9,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "9,-6": {
+   "roads": 17,
+   "paths": 52,
+   "buildings": 6,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 9,
+   "controls": 31
+  },
+  "7,-6": {
+   "roads": 28,
+   "paths": 37,
+   "buildings": 22,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "11,-4": {
+   "roads": 28,
+   "paths": 71,
+   "buildings": 40,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 1,
+   "controls": 51
+  },
+  "11,-6": {
+   "roads": 26,
+   "paths": 76,
+   "buildings": 13,
+   "water": 0,
+   "parks": 0,
+   "landuse": 5,
+   "transit": 9,
+   "controls": 47
+  },
+  "10,-6": {
+   "roads": 19,
+   "paths": 54,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 3,
+   "controls": 27
+  },
+  "11,-5": {
+   "roads": 28,
+   "paths": 62,
+   "buildings": 24,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 8,
+   "controls": 39
+  },
+  "10,-4": {
+   "roads": 27,
+   "paths": 48,
+   "buildings": 37,
+   "water": 0,
+   "parks": 1,
+   "landuse": 1,
+   "transit": 2,
+   "controls": 35
+  },
+  "10,-5": {
+   "roads": 25,
+   "paths": 38,
+   "buildings": 41,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 31
+  },
+  "7,-8": {
+   "roads": 51,
+   "paths": 52,
+   "buildings": 9,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 35
+  },
+  "8,-9": {
+   "roads": 10,
+   "paths": 55,
+   "buildings": 22,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 2,
+   "controls": 30
+  },
+  "7,-9": {
+   "roads": 24,
+   "paths": 47,
+   "buildings": 12,
+   "water": 0,
+   "parks": 2,
+   "landuse": 1,
+   "transit": 10,
+   "controls": 22
+  },
+  "8,-7": {
+   "roads": 13,
+   "paths": 41,
+   "buildings": 10,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 24
+  },
+  "7,-7": {
+   "roads": 36,
+   "paths": 38,
+   "buildings": 16,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 37
+  },
+  "8,-8": {
+   "roads": 31,
+   "paths": 48,
+   "buildings": 15,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 41
+  },
+  "9,-8": {
+   "roads": 28,
+   "paths": 37,
+   "buildings": 5,
+   "water": 0,
+   "parks": 3,
+   "landuse": 1,
+   "transit": 10,
+   "controls": 36
+  },
+  "9,-7": {
+   "roads": 24,
+   "paths": 34,
+   "buildings": 5,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 13,
+   "controls": 32
+  },
+  "9,-9": {
+   "roads": 12,
+   "paths": 33,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 8,
+   "controls": 15
+  },
+  "10,-9": {
+   "roads": 56,
+   "paths": 47,
+   "buildings": 11,
+   "water": 0,
+   "parks": 0,
+   "landuse": 5,
+   "transit": 0,
+   "controls": 42
+  },
+  "11,-9": {
+   "roads": 45,
+   "paths": 56,
+   "buildings": 5,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 5,
+   "controls": 34
+  },
+  "11,-8": {
+   "roads": 20,
+   "paths": 51,
+   "buildings": 10,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 5,
+   "controls": 29
+  },
+  "11,-7": {
+   "roads": 29,
+   "paths": 58,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 5,
+   "controls": 29
+  },
+  "10,-7": {
+   "roads": 19,
+   "paths": 30,
+   "buildings": 10,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 23
+  },
+  "10,-8": {
+   "roads": 26,
+   "paths": 63,
+   "buildings": 7,
+   "water": 0,
+   "parks": 0,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 34
+  },
+  "12,0": {
+   "roads": 18,
+   "paths": 14,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 3
+  },
+  "12,2": {
+   "roads": 10,
+   "paths": 10,
+   "buildings": 4,
+   "water": 0,
+   "parks": 1,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 5
+  },
+  "12,1": {
+   "roads": 13,
+   "paths": 5,
+   "buildings": 4,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 5
+  },
+  "13,0": {
+   "roads": 9,
+   "paths": 5,
+   "buildings": 1,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 1
+  },
+  "12,-3": {
+   "roads": 36,
+   "paths": 37,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 27
+  },
+  "13,-1": {
+   "roads": 31,
+   "paths": 26,
+   "buildings": 5,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 18
+  },
+  "12,-1": {
+   "roads": 13,
+   "paths": 22,
+   "buildings": 4,
+   "water": 0,
+   "parks": 1,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 9
+  },
+  "12,-5": {
+   "roads": 21,
+   "paths": 63,
+   "buildings": 13,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 31
+  },
+  "12,-6": {
+   "roads": 29,
+   "paths": 85,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 46
+  },
+  "12,-4": {
+   "roads": 33,
+   "paths": 87,
+   "buildings": 8,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 3,
+   "controls": 63
+  },
+  "13,-4": {
+   "roads": 11,
+   "paths": 41,
+   "buildings": 1,
+   "water": 2,
+   "parks": 2,
+   "landuse": 11,
+   "transit": 0,
+   "controls": 11
+  },
+  "13,-6": {
+   "roads": 2,
+   "paths": 40,
+   "buildings": 18,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "12,-9": {
+   "roads": 35,
+   "paths": 70,
+   "buildings": 3,
+   "water": 0,
+   "parks": 2,
+   "landuse": 1,
+   "transit": 4,
+   "controls": 27
+  },
+  "12,-8": {
+   "roads": 17,
+   "paths": 38,
+   "buildings": 3,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 20
+  },
+  "12,-7": {
+   "roads": 41,
+   "paths": 37,
+   "buildings": 1,
+   "water": 0,
+   "parks": 1,
+   "landuse": 8,
+   "transit": 1,
+   "controls": 28
+  },
+  "13,-7": {
+   "roads": 20,
+   "paths": 15,
+   "buildings": 3,
+   "water": 1,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 9
+  },
+  "13,-8": {
+   "roads": 4,
+   "paths": 17,
+   "buildings": 1,
+   "water": 0,
+   "parks": 1,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 3
+  },
+  "2,-11": {
+   "roads": 23,
+   "paths": 20,
+   "buildings": 15,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 17
+  },
+  "3,-10": {
+   "roads": 31,
+   "paths": 32,
+   "buildings": 13,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 21
+  },
+  "2,-10": {
+   "roads": 38,
+   "paths": 11,
+   "buildings": 10,
+   "water": 1,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 21
+  },
+  "3,-11": {
+   "roads": 30,
+   "paths": 35,
+   "buildings": 7,
+   "water": 1,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 25
+  },
+  "1,-11": {
+   "roads": 37,
+   "paths": 15,
+   "buildings": 10,
+   "water": 7,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 2,
+   "controls": 18
+  },
+  "5,-10": {
+   "roads": 21,
+   "paths": 34,
+   "buildings": 2,
+   "water": 0,
+   "parks": 5,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 20
+  },
+  "5,-11": {
+   "roads": 26,
+   "paths": 2,
+   "buildings": 4,
+   "water": 2,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 2
+  },
+  "4,-10": {
+   "roads": 23,
+   "paths": 45,
+   "buildings": 26,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 24
+  },
+  "4,-11": {
+   "roads": 30,
+   "paths": 1,
+   "buildings": 9,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 5
+  },
+  "8,-10": {
+   "roads": 33,
+   "paths": 48,
+   "buildings": 25,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 35
+  },
+  "7,-10": {
+   "roads": 27,
+   "paths": 37,
+   "buildings": 13,
+   "water": 0,
+   "parks": 3,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 20
+  },
+  "7,-11": {
+   "roads": 36,
+   "paths": 2,
+   "buildings": 6,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 12
+  },
+  "9,-10": {
+   "roads": 27,
+   "paths": 8,
+   "buildings": 5,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 3,
+   "controls": 6
+  },
+  "8,-11": {
+   "roads": 22,
+   "paths": 6,
+   "buildings": 33,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 11
+  },
+  "9,-11": {
+   "roads": 16,
+   "paths": 2,
+   "buildings": 11,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 4,
+   "controls": 7
+  },
+  "10,-11": {
+   "roads": 24,
+   "paths": 38,
+   "buildings": 9,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 8,
+   "controls": 27
+  },
+  "11,-11": {
+   "roads": 23,
+   "paths": 40,
+   "buildings": 7,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 28
+  },
+  "11,-10": {
+   "roads": 47,
+   "paths": 33,
+   "buildings": 2,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 20
+  },
+  "10,-10": {
+   "roads": 31,
+   "paths": 46,
+   "buildings": 25,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 30
+  },
+  "12,-10": {
+   "roads": 44,
+   "paths": 34,
+   "buildings": 1,
+   "water": 0,
+   "parks": 0,
+   "landuse": 3,
+   "transit": 0,
+   "controls": 24
+  },
+  "12,-11": {
+   "roads": 40,
+   "paths": 49,
+   "buildings": 4,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 2,
+   "controls": 57
+  },
+  "13,-11": {
+   "roads": 16,
+   "paths": 21,
+   "buildings": 4,
+   "water": 0,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 1,
+   "controls": 10
+  },
+  "13,-10": {
+   "roads": 18,
+   "paths": 18,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 4
+  },
+  "-12,13": {
+   "roads": 0,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 1,
+   "controls": 0
+  },
+  "-10,14": {
+   "roads": 2,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-10,15": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-9,14": {
+   "roads": 2,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-9,15": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-11,9": {
+   "roads": 3,
+   "paths": 5,
+   "buildings": 19,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-8,14": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-5,14": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-6,14": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-7,14": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-2,13": {
+   "roads": 2,
+   "paths": 4,
+   "buildings": 7,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-1,13": {
+   "roads": 9,
+   "paths": 2,
+   "buildings": 1,
+   "water": 0,
+   "parks": 4,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "1,12": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 0,
+   "water": 1,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 0
+  },
+  "0,13": {
+   "roads": 34,
+   "paths": 25,
+   "buildings": 4,
+   "water": 0,
+   "parks": 4,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "0,12": {
+   "roads": 16,
+   "paths": 4,
+   "buildings": 1,
+   "water": 0,
+   "parks": 2,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 0
+  },
+  "-1,14": {
+   "roads": 0,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "0,14": {
+   "roads": 0,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "1,13": {
+   "roads": 0,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "0,11": {
+   "roads": 12,
+   "paths": 0,
+   "buildings": 30,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "2,12": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "1,-14": {
+   "roads": 0,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 1,
+   "controls": 0
+  },
+  "1,-15": {
+   "roads": 0,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 1,
+   "controls": 0
+  },
+  "-12,-2": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-13,-2": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-14,-2": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-11,-4": {
+   "roads": 5,
+   "paths": 6,
+   "buildings": 22,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-12,-4": {
+   "roads": 3,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-11,-5": {
+   "roads": 3,
+   "paths": 5,
+   "buildings": 25,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-12,-5": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-11,-6": {
+   "roads": 4,
+   "paths": 3,
+   "buildings": 19,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-13,-9": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-12,-9": {
+   "roads": 2,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-11,-9": {
+   "roads": 4,
+   "paths": 2,
+   "buildings": 7,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-12,-8": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-13,-8": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-6,-9": {
+   "roads": 6,
+   "paths": 25,
+   "buildings": 11,
+   "water": 0,
+   "parks": 4,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-15,-13": {
+   "roads": 0,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 0
+  },
+  "-11,-11": {
+   "roads": 1,
+   "paths": 4,
+   "buildings": 10,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-12,-11": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-11,-10": {
+   "roads": 2,
+   "paths": 3,
+   "buildings": 13,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-12,-10": {
+   "roads": 2,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-6,-11": {
+   "roads": 5,
+   "paths": 0,
+   "buildings": 6,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-5,-12": {
+   "roads": 0,
+   "paths": 2,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-9,-12": {
+   "roads": 0,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-4,-12": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "0,-12": {
+   "roads": 2,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-1,-12": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-2,-12": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-3,-12": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "-3,-13": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "3,9": {
+   "roads": 4,
+   "paths": 117,
+   "buildings": 10,
+   "water": 14,
+   "parks": 20,
+   "landuse": 20,
+   "transit": 0,
+   "controls": 0
+  },
+  "2,9": {
+   "roads": 5,
+   "paths": 0,
+   "buildings": 12,
+   "water": 0,
+   "parks": 2,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 0
+  },
+  "5,8": {
+   "roads": 2,
+   "paths": 0,
+   "buildings": 2,
+   "water": 1,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "3,10": {
+   "roads": 11,
+   "paths": 5,
+   "buildings": 3,
+   "water": 18,
+   "parks": 0,
+   "landuse": 2,
+   "transit": 0,
+   "controls": 0
+  },
+  "3,11": {
+   "roads": 5,
+   "paths": 0,
+   "buildings": 1,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "5,7": {
+   "roads": 13,
+   "paths": 5,
+   "buildings": 19,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "4,8": {
+   "roads": 27,
+   "paths": 0,
+   "buildings": 10,
+   "water": 0,
+   "parks": 1,
+   "landuse": 4,
+   "transit": 0,
+   "controls": 0
+  },
+  "6,8": {
+   "roads": 0,
+   "paths": 0,
+   "buildings": 0,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "7,8": {
+   "roads": 9,
+   "paths": 5,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 5,
+   "transit": 0,
+   "controls": 0
+  },
+  "8,6": {
+   "roads": 0,
+   "paths": 0,
+   "buildings": 2,
+   "water": 0,
+   "parks": 4,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "16,8": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "9,5": {
+   "roads": 11,
+   "paths": 6,
+   "buildings": 5,
+   "water": 0,
+   "parks": 6,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "11,4": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 1,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "12,8": {
+   "roads": 1,
+   "paths": 3,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "10,4": {
+   "roads": 12,
+   "paths": 3,
+   "buildings": 6,
+   "water": 0,
+   "parks": 1,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "12,-2": {
+   "roads": 6,
+   "paths": 13,
+   "buildings": 6,
+   "water": 0,
+   "parks": 2,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "6,-10": {
+   "roads": 31,
+   "paths": 6,
+   "buildings": 1,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "14,0": {
+   "roads": 1,
+   "paths": 2,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "14,-1": {
+   "roads": 2,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "13,-2": {
+   "roads": 28,
+   "paths": 2,
+   "buildings": 8,
+   "water": 1,
+   "parks": 3,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 0
+  },
+  "13,-3": {
+   "roads": 7,
+   "paths": 2,
+   "buildings": 5,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "14,-2": {
+   "roads": 0,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "14,-3": {
+   "roads": 0,
+   "paths": 0,
+   "buildings": 0,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "13,-5": {
+   "roads": 3,
+   "paths": 39,
+   "buildings": 4,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "14,-5": {
+   "roads": 0,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "14,-6": {
+   "roads": 0,
+   "paths": 4,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "14,-7": {
+   "roads": 3,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 1,
+   "controls": 0
+  },
+  "16,-6": {
+   "roads": 2,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "15,-6": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "13,-9": {
+   "roads": 3,
+   "paths": 44,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "15,-7": {
+   "roads": 0,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "3,-12": {
+   "roads": 1,
+   "paths": 2,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "6,-11": {
+   "roads": 28,
+   "paths": 0,
+   "buildings": 2,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "4,-12": {
+   "roads": 2,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "5,-12": {
+   "roads": 5,
+   "paths": 0,
+   "buildings": 1,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "6,-12": {
+   "roads": 3,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "5,-13": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "7,-12": {
+   "roads": 2,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "8,-12": {
+   "roads": 2,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "9,-12": {
+   "roads": 2,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "11,-12": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "10,-12": {
+   "roads": 3,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "8,-13": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "8,-14": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "9,-13": {
+   "roads": 1,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "14,-10": {
+   "roads": 3,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "13,-12": {
+   "roads": 2,
+   "paths": 2,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "13,-13": {
+   "roads": 0,
+   "paths": 0,
+   "buildings": 0,
+   "water": 1,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "15,-10": {
+   "roads": 2,
+   "paths": 0,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "16,-10": {
+   "roads": 1,
+   "paths": 2,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "15,-11": {
+   "roads": 1,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  },
+  "12,-12": {
+   "roads": 1,
+   "paths": 2,
+   "buildings": 2,
+   "water": 0,
+   "parks": 0,
+   "landuse": 1,
+   "transit": 0,
+   "controls": 0
+  },
+  "14,-11": {
+   "roads": 0,
+   "paths": 1,
+   "buildings": 0,
+   "water": 0,
+   "parks": 0,
+   "landuse": 0,
+   "transit": 0,
+   "controls": 0
+  }
+ },
+ "source": {
+  "name": "OpenStreetMap via Overpass API",
+  "osm_base": "2026-11-01T06:07:35Z",
+  "license": "ODbL 1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "file": "miami_osm_overpass.json"
+ }
+}
