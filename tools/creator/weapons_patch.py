@@ -9,6 +9,8 @@ GUNSND = ("    shot() { if (playSample('shot', 0.7)) return; noise(0.18, 0.55, 3
           "      noise(0.75, 0.32 * v, 480, 0.5, 'lowpass', 0.03); noise(0.45, 0.14 * v, 2600, 0.4, 'bandpass', 0.11); },")
 R = [
     GUNSND,
+    ("      noise(0.75, 0.32 * v, 480, 0.5, 'lowpass', 0.03); noise(0.45, 0.14 * v, 2600, 0.4, 'bandpass', 0.11); },\n    empty() {",
+     "      noise(0.75, 0.32 * v, 480, 0.5, 'lowpass', 0.03); noise(0.45, 0.14 * v, 2600, 0.4, 'bandpass', 0.11); },\n    knife() { noise(0.12, 0.35, 5200, 1.2, 'bandpass'); noise(0.08, 0.2, 2400, 0.8, 'highpass', 0.04); },\n    empty() {"),
     ("  const a = !P.armed ? 'Gun holstered. Press Q to draw.' : P.reloadT > 0 ? 'Reloading...' : 'Ammo ' + P.mag + ' / ' + P.reserve + (P.mag === 0 && P.reserve === 0 ? ' (out)' : '');",
      "  const gN = (typeof GUNS !== 'undefined' && GUNS[P.gunId]) ? GUNS[P.gunId].n + (GUNS[P.gunId].modes.length > 1 ? ' [' + (gunMode() === 'auto' ? 'AUTO' : 'SEMI') + ']' : '') + ' · ' : '';\n"
      "  const a = !P.armed ? 'Gun holstered. Press Q to draw.' : gN + (P.reloadT > 0 ? 'Reloading...' : P.mag + ' / ' + P.reserve + (P.mag === 0 && P.reserve === 0 ? ' (out)' : ''));"),

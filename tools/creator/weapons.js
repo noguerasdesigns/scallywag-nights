@@ -32,6 +32,7 @@ fire = function () {
   if (gunMode() === 'semi') { if (P.trigLatch) return; }
   if (P.fireCool > 0 || P.reloadT > 0) return;
   P.trigLatch = true;
+  if (P.mag <= 0 && P.reserve <= 0) { knifeAttack(); return; }
   if (P.mag <= 0) { P.fireCool = 0.3; if (P.reserve > 0) startReload(); else SFX.empty(); return; }
   const FPS = cam.fp && !P.car;
   if (!FPS && !P.aiming && !WEAPON.target) { const c = candidates()[0]; if (c && Math.hypot(c.x - P.x, c.z - P.z) < 22) WEAPON.target = c; }
@@ -72,6 +73,15 @@ fire = function () {
   if (P.mag === 0 && P.reserve > 0) startReload();
 };
 
+// ---------- out of ammo: the knife ----------
+function knifeAttack() {
+  P.fireCool = 0.42; P.vmKick = 1; P.knifeT = 0.3; SFX.knife && SFX.knife();
+  const fx = Math.sin(P.yaw), fz = Math.cos(P.yaw); let best = null, bd = 2.6;
+  const ax = cam.fp ? -Math.sin(cam.yaw) : fx, az = cam.fp ? -Math.cos(cam.yaw) : fz;
+  for (const e of enemies) { if (e.state === 'ko') continue; const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz); if (d < bd && (dx * ax + dz * az) / (d || 1) > 0.35) { bd = d; best = e; } }
+  if (best) { const dx = best.x - P.x, dz = best.z - P.z, dl = Math.hypot(dx, dz) || 1; hurtEnemy(best, { dmg: 38 * (P.dmgMul || 1), stun: 0.45, knock: 1.2 }, dx / dl, dz / dl); burst(best.x, best.y + 1.2, best.z, dx / dl, dz / dl, 0xb01818, 10); P.hitMarkT = performance.now() + 140; }
+  if (!cam.fp && P.yaw !== undefined && best) P.yaw = Math.atan2(best.x - P.x, best.z - P.z);
+}
 // ---------- loot: taking down a rival (or a cop) pays cash and ammo ----------
 const LOOT = (() => { const d = document.createElement('div'); d.id = 'loot'; document.body.appendChild(d); const st = document.createElement('style');
   st.textContent = '#loot{position:fixed;right:24px;top:42%;z-index:4;pointer-events:none;display:flex;flex-direction:column;gap:4px;align-items:flex-end}#loot div{font:700 18px "Barlow Condensed",sans-serif;color:#ffd36a;text-shadow:0 1px 6px #000;letter-spacing:.04em;animation:lootUp 1.8s ease-out forwards}@keyframes lootUp{0%{opacity:0;transform:translateY(8px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}';
@@ -82,8 +92,8 @@ koEnemy = function (e) {
   const rival = e.police || (e.gang && (typeof P.gi !== 'number' || e.gi !== P.gi));
   if (!rival) return;
   if (!P.arsenal) resetArsenal();
-  const cash = 20 + Math.floor(Math.random() * 41), G = GUNS[P.gunId] || GUNS.pistol, rounds = Math.max(6, Math.round(G.mag * 0.5));
-  P.cash = (P.cash || 0) + cash; P.reserve += rounds;
+  const cash = 20 + Math.floor(Math.random() * 41) + Math.round(e.cash || 0), G = GUNS[P.gunId] || GUNS.pistol, rounds = Math.max(6, Math.round(G.mag * 0.5));
+  e.cash = 0; P.cash = (P.cash || 0) + cash; P.reserve += rounds;
   const n = document.createElement('div'); n.textContent = '+$' + cash + '   +' + rounds + ' ' + G.n + ' rounds'; LOOT.appendChild(n); setTimeout(() => n.remove(), 1900);
 };
 // ---------- first-person viewmodels ----------
@@ -159,6 +169,10 @@ scene.add(VM.root); VM.root.visible = false;
     part(g, blk, 0.015, -0.06, -0.4, 0.006, 0.09, 0.006); part(g, blk, -0.015, -0.06, -0.4, 0.006, 0.09, 0.006);
     muzzleAt(g, -0.76); g.userData.sightY = 0.075; g.userData.sightZ = 0.0;
   }
+  { const g = new THREE.Group(); VM.guns.knife = g;                   // combat knife
+    part(g, steel, 0, 0.0, -0.13, 0.006, 0.03, 0.17); part(g, steel, 0, 0.008, -0.225, 0.005, 0.016, 0.03); part(g, blk, 0, 0.0, -0.035, 0.05, 0.012, 0.012);
+    part(g, blk, 0, -0.005, 0.03, 0.022, 0.03, 0.11); muzzleAt(g, -0.2); g.userData.sightY = 0.0; g.userData.sightZ = 0.0;
+  }
   for (const id in VM.guns) { const g = VM.guns[id]; g.visible = false; g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.frustumCulled = false; } }); VM.root.add(g); }
   // muzzle flash: two crossed additive quads
   const fm = new THREE.MeshBasicMaterial({ map: textCanvas(64, 64, (c, w, h) => { const gr = c.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,250,220,1)'); gr.addColorStop(0.3, 'rgba(255,190,80,0.9)'); gr.addColorStop(1, 'rgba(255,120,20,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
@@ -178,9 +192,9 @@ function updateViewmodel(dt) {
   if (rig.gun && FPS) rig.gun.visible = false;
   const scoped = show && GUNS[P.gunId] && GUNS[P.gunId].scope && P.ads > 0.85; SCOPE.hidden = !scoped;
   VM.root.visible = show && !scoped; if (!show || scoped) { VM.flash.visible = false; if (scoped) { VM.root.position.copy(camera.position); VM.root.quaternion.copy(camera.quaternion); } if (!show) return; }
-  const id = P.gunId || 'pistol';
+  const id = (P.mag <= 0 && P.reserve <= 0) ? 'knife' : (P.gunId || 'pistol');
   for (const k in VM.guns) VM.guns[k].visible = k === id;
-  const g = VM.guns[id], G = GUNS[id];
+  const g = VM.guns[id], G = GUNS[id] || GUNS.pistol;
   if (VM.flash.parent !== g.userData.muzzle) g.userData.muzzle.add(VM.flash);
   VM.muzzle = g.userData.muzzle; VM.flash.visible = flashT > 0; VM.flash.rotation.z = Math.random() * 3;
   const adsWant = (WEAPON.mouseAim || keys.KeyE) && P.reloadT <= 0 ? 1 : 0; P.ads += (adsWant - P.ads) * damp(14, dt);
@@ -191,7 +205,8 @@ function updateViewmodel(dt) {
   const rl = P.reloadT > 0 ? Math.sin(Math.min(1, (WEAPON.reload - P.reloadT) / WEAPON.reload) * Math.PI) : 0;
   const x = hip[0] + (ads[0] - hip[0]) * P.ads + bx, y = hip[1] + (ads[1] - hip[1]) * P.ads - by - rl * 0.12, z = hip[2] + (ads[2] - hip[2]) * P.ads + P.vmKick * 0.035;
   g.position.set(x, y, z - (id === 'm4' ? sz + 0.06 : 0) * P.ads * 0);
-  g.rotation.set(P.vmKick * 0.07 + rl * 0.6, (1 - P.ads) * 0.06, (1 - P.ads) * 0.03 - rl * 0.4);
+  if (id === 'knife') { const k = Math.max(0, P.knifeT || 0) / 0.3; P.knifeT = (P.knifeT || 0) - dt; g.position.set(0.16 - k * 0.2, -0.14 + k * 0.05, -0.3 - k * 0.12); g.rotation.set(-0.3 - k * 0.6, 0.3 + k * 1.2, -0.6 + k * 0.9); }
+  else g.rotation.set(P.vmKick * 0.07 + rl * 0.6, (1 - P.ads) * 0.06, (1 - P.ads) * 0.03 - rl * 0.4);
   if (g.userData.reticle) g.userData.reticle.visible = true;
   VM.root.position.copy(camera.position); VM.root.quaternion.copy(camera.quaternion);
 }

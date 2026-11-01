@@ -43,8 +43,6 @@ R = [
     # sodium-vapour street lamps
     ("color: 0x7fb0e0 }), Math.max(1, L.length));", "color: 0xffa548 }), Math.max(1, L.length));"),
     ("new THREE.PointLight(i % 3 === 2 ? 0xff5ad8 : 0xbfe6ff, 0, 13, 1.8)", "new THREE.PointLight(i % 3 === 2 ? 0xffb46a : 0xff9a3c, 0, 13, 1.8)"),
-    # no flying cars
-    ("  const parts = ['street', 'city', 'av'];", "  const parts = ['street', 'city'];"),
 ]
 for f in FILES:
     s = open(f).read(); n = 0
