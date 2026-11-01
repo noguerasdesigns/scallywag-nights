@@ -30,6 +30,10 @@ function buildAirLanes() {
     }
   }
 }
+// the Burned Spy walks any turf unbothered until he hits someone; then that crew knows him for a minute
+const _hurt0 = hurtEnemy;
+hurtEnemy = function (e, m, fx, fz) { if (PLAY_AS === 'spy' && e && e.gang && !e.police) { if (P.spyBlownGi !== e.gi) showBanner('Cover blown', (GANGS[e.gi] ? GANGS[e.gi].name : 'They') + ' know who you are'); P.spyBlownGi = e.gi; P.spyBlownT = 60; } return _hurt0(e, m, fx, fz); };
+setInterval(() => { if (P.spyBlownT > 0) { P.spyBlownT -= 1; if (P.spyBlownT <= 0) { P.spyBlownGi = null; showBanner('Burned Spy', 'Back under cover'); } } }, 1000);
 // ==== WORLD RULES END ====
 """
 R = [
@@ -40,6 +44,8 @@ R = [
      "      if (name === 'av') { cyberMat(g.scene); spawnAVs(g); upgradeAVs(); buildAirLanes(); return; }"),
     ("  if (t.hp <= 0) { if (from && from !== t) { from.cash = (from.cash || 0) + 5; cashPop(from); }",
      "  if (t.hp <= 0) { if (from && from !== t) { const loot = Math.round(t.cash || 0); t.cash = 0; from.cash = (from.cash || 0) + 5 + loot; cashPop(from); if (loot >= 40 && from !== P && from.gang && t.gang && typeof GANGS !== 'undefined' && GANGS[from.gi] && GANGS[t.gi]) showBanner(GANGS[from.gi].name, 'took $' + loot + ' off a ' + GANGS[t.gi].name + ' member'); }"),
+    ("    P.trespassT = (P.trespassT || 0) + 0.25; P.safeT = 0;\n    if (P.trespassT > 2.5) {",
+     "    P.trespassT = (P.trespassT || 0) + 0.25; P.safeT = 0;\n    if (P.trespassT > 2.5 && !(PLAY_AS === 'spy' && P.spyBlownGi !== own)) {"),
 ]
 for f in FILES:
     s = open(f).read()
