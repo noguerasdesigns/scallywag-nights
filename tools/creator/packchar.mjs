@@ -1,0 +1,11 @@
+import { createRequire } from 'module';
+const require = createRequire('/home/claude/.npm-global/lib/node_modules/@gltf-transform/cli/package.json');
+const { NodeIO } = require('@gltf-transform/core'); const { ALL_EXTENSIONS } = require('@gltf-transform/extensions');
+const { meshopt, dequantize } = require('@gltf-transform/functions'); const { MeshoptEncoder } = require('meshoptimizer');
+await MeshoptEncoder.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
+const [inp, out] = process.argv.slice(2);
+const doc = await io.read(inp);
+await doc.transform(dequantize(), meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizationVolume: 'scene', quantizePosition: 14, quantizeNormal: 10, quantizeTexcoord: 12 }));
+for (const a of doc.getRoot().listAccessors()) a.setSparse(false);
+await io.write(out, doc);
