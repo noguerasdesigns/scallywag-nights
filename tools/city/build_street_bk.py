@@ -258,40 +258,13 @@ for i in range(-2, 3):
                 OUT['solids'].append([round(x - hw, 2), round(x + hw, 2), round(z - hd, 2), round(z + hd, 2), 2.2])
 doors_ = [(b['door']['x'], b['door']['z']) for b in C['buildings']]
 MM_X, MM_PX = -20.0, -16.1                                                     # Metromover guideway centre line / pillar line (east side of the x=-26 avenue)
+TSPOTS = json.load(open('/home/claude/cyber/outbk/transit_spots.json'))
 for (x, z, yaw) in KERB_PALMS:
-    if abs(x - MM_PX) < 0.3: continue
+    if any(math.hypot(x - a, z - b) < 2.2 for a, b in TSPOTS): continue
     if any(math.hypot(x - dx, z - dz) < 3.0 for dx, dz in doors_): continue
     if any((A['axis'] == 'z' and abs(x - A['x']) < 3.0 and abs(z - A['cz']) < 18) or (A['axis'] == 'x' and abs(z - A['z']) < 3.0 and abs(x - A['cx']) < 18) for A in C['alleys']): continue
     royal_palm(x, z, yaw)
     OUT['solids'].append([round(x - 0.4, 2), round(x + 0.4, 2), round(z - 0.4, 2), round(z + 0.4, 2), 8])
-# ---------------- Metromover: elevated guideway with pillars, a station and a parked two-car train ----------------
-M['MM_CONC'] = material('MM_CONC', color=lin(rgb(0xd6d4cc)), rough=0.7)
-M['MM_TRAIN'] = material('MM_TRAIN', color=lin(rgb(0xf2f2ee)), metal=0.3, rough=0.35)
-M['MM_STRIPE'] = material('MM_STRIPE', color=lin(rgb(0x1d5fbf)), rough=0.4)
-M['MM_WIN'] = material('MM_WIN', color=lin(rgb(0x223040)), rough=0.1, emit=lin(rgb(0xbfe6ff)), emit_strength=1.0)
-GY0, GY1 = 9.6, 10.6
-box('MM_CONC', MM_X - 1.4, MM_X + 1.4, GY0, GY1, -128, 128)                      # guideway beam
-box('MM_CONC', MM_X - 1.4, MM_X - 1.2, GY1, GY1 + 0.45, -128, 128, bottom=False); box('MM_CONC', MM_X + 1.2, MM_X + 1.4, GY1, GY1 + 0.45, -128, 128, bottom=False)
-box(neon(NEON['cyan']), MM_X - 1.42, MM_X - 1.38, GY0 + 0.05, GY0 + 0.12, -128, 128)   # light line under the beam edge
-for j in range(-2, 3):
-    for t in (-5.5, 5.5):
-        pz = j * PITCH + t
-        if abs(pz) > 126: continue
-        cyl('MM_CONC', MM_PX, 0, pz, 0.38, GY0 - 0.6, seg=12)
-        box('MM_CONC', MM_X - 0.6, MM_PX + 0.5, GY0 - 1.0, GY0, pz - 0.45, pz + 0.45)    # cap beam out to the guideway
-        OUT['solids'].append([round(MM_PX - 0.45, 2), round(MM_PX + 0.45, 2), round(pz - 0.45, 2), round(pz + 0.45, 2), GY0])
-# station over the sidewalk of the central block
-box('MM_CONC', MM_X + 1.4, MM_X + 5.2, GY0, GY0 + 0.3, -12, 12)                 # platform
-for zz in (-12, -6, 0, 6, 12): cyl('STEEL', MM_X + 4.9, GY0 + 0.3, zz, 0.08, 3.4, seg=6)
-box('MM_CONC', MM_X - 1.8, MM_X + 5.6, GY0 + 3.7, GY0 + 3.95, -13, 13)          # canopy
-box(neon(NEON['white']), MM_X - 1.8, MM_X + 5.6, GY0 + 3.66, GY0 + 3.7, -12.5, 12.5)
-place_text(neon(NEON['cyan']), 'METROMOVER', (MM_X + 2.0, GY0 + 4.5, -13.2), math.pi, size=0.8, extrude=0.05)
-place_text(neon(NEON['cyan']), 'BRICKELL', (MM_X + 2.0, GY0 + 4.5, 13.2), 0.0, size=0.8, extrude=0.05)
-for ci, (z0_, z1_) in enumerate(((-10.5, -0.6), (0.6, 10.5))):                # two rubber-tyred cars
-    box('MM_TRAIN', MM_X - 1.1, MM_X + 1.1, GY1 + 0.45, GY1 + 3.3, z0_, z1_)
-    box('MM_STRIPE', MM_X - 1.12, MM_X + 1.12, GY1 + 0.9, GY1 + 1.15, z0_ + 0.1, z1_ - 0.1, top=False)
-    box('MM_WIN', MM_X - 1.13, MM_X + 1.13, GY1 + 1.5, GY1 + 2.7, z0_ + 0.5, z1_ - 0.5, top=False)
-    box('MM_WIN', MM_X - 0.9, MM_X + 0.9, GY1 + 1.5, GY1 + 2.7, (z0_ - 0.02) if ci == 0 else z1_ - 0.02, (z0_ + 0.02) if ci == 0 else z1_ + 0.02, top=False)
 # steam from some alley vents and stalls
 for A in C['alleys']:
     OUT['steam'].append([round(A['x'], 2), round(A['z'], 2)])
