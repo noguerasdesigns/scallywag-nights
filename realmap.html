@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scallywag Nights · Real Map (dev)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#0e1013;--panel:rgba(16,18,22,.92);--fg:#e6e3dc;--muted:#9a978f;--line:rgba(255,255,255,.12);--acc:#e8b04a;--warn:#ff9a3c;--bad:#ff4d5a;--ok:#5fd38d}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex}
+#v3{flex:1;position:relative;min-width:0}#v3 canvas{display:block}
+#map{width:0;transition:width .2s;border-left:1px solid var(--line)}body.cmp #map{width:46%}
+#panel{position:absolute;left:12px;top:12px;width:300px;max-height:calc(100% - 60px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;z-index:5}
+#panel h1{font-size:14px;margin:0 0 2px}#panel h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+#panel label{display:flex;align-items:center;gap:6px;margin:2px 0;cursor:pointer}#panel .row{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#22252b;color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:5px 9px;font:inherit;cursor:pointer}button.on{border-color:var(--acc);color:var(--acc)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;font:12px ui-monospace,Menlo,monospace}.kv b{color:var(--muted);font-weight:500}
+.warn{color:var(--warn)}.bad{color:var(--bad)}.ok{color:var(--ok)}small{color:var(--muted)}
+#inspect{position:absolute;right:12px;top:12px;width:280px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;z-index:5;font:12px ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:50%;overflow:auto}
+body.cmp #inspect{right:calc(46% + 12px)}
+#attr{position:absolute;left:12px;bottom:8px;z-index:5;font-size:11px;color:var(--muted)}#attr a{color:var(--muted)}
+#status{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:4px;font-size:12px}
+.leaflet-container{background:#111}
+@media (max-width:760px){#panel{width:calc(100% - 48px)}body.cmp #map{width:100%;position:fixed;inset:50% 0 0 0;height:50%}}
+</style></head>
+<body>
+<div id="wrap"><div id="v3"><div id="panel">
+  <h1>Real Map · developer view</h1>
+  <small>OpenStreetMap import, 1 unit = 1 m, local Transverse Mercator. Validation stage: one Little Havana block (SW 8th–9th St × SW 15th–16th Ave).</small>
+  <h2>Area</h2>
+  <div class="row"><button id="bBlock" class="on">Validated block</button><button id="bStream">Stream around camera</button></div>
+  <label>Radius <input id="rad" type="range" min="0" max="5" value="1"> <span id="radv">1</span> chunks (250 m)</label>
+  <h2>Layers</h2><div id="layers"></div>
+  <label><input type="checkbox" id="missing"> Highlight missing / approximated data</label>
+  <h2>Tools</h2>
+  <div class="row"><button id="bCmp">Comparison map</button><button id="bMeasure">Measure (click 2 points)</button><button id="bNet">Connectivity test</button></div>
+  <div id="measure" class="kv" style="margin-top:6px"></div>
+  <div id="net" class="kv" style="margin-top:6px"></div>
+  <h2>Accuracy (measured)</h2><div id="acc" class="kv"></div>
+  <h2>Missing data</h2><div id="miss"></div>
+</div>
+<pre id="inspect">Hover the scene for GPS · click a feature for its OSM data</pre>
+<div id="status">Loading…</div>
+<div id="attr">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) · Imagery: USGS The National Map</div>
+</div><div id="map"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s), statusEl = $('#status');
+const say = t => { statusEl.textContent = t; statusEl.hidden = !t; };
+let MAN, REP, BREP, BLOCK, toGPS, toLocal;
+const S = { mode: 'block', radius: 1, chunks: new Map(), missing: false, measure: null, net: null };
+// ---------- three ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(2, devicePixelRatio)); $('#v3').appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x14171c); scene.fog = new THREE.Fog(0x14171c, 900, 2600);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 6000); camera.position.set(-160, 160, 210);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.target.set(-50, 0, 45); controls.maxPolarAngle = Math.PI * 0.495; controls.update();
+scene.add(new THREE.HemisphereLight(0xdfe6f0, 0x2a2622, 0.85)); const sun = new THREE.DirectionalLight(0xfff2e0, 0.9); sun.position.set(300, 600, 200); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshLambertMaterial({ color: 0x24262a })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
+const grid = new THREE.GridHelper(2000, 80, 0x3a3d44, 0x2a2d33); grid.position.y = -0.04; scene.add(grid);
+const LAYERS = { buildings: ['Buildings', true], roads: ['Roads', true], paths: ['Sidewalks & paths', true], water: ['Water', true], parks: ['Parks', true], landuse: ['Land use', false], transit: ['Transit', true], controls: ['Traffic controls', true], piers: ['Bridge piers', true] };
+const groups = {}; for (const k in LAYERS) { groups[k] = new THREE.Group(); groups[k].name = k; scene.add(groups[k]); }
+$('#layers').innerHTML = Object.entries(LAYERS).map(([k, [n, on]]) => `<label><input type="checkbox" data-l="${k}" ${on ? 'checked' : ''}> ${n}</label>`).join('');
+document.querySelectorAll('[data-l]').forEach(c => { groups[c.dataset.l].visible = c.checked; c.onchange = () => { groups[c.dataset.l].visible = c.checked; }; });
+const MAT = {
+  bld: new THREE.MeshLambertMaterial({ vertexColors: true }), road: new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), path: new THREE.MeshLambertMaterial({ color: 0x8c8a84, side: THREE.DoubleSide }),
+  water: new THREE.MeshLambertMaterial({ color: 0x1f4d78, side: THREE.DoubleSide }), park: new THREE.MeshLambertMaterial({ color: 0x2e5a2a, side: THREE.DoubleSide }),
+  land: new THREE.MeshLambertMaterial({ color: 0x34322e, side: THREE.DoubleSide, transparent: true, opacity: 0.6 }), rail: new THREE.MeshLambertMaterial({ color: 0xd8722a }),
+  pier: new THREE.MeshLambertMaterial({ color: 0x77736c }), coast: new THREE.LineBasicMaterial({ color: 0x5fc8ff }),
+};
+function resize() { const w = $('#v3').clientWidth, h = $('#v3').clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); if (window.LMAP) LMAP.invalidateSize(); }
+addEventListener('resize', resize);
+// ---------- geometry builders ----------
+const C = new THREE.Color();
+function ribbon(pts, w, y, colorHex) {               // polyline -> flat strip (mitred), y = deck height
+  const n = pts.length; if (n < 2) return null; const P = [], col = [], hw = w / 2; C.setHex(colorHex || 0x3a3c40);
+  const L = [], R = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)]; let dx = b[0] - a[0], dz = b[1] - a[1]; const d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d;
+    L.push([pts[i][0] - dz * hw, pts[i][1] + dx * hw]); R.push([pts[i][0] + dz * hw, pts[i][1] - dx * hw]);
+  }
+  for (let i = 0; i < n - 1; i++) { const q = [L[i], R[i], R[i + 1], L[i], R[i + 1], L[i + 1]]; for (const p of q) { P.push(p[0], y, p[1]); col.push(C.r, C.g, C.b); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
+}
+function flatPoly(pts, y) { const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], -p[1]))); const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); g.translate(0, y, 0); return g; }
+function extrude(b, colorHex) {
+  const sh = new THREE.Shape(b.pts.map(p => new THREE.Vector2(p[0], -p[1])));
+  const h = Math.max(0.5, b.h - (b.min_h || 0)), g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false });
+  g.rotateX(-Math.PI / 2); g.translate(0, b.min_h || 0, 0);
+  const n = g.attributes.position.count, col = new Float32Array(n * 3); C.setHex(colorHex); for (let i = 0; i < n; i++) { col[i * 3] = C.r; col[i * 3 + 1] = C.g; col[i * 3 + 2] = C.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); const ng = g.index ? g.toNonIndexed() : g; return ng;
+}
+function merge(list) { list = list.filter(Boolean); if (!list.length) return null; for (const g of list) { if (g.index) g.setIndex(null); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color'].includes(k)) g.deleteAttribute(k); if (!g.attributes.color) { const n = g.attributes.position.count; g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3)); } }
+  return THREE.BufferGeometryUtils.mergeBufferGeometries(list, false); }
+// keep per-triangle feature ranges for picking on merged meshes
+function mergePick(items) {                          // items: [{g, feat}]
+  const list = [], ranges = []; let tri = 0;
+  for (const it of items) { if (!it.g) continue; const g = it.g.index ? it.g.toNonIndexed() : it.g; const t = g.attributes.position.count / 3; ranges.push([tri, tri + t, it.feat]); tri += t; list.push(g); }
+  const m = merge(list); return m ? { g: m, ranges } : null;
+}
+const GREYS = [0x9c9890, 0xa29e96, 0x96928b, 0xa8a49c];
+const bldColor = b => b.h_src === 'osm:height' ? GREYS[Math.floor(b.h) % 4] : (b.h_src.startsWith('approx:levels') ? 0xa89e88 : 0xa8987e);   // approximated heights are always slightly warmer; orange when highlighted
+const roadColor = r => ({ motorway: 0x4a4a52, trunk: 0x48484f, primary: 0x44464c, secondary: 0x42444a, tertiary: 0x404247 }[r.highway] || 0x3a3c40);
+// ---------- chunks ----------
+function chunkKeysAround(x, z, r) { const C0 = MAN.chunk_size, i0 = Math.floor(x / C0), j0 = Math.floor(z / C0), out = []; for (let i = i0 - r; i <= i0 + r; i++) for (let j = j0 - r; j <= j0 + r; j++) if (MAN.chunks[i + ',' + j]) out.push(i + ',' + j); return out; }
+async function loadChunk(key) {
+  if (S.chunks.has(key)) return; S.chunks.set(key, { loading: true });
+  const [i, j] = key.split(',').map(Number); const d = await fetch('geodata/chunks/c_' + i + '_' + j + '.json').then(r => r.json());
+  const ch = { key, data: d, objs: [], pick: [] };
+  const add = (layer, obj, pickInfo) => { groups[layer].add(obj); ch.objs.push([layer, obj]); if (pickInfo) { obj.userData.ranges = pickInfo; ch.pick.push(obj); } };
+  // buildings: full extrusions near, boxes far (LOD)
+  const bp = mergePick(d.buildings.map(b => ({ g: extrude(b, S.missing && b.h_src !== 'osm:height' ? 0xff7a1a : bldColor(b)), feat: ['building', b] })));
+  if (bp) { const near = new THREE.Mesh(bp.g, MAT.bld); near.userData.lod = 'near'; add('buildings', near, bp.ranges); }
+  if (d.buildings.length) {                           // far LOD: one instanced box per building
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: 0x8f8b84 }), d.buildings.length), m4 = new THREE.Matrix4();
+    d.buildings.forEach((b, k) => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of b.pts) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); }
+      m4.compose(new THREE.Vector3((x0 + x1) / 2, b.h / 2, (z0 + z1) / 2), new THREE.Quaternion(), new THREE.Vector3(Math.max(0.5, x1 - x0) * 0.9, b.h, Math.max(0.5, z1 - z0) * 0.9)); im.setMatrixAt(k, m4); });
+    im.userData.lod = 'far'; im.visible = false; add('buildings', im);
+  }
+  const rp = mergePick(d.roads.map(r => ({ g: ribbon(r.pts, r.width, (r.deck || 0) + 0.02 + (r.layer > 0 ? 0 : 0), S.missing && r.width_src !== 'osm' ? (r.lanes_src === 'osm' ? 0x8a7a2a : 0xb0602a) : roadColor(r)), feat: ['road', r] })));
+  if (rp) add('roads', new THREE.Mesh(rp.g, MAT.road), rp.ranges);
+  const pp = mergePick(d.paths.map(p => ({ g: ribbon(p.pts, p.width || 2, (p.deck || 0) + 0.06), feat: ['path', p] })));
+  if (pp) add('paths', new THREE.Mesh(pp.g, MAT.path), pp.ranges);
+  // piers under elevated roads (approximate deck height is flagged in the data)
+  const piers = []; for (const r of d.roads) if ((r.deck || 0) > 0.5) { for (let k = 0; k < r.pts.length; k += Math.max(1, Math.floor(r.pts.length / 3))) { const g = new THREE.CylinderGeometry(0.6, 0.6, r.deck, 6); g.translate(r.pts[k][0], r.deck / 2, r.pts[k][1]); piers.push(g); } }
+  const pm = merge(piers); if (pm) add('piers', new THREE.Mesh(pm, MAT.pier));
+  const wp = []; for (const w of d.water) { if (w.closed) wp.push({ g: flatPoly(w.pts, 0.01), feat: ['water', w] }); else if (w.kind === 'coastline') { const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(w.pts.map(p => new THREE.Vector3(p[0], 0.3, p[1]))), MAT.coast); add('water', ln); } else wp.push({ g: ribbon(w.pts, w.width || (w.kind === 'river' ? 40 : 6), 0.01, 0x1f4d78), feat: ['water', w] }); }
+  const wm = mergePick(wp); if (wm) add('water', new THREE.Mesh(wm.g, MAT.water), wm.ranges);
+  const pk = mergePick(d.parks.map(p => ({ g: flatPoly(p.pts, 0.015), feat: ['park', p] }))); if (pk) add('parks', new THREE.Mesh(pk.g, MAT.park), pk.ranges);
+  const lu = mergePick(d.landuse.map(p => ({ g: flatPoly(p.pts, 0.005), feat: ['landuse', p] }))); if (lu) add('landuse', new THREE.Mesh(lu.g, MAT.land), lu.ranges);
+  const tr = mergePick(d.transit.map(t => ({ g: ribbon(t.pts, t.kind === 'platform' ? 4 : 2.2, (t.deck || 0) + 0.2, 0xd8722a), feat: ['transit', t] }))); if (tr) add('transit', new THREE.Mesh(tr.g, MAT.road), tr.ranges);
+  if (d.controls.length) {                             // instanced markers: signals, stops, crossings, bus stops
+    const kinds = { traffic_signals: 0xff3b3b, stop: 0xff9a3c, crossing: 0xeeeeee, bus_stop: 0x3a8bff, give_way: 0xffd23c };
+    for (const [kind, col] of Object.entries(kinds)) {
+      const L = d.controls.filter(c => c.kind === kind); if (!L.length) continue;
+      const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(kind === 'crossing' ? 0.35 : 0.5, kind === 'crossing' ? 0.35 : 0.5, kind === 'traffic_signals' ? 5 : 2.4, 6), new THREE.MeshBasicMaterial({ color: col }), L.length), m4 = new THREE.Matrix4();
+      L.forEach((c, k) => { m4.makeTranslation(c.x, kind === 'traffic_signals' ? 2.5 : 1.2, c.z); im.setMatrixAt(k, m4); }); add('controls', im);
+    }
+  }
+  S.chunks.set(key, ch); updateLOD();
+}
+function unloadChunk(key) { const ch = S.chunks.get(key); if (!ch || ch.loading) return; for (const [l, o] of ch.objs) { groups[l].remove(o); o.geometry && o.geometry.dispose(); } S.chunks.delete(key); }
+async function refreshChunks() {
+  const want = S.mode === 'block' ? blockChunks() : chunkKeysAround(controls.target.x, controls.target.z, S.radius);
+  for (const k of [...S.chunks.keys()]) if (!want.includes(k)) unloadChunk(k);
+  say('Loading ' + want.length + ' chunk(s)…'); await Promise.all(want.map(loadChunk)); say(''); syncMapOverlay();
+}
+function blockChunks() { const C0 = MAN.chunk_size, xs = BLOCK.map(p => p[0]), zs = BLOCK.map(p => p[1]), r = S.radius; const out = new Set();
+  for (let i = Math.floor(Math.min(...xs) / C0) - r; i <= Math.floor(Math.max(...xs) / C0) + r; i++) for (let j = Math.floor(Math.min(...zs) / C0) - r; j <= Math.floor(Math.max(...zs) / C0) + r; j++) if (MAN.chunks[i + ',' + j]) out.add(i + ',' + j); return [...out]; }
+function updateLOD() { for (const ch of S.chunks.values()) { if (!ch.objs) continue; const [i, j] = ch.key.split(',').map(Number), cx = (i + 0.5) * MAN.chunk_size, cz = (j + 0.5) * MAN.chunk_size, d = Math.hypot(camera.position.x - cx, camera.position.z - cz) + camera.position.y * 0.3;
+  for (const [l, o] of ch.objs) if (o.userData.lod) o.visible = (o.userData.lod === 'near') === (d < 700); } }
+// ---------- block outline ----------
+let blockLine;
+function drawBlock() { const pts = BLOCK.map(p => new THREE.Vector3(p[0], 0.4, p[1])); blockLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xe8b04a })); scene.add(blockLine); }
+// ---------- GPS inspector + picking ----------
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+function pickAt(ev) {
+  const r = renderer.domElement.getBoundingClientRect(); mouse.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera);
+  const objs = []; for (const ch of S.chunks.values()) if (ch.pick) for (const o of ch.pick) if (o.parent && o.parent.visible && o.visible) objs.push(o);
+  const hit = ray.intersectObjects(objs, false)[0]; const gh = hit || ray.intersectObject(ground)[0]; if (!gh) return null;
+  let feat = null; if (hit) { const t = hit.faceIndex; for (const [a, b, f] of hit.object.userData.ranges) if (t >= a && t < b) { feat = f; break; } }
+  return { p: gh.point, feat };
+}
+const fmt = (v, n = 7) => (+v).toFixed(n);
+renderer.domElement.addEventListener('mousemove', ev => { const h = pickAt(ev); if (!h) return; const [lon, lat] = toGPS(h.p.x, h.p.z);
+  $('#inspect').textContent = `x ${h.p.x.toFixed(2)} m   z ${h.p.z.toFixed(2)} m   y ${h.p.y.toFixed(2)} m\nlat ${fmt(lat)}  lon ${fmt(lon)}` + (h.feat ? '\n' + describe(h.feat) : ''); });
+function describe([kind, f]) {
+  const L = [kind.toUpperCase() + '  ' + f.id + (f.name ? '  "' + f.name + '"' : '')];
+  if (kind === 'building') L.push('height ' + f.h + ' m  [' + f.h_src + ']' + (f.h_src !== 'osm:height' ? '  ⚠ approximated' : ''), 'type ' + (f.kind || '?'));
+  if (kind === 'road') L.push(f.highway + '  lanes ' + f.lanes + ' [' + f.lanes_src + ']', 'width ' + f.width + ' m [' + f.width_src + ']' + (f.width_src !== 'osm' ? '  ⚠ approximated' : ''), 'oneway ' + f.oneway + '  layer ' + f.layer + '  deck ' + f.deck + ' m [' + f.deck_src + ']', 'maxspeed ' + (f.maxspeed || '⚠ missing'));
+  if (kind === 'path') L.push(f.highway + (f.footway ? ' (' + f.footway + ')' : '') + '  width ' + f.width + ' m [' + f.width_src + ']');
+  if (kind === 'transit') L.push(f.kind + '  layer ' + f.layer);
+  L.push('osm: https://www.openstreetmap.org/' + ({ w: 'way', r: 'relation', n: 'node' }[f.id[0]]) + '/' + f.id.slice(1).split('.')[0]);
+  return L.join('\n');
+}
+renderer.domElement.addEventListener('click', ev => { if (!S.measuring) { const h = pickAt(ev); if (h && h.feat) console.log(h.feat[1]); return; } measureClick(ev); });
+// ---------- distance tool (planar vs geodesic, Vincenty on WGS84) ----------
+function vincenty(lat1, lon1, lat2, lon2) {
+  const a = 6378137, f = 1 / 298.257223563, b = a * (1 - f), rad = Math.PI / 180, L = (lon2 - lon1) * rad, U1 = Math.atan((1 - f) * Math.tan(lat1 * rad)), U2 = Math.atan((1 - f) * Math.tan(lat2 * rad));
+  const sU1 = Math.sin(U1), cU1 = Math.cos(U1), sU2 = Math.sin(U2), cU2 = Math.cos(U2); let l = L, lP, it = 0, sS, cS, sig, sA, c2A, c2SM;
+  do { const sl = Math.sin(l), cl = Math.cos(l); sS = Math.sqrt((cU2 * sl) ** 2 + (cU1 * sU2 - sU1 * cU2 * cl) ** 2); if (sS === 0) return 0; cS = sU1 * sU2 + cU1 * cU2 * cl; sig = Math.atan2(sS, cS);
+    sA = cU1 * cU2 * sl / sS; c2A = 1 - sA * sA; c2SM = c2A ? cS - 2 * sU1 * sU2 / c2A : 0; const Cc = f / 16 * c2A * (4 + f * (4 - 3 * c2A)); lP = l; l = L + (1 - Cc) * f * sA * (sig + Cc * sS * (c2SM + Cc * cS * (-1 + 2 * c2SM * c2SM))); } while (Math.abs(l - lP) > 1e-12 && ++it < 200);
+  const u2 = c2A * (a * a - b * b) / (b * b), A = 1 + u2 / 16384 * (4096 + u2 * (-768 + u2 * (320 - 175 * u2))), B = u2 / 1024 * (256 + u2 * (-128 + u2 * (74 - 47 * u2)));
+  const dS = B * sS * (c2SM + B / 4 * (cS * (-1 + 2 * c2SM * c2SM) - B / 6 * c2SM * (-3 + 4 * sS * sS) * (-3 + 4 * c2SM * c2SM))); return b * A * (sig - dS);
+}
+let mLine;
+function measureClick(ev) {
+  const h = pickAt(ev); if (!h) return; S.mpts = S.mpts || []; S.mpts.push(h.p.clone()); if (S.mpts.length > 2) S.mpts = [h.p.clone()];
+  if (mLine) scene.remove(mLine); mLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(S.mpts.map(p => p.clone().setY(p.y + 0.6))), new THREE.LineBasicMaterial({ color: 0x5fd38d })); scene.add(mLine);
+  if (S.mpts.length === 2) { const [a, b] = S.mpts, pl = Math.hypot(b.x - a.x, b.z - a.z), A = toGPS(a.x, a.z), B = toGPS(b.x, b.z), geo = vincenty(A[1], A[0], B[1], B[0]);
+    $('#measure').innerHTML = `<b>planar</b><span>${pl.toFixed(3)} m</span><b>geodesic</b><span>${geo.toFixed(3)} m</span><b>difference</b><span>${((pl - geo) * 1000).toFixed(1)} mm (${((pl - geo) / geo * 1e6).toFixed(1)} ppm)</span><b>A</b><span>${fmt(A[1], 6)}, ${fmt(A[0], 6)}</span><b>B</b><span>${fmt(B[1], 6)}, ${fmt(B[0], 6)}</span>`; }
+  else $('#measure').innerHTML = '<b>A</b><span>set — click point B</span>';
+}
+// ---------- connectivity test (directed network from OSM shared nodes) ----------
+async function runNet() {
+  say('Loading road network…'); const N = S.netData || (S.netData = await fetch('geodata/network.json').then(r => r.json())); say('');
+  const keys = [...S.chunks.keys()].map(k => k.split(',').map(Number)), C0 = MAN.chunk_size;
+  const inside = id => { const n = N.nodes[id]; return n && keys.some(([i, j]) => n[0] >= i * C0 && n[0] < (i + 1) * C0 && n[1] >= j * C0 && n[1] < (j + 1) * C0); };
+  const adj = new Map(), radj = new Map(), und = new Map(); let edges = 0, cross = 0;
+  for (const [u, v, len, layer] of N.edges) { if (!inside(u) || !inside(v)) { if (inside(u) || inside(v)) cross++; continue; } edges++;
+    (adj.get(u) || adj.set(u, []).get(u)).push(v); (radj.get(v) || radj.set(v, []).get(v)).push(u); (und.get(u) || und.set(u, new Set()).get(u)).add(v); (und.get(v) || und.set(v, new Set()).get(v)).add(u); }
+  const seen = new Set(), comps = []; for (const s of und.keys()) { if (seen.has(s)) continue; const st = [s], c = []; seen.add(s); while (st.length) { const x = st.pop(); c.push(x); for (const y of und.get(x)) if (!seen.has(y)) { seen.add(y); st.push(y); } } comps.push(c); }
+  comps.sort((a, b) => b.length - a.length);
+  const big = comps[0] || [], start = big[0], reach = new Set([start]), st = [start]; while (st.length) { const x = st.pop(); for (const y of adj.get(x) || []) if (!reach.has(y)) { reach.add(y); st.push(y); } }
+  const back = new Set([start]), st2 = [start]; while (st2.length) { const x = st2.pop(); for (const y of radj.get(x) || []) if (!back.has(y)) { back.add(y); st2.push(y); } }
+  const strong = [...reach].filter(x => back.has(x)).length, dead = [...und.entries()].filter(([k, s]) => s.size === 1).map(([k]) => k);
+  if (S.netViz) scene.remove(S.netViz); const g = new THREE.Group(), red = new THREE.MeshBasicMaterial({ color: 0xff4d5a }), sg = new THREE.SphereGeometry(1.2, 8, 6);
+  for (const k of dead) { const n = N.nodes[k], m = new THREE.Mesh(sg, red); m.position.set(n[0], 1.5, n[1]); g.add(m); } scene.add(g); S.netViz = g;
+  $('#net').innerHTML = `<b>nodes</b><span>${und.size}</span><b>edges</b><span>${edges} (+${cross} leaving the area)</span><b>components</b><span class="${comps.length > 1 ? 'warn' : 'ok'}">${comps.length}</span><b>largest</b><span>${(100 * big.length / Math.max(1, und.size)).toFixed(1)} %</span><b>strongly conn.</b><span>${(100 * strong / Math.max(1, big.length)).toFixed(1)} % of largest</span><b>dead ends</b><span>${dead.length} (red; many are edge-of-area cuts or real cul-de-sacs)</span>`;
+}
+// ---------- comparison map (Leaflet: OSM tiles or USGS public-domain imagery) ----------
+let LMAP = null, overlay = null, camMarker = null;
+function openMap() {
+  document.body.classList.toggle('cmp'); $('#bCmp').classList.toggle('on', document.body.classList.contains('cmp')); setTimeout(resize, 220);
+  if (LMAP || !document.body.classList.contains('cmp')) return;
+  LMAP = L.map('map', { zoomControl: true }).setView([MAN.anchor.lat, MAN.anchor.lon], 18); window.LMAP = LMAP;
+  const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' });
+  const usgs = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, maxNativeZoom: 16, attribution: 'USGS The National Map' });
+  usgs.addTo(LMAP); L.control.layers({ 'USGS imagery (public domain)': usgs, 'OpenStreetMap': osm }).addTo(LMAP);
+  LMAP.on('click', e => { const [x, z] = toLocal(e.latlng.lng, e.latlng.lat); const d = new THREE.Vector3(x, 0, z).sub(controls.target); controls.target.add(d); camera.position.add(d); controls.update(); if (S.mode === 'stream') refreshChunks(); });
+  syncMapOverlay();
+}
+function syncMapOverlay() {
+  if (!LMAP) return; if (overlay) LMAP.removeLayer(overlay);
+  // geometry is re-projected from game metres back to WGS84 here, so this overlay tests the whole projection chain
+  const feats = []; const ll = p => { const [lon, lat] = toGPS(p[0], p[1]); return [lon, lat]; };
+  for (const ch of S.chunks.values()) { if (!ch.data) continue;
+    for (const b of ch.data.buildings) feats.push({ type: 'Feature', properties: { k: 'b', src: b.h_src }, geometry: { type: 'Polygon', coordinates: [b.pts.concat([b.pts[0]]).map(ll)] } });
+    for (const r of ch.data.roads) feats.push({ type: 'Feature', properties: { k: 'r' }, geometry: { type: 'LineString', coordinates: r.pts.map(ll) } }); }
+  feats.push({ type: 'Feature', properties: { k: 'block' }, geometry: { type: 'Polygon', coordinates: [BLOCK.map(ll)] } });
+  overlay = L.geoJSON({ type: 'FeatureCollection', features: feats }, { style: f => f.properties.k === 'block' ? { color: '#e8b04a', weight: 3, fill: false } : f.properties.k === 'r' ? { color: '#5fc8ff', weight: 2, opacity: 0.9 } : { color: f.properties.src === 'osm:height' ? '#ffffff' : '#ff7a1a', weight: 1, fillOpacity: 0.12 } }).addTo(LMAP);
+}
+function syncMapCam() { if (!LMAP) return; const [lon, lat] = toGPS(controls.target.x, controls.target.z); if (!camMarker) camMarker = L.circleMarker([lat, lon], { radius: 6, color: '#5fd38d' }).addTo(LMAP); camMarker.setLatLng([lat, lon]); }
+// ---------- UI ----------
+$('#bBlock').onclick = () => { S.mode = 'block'; $('#bBlock').classList.add('on'); $('#bStream').classList.remove('on'); refreshChunks(); };
+$('#bStream').onclick = () => { S.mode = 'stream'; $('#bStream').classList.add('on'); $('#bBlock').classList.remove('on'); refreshChunks(); };
+$('#rad').oninput = e => { S.radius = +e.target.value; $('#radv').textContent = S.radius; refreshChunks(); };
+$('#missing').onchange = e => { S.missing = e.target.checked; const ks = [...S.chunks.keys()]; ks.forEach(unloadChunk); refreshChunks(); };
+$('#bCmp').onclick = openMap; $('#bNet').onclick = runNet; $('#bMeasure').onclick = () => { S.measuring = !S.measuring; S.mpts = []; $('#bMeasure').classList.toggle('on', S.measuring); renderer.domElement.style.cursor = S.measuring ? 'crosshair' : ''; };
+let lastStream = 0;
+controls.addEventListener('change', () => { updateLOD(); syncMapCam(); if (S.mode === 'stream' && performance.now() - lastStream > 600) { lastStream = performance.now(); refreshChunks(); } });
+(function loop() { requestAnimationFrame(loop); renderer.render(scene, camera); })();
+// ---------- boot ----------
+(async () => {
+  [MAN, REP, BREP] = await Promise.all(['manifest', 'report', 'block_report'].map(n => fetch('geodata/' + n + '.json').then(r => r.json())));
+  const BG = await fetch('geodata/block.geojson').then(r => r.json());
+  proj4.defs('LOCAL', MAN.crs); const P = proj4('EPSG:4326', 'LOCAL');
+  toGPS = (x, z) => P.inverse([x, -z]); toLocal = (lon, lat) => { const [e, n] = P.forward([lon, lat]); return [e, -n]; };
+  BLOCK = BG.features[0].geometry.coordinates[0].map(([lon, lat]) => toLocal(lon, lat));
+  // the browser's own projection (proj4js) vs the importer's (PROJ): compare on the block corners
+  const b0 = BG.features[0].geometry.coordinates[0][0], back = toGPS(...toLocal(b0[0], b0[1]));
+  const lr = BREP.long_range_scale_check, bl = BREP.block;
+  $('#acc').innerHTML = `<b>CRS</b><span>${MAN.crs.split(' ').slice(0, 3).join(' ')}…</span><b>anchor</b><span>${fmt(MAN.anchor.lat, 6)}, ${fmt(MAN.anchor.lon, 6)}</span>
+    <b>round trip</b><span>${BREP.projection_roundtrip_max_mm} mm (PROJ), ${(Math.hypot(back[0] - b0[0], back[1] - b0[1]) * 111e3 * 1000).toFixed(4)} mm (proj4js)</span>
+    <b>block area</b><span>${bl.area_planar_m2} m² planar / ${bl.area_geodesic_m2} m² geodesic</span><b>perimeter</b><span>${bl.perimeter_planar_m} m (err ${bl.perimeter_err_mm} mm)</span>
+    ${Object.entries(lr).map(([k, v]) => `<b>${k.split(' (')[0]}</b><span>${v.planar_m} m (${v.err_ppm} ppm)</span>`).join('')}
+    <b>net components</b><span>${REP.network.components} (largest ${REP.network.largest_component_pct}%)</span><b>same-layer crossings</b><span class="warn">${REP.network.same_layer_crossings_without_shared_node} flagged</span>`;
+  const m = REP.missing;
+  $('#miss').innerHTML = `<div class="warn">Road width: ${m.road_width_pct}% approximated (lanes × 3.3 m)</div><div class="warn">Lane count: ${m.road_lanes_pct}% approximated</div>
+    <div class="warn">Building height: ${m.building_height_pct}% default 6 m, ${m.building_height_from_levels_pct}% from levels</div><div class="warn">Bridge decks: ${m.elevated_deck_height}</div><div class="warn">Sea: ${m.sea_polygon}</div>
+    <div>Block: ${BREP.buildings_on_block} buildings · heights ${Object.entries(BREP.building_height_sources).map(([k, v]) => k + ' ' + v).join(', ')}</div>
+    <small>Not verified: ${BREP.not_verified.join(' · ')}</small>`;
+  drawBlock(); resize(); await refreshChunks(); say('');
+})().catch(e => { say('Error: ' + e.message); console.error(e); });
+</script>
+</body></html>

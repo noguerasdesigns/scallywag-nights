@@ -1,7 +1,7 @@
 # Real-world Miami map: audit, import pipeline and first validated block
 
-Status: **foundation only.** The OpenStreetMap import, cached dataset, chunked game data and one validated Little Havana
-block exist. The 3D real-map viewer (layers, chunk streaming, LOD, comparison mode) and the game integration are **not built yet**.
+Status: **foundation + developer viewer.** The OpenStreetMap import, cached dataset, chunked game data, one validated Little Havana
+block and the developer viewer `realmap.html` exist. Game integration is **not built yet**.
 The playable game is unchanged and still runs on the original stylised Brickell grid.
 
 ## 1. Audit of the existing coordinate system and map
@@ -85,7 +85,7 @@ The playable game is unchanged and still runs on the original stylised Brickell 
 
 ## 6. Migration plan (nothing replaced yet)
 
-1. **Real-map viewer** (next): `realmap.html` with layered rendering, 250 m chunk streaming, merged and instanced geometry, building LOD,
+1. **Real-map viewer** (done, `realmap.html`, open it at `/realmap.html` on the game server): `realmap.html` with layered rendering, 250 m chunk streaming, merged and instanced geometry, building LOD,
    culling, bridge decks at layer height, GPS inspector, distance tool, missing-data highlighting, connectivity test, and a comparison
    map (OSM tiles / USGS imagery) with the imported geometry overlaid.
 2. **Expand** past the block to Little Havana, Brickell, Downtown and Mercy Hospital, re-validating each.
@@ -94,3 +94,26 @@ The playable game is unchanged and still runs on the original stylised Brickell 
    OSM Metrorail/Metromover alignments, then Scallywag Towers placed on its real Brickell waterfront lot.
 
 Scripts: `tools/geo/osm_import.py` (import, chunking, network, report) and `tools/geo/validate_block.py` (block validation).
+
+## 7. Developer viewer (`realmap.html`)
+
+**Rendering**
+- Separate layers: buildings, roads, sidewalks/paths, water, parks, land use, transit, traffic controls, bridge piers. Each can be toggled.
+- 250 m chunk streaming. "Validated block" loads only the block area; "Stream around camera" loads and unloads chunks as you move.
+- Merged geometry per chunk and layer. Instanced markers for traffic controls. Building LOD (instanced boxes beyond about 700 m). Frustum culling.
+- Elevated roads and rails sit at their (flagged) deck height, with piers underneath. Different layers never share nodes.
+
+**Tools**
+- GPS inspector on hover: local x/z/y, lat/lon, and the feature's OSM id, tags and data sources, with approximations marked ⚠.
+- Distance tool: click two points to get the planar distance vs the Vincenty WGS84 geodesic distance.
+- "Highlight missing / approximated data": approximated building heights turn orange, approximated road widths ochre or orange.
+- Connectivity test: runs on the directed network for the loaded chunks. Shows components, strongly connected share and dead ends (red).
+- Comparison map: USGS public-domain imagery or OSM tiles, with the loaded geometry re-projected from game metres back to WGS84
+  and overlaid, so the whole projection chain is checked against the reference.
+
+**Checked in a headless browser (validated block, radius 1)**
+- proj4js round trip 0.0000 mm.
+- 900 network nodes, 4 components (largest 97.6%), 86.8% strongly connected, 73 dead ends (mostly cuts at the edge of the loaded area).
+- The GPS inspector returns the OSM building id and its height source.
+
+**Not checked:** the comparison map tiles were not tested here (the test machine can't reach tile servers). They should be checked in a normal browser.
