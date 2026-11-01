@@ -108,7 +108,12 @@ CC_GAME.toSkydeck = async function (r, quiet) {
   }
   const D = TOWER.deck, [X0, X1, Z0, Z1] = TOWER.pool, taken = (x, z) => enemies.some(o => o !== e && Math.abs(o.y - D) < 1 && Math.hypot(o.x - x, o.z - z) < 1.3);
   let x = 0, z = 0, yaw = 0;
-  for (let k = 0; k < 40; k++) { const side = k % 2; x = X0 + 1 + Math.random() * (X1 - X0 - 2); z = side ? Z1 + 1.6 + Math.random() * 1.2 : Z0 - 1.6 - Math.random() * 1.2; yaw = side ? Math.PI : 0; if (!taken(x, z)) break; }
+  const SP = TOWER.deckSpots && TOWER.deckSpots.length ? TOWER.deckSpots : null;
+  for (let k = 0; k < 60; k++) {
+    if (SP) { const q = SP[(Math.random() * SP.length) | 0]; x = q[0] + (Math.random() - 0.5) * 1.2; z = q[1] + (Math.random() - 0.5) * 1.2; yaw = Math.atan2((X0 + X1) / 2 - x, (Z0 + Z1) / 2 - z); }
+    else { const side = k % 2; x = X0 + 1 + Math.random() * (X1 - X0 - 2); z = side ? Z1 + 1.6 + Math.random() * 1.2 : Z0 - 1.6 - Math.random() * 1.2; yaw = side ? Math.PI : 0; }
+    if (!taken(x, z)) break;
+  }
   if (!e || enemies.indexOf(e) < 0) {
     e = castNpc(id, x, D, z, yaw, { special: 'poser' }); e.custom = true; e.guest = r.id; GUESTS.set(r.id, e);
   } else { e.x = x; e.z = z; e.y = D; e.home = [x, z]; e.homeY = D; e.faceYaw = yaw; e.yaw = yaw; }
@@ -334,5 +339,8 @@ s = s.replace('title="Character Creator (L)"', 'title="Character Creator (Z)"')
 if '<kbd>Z</kbd>' not in s:
     s = s.replace('<li><span class="k"><kbd>O</kbd></span>teleport to the Skydeck</li>', '<li><span class="k"><kbd>O</kbd></span>teleport to the Skydeck</li>\n      <li><span class="k"><kbd>Z</kbd></span>Character Creator: build and dress your characters</li>\n      <li><span class="k"><kbd>1</kbd><kbd>3</kbd></span>first person / third person</li>', 1)
 s = s.replace('<li><span class="k"><kbd>L</kbd></span>Character Creator: edit the cast, build your own</li>', '<li><span class="k"><kbd>Z</kbd></span>Character Creator: build and dress your characters</li>\n      <li><span class="k"><kbd>1</kbd><kbd>3</kbd></span>first person / third person</li>')
+import re as _re, json as _json
+_tj = open('/home/claude/cyber/out/tower.json').read()
+s = _re.sub(r'(<script type="application/json" id="tower-data">).*?(</script>)', lambda m: m.group(1) + _tj + m.group(2), s, count=1, flags=_re.S)
 open(S, 'w').write(s)
 print('patched', len(s))
