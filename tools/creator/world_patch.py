@@ -34,6 +34,33 @@ function buildAirLanes() {
 const _hurt0 = hurtEnemy;
 hurtEnemy = function (e, m, fx, fz) { if (PLAY_AS === 'spy' && e && e.gang && !e.police) { if (P.spyBlownGi !== e.gi) showBanner('Cover blown', (GANGS[e.gi] ? GANGS[e.gi].name : 'They') + ' know who you are'); P.spyBlownGi = e.gi; P.spyBlownT = 60; } return _hurt0(e, m, fx, fz); };
 setInterval(() => { if (P.spyBlownT > 0) { P.spyBlownT -= 1; if (P.spyBlownT <= 0) { P.spyBlownGi = null; showBanner('Burned Spy', 'Back under cover'); } } }, 1000);
+// bosses walk their turf with four bodyguards; they never fight: when trouble starts they run for cover in their HQ while the guards fight
+const BOSS = { guards: {}, hideT: {} };
+function bossThreat(L) {
+  if (P.state === 'ok' && Math.hypot(P.x - L.x, P.z - L.z) < 22 && (HUNTS.some(W => !W.over && W.a === L.gi) || (P.armed && P.aiming && WEAPON.target && (WEAPON.target === L || (BOSS.guards[L.gi] || []).includes(WEAPON.target))))) return P;
+  for (const e of enemies) if (e.fight && e.state !== 'ko' && e.gi !== L.gi && Math.hypot(e.x - L.x, e.z - L.z) < 26) return e;
+  return L.fight || L.hurt > 0 ? (L.target || P) : null;
+}
+setInterval(() => {
+  if (game.state !== 'playing') return;
+  GANGS.forEach((G, gi) => {
+    const L = LEADERS[gi]; if (!L || L.police) return;
+    let gs = (BOSS.guards[gi] || []).filter(e => e.state !== 'ko' && !e.jailed && enemies.includes(e) && e.gi === gi);
+    if (L.state === 'ko' || L.jailed) { gs.forEach(e => { e.guardOf = null; }); BOSS.guards[gi] = []; return; }
+    if (gs.length < 4) for (const e of enemies.filter(e => e.gi === gi && e !== L && !e.police && !e.special && !e.follow && !e.second && !e.guardOf && e.state !== 'ko' && !e.jailed && !e.atHQ).sort((a, b) => Math.hypot(a.x - L.x, a.z - L.z) - Math.hypot(b.x - L.x, b.z - L.z))) { if (gs.length >= 4) break; e.guardOf = L; e.role = 'hang'; if (!e.weapon) armNpc(e, G.style === 'shooter' || Math.random() < 0.6 ? 'pistol' : 'fists'); gs.push(e); }
+    BOSS.guards[gi] = gs;
+    const T = bossThreat(L);
+    if (T) {                                                                  // trouble: the boss runs for cover, the guards fight
+      if (L.fight) { const W = L.fight; L.fight = null; L.target = null; if (W.fighters) W.fighters = W.fighters.filter(f => f !== L); }
+      if (!L.atHQ && hqDoor(gi)) { goInsideHQ(L); showBanner(G.name, 'The boss ran for cover'); }
+      BOSS.hideT[gi] = 30;
+      if (T === P) startHunt(gi, gs); else if (T.fight) for (const e of gs) if (!e.fight) { e.fight = T.fight; e.target = T; T.fight.fighters.push(e); }
+    } else if (L.atHQ && (BOSS.hideT[gi] = (BOSS.hideT[gi] || 0) - 0.5) <= 0) leaveHQ(L);
+    // guard formation: a diamond around the boss, facing out
+    const yw = L.yaw || 0;
+    gs.forEach((e, i) => { if (e.fight) return; const a = yw + Math.PI / 4 + i * Math.PI / 2, r = 2.3; e.home = L.atHQ && L.inDoor ? [L.inDoor.x + L.inDoor.nx * 3 + Math.sin(a) * r, L.inDoor.z + L.inDoor.nz * 3 + Math.cos(a) * r] : [L.x + Math.sin(a) * r, L.z + Math.cos(a) * r]; });
+  });
+}, 500);
 // ==== WORLD RULES END ====
 """
 R = [
@@ -46,6 +73,9 @@ R = [
      "  if (t.hp <= 0) { if (from && from !== t) { const loot = Math.round(t.cash || 0); t.cash = 0; from.cash = (from.cash || 0) + 5 + loot; cashPop(from); if (loot >= 40 && from !== P && from.gang && t.gang && typeof GANGS !== 'undefined' && GANGS[from.gi] && GANGS[t.gi]) showBanner(GANGS[from.gi].name, 'took $' + loot + ' off a ' + GANGS[t.gi].name + ' member'); }"),
     ("    P.trespassT = (P.trespassT || 0) + 0.25; P.safeT = 0;\n    if (P.trespassT > 2.5) {",
      "    P.trespassT = (P.trespassT || 0) + 0.25; P.safeT = 0;\n    if (P.trespassT > 2.5 && !(PLAY_AS === 'spy' && P.spyBlownGi !== own)) {"),
+    # the boss walks his turf (only the second in command stays in the HQ); quieter leadership news
+    ("const top = e === LEADERS[gi] || e === sec; if (top && !e.atHQ && !e.fight", "const top = e === LEADERS[gi] || e === sec; if (top && e !== LEADERS[gi] && !e.atHQ && !e.fight"),
+    ("else if (!top && e.atHQ) leaveHQ(e); }", "else if (!top && e.atHQ) leaveHQ(e); if (e === LEADERS[gi] && e.role !== 'patrol' && !e.atHQ && !e.fight) { e.role = 'patrol'; e.wp = e.wp || 0; } }"),
 ]
 for f in FILES:
     s = open(f).read()
