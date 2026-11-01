@@ -342,5 +342,10 @@ s = s.replace('<li><span class="k"><kbd>L</kbd></span>Character Creator: edit th
 import re as _re, json as _json
 _tj = open('/home/claude/cyber/out/tower.json').read()
 s = _re.sub(r'(<script type="application/json" id="tower-data">).*?(</script>)', lambda m: m.group(1) + _tj + m.group(2), s, count=1, flags=_re.S)
+# Brickell streets: palms/planters footprints (built by cyber/build_street_bk.py)
+import os as _os
+if _os.path.exists('/home/claude/cyber/outbk/street.json'):
+    _sj = open('/home/claude/cyber/outbk/street.json').read()
+    s = _re.sub(r'(<script type="application/json" id="street-data">).*?(</script>)', lambda m: m.group(1) + _sj + m.group(2), s, count=1, flags=_re.S)
 open(S, 'w').write(s)
 print('patched', len(s))
