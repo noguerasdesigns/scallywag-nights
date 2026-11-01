@@ -144,6 +144,39 @@ function updateNinjas(dt) {
   }
   for (let i = NJ.smoke.length - 1; i >= 0; i--) { const s = NJ.smoke[i]; s.t += dt; s.m.scale.setScalar(1 + s.t * 2.2); s.m.material.opacity = Math.max(0, 0.85 - s.t * 0.28); if (s.t > 3) { scene.remove(s.m); NJ.smoke.splice(i, 1); } }
 }
+// Battlefront-style firefights: NPC shots are glowing blaster bolts that fly visibly, light up what they pass and spark on impact
+const BOLTS = { pool: [], lights: [], geo: null };
+(function initBolts() {
+  BOLTS.geo = new THREE.CylinderGeometry(0.045, 0.045, 1.0, 6, 1, true); BOLTS.geo.rotateX(Math.PI / 2);
+  const glowGeo = new THREE.CylinderGeometry(0.13, 0.13, 1.0, 8, 1, true); glowGeo.rotateX(Math.PI / 2);
+  for (let i = 0; i < 70; i++) {
+    const core = new THREE.Mesh(BOLTS.geo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
+    const glow = new THREE.Mesh(glowGeo, new THREE.MeshBasicMaterial({ color: 0xff3333, transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
+    core.add(glow); core.visible = false; core.frustumCulled = false; scene.add(core);
+    BOLTS.pool.push({ m: core, glow, a: new V3(), b: new V3(), dir: new V3(), len: 0, d: 0, live: false });
+  }
+  for (let i = 0; i < 4; i++) { const L = new THREE.PointLight(0xff4040, 0, 9, 2); scene.add(L); BOLTS.lights.push({ L, t: 0 }); }
+})();
+function boltFx(a, b, col) {
+  const B = BOLTS.pool.find(q => !q.live) || BOLTS.pool[0];
+  B.a.copy(a); B.b.copy(b); B.dir.copy(b).sub(a); B.len = B.dir.length(); if (B.len < 0.5) return; B.dir.multiplyScalar(1 / B.len); B.d = 0; B.live = true;
+  const c = new THREE.Color(col || 0xff3333); B.glow.material.color.copy(c); B.m.material.color.copy(c).lerp(new THREE.Color(0xffffff), 0.65);
+  B.m.scale.set(1, 1, 2.4); B.m.visible = true; B.m.position.copy(a); B.m.lookAt(b); B.col = c.getHex();
+  flashAt(a, B.col, 0.05, 1.6);
+}
+function flashAt(p, col, t, inten) {
+  if (Math.hypot(p.x - camera.position.x, p.z - camera.position.z) > 60) return;
+  const L = BOLTS.lights.reduce((m, q) => q.t < m.t ? q : m, BOLTS.lights[0]); L.L.color.setHex(col); L.L.position.copy(p); L.L.intensity = inten; L.t = t;
+}
+function updateBolts(dt) {
+  for (const B of BOLTS.pool) {
+    if (!B.live) continue;
+    B.d += dt * 95;
+    if (B.d >= B.len) { B.live = false; B.m.visible = false; burst(B.b.x, B.b.y, B.b.z, -B.dir.x, -B.dir.z, B.col, 7); flashAt(B.b, B.col, 0.08, 2.4); continue; }
+    B.m.position.copy(B.a).addScaledVector(B.dir, B.d);
+  }
+  for (const q of BOLTS.lights) { if (q.t > 0) { q.t -= dt; if (q.t <= 0) q.L.intensity = 0; } }
+}
 // ==== WORLD RULES END ====
 """
 R = [
@@ -161,6 +194,8 @@ R = [
     ("else if (!top && e.atHQ) leaveHQ(e); }", "else if (!top && e.atHQ) leaveHQ(e); if (e === LEADERS[gi] && e.role !== 'patrol' && !e.atHQ && !e.fight) { e.role = 'patrol'; e.wp = e.wp || 0; } }"),
     ("updateTransit(dt); updatePickupsArsenal(dt, now);", "updateTransit(dt); updatePickupsArsenal(dt, now); updateNinjas(dt);"),
     ("const d = Math.hypot(e.x - viewer.x, e.z - viewer.z), vis = d < 80 && !(e.indoorT > 0);", "const d = Math.hypot(e.x - viewer.x, e.z - viewer.z), vis = d < 80 && !(e.indoorT > 0) && !e.hidden;"),
+    ("  tracer(_ma, end, col); burst(_ma.x, _ma.y, _ma.z, Math.sin(e.yaw), Math.cos(e.yaw), col, 3);", "  boltFx(_ma, end, col); burst(_ma.x, _ma.y, _ma.z, Math.sin(e.yaw), Math.cos(e.yaw), col, 3);"),
+    ("updatePickupsArsenal(dt, now); updateNinjas(dt);", "updatePickupsArsenal(dt, now); updateNinjas(dt); updateBolts(dt);"),
 ]
 for f in FILES:
     s = open(f).read()

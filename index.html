@@ -4448,7 +4448,7 @@ function npcFire(e, t) {
   if (ST && ST.pellets) for (let k = 1; k < ST.pellets; k++) { _md.copy(_mb).sub(_ma).normalize(); _md.x += (Math.random() - 0.5) * 0.2; _md.y += (Math.random() - 0.5) * 0.1; _md.z += (Math.random() - 0.5) * 0.2; tracer(_ma, strayRound(_ma, _md.normalize()), col); }
   if (Math.random() < p && losClear(e.x, e.z, t.x, t.z)) { damageChar(t, ST ? ST.dmg : (e.police ? 14 : 18), (t.x - e.x) / (d || 1), (t.z - e.z) / (d || 1), 'gun', e); end = _mb.clone(); }
   else { _md.copy(_mb).sub(_ma).normalize(); _md.x += (Math.random() - 0.5) * 0.12; _md.y += (Math.random() - 0.45) * 0.08; _md.z += (Math.random() - 0.5) * 0.12; _md.normalize(); end = strayRound(_ma, _md); }
-  tracer(_ma, end, col); burst(_ma.x, _ma.y, _ma.z, Math.sin(e.yaw), Math.cos(e.yaw), col, 3);
+  boltFx(_ma, end, col); burst(_ma.x, _ma.y, _ma.z, Math.sin(e.yaw), Math.cos(e.yaw), col, 3);
   if (ST && ST.boom && Math.random() < (ST.boom > 2 ? 0.8 : 0.3)) explode(new V3(end.x, Math.max(0.1, end.y - 1), end.z), ST.boom > 2 ? 1.1 : 0.55, e);
   const dp = Math.hypot(e.x - P.x, e.z - P.z); if (dp < 45 && Math.random() < 1 - dp / 45) SFX.shot();
   e.recoil = 1; e.fireCool = (ST ? ST.cool : (e.police ? 0.55 : 0.85)) + Math.random() * 0.6;
@@ -7284,7 +7284,7 @@ function frame(nowMs) {
   for (const e of enemies) { if (e.gang) { gangVisual(e, sdt, now, P); continue; } animateRig(e.rig, e, sdt, now); updateBar(e); }
   updatePickups(now, dt);
   updateSparks(sdt);
-  updateCity(now, dt); updateTransit(dt); updatePickupsArsenal(dt, now); updateNinjas(dt);
+  updateCity(now, dt); updateTransit(dt); updatePickupsArsenal(dt, now); updateNinjas(dt); updateBolts(dt);
   if (TR.ride) rideCamera(dt); else if (HELI.on) heliCamera(dt); else if (P.car) driveCamera(dt); else updateCamera(dt, now, s);
   updateViewmodel(dt); updateReticle();
   sun.position.set(P.x - 40, 70, P.z - 25); sun.target.position.set(P.x, 0, P.z);
@@ -7436,6 +7436,39 @@ function updateNinjas(dt) {
     if (s.t > 1.4 || inSolid(s.m.position.x, s.m.position.y, s.m.position.z)) { scene.remove(s.m); NJ.stars.splice(i, 1); }
   }
   for (let i = NJ.smoke.length - 1; i >= 0; i--) { const s = NJ.smoke[i]; s.t += dt; s.m.scale.setScalar(1 + s.t * 2.2); s.m.material.opacity = Math.max(0, 0.85 - s.t * 0.28); if (s.t > 3) { scene.remove(s.m); NJ.smoke.splice(i, 1); } }
+}
+// Battlefront-style firefights: NPC shots are glowing blaster bolts that fly visibly, light up what they pass and spark on impact
+const BOLTS = { pool: [], lights: [], geo: null };
+(function initBolts() {
+  BOLTS.geo = new THREE.CylinderGeometry(0.045, 0.045, 1.0, 6, 1, true); BOLTS.geo.rotateX(Math.PI / 2);
+  const glowGeo = new THREE.CylinderGeometry(0.13, 0.13, 1.0, 8, 1, true); glowGeo.rotateX(Math.PI / 2);
+  for (let i = 0; i < 70; i++) {
+    const core = new THREE.Mesh(BOLTS.geo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
+    const glow = new THREE.Mesh(glowGeo, new THREE.MeshBasicMaterial({ color: 0xff3333, transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
+    core.add(glow); core.visible = false; core.frustumCulled = false; scene.add(core);
+    BOLTS.pool.push({ m: core, glow, a: new V3(), b: new V3(), dir: new V3(), len: 0, d: 0, live: false });
+  }
+  for (let i = 0; i < 4; i++) { const L = new THREE.PointLight(0xff4040, 0, 9, 2); scene.add(L); BOLTS.lights.push({ L, t: 0 }); }
+})();
+function boltFx(a, b, col) {
+  const B = BOLTS.pool.find(q => !q.live) || BOLTS.pool[0];
+  B.a.copy(a); B.b.copy(b); B.dir.copy(b).sub(a); B.len = B.dir.length(); if (B.len < 0.5) return; B.dir.multiplyScalar(1 / B.len); B.d = 0; B.live = true;
+  const c = new THREE.Color(col || 0xff3333); B.glow.material.color.copy(c); B.m.material.color.copy(c).lerp(new THREE.Color(0xffffff), 0.65);
+  B.m.scale.set(1, 1, 2.4); B.m.visible = true; B.m.position.copy(a); B.m.lookAt(b); B.col = c.getHex();
+  flashAt(a, B.col, 0.05, 1.6);
+}
+function flashAt(p, col, t, inten) {
+  if (Math.hypot(p.x - camera.position.x, p.z - camera.position.z) > 60) return;
+  const L = BOLTS.lights.reduce((m, q) => q.t < m.t ? q : m, BOLTS.lights[0]); L.L.color.setHex(col); L.L.position.copy(p); L.L.intensity = inten; L.t = t;
+}
+function updateBolts(dt) {
+  for (const B of BOLTS.pool) {
+    if (!B.live) continue;
+    B.d += dt * 95;
+    if (B.d >= B.len) { B.live = false; B.m.visible = false; burst(B.b.x, B.b.y, B.b.z, -B.dir.x, -B.dir.z, B.col, 7); flashAt(B.b, B.col, 0.08, 2.4); continue; }
+    B.m.position.copy(B.a).addScaledVector(B.dir, B.d);
+  }
+  for (const q of BOLTS.lights) { if (q.t > 0) { q.t -= dt; if (q.t <= 0) q.L.intensity = 0; } }
 }
 // ==== WORLD RULES END ====
 // ==== TRANSIT BEGIN ====
