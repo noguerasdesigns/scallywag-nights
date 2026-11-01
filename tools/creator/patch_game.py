@@ -188,6 +188,67 @@ setTimeout(() => {                                   // groups you sent out are 
   let G = {}, M = {}; try { G = JSON.parse(localStorage.getItem('scally_cc_groups_v1') || '{}') || {}; M = JSON.parse(localStorage.getItem('scally_cc_chars_v1') || '{}') || {}; } catch (e) { }
   Object.values(G).filter(g => g.deployed).forEach((g, i) => setTimeout(() => CC.loadCatalog().then(() => CC_GAME.deployGroup(g, Object.values(M).filter(r => r.group === g.id).map(r => CC.ui.finalRecipe(r)))).catch(e => console.warn('[groups]', e)), 6000 + i * 3000));
 }, 3000);
+setTimeout(() => {                                   // the women you've made hang out on the Skydeck
+  let M = {}; try { M = JSON.parse(localStorage.getItem('scally_cc_chars_v1') || '{}') || {}; } catch (e) { }
+  const women = Object.values(M).filter(r => r.sex === 'f' && !r.group).slice(0, 16);
+  women.forEach((r, i) => setTimeout(() => CC.loadCatalog().then(() => CC_GAME.toSkydeck(r, true)).catch(() => { }), 8000 + i * 900));
+}, 2000);
+// ---------- your gang: pick one at the start; rivals only come for you on their own turf ----------
+P.gi = (() => { try { const v = localStorage.getItem('sn-gang'); return v === null ? null : +v; } catch (e) { return null; } })();
+function gangName(gi) { return gi === -1 ? 'Lone wolf' : GANGS[gi] ? GANGS[gi].name : '—'; }
+function updateGangBtn() { const b = document.getElementById('gangBtn'); if (b) { b.textContent = gangName(P.gi == null ? -1 : P.gi); b.style.color = P.gi >= 0 && GANGS[P.gi] ? '#' + GANGS[P.gi].color.toString(16).padStart(6, '0') : ''; } }
+const gangPick = (() => { const d = document.createElement('div'); d.id = 'gangPick'; d.hidden = true; document.body.appendChild(d); return d; })();
+{ const st = document.createElement('style'); st.textContent = `#gangPick{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(4,5,9,.82);backdrop-filter:blur(6px);font:500 14px Rajdhani,system-ui,sans-serif;color:#e8ebf2}
+#gangPick[hidden]{display:none}#gangPick .box{width:min(760px,94vw);max-height:90vh;overflow:auto;background:rgba(12,13,20,.96);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px}
+#gangPick h2{margin:0 0 4px;font:700 30px var(--display,'Barlow Condensed');letter-spacing:.05em;text-transform:uppercase}#gangPick p{margin:0 0 16px;color:#8b94a8}
+#gangPick .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}#gangPick button{appearance:none;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:inherit;border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit}
+#gangPick button:hover{background:rgba(255,255,255,.07)}#gangPick button b{display:block;font:700 19px var(--display,'Barlow Condensed');letter-spacing:.04em}#gangPick button small{color:#8b94a8}#gangPick .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}`; document.head.appendChild(st); }
+const TURF_DESC = ['West side', 'East side', 'North side', 'South side', 'Centre & waterfront'];
+function openGangPick(after) {
+  const list = GANGS.map((g, i) => g.retired ? '' : `<button data-gi="${i}"><b><span class="sw" style="background:#${g.color.toString(16).padStart(6, '0')}"></span>${esc(g.name)}</b><small>${g.custom ? 'Your crew' : TURF_DESC[i] || ''}${i === SCALLY ? ' · Skydeck access' : ''}</small></button>`).join('');
+  gangPick.innerHTML = `<div class="box"><h2>Choose your gang</h2><p>Your own turf is safe. Step onto a rival's turf and their crew comes for you. Only Scallywags get into the Skydeck.</p><div class="g">${list}<button data-gi="-1"><b>Lone wolf</b><small>No turf, no backup: every gang's turf is rival turf</small></button></div></div>`;
+  gangPick.hidden = false;
+  gangPick.querySelectorAll('[data-gi]').forEach(b => b.onclick = () => {
+    P.gi = +b.dataset.gi; try { localStorage.setItem('sn-gang', P.gi); } catch (e) { }
+    gangPick.hidden = true; updateGangBtn(); endHunts(); showBanner('You run with', gangName(P.gi)); if (after) after();
+  });
+}
+{ const pb = document.getElementById('playBtn'); if (pb) pb.addEventListener('click', e => { if (P.gi == null) setTimeout(() => openGangPick(), 50); }, true); }
+{ const b = document.getElementById('gangBtn'); if (b) b.addEventListener('click', () => openGangPick()); updateGangBtn(); }
+// hunts: a private war between a crew and you
+const HUNTS = [];
+function onSkydeck() { return TOWER && TOWER.bar && Math.abs(P.y - TOWER.deck) < 3 && Math.hypot(P.x - TOWER.bar[0], P.z - TOWER.bar[1]) < 60; }
+function startHunt(gi, hunters, why) {
+  let W = HUNTS.find(h => !h.over && h.a === gi); if (!W) { W = { a: gi, b: P.gi, pos: new V3(P.x, 0, P.z), t: 0, over: false, playerHunt: true, fighters: [P], spotted: true, copsIn: false, drone: null, calm: 0 }; HUNTS.push(W); showBanner(why || 'Rival turf', (GANGS[gi] ? GANGS[gi].name : 'They') + ' are coming for you'); }
+  for (const e of hunters) if (!e.fight && e.state !== 'ko' && !e.jailed && !(e.indoorT > 0)) { e.fight = W; e.target = P; W.fighters.push(e); if (e.weaponObj) e.weaponObj.visible = true; }
+  // your own crew nearby backs you up
+  if (P.gi >= 0) for (const e of enemies) if (e.gi === P.gi && !e.fight && !e.police && e.state !== 'ko' && !e.special && Math.hypot(e.x - P.x, e.z - P.z) < 16) { e.fight = W; e.target = null; W.fighters.push(e); }
+  return W;
+}
+function endHunts() { for (const W of HUNTS) W.over = true; HUNTS.length = 0; }
+setInterval(() => {
+  if (game.state !== 'playing' || P.gi == null) return;
+  for (const W of HUNTS) { W.pos.set(P.x, 0, P.z); if (P.state === 'ko') W.over = true; }
+  for (let i = HUNTS.length - 1; i >= 0; i--) if (HUNTS[i].over) HUNTS.splice(i, 1);
+  // the Skydeck: anyone who isn't a Scallywag gets mobbed
+  if (onSkydeck() && P.gi !== SCALLY) {
+    const crowd = enemies.filter(e => e.gi === SCALLY && !e.police && Math.abs(e.y - TOWER.deck) < 3 && Math.hypot(e.x - P.x, e.z - P.z) < 45 && !e.swimming);
+    crowd.forEach(e => { e.special = null; e.pose = null; e.mhPose = null; e.tanning = false; if (!e.weapon) armNpc(e, 'fists'); });
+    if (crowd.length) startHunt(SCALLY, crowd, 'Skydeck');
+    return;
+  }
+  const own = turfAt(P.x, P.z), rival = own >= 0 && own !== P.gi && !(GANGS[own] && GANGS[own].retired) && !P.inside && !P.jailT && !(P.flying && P.y > 6);
+  if (rival) {
+    P.trespassT = (P.trespassT || 0) + 0.25; P.safeT = 0;
+    if (P.trespassT > 2.5) {
+      const near = enemies.filter(e => e.gi === own && !e.police && !e.special && !e.fight && e.state !== 'ko' && Math.hypot(e.x - P.x, e.z - P.z) < 26 && losClear(e.x, e.z, P.x, P.z));
+      if (near.length) startHunt(own, near);
+    }
+  } else {
+    P.trespassT = 0; P.safeT = (P.safeT || 0) + 0.25;
+    if (P.safeT > 6) for (const W of HUNTS) if (!onSkydeck()) W.over = true;
+  }
+}, 250);
 // ---------- first / third person ----------
 function playerHeadBone() { return rig.glb && rig.glb.M && rig.glb.M.head ? rig.glb.M.head : (rig.bones && rig.bones.Head) || null; }
 function setViewMode(fp) {
@@ -237,6 +298,23 @@ if "special: 'poser'" not in s:
 s = s.replace("const parse = buf => new Promise((res, rej) => new THREE.GLTFLoader().parse(buf, '', g => { g.name = name; res(g); }, rej));",
   "const parse = buf => (window.MeshoptDecoder ? MeshoptDecoder.ready : Promise.resolve()).then(() => new Promise((res, rej) => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(MeshoptDecoder); L.parse(buf, '', g => { g.name = name; res(g); }, rej); }));")
 s = s.replace("const ST = e.ew ? EW_STATS[e.ew] : null, col = e.ew && EW_INFO[e.ew]", "const ST = e.ew && !e.spellCol ? EW_STATS[e.ew] : null, col = e.spellCol ? e.spellCol : e.ew && EW_INFO[e.ew]", 1)
+s = s.replace("function isHostile(e, t) {\n  if (!t || t === e", "function isHostile(e, t) {\n  if (t === P) return !!(e.fight && e.fight.playerHunt && e.gi !== P.gi && P.state === 'ok' && !e.fight.over);\n  if (!t || t === e", 1)
+s = s.replace("  if (!t || t === P || t.state === 'ko') return;                      // The Artist is never a target",
+  "  if (t === P) { if (from && from.fight && from.fight.playerHunt && from.gi !== P.gi) playerHit(dmg * (from.mean || 1) * (from.stats ? from.stats.str : 1), fx, fz, kind); return; }\n  if (!t || t.state === 'ko') return;", 1)
+if 'function playerHit(' not in s:
+    s = s.replace("function hurtPlayer(e, a) {", '''function playerHit(dmg, fx, fz, kind) {                     // hits from a crew that is hunting you (melee, bullets, spells)
+  if (P.state !== 'ok' || P.invuln > 0 || game.state !== 'playing') return;
+  const guarded = kind !== 'gun' && P.blocking && Math.abs(angDiff(Math.atan2(-fx, -fz), P.yaw)) < 1.3;
+  const d = guarded ? dmg * 0.2 * (P.guardMul || 1) : dmg * 0.55;
+  P.hp -= d; P.hurt = 0.35; P.flash = 0.12; P.invuln = kind === 'gun' ? 0.12 : 0.4; P.vx += fx * (kind === 'gun' ? 0.6 : 2); P.vz += fz * (kind === 'gun' ? 0.6 : 2);
+  (guarded ? SFX.block : SFX.hurt)(); burst(P.x, P.y + 1.3, P.z, fx, fz, guarded ? 0x6fd0ff : 0x8a0f18, 6); cam.shake = Math.max(cam.shake, 0.05);
+  if (P.hp <= 0) { P.hp = 0; P.state = 'ko'; P.koT = 0; P.atk = null; P.blocking = false; }
+}
+function hurtPlayer(e, a) {''', 1)
+if 'id="gangBtn"' not in s:
+    s = s.replace('<button type="button" class="btn ghost" id="viewBtn"', '<button type="button" class="btn ghost" id="gangBtn" aria-label="Your gang" title="Change your gang">Gang</button>\n      <button type="button" class="btn ghost" id="viewBtn"', 1)
+# Skydeck teleport: Scallywags only
+s = s.replace("function teleportSkydeck() {\n  if (!TOWER || P.jailT) return;", "function teleportSkydeck() {\n  if (!TOWER || P.jailT) return;\n  if (P.gi !== SCALLY) { showBanner('Skydeck', 'Scallywags only'); return; }", 1)
 if 'cam.fp' not in s.split('// ==== CC GLUE BEGIN')[0]:
     s = s.replace("  const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);\n  const shoulder", '''  const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
   if (cam.fp && !P.car) {                                 // first person: eyes at the head, the head itself folded away
