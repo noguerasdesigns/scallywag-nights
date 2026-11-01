@@ -61,6 +61,89 @@ setInterval(() => {
     gs.forEach((e, i) => { if (e.fight) return; const a = yw + Math.PI / 4 + i * Math.PI / 2, r = 2.3; e.home = L.atHQ && L.inDoor ? [L.inDoor.x + L.inDoor.nx * 3 + Math.sin(a) * r, L.inDoor.z + L.inDoor.nz * 3 + Math.cos(a) * r] : [L.x + Math.sin(a) * r, L.z + Math.cos(a) * r]; });
   });
 }, 500);
+// Black Dragon ninjas (any crew named Black Dragon, or a stealth-style crew): cross onto their turf and they ambush you.
+// They wait unseen on the rooftops, drop down or climb down the walls behind you, cut you with swords, throw
+// ninja stars, and when they've drawn blood (or get hurt) they throw a smoke grenade, climb the wall and vanish.
+const NJ = { cool: {}, stars: [], smoke: [], starGeo: null, starMat: null };
+function isNinjaGang(g) { return !!g && !g.retired && (/black\s*dragon/i.test(g.name || '') || g.style === 'stealth'); }
+function inZone(g, x, z) { const [x0, x1, z0, z1] = g.zone; return x0 > 1e5 ? true : x >= x0 && x <= x1 && z >= z0 && z <= z1; }
+function roofPerch(px, pz, behindYaw) {                                     // a rooftop edge (or wall top) near you, preferably behind you
+  let best = null, bs = -1e9;
+  for (const b of solids) {
+    if (b.h < 9 || b.h > 70 || b.y0 !== undefined) continue;
+    const cx = clamp(px, b.x0, b.x1), cz = clamp(pz, b.z0, b.z1), d = Math.hypot(cx - px, cz - pz);
+    if (d < 3 || d > 26) continue;
+    const behind = -Math.cos(Math.atan2(cx - px, cz - pz) - behindYaw), sc = behind * 6 - d * 0.3 + Math.random() * 4;
+    if (sc > bs) { bs = sc; best = { x: cx, z: cz, h: b.h, out: [Math.sign(px - cx) || 0, Math.sign(pz - cz) || 0] }; }
+  }
+  return best;
+}
+function ninjaAmbush(gi) {
+  const g = GANGS[gi]; NJ.cool[gi] = 25;
+  const crew = enemies.filter(e => e.gi === gi && !e.police && e.state !== 'ko' && !e.jailed && !e.ninja && !e.atHQ).slice(0, 4); if (!crew.length) return;
+  const camYaw = cam.fp ? cam.yaw + Math.PI : Math.atan2(P.x - camera.position.x, P.z - camera.position.z);
+  crew.forEach((e, i) => {
+    const R = roofPerch(P.x, P.z, camYaw + (i - 1.5) * 0.6); if (!R) return;
+    const mode = Math.random() < 0.5 ? 'drop' : 'climb';
+    e.ninja = { phase: 'perch', t: 0.6 + i * 0.5, mode, R, gx: R.x + R.out[0] * (mode === 'climb' ? 0.45 : 2.2), gz: R.z + R.out[1] * (mode === 'climb' ? 0.45 : 2.2), starT: 1.5 + Math.random() * 2, hitsP: 0 };
+    e.riotIdle = true; e.x = R.x - R.out[0] * 0.3; e.z = R.z - R.out[1] * 0.3; e.y = R.h; e.vx = e.vz = 0; e.rig.root.visible = false; e.hidden = true;
+    if (!e.weapon || e.weapon === 'fists') armNpc(e, 'knife');
+  });
+}
+function ninjaVanish(e) {
+  const N = e.ninja; if (!N || N.phase === 'vanish') return;
+  smokeGrenade(e.x, e.z); N.phase = 'vanish'; N.t = 1.1; e.riotIdle = true;
+  const R = roofPerch(e.x, e.z, Math.random() * 6.28); N.R = R || { x: e.x, z: e.z, h: e.y + 12, out: [0, 0] };
+  if (e.fight) { const W = e.fight; e.fight = null; e.target = null; if (W.fighters) W.fighters = W.fighters.filter(f => f !== e); }
+}
+function smokeGrenade(x, z) {
+  for (let k = 0; k < 10; k++) setTimeout(() => puff(new V3(x + (Math.random() - 0.5) * 3, 0.4 + Math.random(), z + (Math.random() - 0.5) * 3), true), k * 60);
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshLambertMaterial({ color: 0x8a8a86, transparent: true, opacity: 0.85, depthWrite: false }));
+  m.position.set(x, 1.2, z); scene.add(m); NJ.smoke.push({ m, t: 0 }); SFX.knife && SFX.knife();
+}
+function throwStar(e) {
+  if (!NJ.starGeo) {
+    const sh = new THREE.Shape(); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, r = i % 2 ? 0.05 : 0.17; i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(r, 0); }
+    NJ.starGeo = new THREE.ShapeGeometry(sh); NJ.starMat = new THREE.MeshStandardMaterial({ color: 0xb8bcc4, metalness: 0.9, roughness: 0.25, side: THREE.DoubleSide });
+  }
+  const m = new THREE.Mesh(NJ.starGeo, NJ.starMat); m.rotation.x = -Math.PI / 2; const o = new V3(e.x, e.y + 1.4, e.z), tgt = new V3(P.x, P.y + 1.2, P.z);
+  const v = tgt.sub(o).normalize().multiplyScalar(24); m.position.copy(o); scene.add(m); NJ.stars.push({ m, v, t: 0, from: e });
+}
+function updateNinjas(dt) {
+  if (game.state !== 'playing') return;
+  for (const k in NJ.cool) NJ.cool[k] -= dt;
+  // trespassing on a ninja crew's turf (they ignore the Burned Spy until he strikes)
+  if (P.state === 'ok' && !P.inside && !P.car && !(typeof TR !== 'undefined' && TR.ride))
+    GANGS.forEach((g, gi) => { if (gi !== P.gi && isNinjaGang(g) && inZone(g, P.x, P.z) && !(NJ.cool[gi] > 0) && !(PLAY_AS === 'spy' && P.spyBlownGi !== gi)) { NJ.trespass = (NJ.trespass || 0) + dt; if (NJ.trespass > 1.5) { NJ.trespass = 0; ninjaAmbush(gi); } } });
+  for (const e of enemies) {
+    const N = e.ninja; if (!N) continue;
+    if (e.state === 'ko') { e.ninja = null; e.riotIdle = false; continue; }
+    N.t -= dt;
+    if (N.phase === 'perch') { if (N.t <= 0) { N.phase = N.mode; N.t = N.mode === 'drop' ? 0.55 : 1.3; N.y0 = e.y; e.rig.root.visible = true; e.hidden = false; } }
+    else if (N.phase === 'drop' || N.phase === 'climb') {                     // hop off the roof edge, or slide down the wall face
+      const D = N.mode === 'drop' ? 0.55 : 1.3, k = 1 - Math.max(0, N.t) / D, e2 = N.mode === 'drop' ? k * k : k;
+      e.x = N.R.x + (N.gx - N.R.x) * Math.min(1, k * 1.4); e.z = N.R.z + (N.gz - N.R.z) * Math.min(1, k * 1.4); e.y = N.y0 * (1 - e2);
+      if (N.mode === 'drop') e.y += Math.sin(Math.min(1, k) * Math.PI) * 1.2;
+      e.yaw = Math.atan2(P.x - e.x, P.z - e.z);
+      if (N.t <= 0) { e.y = 0; N.phase = 'fight'; e.riotIdle = false; puff(new V3(e.x, 0.2, e.z), false); startHunt(e.gi, [e]); N.hp0 = e.hp; }
+    } else if (N.phase === 'fight') {
+      N.starT -= dt; const d = Math.hypot(P.x - e.x, P.z - e.z);
+      if (N.starT <= 0 && d > 4 && d < 20 && losClear(e.x, e.z, P.x, P.z)) { N.starT = 1.6 + Math.random() * 1.6; throwStar(e); }
+      if (P.hurt > 0.3 && d < 2.6) N.hitsP++;
+      if (N.hitsP > 1 || e.hp < (N.hp0 || e.maxHp) * 0.55) ninjaVanish(e);
+    } else if (N.phase === 'vanish') {                                       // climb the nearest wall into the smoke and gone
+      const k = 1 - Math.max(0, N.t) / 1.1; e.x += (N.R.x - e.x) * Math.min(1, dt * 6); e.z += (N.R.z - e.z) * Math.min(1, dt * 6); e.y = N.R.h * k;
+      if (N.t <= 0) { e.rig.root.visible = false; e.hidden = true; e.x = e.home[0]; e.z = e.home[1]; e.y = 0; N.phase = 'gone'; N.t = 10; }
+    } else if (N.phase === 'gone') { if (N.t <= 0) { e.ninja = null; e.riotIdle = false; e.hidden = false; } }
+  }
+  for (let i = NJ.stars.length - 1; i >= 0; i--) {
+    const s = NJ.stars[i]; s.t += dt; s.m.position.addScaledVector(s.v, dt); s.m.rotation.z += dt * 30;
+    const dx = P.x - s.m.position.x, dz = P.z - s.m.position.z, dy = P.y + 1.2 - s.m.position.y;
+    if (Math.hypot(dx, dz) < 0.7 && Math.abs(dy) < 1.2) { playerHit(16, s.v.x / 24, s.v.z / 24, 'star'); scene.remove(s.m); NJ.stars.splice(i, 1); continue; }
+    if (s.t > 1.4 || inSolid(s.m.position.x, s.m.position.y, s.m.position.z)) { scene.remove(s.m); NJ.stars.splice(i, 1); }
+  }
+  for (let i = NJ.smoke.length - 1; i >= 0; i--) { const s = NJ.smoke[i]; s.t += dt; s.m.scale.setScalar(1 + s.t * 2.2); s.m.material.opacity = Math.max(0, 0.85 - s.t * 0.28); if (s.t > 3) { scene.remove(s.m); NJ.smoke.splice(i, 1); } }
+}
 // ==== WORLD RULES END ====
 """
 R = [
@@ -76,6 +159,8 @@ R = [
     # the boss walks his turf (only the second in command stays in the HQ); quieter leadership news
     ("const top = e === LEADERS[gi] || e === sec; if (top && !e.atHQ && !e.fight", "const top = e === LEADERS[gi] || e === sec; if (top && e !== LEADERS[gi] && !e.atHQ && !e.fight"),
     ("else if (!top && e.atHQ) leaveHQ(e); }", "else if (!top && e.atHQ) leaveHQ(e); if (e === LEADERS[gi] && e.role !== 'patrol' && !e.atHQ && !e.fight) { e.role = 'patrol'; e.wp = e.wp || 0; } }"),
+    ("updateTransit(dt); updatePickupsArsenal(dt, now);", "updateTransit(dt); updatePickupsArsenal(dt, now); updateNinjas(dt);"),
+    ("const d = Math.hypot(e.x - viewer.x, e.z - viewer.z), vis = d < 80 && !(e.indoorT > 0);", "const d = Math.hypot(e.x - viewer.x, e.z - viewer.z), vis = d < 80 && !(e.indoorT > 0) && !e.hidden;"),
 ]
 for f in FILES:
     s = open(f).read()
