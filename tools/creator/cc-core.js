@@ -227,44 +227,6 @@
     }
   };
 
-  function addUniformTrim(root,recipe) {
-    if(recipe.outfitPreset!=='ss-black')return;
-    const bones={};root.traverse(o=>{if(o.isBone)bones[o.name.replace(/^mixamorig[:_]?/i,'').toLowerCase()]=o;});
-    const hips=bones.hips,chest=bones.spine2||bones.spine1,head=bones.head;if(!hips||!chest||!head)return;
-    root.updateMatrixWorld(true);
-    const hp=hips.getWorldPosition(new THREE.Vector3()),cp=chest.getWorldPosition(new THREE.Vector3()),hd=head.getWorldPosition(new THREE.Vector3());
-    const black=new THREE.MeshStandardMaterial({color:0x101114,roughness:.75}),leather=new THREE.MeshStandardMaterial({color:0x08090b,roughness:.32}),silver=new THREE.MeshStandardMaterial({color:0xaab0b8,metalness:.75,roughness:.35});
-    function piece(parent,geometry,material,position,rotation){const mesh=new THREE.Mesh(geometry,material);mesh.position.copy(position);if(rotation)mesh.rotation.set(...rotation);mesh.castShadow=true;root.add(mesh);root.updateMatrixWorld(true);parent.attach(mesh);mesh.userData.uniformTrim=true;return mesh;}
-    const front=hp.z+.18, top=cp.y+.045,bottom=hp.y+.04;
-    for(let i=0;i<6;i++)piece(chest,new THREE.SphereGeometry(.009,8,6),silver,new THREE.Vector3(hp.x,top-(top-bottom)*i/5,front));
-    piece(hips,new THREE.BoxGeometry(.41,.047,.025),leather,new THREE.Vector3(hp.x,hp.y+.025,front));
-    piece(hips,new THREE.BoxGeometry(.045,.035,.012),silver,new THREE.Vector3(hp.x,hp.y+.025,front+.02));
-    const band=piece(head,new THREE.CylinderGeometry(.12,.118,.04,24),leather,new THREE.Vector3(hd.x,hd.y+.12,hd.z));band.scale.z*=.9;
-    const crown=piece(head,new THREE.CylinderGeometry(.14,.12,.06,24),black,new THREE.Vector3(hd.x,hd.y+.17,hd.z));crown.scale.z*=.88;
-    piece(head,new THREE.CircleGeometry(.14,24,0,Math.PI),leather,new THREE.Vector3(hd.x,hd.y+.108,hd.z+.055),[-Math.PI/2,0,0]);
-  }
-
-  CC.outfitPresets = {
-    'ss-black': {
-      name: 'Black SS officer uniform',
-      description: 'Historical costume: black tunic and trousers, riding boots, belt, silver buttons and visor cap.',
-      items: {
-        m: ['elvs_emt_uniform_jacket_male','elvs_emt_uniform_pants_male','punkduck_riding_boots','mindfront_patrol_cap'],
-        f: ['elvs_emt_uniform_jacket_female','elvs_emt_uniform_pants_female','punkduck_riding_boots','mindfront_patrol_cap']
-      }
-    }
-  };
-  CC.applyOutfitPreset = function(recipe, id, catalog) {
-    const preset=CC.outfitPresets[id]; if(!preset)throw new Error('Unknown outfit preset');
-    const ids=preset.items[recipe.sex];if(!ids)throw new Error('Outfit unavailable for this body');
-    for(const itemId of ids)if(!catalog.items[itemId]||!catalog.items[itemId].sexes.includes(recipe.sex))throw new Error('Missing outfit item: '+itemId);
-    const result=JSON.parse(JSON.stringify(recipe));
-    const replaced=new Set(['top','bottom','full','shoes','hat','underTop','underBottom','underFull']);
-    result.items=(result.items||[]).filter(item=>catalog.items[item.id]&&!replaced.has(catalog.items[item.id].slot));
-    result.items.push(...ids.map(itemId=>({id:itemId,color:itemId.includes('boots')?'#040506':'#050607',dye:true})));
-    result.outfitPreset=id;result.hideHair=false;return result;
-  };
-
   CC.applyBody = function(root,body){root.userData.armBody={...body};setMorphs(root,body);};
   // ---------- MakeHuman poses (converted to world-space deltas for the Mixamo rig) ----------
   CC.poses = null;
@@ -371,10 +333,6 @@
           else { mt.side = THREE.DoubleSide; mt.shadowSide = THREE.FrontSide; mt.alphaTest = mt.map && alphaKind(src, mt.map) === 'cut' ? 0.5 : 0; mt.transparent = false; mt.depthWrite = true; mt.opacity = 1; dyeMaterial(mt, it.color || '#ffffff', !!it.dye); }
           { const PRI = { underTop: 1, underBottom: 1, underFull: 1, legwear: 2, shoes: 3, bottom: 4, top: 5, full: 5, acc: 6, beard: 7, brows: 7, hair: 8, hat: 9 }[inf.slot] || 5; mt.polygonOffset = true; mt.polygonOffsetFactor = -0.5 - PRI * 0.5; mt.polygonOffsetUnits = -2 - PRI * 4; }
         });
-        if(recipe.outfitPreset==='ss-black'&&CC.outfitPresets['ss-black'].items[sex].includes(it.id))for(const material of mats){
-          material.map=null;material.normalMap=null;material.emissiveMap=null;material.userData.dye=false;
-          material.color.set(it.color||'#101216');material.emissive&&material.emissive.setHex(0);material.roughness=inf.slot==='shoes'?.35:.8;material.needsUpdate=true;
-        }
         m.userData.ccItem = it.id; m.frustumCulled = false;
         const parentName = src.parent && src.parent.name;
         let parent = null; scene.traverse(o => { if (!parent && parentName && o.name === parentName && !o.isBone) parent = o; });
@@ -399,7 +357,6 @@
     scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
     scene.userData.ccRecipe = JSON.parse(JSON.stringify(recipe));
     CC.capturePoseRest(scene);
-    addUniformTrim(scene,recipe);
     scene.userData.armBody={...(recipe.body||{})};
     return { scene, body, skeleton: skel, recipe };
   };

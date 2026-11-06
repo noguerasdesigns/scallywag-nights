@@ -648,44 +648,6 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     }
   };
 
-  function addUniformTrim(root,recipe) {
-    if(recipe.outfitPreset!=='ss-black')return;
-    const bones={};root.traverse(o=>{if(o.isBone)bones[o.name.replace(/^mixamorig[:_]?/i,'').toLowerCase()]=o;});
-    const hips=bones.hips,chest=bones.spine2||bones.spine1,head=bones.head;if(!hips||!chest||!head)return;
-    root.updateMatrixWorld(true);
-    const hp=hips.getWorldPosition(new THREE.Vector3()),cp=chest.getWorldPosition(new THREE.Vector3()),hd=head.getWorldPosition(new THREE.Vector3());
-    const black=new THREE.MeshStandardMaterial({color:0x101114,roughness:.75}),leather=new THREE.MeshStandardMaterial({color:0x08090b,roughness:.32}),silver=new THREE.MeshStandardMaterial({color:0xaab0b8,metalness:.75,roughness:.35});
-    function piece(parent,geometry,material,position,rotation){const mesh=new THREE.Mesh(geometry,material);mesh.position.copy(position);if(rotation)mesh.rotation.set(...rotation);mesh.castShadow=true;root.add(mesh);root.updateMatrixWorld(true);parent.attach(mesh);mesh.userData.uniformTrim=true;return mesh;}
-    const front=hp.z+.18, top=cp.y+.045,bottom=hp.y+.04;
-    for(let i=0;i<6;i++)piece(chest,new THREE.SphereGeometry(.009,8,6),silver,new THREE.Vector3(hp.x,top-(top-bottom)*i/5,front));
-    piece(hips,new THREE.BoxGeometry(.41,.047,.025),leather,new THREE.Vector3(hp.x,hp.y+.025,front));
-    piece(hips,new THREE.BoxGeometry(.045,.035,.012),silver,new THREE.Vector3(hp.x,hp.y+.025,front+.02));
-    const band=piece(head,new THREE.CylinderGeometry(.12,.118,.04,24),leather,new THREE.Vector3(hd.x,hd.y+.12,hd.z));band.scale.z*=.9;
-    const crown=piece(head,new THREE.CylinderGeometry(.14,.12,.06,24),black,new THREE.Vector3(hd.x,hd.y+.17,hd.z));crown.scale.z*=.88;
-    piece(head,new THREE.CircleGeometry(.14,24,0,Math.PI),leather,new THREE.Vector3(hd.x,hd.y+.108,hd.z+.055),[-Math.PI/2,0,0]);
-  }
-
-  CC.outfitPresets = {
-    'ss-black': {
-      name: 'Black SS officer uniform',
-      description: 'Historical costume: black tunic and trousers, riding boots, belt, silver buttons and visor cap.',
-      items: {
-        m: ['elvs_emt_uniform_jacket_male','elvs_emt_uniform_pants_male','punkduck_riding_boots','mindfront_patrol_cap'],
-        f: ['elvs_emt_uniform_jacket_female','elvs_emt_uniform_pants_female','punkduck_riding_boots','mindfront_patrol_cap']
-      }
-    }
-  };
-  CC.applyOutfitPreset = function(recipe, id, catalog) {
-    const preset=CC.outfitPresets[id]; if(!preset)throw new Error('Unknown outfit preset');
-    const ids=preset.items[recipe.sex];if(!ids)throw new Error('Outfit unavailable for this body');
-    for(const itemId of ids)if(!catalog.items[itemId]||!catalog.items[itemId].sexes.includes(recipe.sex))throw new Error('Missing outfit item: '+itemId);
-    const result=JSON.parse(JSON.stringify(recipe));
-    const replaced=new Set(['top','bottom','full','shoes','hat','underTop','underBottom','underFull']);
-    result.items=(result.items||[]).filter(item=>catalog.items[item.id]&&!replaced.has(catalog.items[item.id].slot));
-    result.items.push(...ids.map(itemId=>({id:itemId,color:itemId.includes('boots')?'#040506':'#050607',dye:true})));
-    result.outfitPreset=id;result.hideHair=false;return result;
-  };
-
   CC.applyBody = function(root,body){root.userData.armBody={...body};setMorphs(root,body);};
   // ---------- MakeHuman poses (converted to world-space deltas for the Mixamo rig) ----------
   CC.poses = null;
@@ -792,10 +754,6 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
           else { mt.side = THREE.DoubleSide; mt.shadowSide = THREE.FrontSide; mt.alphaTest = mt.map && alphaKind(src, mt.map) === 'cut' ? 0.5 : 0; mt.transparent = false; mt.depthWrite = true; mt.opacity = 1; dyeMaterial(mt, it.color || '#ffffff', !!it.dye); }
           { const PRI = { underTop: 1, underBottom: 1, underFull: 1, legwear: 2, shoes: 3, bottom: 4, top: 5, full: 5, acc: 6, beard: 7, brows: 7, hair: 8, hat: 9 }[inf.slot] || 5; mt.polygonOffset = true; mt.polygonOffsetFactor = -0.5 - PRI * 0.5; mt.polygonOffsetUnits = -2 - PRI * 4; }
         });
-        if(recipe.outfitPreset==='ss-black'&&CC.outfitPresets['ss-black'].items[sex].includes(it.id))for(const material of mats){
-          material.map=null;material.normalMap=null;material.emissiveMap=null;material.userData.dye=false;
-          material.color.set(it.color||'#101216');material.emissive&&material.emissive.setHex(0);material.roughness=inf.slot==='shoes'?.35:.8;material.needsUpdate=true;
-        }
         m.userData.ccItem = it.id; m.frustumCulled = false;
         const parentName = src.parent && src.parent.name;
         let parent = null; scene.traverse(o => { if (!parent && parentName && o.name === parentName && !o.isBone) parent = o; });
@@ -820,7 +778,6 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
     scene.userData.ccRecipe = JSON.parse(JSON.stringify(recipe));
     CC.capturePoseRest(scene);
-    addUniformTrim(scene,recipe);
     scene.userData.armBody={...(recipe.body||{})};
     return { scene, body, skeleton: skel, recipe };
   };
@@ -1092,7 +1049,6 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     if (prevKey && prevSc) scrollMem[prevKey] = prevSc.scrollTop;
     const key = tab + ':' + (tab === 'outfit' ? slotTab : q || '');
     renderPanelInner(P);
-    if(tab==='outfit') P.insertAdjacentHTML('afterbegin',`<div style="padding:10px;border-bottom:1px solid var(--line)"><label style="display:block;margin-bottom:6px">Outfit presets</label>${Object.entries(CC.outfitPresets||{}).map(([id,preset])=>`<button class="ccbtn" data-outfit-preset="${esc(id)}">${esc(preset.name)}</button><p class="ccnote" style="margin:6px 0 0">${esc(preset.description)}</p>`).join('')}</div>`);
     P.dataset.view = key; const sc = P.querySelector('.ccscroll'); if (sc && scrollMem[key]) sc.scrollTop = scrollMem[key];
   }
   function renderPanelInner(P) {
@@ -1142,7 +1098,6 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     }
   }
   function toggleItem(id) {
-    delete cur.outfitPreset;
     const inf = cat.items[id]; if (!inf) return;
     const i = cur.items.findIndex(x => x.id === id);
     if (i >= 0) cur.items.splice(i, 1);
@@ -1157,19 +1112,18 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
   }
   $('#ccPanel').addEventListener('click', e => {
     const t = e.target;
-    const preset=t.closest('[data-outfit-preset]');if(preset){cur=CC.applyOutfitPreset(cur,preset.dataset.outfitPreset,cat);renderPanel();queueRebuild();msg('Uniform applied. Press Save to keep it.');return;}
     const c = t.closest('[data-item]'); if (c) return toggleItem(c.dataset.item);
-    const n = t.closest('[data-none]'); if (n) { delete cur.outfitPreset; cur.items = cur.items.filter(x => !cat.items[x.id] || cat.items[x.id].slot !== n.dataset.none); renderPanel(); return queueRebuild(); }
+    const n = t.closest('[data-none]'); if (n) { cur.items = cur.items.filter(x => !cat.items[x.id] || cat.items[x.id].slot !== n.dataset.none); renderPanel(); return queueRebuild(); }
     const po = t.closest('[data-pose]'); if (po) { cur.pose = po.dataset.pose; renderPanel(); return posePreview(); }
     const sk = t.closest('[data-skin]'); if (sk) { cur.skin.tex = sk.dataset.skin; renderPanel(); return applyLive(); }
     const ey = t.closest('[data-eye]'); if (ey) { cur.eyes = ey.dataset.eye; renderPanel(); return queueRebuild(); }
     if (t.dataset.tone) { cur.skin.tone = t.dataset.tone; renderPanel(); return applyLive(); }
     if (t.dataset.hc) { cur.hairColor = t.dataset.hc; renderPanel(); return applyLive(); }
-    if (t.dataset.sex && t.dataset.sex !== cur.sex) { const nb = blank(t.dataset.sex); cur.sex = t.dataset.sex; cur.skin = nb.skin; cur.items = cur.items.filter(i => cat.items[i.id] && cat.items[i.id].sexes.includes(cur.sex)); if (!itemsBySlot(cur, ['top', 'full', 'bottom']).length) cur.items = nb.items; if(cur.outfitPreset)cur=CC.applyOutfitPreset(cur,cur.outfitPreset,cat); const keep = MORPHS[cur.sex]; for (const k in cur.body) if (!keep.includes(k)) delete cur.body[k]; renderPanel(); return queueRebuild(); }
+    if (t.dataset.sex && t.dataset.sex !== cur.sex) { const nb = blank(t.dataset.sex); cur.sex = t.dataset.sex; cur.skin = nb.skin; cur.items = cur.items.filter(i => cat.items[i.id] && cat.items[i.id].sexes.includes(cur.sex)); if (!itemsBySlot(cur, ['top', 'full', 'bottom']).length) cur.items = nb.items; const keep = MORPHS[cur.sex]; for (const k in cur.body) if (!keep.includes(k)) delete cur.body[k]; renderPanel(); return queueRebuild(); }
     if (t.dataset.slot) { slotTab = t.dataset.slot; $('#ccPanel').dataset.q = ''; return renderPanel(); }
     if (t.dataset.q) { q = t.dataset.q; return renderPanel(); }
     if (t.dataset.a === 'resetbody') { cur.body = {}; cur.height = 1; renderPanel(); return applyLive(); }
-    if (t.hasAttribute('data-rm')) { delete cur.outfitPreset; const w = t.closest('[data-w]').dataset.w; cur.items = cur.items.filter(i => i.id !== w); renderPanel(); return queueRebuild(); }
+    if (t.hasAttribute('data-rm')) { const w = t.closest('[data-w]').dataset.w; cur.items = cur.items.filter(i => i.id !== w); renderPanel(); return queueRebuild(); }
   });
   $('#ccPanel').addEventListener('input', e => {
     const t = e.target, k = t.dataset.k;

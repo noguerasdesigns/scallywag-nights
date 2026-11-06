@@ -85,12 +85,3 @@ applied when playing, spawning, or updating the character.
 Torso clearance adjusts supported arm chains after posing and animation, using a
 body-proportion-aware collision volume to reduce elbow, forearm, and hand penetration.
 Run `node tools/test-groups-weapons.cjs` plus the other `tools/test-*.cjs` checks.
-
-## Outfit presets
-Character Creator → Outfit includes a Black SS officer uniform historical costume
-preset for both body types. It combines recoloured library tunic/trousers and riding
-boots with a visor cap, waist belt and silver buttons. Modern garment markings are
-removed. This is a stylized costume assembled from existing assets, not an exact
-reproduction of a specific historical uniform. It preserves the character's body,
-class, and weapon settings and can be saved or applied to NPCs.
-Run `node tools/test-outfits.cjs` to validate garment availability and preset recipes.
