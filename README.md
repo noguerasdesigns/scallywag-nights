@@ -124,3 +124,10 @@ on a helicopter tour, returns to the helipad, and sits at a different Skydeck
 spot. Tours wait while the player is using the helicopter or Bully is defending.
 Run `node tools/test-skydeck-rules.cjs` for rule checks. The repeatable browser
 checks are at `/tools/qa-skydeck.html` on the local server.
+
+## Police robots
+Cyborg patrol units use the supplied police-robot model, optimized to 24,000
+triangles and about 3.9 MB. Their jetpacks have visible thruster flames, staggered
+takeoffs, rooftop clearance, collision checks, and safe landings back on their
+walking beats. All Characters → Cyborg Unit includes Standing and Jetpack previews.
+Run `node tools/test-police-jetpack.cjs` and the police check in the browser harness.

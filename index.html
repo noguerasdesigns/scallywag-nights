@@ -983,8 +983,8 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
   async function rebuild() {
     const my = ++busy; setLoad('Loading…');
     try {
-      const original = cur.fromCast === 'bully' && importedEditId !== 'bully' && !castMap().bully && window.CC_GAME && CC_GAME.previewBully;
-      const b = original ? await CC_GAME.previewBully(importedPose) : await CC.build(finalRecipe(cur));
+      const original = ['bully','cyborg'].includes(cur.fromCast) && importedEditId !== cur.fromCast && !castMap()[cur.fromCast] && window.CC_GAME && CC_GAME.previewBully;
+      const b = original ? await (cur.fromCast==='bully'?CC_GAME.previewBully(importedPose):CC_GAME.previewPolice(importedPose)) : await CC.build(finalRecipe(cur));
       if (my !== busy) return;
       if (built) { S.remove(built.scene); }
       built = b;if(b.imported){ctrl.dist=importedPose==='sitting'?4.4:5.3;ctrl.ty=1.0;} posePreview(); S.add(b.scene); syncCastBtns();setLoad('');
@@ -1262,16 +1262,16 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     $('#ccRestoreDeletedBtn').hidden=!deleted;
     for(const action of ['save','play','spawn','deck','cast','uncast','del']) { const button=el.querySelector('[data-a="'+action+'"]');if(button)button.disabled=deleted; }
     $('#ccCastNote').hidden = !id; $('#ccCastBtn').hidden = !id || deleted; $('#ccUncastBtn').hidden = deleted || !(id && castMap()[id]);
-    const original=id==='bully'&&importedEditId!=='bully'&&!castMap().bully;
-    $('#ccCastNote').innerHTML=original?'Bully · God Tier · Scallywag second in command<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="sitting">Sitting</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':'Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.';
+    const original=['bully','cyborg'].includes(id)&&importedEditId!==id&&!castMap()[id];
+    $('#ccCastNote').innerHTML=original&&id==='cyborg'?'Police Robot · Street and jetpack patrol<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="flying">Jetpack</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':original?'Bully · God Tier · Scallywag second in command<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="sitting">Sitting</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':'Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.';
     $('#ccCastNote').querySelectorAll('[data-bully-view]').forEach(button=>button.onclick=()=>{importedPose=button.dataset.bullyView;rebuild();});
-    const edit=$('#ccCastNote').querySelector('[data-bully-edit]');if(edit)edit.onclick=()=>{importedEditId='bully';rebuild();syncCastBtns();};
+    const edit=$('#ccCastNote').querySelector('[data-bully-edit]');if(edit)edit.onclick=()=>{importedEditId=id;rebuild();syncCastBtns();};
     if (id) $('#ccCastBtn').textContent = 'Update ' + (presets[id] ? presets[id].name : 'cast member');
   }
   async function applyCast() {
     if (!window.CC_GAME) return msg('Only available in the game.');
     if (!cur || !cur.fromCast) return;
-    if(built&&built.imported){msg('Bully’s original model is selected. Choose Edit appearance to replace it.');return;}
+    if(built&&built.imported){msg(cur.name+'’s original model is selected. Choose Edit appearance to replace it.');return;}
     const id = cur.fromCast; const r = JSON.parse(JSON.stringify(cur)); r.id = id;
     msg('Updating ' + cur.name + '…');
     const b = CC.liteBase ? null : await CC.build(finalRecipe(r));
@@ -2655,7 +2655,7 @@ function holdPosture(rig, k) {
     b.quaternion.copy(_poP.multiply(_poC).multiply(_poW));
   }
 }
-function animateRig(rig, S, dt, t) { if(isDeletedCharacter(rig.char)){rig.root.visible=false;return;} return rig.mocap ? animateMocap(rig, S, dt, t) : animateProcedural(rig, S, dt, t); }
+function animateRig(rig, S, dt, t) { if(rig.jetpack){rig.jetpack.flames.visible=!!((S.jetpackMode||S.flying)&&S.state!=='ko');rig.jetpack.flames.scale.y=.85+Math.sin(t*35)*.15;} if(isDeletedCharacter(rig.char)){rig.root.visible=false;return;} return rig.mocap ? animateMocap(rig, S, dt, t) : animateProcedural(rig, S, dt, t); }
 
 function mcPlay(rig, name, scale, fade, restart) {
   const clip = MOCAP.clips[name], act = rig.actions[name] || (rig.actions[name] = rig.mixer.clipAction(clip));
@@ -2952,6 +2952,7 @@ function attachGLBCharacter(rig, gltf, spec = {}) {
   rep.triangles = Math.round(rep.triangles);
   if (!skinned.length) {
     if(spec.name==='bully')return attachStaticBully(rig,gltf,holder,rep);
+    if(spec.name==='cyborg')return attachStaticPolice(rig,gltf,holder,rep);
     rep.warnings.push('No skinned mesh: the model is not rigged.'); return rep;
   }
   const bones = []; for (const s of skinned) for (const b of s.skeleton.bones) if (!bones.includes(b)) bones.push(b);
@@ -3136,8 +3137,30 @@ function attachStaticBully(rig,gltf,holder,rep){
   rep.height=size.y;rep.convention='Authored static pose';rep.ok=true;
   return rep;
 }
+function attachStaticPolice(rig,gltf,holder,rep){
+  gltf.scene.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(gltf.scene),height=box.max.y-box.min.y;
+  if(!Number.isFinite(height)||height<=0){rep.warnings.push('Model has no height.');return rep;}
+  detachGLBCharacter(rig);const scale=2.05/height;
+  holder.scale.setScalar(scale);holder.position.set(-(box.min.x+box.max.x)*.5*scale,-box.min.y*scale,-(box.min.z+box.max.z)*.5*scale);
+  rig.root.traverse(o=>{if(o.isMesh)o.visible=false;});rig.root.add(holder);
+  const env=glbEnvMap();gltf.scene.traverse(o=>{if(o.isMesh){o.visible=true;o.receiveShadow=true;o.castShadow=false;for(const mat of [].concat(o.material))if(mat.isMeshStandardMaterial&&env&&!mat.envMap){mat.envMap=env;mat.envMapIntensity=.55;mat.needsUpdate=true;}}});
+  const grip=new THREE.Object3D();grip.position.set(-.32,.98,.12);rig.root.add(grip);
+  rig.staticCharacter={holder,handR:grip};
+  for(const prop of [rig.gun,rig.can])if(prop){prop.userData.drv=prop.userData.drv||{parent:prop.parent,q:prop.quaternion.clone(),p:prop.position.clone(),s:prop.scale.clone()};grip.add(prop);prop.position.set(-.04,0,0);prop.quaternion.identity();prop.scale.setScalar(1);}
+  const pack=new THREE.Group(),flames=new THREE.Group(),dark=new THREE.MeshStandardMaterial({color:0x202938,roughness:.45,metalness:.7}),blue=new THREE.MeshBasicMaterial({color:0x47cfff});
+  pack.position.set(0,1.25,-.24);rig.root.add(pack);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(.44,.58,.24),dark);pack.add(body);
+  for(const x of [-.27,.27]){
+    const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.10,.13,.35,8),dark);nozzle.position.set(x,-.14,0);pack.add(nozzle);
+    const flame=new THREE.Mesh(new THREE.ConeGeometry(.1,.65,8),blue);flame.rotation.z=Math.PI;flame.position.set(x,-.59,0);flames.add(flame);
+  }
+  pack.add(flames);flames.visible=false;rig.jetpack={pack,flames};
+  rep.height=height;rep.convention='Authored robot pose';rep.ok=true;return rep;
+}
 function isGodTier(actor){return !!actor&&actor.char==='bully';}
 function detachGLBCharacter(rig) {
+  if(rig.jetpack){rig.root.remove(rig.jetpack.pack);rig.jetpack=null;}
+  if(rig.staticCharacter&&rig.staticCharacter.handR){for(const prop of [rig.gun,rig.can]){const d=prop&&prop.userData.drv;if(d){d.parent.add(prop);prop.position.copy(d.p);prop.quaternion.copy(d.q);prop.scale.copy(d.s);}}rig.root.remove(rig.staticCharacter.handR);}
   if(rig.staticCharacter){rig.root.remove(rig.staticCharacter.holder);if(rig.staticCharacter.seated)rig.root.remove(rig.staticCharacter.seated);rig.staticCharacter=null;rig.root.traverse(o=>{if(o.isMesh)o.visible=true;});}
   const g = rig.glb; if (!g) return;
   rig.root.remove(g.holder); rig.glb = null;
@@ -3199,7 +3222,7 @@ function loadGLBCharacter(source, name) {                    // source: URL ('.g
    current body.
    ============================================================ */
 const CHAR_DB = JSON.parse(document.getElementById('char-db').textContent);
-const CHAR_SRC = id => 'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-standing-v2':'');
+const CHAR_SRC = id => 'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-standing-v2':id==='cyborg'?'?v=police-robot-v1':'');
 const DELETED_CAST_STORE='scally_deleted_cast_v1';
 const DELETED_CAST=new Set((()=>{try{const value=JSON.parse(localStorage.getItem(DELETED_CAST_STORE)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}})());
 const DELETED_ACTORS=new Map(),DELETED_RIGS=new Map();
@@ -4607,6 +4630,7 @@ function makeTurfLabel(g) {
 
 function stepGangster(e, dt) {
   if(e.state==='ko')return;
+  if(e.police&&e.char==='cyborg'&&stepPoliceJetpack(e,dt))return;
   if(isGodTier(e)){stepSkydeckBully(e,dt);if(!e.bullyTour)stepSkydeckDefender(e,dt);return;}
   if(stepSkydeckDefender(e,dt))return;
   if (e.transitRide) return;
@@ -4770,7 +4794,7 @@ function armNpc(e, kind) {
   e.ew=null;e.muzzle=null;
   e.weapon = kind; if (kind === 'fists') return;
   const holder = new THREE.Group(); holder.position.set(-0.07, 0, 0); holder.visible = false;
-  const hand=e.rig.glb&&e.rig.glb.M.handR||e.rig.bones.RightHand;
+  const hand=e.rig.staticCharacter&&e.rig.staticCharacter.handR||e.rig.glb&&e.rig.glb.M.handR||e.rig.bones.RightHand;
   if(!hand)return;hand.add(holder); e.weaponObj = holder;
   if (kind === 'pistol' || kind === 'stunner') e.rig.gun = holder; else e.rig.can = holder;
   withProps(() => { if (PROP_TPL[kind] && !holder.userData.ew) holder.add(PROP_TPL[kind].clone(true)); });
@@ -5017,8 +5041,38 @@ function spawnPolice() {
     const beat = POLICE_BEATS[i % 2], wp = (i >> 1) % 4, [x, z] = beat.route[wp];
     gangCast = id;
     const e = makeGangster(beat, 5, x, z, 0, 'patrol', 'idle');
-    e.police = true; e.wp = (wp + 1) % 4; applyStats(e, id); armNpc(e, wpn); COPS.push(e);
+    e.police = true;e.jetpackT=6+i*3; e.wp = (wp + 1) % 4; applyStats(e, id); armNpc(e, wpn); COPS.push(e);
   });
+}
+
+// Robot patrols alternate walking beats with a collision-aware jetpack circuit.
+function stepPoliceJetpack(e,dt){
+  if(e.deletedCast||e.state==='ko'||e.inHeli||e.transitRide)return false;
+  if(!e.jetpackMode){
+    if(e.fight||e.riot||e.atHQ)return false;
+    e.jetpackT=(e.jetpackT===undefined?15:e.jetpackT)-dt;if(e.jetpackT>0)return false;
+    e.jetpackMode='takeoff';e.jetpackElapsed=0;e.flightTime=0;e.flying=true;e.grounded=false;
+    const area=e.gang.route, xs=area.map(p=>p[0]),zs=area.map(p=>p[1]);
+    e.cruiseY=Math.max(18,...solids.filter(b=>Number.isFinite(b.h)&&b.x0<Math.max(...xs)+5&&b.x1>Math.min(...xs)-5&&b.z0<Math.max(...zs)+5&&b.z1>Math.min(...zs)-5).map(b=>b.h+5));
+  }
+  e.jetpackElapsed+=dt;e.vx=e.vz=0;e.grounded=false;
+  const route=e.gang.route;
+  if(e.jetpackMode==='takeoff'){
+    e.y=shieldCeiling(e,Math.min(e.cruiseY,e.y+12*dt));
+    if(e.y>=e.cruiseY-.1)e.jetpackMode='cruise';
+    else if(e.jetpackElapsed>25)e.jetpackMode='landing';
+  }else{
+    const point=route[e.wp%route.length],[tx,tz]=freeSpot(point[0],point[1]),dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz),speed=Math.min(12,d/Math.max(dt,.001));
+    if(d>.2){e.yaw=Math.atan2(dx,dz);e.vx=dx/d*speed;e.vz=dz/d*speed;[e.x,e.z]=resolveWalls(e,e.x+e.vx*dt,e.z+e.vz*dt,e.y);}
+    if(e.jetpackMode==='cruise'){
+      e.flightTime+=dt;if(d<1.5)e.wp=(e.wp+1)%route.length;
+      if(e.flightTime>22||e.fight||P.wanted>0)e.jetpackMode='landing';
+    }else if(d<1){
+      const floor=groundAt(e.x,e.z,0);e.y=Math.max(floor,e.y-12*dt);
+      if(e.y<=floor+.05){e.y=floor;e.jetpackMode=null;e.flying=false;e.grounded=true;e.jetpackT=30+(e.lodSlot||0)*5;e.vx=e.vz=0;return false;}
+    }
+  }
+  return true;
 }
 
 // ---------- police drones with searchlights ----------
@@ -6616,11 +6670,12 @@ function stepCopChase(e, dt) {
     const a = new V3(e.x + Math.sin(e.yaw) * 0.5, 1.4, e.z + Math.cos(e.yaw) * 0.5), hit = Math.random() < clamp(0.75 - d / 40, 0.25, 0.7);
     const end = hit ? new V3(P.x, P.y + 1.2, P.z) : new V3(P.x + (Math.random() - 0.5) * 3, P.y + 1 + Math.random(), P.z + (Math.random() - 0.5) * 3);
     tracer(a, end, 0x5fc8ff); burst(a.x, a.y, a.z, Math.sin(e.yaw), Math.cos(e.yaw), 0x5fc8ff, 3); SFX.shot();
-    if (hit) { P.stunHits++; P.hurt = 0.3; P.flash = 0.15; cam.shake = Math.max(cam.shake, 0.1); burst(P.x, P.y + 1.2, P.z, 0, 0, 0x9fe0ff, 10); if (P.stunHits >= 3) arrestPlayer(); }
+    if (hit && !isSkydeckProtected(P)) { P.stunHits++; P.hurt = 0.3; P.flash = 0.15; cam.shake = Math.max(cam.shake, 0.1); burst(P.x, P.y + 1.2, P.z, 0, 0, 0x9fe0ff, 10); if (P.stunHits >= 3) arrestPlayer(); }
   }
   moveNpc(e, wx, wz, face, dt, 9);
 }
 function arrestPlayer() {
+  if(isSkydeckProtected(P))return;
   if (P.jailT) return;
   if (P.car) exitCar(); if (HELI.on) { HELI.landed = true; leaveHeli(); } P.flying = false;
   const [cx, cz] = (JAIL.cells[0] || [0, -142.7]);
@@ -8585,7 +8640,7 @@ function respawnCharacter(actor){
   Object.assign(actor,{x,z,y:groundAt(x,z,0),home:[x,z],homeY:0,vx:0,vz:0,vy:0,ax:0,az:0,
     state:actor===P?'ok':'idle',hp:actor.maxHp||100,koT:0,downT:0,deathTimer:0,fight:null,target:null,atk:null,
     aimAmt:0,hurt:0,flash:0,stun:0,follow:false,hidden:false,jailed:false,toJail:false,inHeli:false,
-    indoorT:0,atHQ:false,goDoor:null,inDoor:null,transitRide:null,wgoal:null,guardOf:null,invuln:actor===P?3:0});
+    indoorT:0,atHQ:false,goDoor:null,inDoor:null,transitRide:null,wgoal:null,guardOf:null,jetpackMode:null,jetpackT:30,flying:false,invuln:actor===P?3:0});
   if(stripped){actor.cash=0;if(actor===P){CC_GAME.equipCharacterWeapon(P,'fists');P.arsenal={};P.mag=P.reserve=0;}else armNpc(actor,'fists');}
   if(actor===P){rig.root.visible=true;rig.root.position.set(x,actor.y,z);cam.focus.set(x,actor.y+1.4,z);endHunts();showBanner('Respawned',gang?gang.name+' turf':HOSPITAL.name);}
   else{
@@ -8681,6 +8736,12 @@ window.CC_GAME = {
   }
 };
 // Preview the authored models without building a replacement creator recipe.
+CC_GAME.previewPolice=async function(pose='standing'){
+  const asset=await loadGLBCharacter(CHAR_SRC('cyborg'),'cyborg'),root=new THREE.Group(),model=asset.scene.clone(true),holder=new THREE.Group();holder.add(model);
+  const previewRig={root,mats:[]};const report=attachStaticPolice(previewRig,{scene:model},holder,{warnings:[]});
+  if(!report.ok)throw new Error('Could not preview police robot');
+  previewRig.jetpack.flames.visible=pose==='flying';return {scene:root,imported:true};
+};
 CC_GAME.previewBully=async function(pose='standing'){
   const sitting=pose==='sitting';
   const asset=sitting?await loadBullySeat():await loadGLBCharacter(CHAR_SRC('bully'),'bully');
@@ -9066,7 +9127,7 @@ $('#creatorMenuBtn').addEventListener('click', () => { togglePause(); CC.ui.togg
 $('#optionsTuning').appendChild($('#tune'));
 $('#tune').querySelector('summary').textContent = 'Movement & camera';
 $('#tune').open = true;
-window.streetDemo = { HOSPITAL, actorOnSkydeck, isSkydeckProtected, isSkydeckRival, updateSkydeckDefense, stepSkydeckDefender, respawnCharacter, updateCharacterRespawns, updateBullyTour, updateBullyEntourage, damageChar, npcFire, explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; updateCharacterRespawns(dt);updateSkydeckDefense(); for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
+window.streetDemo = { stepPoliceJetpack, HOSPITAL, actorOnSkydeck, isSkydeckProtected, isSkydeckRival, updateSkydeckDefense, stepSkydeckDefender, respawnCharacter, updateCharacterRespawns, updateBullyTour, updateBullyEntourage, damageChar, npcFire, explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; updateCharacterRespawns(dt);updateSkydeckDefense(); for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
 })();
 </script>
 

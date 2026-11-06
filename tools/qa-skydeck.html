@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Skydeck gameplay checks</title><style>body{margin:0;background:#111827;color:white;font:14px system-ui}header{padding:10px;display:flex;gap:12px;align-items:center}button{padding:9px;cursor:pointer}pre{margin:0;padding:10px;white-space:pre-wrap}iframe{border:0;width:100%;height:calc(100vh - 130px)}</style><header><b>Local gameplay checks</b><button id="defense">Test defense and respawns</button><button id="tour">Test Bully’s tour</button></header><pre id="result">Click Explore in the game, then run a check. This tab uses temporary game state.</pre><iframe id="game" src="../"></iframe><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Skydeck gameplay checks</title><style>body{margin:0;background:#111827;color:white;font:14px system-ui}header{padding:10px;display:flex;gap:12px;align-items:center}button{padding:9px;cursor:pointer}pre{margin:0;padding:10px;white-space:pre-wrap}iframe{border:0;width:100%;height:calc(100vh - 130px)}</style><header><b>Local gameplay checks</b><button id="defense">Test defense and respawns</button><button id="tour">Test Bully’s tour</button><button id="police">Test police jetpack</button></header><pre id="result">Click Explore in the game, then run a check. This tab uses temporary game state.</pre><iframe id="game" src="../"></iframe><script>
 const frame=document.querySelector('#game'),output=document.querySelector('#result');
 const check=(ok,message)=>{if(!ok)throw Error(message);};
 function run(test){try{const demo=frame.contentWindow.streetDemo;if(demo&&demo.game.state==='paused')frame.contentDocument.querySelector('#resumeBtn').click();check(demo&&demo.game.state==='playing','Click Explore in the game first.');output.textContent=JSON.stringify(test(demo),null,2);}catch(error){output.textContent='FAIL: '+error.message;}}
@@ -19,5 +19,12 @@ document.querySelector('#tour').onclick=()=>run(d=>{
  for(let i=0;i<3000&&d.HELI.bullyTour;i++)d.updateBullyTour(.05);
  check(!d.HELI.bullyTour&&d.HELI.landed,'Helicopter must return and land.');check(crew.length===4,'Bully must take three O.F. models.');check(b.deckSeat!==oldSeat&&b.sitting,'Bully must sit in a different spot.');check(JSON.stringify(player)===JSON.stringify([d.player.x,d.player.y,d.player.z]),'Player must stay independent.');
  return{result:'PASS',tourCrew:crew,landed:true,newSeat:b.deckSeat,bullySitting:b.sitting,companions:b.escorts.length,playerUnaffected:true};
+});
+document.querySelector('#police').onclick=()=>run(d=>{
+ const e=d.COPS.find(e=>e.char==='cyborg'&&!e.deletedCast);check(e,'A robot patrol unit is needed.');e.fight=null;e.riot=null;e.atHQ=false;e.jetpackMode=null;e.jetpackT=0;d.player.wanted=0;
+ const start=[e.x,e.y,e.z];d.stepPoliceJetpack(e,.05);check(e.jetpackMode==='takeoff','Robot must launch.');let maxHeight=e.y,cruised=false;
+ for(let i=0;i<4000&&e.jetpackMode;i++){d.stepPoliceJetpack(e,.05);maxHeight=Math.max(maxHeight,e.y);cruised||=e.jetpackMode==='cruise';}
+ check(cruised,'Robot must reach cruise altitude.');check(!e.jetpackMode&&e.grounded,'Robot must land and resume ground patrol.');check(e.rig.staticCharacter&&e.rig.jetpack,'Robot must use supplied model and jetpack.');
+ return {result:'PASS',model:'Supplied police robot',jetpack:true,cruised,maxHeight,landed:e.grounded,groundPatrolResumed:!e.jetpackMode};
 });
 </script></html>
