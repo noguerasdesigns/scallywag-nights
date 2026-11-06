@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Skydeck gameplay checks</title><style>body{margin:0;background:#111827;color:white;font:14px system-ui}header{padding:10px;display:flex;gap:12px;align-items:center}button{padding:9px;cursor:pointer}pre{margin:0;padding:10px;white-space:pre-wrap}iframe{border:0;width:100%;height:calc(100vh - 130px)}</style><header><b>Local gameplay checks</b><button id="defense">Test defense and respawns</button><button id="tour">Test Bully’s tour</button></header><pre id="result">Click Explore in the game, then run a check. This tab uses temporary game state.</pre><iframe id="game" src="../"></iframe><script>
+const frame=document.querySelector('#game'),output=document.querySelector('#result');
+const check=(ok,message)=>{if(!ok)throw Error(message);};
+function run(test){try{const demo=frame.contentWindow.streetDemo;if(demo&&demo.game.state==='paused')frame.contentDocument.querySelector('#resumeBtn').click();check(demo&&demo.game.state==='playing','Click Explore in the game first.');output.textContent=JSON.stringify(test(demo),null,2);}catch(error){output.textContent='FAIL: '+error.message;}}
+document.querySelector('#defense').onclick=()=>run(d=>{
+ d.placeTowerCast();const p=d.player,bully=d.TW.cast.bully;Object.assign(p,{gi:4,x:149,y:d.TOWER.deck,z:11,state:'ok',hp:100,inside:null});d.rig.root.visible=true;
+ d.updateBullyEntourage();const rivals=d.enemies.filter(e=>e.gang&&e.gi>=0&&e.gi!==4&&!e.police&&!e.deletedCast).slice(0,2);check(rivals.length===2,'Two active rivals are needed.');
+ rivals.forEach((e,i)=>Object.assign(e,{x:153+i*2,y:d.TOWER.deck,z:15,hp:100,maxHp:100,state:'idle',hidden:false,inHeli:false,fight:null,cash:75}));
+ const defenders=d.enemies.filter(e=>d.isSkydeckProtected(e)&&e.state!=='ko'&&!e.inHeli);defenders.forEach(e=>e.fireCool=0);d.updateSkydeckDefense();defenders.forEach(e=>d.stepSkydeckDefender(e,.05));
+ check(rivals.every(e=>e.state==='ko'),'Rivals must be defeated.');check(defenders.every(e=>e.weapon==='pistol'&&e.fireCool>0),'Every defender must fire, including O.F. models and Bully.');
+ const hp=p.hp;d.damageChar(p,1e6,1,0,'gun',rivals[0]);check(p.hp===hp,'Scallywag player must be protected.');
+ rivals.forEach(e=>d.respawnCharacter(e));check(rivals.every(e=>e.weapon==='fists'&&e.cash===0&&e.y<3),'Rivals must respawn broke and unarmed on the street: '+JSON.stringify(rivals.map(e=>({weapon:e.weapon,cash:e.cash,y:e.y}))));
+ const civilian=d.CIVS.find(e=>!Number.isInteger(e.gi)&&!e.deletedCast);check(civilian,'A civilian is needed.');civilian.state='ko';d.respawnCharacter(civilian);check(Math.hypot(civilian.x-d.HOSPITAL.x,civilian.z-d.HOSPITAL.z)<1,'Civilian must respawn at hospital.');
+ return{result:'PASS',defendersFired:defenders.length,bullyFired:bully.fireCool>0,ofModelsFired:defenders.filter(e=>e.char.startsWith('ofmodel')).length,scallywagPlayerProtected:true,rivals:rivals.map(e=>({name:e.char,turf:d.turfAt(e.x,e.z),gang:e.gi,cash:e.cash,weapon:e.weapon})),civilianRespawn:'Calle Ocho Hospital'};
+});
+document.querySelector('#tour').onclick=()=>run(d=>{
+ d.placeTowerCast();const b=d.TW.cast.bully;check(d.HELI.ready,'Wait for the helicopter to load.');check(!d.HELI.on,'Leave the player helicopter first.');d.updateSkydeckDefense();b.skydeckTarget=null;d.updateBullyEntourage();b.tourHours=3;
+ d.updateBullyTour(.01);check(d.HELI.bullyTour,'Tour must depart.');const crew=d.HELI.bullyTour.crew.map(e=>e.char),oldSeat=b.deckSeat||0,player=[d.player.x,d.player.y,d.player.z];
+ for(let i=0;i<3000&&d.HELI.bullyTour;i++)d.updateBullyTour(.05);
+ check(!d.HELI.bullyTour&&d.HELI.landed,'Helicopter must return and land.');check(crew.length===4,'Bully must take three O.F. models.');check(b.deckSeat!==oldSeat&&b.sitting,'Bully must sit in a different spot.');check(JSON.stringify(player)===JSON.stringify([d.player.x,d.player.y,d.player.z]),'Player must stay independent.');
+ return{result:'PASS',tourCrew:crew,landed:true,newSeat:b.deckSeat,bullySitting:b.sitting,companions:b.escorts.length,playerUnaffected:true};
+});
+</script></html>

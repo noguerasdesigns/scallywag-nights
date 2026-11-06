@@ -3199,7 +3199,7 @@ function loadGLBCharacter(source, name) {                    // source: URL ('.g
    current body.
    ============================================================ */
 const CHAR_DB = JSON.parse(document.getElementById('char-db').textContent);
-const CHAR_SRC = id => 'models/chars/' + id + '.glb' + (id==='bully'?'?v=skydeck-god-tier':'');
+const CHAR_SRC = id => 'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-standing-v2':'');
 const DELETED_CAST_STORE='scally_deleted_cast_v1';
 const DELETED_CAST=new Set((()=>{try{const value=JSON.parse(localStorage.getItem(DELETED_CAST_STORE)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}})());
 const DELETED_ACTORS=new Map(),DELETED_RIGS=new Map();
@@ -3236,7 +3236,7 @@ const CAST_RIGS = new Set();
 const CHAR_MODELS = {}, CHAR_WAIT = {}, CHAR_LOADING = new Set(), CHAR_FAILED = new Set();
 const GANG_CHARS = [['patron', 'bookie', 'santero', 'exile', 'cubanazo', 'grifter'], ['sugarmama', 'exotica', 'jinetera', 'sidechick', 'surgeryqueen', 'dj'],
   ['developer', 'clubowner', 'surgeon', 'doctor', 'spy', 'hitman'], ['bigbro', 'crew', 'goneviral', 'fugitivo', 'omar', 'trapero'], ['gee', 'joshua', 'uzer', 'podcaster', 'kyle', 'scallywag']];
-const KEEPER_CAST = { pub: 'bouncer', bar: 'bigmama', shop: 'bruja', lobby: 'divorcee', arcade: 'ingrid' };
+const KEEPER_CAST = { hospital:'enfermera', pub: 'bouncer', bar: 'bigmama', shop: 'bruja', lobby: 'divorcee', arcade: 'ingrid' };
 const PATRON_CAST = ['chancletera', 'neighbor', 'enfermera', 'twerker', 'ofmodel'];
 let castSeq = 0;
 function registerNpc(rig, tint, opts = {}) {
@@ -3845,7 +3845,7 @@ function removeEnemy(e) {
 }
 
 function koEnemy(e) {
-  if(isGodTier(e))return;
+  if(isGodTier(e)||isSkydeckProtected(e))return;
   e.state = 'ko'; e.koT = 0; e.atk = null; e.stun = 0; P.kos++; P.cash = (P.cash || 0) + 5; cashPop(P);
   burst(e.x, e.y + 1, e.z, 0, 0, 0xe857ff, 16);
   addScore(Math.round(e.points * (1 + Math.min(2, P.combo * 0.1))), true);
@@ -3854,7 +3854,7 @@ function koEnemy(e) {
 }
 
 function hurtEnemy(e, m, fx, fz) {
-  if(isGodTier(e))return;
+  if(isGodTier(e)||isSkydeckProtected(e))return;
   if (e.gang) {                                    // free roam: no fighting. They stagger and glare, nothing more.
     e.hurt = 0.35; e.flash = 0.1; e.stun = 0.45; e.vx += fx * 1.6; e.vz += fz * 1.6; e.yaw = Math.atan2(-fx, -fz); e.glare = 4;
     burst(e.x, e.y + 1.3, e.z, fx, fz, 0xffffff, 4); if (!m.gun) SFX.punch(false);
@@ -3900,7 +3900,7 @@ function combatPlayer(dt) {
   if (P.comboT === 0) P.combo = 0;
   buf.punch = Math.max(0, buf.punch - dt); buf.kick = Math.max(0, buf.kick - dt);
   if (!game.inputOn) { buf.punch = 0; buf.kick = 0; }
-  if (P.state === 'ko') { P.koT += dt; P.blocking = false; if (P.koT > 1.5 && game.state === 'playing') endRun(); return; }
+  if (P.state === 'ko') { P.koT += dt; P.blocking = false; if (P.koT > 1.5 && game.state === 'playing') respawnCharacter(P); return; }
   P.blocking = !!keys.KeyL && game.inputOn && !P.atk && P.grounded && P.hurt === 0;
   if (P.atk) {
     P.atk.t += dt;
@@ -3917,7 +3917,8 @@ function combatPlayer(dt) {
     } else if (buf.kick > 0) startAttack('kick', -1);
   }
 }
-function playerHit(dmg, fx, fz, kind) {                     // hits from a crew that is hunting you (melee, bullets, spells)
+function playerHit(dmg, fx, fz, kind) {
+  if(isSkydeckProtected(P))return;                     // hits from a crew that is hunting you (melee, bullets, spells)
   if (P.state !== 'ok' || P.invuln > 0 || game.state !== 'playing') return;
   const guarded = kind !== 'gun' && P.blocking && Math.abs(angDiff(Math.atan2(-fx, -fz), P.yaw)) < 1.3;
   const d = guarded ? dmg * 0.2 * (P.guardMul || 1) : dmg * 0.55;
@@ -3926,6 +3927,7 @@ function playerHit(dmg, fx, fz, kind) {                     // hits from a crew 
   if (P.hp <= 0) { P.hp = 0; P.state = 'ko'; P.koT = 0; P.atk = null; P.blocking = false; }
 }
 function hurtPlayer(e, a) {
+  if(isSkydeckProtected(P))return;
   if (P.state !== 'ok' || P.invuln > 0) return;
   const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || 1;
   if (d > a.reach + 0.35 || Math.abs(angDiff(Math.atan2(dx, dz), e.yaw)) > a.arc) return;
@@ -3944,6 +3946,8 @@ function hurtPlayer(e, a) {
 }
 
 function stepEnemy(e, dt) {
+  if(e.state==='ko')return;
+  if(stepSkydeckDefender(e,dt))return;
   if (e.transitRide) return;
   e.flash = Math.max(0, e.flash - dt); e.hurt = Math.max(0, e.hurt - dt);
   if (e.state === 'ko') {
@@ -4602,7 +4606,9 @@ function makeTurfLabel(g) {
 }
 
 function stepGangster(e, dt) {
-  if(isGodTier(e))return stepSkydeckBully(e,dt);
+  if(e.state==='ko')return;
+  if(isGodTier(e)){stepSkydeckBully(e,dt);if(!e.bullyTour)stepSkydeckDefender(e,dt);return;}
+  if(stepSkydeckDefender(e,dt))return;
   if (e.transitRide) return;
   if (e.riotIdle || e.inHeli || e.atHQ) return;
   if (e.dropping) return stepDrop(e, dt);
@@ -4645,7 +4651,7 @@ function stepGangster(e, dt) {
   e.x = xBound(e, nx, nz); e.z = zBound(e, nz); e.y = groundAt(e.x, e.z, e.y);
 }
 function gangVisual(e, dt, now, viewer) {
-  if (e.transitRide) { e.rig.root.visible=false; if(e.bar)e.bar.g.visible=false; return; }            // distance LOD: hide far crews, animate mid-range ones at a third of the rate
+  if (e.transitRide || e.bullyTour) { e.rig.root.visible=false; if(e.bar)e.bar.g.visible=false; return; }            // distance LOD: hide far crews, animate mid-range ones at a third of the rate
   const d = Math.hypot(e.x - viewer.x, e.z - viewer.z), vis = d < (HIGH_QUALITY ? 80 : 60) && !(e.indoorT > 0) && !e.hidden && actorInView(e);
   e.rig.root.visible = vis; e.lodAcc += dt;
   if (!vis) { e.bar.g.visible = false; return; }
@@ -4806,12 +4812,13 @@ const chest = (t, out) => out.set(t.x, t.y + 1.25 * (t.scale || 1), t.z);
 const MELEE = { knife: { pose: 'jab', dur: 0.72, hit: 0.36, dmg: 22, reach: 1.45, arc: 0.8, knock: 2.5 }, baton: { pose: 'hook', dur: 0.8, hit: 0.42, dmg: 16, reach: 1.7, arc: 0.9, knock: 4 },
   jab: { pose: 'jab', dur: 0.62, hit: 0.32, dmg: 8, reach: 1.35, arc: 0.8, knock: 2.5 }, cross: { pose: 'cross', dur: 0.7, hit: 0.36, dmg: 10, reach: 1.4, arc: 0.8, knock: 3 }, kick: { pose: 'kick', dur: 0.9, hit: 0.5, dmg: 13, reach: 1.7, arc: 0.7, knock: 5 } };
 function damageChar(t, dmg, fx, fz, kind, from) {
-  if(isGodTier(t))return;
-  if (t === P) { if (from && from.fight && from.fight.playerHunt && from.gi !== P.gi) playerHit(dmg * (from.mean || 1) * (from.stats ? from.stats.str : 1), fx, fz, kind); return; }
+  if(isGodTier(t)||isSkydeckProtected(t))return;
+  if (t === P) { if(isSkydeckProtected(from)&&isSkydeckRival(P)){playerHit((P.hp+1)/.55,fx,fz,'gun');return;} if (from && from.fight && from.fight.playerHunt && from.gi !== P.gi) playerHit(dmg * (from.mean || 1) * (from.stats ? from.stats.str : 1), fx, fz, kind); return; }
   if (!t || t.state === 'ko') return;
   let d = dmg * (from && from.mean || 1) * (from && from.stats ? from.stats.str : 1) * (t.stats ? t.stats.armor : 1) / toughness(t);
   const rs = rivalStat(from, t), rt = rivalStat(t, from);
   if (rs === 'Aggression') d *= 1.25; if (rs === 'Luck' && Math.random() < 0.25) d *= 1.8; if (rt === 'Wealth') d *= 0.8; if (rt === 'Intimidation' || rs === 'Intimidation') d *= rs ? 1.15 : 0.85;
+  if(isSkydeckProtected(from)&&isSkydeckRival(t))d=Math.max(1,t.hp);
   t.hp -= d; t.hurt = 0.35; t.flash = 0.1;
   if (rt !== 'Faith') t.stun = Math.max(t.stun || 0, kind === 'gun' ? 0.2 : 0.4);
   t.vx += fx * (kind === 'gun' ? 1.0 : 2.4); t.vz += fz * (kind === 'gun' ? 1.0 : 2.4); t.lastHit = from;
@@ -4825,7 +4832,8 @@ function damageChar(t, dmg, fx, fz, kind, from) {
 }
 const _ma = new V3(), _mb = new V3(), _md = new V3(), MUZZLE_L = new V3(-0.17, 0.045, 0);
 function npcFire(e, t) {
-  if (e.rig.gun && e.rig.gun.children.length && e.rig.root.visible) { e.rig.root.updateMatrixWorld(true); e.rig.gun.localToWorld(_ma.copy(e.muzzle || MUZZLE_L)); }
+  const skydeckShot=isSkydeckProtected(e)&&isSkydeckRival(t);
+  if (!e.rig.staticCharacter && e.rig.gun && e.rig.gun.children.length && e.rig.root.visible) { e.rig.root.updateMatrixWorld(true); e.rig.gun.localToWorld(_ma.copy(e.muzzle || MUZZLE_L)); }
   else _ma.set(e.x + Math.sin(e.yaw) * 0.5, e.y + 1.4 * e.scale, e.z + Math.cos(e.yaw) * 0.5);
   chest(t, _mb); const d = Math.hypot(t.x - e.x, t.z - e.z);
   let p = clamp((0.78 - d / 36) * (e.stats ? e.stats.acc : 1), 0.18, 0.88);
@@ -4833,7 +4841,7 @@ function npcFire(e, t) {
   let end;
   const ST = e.ew && !e.spellCol ? EW_STATS[e.ew] : null, col = e.spellCol ? e.spellCol : e.ew && EW_INFO[e.ew] ? new THREE.Color(EW_INFO[e.ew].glow).getHex() : (e.police ? 0x5fc8ff : 0xffd27a);
   if (ST && ST.pellets) for (let k = 1; k < ST.pellets; k++) { _md.copy(_mb).sub(_ma).normalize(); _md.x += (Math.random() - 0.5) * 0.2; _md.y += (Math.random() - 0.5) * 0.1; _md.z += (Math.random() - 0.5) * 0.2; tracer(_ma, strayRound(_ma, _md.normalize()), col); }
-  if (Math.random() < p && losClear(e.x, e.z, t.x, t.z)) { damageChar(t, ST ? ST.dmg : (e.police ? 14 : 18), (t.x - e.x) / (d || 1), (t.z - e.z) / (d || 1), 'gun', e); end = _mb.clone(); }
+  if (skydeckShot || (Math.random() < p && losClear(e.x, e.z, t.x, t.z))) { damageChar(t, ST ? ST.dmg : (e.police ? 14 : 18), (t.x - e.x) / (d || 1), (t.z - e.z) / (d || 1), 'gun', e); end = _mb.clone(); }
   else { _md.copy(_mb).sub(_ma).normalize(); _md.x += (Math.random() - 0.5) * 0.12; _md.y += (Math.random() - 0.45) * 0.08; _md.z += (Math.random() - 0.5) * 0.12; _md.normalize(); end = strayRound(_ma, _md); }
   boltFx(_ma, end, col); burst(_ma.x, _ma.y, _ma.z, Math.sin(e.yaw), Math.cos(e.yaw), col, 3);
   if (ST && ST.boom && Math.random() < (ST.boom > 2 ? 0.8 : 0.3)) explode(new V3(end.x, Math.max(0.1, end.y - 1), end.z), ST.boom > 2 ? 1.1 : 0.55, e);
@@ -4940,12 +4948,8 @@ function steerTo(e, tx, tz, speed) {                // roads first: if a buildin
   const dx = gx - e.x, dz = gz - e.z, d = Math.hypot(dx, dz) || 1;
   return [dx / d * speed, dz / d * speed, Math.atan2(dx, dz)];
 }
-function reviveFighter(e) {
-  if (e.toJail && JAIL.cells.length && !(e.gi > 4)) { if (e.riot) { e.toJail = false; } else return sendToJail(e); }
-  e.state = 'idle'; e.hp = e.maxHp; e.downT = 0; e.fight = null; e.target = null; e.atk = null; e.aimAmt = 0; e.stun = 0;
-  const h = e.police ? e.gang.route[e.wp % e.gang.route.length] : e.home; e.x = h[0]; e.z = h[1]; e.y = groundAt(e.x, e.z, 0); e.vx = e.vz = 0;
-  if (e.weaponObj) e.weaponObj.visible = false;
-}
+function reviveFighter(e) { respawnCharacter(e); }
+
 function stepFighter(e, dt) {
   e.flash = Math.max(0, e.flash - dt); e.hurt = Math.max(0, e.hurt - dt); e.stun = Math.max(0, (e.stun || 0) - dt);
   e.cool = Math.max(0, (e.cool || 0) - dt); e.fireCool = Math.max(0, (e.fireCool || 0) - dt); e.recoil = (e.recoil || 0) * Math.exp(-10 * dt);
@@ -6151,12 +6155,13 @@ function applyPose(rig, S, t) {
   }
 }
 function stepSkydeckBully(e,dt){
+  if(e.bullyTour){e.rig.root.visible=false;return;}
   e.sitTimer=(e.sitTimer===undefined?45:e.sitTimer)-dt;
   if(e.sitTimer<=0){e.sitting=!e.sitting;e.sitTimer=e.sitting?45:20;}
   const model=e.rig&&e.rig.staticCharacter;
   if(model){const seated=!!(e.sitting&&model.seated);model.standing.visible=!seated;if(model.seated)model.seated.visible=seated;}
   const fi=FOLLOW.indexOf(e);if(fi>=0)FOLLOW.splice(fi,1);
-  Object.assign(e,{x:147.7,z:14,y:TOWER.deck,home:[147.7,14],homeY:TOWER.deck,
+  Object.assign(e,{x:(e.deckSpot||[147.7,14])[0],z:(e.deckSpot||[147.7,14])[1],y:TOWER.deck,home:(e.deckSpot||[147.7,14]).slice(),homeY:TOWER.deck,
     vx:0,vz:0,vy:0,follow:false,fight:null,target:null,atk:null,aimAmt:0,
     inHeli:false,atHQ:false,jailed:false,toJail:false,hidden:false,indoorT:0,
     dropping:false,transitRide:null,state:'idle',hp:e.maxHp,stun:0,hurt:0,flash:0,
@@ -6202,7 +6207,7 @@ function callMeeting() {
 function updateTowerUi() {
   let t = '';
   if (onSkydeck() && !P.car && !TW.meeting) t = '<kbd>G</kbd> Call Bully, Proph & Alvin to a meeting';
-  else if (onSkydeck() && HELI.ready && !HELI.on && Math.hypot(P.x - TOWER.helipad[0], P.z - TOWER.helipad[2]) < 9) t = '<kbd>T</kbd> Board the helicopter with your crew';
+  else if (onSkydeck() && HELI.ready && !HELI.on && !HELI.bullyTour && Math.hypot(P.x - TOWER.helipad[0], P.z - TOWER.helipad[2]) < 9) t = '<kbd>T</kbd> Board the helicopter with your crew';
   else if (nearHatch() && !P.car && !HELI.on) t = '<kbd>U</kbd> Scallywag underground';
   towerPrompt.hidden = !t; if (t && towerPrompt.innerHTML !== t) towerPrompt.innerHTML = t;
 }
@@ -6234,15 +6239,15 @@ function scallyContacts() {
 function renderPhone() {
   const c = scallyContacts(), now = new Date();
   phoneEl.innerHTML = '<div class="notch"></div><div class="bar"><span>' + now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0') + '</span><span>SCALLY 5G ▮▮▮</span></div><h3>Scallywags</h3><div class="list">' +
-    '<button class="all" data-k="wx">WEATHER: ' + esc(ENV.weather.toUpperCase()) + ' (Y)</button><button class="all" data-k="tod">TIME: ' + esc(envLabel().split(' \u00b7 ')[0]) + ' \u2192 +6h</button><button class="all" data-k="pool">POOL PARTY</button><button class="all" data-k="intel">GANG INTEL (I)</button><button class="all" data-k="deck">GO TO SKYDECK (O)</button><button class="all" data-k="meet">CALL A MEETING (H)</button><button class="all" data-k="all">CALL EVERYONE</button>' +
-    c.map((e, i) => { const n = (CHAR_DB[e.char] && CHAR_DB[e.char].name) || e.char, st = isGodTier(e) ? 'God Tier · second in command · ' + (e.sitting ? 'seated' : 'standing') + ' on Skydeck' : e.follow ? 'with you' : e.jailed ? 'in jail' : e.state === 'ko' ? 'down' : '$' + (e.cash || 0) + (e.leader ? ' · leader' : '');
+    '<button class="all" data-k="wx">WEATHER: ' + esc(ENV.weather.toUpperCase()) + ' (Y)</button><button class="all" data-k="tod">TIME: ' + esc(envLabel().split(' \u00b7 ')[0]) + ' \u2192 +6h</button><button class="all" data-k="pool">POOL PARTY</button><button class="all" data-k="intel">GANG INTEL (I)</button><button class="all" data-k="deck">GO TO SKYDECK (O)</button><button class="all" data-k="hospital">GO TO HOSPITAL</button><button class="all" data-k="meet">CALL A MEETING (H)</button><button class="all" data-k="all">CALL EVERYONE</button>' +
+    c.map((e, i) => { const n = (CHAR_DB[e.char] && CHAR_DB[e.char].name) || e.char, st = isGodTier(e) ? 'God Tier · second in command · ' + (e.bullyTour?'city tour with three O.F. models':(e.sitting?'seated':'standing')+' on Skydeck') : e.follow ? 'with you' : e.jailed ? 'in jail' : e.state === 'ko' ? 'down' : '$' + (e.cash || 0) + (e.leader ? ' · leader' : '');
       return '<button data-k="' + i + '"><span class="av">' + esc(n[0]) + '</span><span class="who">' + esc(n) + '<small>' + st + '</small></span><span class="call">✆</span></button>'; }).join('') +
     '<button class="home" data-k="home">Send everyone home</button></div><div class="hint">B to close · click a name to call</div>';
   phoneEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.k;
     if (k === 'wx') { cycleWeather(); renderPhone(); return; } if (k === 'tod') { setHour(ENV.hour + 6); renderPhone(); return; }
     if (k === 'pool') { phoneEl.hidden = true; poolParty(); return; } if (k === 'intel') { phoneEl.hidden = true; toggleIntel(); return; }
-    if (k === 'deck') { teleportSkydeck(); return; } if (k === 'meet') callMeeting(); else if (k === 'all') c.forEach(summon); else if (k === 'home') dismissAll(); else summon(c[+k]);
+    if(k==='hospital'){phoneEl.hidden=true;P.x=HOSPITAL.x;P.z=HOSPITAL.z;P.y=0;P.vx=P.vz=0;P.inside=null;cam.focus.set(P.x,1.4,P.z);cam.yaw=Math.atan2(HOSPITAL.door.nx,HOSPITAL.door.nz);showBanner('Calle Ocho Hospital','Neutral ground · recovery and respawn');return;} if (k === 'deck') { teleportSkydeck(); return; } if (k === 'meet') callMeeting(); else if (k === 'all') c.forEach(summon); else if (k === 'home') dismissAll(); else summon(c[+k]);
     renderPhone();
   }));
 }
@@ -6265,6 +6270,7 @@ function togglePhone() { phoneEl.hidden = !phoneEl.hidden; if (!phoneEl.hidden) 
 const FOLLOW = [];
 function summon(e) {
   if (!e || e.deletedCast || e.follow || e.jailed) return;
+  if(e.bullyEscort){showBanner('Bully’s entourage','His three companions stay with him');return;}
   if(isGodTier(e)){showBanner('Bully · God Tier','Scallywag’s second in command stays on the Skydeck');return;}
   if (e.state === 'ko') { e.state = 'idle'; e.hp = e.maxHp; }
   if (e.tanning) return;
@@ -6345,7 +6351,7 @@ function buildHeli(g) {
   Object.assign(HELI, { g: root, rotor: rp, tail: tp, ready: true });
 }
 function boardHeli() {
-  if (!HELI.ready || HELI.on) return;
+  if (!HELI.ready || HELI.on || HELI.bullyTour) return;
   HELI.on = true; HELI.landed = false; P.armed = false; rig.root.visible = false; HELI.vx = HELI.vy = HELI.vz = 0;
   const crew = ['proph', 'alvin'].map(k => TW.cast[k]).filter(e=>e&&!e.deletedCast);
   for (const e of FOLLOW) if (crew.length < 3 && !isGodTier(e) && !e.deletedCast && !crew.includes(e)) crew.push(e);
@@ -6428,7 +6434,7 @@ function fleeFromCops(e, W, dt) {
 }
 const JAIL = { cells: EXTRA ? EXTRA.cells : [], inmates: [], bailT: 0 };
 function sendToJail(e) {
-  if(isGodTier(e))return;
+  if(isGodTier(e)||isSkydeckProtected(e))return;
   const occ = c => JAIL.inmates.filter(i => i.cell === c).length; let ci = 0; for (let i = 0; i < JAIL.cells.length; i++) if (occ(i) < occ(ci)) ci = i;
   const [cx, cz] = JAIL.cells[ci] || [0, -142];
   e.jailed = true; e.cell = ci; e.toJail = false; e.homeBack = e.home; e.roleBack = e.role; e.role = 'hang'; e.wide = true;
@@ -6554,7 +6560,8 @@ function updateRepairs(dt) {
 
 // ---------- per-frame + keys ----------
 function updateScally(dt, now) {
-  if(TW.bullyLights)for(const light of TW.bullyLights)light.visible=!isDeletedCharacter('bully');
+  updateBullyEntourage();updateBullyTour(dt);
+  if(TW.bullyLights)for(const light of TW.bullyLights)light.visible=!HELI.bullyTour&&!isDeletedCharacter('bully');
   if (!updateScally.hov && CARS.length > 6) { updateScally.hov = true; CARS.filter(c => !c.police && c.gang === undefined && c.kind !== 'taxi').slice(0, 5).forEach(c => { c.hover = true; }); }
   for (const W of WARS) if (!W.over && !W.riot && W.copsIn && W.fighters.length > 16 && W.t - (W.copsAt || 0) > 6) deployWarship(W);
   if (!TW.placed && CHAR_MODELS && Object.keys(CHAR_MODELS).length > 3) placeTowerCast();
@@ -6659,6 +6666,7 @@ function drawStatusMap(now) {
   { const [a, b] = stP(172, ST_Z0), [d, e] = stP(ST_X1, ST_Z1); c.fillStyle = 'rgba(30,80,140,.35)'; c.fillRect(a, b, d - a, e - b); }
   if (TOWER) { const [a, b] = stP(TOWER.center[0], TOWER.center[1]); c.fillStyle = '#fcee0a'; c.beginPath(); c.arc(a, b, 4.5, 0, 7); c.fill(); c.fillStyle = '#fff7b0'; c.font = '700 9px sans-serif'; c.fillText('SKYDECK', a - 18, b - 7); }
   if (EXTRA) { const [x0, x1, z1, z0] = EXTRA.jail, [a, b] = stP(x0, z1), [d, e] = stP(x1, z0); c.fillStyle = 'rgba(80,120,255,.45)'; c.fillRect(a, b, d - a, e - b); c.fillStyle = '#cfe0ff'; c.font = '700 9px sans-serif'; c.fillText('JAIL ' + JAIL.inmates.length, a + 2, b - 2); }
+  {const [x,z]=stP(HOSPITAL.x,HOSPITAL.z);c.fillStyle='#67ffc3';c.font='bold 12px sans-serif';c.fillText('+',x-4,z+4);c.font='700 8px sans-serif';c.fillText('HOSPITAL',x-20,z-7);}
   // burnt shops
   for (const B of DAMAGED) { const [a, b] = stP(B.door.x, B.door.z); c.fillStyle = '#5a3a2a'; c.fillRect(a - 2.5, b - 2.5, 5, 5); }
   for (const F of RIOT.fires) { const [a, b] = stP(F.g.position.x, F.g.position.z); c.fillStyle = Math.floor(now * 6) % 2 ? '#ff7a2a' : '#ffd23a'; c.beginPath(); c.arc(a, b, 2.5, 0, 7); c.fill(); }
@@ -6854,6 +6862,8 @@ function threatNear(e) {
   return null;
 }
 function stepCivilian(e, dt) {
+  if(e.state==='ko')return;
+  if(stepSkydeckDefender(e,dt))return;
   if (civilianTransit(e,dt)) return;
   e.flash = Math.max(0, e.flash - dt); e.hurt = Math.max(0, e.hurt - dt); e.stun = Math.max(0, e.stun - dt);
   if (e.state === 'ko') { e.koT += dt; if (e.koT > 25) { const p = pick(WANDER_PTS), [x, z] = toPavement(p[0], p[1]); Object.assign(e, { state: 'idle', hp: e.maxHp, koT: 0, x, z, y: 0, wgoal: null }); } return; }
@@ -6981,7 +6991,7 @@ initStreetLife();
    get. Each has someone working the counter.
    ============================================================ */
 const KIND_OF = { 'THE CROWN & LION': 'pub', 'NOODLES': 'bar', 'TEA HOUSE': 'bar', 'TONIC': 'bar', 'BATHHOUSE': 'bar', 'ARCADE': 'arcade', 'VIBES': 'arcade', 'RADIO': 'arcade',
-  'PAWN': 'shop', 'CLOCKWORKS': 'shop', 'COGS': 'shop', 'OIL & GAS': 'shop', 'HOTEL': 'lobby' };
+  'PAWN': 'shop', 'CLOCKWORKS': 'shop', 'COGS': 'shop', 'OIL & GAS': 'shop', 'HOTEL': 'lobby', 'CALLE OCHO HOSPITAL':'hospital' };
 const INTERIORS = {};
 const titleCase = w => w.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 const inLightA = new THREE.PointLight(0xffc58a, 0, 26, 1.5), inLightB = new THREE.PointLight(0xffffff, 0, 26, 1.5);
@@ -7356,6 +7366,7 @@ function buildInterior(kind, ox, oz) {
     bar: { floor: LM({ map: TEXS.planks(false) }), wall: LM({ map: TEXS.bricks() }), ceil: 0x1a120e, la: 0xffc58a, lb: 0xff9f5a },
     arcade: { floor: LM({ map: TEXS.grid() }), wall: LM(0x1c1030), ceil: 0x0a0812, la: 0xff7adf, lb: 0x7af0ff },
     shop: { floor: LM({ map: TEXS.planks(true) }), wall: LM({ map: TEXS.plaster('#4a5a44') }), ceil: 0x2a2620, la: 0xffd9a0, lb: 0xfff0d0 },
+    hospital:{floor:LM(0xdce5e5),wall:LM(0xbcd5d3),ceil:0xe0ecec,la:0xe5ffff,lb:0xc8eaff},
     lobby: { floor: LM({ map: TEXS.checker() }), wall: LM({ map: TEXS.plaster('#5a2a2a') }), ceil: 0x2a1a14, la: 0xffe0b0, lb: 0xffd090 },
     pub: { floor: LM({ map: TEXS.planks(false) }), wall: LM({ map: TEXS.plaster('#22402e') }), ceil: 0x1c0f08, la: 0xffb36b, lb: 0xffd2a0 }
   }[kind];
@@ -7372,7 +7383,12 @@ function buildInterior(kind, ox, oz) {
   box(0.9, 0.28, 0.06, glow(0x46ff6a), 0, 2.85, 5.96);                                                            // EXIT light over the door
   R.sign = box(3.4, 1.3, 0.12, signMat('HOTEL', 0xff2fd6), 0, 2.55, -5.92);
   const dark = LM(0x2a1a12), brass = BRASS;
-  if (kind === 'bar') {
+  if(kind==='hospital'){
+    box(5,.95,.85,LM(0x79b7b0),0,0,-3.8,true);box(5.1,.08,1,LM(0xe6f2ef),0,.95,-3.8);
+    for(const x of [-5.5,5.5])for(const z of [-2,2]){box(1.8,.45,2.5,LM(0x5b747c),x,0,z,true);box(1.8,.18,2.5,LM(0xe6eeed),x,.45,z);box(1.3,.13,.55,LM(0xffffff),x,.63,z-.8);}
+    box(.22,1.1,.05,glow(0x44ddaa),0,1.8,-5.85);box(.85,.22,.05,glow(0x44ddaa),0,2.24,-5.82);
+    R.keeper=[0,-4.9,0xbfe8dc,'idle'];
+  }else if (kind === 'bar') {
     box(9, 1.05, 0.8, dark, 0, 0, -3.6, true); box(9.1, 0.06, 0.95, brass, 0, 1.05, -3.6);
     box(10, 0.08, 0.35, dark, 0, 1.15, -5.8); box(10, 0.08, 0.35, dark, 0, 1.75, -5.8);
     const bc = [0x8cff4f, 0xffb02e, 0xff2fd6, 0x2ff2ff, 0xd9a441];
@@ -7418,7 +7434,18 @@ function buildInterior(kind, ox, oz) {
   }
   finishInterior(R);
 }
-['bar', 'arcade', 'shop', 'lobby', 'pub'].forEach((k, i) => buildInterior(k, 1000 + i * 60, 1000));
+['bar', 'arcade', 'shop', 'lobby', 'pub', 'hospital'].forEach((k, i) => buildInterior(k, 1000 + i * 60, 1000));
+
+// Reuse a central building as a hospital, with a clear, neutral entrance.
+const HOSPITAL=(()=>{
+  const building=BUILDINGS.filter(b=>b.word!=='THE CROWN & LION').sort((a,b)=>Math.hypot(a.door.x,a.door.z)-Math.hypot(b.door.x,b.door.z))[0];
+  const door=building.door;building.word=door.word='CALLE OCHO HOSPITAL';door.col=0x67ffc3;
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(8,1.6),signMat('+ HOSPITAL',0x67ffc3));sign.position.set(door.x+door.nx*.3,4,door.z+door.nz*.3);sign.rotation.y=Math.atan2(door.nx,door.nz);scene.add(sign);
+  const [x,z]=freeSpot(door.x+door.nx*3.5,door.z+door.nz*3.5);
+  return {building,door,x,z,name:'Calle Ocho Hospital'};
+})();
+const turfBeforeHospital=turfAt;
+turfAt=function(x,z){return Math.hypot(x-HOSPITAL.x,z-HOSPITAL.z)<12?-1:turfBeforeHospital(x,z);};
 
 /* ---- gang bosses: each crew's boss holds court inside a business on its own turf,
    with two armed guards. The HQ is marked over its door; walk in to meet them. ---- */
@@ -7719,6 +7746,7 @@ function frame(nowMs) {
     updateTraffic(dt, now); updateDrones(dt, now); updateSignalLenses(now, dt); updateSmoke(dt);
     renderFrame(now); requestAnimationFrame(frame); return;
   }
+  updateCharacterRespawns(dt);updateSkydeckDefense();
   const sdt = freeze > 0 ? dt * 0.08 : dt;           // hit-stop slows the simulation, not the camera
   if (freeze > 0) freeze -= dt;
   if (!P.car && !HELI.on && !P.jailT && !TR.ride) { combatPlayer(sdt); updateWeapon(sdt); }
@@ -8512,6 +8540,115 @@ addEventListener('keydown', e => {
 canvas.addEventListener('wheel', e => { if (cam.fp && !P.car && game.inputOn) { e.stopImmediatePropagation(); e.preventDefault(); cycleGun(Math.sign(e.deltaY)); } }, { passive: false, capture: true });
 window.__AR = { P: () => P, VM, GUNS, cam: () => cam, resetArsenal, switchGun };
 // ==== ARSENAL END ====
+// ==== SKYDECK RULES BEGIN ====
+function actorOnSkydeck(actor){
+  return !!(actor&&TOWER&&Math.abs((actor.y||0)-TOWER.deck)<3&&Math.abs(actor.x-TOWER.center[0])<22&&actor.z>-38&&actor.z<25);
+}
+function isSkydeckProtected(actor){return !!(actor&&actor.gi===SCALLY&&!actor.deletedCast&&actorOnSkydeck(actor));}
+function isSkydeckRival(actor){return !!(actor&&!actor.deletedCast&&!actor.police&&actor.gi!==SCALLY&&actorOnSkydeck(actor)&&(actor===P||actor.gang&&Number.isInteger(actor.gi)&&actor.gi>=0));}
+function updateSkydeckDefense(){
+  const actors=enemies.concat(CIVS),rivals=actors.filter(e=>isSkydeckRival(e)&&e.state!=='ko'&&!e.hidden&&!e.inHeli);
+  if(isSkydeckRival(P)&&P.state==='ok')rivals.push(P);
+  let index=0;
+  for(const e of actors){
+    const defending=isSkydeckProtected(e)&&e.state!=='ko'&&!e.hidden&&!e.inHeli;
+    e.skydeckTarget=defending&&rivals.length?rivals[index++%rivals.length]:null;
+    if(!e.skydeckTarget&&e.skydeckDuty){
+      Object.assign(e,e.skydeckDuty);e.skydeckDuty=null;e.npcAim=false;e.aimAmt=0;e.target=null;
+      armNpc(e,e.skydeckWeapon||'fists');e.skydeckWeapon=null;
+    }
+  }
+}
+function stepSkydeckDefender(e,dt){
+  const target=e.skydeckTarget;if(!target||!isSkydeckProtected(e)||e.inHeli)return false;
+  if(!e.skydeckDuty){e.skydeckDuty={pose:e.pose,mhPose:e.mhPose,swimming:e.swimming,tanning:e.tanning};e.skydeckWeapon=e.weapon||'fists';armNpc(e,'pistol');}
+  e.pose=null;e.mhPose=null;e.tanning=false;e.npcAim=true;e.aimAmt=1;e.atk=null;e.vx=e.vz=0;
+  e.yaw=Math.atan2(target.x-e.x,target.z-e.z);e.aimPoint=e.aimPoint||new V3();chest(target,e.aimPoint);
+  if(isGodTier(e)){e.sitting=false;e.sitTimer=20;const m=e.rig.staticCharacter;if(m){m.standing.visible=true;if(m.seated)m.seated.visible=false;}}
+  if(e.weaponObj)e.weaponObj.visible=true;
+  e.fireCool=Math.max(0,(e.fireCool||0)-dt);e.recoil=(e.recoil||0)*Math.exp(-10*dt);
+  if(e.fireCool<=0)npcFire(e,target);
+  return true;
+}
+function characterGang(actor){return Number.isInteger(actor.gi)&&actor.gi>=0&&GANGS[actor.gi]&&!actor.police?GANGS[actor.gi]:null;}
+function respawnCharacter(actor){
+  if(actor.deletedCast||isDeletedCharacter(actor.char))return;
+  const gang=characterGang(actor),hub=gang&&gang.spots&&gang.spots[0];
+  const [x,z]=hub?freeSpot(hub[0],hub[1]):freeSpot(HOSPITAL.x,HOSPITAL.z);
+  if(actor.fight&&actor.fight.fighters)actor.fight.fighters=actor.fight.fighters.filter(e=>e!==actor);
+  const fi=FOLLOW.indexOf(actor);if(fi>=0)FOLLOW.splice(fi,1);
+  if(actor.transitRide){const train=actor.transitRide.T;if(train&&train.passengers)train.passengers=train.passengers.filter(e=>e!==actor);}
+  if(actor===P){
+    if(P.car)exitCar();if(P.inside)leaveInterior();if(HELI.on){HELI.landed=true;leaveHeli();}TR.ride=null;TR.wait=null;P.inside=null;P.jailT=0;P.wanted=0;P.flying=false;
+  }
+  const stripped=!!(actor.state==='ko'&&gang&&actor.gi!==SCALLY);
+  Object.assign(actor,{x,z,y:groundAt(x,z,0),home:[x,z],homeY:0,vx:0,vz:0,vy:0,ax:0,az:0,
+    state:actor===P?'ok':'idle',hp:actor.maxHp||100,koT:0,downT:0,deathTimer:0,fight:null,target:null,atk:null,
+    aimAmt:0,hurt:0,flash:0,stun:0,follow:false,hidden:false,jailed:false,toJail:false,inHeli:false,
+    indoorT:0,atHQ:false,goDoor:null,inDoor:null,transitRide:null,wgoal:null,guardOf:null,invuln:actor===P?3:0});
+  if(stripped){actor.cash=0;if(actor===P){CC_GAME.equipCharacterWeapon(P,'fists');P.arsenal={};P.mag=P.reserve=0;}else armNpc(actor,'fists');}
+  if(actor===P){rig.root.visible=true;rig.root.position.set(x,actor.y,z);cam.focus.set(x,actor.y+1.4,z);endHunts();showBanner('Respawned',gang?gang.name+' turf':HOSPITAL.name);}
+  else{
+    if(!enemies.includes(actor)&&!CIVS.includes(actor)&&!COPS.includes(actor)){
+      if(gang){enemies.push(actor);if(typeof BOSSES!=='undefined')for(const boss of BOSSES)boss.crew=boss.crew.filter(e=>e!==actor);actor.boss=actor.guard=false;}
+      else{actor.civ=true;actor.speed=1.1;CIVS.push(actor);}
+      actor.lodSlot=0;actor.lodAcc=0;
+    }
+    actor.rig.root.scale.setScalar(actor.scale||1);actor.rig.root.position.set(x,actor.y,z);actor.rig.root.visible=true;if(actor.bar)actor.bar.g.visible=false;}
+}
+function updateCharacterRespawns(dt){
+  const indoor=typeof INTERIORS==='undefined'?[]:Object.values(INTERIORS).flatMap(room=>[room.keeper,...room.extras||[]]).filter(Boolean);
+  const bosses=typeof BOSSES==='undefined'?[]:BOSSES.flatMap(b=>b.crew);
+  const actors=[...new Set(enemies.concat(CIVS,COPS,indoor,bosses))];
+  for(const actor of actors){
+    if(actor.deletedCast||isDeletedCharacter(actor.char))continue;
+    if(actor.state==='ko'){actor.deathTimer=(actor.deathTimer||0)+dt;if(actor.deathTimer>=8)respawnCharacter(actor);}
+    else actor.deathTimer=0;
+  }
+}
+function updateBullyEntourage(){
+  const bully=TW.cast.bully;if(!bully||bully.deletedCast)return;
+  const escorts=(bully.escorts||[]).filter(e=>!e.deletedCast&&!isDeletedCharacter(e.char));
+  for(const e of TW.ofs)if(escorts.length<3&&!escorts.includes(e)&&e.char&&e.char.startsWith('ofmodel')&&!isDeletedCharacter(e.char)&&!e.deletedCast)escorts.push(e);
+  bully.escorts=escorts.slice(0,3);
+  if(bully.bullyTour)return;
+  const spot=bully.deckSpot||[147.7,14];
+  bully.escorts.forEach((e,i)=>{
+    const home=[spot[0]+[-1.8,1.8,0][i],spot[1]+[1.3,1.3,2.5][i]];
+    if(!e.bullyEscort){e.x=home[0];e.z=home[1];e.bullyEscort=true;}
+    e.home=home;e.homeY=TOWER.deck;e.y=TOWER.deck;e.special='bullyEscort';e.swimming=false;e.pose=null;e.mhPose=null;e.tanning=false;e.follow=false;e.faceYaw=bully.yaw;
+  });
+}
+function updateBullyTour(dt){
+  const bully=TW.cast.bully;if(!bully||bully.deletedCast)return;
+  if(!HELI.bullyTour){
+    bully.tourHours=(bully.tourHours||0)+dt*ENV.speed;
+    if(bully.tourHours<3||!HELI.ready||HELI.on||!HELI.landed||bully.skydeckTarget)return;
+    updateBullyEntourage();if(bully.escorts.length!==3)return;
+    const [x,y,z]=TOWER.helipad,alt=Math.max(180,...solids.filter(b=>Number.isFinite(b.h)&&b.x0<200&&b.x1>-150&&b.z0<150&&b.z1>-150).map(b=>b.h+20));
+    HELI.bullyTour={index:0,crew:[bully,...bully.escorts],route:[[x,alt,z],[-115,alt,-110],[115,alt,-110],[115,alt,110],[-115,alt,110],[x,alt,z],[x,y,z]]};
+    HELI.landed=false;HELI.bullyTour.crew.forEach(e=>{e.bullyTour=true;e.inHeli=true;e.fight=null;e.skydeckTarget=null;e.rig.root.visible=false;});
+    showBanner('Bully’s city tour','Bully and three O.F. models take Scallywag One for a spin');
+  }
+  const tour=HELI.bullyTour,[tx,ty,tz]=tour.route[tour.index],dx=tx-HELI.x,dy=ty-HELI.y,dz=tz-HELI.z,d=Math.hypot(dx,dy,dz),step=Math.min(d,(Math.abs(dy)>10?25:45)*dt);
+  if(d>0){HELI.x+=dx/d*step;HELI.y+=dy/d*step;HELI.z+=dz/d*step;}
+  if(Math.hypot(dx,dz)>.1)HELI.yaw=Math.atan2(dx,dz);
+  HELI.g.position.set(HELI.x,HELI.y,HELI.z);HELI.g.rotation.set(0,HELI.yaw,0);HELI.rotor.rotation.y+=dt*28;HELI.tail.rotation.x+=dt*40;
+  for(const e of tour.crew){e.x=HELI.x;e.y=HELI.y;e.z=HELI.z;e.rig.root.visible=false;}
+  if(d<1){
+    tour.index++;
+    if(tour.index===tour.route.length){
+      HELI.bullyTour=null;HELI.landed=true;bully.tourHours=0;
+      const spots=[[147.7,14],[165.7,14],[165.7,-13],[147.7,-13]];bully.deckSeat=((bully.deckSeat||0)+1)%spots.length;bully.deckSpot=spots[bully.deckSeat];bully.sitting=true;bully.sitTimer=45;
+      tour.crew.forEach(e=>{e.bullyTour=false;e.inHeli=false;e.y=TOWER.deck;e.rig.root.visible=true;e.bullyEscort=false;});
+      stepSkydeckBully(bully,0);updateBullyEntourage();
+      if(TW.bullyLights)TW.bullyLights.forEach((light,i)=>light.position.set(bully.x+(i?1.9:-1.5),TOWER.deck+2.7,bully.z+(i?1.4:-2.2)));
+      showBanner('Back on the Skydeck','Bully and his three companions settle into a new spot');
+    }
+  }
+}
+// ==== SKYDECK RULES END ====
+
 // ==== CC GLUE BEGIN ====
 // ---------- Character Creator hookup: L opens it; Play as / Spawn on street come back here ----------
 function spawnCivAt(x, z, id, opts = {}) {
@@ -8812,7 +8949,7 @@ function openGangPick(after) {
 { const b = document.getElementById('gangBtn'); if (b) b.addEventListener('click', () => openGangPick()); updateGangBtn(); }
 // hunts: a private war between a crew and you
 const HUNTS = [];
-function onSkydeck() { return TOWER && TOWER.bar && Math.abs(P.y - TOWER.deck) < 3 && Math.hypot(P.x - TOWER.bar[0], P.z - TOWER.bar[1]) < 60; }
+function onSkydeck() { return actorOnSkydeck(P); }
 function startHunt(gi, hunters, why) {
   let W = HUNTS.find(h => !h.over && h.a === gi); if (!W) { W = { a: gi, b: P.gi, pos: new V3(P.x, 0, P.z), t: 0, over: false, playerHunt: true, fighters: [P], spotted: true, copsIn: false, drone: null, calm: 0 }; HUNTS.push(W); showBanner(why || 'Rival turf', (GANGS[gi] ? GANGS[gi].name : 'They') + ' are coming for you'); }
   for (const e of hunters) if (!e.fight && e.state !== 'ko' && !e.jailed && !(e.indoorT > 0)) { e.fight = W; e.target = P; W.fighters.push(e); if (e.weaponObj) e.weaponObj.visible = true; }
@@ -8825,13 +8962,7 @@ setInterval(() => {
   if (game.state !== 'playing' || P.gi == null) return;
   for (const W of HUNTS) { W.pos.set(P.x, 0, P.z); if (P.state === 'ko') W.over = true; }
   for (let i = HUNTS.length - 1; i >= 0; i--) if (HUNTS[i].over) HUNTS.splice(i, 1);
-  // the Skydeck: anyone who isn't a Scallywag gets mobbed
-  if (onSkydeck() && P.gi !== SCALLY) {
-    const crowd = enemies.filter(e => e.gi === SCALLY && !e.police && Math.abs(e.y - TOWER.deck) < 3 && Math.hypot(e.x - P.x, e.z - P.z) < 45 && !e.swimming);
-    crowd.forEach(e => { e.special = null; e.pose = null; e.mhPose = null; e.tanning = false; if (!e.weapon) armNpc(e, 'fists'); });
-    if (crowd.length) startHunt(SCALLY, crowd, 'Skydeck');
-    return;
-  }
+  if(onSkydeck())return; // shared defense below handles player and NPC intruders
   const own = turfAt(P.x, P.z), rival = own >= 0 && own !== P.gi && !(GANGS[own] && GANGS[own].retired) && !P.inside && !P.jailT && !(P.flying && P.y > 6);
   if (rival) {
     P.trespassT = (P.trespassT || 0) + 0.25; P.safeT = 0;
@@ -8935,7 +9066,7 @@ $('#creatorMenuBtn').addEventListener('click', () => { togglePause(); CC.ui.togg
 $('#optionsTuning').appendChild($('#tune'));
 $('#tune').querySelector('summary').textContent = 'Movement & camera';
 $('#tune').open = true;
-window.streetDemo = { explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
+window.streetDemo = { HOSPITAL, actorOnSkydeck, isSkydeckProtected, isSkydeckRival, updateSkydeckDefense, stepSkydeckDefender, respawnCharacter, updateCharacterRespawns, updateBullyTour, updateBullyEntourage, damageChar, npcFire, explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; updateCharacterRespawns(dt);updateSkydeckDefense(); for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
 })();
 </script>
 

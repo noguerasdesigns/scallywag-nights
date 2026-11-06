@@ -93,8 +93,8 @@ Run `node tools/test-character-deletion.cjs` for deletion and restoration checks
 ## Bully
 Bully uses the supplied textured model in its authored pose (the asset has no skeleton),
 normalized to 2.1 metres. He is the Scallywags’ permanent second in command and a
-God Tier NPC: damage, knockouts, arrests, summons, and helicopter rides cannot
-remove him from his Skydeck post. Deleting him through the editor remains reversible.
+God Tier NPC: damage, knockouts, arrests, and summons cannot remove him from
+his Skydeck post. His scheduled helicopter tours are the exception. Deleting him through the editor remains reversible.
 
 Bully’s seated pose uses a separate optimized model, loaded once and reused. He
 sits for 45 seconds and stands for 20; Skydeck meetings bring him to his feet.
@@ -107,3 +107,20 @@ and model triangle-budget checks. The seated model is reduced from 1,995,000 to
 Selecting Bully in All Characters shows his supplied model, with Standing and
 Sitting previews. Edit appearance switches to the creator body and outfit. His
 Skydeck seat has warm key and cool rim lighting within the existing light budget.
+
+The replacement standing Bully model is optimized from 1,896,116 to 23,999
+triangles, with textures capped at 2048 pixels. The original upload is untouched.
+
+## Skydeck defense, respawning, and Bully’s entourage
+All Scallywags on the Skydeck, including Bully and every O.F. model, shoot at
+rival intruders and take no damage there. Their defensive shots defeat rivals.
+Gang members respawn on their own turf; rivals lose their money and weapons.
+Characters without a gang respawn at Calle Ocho Hospital, a marked neutral
+building with a reception desk, nurse, and recovery beds. Its entrance is on
+the map and reachable from the phone’s Go to Hospital button.
+
+Bully keeps three O.F. models with him. Every three in-game hours he takes them
+on a helicopter tour, returns to the helipad, and sits at a different Skydeck
+spot. Tours wait while the player is using the helicopter or Bully is defending.
+Run `node tools/test-skydeck-rules.cjs` for rule checks. The repeatable browser
+checks are at `/tools/qa-skydeck.html` on the local server.
