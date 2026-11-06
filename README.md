@@ -60,3 +60,13 @@ Civilians walk to nearby Metromover stations; civilians and patrolling NPCs can 
 stopped trains and get off after one to three stops. Passengers are hidden inside
 the enclosed train cars, carried with the train, and excluded from street collisions.
 Run `node tools/test-transit.cjs` for passenger lifecycle regression checks.
+
+## Edit the cast and NPCs
+Open Menu → Character Creator → All characters to search the full city cast,
+including police, gang members, civilians, and custom NPCs. Save or Update applies
+the editable appearance to all instances of that character, including shopkeepers.
+Changes persist in this browser. Restore Original restores its imported model.
+Imported models do not contain creator recipes: editing replaces their appearance
+with the creator body and outfit rather than modifying the original sculpt directly.
+Hair uses an opaque, depth-writing cutout material to avoid translucent strand overlays.
+Run `node tools/test-character-editor.cjs` for cast-update and hair-material checks.

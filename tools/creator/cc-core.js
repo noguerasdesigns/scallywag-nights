@@ -50,6 +50,13 @@
     return texCache.get(path);
   };
   // ---- dye: recolour a textured garment by its luminance so any colour reads naturally ----
+  // Hair cards use cutout alpha, never blended opacity or disabled depth writes.
+  function solidHairMaterial(mat) {
+    mat.opacity = 1; mat.transparent = false; mat.depthWrite = true; mat.depthTest = true;
+    mat.alphaTest = 0.25; mat.side = THREE.DoubleSide; mat.needsUpdate = true;
+    return mat;
+  }
+  CC.fixHairMaterial = solidHairMaterial;
   function dyeMaterial(mat, color, dye) {
     mat.color.set(color || '#ffffff');
     mat.userData.dye = !!dye;
@@ -279,7 +286,7 @@
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         mats.forEach(mt => {
           const hairLike = inf.slot === 'hair' || inf.slot === 'beard' || inf.slot === 'brows';
-          if (hairLike) { mt.userData.hairMode = true; mt.alphaTest = 0.5; mt.transparent = false; mt.side = THREE.DoubleSide; mt.roughness = 0.5; mt.metalness = 0; dyeMaterial(mt, recipe.hairColor || it.color || '#ffffff', !!(recipe.hairColor || it.dye)); }
+          if (hairLike) { mt.userData.hairMode = true; solidHairMaterial(mt); mt.roughness = 0.5; mt.metalness = 0; dyeMaterial(mt, recipe.hairColor || it.color || '#ffffff', !!(recipe.hairColor || it.dye)); }
           else { mt.side = THREE.DoubleSide; mt.shadowSide = THREE.FrontSide; mt.alphaTest = mt.map && alphaKind(src, mt.map) === 'cut' ? 0.5 : 0; mt.transparent = false; mt.depthWrite = true; mt.opacity = 1; dyeMaterial(mt, it.color || '#ffffff', !!it.dye); }
           { const PRI = { underTop: 1, underBottom: 1, underFull: 1, legwear: 2, shoes: 3, bottom: 4, top: 5, full: 5, acc: 6, beard: 7, brows: 7, hair: 8, hat: 9 }[inf.slot] || 5; mt.polygonOffset = true; mt.polygonOffsetFactor = -0.5 - PRI * 0.5; mt.polygonOffsetUnits = -2 - PRI * 4; }
         });
@@ -288,14 +295,6 @@
         let parent = null; scene.traverse(o => { if (!parent && parentName && o.name === parentName && !o.isBone) parent = o; });
         (parent || body.parent || scene).add(m);
         m.bind(sk, src.bindMatrix.clone());
-        if (['hair', 'beard', 'brows'].includes(inf.slot)) {      // soft strand edges: a blended pass over the cut-out one
-          const soft = m.clone();
-          soft.material = mats.map(mt => { const b = mt.clone(); b.userData = Object.assign({}, mt.userData, { dyePatched: false }); b.alphaTest = 0.04; b.transparent = true; b.depthWrite = false; b.side = THREE.DoubleSide; return b; });
-          if (!Array.isArray(m.material)) soft.material = soft.material[0];
-          [].concat(soft.material).forEach((b, i) => dyeMaterial(b, '#' + mats[i].color.getHexString(), !!mats[i].userData.dye));
-          soft.renderOrder = 2; soft.userData.ccItem = it.id; soft.frustumCulled = false;
-          (parent || body.parent || scene).add(soft); soft.bind(sk, src.bindMatrix.clone());
-        }
         // MakeHuman garments often have faces wound the wrong way: a back-face twin fills those holes,
         // pushed slightly behind so the real front faces always win where both exist
         if (false) {

@@ -77,15 +77,15 @@
 #cc .ccnote{color:var(--muted,#8b94a8);font-size:12px}
 #cc .cccredits{position:absolute;inset:60px 40px;background:rgba(8,9,14,.96);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;z-index:3;font:400 12px/1.5 var(--mono)}
 #cc .cccredits[hidden]{display:none}
-@media (max-width:900px){#cc{grid-template-columns:1fr;grid-template-rows:50px 42vh 1fr auto;overflow:auto}#cc aside.l{display:none}#cc header{grid-column:1}#cc footer{grid-column:1;padding:8px}#cc aside.r{border:0}}
+#cc .cctabs{flex-wrap:wrap} @media (max-width:900px){#cc{grid-template-columns:1fr;grid-template-rows:50px 42vh 1fr auto;overflow:auto}#cc aside.l{display:block;max-height:24vh;overflow:auto}#cc header{grid-column:1}#cc footer{grid-column:1;padding:8px}#cc aside.r{border:0}}
 `;
   const el = document.createElement('div'); el.id = 'cc'; el.hidden = true;
   el.innerHTML = `<style>${css}</style>
 <header><h1>Character <b>Creator</b></h1><span class="ccnote" id="ccCount"></span><div class="ccsp"></div>
  <button class="ccbtn" data-a="new-f">+ New ♀</button><button class="ccbtn" data-a="new-m">+ New ♂</button><button class="ccbtn" data-a="rand">Randomize</button><button class="ccbtn" data-a="close">Close ✕</button></header>
-<aside class="l"><div class="cctabs"><button data-lt="mine" class="on">My characters</button><button data-lt="groups">Groups</button></div>
+<aside class="l"><div class="cctabs"><button data-lt="mine" class="on">My characters</button><button data-lt="cast">All characters</button><button data-lt="groups">Groups</button></div>
  <div style="padding:8px"><input type="search" id="ccWho" placeholder="Search characters"></div><div class="ccscroll" id="ccList"></div></aside>
-<div class="ccstage"><canvas id="ccCanvas"></canvas><div class="ccnm"><input type="text" id="ccName" maxlength="32" placeholder="Name"></div><div class="ccload" id="ccLoad"></div><div class="cchint">Drag to turn · scroll to zoom · double-click to reset view</div>
+<div class="ccstage"><canvas id="ccCanvas"></canvas><div class="ccnm"><input type="text" id="ccName" maxlength="32" placeholder="Name"></div><div class="ccload" id="ccLoad"></div><div class="ccnote" id="ccCastNote" hidden style="position:absolute;top:12px;left:12px;right:12px;padding:10px;background:#080a12dd">Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.</div><div class="cchint">Drag to turn · scroll to zoom · double-click to reset view</div>
  <div class="cccredits" id="ccCredits" hidden></div></div>
 <aside class="r"><div class="cctabs" id="ccTabs"><button data-t="body" class="on">Body</button><button data-t="skin">Skin & Eyes</button><button data-t="hair">Hair</button><button data-t="outfit">Outfit</button><button data-t="pose">Pose</button></div>
  <div id="ccPanel" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
@@ -348,6 +348,7 @@
   // ---------------- actions ----------------
   function msg(s) { $('#ccMsg').textContent = s; }
   function save() {
+    if (cur && cur.fromCast) return applyCast().catch(e => msg('Could not update: ' + e.message));
     const m = loadMine(); if (cur.fromCast) { cur.id = uid(); delete cur.fromCast; syncCastBtns(); }
     cur.saved = Date.now(); m[cur.id] = JSON.parse(JSON.stringify(cur)); saveMine(m); listTab = 'mine';
     el.querySelectorAll('[data-lt]').forEach(x => x.classList.toggle('on', x.dataset.lt === 'mine')); renderList(); msg('Saved ' + cur.name);
@@ -370,10 +371,12 @@
     if (sex === 'm' && Math.random() < 0.4) its.push(pickFrom(['beard']));
     r.items = its.filter(Boolean).map(id => ({ id, color: Math.random() < 0.4 ? '#' + new THREE.Color().setHSL(Math.random(), 0.45, 0.35).getHexString() : null, dye: false }));
     r.items.forEach(i => { if (i.color) i.dye = true; });
-    cur = r; $('#ccName').value = r.name; renderPanel(); renderList(); rebuild();
+    if (cur && cur.fromCast) { r.fromCast=cur.fromCast; r.id=cur.fromCast; }
+    cur = r; $('#ccName').value = r.name; renderPanel(); renderList(); rebuild(); syncCastBtns();
   }
   async function playAs() {
     if (!window.CC_GAME) return msg('Play as is only available in the game.');
+    if (cur.fromCast) { await applyCast(); CC_GAME.playCast(cur.fromCast); close(); return; }
     msg('Suiting up…'); const b = await CC.build(finalRecipe(cur)); CC_GAME.playAs(b, cur); close();
   }
   async function spawn() {
@@ -432,19 +435,31 @@
   const CAST_STORE = 'scally_cc_cast_v1';
   function castMap() { try { return JSON.parse(localStorage.getItem(CAST_STORE) || '{}') || {}; } catch (e) { return {}; } }
   function syncCastBtns() {
-    const id = cur && cur.fromCast; $('#ccCastBtn').hidden = !id; $('#ccUncastBtn').hidden = !(id && castMap()[id]);
+    const id = cur && cur.fromCast; $('#ccCastNote').hidden = !id; $('#ccCastBtn').hidden = !id; $('#ccUncastBtn').hidden = !(id && castMap()[id]);
     if (id) $('#ccCastBtn').textContent = 'Update ' + (presets[id] ? presets[id].name : 'cast member');
   }
   async function applyCast() {
     if (!window.CC_GAME) return msg('Only available in the game.');
+    if (!cur || !cur.fromCast) return;
     const id = cur.fromCast; const r = JSON.parse(JSON.stringify(cur)); r.id = id;
-    const m = castMap(); m[id] = r; try { localStorage.setItem(CAST_STORE, JSON.stringify(m)); } catch (e) { }
-    msg('Restyling ' + cur.name + '…'); const b = CC.liteBase ? null : await CC.build(finalRecipe(r)); await CC_GAME.applyCast(id, b, r); msg(cur.name + ' now looks like this all over town.'); syncCastBtns();
+    msg('Updating ' + cur.name + '…');
+    const b = CC.liteBase ? null : await CC.build(finalRecipe(r));
+    await CC_GAME.applyCast(id, b, r);
+    const m = castMap(); m[id] = r;
+    try { localStorage.setItem(CAST_STORE, JSON.stringify(m)); } catch (e) { return msg('Applied for this session, but browser storage could not save it.'); }
+    presets[id].name = r.name; renderList();
+    msg('Saved ' + cur.name + ' throughout the city.'); syncCastBtns();
   }
-  function uncast() {
-    const id = cur.fromCast, m = castMap(); delete m[id]; try { localStorage.setItem(CAST_STORE, JSON.stringify(m)); } catch (e) { }
-    if (window.CC_GAME) CC_GAME.restoreCast(id); cur = JSON.parse(JSON.stringify(presets[id])); cur.fromCast = id; after(); msg('Original look restored.');
+
+  async function uncast() {
+    const id = cur.fromCast, m = castMap();
+    if (window.CC_GAME) await CC_GAME.restoreCast(id);
+    delete m[id]; localStorage.setItem(CAST_STORE, JSON.stringify(m));
+    const entry = CC_GAME.castRoster().find(x=>x.id===id);
+    if(entry) presets[id].name=entry.name;
+    cur = JSON.parse(JSON.stringify(presets[id])); cur.fromCast = id; after(); msg('Original look restored.');
   }
+
   function jsonBox(title, text, onLoad) {
     const box = $('#ccCredits');
     box.innerHTML = `<button class="ccbtn" style="float:right" data-a="credits">Close</button><h3 style="font:700 18px var(--display);margin:0 0 6px">${title}</h3>
@@ -468,7 +483,7 @@
   }
   el.addEventListener('click', e => {
     const a = e.target.closest('[data-a]'); if (!a || a.closest('#ccPanel')) return;
-    ({ 'new-f': () => { cur = blank('f'); after(); }, 'new-m': () => { cur = blank('m'); after(); }, rand: randomize, close, save, play: playAs, spawn, deck: async () => { if (!window.CC_GAME || !CC_GAME.toSkydeck) return msg('Only available in the game.'); msg('Calling ' + cur.name + '…'); await CC_GAME.toSkydeck(JSON.parse(JSON.stringify(cur))); msg(cur.name + ' is on the Skydeck.'); }, cast: applyCast, uncast, export: exportJSON, import: importJSON, credits,
+    ({ 'new-f': () => { cur = blank('f'); after(); }, 'new-m': () => { cur = blank('m'); after(); }, rand: randomize, close, save, play: playAs, spawn, deck: async () => { if (!window.CC_GAME || !CC_GAME.toSkydeck) return msg('Only available in the game.'); msg('Calling ' + cur.name + '…'); await CC_GAME.toSkydeck(JSON.parse(JSON.stringify(cur))); msg(cur.name + ' is on the Skydeck.'); }, cast: () => applyCast().catch(e=>msg('Could not update: '+e.message)), uncast: () => uncast().catch(e=>msg('Could not restore: '+e.message)), export: exportJSON, import: importJSON, credits,
       dup: () => { if (!cur) return; cur = JSON.parse(JSON.stringify(cur)); cur.id = uid(); cur.name += ' (copy)'; delete cur.fromCast; $('#ccName').value = cur.name; save(); },
       del: () => { const m = loadMine(); if (cur && m[cur.id]) { delete m[cur.id]; saveMine(m); msg('Deleted'); renderList(); } else msg('Only saved characters can be deleted.'); } }[a.dataset.a] || (() => { }))();
   });
@@ -484,7 +499,19 @@
       cat = await CC.loadCatalog(); await CC.loadPoses();
       presets = {};
     }
-    if (id && presets[id]) { cur = JSON.parse(JSON.stringify(presets[id])); cur.fromCast = id; }
+    presets = {};
+    const saved = loadMine();
+    const roster = window.CC_GAME && CC_GAME.castRoster ? CC_GAME.castRoster() : [];
+    for (const entry of roster) {
+      const savedRecipe = saved[entry.id] || saved[entry.id.replace(/^cc_/, '')];
+      const r = savedRecipe ? JSON.parse(JSON.stringify(savedRecipe)) : blank(entry.sex || 'm');
+      Object.assign(r, { id: entry.id, name: entry.name, group: entry.group || 'NPC', fromCast: entry.id });
+      presets[entry.id] = r;
+    }
+    if (id && presets[id]) {
+      cur = JSON.parse(JSON.stringify(castMap()[id] || presets[id])); cur.fromCast = id;
+      listTab = 'cast'; el.querySelectorAll('[data-lt]').forEach(x => x.classList.toggle('on', x.dataset.lt === 'cast'));
+    }
     if (!cur) { const mine = Object.values(loadMine()).sort((a, b) => (b.saved || 0) - (a.saved || 0)); cur = mine.length ? JSON.parse(JSON.stringify(mine[0])) : blank('f'); }
     $('#ccName').value = cur.name; renderList(); renderPanel(); rebuild(); syncCastBtns();
   }
