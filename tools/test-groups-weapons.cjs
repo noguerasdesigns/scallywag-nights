@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const source=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
 const store={};const groups=Array.from({length:5},(_,i)=>({name:'Gang '+i,color:0x123456,zone:[i*10,i*10+9,0,9],spots:[[i*10,0]],route:[[i*10,0]]}));
 const actor={gi:0,char:'patron',stats:{hp:100,str:1,armor:1,acc:1,spd:1},hp:50,maxHp:100,weapon:'pistol',lodSlot:0};
-const ctx=vm.createContext({JSON,Math,Number,String,Object,Set,GANGS:groups,GANG_CHARS:[['patron'],[],[],[],[]],enemies:[actor],CIVS:[],CHAR_DB:{patron:{name:'El Patron',group:'Gang 0'}},CC_GAME:{},WARS:[{a:0,b:1,over:false}],localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v},hexToInt:c=>parseInt(c.slice(1),16),styleMember:(e)=>{e.stats.spd*=2;e.maxHp=200},armNpc:(e,k)=>{e.weapon=k},updateGangBtn(){},leaderT:1,turfNow:0,console});
+const ctx=vm.createContext({isDeletedCharacter:()=>false,JSON,Math,Number,String,Object,Set,GANGS:groups,GANG_CHARS:[['patron'],[],[],[],[]],enemies:[actor],CIVS:[],CHAR_DB:{patron:{name:'El Patron',group:'Gang 0'}},CC_GAME:{},WARS:[{a:0,b:1,over:false}],localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v},hexToInt:c=>parseInt(c.slice(1),16),styleMember:(e)=>{e.stats.spd*=2;e.maxHp=200},armNpc:(e,k)=>{e.weapon=k},updateGangBtn(){},leaderT:1,turfNow:0,console});
 vm.runInContext(source.slice(source.indexOf('// Default crews retain'),source.indexOf('// The compact menu')),ctx);
 const original=groups[0];const changes={name:'Edited crew',color:'#abcdef',style:'shooter',turf:1,leader:'patron'};
 ctx.CC_GAME.updateDefaultGroup('default:0',changes);

@@ -870,13 +870,13 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
   el.innerHTML = `<style>${css}</style>
 <header><h1>Character <b>Creator</b></h1><span class="ccnote" id="ccCount"></span><div class="ccsp"></div>
  <button class="ccbtn" data-a="new-f">+ New ♀</button><button class="ccbtn" data-a="new-m">+ New ♂</button><button class="ccbtn" data-a="rand">Randomize</button><button class="ccbtn" data-a="close">Close ✕</button></header>
-<aside class="l"><div class="cctabs"><button data-lt="mine" class="on">My characters</button><button data-lt="cast">All characters</button><button data-lt="groups">Groups</button></div>
+<aside class="l"><div class="cctabs"><button data-lt="mine" class="on">My characters</button><button data-lt="cast">All characters</button><button data-lt="deleted">Deleted</button><button data-lt="groups">Groups</button></div>
  <div style="padding:8px"><input type="search" id="ccWho" placeholder="Search characters"></div><div class="ccscroll" id="ccList"></div></aside>
 <div class="ccstage"><canvas id="ccCanvas"></canvas><div class="ccnm"><input type="text" id="ccName" maxlength="32" placeholder="Name"></div><div class="ccload" id="ccLoad"></div><div class="ccnote" id="ccCastNote" hidden style="position:absolute;top:12px;left:12px;right:12px;padding:10px;background:#080a12dd">Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.</div><div class="cchint">Drag to turn · scroll to zoom · double-click to reset view</div>
  <div class="cccredits" id="ccCredits" hidden></div></div>
 <aside class="r"><div class="cctabs" id="ccTabs"><button data-t="body" class="on">Body</button><button data-t="skin">Skin & Eyes</button><button data-t="hair">Hair</button><button data-t="outfit">Outfit</button><button data-t="pose">Pose</button><button data-t="weapons">Weapons</button></div>
  <div id="ccPanel" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
-<footer><button class="ccbtn ccpri" data-a="save">Save</button><button class="ccbtn" data-a="play">Play as</button><button class="ccbtn" data-a="spawn">Spawn on street</button><button class="ccbtn" data-a="deck">Call to Skydeck</button><button class="ccbtn" data-a="cast" id="ccCastBtn" hidden>Update cast member</button><button class="ccbtn" data-a="uncast" id="ccUncastBtn" hidden>Restore original look</button><button class="ccbtn" data-a="dup">Duplicate</button><button class="ccbtn" data-a="del">Delete</button>
+<footer><button class="ccbtn ccpri" data-a="save">Save</button><button class="ccbtn" data-a="play">Play as</button><button class="ccbtn" data-a="spawn">Spawn on street</button><button class="ccbtn" data-a="deck">Call to Skydeck</button><button class="ccbtn" data-a="cast" id="ccCastBtn" hidden>Update cast member</button><button class="ccbtn" data-a="uncast" id="ccUncastBtn" hidden>Restore original look</button><button class="ccbtn" data-a="restoredeleted" id="ccRestoreDeletedBtn" hidden>Restore character</button><button class="ccbtn" data-a="dup">Duplicate</button><button class="ccbtn" data-a="del">Delete</button>
  <div class="ccsp"></div><span class="ccnote" id="ccMsg"></span><button class="ccbtn" data-a="export">Export</button><button class="ccbtn" data-a="import">Import</button><button class="ccbtn" data-a="credits">Asset credits</button></footer>`;
   document.body.appendChild(el);
 
@@ -1016,7 +1016,7 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
       return;
     }
     let rows = [];
-    if (listTab === 'cast') rows = Object.values(presets).map(p => ({ r: p, sub: p.group || 'Cast' }));
+    if (listTab === 'cast' || listTab === 'deleted') rows = Object.values(presets).filter(p => !!(window.CC_GAME && CC_GAME.isCastDeleted(p.id)) === (listTab === 'deleted')).map(p => ({ r: p, sub: listTab === 'deleted' ? 'Deleted · restore to use' : p.group || 'Cast' }));
     else rows = Object.values(mine).sort((a, b) => (b.saved || 0) - (a.saved || 0)).map(p => ({ r: p, sub: (p.sex === 'f' ? 'Woman' : 'Man') + (p.saved ? ' · saved' : '') }));
     rows = rows.filter(x => !qq || (x.r.name + ' ' + x.sub).toLowerCase().includes(qq));
     list.innerHTML = rows.length ? rows.map(x => `<div class="ccwho${cur && cur.id === x.r.id ? ' on' : ''}" data-id="${esc(x.r.id)}"><div class="ccav">${esc((x.r.name || '?')[0])}</div><div>${esc(x.r.name)}<small>${esc(x.sub)}</small></div></div>`).join('')
@@ -1027,9 +1027,10 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     const ng = e.target.closest('[data-newg]'); if (ng) { groupEditor(null); const t = ng.dataset.newg; setTimeout(() => { const b = el.querySelector('[data-gt="' + t + '"]'); b && b.click(); }, 0); return; }
     const gw = e.target.closest('[data-g]'); if (gw) return groupEditor(gw.dataset.g);
     const w = e.target.closest('.ccwho'); if (!w) return; const id = w.dataset.id;
-    const src = listTab === 'cast' ? presets[id] : loadMine()[id]; if (!src) return;
-    const ov = listTab === 'cast' && castMap()[id];
-    cur = JSON.parse(JSON.stringify(ov || src)); if (listTab === 'cast') { cur.fromCast = id; } else delete cur.fromCast;
+    const isCast = listTab === 'cast' || listTab === 'deleted';
+    const src = isCast ? presets[id] : loadMine()[id]; if (!src) return;
+    const ov = isCast && castMap()[id];
+    cur = JSON.parse(JSON.stringify(ov || src)); if (isCast) { cur.fromCast = id; } else delete cur.fromCast;
     $('#ccName').value = cur.name; renderList(); renderPanel(); rebuild(); syncCastBtns(); msg('');
   });
   $('#ccWho').addEventListener('input', renderList);
@@ -1253,7 +1254,10 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
   const CAST_STORE = 'scally_cc_cast_v1';
   function castMap() { try { return JSON.parse(localStorage.getItem(CAST_STORE) || '{}') || {}; } catch (e) { return {}; } }
   function syncCastBtns() {
-    const id = cur && cur.fromCast; $('#ccCastNote').hidden = !id; $('#ccCastBtn').hidden = !id; $('#ccUncastBtn').hidden = !(id && castMap()[id]);
+    const id = cur && cur.fromCast; const deleted=!!(id && window.CC_GAME && CC_GAME.isCastDeleted(id));
+    $('#ccRestoreDeletedBtn').hidden=!deleted;
+    for(const action of ['save','play','spawn','deck','cast','uncast','del']) { const button=el.querySelector('[data-a="'+action+'"]');if(button)button.disabled=deleted; }
+    $('#ccCastNote').hidden = !id; $('#ccCastBtn').hidden = !id || deleted; $('#ccUncastBtn').hidden = deleted || !(id && castMap()[id]);
     if (id) $('#ccCastBtn').textContent = 'Update ' + (presets[id] ? presets[id].name : 'cast member');
   }
   async function applyCast() {
@@ -1303,7 +1307,8 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     const a = e.target.closest('[data-a]'); if (!a || a.closest('#ccPanel')) return;
     ({ 'new-f': () => { cur = blank('f'); after(); }, 'new-m': () => { cur = blank('m'); after(); }, rand: randomize, close, save, play: playAs, spawn, deck: async () => { if (!window.CC_GAME || !CC_GAME.toSkydeck) return msg('Only available in the game.'); msg('Calling ' + cur.name + '…'); await CC_GAME.toSkydeck(JSON.parse(JSON.stringify(cur))); msg(cur.name + ' is on the Skydeck.'); }, cast: () => applyCast().catch(e=>msg('Could not update: '+e.message)), uncast: () => uncast().catch(e=>msg('Could not restore: '+e.message)), export: exportJSON, import: importJSON, credits,
       dup: () => { if (!cur) return; cur = JSON.parse(JSON.stringify(cur)); cur.id = uid(); cur.name += ' (copy)'; delete cur.fromCast; $('#ccName').value = cur.name; save(); },
-      del: () => { const m = loadMine(); if (cur && m[cur.id]) { delete m[cur.id]; saveMine(m); msg('Deleted'); renderList(); } else msg('Only saved characters can be deleted.'); } }[a.dataset.a] || (() => { }))();
+      restoredeleted: () => { if(cur&&cur.fromCast){CC_GAME.restoreDeletedCast(cur.fromCast);listTab='cast';el.querySelectorAll('[data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt==='cast'));renderList();syncCastBtns();msg('Character restored.');} },
+      del: () => { if(cur&&cur.fromCast){const name=cur.name;CC_GAME.deleteCast(cur.fromCast);cur=blank(cur.sex);after();msg('Deleted '+name+'. Restore it from the Deleted tab.');return;} const m = loadMine(); if (cur && m[cur.id]) { delete m[cur.id]; saveMine(m); msg('Deleted'); renderList(); } else msg('Only saved characters can be deleted.'); } }[a.dataset.a] || (() => { }))();
   });
   function after() { $('#ccName').value = cur.name; renderPanel(); renderList(); rebuild(); syncCastBtns(); }
   addEventListener('keydown', e => { if (!el.hidden && e.code === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } }, true);
@@ -1319,7 +1324,7 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     }
     presets = {};
     const saved = loadMine();
-    const roster = window.CC_GAME && CC_GAME.castRoster ? CC_GAME.castRoster() : [];
+    const roster = window.CC_GAME && CC_GAME.castRoster ? CC_GAME.castRoster({includeDeleted:true}) : [];
     for (const entry of roster) {
       const savedRecipe = saved[entry.id] || saved[entry.id.replace(/^cc_/, '')];
       const r = savedRecipe ? JSON.parse(JSON.stringify(savedRecipe)) : blank(entry.sex || 'm');
@@ -2367,6 +2372,7 @@ const lightSlots = HIGH_QUALITY ? [] : Array.from({ length: 3 }, () => {
   light.userData.budgetSlot = true; scene.add(light); return light;
 });
 function renderFrame(now) {
+  purgeDeletedCharacters();
   budgetLights(now || 0);
   const ov = window.__camOverride; if (ov) { camera.position.set(ov[0], ov[1], ov[2]); camera.lookAt(ov[3], ov[4], ov[5]); if (ov[6]) { camera.fov = ov[6]; camera.updateProjectionMatrix(); } }
   if (!FX || !CYBER.on) { renderer.render(scene, camera); return; }
@@ -2640,7 +2646,7 @@ function holdPosture(rig, k) {
     b.quaternion.copy(_poP.multiply(_poC).multiply(_poW));
   }
 }
-function animateRig(rig, S, dt, t) { return rig.mocap ? animateMocap(rig, S, dt, t) : animateProcedural(rig, S, dt, t); }
+function animateRig(rig, S, dt, t) { if(isDeletedCharacter(rig.char)){rig.root.visible=false;return;} return rig.mocap ? animateMocap(rig, S, dt, t) : animateProcedural(rig, S, dt, t); }
 
 function mcPlay(rig, name, scale, fade, restart) {
   const clip = MOCAP.clips[name], act = rig.actions[name] || (rig.actions[name] = rig.mixer.clipAction(clip));
@@ -2935,7 +2941,10 @@ function attachGLBCharacter(rig, gltf, spec = {}) {
     for (const m of [].concat(o.material)) matSet.add(m);
   });
   rep.triangles = Math.round(rep.triangles);
-  if (!skinned.length) { rep.warnings.push('No skinned mesh: the model is not rigged.'); return rep; }
+  if (!skinned.length) {
+    if(spec.name==='bully')return attachStaticBully(rig,gltf,holder,rep);
+    rep.warnings.push('No skinned mesh: the model is not rigged.'); return rep;
+  }
   const bones = []; for (const s of skinned) for (const b of s.skeleton.bones) if (!bones.includes(b)) bones.push(b);
   rep.bones = bones.length;
   rep.convention = bones.some(b => /^mixamorig/i.test(b.name)) ? 'Mixamo' : bones.some(b => /^(pelvis|spine_0\d|clavicle_[lr])$/i.test(b.name)) ? 'Unreal' : bones.some(b => /^DEF-/.test(b.name)) ? 'Rigify'
@@ -2953,7 +2962,7 @@ function attachGLBCharacter(rig, gltf, spec = {}) {
   rep.missing = GLB_REQUIRED.filter(r => !M[r]);
   if (rep.missing.length) { rep.warnings.push('Required bones not found: ' + rep.missing.join(', ')); return rep; }
 
-  if (rig.glb) detachGLBCharacter(rig);                                              // swapping models: props go back to the mocap hand first
+  if (rig.glb || rig.staticCharacter) detachGLBCharacter(rig);                                              // swapping models: props go back to the mocap hand first
   // bind pose, stop any embedded animation, then normalise size, ground and facing
   // rest pose = the file's node transforms; if it ships a T-pose clip, use its first frame (skeleton.pose() is avoided:
   // it assumes the armature has no parent transform, which breaks the usual 0.01-scaled / rotated exports)
@@ -3083,7 +3092,44 @@ function heldBy(rig) {                               // what the right hand is h
   return 'relax';
 }
 function isUnder(o, anc) { for (let p = o; p; p = p.parent) if (p === anc) return true; return false; }
+let bullySeatPromise=null;
+function loadBullySeat(){
+  if(!bullySeatPromise)bullySeatPromise=loadGLBCharacter('models/chars/bully-sitting.glb','bully-sitting').catch(err=>{bullySeatPromise=null;throw err;});
+  return bullySeatPromise;
+}
+// The supplied Bully models have no bones. Preserve their authored standing/seated poses.
+function attachStaticBully(rig,gltf,holder,rep){
+  gltf.scene.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(gltf.scene),size=box.getSize(new THREE.Vector3());
+  if(!Number.isFinite(size.y)||size.y<0.0001){rep.warnings.push('Model has no height.');return rep;}
+  detachGLBCharacter(rig);
+  const scale=2.1/size.y;
+  holder.scale.setScalar(scale);
+  holder.position.set(-(box.min.x+box.max.x)*0.5*scale,-box.min.y*scale,-(box.min.z+box.max.z)*0.5*scale);
+  rig.root.traverse(o=>{if(o.isMesh)o.visible=false;});
+  gltf.scene.traverse(o=>{if(o.isMesh){o.visible=true;o.castShadow=HIGH_QUALITY;o.receiveShadow=true;}});
+  rig.root.add(holder);const binding=rig.staticCharacter={holder,standing:holder,seated:null};
+  loadBullySeat().then(g=>{
+    if(rig.staticCharacter!==binding)return;
+    const seated=new THREE.Group(),model=g.scene.clone(true);seated.add(model);model.updateMatrixWorld(true);
+    const bounds=new THREE.Box3().setFromObject(model),height=bounds.max.y-bounds.min.y,sc=1.65/height;
+    if(!Number.isFinite(sc)||sc<=0)return;
+    seated.scale.setScalar(sc);seated.position.set(-(bounds.min.x+bounds.max.x)*.5*sc,-bounds.min.y*sc,-(bounds.min.z+bounds.max.z)*.5*sc);
+    // A small chair supports the seated asset; its feet remain on the deck.
+    const chair=new THREE.Group(),chairMat=new THREE.MeshStandardMaterial({color:0x252b32,roughness:.8});
+    chair.scale.setScalar(1/sc);chair.position.copy(seated.position).multiplyScalar(-1/sc);seated.add(chair);
+    const part=(w,h,d,x,y,z)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),chairMat);mesh.position.set(x,y,z);chair.add(mesh);};
+    part(.65,.09,.62,0,.5,-.18);part(.65,.7,.08,0,.88,-.45);
+    for(const x of [-.27,.27])for(const z of [-.42,.06])part(.06,.48,.06,x,.24,z);
+    const env=glbEnvMap();model.traverse(o=>{if(o.isMesh)for(const mat of [].concat(o.material))if(mat.isMeshStandardMaterial&&env&&!mat.envMap){mat.envMap=env;mat.envMapIntensity=.45;mat.needsUpdate=true;}});
+    rig.root.add(seated);seated.visible=false;binding.seated=seated;
+  }).catch(err=>console.warn('[Bully seated model]',err.message));
+  rep.height=size.y;rep.convention='Authored static pose';rep.ok=true;
+  return rep;
+}
+function isGodTier(actor){return !!actor&&actor.char==='bully';}
 function detachGLBCharacter(rig) {
+  if(rig.staticCharacter){rig.root.remove(rig.staticCharacter.holder);if(rig.staticCharacter.seated)rig.root.remove(rig.staticCharacter.seated);rig.staticCharacter=null;rig.root.traverse(o=>{if(o.isMesh)o.visible=true;});}
   const g = rig.glb; if (!g) return;
   rig.root.remove(g.holder); rig.glb = null;
   for (const prop of [rig.gun, rig.can]) { const d = prop && prop.userData.drv; if (!d) continue; prop.parent.remove(prop); d.parent.add(prop); prop.quaternion.copy(d.q); prop.position.copy(d.p); prop.scale.copy(d.s); }
@@ -3144,7 +3190,39 @@ function loadGLBCharacter(source, name) {                    // source: URL ('.g
    current body.
    ============================================================ */
 const CHAR_DB = JSON.parse(document.getElementById('char-db').textContent);
-const CHAR_SRC = id => 'models/chars/' + id + '.glb';
+const CHAR_SRC = id => 'models/chars/' + id + '.glb' + (id==='bully'?'?v=skydeck-god-tier':'');
+const DELETED_CAST_STORE='scally_deleted_cast_v1';
+const DELETED_CAST=new Set((()=>{try{const value=JSON.parse(localStorage.getItem(DELETED_CAST_STORE)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}})());
+const DELETED_ACTORS=new Map(),DELETED_RIGS=new Map();
+function isDeletedCharacter(id) { return DELETED_CAST.has(id) || typeof id==='string'&&id.startsWith('cc:')&&DELETED_CAST.has('cc_'+id.slice(3)); }
+function purgeDeletedCharacters(){
+  if(!DELETED_CAST.size)return;
+  const actorArrays=[enemies,CIVS,COPS,FOLLOW];
+  for(const actors of actorArrays)for(let i=actors.length-1;i>=0;i--){
+    const actor=actors[i];if(!isDeletedCharacter(actor.char)&&!isDeletedCharacter(actor.rig&&actor.rig.char))continue;
+    let record=DELETED_ACTORS.get(actor);
+    if(!record){record={arrays:[],state:actor.state,hp:actor.hp,hidden:actor.hidden,jailed:actor.jailed,follow:actor.follow};DELETED_ACTORS.set(actor,record);}
+    if(!record.arrays.includes(actors))record.arrays.push(actors);
+    actor.deletedCast=true;actor.hidden=true;actor.state='ko';actor.hp=0;actor.follow=false;actor.fight=null;actor.target=null;
+    if(actor.bar&&actor.bar.g){actor.bar.g.visible=false;actor.bar.g.parent&&actor.bar.g.parent.remove(actor.bar.g);}
+    actors.splice(i,1);
+  }
+  for(const npcRig of CAST_RIGS)if(isDeletedCharacter(npcRig.char)){
+    npcRig.root.visible=false;
+    if(npcRig.root.parent){if(!DELETED_RIGS.has(npcRig))DELETED_RIGS.set(npcRig,npcRig.root.parent);npcRig.root.parent.remove(npcRig.root);}
+  }
+  for(const war of WARS) { war.fighters=war.fighters.filter(actor=>!actor.deletedCast); }
+  for(const actor of enemies.concat(CIVS))if(actor.target&&actor.target.deletedCast)actor.target=null;
+  for(const key in LEADERS)if(LEADERS[key]&&LEADERS[key].deletedCast)delete LEADERS[key];
+  for(const key in SECONDS)if(SECONDS[key]&&SECONDS[key].deletedCast)delete SECONDS[key];
+  if(WEAPON.target&&WEAPON.target.deletedCast)WEAPON.target=null;
+  if(isDeletedCharacter(PLAY_AS)){
+    const fallback=!isDeletedCharacter('artist')?'artist':Object.keys(CHAR_DB).find(id=>!isDeletedCharacter(id));
+    PLAY_AS=null;
+    if(fallback)playAs(fallback);
+    else {detachGLBCharacter(rig);rig.root.traverse(o=>{if(o.isMesh)o.visible=true;});rig.root.visible=true;$('#playerName').textContent='Player';}
+  }
+}
 const CAST_RIGS = new Set();
 const CHAR_MODELS = {}, CHAR_WAIT = {}, CHAR_LOADING = new Set(), CHAR_FAILED = new Set();
 const GANG_CHARS = [['patron', 'bookie', 'santero', 'exile', 'cubanazo', 'grifter'], ['sugarmama', 'exotica', 'jinetera', 'sidechick', 'surgeryqueen', 'dj'],
@@ -3156,10 +3234,12 @@ function registerNpc(rig, tint, opts = {}) {
   let id = opts.cast;
   if (!id || !CHAR_DB[id]) { const all = GANG_CHARS.flat(); id = all[(++castSeq * 7) % all.length]; }
   rig.char = id; rig.npc = { id }; CAST_RIGS.add(rig);
+  if(isDeletedCharacter(id)){rig.root.visible=false;return;}
   if (CHAR_MODELS[id]) dressNpc(rig); else (CHAR_WAIT[id] = CHAR_WAIT[id] || []).push(rig);
   pumpCharLoads();
 }
 function dressNpc(rig) {
+  if(isDeletedCharacter(rig.char)){rig.root.visible=false;return;}
   const base = CHAR_MODELS[rig.char]; if (!base || !THREE.SkeletonUtils) return;
   const scene_ = THREE.SkeletonUtils.clone(base.scene);
   scene_.traverse(o => { if (o.isMesh) o.userData.sharedGeo = true; });
@@ -3290,7 +3370,7 @@ function useArtistModel(gltf, spec) {
   return rep;
 }
 loadGLBCharacter(CHARACTER_ASSETS.artist.src, 'the-artist')
-  .then(g => useArtistModel(g, { src: CHARACTER_ASSETS.artist.src }))
+  .then(g => {if(!isDeletedCharacter('artist')&&PLAY_AS==='artist')useArtistModel(g, { src: CHARACTER_ASSETS.artist.src });})
   .catch(e => { showCharReport(null, e.missing ? 'No character model found at ' + CHARACTER_ASSETS.artist.src + '.' : 'The character model failed to load: ' + e.message); });
 addEventListener('dragover', e => { if ([...(e.dataTransfer.items || [])].some(i => i.kind === 'file')) { e.preventDefault(); document.body.classList.add('dragglb'); } });
 addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('dragglb'); });
@@ -3756,6 +3836,7 @@ function removeEnemy(e) {
 }
 
 function koEnemy(e) {
+  if(isGodTier(e))return;
   e.state = 'ko'; e.koT = 0; e.atk = null; e.stun = 0; P.kos++; P.cash = (P.cash || 0) + 5; cashPop(P);
   burst(e.x, e.y + 1, e.z, 0, 0, 0xe857ff, 16);
   addScore(Math.round(e.points * (1 + Math.min(2, P.combo * 0.1))), true);
@@ -3764,6 +3845,7 @@ function koEnemy(e) {
 }
 
 function hurtEnemy(e, m, fx, fz) {
+  if(isGodTier(e))return;
   if (e.gang) {                                    // free roam: no fighting. They stagger and glare, nothing more.
     e.hurt = 0.35; e.flash = 0.1; e.stun = 0.45; e.vx += fx * 1.6; e.vz += fz * 1.6; e.yaw = Math.atan2(-fx, -fz); e.glare = 4;
     burst(e.x, e.y + 1.3, e.z, fx, fz, 0xffffff, 4); if (!m.gun) SFX.punch(false);
@@ -4511,6 +4593,7 @@ function makeTurfLabel(g) {
 }
 
 function stepGangster(e, dt) {
+  if(isGodTier(e))return stepSkydeckBully(e,dt);
   if (e.transitRide) return;
   if (e.riotIdle || e.inHeli || e.atHQ) return;
   if (e.dropping) return stepDrop(e, dt);
@@ -4714,6 +4797,7 @@ const chest = (t, out) => out.set(t.x, t.y + 1.25 * (t.scale || 1), t.z);
 const MELEE = { knife: { pose: 'jab', dur: 0.72, hit: 0.36, dmg: 22, reach: 1.45, arc: 0.8, knock: 2.5 }, baton: { pose: 'hook', dur: 0.8, hit: 0.42, dmg: 16, reach: 1.7, arc: 0.9, knock: 4 },
   jab: { pose: 'jab', dur: 0.62, hit: 0.32, dmg: 8, reach: 1.35, arc: 0.8, knock: 2.5 }, cross: { pose: 'cross', dur: 0.7, hit: 0.36, dmg: 10, reach: 1.4, arc: 0.8, knock: 3 }, kick: { pose: 'kick', dur: 0.9, hit: 0.5, dmg: 13, reach: 1.7, arc: 0.7, knock: 5 } };
 function damageChar(t, dmg, fx, fz, kind, from) {
+  if(isGodTier(t))return;
   if (t === P) { if (from && from.fight && from.fight.playerHunt && from.gi !== P.gi) playerHit(dmg * (from.mean || 1) * (from.stats ? from.stats.str : 1), fx, fz, kind); return; }
   if (!t || t.state === 'ko') return;
   let d = dmg * (from && from.mean || 1) * (from && from.stats ? from.stats.str : 1) * (t.stats ? t.stats.armor : 1) / toughness(t);
@@ -5905,8 +5989,8 @@ function updateLeaders(dt) {
   leaderT -= dt; if (leaderT > 0) return; leaderT = 1.5; seedCash();
   GANGS.forEach((G, gi) => {
     let best = null;
-    for (const e of enemies) if (e.gi === gi && !e.police && (e.cash || 0) > 0 && (!best || e.cash > best.cash)) best = e;
-    if(G.editorLeader){const chosen=enemies.find(e=>e.gi===gi&&e.char===G.editorLeader&&!e.police&&!e.jailed&&e.state!=='ko');if(chosen)best=chosen;}
+    for (const e of enemies) if (e.gi === gi && !e.police && !isGodTier(e) && (e.cash || 0) > 0 && (!best || e.cash > best.cash)) best = e;
+    if(G.editorLeader){const chosen=enemies.find(e=>e.gi===gi&&e.char===G.editorLeader&&!isGodTier(e)&&!e.police&&!e.jailed&&e.state!=='ko');if(chosen)best=chosen;}
     const cur = LEADERS[gi];
     if (best && best !== cur && (!cur || G.editorLeader || best.cash > (cur.cash || 0))) {
       if (cur) cur.leader = false; best.leader = true; LEADERS[gi] = best;
@@ -5915,6 +5999,7 @@ function updateLeaders(dt) {
     }
     // second in command: the next richest
     let sec = null; for (const e of enemies) if (e.gi === gi && !e.police && e !== LEADERS[gi] && !e.jailed && (e.cash || 0) > 0 && (!sec || e.cash > sec.cash)) sec = e;
+    if(gi===SCALLY){const bully=enemies.find(e=>e.char==='bully'&&!e.deletedCast);if(bully)sec=bully;}
     if (SECONDS[gi] !== sec) { if (SECONDS[gi]) SECONDS[gi].second = false; if (sec) sec.second = true; SECONDS[gi] = sec; }
     for (const e of enemies) if (e.gi === gi && !e.police) { const top = e === LEADERS[gi] || e === sec; if (top && e !== LEADERS[gi] && !e.atHQ && !e.fight && !e.special && !e.follow && !e.jailed && e.state !== 'ko') goInsideHQ(e); else if (!top && e.atHQ) leaveHQ(e); if (e === LEADERS[gi] && e.role !== 'patrol' && !e.atHQ && !e.fight) { e.role = 'patrol'; e.wp = e.wp || 0; } }
     const L = LEADERS[gi]; if (!L) return;
@@ -5934,6 +6019,7 @@ const SCALLY = 4;                                                // the Scallywa
 GANGS[SCALLY].name = 'Scallywags'; GANGS[SCALLY].color = 0xfcee0a; GANGS[SCALLY].hatColor = 0xfcee0a;
 for (const id of ['proph', 'bully', 'alvin', 'ofmodel2', 'ofmodel3']) if (!CHAR_DB[id]) CHAR_DB[id] = { proph: { name: 'Proph', real: 'The Prophet', group: 'Scallywags', card: 'scallywag' }, bully: { name: 'Bully', real: 'Big Bully', group: 'Scallywags', card: 'scallywag' },
   alvin: { name: 'Alvin', real: 'Alvin', group: 'Scallywags', card: 'scallywag' }, ofmodel2: { name: 'O.F. Model', real: 'Candi', group: 'Scallywags', card: 'ofmodel' }, ofmodel3: { name: 'O.F. Model', real: 'Jade', group: 'Scallywags', card: 'ofmodel' } }[id];
+Object.assign(CHAR_DB.bully,{real:'God Tier · Second in command',tier:'God Tier',rank:'Second in command',location:'Skydeck'});
 UNKILLABLE.add('bully'); UNKILLABLE.add('proph');
 const EAST_X = 171.4;                                            // the waterfront lot east of the last road
 function xBound(e, x, z) { return e === P ? clamp(x, -WORLD, Math.abs(z) < 60 ? EAST_X : WORLD) : e.wide ? clamp(x, -WORLD, 420) : clamp(x, -WORLD, WORLD); }
@@ -5991,8 +6077,9 @@ function placeTowerCast() {
   const line = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 4.5, 3), new THREE.MeshBasicMaterial({ color: 0xdddddd })); line.position.set(0, -1.2, 2.3); rod.add(line);
   (proph.rig.bones && proph.rig.bones.RightHand || proph.rig.root).add(rod); proph.rod = rod; TW.cast.proph = proph;
   Y.sun.slice(0, 2).forEach(([x, z, yaw], k) => { const m = castNpc(k ? 'ofmodel3' : 'ofmodel2', x, 11.6, z, yaw, { special: 'lounge' }); m.pose = 'lounge'; TW.ofs.push(m); });
-  // Bully and Alvin hold the lobby door, Kyle smokes outside Scallywag Tattoos
-  TW.cast.bully = castNpc('bully', 138.6, 0, TOWER.lobbyDoor[1] - 1.2, -Math.PI / 2, { special: 'bully', cash: 180, weapon: 'baton' }); TW.cast.bully.mhPose = 'drednicolson_arms_akimbo';
+  // Bully watches over the Skydeck; Alvin holds the lobby door, Kyle smokes outside Scallywag Tattoos
+  TW.cast.bully = castNpc('bully', 147.7, D, 14, Math.PI, { special: 'bully', cash: 180 });
+  TW.cast.bully.godTier=true;TW.cast.bully.second=true;TW.cast.bully.sitting=true;TW.cast.bully.sitTimer=45;
   TW.cast.alvin = castNpc('alvin', 138.4, 0, TOWER.lobbyDoor[1] + 1.4, -Math.PI / 2, { special: 'alvin', cash: 160, weapon: 'pistol' });
   TW.cast.kyle = castNpc('kyle', 138.8, 0, TOWER.tattooDoor[1] + 0.6, -Math.PI / 2, { special: 'kyle', cash: 60 }); TW.cast.kyle.mhPose = 'callharvey3d_standingatease'; TW.cast.alvin.mhPose = 'callharvey3d_standingnatural';
   // the Skydeck: four in the pool, three at the bar with drinks, six on the dance floor, one bartender, two on loungers
@@ -6049,6 +6136,19 @@ function applyPose(rig, S, t) {
     for (const s of ['Left', 'Right']) { const sd = s === 'Left' ? 1 : -1; aimBone(rig, s + 'Arm', s + 'ForeArm', v(0.45 + sc * 0.25, -0.15, sd * 0.85), 0.95); aimBone(rig, s + 'ForeArm', s + 'Hand', v(0.8, -0.1, sd * (0.2 + sc * 0.4)), 0.9); }
   }
 }
+function stepSkydeckBully(e,dt){
+  e.sitTimer=(e.sitTimer===undefined?45:e.sitTimer)-dt;
+  if(e.sitTimer<=0){e.sitting=!e.sitting;e.sitTimer=e.sitting?45:20;}
+  const model=e.rig&&e.rig.staticCharacter;
+  if(model){const seated=!!(e.sitting&&model.seated);model.standing.visible=!seated;if(model.seated)model.seated.visible=seated;}
+  const fi=FOLLOW.indexOf(e);if(fi>=0)FOLLOW.splice(fi,1);
+  Object.assign(e,{x:147.7,z:14,y:TOWER.deck,home:[147.7,14],homeY:TOWER.deck,
+    vx:0,vz:0,vy:0,follow:false,fight:null,target:null,atk:null,aimAmt:0,
+    inHeli:false,atHQ:false,jailed:false,toJail:false,hidden:false,indoorT:0,
+    dropping:false,transitRide:null,state:'idle',hp:e.maxHp,stun:0,hurt:0,flash:0,
+    special:'bully',godTier:true,second:true,leader:false,swimming:false,pose:null});
+  if(e.sitting)e.yaw=Math.PI;else if(Math.hypot(P.x-e.x,P.z-e.z)<8&&Math.abs(P.y-e.y)<4)e.yaw=Math.atan2(P.x-e.x,P.z-e.z);
+}
 function stepSpecial(e, dt) {                                     // the tower cast mostly stays put; swimmers paddle about the pool
   if (e.pose === 'drink' || e.pose === 'lounge' || e.pose === 'dance') { e.x = e.home[0]; e.z = e.home[1]; e.y = e.homeY; e.vx = e.vz = 0; e.yaw = e.faceYaw; return; }
   if (e.special === 'swim' || e.swimming) {
@@ -6071,13 +6171,13 @@ function callMeeting() {
   if (!TW.placed) placeTowerCast(); if (!TW.placed) return;
   if (!onSkydeck()) {                                              // anywhere else: the leadership comes to you
     ['bully', 'proph', 'alvin'].forEach(k => { const e = TW.cast[k]; if (e) { e.tanning = false; summon(e); } });
-    showBanner('Meeting called', 'Bully, Proph and Alvin are on their way to you'); return;
+    showBanner('Meeting called', 'Proph and Alvin are on their way; Bully stays on the Skydeck'); return;
   }
   for (const k of ['bully', 'proph', 'alvin']) { const e = TW.cast[k]; const fi = e ? FOLLOW.indexOf(e) : -1; if (fi >= 0) { FOLLOW.splice(fi, 1); e.follow = false; } }
   TW.meeting = true;
   const D = TOWER.deck, [ex, ez] = TOWER.elevator, spots = [[148.5, -3.5], [149.5, 0], [148.5, 3.5]];
   ['bully', 'proph', 'alvin'].forEach((id, k) => {
-    const e = TW.cast[id]; if (!e) return;
+    const e = TW.cast[id]; if (!e) return; if(isGodTier(e)){e.sitting=false;e.sitTimer=30;return;}
     if (e.rod) { e.rod.parent && e.rod.parent.remove(e.rod); e.rod = null; }
     e.x = ex + (k - 1) * 0.8; e.z = ez - 0.5; e.y = D; e.homeY = D; e.home = spots[k]; e.faceYaw = Math.atan2(P.x - spots[k][0], P.z - spots[k][1]); e.state = 'idle'; e.fight = null; e.follow = false;
     e.rig.idleClip = k === 1 ? 'talkA' : 'talkB';
@@ -6112,7 +6212,7 @@ const phoneEl = (() => { const d = document.createElement('div'); d.id = 'phone'
 @media (max-width: 560px) { #phone { left: 50%; right: auto; transform: translateX(-50%); height: 70vh; } }`; document.head.appendChild(st); })();
 function scallyContacts() {
   const seen = new Set(), out = [];
-  const add = e => { if (!e || seen.has(e.char) || e.police || e.gi !== SCALLY || e.tanning || e.special === 'swim' || e.special === 'bartender') return; seen.add(e.char); out.push(e); };
+  const add = e => { if (!e || isDeletedCharacter(e.char) || seen.has(e.char) || e.police || e.gi !== SCALLY || e.tanning || e.special === 'swim' || e.special === 'bartender') return; seen.add(e.char); out.push(e); };
   ['bully', 'proph', 'alvin', 'kyle'].forEach(k => add(TW.cast[k]));
   for (const e of enemies) add(e);
   return out;
@@ -6121,7 +6221,7 @@ function renderPhone() {
   const c = scallyContacts(), now = new Date();
   phoneEl.innerHTML = '<div class="notch"></div><div class="bar"><span>' + now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0') + '</span><span>SCALLY 5G ▮▮▮</span></div><h3>Scallywags</h3><div class="list">' +
     '<button class="all" data-k="wx">WEATHER: ' + esc(ENV.weather.toUpperCase()) + ' (Y)</button><button class="all" data-k="tod">TIME: ' + esc(envLabel().split(' \u00b7 ')[0]) + ' \u2192 +6h</button><button class="all" data-k="pool">POOL PARTY</button><button class="all" data-k="intel">GANG INTEL (I)</button><button class="all" data-k="deck">GO TO SKYDECK (O)</button><button class="all" data-k="meet">CALL A MEETING (H)</button><button class="all" data-k="all">CALL EVERYONE</button>' +
-    c.map((e, i) => { const n = (CHAR_DB[e.char] && CHAR_DB[e.char].name) || e.char, st = e.follow ? 'with you' : e.jailed ? 'in jail' : e.state === 'ko' ? 'down' : '$' + (e.cash || 0) + (e.leader ? ' · leader' : '');
+    c.map((e, i) => { const n = (CHAR_DB[e.char] && CHAR_DB[e.char].name) || e.char, st = isGodTier(e) ? 'God Tier · second in command · ' + (e.sitting ? 'seated' : 'standing') + ' on Skydeck' : e.follow ? 'with you' : e.jailed ? 'in jail' : e.state === 'ko' ? 'down' : '$' + (e.cash || 0) + (e.leader ? ' · leader' : '');
       return '<button data-k="' + i + '"><span class="av">' + esc(n[0]) + '</span><span class="who">' + esc(n) + '<small>' + st + '</small></span><span class="call">✆</span></button>'; }).join('') +
     '<button class="home" data-k="home">Send everyone home</button></div><div class="hint">B to close · click a name to call</div>';
   phoneEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
@@ -6150,7 +6250,8 @@ function teleportSkydeck() {
 function togglePhone() { phoneEl.hidden = !phoneEl.hidden; if (!phoneEl.hidden) { renderPhone(); SFX.click && SFX.click(); } }
 const FOLLOW = [];
 function summon(e) {
-  if (!e || e.follow || e.jailed) return;
+  if (!e || e.deletedCast || e.follow || e.jailed) return;
+  if(isGodTier(e)){showBanner('Bully · God Tier','Scallywag’s second in command stays on the Skydeck');return;}
   if (e.state === 'ko') { e.state = 'idle'; e.hp = e.maxHp; }
   if (e.tanning) return;
   e.fight = null; e.follow = true; e.wide = true; e.homeY = undefined; if (e.rod) { e.rod.parent && e.rod.parent.remove(e.rod); e.rod = null; }
@@ -6232,8 +6333,8 @@ function buildHeli(g) {
 function boardHeli() {
   if (!HELI.ready || HELI.on) return;
   HELI.on = true; HELI.landed = false; P.armed = false; rig.root.visible = false; HELI.vx = HELI.vy = HELI.vz = 0;
-  const crew = ['bully', 'proph', 'alvin'].map(k => TW.cast[k]).filter(Boolean);
-  for (const e of FOLLOW) if (crew.length < 3 && !crew.includes(e)) crew.push(e);
+  const crew = ['proph', 'alvin'].map(k => TW.cast[k]).filter(e=>e&&!e.deletedCast);
+  for (const e of FOLLOW) if (crew.length < 3 && !isGodTier(e) && !e.deletedCast && !crew.includes(e)) crew.push(e);
   HELI.crew = crew.slice(0, 3); for (const e of HELI.crew) { e.inHeli = true; e.fight = null; e.wide = true; }
   cam.yaw = HELI.yaw + Math.PI;
   showBanner('Scallywag One', 'W/S fly · A/D turn · Space up · C down · Shift fast · land and T to get out');
@@ -6313,6 +6414,7 @@ function fleeFromCops(e, W, dt) {
 }
 const JAIL = { cells: EXTRA ? EXTRA.cells : [], inmates: [], bailT: 0 };
 function sendToJail(e) {
+  if(isGodTier(e))return;
   const occ = c => JAIL.inmates.filter(i => i.cell === c).length; let ci = 0; for (let i = 0; i < JAIL.cells.length; i++) if (occ(i) < occ(ci)) ci = i;
   const [cx, cz] = JAIL.cells[ci] || [0, -142];
   e.jailed = true; e.cell = ci; e.toJail = false; e.homeBack = e.home; e.roleBack = e.role; e.role = 'hang'; e.wide = true;
@@ -6602,6 +6704,7 @@ const EVERYONE = -1;
 function memberStatus(e) {
   if (e.jailed) return 'in jail'; if (e.state === 'ko') return 'down'; if (e.atHQ) return 'inside HQ'; if (e.inHeli) return 'in the chopper'; if (e.follow) return 'with you';
   if (e.fight) return e.fight.riot ? 'riot' : 'at war'; if (e.indoorT > 0) return 'indoors'; if (e.role === 'wander') return 'roaming';
+  if(isGodTier(e))return 'God Tier · second in command · Skydeck';
   if (e.special === 'swim' || e.swimming) return 'in the pool'; if (e.pose === 'drink') return 'at the bar'; if (e.pose === 'dance') return 'dancing'; if (e.special) return 'Scallywag Towers'; return 'on the corner';
 }
 function renderIntel() {
@@ -6636,7 +6739,7 @@ function poolParty() {
   const go = () => {
     const D = TOWER.deck, [PX0, PX1, PZ0, PZ1] = TOWER.pool;
     P.x = (PX0 + PX1) / 2 - 1; P.z = 0.5; P.y = D - 1.3; P.vx = P.vz = P.vy = 0; P.flying = false;
-    ['bully', 'proph', 'alvin'].forEach((k, i) => { const e = TW.cast[k]; if (!e) return; const fi = FOLLOW.indexOf(e); if (fi >= 0) FOLLOW.splice(fi, 1);
+    ['bully', 'proph', 'alvin'].forEach((k, i) => { const e = TW.cast[k]; if (!e || isGodTier(e)) return; const fi = FOLLOW.indexOf(e); if (fi >= 0) FOLLOW.splice(fi, 1);
       if (e.rod) { e.rod.parent && e.rod.parent.remove(e.rod); e.rod = null; }
       e.follow = false; e.fight = null; e.state = 'idle'; e.swimming = true; e.pose = 'swim'; e.swimT = 2 + i; e.x = PX0 + 3 + i * 3; e.z = -2 + i * 2; e.y = D - 1.3; e.homeY = D - 1.3; e.home = [e.x, e.z]; });
     TW.meeting = true; showBanner('Pool party', 'The Artist, Bully, Proph and Alvin hit the pool');
@@ -6650,7 +6753,7 @@ function updatePoolPoses() {
   // after a Skydeck meeting the leadership cools off in the pool
   if (TW.meeting && TW.meetAt && !TW.poolDone && performance.now() / 1000 - TW.meetAt > 18) {
     TW.poolDone = true; const D = TOWER.deck;
-    ['bully', 'proph', 'alvin'].forEach((k, i) => { const e = TW.cast[k]; if (!e || e.follow || e.fight) return; e.swimming = true; e.pose = 'swim'; e.x = PX0 + 2 + i * 3.5; e.z = 3 - i * 2.5; e.y = D - 1.3; e.homeY = D - 1.3; e.home = [e.x, e.z]; });
+    ['bully', 'proph', 'alvin'].forEach((k, i) => { const e = TW.cast[k]; if (!e || isGodTier(e) || e.follow || e.fight) return; e.swimming = true; e.pose = 'swim'; e.x = PX0 + 2 + i * 3.5; e.z = 3 - i * 2.5; e.y = D - 1.3; e.homeY = D - 1.3; e.home = [e.x, e.z]; });
     showBanner('Pool time', 'Bully, Proph and Alvin jump in the pool');
   }
 }
@@ -6720,8 +6823,9 @@ function stepDrop(e, dt) {                                            // a robot
 const CIVS = [], CIV_CAST = ['civ_m1', 'civ_m2', 'civ_m3', 'civ_m4', 'civ_f1', 'civ_f2', 'neighbor', 'enfermera', 'chancletera', 'divorcee', 'ingrid'];
 for (const id of ['civ_m1', 'civ_m2', 'civ_m3', 'civ_m4', 'civ_f1', 'civ_f2']) if (!CHAR_DB[id]) CHAR_DB[id] = { name: 'Local', real: 'Neon District resident', group: 'Civilian', card: '' };
 function spawnCivilians(n) {
+  const available=CIV_CAST.filter(id=>!isDeletedCharacter(id));if(!available.length)return;
   for (let i = 0; i < n; i++) {
-    const p = pick(WANDER_PTS), [x, z] = toPavement(p[0] + (Math.random() - 0.5) * 40, p[1] + (Math.random() - 0.5) * 40), id = CIV_CAST[i % CIV_CAST.length];
+    const p = pick(WANDER_PTS), [x, z] = toPavement(p[0] + (Math.random() - 0.5) * 40, p[1] + (Math.random() - 0.5) * 40), id = available[i % available.length];
     const rig = buildRig('thug', 0x666670, { cast: id });
     const e = { civ: true, rig, x, y: groundAt(x, z, 0), z, vx: 0, vz: 0, vy: 0, yaw: Math.random() * 6.28, grounded: true, phase: 0, airBlend: 0, squat: 0, ax: 0, az: 0, turnRate: 0, leanF: 0, leanR: 0,
       hp: 60, maxHp: 60, state: 'idle', koT: 0, koDur: 99, stun: 0, cool: 0, flash: 0, hurt: 0, atk: null, guardAmt: 0, blocking: false, scale: 0.95 + Math.random() * 0.1, char: id, lodSlot: i % 3, lodAcc: 0, wgoal: null, panic: 0, speed: 1.1 + Math.random() * 0.4 };
@@ -6766,7 +6870,8 @@ function updateCivilians(dt, now) {
 // ---------- play as anyone: swap the player's body for any character's model (animation, guns and grip carry over) ----------
 let PLAY_AS = 'artist';
 function playAs(id) {
-  const done = g => { const sc = THREE.SkeletonUtils.clone(g.scene); useArtistModel({ scene: sc, animations: [] }, id === 'artist' ? { src: CHARACTER_ASSETS.artist.src } : { height: 'native', name: id });
+  if(isDeletedCharacter(id))return;
+  const done = g => { if(isDeletedCharacter(id))return; const sc = THREE.SkeletonUtils.clone(g.scene); useArtistModel({ scene: sc, animations: [] }, id === 'artist' ? { src: CHARACTER_ASSETS.artist.src } : { height: 'native', name: id });
     PLAY_AS = id; const nm = (CHAR_DB[id] && CHAR_DB[id].name) || id; $('#playerName').textContent = nm; showBanner('Now playing as', nm); const cr = document.querySelector('.hud .credit, .credit'); if (cr) cr.firstChild && (cr.firstChild.textContent = 'Character: ' + nm + ' '); };
   if (id === 'artist' && !CHAR_MODELS[id]) { loadGLBCharacter(CHARACTER_ASSETS.artist.src, 'the-artist').then(done).catch(() => {}); return; }
   if (CHAR_MODELS[id]) done(CHAR_MODELS[id]);
@@ -7587,6 +7692,7 @@ function frame(nowMs) {
   adaptRenderScale((nowMs - last) / 1000);
   const dt = clamp((nowMs - last) / 1000, 0.001, 0.05); last = nowMs; frameNo++;
   const now = nowMs / 1000, st = game.state;
+  purgeDeletedCharacters();
   updateActorFrustum();
   document.body.classList.toggle('playing-hud', st === 'playing' || st === 'paused');
   game.inputOn = (st === 'playing' || st === 'upgrade') && doorTransit <= 0;
@@ -8453,11 +8559,27 @@ CC_GAME.equipCharacterWeapon=function(actor,kind){
   withProps(()=>{if(holder.parent&&PROP_TPL[kind])holder.add(PROP_TPL[kind].clone(true));});
 };
 CC_GAME.playCast = id => {playAs(id);const recipe=CC_GAME._castRecipes&&CC_GAME._castRecipes[id];if(recipe){CC_GAME.equipCharacterWeapon(P,recipe.weapon);CC_GAME.applyCharacterClass(P,recipe.classId);}};
-CC_GAME.castRoster = function () {
+CC_GAME.isCastDeleted = isDeletedCharacter;
+CC_GAME.deleteCast = function(id){
+  if(!CHAR_DB[id])throw new Error('Unknown character');
+  const next=new Set(DELETED_CAST);next.add(id);localStorage.setItem(DELETED_CAST_STORE,JSON.stringify([...next]));DELETED_CAST.add(id);purgeDeletedCharacters();
+};
+CC_GAME.restoreDeletedCast = function(id){
+  const next=new Set(DELETED_CAST);next.delete(id);localStorage.setItem(DELETED_CAST_STORE,JSON.stringify([...next]));DELETED_CAST.delete(id);
+  for(const [npcRig,parent]of DELETED_RIGS)if(npcRig.char===id){parent.add(npcRig.root);npcRig.root.visible=true;DELETED_RIGS.delete(npcRig);}
+  for(const [actor,record]of DELETED_ACTORS)if(actor.char===id||actor.rig&&actor.rig.char===id){
+    Object.assign(actor,{state:record.state,hp:record.hp,hidden:record.hidden,jailed:record.jailed,follow:record.follow,deletedCast:false});
+    for(const actors of record.arrays)if(!actors.includes(actor))actors.push(actor);
+    if(actor.bar&&actor.bar.g&&!actor.bar.g.parent)scene.add(actor.bar.g);DELETED_ACTORS.delete(actor);
+  }
+  CC_GAME.refreshCast(id);
+};
+CC_GAME.castRoster = function (options = {}) {
   const female = new Set(['sugarmama','exotica','jinetera','sidechick','surgeryqueen','dj','bigmama','bruja','divorcee','ingrid','chancletera','neighbor','enfermera','twerker','ofmodel','ofmodel2','ofmodel3']);
-  return Object.entries(CHAR_DB).map(([id, value]) => ({id, name:value.name, group:value.group || 'City NPC', classId:value.classId, sex:female.has(id)?'f':'m'})).sort((a,b)=>a.name.localeCompare(b.name));
+  return Object.entries(CHAR_DB).filter(([id])=>options.includeDeleted||!isDeletedCharacter(id)).map(([id, value]) => ({id, name:value.name, group:value.group || 'City NPC', classId:value.classId, sex:female.has(id)?'f':'m'})).sort((a,b)=>a.name.localeCompare(b.name));
 };
 CC_GAME.refreshCast = function (id) {
+  if(isDeletedCharacter(id))return;
   for (const npcRig of CAST_RIGS) if (npcRig.char === id && npcRig.root.parent) dressNpc(npcRig);
   if (CC_GAME._castRecipes && CC_GAME._castRecipes[id]) { const recipe=CC_GAME._castRecipes[id];for(const actor of enemies.concat(CIVS))if(actor.rig&&actor.rig.char===id){if(recipe.weapon){actor._castOriginalWeapons=actor._castOriginalWeapons||{};if(!(id in actor._castOriginalWeapons))actor._castOriginalWeapons[id]=actor.weapon||'fists';}CC_GAME.equipCharacterWeapon(actor,recipe.weapon);CC_GAME.applyCharacterClass(actor,recipe.classId);} }
   if (PLAY_AS === id) {
@@ -8730,7 +8852,7 @@ CC_GAME.defaultGroupMembers = id => {
   const record=defaultGroupRecord(id);if(!record)return [];
   const ids=new Set(GANG_CHARS[record.gi]||[]);
   for(const e of enemies)if(e.gi===record.gi&&!e.police&&e.char)ids.add(e.char);
-  return [...ids].map(id=>({id,name:CHAR_DB[id]?CHAR_DB[id].name:id}));
+  return [...ids].filter(id=>!isDeletedCharacter(id)).map(id=>({id,name:CHAR_DB[id]?CHAR_DB[id].name:id}));
 };
 CC_GAME.defaultGroups = () => Object.fromEntries(DEFAULT_GROUPS.map(record=>{
   const g=GANGS[record.gi];return [record.id,{...record,data:undefined,name:g.name,color:'#'+g.color.toString(16).padStart(6,'0'),style:g.editorStyle||'original',turf:g.editorTurf??record.gi,leader:g.editorLeader||null}];

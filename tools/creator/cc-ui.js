@@ -83,13 +83,13 @@
   el.innerHTML = `<style>${css}</style>
 <header><h1>Character <b>Creator</b></h1><span class="ccnote" id="ccCount"></span><div class="ccsp"></div>
  <button class="ccbtn" data-a="new-f">+ New ♀</button><button class="ccbtn" data-a="new-m">+ New ♂</button><button class="ccbtn" data-a="rand">Randomize</button><button class="ccbtn" data-a="close">Close ✕</button></header>
-<aside class="l"><div class="cctabs"><button data-lt="mine" class="on">My characters</button><button data-lt="cast">All characters</button><button data-lt="groups">Groups</button></div>
+<aside class="l"><div class="cctabs"><button data-lt="mine" class="on">My characters</button><button data-lt="cast">All characters</button><button data-lt="deleted">Deleted</button><button data-lt="groups">Groups</button></div>
  <div style="padding:8px"><input type="search" id="ccWho" placeholder="Search characters"></div><div class="ccscroll" id="ccList"></div></aside>
 <div class="ccstage"><canvas id="ccCanvas"></canvas><div class="ccnm"><input type="text" id="ccName" maxlength="32" placeholder="Name"></div><div class="ccload" id="ccLoad"></div><div class="ccnote" id="ccCastNote" hidden style="position:absolute;top:12px;left:12px;right:12px;padding:10px;background:#080a12dd">Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.</div><div class="cchint">Drag to turn · scroll to zoom · double-click to reset view</div>
  <div class="cccredits" id="ccCredits" hidden></div></div>
 <aside class="r"><div class="cctabs" id="ccTabs"><button data-t="body" class="on">Body</button><button data-t="skin">Skin & Eyes</button><button data-t="hair">Hair</button><button data-t="outfit">Outfit</button><button data-t="pose">Pose</button><button data-t="weapons">Weapons</button></div>
  <div id="ccPanel" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
-<footer><button class="ccbtn ccpri" data-a="save">Save</button><button class="ccbtn" data-a="play">Play as</button><button class="ccbtn" data-a="spawn">Spawn on street</button><button class="ccbtn" data-a="deck">Call to Skydeck</button><button class="ccbtn" data-a="cast" id="ccCastBtn" hidden>Update cast member</button><button class="ccbtn" data-a="uncast" id="ccUncastBtn" hidden>Restore original look</button><button class="ccbtn" data-a="dup">Duplicate</button><button class="ccbtn" data-a="del">Delete</button>
+<footer><button class="ccbtn ccpri" data-a="save">Save</button><button class="ccbtn" data-a="play">Play as</button><button class="ccbtn" data-a="spawn">Spawn on street</button><button class="ccbtn" data-a="deck">Call to Skydeck</button><button class="ccbtn" data-a="cast" id="ccCastBtn" hidden>Update cast member</button><button class="ccbtn" data-a="uncast" id="ccUncastBtn" hidden>Restore original look</button><button class="ccbtn" data-a="restoredeleted" id="ccRestoreDeletedBtn" hidden>Restore character</button><button class="ccbtn" data-a="dup">Duplicate</button><button class="ccbtn" data-a="del">Delete</button>
  <div class="ccsp"></div><span class="ccnote" id="ccMsg"></span><button class="ccbtn" data-a="export">Export</button><button class="ccbtn" data-a="import">Import</button><button class="ccbtn" data-a="credits">Asset credits</button></footer>`;
   document.body.appendChild(el);
 
@@ -229,7 +229,7 @@
       return;
     }
     let rows = [];
-    if (listTab === 'cast') rows = Object.values(presets).map(p => ({ r: p, sub: p.group || 'Cast' }));
+    if (listTab === 'cast' || listTab === 'deleted') rows = Object.values(presets).filter(p => !!(window.CC_GAME && CC_GAME.isCastDeleted(p.id)) === (listTab === 'deleted')).map(p => ({ r: p, sub: listTab === 'deleted' ? 'Deleted · restore to use' : p.group || 'Cast' }));
     else rows = Object.values(mine).sort((a, b) => (b.saved || 0) - (a.saved || 0)).map(p => ({ r: p, sub: (p.sex === 'f' ? 'Woman' : 'Man') + (p.saved ? ' · saved' : '') }));
     rows = rows.filter(x => !qq || (x.r.name + ' ' + x.sub).toLowerCase().includes(qq));
     list.innerHTML = rows.length ? rows.map(x => `<div class="ccwho${cur && cur.id === x.r.id ? ' on' : ''}" data-id="${esc(x.r.id)}"><div class="ccav">${esc((x.r.name || '?')[0])}</div><div>${esc(x.r.name)}<small>${esc(x.sub)}</small></div></div>`).join('')
@@ -240,9 +240,10 @@
     const ng = e.target.closest('[data-newg]'); if (ng) { groupEditor(null); const t = ng.dataset.newg; setTimeout(() => { const b = el.querySelector('[data-gt="' + t + '"]'); b && b.click(); }, 0); return; }
     const gw = e.target.closest('[data-g]'); if (gw) return groupEditor(gw.dataset.g);
     const w = e.target.closest('.ccwho'); if (!w) return; const id = w.dataset.id;
-    const src = listTab === 'cast' ? presets[id] : loadMine()[id]; if (!src) return;
-    const ov = listTab === 'cast' && castMap()[id];
-    cur = JSON.parse(JSON.stringify(ov || src)); if (listTab === 'cast') { cur.fromCast = id; } else delete cur.fromCast;
+    const isCast = listTab === 'cast' || listTab === 'deleted';
+    const src = isCast ? presets[id] : loadMine()[id]; if (!src) return;
+    const ov = isCast && castMap()[id];
+    cur = JSON.parse(JSON.stringify(ov || src)); if (isCast) { cur.fromCast = id; } else delete cur.fromCast;
     $('#ccName').value = cur.name; renderList(); renderPanel(); rebuild(); syncCastBtns(); msg('');
   });
   $('#ccWho').addEventListener('input', renderList);
@@ -466,7 +467,10 @@
   const CAST_STORE = 'scally_cc_cast_v1';
   function castMap() { try { return JSON.parse(localStorage.getItem(CAST_STORE) || '{}') || {}; } catch (e) { return {}; } }
   function syncCastBtns() {
-    const id = cur && cur.fromCast; $('#ccCastNote').hidden = !id; $('#ccCastBtn').hidden = !id; $('#ccUncastBtn').hidden = !(id && castMap()[id]);
+    const id = cur && cur.fromCast; const deleted=!!(id && window.CC_GAME && CC_GAME.isCastDeleted(id));
+    $('#ccRestoreDeletedBtn').hidden=!deleted;
+    for(const action of ['save','play','spawn','deck','cast','uncast','del']) { const button=el.querySelector('[data-a="'+action+'"]');if(button)button.disabled=deleted; }
+    $('#ccCastNote').hidden = !id; $('#ccCastBtn').hidden = !id || deleted; $('#ccUncastBtn').hidden = deleted || !(id && castMap()[id]);
     if (id) $('#ccCastBtn').textContent = 'Update ' + (presets[id] ? presets[id].name : 'cast member');
   }
   async function applyCast() {
@@ -516,7 +520,8 @@
     const a = e.target.closest('[data-a]'); if (!a || a.closest('#ccPanel')) return;
     ({ 'new-f': () => { cur = blank('f'); after(); }, 'new-m': () => { cur = blank('m'); after(); }, rand: randomize, close, save, play: playAs, spawn, deck: async () => { if (!window.CC_GAME || !CC_GAME.toSkydeck) return msg('Only available in the game.'); msg('Calling ' + cur.name + '…'); await CC_GAME.toSkydeck(JSON.parse(JSON.stringify(cur))); msg(cur.name + ' is on the Skydeck.'); }, cast: () => applyCast().catch(e=>msg('Could not update: '+e.message)), uncast: () => uncast().catch(e=>msg('Could not restore: '+e.message)), export: exportJSON, import: importJSON, credits,
       dup: () => { if (!cur) return; cur = JSON.parse(JSON.stringify(cur)); cur.id = uid(); cur.name += ' (copy)'; delete cur.fromCast; $('#ccName').value = cur.name; save(); },
-      del: () => { const m = loadMine(); if (cur && m[cur.id]) { delete m[cur.id]; saveMine(m); msg('Deleted'); renderList(); } else msg('Only saved characters can be deleted.'); } }[a.dataset.a] || (() => { }))();
+      restoredeleted: () => { if(cur&&cur.fromCast){CC_GAME.restoreDeletedCast(cur.fromCast);listTab='cast';el.querySelectorAll('[data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt==='cast'));renderList();syncCastBtns();msg('Character restored.');} },
+      del: () => { if(cur&&cur.fromCast){const name=cur.name;CC_GAME.deleteCast(cur.fromCast);cur=blank(cur.sex);after();msg('Deleted '+name+'. Restore it from the Deleted tab.');return;} const m = loadMine(); if (cur && m[cur.id]) { delete m[cur.id]; saveMine(m); msg('Deleted'); renderList(); } else msg('Only saved characters can be deleted.'); } }[a.dataset.a] || (() => { }))();
   });
   function after() { $('#ccName').value = cur.name; renderPanel(); renderList(); rebuild(); syncCastBtns(); }
   addEventListener('keydown', e => { if (!el.hidden && e.code === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } }, true);
@@ -532,7 +537,7 @@
     }
     presets = {};
     const saved = loadMine();
-    const roster = window.CC_GAME && CC_GAME.castRoster ? CC_GAME.castRoster() : [];
+    const roster = window.CC_GAME && CC_GAME.castRoster ? CC_GAME.castRoster({includeDeleted:true}) : [];
     for (const entry of roster) {
       const savedRecipe = saved[entry.id] || saved[entry.id.replace(/^cc_/, '')];
       const r = savedRecipe ? JSON.parse(JSON.stringify(savedRecipe)) : blank(entry.sex || 'm');

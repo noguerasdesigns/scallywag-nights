@@ -85,3 +85,21 @@ applied when playing, spawning, or updating the character.
 Torso clearance adjusts supported arm chains after posing and animation, using a
 body-proportion-aware collision volume to reduce elbow, forearm, and hand penetration.
 Run `node tools/test-groups-weapons.cjs` plus the other `tools/test-*.cjs` checks.
+
+Default cast members can also be deleted with Delete. Their NPCs and roster entries
+stay removed after refresh in this browser. Open Deleted → Restore character to undo.
+Run `node tools/test-character-deletion.cjs` for deletion and restoration checks.
+
+## Bully
+Bully uses the supplied textured model in its authored pose (the asset has no skeleton),
+normalized to 2.1 metres. He is the Scallywags’ permanent second in command and a
+God Tier NPC: damage, knockouts, arrests, summons, and helicopter rides cannot
+remove him from his Skydeck post. Deleting him through the editor remains reversible.
+
+Bully’s seated pose uses a separate optimized model, loaded once and reused. He
+sits for 45 seconds and stands for 20; Skydeck meetings bring him to his feet.
+The source seated file remains untouched.
+
+Run `node tools/test-bully.cjs` for immunity, location, leadership, pose switching,
+and model triangle-budget checks. The seated model is reduced from 1,995,000 to
+23,999 triangles and from about 70 MB to 2.9 MB.

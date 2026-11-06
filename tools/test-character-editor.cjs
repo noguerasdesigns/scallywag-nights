@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
 const hair=source.slice(source.indexOf('  function solidHairMaterial('),source.indexOf('  CC.fixHairMaterial ='));
-const ctx=vm.createContext({THREE:{DoubleSide:2},CC:{liteBase:false},CHAR_DB:{patron:{name:'El Patron'},exotica:{name:'La Exotica'}},CHAR_MODELS:{patron:{scene:{original:true}}},CAST_RIGS:new Set(),PLAY_AS:'artist',enemies:[],CIVS:[],dressNpc:r=>r.updated=(r.updated||0)+1});
+const ctx=vm.createContext({isDeletedCharacter:()=>false,THREE:{DoubleSide:2},CC:{liteBase:false},CHAR_DB:{patron:{name:'El Patron'},exotica:{name:'La Exotica'}},CHAR_MODELS:{patron:{scene:{original:true}}},CAST_RIGS:new Set(),PLAY_AS:'artist',enemies:[],CIVS:[],dressNpc:r=>r.updated=(r.updated||0)+1});
 vm.runInContext(hair,ctx);
 const mat={opacity:.2,transparent:true,depthWrite:false,depthTest:false};ctx.solidHairMaterial(mat);
 assert.equal(mat.opacity,1);assert.equal(mat.transparent,false);assert.equal(mat.depthWrite,true);assert.equal(mat.depthTest,true);assert.equal(mat.side,2);assert(mat.alphaTest>0&&mat.alphaTest<.5);
