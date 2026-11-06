@@ -6765,35 +6765,7 @@ let stTick = 0, stListTxt = '';
 function drawStatusMap(now) {
   const tune = document.getElementById('tune'); statusEl.style.visibility = tune && tune.open && !tune.closest('#options') ? 'hidden' : '';
   if (now - stTick < 0.15) return; stTick = now;
-  const c = stCx; c.clearRect(0, 0, 262, 200);
-  // turfs
-  GANGS.forEach(g => { const [x0, x1, z0, z1] = g.zone, [a, b] = stP(x0, z0), [d, e] = stP(x1, z1); c.fillStyle = hexCss(g.color) + '22'; c.fillRect(a, b, d - a, e - b); c.strokeStyle = hexCss(g.color) + '55'; c.strokeRect(a + 0.5, b + 0.5, d - a - 1, e - b - 1); });
-  // roads
-  c.strokeStyle = 'rgba(160,170,200,.18)'; c.lineWidth = 2;
-  for (const r of ROAD_LINES) { let [a, b] = stP(r, -139), [d, e] = stP(r, 139); c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); [a, b] = stP(-139, r); [d, e] = stP(139, r); c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }
-  // the bay, Scallywag Towers, the jail
-  { const [a, b] = stP(172, ST_Z0), [d, e] = stP(ST_X1, ST_Z1); c.fillStyle = 'rgba(30,80,140,.35)'; c.fillRect(a, b, d - a, e - b); }
-  if (EXTRA) { const [x0, x1, z1, z0] = EXTRA.jail, [a, b] = stP(x0, z1), [d, e] = stP(x1, z0); c.fillStyle = 'rgba(80,120,255,.45)'; c.fillRect(a, b, d - a, e - b); c.fillStyle = '#cfe0ff'; c.font = '700 9px sans-serif'; c.fillText('JAIL ' + JAIL.inmates.length, a + 2, b - 2); }
-  {const [x,z]=stP(HOSPITAL.x,HOSPITAL.z);c.fillStyle='#67ffc3';c.font='bold 12px sans-serif';c.fillText('+',x-4,z+4);c.font='700 8px sans-serif';c.fillText('HOSPITAL',x-20,z-7);}
-  // burnt shops
-  for (const B of DAMAGED) { const [a, b] = stP(B.door.x, B.door.z); c.fillStyle = '#5a3a2a'; c.fillRect(a - 2.5, b - 2.5, 5, 5); }
-  for (const F of RIOT.fires) { const [a, b] = stP(F.g.position.x, F.g.position.z); c.fillStyle = Math.floor(now * 6) % 2 ? '#ff7a2a' : '#ffd23a'; c.beginPath(); c.arc(a, b, 2.5, 0, 7); c.fill(); }
-  // wars and riots, pulsing
-  const pulse = 0.5 + 0.5 * Math.sin(now * 5);
-  for (const W of WARS) if (!W.over) {
-    const [a, b] = stP(W.pos.x, W.pos.z), col = W.riot ? '255,150,40' : '255,51,85';
-    c.strokeStyle = 'rgba(' + col + ',' + (0.35 + 0.5 * pulse) + ')'; c.lineWidth = 2; c.beginPath(); c.arc(a, b, 6 + pulse * 6, 0, 7); c.stroke();
-    c.fillStyle = 'rgb(' + col + ')'; c.beginPath(); c.arc(a, b, 3.5, 0, 7); c.fill();
-  }
-  for (const e of enemies) {                                          // everyone on the street: crew colours, cyborgs blue, your crew yellow
-    if (e.skydeckResident || actorOnSkydeck(e) || e.riotIdle || e.indoorT > 0 || e.state === 'ko' || e.jailed) continue;
-    const [a, b] = stP(e.x, e.z); c.fillStyle = e.follow ? '#fcee0a' : e.police ? '#5fa8ff' : e.gi === RIOT_GI ? '#cfcfd6' : hexCss((e.gang && e.gang.color) || 0x999999); c.fillRect(a - 1, b - 1, 2, 2);
-  }
-  for (const c_ of CARS) if (c_.pos && !c_.exploded) { const [a, b] = stP(c_.pos.x, c_.pos.z); c.fillStyle = c_.police ? '#9fd0ff' : 'rgba(220,220,230,.55)'; c.fillRect(a - 1.5, b - 1.5, 3, 3); }
-  for (const h of HATCHES) { const [a, b] = stP(h.x, h.z); c.strokeStyle = 'rgba(252,238,10,.7)'; c.lineWidth = 1; c.beginPath(); c.arc(a, b, 2.5, 0, 7); c.stroke(); }
-  for (const M of MECHS) { const [a, b] = stP(M.x, M.z); c.fillStyle = '#6fb0ff'; c.fillRect(a - 3, b - 3, 6, 6); }
-  // you
-  { const [a, b] = stP(P.x, P.z); c.save(); c.translate(a, b); c.rotate(-P.yaw + Math.PI); c.fillStyle = '#00f0ff'; c.beginPath(); c.moveTo(0, -6); c.lineTo(4, 4); c.lineTo(-4, 4); c.closePath(); c.fill(); c.restore(); }
+  drawNavigationMap(stCx,262,200,{x:25,z:-10,zoom:1},true);
   // list
   const dirTo = (x, z) => { const dx = x - P.x, dz = z - P.z, d = Math.hypot(dx, dz); return d < 20 ? 'here' : Math.round(d) + 'm ' + DIRS[Math.round(((Math.atan2(dx, -dz) + 6.283) % 6.283) / 0.785) % 8]; };
   const rows = [];
@@ -6812,68 +6784,57 @@ function drawStatusMap(now) {
   stClock.textContent = envLabel();
 }
 
-// Stylized Miami geography in game-map coordinates, north at negative Z.
-const MIAMI_MAP={center:{x:190,z:-140},width:1350,height:1120,
- land:[[-380,-650],[55,-650],[100,-570],[110,-470],[125,-350],[145,-240],[160,-185],[115,-165],[80,-150],[115,-135],[158,-120],[170,-55],[155,10],[130,65],[90,110],[25,145],[-30,185],[-100,240],[-170,300],[-380,300]],
- river:[[-380,-270],[-230,-240],[-130,-200],[-30,-175],[65,-162],[115,-165],[160,-185],[195,-180]],
- port:[[250,-345],[350,-335],[510,-275],[690,-205],[825,-145],[820,-100],[730,-110],[580,-165],[430,-220],[285,-270],[250,-300]],
- key:[[195,-110],[235,-115],[252,-80],[240,-45],[205,-40],[190,-70]],
- watson:[[220,-470],[300,-490],[355,-460],[330,-400],[250,-405]],
- places:[{name:'Brickell',x:-20,z:90,color:'#a5b8da'},{name:'Downtown Miami',x:0,z:-350,color:'#a5b8da'},{name:'PortMiami · Dodge Island',x:510,z:-230,color:'#f3d890'},{name:'Brickell Key',x:220,z:-75,color:'#9de8bf'},{name:'Bayfront Park',x:130,z:-280,color:'#7cdda6'},{name:'Bayside Marketplace',x:125,z:-370,color:'#7cdda6'},{name:'Watson Island',x:275,z:-440,color:'#9de8bf'},{name:'Miami Beach',x:945,z:-440,color:'#9de8bf'},{name:'Little Havana',x:-280,z:30,color:'#a5b8da'},{name:'Miami River',x:-160,z:-205,color:'#7ebcda'},{name:'Biscayne Bay',x:450,z:80,color:'#7ebcda'}],
- links:[{name:'Brickell Avenue / Biscayne Boulevard',points:[[70,240],[100,110],[115,-70],[110,-145],[105,-195],[95,-320],[75,-560]],color:'#a2b4c7'},
- {name:'South Miami Avenue bridge',points:[[-35,150],[-25,-145],[-20,-205],[-30,-420]],color:'#a2b4c7'},
- {name:'I-95',points:[[-180,280],[-160,50],[-165,-230],[-190,-570]],color:'#d6bd82'},
- {name:'Port Boulevard bridge',points:[[85,-350],[180,-350],[225,-330],[285,-285]],color:'#e4c587'},
- {name:'I-395 / MacArthur Causeway',points:[[-300,-500],[80,-500],[220,-475],[330,-460],[520,-390],[730,-365],[950,-345]],color:'#d6bd82'},
- {name:'PortMiami Tunnel',points:[[315,-455],[320,-405],[300,-360],[295,-310]],color:'#67c9eb',tunnel:true},
- {name:'Port access road',points:[[265,-305],[430,-255],[600,-190],[785,-125]],color:'#a2b4c7'},
- {name:'Brickell Key bridge',points:[[155,-80],[200,-80]],color:'#a2b4c7'}]};
-function drawMiamiGeography(c,point,scale,details=true){
- const polygon=(pts,fill)=>{c.beginPath();pts.forEach(([x,z],i)=>{const p=point(x,z);i?c.lineTo(...p):c.moveTo(...p);});c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle='#466476';c.lineWidth=1;c.stroke();};
- polygon([[925,-650],[1040,-650],[1030,-445],[1020,-300],[970,-225],[920,-235],[905,-340]],'#23413e');polygon(MIAMI_MAP.land,'#172a32');polygon(MIAMI_MAP.port,'#29353b');polygon(MIAMI_MAP.key,'#23413e');polygon(MIAMI_MAP.watson,'#23413e');
- c.beginPath();MIAMI_MAP.river.forEach(([x,z],i)=>{const p=point(x,z);i?c.lineTo(...p):c.moveTo(...p);});c.lineWidth=22*scale;c.strokeStyle='#112f48';c.stroke();
- // Downtown blocks, port terminals and cargo yards.
- for(let x=-125;x<100;x+=42)for(let z=-455;z<-215;z+=42){const [a,b]=point(x,z);c.fillStyle='#304551';c.fillRect(a,b,29*scale,28*scale);}
- const park=point(108,-310);c.fillStyle='#264f42';c.fillRect(park[0],park[1],30*scale,65*scale);
- for(let i=0;i<7;i++){const [a,b]=point(290+i*70,-325+i*27);c.fillStyle='#677681';c.fillRect(a,b,32*scale,19*scale);}
- for(let i=0;i<42;i++){const [a,b]=point(320+(i%14)*30,-275+(i%14)*12+Math.floor(i/14)*10);c.fillStyle=['#776151','#526b76','#765851'][i%3];c.fillRect(a,b,18*scale,6*scale);}
- for(const link of MIAMI_MAP.links){c.beginPath();link.points.forEach(([x,z],i)=>{const p=point(x,z);i?c.lineTo(...p):c.moveTo(...p);});c.strokeStyle=link.color;c.lineWidth=Math.max(1,4*scale);c.setLineDash(link.tunnel?[7,5]:[]);c.stroke();c.setLineDash([]);if(details&&scale>.65){const p=point(...link.points[Math.floor(link.points.length/2)]);c.font='11px sans-serif';c.fillStyle=link.color;c.fillText(link.name,p[0]+5,p[1]-8);}}
- if(details)for(const place of MIAMI_MAP.places){const [x,y]=point(place.x,place.z);c.fillStyle=place.color;c.font='600 13px sans-serif';c.fillText(place.name,x,y);}
-}
-
-// Expandable city map: vector rendering stays sharp while panning and zooming.
+// Map presentation only. All geometry and markers use the live world's existing coordinates.
+const NAV={land:'#131d25',water:'#102c3a',road:'#34414b',edge:'#52606a',building:'#25333e',outline:'#455563',text:'#c4d1d9',accent:'#70e1d1'};
+let mapTerritories=false,mapSelection=null;
 const cityMap=document.createElement('dialog');cityMap.id='cityMap';cityMap.setAttribute('aria-label','Explore city map');
-cityMap.innerHTML='<header><h2>BRICKELL · DOWNTOWN · PORTMIAMI</h2><button data-map="in" aria-label="Zoom in">+</button><button data-map="out" aria-label="Zoom out">−</button><button data-map="you">Your location</button><button data-map="reset">Whole city</button><button data-map="close">Close ✕</button></header><p>Drag to explore · Scroll to zoom · Click a place for details</p><canvas aria-label="Interactive city map"></canvas><footer>Select a landmark or building.</footer>';
+cityMap.innerHTML='<header><div><small>SCALLYWAG NIGHTS / NAVIGATION</small><h2>CALLE OCHO</h2></div><button data-map="territory" aria-pressed="false">Territories</button><button data-map="you">Your location</button><button data-map="reset">Whole city</button><button data-map="close" aria-label="Close map">Close ✕</button></header><div class="map-stage"><canvas aria-label="Interactive city map"></canvas><div class="map-zoom"><button data-map="in" aria-label="Zoom in">+</button><button data-map="out" aria-label="Zoom out">−</button></div><div class="map-legend">▲ YOU <span>✚ MEDICAL</span><span>◇ LOCATION</span></div></div><footer><b>EXPLORE THE CITY</b><span>Drag to pan · Scroll to zoom · Select a location</span></footer>';
 document.body.appendChild(cityMap);
-const mapStyle=document.createElement('style');mapStyle.textContent='#statusMap{pointer-events:auto;cursor:pointer}#statusMap:focus-visible{outline:2px solid #00f0ff}#cityMap{width:min(1100px,94vw);height:85vh;max-width:96vw;padding:0;border:1px solid #405368;color:#e9f6ff;background:#0a101b;z-index:50}#cityMap::backdrop{background:#03060bd9}#cityMap[open]{display:flex;flex-direction:column}#cityMap header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px}#cityMap h2{font:700 20px sans-serif;margin:0 auto 0 0}#cityMap button{padding:8px 12px;background:#182637;border:1px solid #48607a;color:white;cursor:pointer}#cityMap p,#cityMap footer{font:13px sans-serif;margin:0;padding:8px 12px;color:#a8c5dd}#cityMap canvas{flex:1;min-height:0;width:100%;touch-action:none;cursor:grab}';document.head.appendChild(mapStyle);
+const mapStyle=document.createElement('style');mapStyle.textContent=`#statusMap{pointer-events:auto;cursor:pointer;border:1px solid #47636d;border-radius:8px;overflow:hidden;box-shadow:0 8px 30px #0006}#statusMap:focus-visible{outline:2px solid #70e1d1}#cityMap{width:min(1280px,96vw);height:90vh;max-width:96vw;padding:0;border:1px solid #41545e;border-radius:12px;color:#dce8ed;background:#0d161e;box-shadow:0 30px 100px #000b}#cityMap::backdrop{background:#02070cd9;backdrop-filter:blur(5px)}#cityMap[open]{display:flex;flex-direction:column}#cityMap header{display:flex;align-items:center;gap:8px;padding:20px 24px;border-bottom:1px solid #31414a}#cityMap header>div{margin-right:auto}#cityMap h2{font:700 24px sans-serif;letter-spacing:.14em;margin:5px 0 0}#cityMap small{font:10px sans-serif;letter-spacing:.2em;color:#70e1d1}#cityMap button{padding:10px 13px;border:1px solid #3b505c;border-radius:5px;background:#182630;color:#cbdce5;cursor:pointer}#cityMap button:hover,#cityMap button[aria-pressed=true]{border-color:#70e1d1;color:#70e1d1}#cityMap .map-stage{position:relative;flex:1;min-height:0;overflow:hidden}#cityMap canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#cityMap .map-zoom{position:absolute;right:20px;bottom:55px;display:grid;gap:5px}#cityMap .map-zoom button{font:22px sans-serif}#cityMap .map-legend{position:absolute;bottom:15px;left:20px;font:10px sans-serif;letter-spacing:.1em;color:#70e1d1}#cityMap .map-legend span{margin-left:20px;color:#a5bac7}#cityMap footer{display:flex;justify-content:space-between;gap:10px;padding:16px 24px;border-top:1px solid #31414a;font:12px sans-serif}#cityMap footer span{color:#899eac}@media(max-width:650px){#cityMap header{padding:12px;flex-wrap:wrap}#cityMap h2{font-size:18px}#cityMap footer{flex-direction:column}}`;document.head.appendChild(mapStyle);
 const mapCanvas=cityMap.querySelector('canvas'),mapContext=mapCanvas.getContext('2d');
-let mapView={x:330,z:-140,zoom:1},mapPreviousState=null,mapDrag=null,mapMoved=false;
-function cityMapPoints(){return [{name:'Your location',x:P.x,z:P.z,color:'#00f0ff'},{name:'Calle Ocho Hospital',x:HOSPITAL.x,z:HOSPITAL.z,color:'#67ffc3'},...MIAMI_MAP.places,...MIAMI_MAP.links.map(link=>({name:link.name,x:link.points[Math.floor(link.points.length/2)][0],z:link.points[Math.floor(link.points.length/2)][1],color:link.color})),...DOORS.filter(d=>!['lobby','skydeck','tower'].includes(d.kind)&&!/(scallywag|skydeck)/i.test(d.word||'')).map(d=>({name:d.word||d.kind||'Building',x:d.x,z:d.z,color:'#adc5e2'}))];}
-function cityMapTransform(){const w=mapCanvas.clientWidth,h=mapCanvas.clientHeight;return {w,h,scale:Math.min(w/1350,h/1120)*mapView.zoom};}
-function renderCityMap(){
- if(!cityMap.open)return;
- const {w,h,scale}=cityMapTransform(),pr=Math.min(devicePixelRatio||1,2);mapCanvas.width=Math.round(w*pr);mapCanvas.height=Math.round(h*pr);
- const c=mapContext;c.setTransform(pr,0,0,pr,0,0);c.fillStyle='#112f48';c.fillRect(0,0,w,h);
- const point=(x,z)=>[w/2+(x-mapView.x)*scale,h/2+(z-mapView.z)*scale];
- drawMiamiGeography(c,point,scale);
- c.strokeStyle='#445065';c.lineWidth=Math.max(2,5*scale);
- for(const r of ROAD_LINES){let [x,y]=point(r,-142),[a,b]=point(r,142);c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke();[x,y]=point(-142,r);[a,b]=point(172,r);c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke();}
- c.fillStyle='#273849';c.strokeStyle='#40546b';c.lineWidth=.6;
- for(const box of solids){if(box.x0<-150||box.x1>210||box.z0<-175||box.z1>150||box.h<3)continue;const [x,y]=point(box.x0,box.z0),ww=(box.x1-box.x0)*scale,hh=(box.z1-box.z0)*scale;c.fillRect(x,y,ww,hh);c.strokeRect(x,y,ww,hh);}
- const points=cityMapPoints();for(let i=points.length-1;i>=0;i--){const p=points[i],[x,y]=point(p.x,p.z);c.fillStyle=p.color;c.beginPath();c.arc(x,y,i<3?5:3,0,Math.PI*2);c.fill();if(i<3||MIAMI_MAP.places.some(place=>place.name===p.name)||mapView.zoom>1.8){c.font='600 12px sans-serif';c.fillText(p.name,x+8,y+(i===0?16:-6));}}
- c.fillStyle='#9bb7ca';c.font='13px sans-serif';c.fillText('N ↑',16,24);
+let mapView={x:25,z:-10,zoom:1},mapTarget={...mapView},mapPreviousState=null,mapDrag=null,mapMoved=0,mapAnimation=0,mapDirty=true;
+const navStaticCaches=new WeakMap();
+function mapSecret(d){return ['lobby','skydeck','tower'].includes(d.kind)||/(scallywag|skydeck)/i.test(d.word||'');}
+function cityMapPoints(){return [{name:'Your location',x:P.x,z:P.z,type:'player',color:'#70e1d1',priority:100},{name:'Calle Ocho Hospital',x:HOSPITAL.x,z:HOSPITAL.z,type:'hospital',color:'#8cf2c6',priority:90},...DOORS.filter(d=>!mapSecret(d)&&d.kind!=='hospital').map(d=>({name:d.word||d.kind||'Business',x:d.x,z:d.z,type:'business',color:'#afc8d7',priority:40})),...(EXTRA?[{name:'City jail',x:(EXTRA.jail[0]+EXTRA.jail[1])/2,z:(EXTRA.jail[2]+EXTRA.jail[3])/2,type:'business',color:'#96acdb',priority:60}]:[]),...DAMAGED.map(b=>({name:'Damaged business',x:b.door.x,z:b.door.z,type:'mission',color:'#d89d70',priority:65})),...RIOT.fires.map(f=>({name:'Fire',x:f.g.position.x,z:f.g.position.z,type:'mission',color:'#f1a96d',priority:75})),...CARS.filter(c=>VEHICLES_ENABLED&&c.pos&&!c.exploded).map(c=>({name:c.police?'Police vehicle':'Vehicle',x:c.pos.x,z:c.pos.z,type:'vehicle',color:'#8398ab',priority:10})),...WARS.filter(w=>!w.over).map(w=>({name:w.riot?'Active disturbance':'Active conflict',x:w.pos.x,z:w.pos.z,type:'mission',color:'#f1a96d',priority:80}))];}
+// Screen-space spatial grid. Every label and icon reserves its rectangle.
+function navLabelGrid(){const cells=new Map(),size=48;return box=>{const keys=[];for(let x=Math.floor(box.x/size);x<=Math.floor((box.x+box.w)/size);x++)for(let y=Math.floor(box.y/size);y<=Math.floor((box.y+box.h)/size);y++){const key=x+','+y;keys.push(key);for(const b of cells.get(key)||[])if(box.x<b.x+b.w&&box.x+box.w>b.x&&box.y<b.y+b.h&&box.y+box.h>b.y)return false;}for(const key of keys){if(!cells.has(key))cells.set(key,[]);cells.get(key).push(box);}return true;};}
+function navIcon(c,type,x,y,color,heading=0){c.save();c.translate(x,y);c.strokeStyle=color;c.fillStyle='#0b151f';c.lineWidth=1.5;c.beginPath();if(type==='player'){c.rotate(-heading+Math.PI);c.moveTo(0,-8);c.lineTo(5,6);c.lineTo(0,3);c.lineTo(-5,6);c.closePath();c.fillStyle=color;}else if(type==='hospital'){c.roundRect(-7,-7,14,14,3);}else if(type==='vehicle'){c.rect(-4,-6,8,12);}else{c.moveTo(0,-6);c.lineTo(6,0);c.lineTo(0,6);c.lineTo(-6,0);c.closePath();}c.fill();c.stroke();if(type==='hospital'){c.beginPath();c.moveTo(-4,0);c.lineTo(4,0);c.moveTo(0,-4);c.lineTo(0,4);c.stroke();}if(type==='mission'){c.fillStyle=color;c.fillRect(-1,-3,2,4);c.fillRect(-1,3,2,1);}c.restore();}
+let navBuildingIndex=null;
+function navVisibleBuildings(view,w,h,scale){
+ if(!navBuildingIndex||navBuildingIndex.count!==BUILDINGS.length){const cells=new Map();for(const b of BUILDINGS){for(let x=Math.floor((b.cx-b.W/2)/52);x<=Math.floor((b.cx+b.W/2)/52);x++)for(let z=Math.floor((b.cz-b.D/2)/52);z<=Math.floor((b.cz+b.D/2)/52);z++){const key=x+','+z;if(!cells.has(key))cells.set(key,[]);cells.get(key).push(b);}}navBuildingIndex={count:BUILDINGS.length,cells};}
+ const result=new Set();for(let x=Math.floor((view.x-w/scale/2)/52);x<=Math.floor((view.x+w/scale/2)/52);x++)for(let z=Math.floor((view.z-h/scale/2)/52);z<=Math.floor((view.z+h/scale/2)/52);z++)for(const b of navBuildingIndex.cells.get(x+','+z)||[])result.add(b);return result;
 }
+function drawNavigationMap(c,w,h,view,mini=false){
+ const scale=Math.min(w/380,h/340)*view.zoom,pr=mini?1:Math.min(devicePixelRatio||1,2),point=(x,z)=>[w/2+(x-view.x)*scale,h/2+(z-view.z)*scale];
+ const key=[w,h,pr,view.x.toFixed(2),view.z.toFixed(2),view.zoom.toFixed(3),mapTerritories,BUILDINGS.length].join('|');let cache=navStaticCaches.get(c);
+ if(!cache||cache.key!==key){const canvas=cache?cache.canvas:document.createElement('canvas');if(canvas.width!==Math.ceil(w*pr)||canvas.height!==Math.ceil(h*pr)){canvas.width=Math.ceil(w*pr);canvas.height=Math.ceil(h*pr);}const a=canvas.getContext('2d');a.setTransform(pr,0,0,pr,0,0);a.fillStyle=NAV.land;a.fillRect(0,0,w,h);const bay=point(EAST_X,0)[0];a.fillStyle=NAV.water;a.fillRect(bay,0,w,h);
+  if(mapTerritories)for(const g of GANGS){const [x0,x1,z0,z1]=g.zone,[x,y]=point(x0,z0);a.fillStyle=hexCss(g.color)+'1c';a.strokeStyle=hexCss(g.color)+'66';a.lineWidth=1;a.setLineDash([4,4]);a.fillRect(x,y,(x1-x0)*scale,(z1-z0)*scale);a.strokeRect(x,y,(x1-x0)*scale,(z1-z0)*scale);a.setLineDash([]);}
+  // Road widths are the game's ROAD constant; connected strokes share round joins.
+  a.lineCap='square';a.lineJoin='round';for(const [color,width]of [[NAV.edge,ROAD+2],[NAV.road,ROAD]]){a.strokeStyle=color;a.lineWidth=width*scale;a.beginPath();for(const r of ROAD_LINES){a.moveTo(...point(r,-WORLD));a.lineTo(...point(r,WORLD));a.moveTo(...point(-WORLD,r));a.lineTo(...point(WORLD,r));}a.stroke();}
+  if(scale>.45){a.fillStyle=NAV.building;a.strokeStyle=NAV.outline;a.lineWidth=.8;for(const b of navVisibleBuildings(view,w,h,scale)){const [x,y]=point(b.cx-b.W/2,b.cz-b.D/2),ww=b.W*scale,hh=b.D*scale;if(x>w||y>h||x+ww<0||y+hh<0)continue;a.fillRect(x,y,ww,hh);a.strokeRect(x+.5,y+.5,ww-1,hh-1);}}
+  cache={key,canvas};navStaticCaches.set(c,cache);
+ }c.clearRect(0,0,w,h);c.drawImage(cache.canvas,0,0,w,h);
+ const reserve=navLabelGrid(),points=cityMapPoints().sort((a,b)=>b.priority-a.priority),visible=[];
+ for(const p of points){const [x,y]=point(p.x,p.z);if(x<12||y<12||x>w-12||y>h-12)continue;if(mini&&p.type==='business')continue;if(p.type==='business'&&scale<.8)continue;const icon={x:x-10,y:y-10,w:20,h:20};if(p.type!=='player'&&!reserve(icon))continue;if(p.type==='player')reserve(icon);navIcon(c,p.type,x,y,p.color,P.yaw);visible.push({...p,sx:x,sy:y});}
+ if(!mini){c.font='600 11px sans-serif';for(const p of visible){if(p.type==='vehicle'||p.type==='business'&&scale<1.1)continue;const width=c.measureText(p.name).width+12;for(const [dx,dy]of [[14,-9],[14,12],[-width-14,-9],[-width-14,12],[-width/2,-24],[-width/2,30]]){const box={x:p.sx+dx,y:p.sy+dy-10,w:width,h:18};if(box.x<8||box.y<8||box.x+box.w>w-8||box.y+box.h>h-8||!reserve(box))continue;c.fillStyle='#101b24ed';c.fillRect(box.x,box.y,box.w,box.h);c.fillStyle=p.color;c.fillText(p.name,box.x+6,box.y+12);break;}}
+  if(mapTerritories&&scale<1.6){c.font='600 12px sans-serif';for(const g of GANGS){const [x0,x1,z0,z1]=g.zone,[x,y]=point((x0+x1)/2,(z0+z1)/2),name=g.name.toUpperCase(),width=c.measureText(name).width;const box={x:x-width/2,y:y-7,w:width,h:16};if(box.x>8&&box.y>8&&box.x+width<w-8&&box.y+16<h-8&&reserve(box)){c.fillStyle='#b4c3ce';c.fillText(name,box.x,box.y+12);}}}
+ }
+ c.fillStyle='#a5bbc7';c.font='10px sans-serif';c.fillText('N ↑',12,20);if(!mini){const meters=scale>2?25:scale>1?50:100,px=meters*scale;c.strokeStyle='#a5bbc7';c.lineWidth=1;c.beginPath();c.moveTo(20,h-48);c.lineTo(20+px,h-48);c.stroke();c.fillText(meters+' m',20,h-55);}
+ return {scale,point,visible};
+}
+function cityMapTransform(){const w=mapCanvas.clientWidth,h=mapCanvas.clientHeight;return {w,h,scale:Math.min(w/380,h/340)*mapTarget.zoom};}
+function renderCityMap(){mapDirty=true;if(!mapAnimation&&cityMap.open)mapAnimation=requestAnimationFrame(animateCityMap);}
+function animateCityMap(){mapAnimation=0;if(!cityMap.open)return;let moving=false;for(const key of ['x','z','zoom']){const d=mapTarget[key]-mapView[key];if(Math.abs(d)>.001){mapView[key]+=d*.24;moving=true;}else mapView[key]=mapTarget[key];}if(mapDirty||moving){const {w,h}=cityMapTransform(),pr=Math.min(devicePixelRatio||1,2);if(mapCanvas.width!==Math.round(w*pr)||mapCanvas.height!==Math.round(h*pr)){mapCanvas.width=Math.round(w*pr);mapCanvas.height=Math.round(h*pr);}mapContext.setTransform(pr,0,0,pr,0,0);drawNavigationMap(mapContext,w,h,mapView);mapDirty=false;}if(moving)mapAnimation=requestAnimationFrame(animateCityMap);}
 function openCityMap(){if(cityMap.open)return;mapPreviousState=game.state;if(game.state==='playing')game.state='paused';if(document.pointerLockElement)document.exitPointerLock();cityMap.showModal();renderCityMap();}
 function closeCityMap(){cityMap.close();}
 cityMap.addEventListener('close',()=>{if(mapPreviousState==='playing'&&game.state==='paused')game.state='playing';mapPreviousState=null;});
 statusEl.tabIndex=0;statusEl.setAttribute('role','button');statusEl.setAttribute('aria-label','Open city map');statusEl.addEventListener('click',openCityMap);statusEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCityMap();}});
-cityMap.querySelectorAll('[data-map]').forEach(button=>button.onclick=()=>{const action=button.dataset.map;if(action==='close')return closeCityMap();if(action==='reset')mapView={x:330,z:-140,zoom:1};if(action==='you')mapView={x:P.x,z:P.z,zoom:3};if(action==='in')mapView.zoom=Math.min(8,mapView.zoom*1.4);if(action==='out')mapView.zoom=Math.max(.6,mapView.zoom/1.4);renderCityMap();});
-mapCanvas.addEventListener('wheel',e=>{e.preventDefault();const rect=mapCanvas.getBoundingClientRect(),{w,h,scale}=cityMapTransform(),x=e.clientX-rect.left-w/2,z=e.clientY-rect.top-h/2,wx=mapView.x+x/scale,wz=mapView.z+z/scale;mapView.zoom=Math.max(.6,Math.min(8,mapView.zoom*Math.exp(-e.deltaY*.0015)));const next=cityMapTransform().scale;mapView.x=wx-x/next;mapView.z=wz-z/next;renderCityMap();},{passive:false});
-mapCanvas.addEventListener('pointerdown',e=>{mapCanvas.setPointerCapture(e.pointerId);mapDrag={x:e.clientX,y:e.clientY};mapMoved=false;});
-mapCanvas.addEventListener('pointermove',e=>{if(!mapDrag)return;const dx=e.clientX-mapDrag.x,dy=e.clientY-mapDrag.y,{scale}=cityMapTransform();if(Math.abs(dx)+Math.abs(dy)>2)mapMoved=true;mapView.x-=dx/scale;mapView.z-=dy/scale;mapDrag={x:e.clientX,y:e.clientY};renderCityMap();});
-mapCanvas.addEventListener('pointerup',e=>{mapDrag=null;if(mapMoved)return;const rect=mapCanvas.getBoundingClientRect(),{w,h,scale}=cityMapTransform(),wx=mapView.x+(e.clientX-rect.left-w/2)/scale,wz=mapView.z+(e.clientY-rect.top-h/2)/scale;let best=null,distance=18/scale;for(const p of cityMapPoints()){const d=Math.hypot(p.x-wx,p.z-wz);if(d<distance){best=p;distance=d;}}cityMap.querySelector('footer').textContent=best?best.name+' · '+Math.round(Math.hypot(best.x-P.x,best.z-P.z))+' m from you':'No landmark here. Drag to explore the city.';});
-mapCanvas.addEventListener('pointercancel',()=>mapDrag=null);
-addEventListener('resize',renderCityMap);addEventListener('keydown',e=>{if(cityMap.open){if(e.code==='Escape'){e.preventDefault();closeCityMap();}e.stopImmediatePropagation();}},{capture:true});
+cityMap.querySelectorAll('[data-map]').forEach(button=>button.onclick=()=>{const action=button.dataset.map;if(action==='close')return closeCityMap();if(action==='territory'){mapTerritories=!mapTerritories;button.setAttribute('aria-pressed',mapTerritories);stTick=0;}if(action==='reset')mapTarget={x:25,z:-10,zoom:1};if(action==='you')mapTarget={x:P.x,z:P.z,zoom:3};if(action==='in')mapTarget.zoom=Math.min(8,mapTarget.zoom*1.4);if(action==='out')mapTarget.zoom=Math.max(.6,mapTarget.zoom/1.4);renderCityMap();});
+mapCanvas.addEventListener('wheel',e=>{e.preventDefault();const rect=mapCanvas.getBoundingClientRect(),{w,h,scale}=cityMapTransform(),x=e.clientX-rect.left-w/2,z=e.clientY-rect.top-h/2,wx=mapTarget.x+x/scale,wz=mapTarget.z+z/scale;mapTarget.zoom=Math.max(.6,Math.min(8,mapTarget.zoom*Math.exp(-e.deltaY*.0015)));const next=cityMapTransform().scale;mapTarget.x=wx-x/next;mapTarget.z=wz-z/next;renderCityMap();},{passive:false});
+mapCanvas.addEventListener('pointerdown',e=>{mapCanvas.setPointerCapture(e.pointerId);mapDrag={x:e.clientX,y:e.clientY};mapMoved=0;});
+mapCanvas.addEventListener('pointermove',e=>{if(!mapDrag)return;const dx=e.clientX-mapDrag.x,dy=e.clientY-mapDrag.y,{scale}=cityMapTransform();mapMoved+=Math.abs(dx)+Math.abs(dy);mapTarget.x-=dx/scale;mapTarget.z-=dy/scale;mapDrag={x:e.clientX,y:e.clientY};renderCityMap();});
+mapCanvas.addEventListener('pointerup',e=>{mapDrag=null;if(mapMoved>5)return;const rect=mapCanvas.getBoundingClientRect(),w=mapCanvas.clientWidth,h=mapCanvas.clientHeight,scale=Math.min(w/380,h/340)*mapView.zoom,wx=mapView.x+(e.clientX-rect.left-w/2)/scale,wz=mapView.z+(e.clientY-rect.top-h/2)/scale;let best=null,distance=18/scale;for(const p of cityMapPoints()){const d=Math.hypot(p.x-wx,p.z-wz);if(d<distance){best=p;distance=d;}}mapSelection=best;cityMap.querySelector('footer').innerHTML='<b></b><span></span>';cityMap.querySelector('footer b').textContent=best?best.name:'EXPLORE THE CITY';cityMap.querySelector('footer span').textContent=best?Math.round(Math.hypot(best.x-P.x,best.z-P.z))+' m from your location':'Drag to pan · Scroll to zoom · Select a location';});
+mapCanvas.addEventListener('pointercancel',()=>mapDrag=null);addEventListener('resize',renderCityMap);addEventListener('keydown',e=>{if(cityMap.open){if(e.code==='Escape'){e.preventDefault();closeCityMap();}e.stopImmediatePropagation();}},{capture:true});
 
 // ---------- gang intel (I): every crew's chain of command, richest first ----------
 const intelEl = (() => { const d = document.createElement('div'); d.id = 'intel'; d.hidden = true; document.body.appendChild(d); return d; })();
