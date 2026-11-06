@@ -3595,7 +3595,7 @@ function stepPlayer(dt) {
   // 5) move, collide, land
   const feet = P.y, wasGrounded = P.grounded;
   const [nx, nz] = resolveWalls(P, P.x + P.vx * dt, P.z + P.vz * dt, feet);
-  if (P.inside) { P.x = nx; P.z = nz; } else { P.x = xBound(P, nx, nz); P.z = clamp(nz, -WORLD, WORLD); }
+  if (P.inside) { P.x = nx; P.z = nz; } else { P.x = xBound(P, nx, nz); P.z = zBound(P,nz); }
   P.y = shieldCeiling(P, P.y + P.vy * dt);
   const gy = groundAt(P.x, P.z, feet);
   if (P.vy <= 0 && (P.y <= gy || (wasGrounded && P.y - gy < 0.35))) {
@@ -6130,8 +6130,8 @@ for (const id of ['proph', 'bully', 'alvin', 'ofmodel2', 'ofmodel3']) if (!CHAR_
 Object.assign(CHAR_DB.bully,{real:'God Tier · Second in command',tier:'God Tier',rank:'Second in command',location:'Skydeck'});
 UNKILLABLE.add('bully'); UNKILLABLE.add('proph');
 const EAST_X = 171.4;                                            // the waterfront lot east of the last road
-function xBound(e, x, z) { return e === P ? clamp(x, -WORLD, Math.abs(z) < 60 ? EAST_X : WORLD) : e.wide ? clamp(x, -WORLD, 420) : clamp(x, -WORLD, WORLD); }
-function zBound(e, z) { return e.wide ? clamp(z, -175, 300) : clamp(z, -WORLD, WORLD); }
+function xBound(e, x, z) { if(e===P&&PORT_GEOGRAPHY.active)return clamp(x,PORT_GEOGRAPHY.data.bounds[0]-50,PORT_GEOGRAPHY.data.bounds[2]+50);return e === P ? clamp(x, -WORLD, Math.abs(z) < 60 ? EAST_X : WORLD) : e.wide ? clamp(x, -WORLD, 420) : clamp(x, -WORLD, WORLD); }
+function zBound(e, z) { if(e===P&&PORT_GEOGRAPHY.active)return clamp(z,PORT_GEOGRAPHY.data.bounds[1]-50,PORT_GEOGRAPHY.data.bounds[3]+50);return e.wide ? clamp(z, -175, 300) : clamp(z, -WORLD, WORLD); }
 function moveNpc(e, wx, wz, face, dt, turn = 8) {
   if (e.transitRide) return;                // shared integrator for the custom walkers below
   [wx, wz] = detour(e, wx, wz, dt);
@@ -9369,6 +9369,46 @@ $('#creatorMenuBtn').addEventListener('click', () => { togglePause(); CC.ui.togg
 $('#optionsTuning').appendChild($('#tune'));
 $('#tune').querySelector('summary').textContent = 'Movement & camera';
 $('#tune').open = true;
+// Port core geography preview. Existing geometry/materials are reused without modifying source assets.
+const PORT_GEOGRAPHY={active:false,root:null,data:null,review:[]};
+async function buildPortMiami(){
+ if(PORT_GEOGRAPHY.root)return PORT_GEOGRAPHY;
+ const response=await fetch('geodata/portmiami/runtime.json');if(!response.ok)throw Error('Port geography unavailable');const data=await response.json();
+ const root=new THREE.Group();root.name='PortMiami_OSM';const materials=[];for(const source of CYBER.roots)source.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))materials.push(m);});
+ const find=(pattern,fallback)=>materials.find(m=>pattern.test((m.userData&&m.userData.cyber||'')+' '+m.name))||fallback;
+ const template=BUILDINGS.find(b=>b.objs&&b.objs.some(o=>o.isMesh));if(!template)throw Error('Existing architecture library is not ready');let base;template.objs.forEach(o=>o.traverse(m=>{if(!base&&m.isMesh)base=[].concat(m.material)[0];}));
+ const roadMat=find(/ASPHALT|ROAD/i,base),landMat=find(/PAVE|SIDEWALK|CONCRETE/i,base);
+ function surface(geo,material,y){const polys=geo.type==='Polygon'?[geo.coordinates]:geo.coordinates;for(const rings of polys){const shape=new THREE.Shape(rings[0].map(p=>new THREE.Vector2(p[0],-p[1])));for(const ring of rings.slice(1))shape.holes.push(new THREE.Path(ring.map(p=>new THREE.Vector2(p[0],-p[1]))));const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),material);mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;root.add(mesh);}}
+ surface(data.land,landMat,.02);surface(data.roadSurface,roadMat,.04);
+ const review=[...data.review];
+ for(const lot of data.buildingPlacements){const choices=BUILDINGS.filter(b=>b.objs&&b.W<lot.width*.92&&b.D<lot.depth*.92).sort((a,b)=>b.W*b.D-a.W*a.D);const b=choices[0];if(!b){review.push({id:lot.id,issue:'No existing unscaled building asset fits this footprint; left unplaced.'});continue;}
+  const group=new THREE.Group();group.name='PortLot_'+lot.id;group.position.set(lot.center[0],0,lot.center[1]);group.rotation.y=lot.yaw;
+  for(const original of b.objs){if(original.isLight)continue;const clone=original.clone(true);clone.matrixAutoUpdate=true;clone.position.x-=b.cx;clone.position.z-=b.cz;clone.traverse(o=>{if(o.isMesh)o.visible=true;});group.add(clone);}root.add(group);
+  // Copy collision placement with the same rigid transform, keeping source colliders intact.
+  if(b.sol)for(let i=b.sol[0];i<b.sol[1];i++){const old=solids[i],corners=[[old.x0,old.z0],[old.x1,old.z0],[old.x1,old.z1],[old.x0,old.z1]].map(([x,z])=>{x-=b.cx;z-=b.cz;return [lot.center[0]+Math.cos(lot.yaw)*x+Math.sin(lot.yaw)*z,lot.center[1]-Math.sin(lot.yaw)*x+Math.cos(lot.yaw)*z];});solids.push({...old,x0:Math.min(...corners.map(p=>p[0])),x1:Math.max(...corners.map(p=>p[0])),z0:Math.min(...corners.map(p=>p[1])),z1:Math.max(...corners.map(p=>p[1]))});}
+ }
+ scene.add(root);PORT_GEOGRAPHY.root=root;PORT_GEOGRAPHY.data=data;PORT_GEOGRAPHY.review=review;return PORT_GEOGRAPHY;
+}
+async function previewPortMiami(){const port=await buildPortMiami();port.active=true;const [x,z]=port.data.spawn;P.x=x;P.z=z;P.y=0.06;P.vx=P.vz=P.vy=0;P.inside=null;P.car=null;P.flying=false;P.grounded=true;rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);camera.position.set(P.x+8,P.y+6,P.z+10);showBanner('PortMiami · geographic preview','OSM road alignments · existing architecture · elevations pending review');}
+CC_GAME.previewPortMiami=previewPortMiami;
+if(new URLSearchParams(location.search).get('area')==='port')document.getElementById('playBtn').addEventListener('click',()=>previewPortMiami().catch(error=>showBanner('Port preview',error.message)));
+
+// Inventory uses existing owned weapons and loadout data; opening it never grants items.
+const inventoryButton=document.createElement('button');inventoryButton.id='inventoryShortcut';inventoryButton.textContent='Inventory [I]';inventoryButton.setAttribute('aria-label','Open inventory');document.body.appendChild(inventoryButton);
+const inventoryDialog=document.createElement('dialog');inventoryDialog.id='inventoryDialog';inventoryDialog.setAttribute('aria-label','Character inventory');inventoryDialog.innerHTML='<header><h2>INVENTORY</h2><button data-inventory-close>Close ✕</button></header><p class="inventory-summary"></p><div class="inventory-grid"></div><footer>Choose a weapon to equip it.</footer>';document.body.appendChild(inventoryDialog);
+const inventoryAmmo=document.createElement('div');inventoryAmmo.id='inventoryAmmo';inventoryAmmo.hidden=true;inventoryAmmo.setAttribute('aria-label','Weapon ammunition');document.body.appendChild(inventoryAmmo);
+const inventoryStyle=document.createElement('style');inventoryStyle.textContent='#inventoryShortcut{position:fixed;left:20px;top:112px;z-index:5;border:1px solid #45616a;border-radius:4px;padding:7px 11px;background:#0b151fdd;color:#cce8ed;cursor:pointer}body.in-menu #inventoryShortcut{display:none}#inventoryDialog{width:min(620px,90vw);max-height:80vh;padding:22px;background:#0c1720;color:#e5f2f5;border:1px solid #48626f;border-radius:10px}#inventoryDialog::backdrop{background:#02080dc9}#inventoryDialog header{display:flex;justify-content:space-between;align-items:center}#inventoryDialog h2{font:700 22px sans-serif;letter-spacing:.12em;margin:0}#inventoryDialog button{padding:12px;border:1px solid #3a5261;border-radius:5px;background:#192b38;color:#e2f2f7;cursor:pointer;text-align:left}#inventoryDialog button:hover,#inventoryDialog button[aria-pressed=true]{border-color:#70e1d1;color:#70e1d1}#inventoryDialog .inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#inventoryDialog .inventory-grid small{display:block;margin-top:7px;color:#a1b6c4}#inventoryDialog p,#inventoryDialog footer{color:#a1b6c4;font:13px sans-serif}#inventoryDialog footer{margin-top:15px}#inventoryAmmo{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));right:28px;z-index:6;min-width:150px;padding:12px 18px;border-left:3px solid #70e1d1;background:#0b141de8;color:#ecf8ff;font:700 22px monospace;text-align:right}#inventoryAmmo small{display:block;color:#a9c1ce;font:12px sans-serif;margin-bottom:5px}#inventoryAmmo[hidden]{display:none}';document.head.appendChild(inventoryStyle);
+let inventoryPreviousState=null;
+const oldEquipInventory=CC_GAME.equipCharacterWeapon;CC_GAME.equipCharacterWeapon=function(actor,kind){if(actor===P&&['knife','baton'].includes(kind)){P.carriedMelee=P.carriedMelee||[];if(!P.carriedMelee.includes(kind))P.carriedMelee.push(kind);}return oldEquipInventory(actor,kind);};
+function inventoryEntries(){const rows=[{id:'fists',name:'Unarmed',detail:'Fists · no ammo needed'}];for(const id of GUN_ORDER)if(P.arsenal&&P.arsenal[id]){const a=P.arsenal[id],active=P.gunId===id;rows.push({id,name:GUNS[id].n,detail:(active?P.mag:a.mag)+' loaded / '+(active?P.reserve:a.reserve)+' reserve'});}for(const id of P.carriedMelee||[])rows.push({id,name:id==='knife'?'Knife':'Baton',detail:'Melee weapon · no ammo needed'});return rows;}
+function renderInventory(){inventoryDialog.querySelector('.inventory-summary').textContent=($('#playerName').textContent||'Character')+' · Cash $'+Math.floor(P.cash||0);const grid=inventoryDialog.querySelector('.inventory-grid');grid.replaceChildren();for(const entry of inventoryEntries()){const button=document.createElement('button');button.setAttribute('aria-pressed',String(P.armed?P.gunId===entry.id:entry.id===(P.loadoutWeapon||'fists')));const label=document.createElement('b'),detail=document.createElement('small');label.textContent=entry.name;detail.textContent=entry.detail;button.append(label,detail);button.onclick=()=>{if(GUNS[entry.id]){CC_GAME.equipCharacterWeapon(P,'fists');switchGun(entry.id,true);}else CC_GAME.equipCharacterWeapon(P,entry.id);inventoryDialog.close();updateInventoryAmmo();};grid.appendChild(button);}}
+function openInventory(){if(inventoryDialog.open)return;if(!['playing','paused'].includes(game.state)||window.CC_OPEN||cityMap.open)return;inventoryPreviousState=game.state;game.state='paused';for(const key in keys)keys[key]=false;WEAPON.mouseFire=false;WEAPON.mouseAim=false;if(document.pointerLockElement)document.exitPointerLock();renderInventory();inventoryDialog.showModal();}
+function toggleInventory(){inventoryDialog.open?inventoryDialog.close():openInventory();}
+inventoryButton.onclick=openInventory;inventoryDialog.querySelector('[data-inventory-close]').onclick=()=>inventoryDialog.close();inventoryDialog.addEventListener('close',()=>{if(inventoryPreviousState==='playing'&&game.state==='paused')game.state='playing';inventoryPreviousState=null;});
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;if(e.code==='KeyI'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();toggleInventory();return;}if(inventoryDialog.open){if(e.code==='Escape'){e.preventDefault();inventoryDialog.close();}e.stopImmediatePropagation();}},{capture:true});
+function updateInventoryAmmo(){const show=P.armed&&GUNS[P.gunId]&&game.state==='playing'&&!window.CC_OPEN;inventoryAmmo.hidden=!show;if(!show)return;const text=GUNS[P.gunId].n+'|'+P.mag+'|'+P.reserve+'|'+(P.reloadT>0);if(inventoryAmmo.dataset.value===text)return;inventoryAmmo.dataset.value=text;inventoryAmmo.replaceChildren();const title=document.createElement('small');title.textContent=GUNS[P.gunId].n+(P.reloadT>0?' · RELOADING':'');inventoryAmmo.append(title,document.createTextNode(P.mag+' / '+P.reserve));}
+setInterval(updateInventoryAmmo,100);
+
 window.streetDemo = { stepPoliceJetpack, HOSPITAL, actorOnSkydeck, isSkydeckProtected, isSkydeckRival, updateSkydeckDefense, stepSkydeckDefender, respawnCharacter, updateCharacterRespawns, updateBullyTour, updateBullyEntourage, damageChar, npcFire, explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; updateCharacterRespawns(dt);updateSkydeckDefense(); for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
 })();
 </script>
