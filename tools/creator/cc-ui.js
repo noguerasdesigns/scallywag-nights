@@ -262,6 +262,7 @@
     if (prevKey && prevSc) scrollMem[prevKey] = prevSc.scrollTop;
     const key = tab + ':' + (tab === 'outfit' ? slotTab : q || '');
     renderPanelInner(P);
+    if(tab==='outfit') P.insertAdjacentHTML('afterbegin',`<div style="padding:10px;border-bottom:1px solid var(--line)"><label style="display:block;margin-bottom:6px">Outfit presets</label>${Object.entries(CC.outfitPresets||{}).map(([id,preset])=>`<button class="ccbtn" data-outfit-preset="${esc(id)}">${esc(preset.name)}</button><p class="ccnote" style="margin:6px 0 0">${esc(preset.description)}</p>`).join('')}</div>`);
     P.dataset.view = key; const sc = P.querySelector('.ccscroll'); if (sc && scrollMem[key]) sc.scrollTop = scrollMem[key];
   }
   function renderPanelInner(P) {
@@ -311,6 +312,7 @@
     }
   }
   function toggleItem(id) {
+    delete cur.outfitPreset;
     const inf = cat.items[id]; if (!inf) return;
     const i = cur.items.findIndex(x => x.id === id);
     if (i >= 0) cur.items.splice(i, 1);
@@ -325,18 +327,19 @@
   }
   $('#ccPanel').addEventListener('click', e => {
     const t = e.target;
+    const preset=t.closest('[data-outfit-preset]');if(preset){cur=CC.applyOutfitPreset(cur,preset.dataset.outfitPreset,cat);renderPanel();queueRebuild();msg('Uniform applied. Press Save to keep it.');return;}
     const c = t.closest('[data-item]'); if (c) return toggleItem(c.dataset.item);
-    const n = t.closest('[data-none]'); if (n) { cur.items = cur.items.filter(x => !cat.items[x.id] || cat.items[x.id].slot !== n.dataset.none); renderPanel(); return queueRebuild(); }
+    const n = t.closest('[data-none]'); if (n) { delete cur.outfitPreset; cur.items = cur.items.filter(x => !cat.items[x.id] || cat.items[x.id].slot !== n.dataset.none); renderPanel(); return queueRebuild(); }
     const po = t.closest('[data-pose]'); if (po) { cur.pose = po.dataset.pose; renderPanel(); return posePreview(); }
     const sk = t.closest('[data-skin]'); if (sk) { cur.skin.tex = sk.dataset.skin; renderPanel(); return applyLive(); }
     const ey = t.closest('[data-eye]'); if (ey) { cur.eyes = ey.dataset.eye; renderPanel(); return queueRebuild(); }
     if (t.dataset.tone) { cur.skin.tone = t.dataset.tone; renderPanel(); return applyLive(); }
     if (t.dataset.hc) { cur.hairColor = t.dataset.hc; renderPanel(); return applyLive(); }
-    if (t.dataset.sex && t.dataset.sex !== cur.sex) { const nb = blank(t.dataset.sex); cur.sex = t.dataset.sex; cur.skin = nb.skin; cur.items = cur.items.filter(i => cat.items[i.id] && cat.items[i.id].sexes.includes(cur.sex)); if (!itemsBySlot(cur, ['top', 'full', 'bottom']).length) cur.items = nb.items; const keep = MORPHS[cur.sex]; for (const k in cur.body) if (!keep.includes(k)) delete cur.body[k]; renderPanel(); return queueRebuild(); }
+    if (t.dataset.sex && t.dataset.sex !== cur.sex) { const nb = blank(t.dataset.sex); cur.sex = t.dataset.sex; cur.skin = nb.skin; cur.items = cur.items.filter(i => cat.items[i.id] && cat.items[i.id].sexes.includes(cur.sex)); if (!itemsBySlot(cur, ['top', 'full', 'bottom']).length) cur.items = nb.items; if(cur.outfitPreset)cur=CC.applyOutfitPreset(cur,cur.outfitPreset,cat); const keep = MORPHS[cur.sex]; for (const k in cur.body) if (!keep.includes(k)) delete cur.body[k]; renderPanel(); return queueRebuild(); }
     if (t.dataset.slot) { slotTab = t.dataset.slot; $('#ccPanel').dataset.q = ''; return renderPanel(); }
     if (t.dataset.q) { q = t.dataset.q; return renderPanel(); }
     if (t.dataset.a === 'resetbody') { cur.body = {}; cur.height = 1; renderPanel(); return applyLive(); }
-    if (t.hasAttribute('data-rm')) { const w = t.closest('[data-w]').dataset.w; cur.items = cur.items.filter(i => i.id !== w); renderPanel(); return queueRebuild(); }
+    if (t.hasAttribute('data-rm')) { delete cur.outfitPreset; const w = t.closest('[data-w]').dataset.w; cur.items = cur.items.filter(i => i.id !== w); renderPanel(); return queueRebuild(); }
   });
   $('#ccPanel').addEventListener('input', e => {
     const t = e.target, k = t.dataset.k;
