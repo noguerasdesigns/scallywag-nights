@@ -6825,7 +6825,7 @@ function drawNavigationMap(c,w,h,view,mini=false){
 function cityMapTransform(){const w=mapCanvas.clientWidth,h=mapCanvas.clientHeight;return {w,h,scale:Math.min(w/380,h/340)*mapTarget.zoom};}
 function renderCityMap(){mapDirty=true;if(!mapAnimation&&cityMap.open)mapAnimation=requestAnimationFrame(animateCityMap);}
 function animateCityMap(){mapAnimation=0;if(!cityMap.open)return;let moving=false;for(const key of ['x','z','zoom']){const d=mapTarget[key]-mapView[key];if(Math.abs(d)>.001){mapView[key]+=d*.24;moving=true;}else mapView[key]=mapTarget[key];}if(mapDirty||moving){const {w,h}=cityMapTransform(),pr=Math.min(devicePixelRatio||1,2);if(mapCanvas.width!==Math.round(w*pr)||mapCanvas.height!==Math.round(h*pr)){mapCanvas.width=Math.round(w*pr);mapCanvas.height=Math.round(h*pr);}mapContext.setTransform(pr,0,0,pr,0,0);drawNavigationMap(mapContext,w,h,mapView);mapDirty=false;}if(moving)mapAnimation=requestAnimationFrame(animateCityMap);}
-function openCityMap(){if(cityMap.open)return;mapPreviousState=game.state;if(game.state==='playing')game.state='paused';if(document.pointerLockElement)document.exitPointerLock();cityMap.showModal();renderCityMap();}
+function openCityMap(){if(cityMap.open)return;mapPreviousState=game.state;if(game.state==='playing')game.state='paused';if(document.pointerLockElement)document.exitPointerLock();cityMap.showModal();renderCityMap();setMiamiMode(true);}
 function closeCityMap(){cityMap.close();}
 cityMap.addEventListener('close',()=>{if(mapPreviousState==='playing'&&game.state==='paused')game.state='playing';mapPreviousState=null;});
 statusEl.tabIndex=0;statusEl.setAttribute('role','button');statusEl.setAttribute('aria-label','Open city map');statusEl.addEventListener('click',openCityMap);statusEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCityMap();}});
@@ -6835,6 +6835,30 @@ mapCanvas.addEventListener('pointerdown',e=>{mapCanvas.setPointerCapture(e.point
 mapCanvas.addEventListener('pointermove',e=>{if(!mapDrag)return;const dx=e.clientX-mapDrag.x,dy=e.clientY-mapDrag.y,{scale}=cityMapTransform();mapMoved+=Math.abs(dx)+Math.abs(dy);mapTarget.x-=dx/scale;mapTarget.z-=dy/scale;mapDrag={x:e.clientX,y:e.clientY};renderCityMap();});
 mapCanvas.addEventListener('pointerup',e=>{mapDrag=null;if(mapMoved>5)return;const rect=mapCanvas.getBoundingClientRect(),w=mapCanvas.clientWidth,h=mapCanvas.clientHeight,scale=Math.min(w/380,h/340)*mapView.zoom,wx=mapView.x+(e.clientX-rect.left-w/2)/scale,wz=mapView.z+(e.clientY-rect.top-h/2)/scale;let best=null,distance=18/scale;for(const p of cityMapPoints()){const d=Math.hypot(p.x-wx,p.z-wz);if(d<distance){best=p;distance=d;}}mapSelection=best;cityMap.querySelector('footer').innerHTML='<b></b><span></span>';cityMap.querySelector('footer b').textContent=best?best.name:'EXPLORE THE CITY';cityMap.querySelector('footer span').textContent=best?Math.round(Math.hypot(best.x-P.x,best.z-P.z))+' m from your location':'Drag to pan · Scroll to zoom · Select a location';});
 mapCanvas.addEventListener('pointercancel',()=>mapDrag=null);addEventListener('resize',renderCityMap);addEventListener('keydown',e=>{if(cityMap.open){if(e.code==='Escape'){e.preventDefault();closeCityMap();}e.stopImmediatePropagation();}},{capture:true});
+
+// Real geographic browsing view; never project unverified game coordinates onto Miami.
+let miamiLeaflet=null,miamiLoading=null,miamiMode=false;
+const miamiLayer=document.createElement('div');miamiLayer.id='miamiGeoMap';miamiLayer.hidden=true;cityMap.querySelector('.map-stage').appendChild(miamiLayer);
+const miamiToggle=document.createElement('button');miamiToggle.textContent='Game area';miamiToggle.setAttribute('aria-label','Switch map view');cityMap.querySelector('header').insertBefore(miamiToggle,cityMap.querySelector('[data-map="territory"]'));miamiToggle.onclick=()=>setMiamiMode(!miamiMode);
+const miamiCss=document.createElement('style');miamiCss.textContent='#miamiGeoMap{position:absolute;inset:0;background:#dce9e5;z-index:2}#miamiGeoMap[hidden]{display:none}#cityMap.miami-view .map-legend{display:none}#cityMap.miami-view .map-zoom{z-index:500}#miamiGeoMap .leaflet-control-attribution{font:11px sans-serif;color:#34454d;background:#fffffff2}#miamiGeoMap .leaflet-popup-content{color:#24323d;font:13px sans-serif}';document.head.appendChild(miamiCss);
+async function loadMiamiMap(){
+ if(miamiLeaflet)return miamiLeaflet;if(miamiLoading)return miamiLoading;
+ miamiLoading=(async()=>{
+  if(!window.L){const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.onload=resolve;script.onerror=()=>reject(Error('Map library could not load'));document.head.appendChild(script);});}
+  const map=window.L.map(miamiLayer,{zoomControl:false,minZoom:9,maxZoom:19,attributionControl:true}).setView([25.758,-80.245],11);
+  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',keepBuffer:1}).addTo(map);
+  window.L.control.scale({imperial:true,metric:true,position:'bottomleft'}).addTo(map);
+  map.on('click',e=>{window.L.popup().setLatLng(e.latlng).setContent('Miami · '+e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)).openOn(map);});
+  miamiLeaflet=map;return map;
+ })().catch(error=>{miamiLoading=null;throw error;});return miamiLoading;
+}
+async function setMiamiMode(active){
+ miamiMode=active;miamiLayer.hidden=!active;cityMap.classList.toggle('miami-view',active);miamiToggle.textContent=active?'Game area':'Miami';cityMap.querySelector('h2').textContent=active?'GREATER MIAMI':'CALLE OCHO';
+ cityMap.querySelector('footer b').textContent=active?'MIAMI / SOUTH FLORIDA':'EXPLORE THE CITY';cityMap.querySelector('footer span').textContent=active?'Real geography · Drag to explore · Game markers are in Game area':'Drag to pan · Scroll to zoom · Select a location';
+ if(active){try{const map=await loadMiamiMap();if(miamiMode){map.invalidateSize();}}catch(error){cityMap.querySelector('footer span').textContent='Online map unavailable. Select Game area to continue.';}}else renderCityMap();
+}
+for(const button of cityMap.querySelectorAll('[data-map]')){const prior=button.onclick;button.onclick=event=>{const action=button.dataset.map;if(miamiMode){if(action==='in'){miamiLeaflet&&miamiLeaflet.zoomIn();return;}if(action==='out'){miamiLeaflet&&miamiLeaflet.zoomOut();return;}if(action==='reset'){miamiLeaflet&&miamiLeaflet.flyTo([25.758,-80.245],11,{duration:.5});return;}if(action==='you'||action==='territory')setMiamiMode(false);}if(prior)prior.call(button,event);};}
+addEventListener('resize',()=>{if(miamiMode&&miamiLeaflet)miamiLeaflet.invalidateSize();});
 
 // ---------- gang intel (I): every crew's chain of command, richest first ----------
 const intelEl = (() => { const d = document.createElement('div'); d.id = 'intel'; d.hidden = true; document.body.appendChild(d); return d; })();
