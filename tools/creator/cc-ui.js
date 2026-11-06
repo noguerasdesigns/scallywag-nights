@@ -87,7 +87,7 @@
  <div style="padding:8px"><input type="search" id="ccWho" placeholder="Search characters"></div><div class="ccscroll" id="ccList"></div></aside>
 <div class="ccstage"><canvas id="ccCanvas"></canvas><div class="ccnm"><input type="text" id="ccName" maxlength="32" placeholder="Name"></div><div class="ccload" id="ccLoad"></div><div class="ccnote" id="ccCastNote" hidden style="position:absolute;top:12px;left:12px;right:12px;padding:10px;background:#080a12dd">Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.</div><div class="cchint">Drag to turn · scroll to zoom · double-click to reset view</div>
  <div class="cccredits" id="ccCredits" hidden></div></div>
-<aside class="r"><div class="cctabs" id="ccTabs"><button data-t="body" class="on">Body</button><button data-t="skin">Skin & Eyes</button><button data-t="hair">Hair</button><button data-t="outfit">Outfit</button><button data-t="pose">Pose</button></div>
+<aside class="r"><div class="cctabs" id="ccTabs"><button data-t="body" class="on">Body</button><button data-t="skin">Skin & Eyes</button><button data-t="hair">Hair</button><button data-t="outfit">Outfit</button><button data-t="pose">Pose</button><button data-t="weapons">Weapons</button></div>
  <div id="ccPanel" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
 <footer><button class="ccbtn ccpri" data-a="save">Save</button><button class="ccbtn" data-a="play">Play as</button><button class="ccbtn" data-a="spawn">Spawn on street</button><button class="ccbtn" data-a="deck">Call to Skydeck</button><button class="ccbtn" data-a="cast" id="ccCastBtn" hidden>Update cast member</button><button class="ccbtn" data-a="uncast" id="ccUncastBtn" hidden>Restore original look</button><button class="ccbtn" data-a="dup">Duplicate</button><button class="ccbtn" data-a="del">Delete</button>
  <div class="ccsp"></div><span class="ccnote" id="ccMsg"></span><button class="ccbtn" data-a="export">Export</button><button class="ccbtn" data-a="import">Import</button><button class="ccbtn" data-a="credits">Asset credits</button></footer>`;
@@ -153,9 +153,11 @@
     if (!built) return;
     const sc = built.scene, name = (cur && cur.pose) || DEFAULT_POSE;
     if (!(CC.poses && CC.applyPose(sc, name))) relax(sc);
+    if(CC.correctArmClearance)CC.correctArmClearance(sc);
     sc.updateMatrixWorld(true);
     sc.userData.rest = {}; sc.traverse(o => { if (o.isBone) sc.userData.rest[o.uuid] = o.quaternion.clone(); });
     sc.userData.spine = findBone(sc, 'mixamorigSpine1'); sc.userData.head = findBone(sc, 'mixamorigHead');
+    if(window.CC_GAME&&CC_GAME.previewWeapon)CC_GAME.previewWeapon(sc,cur.weapon);
     // chair poses get a simple stool under them
     const P = CC.poses && CC.poses[name], hips = findBone(sc, 'mixamorigHips');
     if (!seat) { seat = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 1, 32), new THREE.MeshStandardMaterial({ color: 0x1c1a26, roughness: 0.4, metalness: 0.5 })); seat.castShadow = seat.receiveShadow = true; S.add(seat); }
@@ -263,10 +265,15 @@
     P.dataset.view = key; const sc = P.querySelector('.ccscroll'); if (sc && scrollMem[key]) sc.scrollTop = scrollMem[key];
   }
   function renderPanelInner(P) {
+    if (tab === 'weapons') {
+      const choices=window.CC_GAME&&CC_GAME.weaponChoices?CC_GAME.weaponChoices:[];
+      P.innerHTML=`<div class="ccscroll" style="padding:14px"><h3>Starting weapon</h3><p class="ccnote">Saved with this character. Applied when you play as them, spawn them, or update their NPC appearance.</p><select id="ccWeapon" style="width:100%;padding:10px;background:#11131c;color:white"><option value="">Keep current / default</option>${choices.map(choice=>`<option value="${choice.id}"${cur.weapon===choice.id?' selected':''}>${esc(choice.name)}</option>`).join('')}</select><p class="ccnote">Pistols use the shooting controls. Knives and batons are held during melee combat.</p></div>`;
+      P.querySelector('#ccWeapon').onchange=event=>{cur.weapon=event.target.value;posePreview();};return;
+    }
     if (tab === 'body') {
       const ms = MORPHS[cur.sex];
       const GG = Object.values(loadGroups());
-      P.innerHTML = `<div class="ccscroll"><div class="ccrow"><label>Group</label><select data-group style="width:100%;background:#11131c;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px"><option value="">No group</option>${GG.map(g => `<option value="${esc(g.id)}"${cur.group === g.id ? ' selected' : ''}>${esc(g.name)} (${g.type === 'org' ? 'organization' : 'gang'})</option>`).join('')}</select></div><div class="ccrow"><label>Sex</label><div class="ccseg"><button class="ccbtn${cur.sex === 'f' ? ' on' : ''}" data-sex="f">Woman</button><button class="ccbtn${cur.sex === 'm' ? ' on' : ''}" data-sex="m">Man</button></div></div>
+      P.innerHTML = `<div class="ccscroll"><div class="ccrow"><label>Class</label><select data-character-class style="width:100%;background:#11131c;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px"><option value="">Unassigned</option>${(window.CC_GAME&&CC_GAME.characterClasses||[]).map(info=>`<option value="${info.id}"${cur.classId===info.id?' selected':''}>${esc(info.name)}</option>`).join('')}</select><p class="ccnote">Character archetype. Choose equipment separately in Weapons.</p></div><div class="ccrow"><label>Group</label><select data-group style="width:100%;background:#11131c;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px"><option value="">No group</option>${GG.map(g => `<option value="${esc(g.id)}"${cur.group === g.id ? ' selected' : ''}>${esc(g.name)} (${g.type === 'org' ? 'organization' : 'gang'})</option>`).join('')}</select></div><div class="ccrow"><label>Sex</label><div class="ccseg"><button class="ccbtn${cur.sex === 'f' ? ' on' : ''}" data-sex="f">Woman</button><button class="ccbtn${cur.sex === 'm' ? ' on' : ''}" data-sex="m">Man</button></div></div>
         ${slider('height', 'Height', cur.height || 1, 0.88, 1.12, 0.005).replace(/<b>\d+<\/b>/, `<b>${Math.round((cur.height || 1) * (cur.sex === 'f' ? 165 : 178))} cm</b>`)}
         ${ms.map(m => slider('m:' + m, MORPH_LABEL[m], (cur.body || {})[m] || 0, 0, 1.2)).join('')}
         <div class="ccrow"><button class="ccbtn" data-a="resetbody" style="width:100%">Reset body</button></div><p class="ccnote">Clothes reshape with the body, so every outfit fits any build.</p></div>`;
@@ -335,6 +342,7 @@
     const t = e.target, k = t.dataset.k;
     if (k === 'height') { cur.height = +t.value; t.previousElementSibling.querySelector('b').textContent = Math.round(cur.height * (cur.sex === 'f' ? 165 : 178)) + ' cm'; return applyLive(); }
     if (k && k.startsWith('m:')) { cur.body = cur.body || {}; cur.body[k.slice(2)] = +t.value; t.previousElementSibling.querySelector('b').textContent = Math.round(t.value * 100); return applyLive(); }
+    if (t.hasAttribute('data-character-class')) { cur.classId=t.value||undefined; msg('Class changed. Press Save to keep it.'); return; }
     if (t.hasAttribute('data-group')) { cur.group = t.value || undefined; const M = loadMine(); if (M[cur.id]) { M[cur.id].group = cur.group; saveMine(M); } msg(cur.group ? 'Joined ' + loadGroups()[cur.group].name + (M[cur.id] ? '' : ' (press Save to keep it)') : 'Left the group'); return; }
     if (t.hasAttribute('data-hidehair')) { cur.hideHair = t.checked; return queueRebuild(); }
     if (k === 'tone') { cur.skin.tone = t.value; return applyLive(); }
@@ -386,11 +394,12 @@
   const GSTORE = 'scally_cc_groups_v1';
   const STYLES = { stealth: 'Stealthy & lethal — knives, fast, deadly, fragile', brawler: 'Brawlers — fists and batons, very tough', shooter: 'Shooters — guns, accurate at range', spell: 'Spellcasters — violet magic bolts' };
   const TURFS = ['West side (Brass Serpents turf)', 'East side (Neon Saints turf)', 'North side (Chrome Owls turf)', 'South side (Ocho Kings turf)', 'Centre & waterfront (Scallywags turf)', 'Roaming — no home turf'];
-  function loadGroups() { try { return JSON.parse(localStorage.getItem(GSTORE) || '{}') || {}; } catch (e) { return GMEM; } }
+  function loadGroups() { let saved; try { saved = JSON.parse(localStorage.getItem(GSTORE) || '{}') || {}; } catch (e) { saved = GMEM; } return Object.assign({}, window.CC_GAME && CC_GAME.defaultGroups ? CC_GAME.defaultGroups() : {}, saved); }
   let GMEM = {};
-  function saveGroups(g) { GMEM = g; try { localStorage.setItem(GSTORE, JSON.stringify(g)); } catch (e) { } }
-  function membersOf(gid) { return Object.values(loadMine()).filter(r => r.group === gid); }
+  function saveGroups(g) { g = Object.fromEntries(Object.entries(g).filter(([,value]) => !value.builtin)); GMEM = g; try { localStorage.setItem(GSTORE, JSON.stringify(g)); } catch (e) { } }
+  function membersOf(gid) { if (String(gid).startsWith('default:') && window.CC_GAME) return CC_GAME.defaultGroupMembers(gid); return Object.values(loadMine()).filter(r => r.group === gid); }
   function groupEditor(gid) {
+    if (String(gid).startsWith('default:')) return defaultGroupEditor(gid);
     const G = loadGroups(), g = G[gid] || { id: 'g' + Date.now().toString(36), name: '', type: 'gang', color: '#39ff88', style: 'brawler', turf: 4 };
     const mine = Object.values(loadMine()).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
     const box = $('#ccCredits');
@@ -431,6 +440,28 @@
         await CC_GAME.deployGroup(ng, mem.map(r => finalRecipe(r))); msg(ng.name + ' is in the city.');
       } else { box.hidden = true; msg('Group saved.'); }
     });
+  }
+  function defaultGroupEditor(id) {
+    const group = loadGroups()[id]; if (!group) return;
+    const members = membersOf(id), box = $('#ccCredits');
+    box.innerHTML = `<button class="ccbtn" style="float:right" data-default-close>Close</button><h3>Edit ${esc(group.name)}</h3>
+      <p class="ccnote">Default gang · changes update the existing crew and persist in this browser.</p>
+      <div class="ccrow"><label>Name</label><input id="dgName" maxlength="32" value="${esc(group.name)}"></div>
+      <div class="ccrow"><label>Colour</label><input id="dgColor" type="color" value="${esc(group.color)}"></div>
+      <div class="ccrow"><label>Fighting style</label><select id="dgStyle"><option value="original">Original style</option>${Object.entries(STYLES).map(([value,label])=>`<option value="${value}"${group.style===value?' selected':''}>${esc(label)}</option>`).join('')}</select></div>
+      <div class="ccrow"><label>Territory</label><select id="dgTurf">${TURFS.map((label,i)=>`<option value="${i}"${group.turf===i?' selected':''}>${esc(label)}</option>`).join('')}</select></div>
+      <div class="ccrow"><label>Leader</label><select id="dgLeader"><option value="">Richest member</option>${members.map(member=>`<option value="${esc(member.id)}"${group.leader===member.id?' selected':''}>${esc(member.name)}</option>`).join('')}</select></div>
+      <div class="ccrow"><label>Members (${members.length})</label><div style="display:flex;gap:6px;flex-wrap:wrap">${members.map(member=>`<button class="ccbtn" data-default-member="${esc(member.id)}">${esc(member.name)}</button>`).join('')}</div></div>
+      <p class="ccnote">Select a member to edit their appearance in All Characters.</p>
+      <div style="display:flex;gap:10px;margin-top:16px"><button class="ccbtn ccpri" data-default-save>Save gang</button><button class="ccbtn" data-default-restore>Restore default gang</button></div>`;
+    box.hidden=false;
+    box.querySelector('[data-default-close]').onclick=()=>box.hidden=true;
+    box.querySelectorAll('[data-default-member]').forEach(button=>button.onclick=()=>{box.hidden=true;open(button.dataset.defaultMember);});
+    box.querySelector('[data-default-save]').onclick=()=>{
+      CC_GAME.updateDefaultGroup(id,{name:$('#dgName').value.trim()||group.name,color:$('#dgColor').value,style:$('#dgStyle').value,turf:+$('#dgTurf').value,leader:$('#dgLeader').value||null});
+      box.hidden=true;renderList();msg('Gang saved.');
+    };
+    box.querySelector('[data-default-restore]').onclick=()=>{CC_GAME.restoreDefaultGroup(id);box.hidden=true;renderList();msg('Default gang restored.');};
   }
   const CAST_STORE = 'scally_cc_cast_v1';
   function castMap() { try { return JSON.parse(localStorage.getItem(CAST_STORE) || '{}') || {}; } catch (e) { return {}; } }
@@ -505,7 +536,7 @@
     for (const entry of roster) {
       const savedRecipe = saved[entry.id] || saved[entry.id.replace(/^cc_/, '')];
       const r = savedRecipe ? JSON.parse(JSON.stringify(savedRecipe)) : blank(entry.sex || 'm');
-      Object.assign(r, { id: entry.id, name: entry.name, group: entry.group || 'NPC', fromCast: entry.id });
+      Object.assign(r, { classId: r.classId || entry.classId, id: entry.id, name: entry.name, group: entry.group || 'NPC', fromCast: entry.id });
       presets[entry.id] = r;
     }
     if (id && presets[id]) {

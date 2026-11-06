@@ -70,3 +70,18 @@ Imported models do not contain creator recipes: editing replaces their appearanc
 with the creator body and outfit rather than modifying the original sculpt directly.
 Hair uses an opaque, depth-writing cutout material to avoid translucent strand overlays.
 Run `node tools/test-character-editor.cjs` for cast-update and hair-material checks.
+
+## Default gangs, classes, and weapons
+Character Creator → Groups includes the five default gangs alongside custom groups.
+Default gangs support persistent name, colour, fighting style, territory, and leader
+settings, member appearance links, and Restore Default Gang. Editing preserves their
+existing identities and does not create duplicate crews.
+
+Body → Class assigns Shooter, Brawler, Stealthy, Necro, Caster, or Shape Shifter.
+Class is saved archetype metadata on recipes and spawned actors; it does not yet grant
+class-specific powers. Weapons separately assigns Unarmed, Pistol, Knife, or Baton,
+applied when playing, spawning, or updating the character.
+
+Torso clearance adjusts supported arm chains after posing and animation, using a
+body-proportion-aware collision volume to reduce elbow, forearm, and hand penetration.
+Run `node tools/test-groups-weapons.cjs` plus the other `tools/test-*.cjs` checks.

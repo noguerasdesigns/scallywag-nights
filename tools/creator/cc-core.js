@@ -184,7 +184,50 @@
       out.needsUpdate = true; o.geometry.computeBoundingSphere();
     });
   }
-  CC.applyBody = setMorphs;
+  // An ellipsoid around the moving torso keeps elbows, forearms and hands outside it.
+  function armClearanceTarget(x,y,z,rx,ry,rz,side) {
+    const ring=1-Math.pow(Math.abs(y)/ry,6); if(ring<=0)return null;
+    const q=x*x/(rx*rx)+z*z/(rz*rz);if(q>=ring)return null;
+    if(q<1e-10)return [side*rx*Math.sqrt(ring),y,0];
+    const k=Math.sqrt(ring/q);return [x*k,y,z*k];
+  }
+  CC.armClearanceTarget=armClearanceTarget;
+  const ARM_CLEARANCE_CACHE=new WeakMap();
+  CC.correctArmClearance=function(root){
+    let cache=ARM_CLEARANCE_CACHE.get(root);
+    if(cache===null)return;
+    if(!cache){
+      const bones={};root.traverse(o=>{if(o.isBone)bones[o.name.replace(/^mixamorig[:_]?/i,'').toLowerCase()]=o;});
+      const arms=[['leftarm','leftforearm','lefthand'],['rightarm','rightforearm','righthand']].map(names=>names.map(n=>bones[n]));
+      bones.spine2=bones.spine2||bones.spine1||bones.chest;
+      if(!bones.hips||!bones.spine2||arms.some(a=>a.some(b=>!b))){ARM_CLEARANCE_CACHE.set(root,null);return;}
+      cache={bones,arms,v:Array.from({length:13},()=>new THREE.Vector3()),q:Array.from({length:4},()=>new THREE.Quaternion())};ARM_CLEARANCE_CACHE.set(root,cache);
+    }
+    const {bones,arms,v,q}=cache;
+    root.updateMatrixWorld(true);
+    const hips=bones.hips.getWorldPosition(v[0]),chest=bones.spine2.getWorldPosition(v[1]);
+    const axis=v[2].subVectors(chest,hips),length=axis.length();if(length<1e-5)return;axis.normalize();
+    const left=arms[0][0].getWorldPosition(v[3]),right=arms[1][0].getWorldPosition(v[4]);
+    const across=v[5].subVectors(right,left),width=across.length();if(width<1e-5)return;across.normalize();
+    const front=v[6].crossVectors(across,axis).normalize(),center=v[7].addVectors(hips,chest).multiplyScalar(.5);
+    const shape=root.userData.armBody||{},bulk=Math.max(0,shape.heavy||0)+Math.max(0,shape.soft||0)*.4;
+    const rx=width*(.52+bulk*.18+Math.max(0,shape.hips||0)*.22),ry=length*1.12,rz=width*(.5+bulk*.18+Math.max(shape.bust||0,shape.belly||0)*.2);
+    for(const chain of arms)for(let j=0;j<2;j++){
+      const bone=chain[j],end=chain[j+1],origin=bone.getWorldPosition(v[8]),tip=end.getWorldPosition(v[9]);
+      const side=v[10].subVectors(origin,center).dot(across)<0?-1:1;
+      for(const t of [1,.5]){
+        const probe=v[10].copy(origin).lerp(tip,t).sub(center);
+        const target=armClearanceTarget(probe.dot(across),probe.dot(axis),probe.dot(front),rx,ry,rz,side);if(!target)continue;
+        const delta=v[11].copy(across).multiplyScalar(target[0]).addScaledVector(axis,target[1]).addScaledVector(front,target[2]).sub(probe).multiplyScalar(1/t);
+        const from=v[10].subVectors(tip,origin).normalize(),to=v[12].subVectors(tip,origin).add(delta).normalize();
+        q[0].setFromUnitVectors(from,to);const angle=2*Math.acos(Math.min(1,Math.abs(q[0].w)));if(angle>.4)q[0].slerp(q[3].identity(),1-.4/angle);
+        bone.getWorldQuaternion(q[1]);bone.parent.getWorldQuaternion(q[2]).invert();
+        bone.quaternion.copy(q[2].multiply(q[0]).multiply(q[1]));bone.updateMatrixWorld(true);end.getWorldPosition(tip);
+      }
+    }
+  };
+
+  CC.applyBody = function(root,body){root.userData.armBody={...body};setMorphs(root,body);};
   // ---------- MakeHuman poses (converted to world-space deltas for the Mixamo rig) ----------
   CC.poses = null;
   const PD = new WeakMap(), MD = new WeakMap();            // pose / morph data live outside userData: three's clone() JSON-copies userData
@@ -314,6 +357,7 @@
     scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
     scene.userData.ccRecipe = JSON.parse(JSON.stringify(recipe));
     CC.capturePoseRest(scene);
+    scene.userData.armBody={...(recipe.body||{})};
     return { scene, body, skeleton: skel, recipe };
   };
 })();
