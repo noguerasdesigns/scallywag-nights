@@ -24,7 +24,7 @@ document.querySelector('#police').onclick=()=>run(d=>{
  const e=d.COPS.find(e=>e.char==='cyborg'&&!e.deletedCast);check(e,'A robot patrol unit is needed.');e.fight=null;e.riot=null;e.atHQ=false;e.jetpackMode=null;e.jetpackT=0;d.player.wanted=0;
  const start=[e.x,e.y,e.z];d.stepPoliceJetpack(e,.05);check(e.jetpackMode==='takeoff','Robot must launch.');let maxHeight=e.y,cruised=false;
  for(let i=0;i<4000&&e.jetpackMode;i++){d.stepPoliceJetpack(e,.05);maxHeight=Math.max(maxHeight,e.y);cruised||=e.jetpackMode==='cruise';}
- check(cruised,'Robot must reach cruise altitude.');check(!e.jetpackMode&&e.grounded,'Robot must land and resume ground patrol.');check(e.rig.staticCharacter&&e.rig.jetpack,'Robot must use supplied model and jetpack.');
- return {result:'PASS',model:'Supplied police robot',jetpack:true,cruised,maxHeight,landed:e.grounded,groundPatrolResumed:!e.jetpackMode};
+ check(cruised,'Robot must reach cruise altitude.');check(!e.jetpackMode&&e.grounded,'Robot must land and resume ground patrol.');check(e.rig.staticCharacter&&!e.rig.jetpack,'Robot must use supplied model without a jetpack.');
+ return {result:'PASS',model:'Supplied police robot',jetpack:false,cruised,maxHeight,landed:e.grounded,groundPatrolResumed:!e.jetpackMode};
 });
 </script></html>

@@ -85,7 +85,7 @@
  <button class="ccbtn" data-a="new-f">+ New ♀</button><button class="ccbtn" data-a="new-m">+ New ♂</button><button class="ccbtn" data-a="rand">Randomize</button><button class="ccbtn" data-a="close">Close ✕</button></header>
 <aside class="l"><div class="cctabs"><button data-lt="mine" class="on">My characters</button><button data-lt="cast">All characters</button><button data-lt="deleted">Deleted</button><button data-lt="groups">Groups</button></div>
  <div style="padding:8px"><input type="search" id="ccWho" placeholder="Search characters"></div><div class="ccscroll" id="ccList"></div></aside>
-<div class="ccstage"><canvas id="ccCanvas"></canvas><div class="ccnm"><input type="text" id="ccName" maxlength="32" placeholder="Name"></div><div class="ccload" id="ccLoad"></div><div class="ccnote" id="ccCastNote" hidden style="position:absolute;top:12px;left:12px;right:12px;padding:10px;background:#080a12dd">Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.</div><div class="cchint">Drag to turn · scroll to zoom · double-click to reset view</div>
+<div class="ccstage"><canvas id="ccCanvas"></canvas><div class="ccnm"><input type="text" id="ccName" maxlength="32" placeholder="Name"></div><div class="ccload" id="ccLoad"></div><div class="ccnote" id="ccCastNote" hidden style="position:absolute;top:12px;left:12px;right:12px;padding:10px;background:#080a12dd">Body sliders reshape the original model and its existing clothes. Save applies changes throughout the city.</div><div class="cchint">Drag to turn · scroll to zoom · double-click to reset view</div>
  <div class="cccredits" id="ccCredits" hidden></div></div>
 <aside class="r"><div class="cctabs" id="ccTabs"><button data-t="body" class="on">Body</button><button data-t="skin">Skin & Eyes</button><button data-t="hair">Hair</button><button data-t="outfit">Outfit</button><button data-t="pose">Pose</button><button data-t="weapons">Weapons</button></div>
  <div id="ccPanel" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
@@ -101,7 +101,7 @@
     R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false }); R.setClearColor(0x0b0a12, 1); R.setPixelRatio(Math.min(2, devicePixelRatio || 1));
     R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
     S = new THREE.Scene(); S.background = new THREE.Color(0x0b0a12); S.fog = new THREE.Fog(0x0b0a12, 6, 14); C = new THREE.PerspectiveCamera(30, 1, 0.05, 50);
-    S.add(new THREE.HemisphereLight(0xdfe6ff, 0x221a2a, 0.75));
+    S.add(new THREE.HemisphereLight(0xdfe6ff, 0x34303c, 1.1));
     const key = new THREE.DirectionalLight(0xfff1e2, 1.6); key.position.set(1.6, 3.2, 2.4); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
     Object.assign(key.shadow.camera, { left: -1.2, right: 1.2, top: 2.2, bottom: -0.2, near: 0.5, far: 8 }); key.shadow.bias = -0.0005; S.add(key);
     const rimA = new THREE.DirectionalLight(0xd946ff, 1.1); rimA.position.set(-2.5, 2, -2); S.add(rimA);
@@ -193,17 +193,24 @@
     return out;
   }
   function setLoad(s) { $('#ccLoad').textContent = s || ''; }
+  function heightBaseCm(recipe){return recipe.fromCast==='bully'?210:recipe.fromCast==='cyborg'?205:recipe.sex==='f'?165:178;}
+  function heightLabel(recipe) {
+    const cm=(recipe.height||1)*(recipe.fromCast==='bully'?210:recipe.fromCast==='cyborg'?205:recipe.sex==='f'?165:178);
+    const inches=Math.round(cm/2.54);
+    return Math.floor(inches/12)+' ft '+(inches%12)+' in';
+  }
+  function releasePreview(model){if(model)model.scene.traverse(o=>{if(o.isMesh&&o.userData.importedBodyGeometry)o.geometry.dispose();});}
   async function rebuild() {
     const my = ++busy; setLoad('Loading…');
     try {
-      const original = ['bully','cyborg','artist','ofmodel','ofmodel2','ofmodel3','scallywag'].includes(cur.fromCast) && importedEditId !== cur.fromCast && !castMap()[cur.fromCast] && window.CC_GAME && CC_GAME.previewBully;
-      const b = original ? await (cur.fromCast==='bully'?CC_GAME.previewBully(importedPose):cur.fromCast==='cyborg'?CC_GAME.previewPolice(importedPose):cur.fromCast==='artist'?CC_GAME.previewArtist():cur.fromCast==='scallywag'?CC_GAME.previewScallywag():CC_GAME.previewOFModel()) : await CC.build(finalRecipe(cur));
-      if (my !== busy) return;
-      if (built) { S.remove(built.scene); }
+      const original = !!cur.fromCast && importedEditId !== cur.fromCast && !castMap()[cur.fromCast] && window.CC_GAME && CC_GAME.previewBully;
+      const b = cur.preserveImported ? await CC_GAME.buildImportedBody(cur.fromCast,cur) : original ? await (cur.fromCast==='bully'?CC_GAME.previewBully(importedPose):cur.fromCast==='cyborg'?CC_GAME.previewPolice(importedPose):cur.fromCast==='artist'?CC_GAME.previewArtist():cur.fromCast==='scallywag'?CC_GAME.previewScallywag():cur.fromCast==='bigbro'?CC_GAME.previewBigBro():['ofmodel','ofmodel2','ofmodel3'].includes(cur.fromCast)?CC_GAME.previewOFModel():CC_GAME.buildImportedBody(cur.fromCast,cur)) : await CC.build(finalRecipe(cur));
+      if (my !== busy) { releasePreview(b); return; }
+      if (built) { S.remove(built.scene); releasePreview(built); }
       built = b;if(b.imported){ctrl.dist=importedPose==='sitting'?4.4:5.3;ctrl.ty=1.0;} posePreview(); S.add(b.scene); syncCastBtns();setLoad('');
     } catch (e) { console.error(e); setLoad('Could not load: ' + e.message); }
   }
-  function queueRebuild() { if(cur&&cur.fromCast)importedEditId=cur.fromCast; clearTimeout(rebuildT); rebuildT = setTimeout(rebuild, 60); }
+  function queueRebuild() { if(cur&&cur.fromCast){if(built&&built.imported)cur.preserveImported=true;importedEditId=cur.fromCast;} clearTimeout(rebuildT); rebuildT = setTimeout(rebuild, 160); }
   function applyLive() { // cheap updates without reloading meshes
     if (!built) return;
     if(built.imported){importedEditId=cur.fromCast;queueRebuild();return;}
@@ -232,7 +239,7 @@
       return;
     }
     let rows = [];
-    if (listTab === 'cast' || listTab === 'deleted') rows = Object.values(presets).filter(p => !!(window.CC_GAME && CC_GAME.isCastDeleted(p.id)) === (listTab === 'deleted')).map(p => ({ r: p, sub: listTab === 'deleted' ? 'Deleted · restore to use' : p.group || 'Cast' }));
+    if (listTab === 'cast' || listTab === 'deleted') rows = Object.values(presets).filter(p => !!(window.CC_GAME && CC_GAME.isCastDeleted(p.id)) === (listTab === 'deleted')).map(p => ({ r: p, sub: listTab === 'deleted' ? 'Deleted · restore to use' : (window.CC_GAME&&CC_GAME.castGroup?(loadGroups()[CC_GAME.castGroup(p.id)]||{}).name||'No group':p.groupLabel||p.group||'Cast') }));
     else rows = Object.values(mine).sort((a, b) => (b.saved || 0) - (a.saved || 0)).map(p => ({ r: p, sub: (p.sex === 'f' ? 'Woman' : 'Man') + (p.saved ? ' · saved' : '') }));
     rows = rows.filter(x => !qq || (x.r.name + ' ' + x.sub).toLowerCase().includes(qq));
     list.innerHTML = rows.length ? rows.map(x => `<div class="ccwho${cur && cur.id === x.r.id ? ' on' : ''}" data-id="${esc(x.r.id)}"><div class="ccav">${esc((x.r.name || '?')[0])}</div><div>${esc(x.r.name)}<small>${esc(x.sub)}</small></div></div>`).join('')
@@ -247,7 +254,7 @@
     const src = isCast ? presets[id] : loadMine()[id]; if (!src) return;
     const ov = isCast && castMap()[id];
     importedEditId=null;importedPose='standing';
-    cur = JSON.parse(JSON.stringify(ov || src)); if (isCast) { cur.fromCast = id; } else delete cur.fromCast;
+    cur = JSON.parse(JSON.stringify(ov || src)); if (isCast) { cur.fromCast = id;if(CC_GAME.castGroup)cur.group=CC_GAME.castGroup(id)||undefined; } else delete cur.fromCast;
     $('#ccName').value = cur.name; renderList(); renderPanel(); rebuild(); syncCastBtns(); msg('');
   });
   $('#ccWho').addEventListener('input', renderList);
@@ -276,10 +283,13 @@
       P.querySelector('#ccWeapon').onchange=event=>{cur.weapon=event.target.value;posePreview();};return;
     }
     if (tab === 'body') {
-      const ms = MORPHS[cur.sex];
+      const ms = MORPHS[cur.sex].filter(m=>m!=='heavy'&&m!=='thin'&&m!=='older');
+      const weight=Math.round(cur.weightLbs||180+((cur.body||{}).heavy||0)/1.2*220-((cur.body||{}).thin||0)/1.2*60);
       const GG = Object.values(loadGroups());
       P.innerHTML = `<div class="ccscroll"><div class="ccrow"><label>Class</label><select data-character-class style="width:100%;background:#11131c;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px"><option value="">Unassigned</option>${(window.CC_GAME&&CC_GAME.characterClasses||[]).map(info=>`<option value="${info.id}"${cur.classId===info.id?' selected':''}>${esc(info.name)}</option>`).join('')}</select><p class="ccnote">Character archetype. Choose equipment separately in Weapons.</p></div><div class="ccrow"><label>Group</label><select data-group style="width:100%;background:#11131c;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px"><option value="">No group</option>${GG.map(g => `<option value="${esc(g.id)}"${cur.group === g.id ? ' selected' : ''}>${esc(g.name)} (${g.type === 'org' ? 'organization' : 'gang'})</option>`).join('')}</select></div><div class="ccrow"><label>Sex</label><div class="ccseg"><button class="ccbtn${cur.sex === 'f' ? ' on' : ''}" data-sex="f">Woman</button><button class="ccbtn${cur.sex === 'm' ? ' on' : ''}" data-sex="m">Man</button></div></div>
-        ${slider('height', 'Height', cur.height || 1, 0.88, 1.12, 0.005).replace(/<b>\d+<\/b>/, `<b>${Math.round((cur.height || 1) * (cur.sex === 'f' ? 165 : 178))} cm</b>`)}
+        ${slider('height', 'Height', cur.height || 1, 121.92/heightBaseCm(cur), 213.36/heightBaseCm(cur), 2.54/heightBaseCm(cur)).replace(/<b>\d+<\/b>/, `<b>${heightLabel(cur)}</b>`)}
+        ${slider('weightLbs','Weight',Math.max(120,Math.min(400,weight)),120,400,1).replace(/<b>\d+<\/b>/,`<b>${Math.max(120,Math.min(400,weight))} lbs</b>`)}
+        ${slider('ageYears','Age',cur.ageYears||Math.round(18+Math.min(1,((cur.body||{}).older||0)/1.2)*77),18,95,1).replace(/<b>\d+<\/b>/,`<b>${cur.ageYears||Math.round(18+Math.min(1,((cur.body||{}).older||0)/1.2)*77)} years</b>`)}
         ${ms.map(m => slider('m:' + m, MORPH_LABEL[m], (cur.body || {})[m] || 0, 0, 1.2)).join('')}
         <div class="ccrow"><button class="ccbtn" data-a="resetbody" style="width:100%">Reset body</button></div><p class="ccnote">Clothes reshape with the body, so every outfit fits any build.</p></div>`;
     } else if (tab === 'pose') {
@@ -340,15 +350,26 @@
     if (t.dataset.sex && t.dataset.sex !== cur.sex) { const nb = blank(t.dataset.sex); cur.sex = t.dataset.sex; cur.skin = nb.skin; cur.items = cur.items.filter(i => cat.items[i.id] && cat.items[i.id].sexes.includes(cur.sex)); if (!itemsBySlot(cur, ['top', 'full', 'bottom']).length) cur.items = nb.items; const keep = MORPHS[cur.sex]; for (const k in cur.body) if (!keep.includes(k)) delete cur.body[k]; renderPanel(); return queueRebuild(); }
     if (t.dataset.slot) { slotTab = t.dataset.slot; $('#ccPanel').dataset.q = ''; return renderPanel(); }
     if (t.dataset.q) { q = t.dataset.q; return renderPanel(); }
-    if (t.dataset.a === 'resetbody') { cur.body = {}; cur.height = 1; renderPanel(); return applyLive(); }
+    if (t.dataset.a === 'resetbody') { cur.body = {}; delete cur.weightLbs; delete cur.ageYears; cur.height = 1; renderPanel(); return applyLive(); }
     if (t.hasAttribute('data-rm')) { const w = t.closest('[data-w]').dataset.w; cur.items = cur.items.filter(i => i.id !== w); renderPanel(); return queueRebuild(); }
   });
   $('#ccPanel').addEventListener('input', e => {
     const t = e.target, k = t.dataset.k;
-    if (k === 'height') { cur.height = +t.value; t.previousElementSibling.querySelector('b').textContent = Math.round(cur.height * (cur.sex === 'f' ? 165 : 178)) + ' cm'; return applyLive(); }
+    if (k === 'height') { cur.height = +t.value; t.previousElementSibling.querySelector('b').textContent = heightLabel(cur); return applyLive(); }
+    if(k==='ageYears'){
+      cur.ageYears=Math.max(18,Math.min(95,Math.round(+t.value)));cur.body=cur.body||{};
+      cur.body.older=(cur.ageYears-18)/77*1.2;
+      t.previousElementSibling.querySelector('b').textContent=cur.ageYears+' years';return applyLive();
+    }
+    if(k==='weightLbs'){
+      cur.weightLbs=Math.max(120,Math.min(400,Math.round(+t.value)));cur.body=cur.body||{};
+      cur.body.heavy=Math.max(0,(cur.weightLbs-180)/220)*1.2;
+      cur.body.thin=Math.max(0,(180-cur.weightLbs)/60)*1.2;
+      t.previousElementSibling.querySelector('b').textContent=cur.weightLbs+' lbs';return applyLive();
+    }
     if (k && k.startsWith('m:')) { cur.body = cur.body || {}; cur.body[k.slice(2)] = +t.value; t.previousElementSibling.querySelector('b').textContent = Math.round(t.value * 100); return applyLive(); }
     if (t.hasAttribute('data-character-class')) { cur.classId=t.value||undefined; msg('Class changed. Press Save to keep it.'); return; }
-    if (t.hasAttribute('data-group')) { cur.group = t.value || undefined; const M = loadMine(); if (M[cur.id]) { M[cur.id].group = cur.group; saveMine(M); } msg(cur.group ? 'Joined ' + loadGroups()[cur.group].name + (M[cur.id] ? '' : ' (press Save to keep it)') : 'Left the group'); return; }
+    if (t.hasAttribute('data-group')) { cur.group = t.value || undefined;if(cur.fromCast&&window.CC_GAME&&CC_GAME.assignCastGroup){CC_GAME.assignCastGroup(cur.fromCast,cur.group||null);renderList();msg(cur.group?'Assigned to '+loadGroups()[cur.group].name:'Group cleared');return;} const M = loadMine(); if (M[cur.id]) { M[cur.id].group = cur.group; saveMine(M); } msg(cur.group ? 'Joined ' + loadGroups()[cur.group].name + (M[cur.id] ? '' : ' (press Save to keep it)') : 'Left the group'); return; }
     if (t.hasAttribute('data-hidehair')) { cur.hideHair = t.checked; return queueRebuild(); }
     if (k === 'tone') { cur.skin.tone = t.value; return applyLive(); }
     if (k === 'hairColor') { cur.hairColor = t.value; return applyLive(); }
@@ -389,7 +410,7 @@
   }
   async function playAs() {
     if (!window.CC_GAME) return msg('Play as is only available in the game.');
-    if (cur.fromCast) { await applyCast(); CC_GAME.playCast(cur.fromCast); close(); return; }
+    if (cur.fromCast) { await applyCast(); await CC_GAME.playCast(cur.fromCast); close(); return; }
     msg('Suiting up…'); const b = await CC.build(finalRecipe(cur)); CC_GAME.playAs(b, cur); close();
   }
   async function spawn() {
@@ -402,11 +423,11 @@
   function loadGroups() { let saved; try { saved = JSON.parse(localStorage.getItem(GSTORE) || '{}') || {}; } catch (e) { saved = GMEM; } return Object.assign({}, window.CC_GAME && CC_GAME.defaultGroups ? CC_GAME.defaultGroups() : {}, saved); }
   let GMEM = {};
   function saveGroups(g) { g = Object.fromEntries(Object.entries(g).filter(([,value]) => !value.builtin)); GMEM = g; try { localStorage.setItem(GSTORE, JSON.stringify(g)); } catch (e) { } }
-  function membersOf(gid) { if (String(gid).startsWith('default:') && window.CC_GAME) return CC_GAME.defaultGroupMembers(gid); return Object.values(loadMine()).filter(r => r.group === gid); }
+  function membersOf(gid) { if (String(gid).startsWith('default:') && window.CC_GAME) return CC_GAME.defaultGroupMembers(gid); return Object.values(loadMine()).filter(r => r.group === gid).concat(window.CC_GAME&&CC_GAME.castGroupMembers?CC_GAME.castGroupMembers(gid):[]); }
   function groupEditor(gid) {
     if (String(gid).startsWith('default:')) return defaultGroupEditor(gid);
     const G = loadGroups(), g = G[gid] || { id: 'g' + Date.now().toString(36), name: '', type: 'gang', color: '#39ff88', style: 'brawler', turf: 4 };
-    const mine = Object.values(loadMine()).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    const mine = Object.values(loadMine()).concat(window.CC_GAME&&CC_GAME.castGroup?CC_GAME.castRoster().filter(entry=>!entry.id.startsWith('cc_')).map(entry=>({id:entry.id,name:entry.name,group:CC_GAME.castGroup(entry.id),fromCast:entry.id})):[]).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
     const box = $('#ccCredits');
     box.innerHTML = `<button class="ccbtn" style="float:right" data-gx="close">Close</button><h3 style="font:700 20px var(--display);margin:0 0 10px">${G[gid] ? 'Edit group' : 'New group'}</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;font:500 13px Rajdhani,sans-serif">
@@ -428,7 +449,7 @@
       const G2 = loadGroups(), ng = Object.assign({}, G2[g.id] || {}, { id: g.id, name: $('#gName').value.trim() || 'Unnamed group', type, color: $('#gColor').value, turf: +$('#gTurf').value,
         style: (box.querySelector('[name=gStyle]:checked') || {}).value || 'brawler', leader: $('#gLeader').value || null });
       G2[g.id] = ng; saveGroups(G2);
-      const M = loadMine(); box.querySelectorAll('[data-gm]').forEach(cb => { const r = M[cb.dataset.gm]; if (!r) return; if (cb.checked) r.group = g.id; else if (r.group === g.id) delete r.group; });
+      const M = loadMine(); box.querySelectorAll('[data-gm]').forEach(cb => { const r = M[cb.dataset.gm]; if(!r){if(window.CC_GAME&&CC_GAME.assignCastGroup&&(cb.checked||CC_GAME.castGroup(cb.dataset.gm)===g.id))CC_GAME.assignCastGroup(cb.dataset.gm,cb.checked?g.id:null);return;} if (cb.checked) r.group = g.id; else if (r.group === g.id) delete r.group; });
       saveMine(M); if (cur && M[cur.id]) cur.group = M[cur.id].group; return ng;
     };
     box.querySelectorAll('[data-gx]').forEach(b => b.onclick = async () => {
@@ -442,7 +463,7 @@
         const mem = membersOf(ng.id); if (!mem.length) { msg('Add at least one member first.'); return; }
         msg('Sending ' + ng.name + ' out…'); box.hidden = true;
         const G2 = loadGroups(); G2[ng.id].deployed = true; saveGroups(G2);
-        await CC_GAME.deployGroup(ng, mem.map(r => finalRecipe(r))); msg(ng.name + ' is in the city.');
+        await CC_GAME.deployGroup(ng, mem.filter(r=>!r.fromCast).map(r => finalRecipe(r))); msg(ng.name + ' is in the city.');
       } else { box.hidden = true; msg('Group saved.'); }
     });
   }
@@ -457,13 +478,16 @@
       <div class="ccrow"><label>Territory</label><select id="dgTurf">${TURFS.map((label,i)=>`<option value="${i}"${group.turf===i?' selected':''}>${esc(label)}</option>`).join('')}</select></div>
       <div class="ccrow"><label>Leader</label><select id="dgLeader"><option value="">Richest member</option>${members.map(member=>`<option value="${esc(member.id)}"${group.leader===member.id?' selected':''}>${esc(member.name)}</option>`).join('')}</select></div>
       <div class="ccrow"><label>Members (${members.length})</label><div style="display:flex;gap:6px;flex-wrap:wrap">${members.map(member=>`<button class="ccbtn" data-default-member="${esc(member.id)}">${esc(member.name)}</button>`).join('')}</div></div>
-      <p class="ccnote">Select a member to edit their appearance in All Characters.</p>
+      <div class="ccrow"><label>Assign characters</label><div style="max-height:210px;overflow:auto">${Object.values(loadMine()).concat(CC_GAME.castRoster().filter(entry=>!entry.id.startsWith('cc_')).map(entry=>({...entry,fromCast:entry.id,group:CC_GAME.castGroup?CC_GAME.castGroup(entry.id):null}))).sort((a,b)=>a.name.localeCompare(b.name)).map(member=>`<label class="cctog" style="margin:5px 0"><input type="checkbox" data-default-assign="${esc(member.id)}" data-is-cast="${member.fromCast?'1':'0'}"${member.group===id?' checked':''}> ${esc(member.name)}</label>`).join('')}</div></div>
+      <p class="ccnote">Check characters to add them or uncheck to remove them. Save gang to keep membership changes.</p>
       <div style="display:flex;gap:10px;margin-top:16px"><button class="ccbtn ccpri" data-default-save>Save gang</button><button class="ccbtn" data-default-restore>Restore default gang</button></div>`;
     box.hidden=false;
     box.querySelector('[data-default-close]').onclick=()=>box.hidden=true;
     box.querySelectorAll('[data-default-member]').forEach(button=>button.onclick=()=>{box.hidden=true;open(button.dataset.defaultMember);});
     box.querySelector('[data-default-save]').onclick=()=>{
       CC_GAME.updateDefaultGroup(id,{name:$('#dgName').value.trim()||group.name,color:$('#dgColor').value,style:$('#dgStyle').value,turf:+$('#dgTurf').value,leader:$('#dgLeader').value||null});
+      const mine=loadMine();box.querySelectorAll('[data-default-assign]').forEach(input=>{const charId=input.dataset.defaultAssign;if(input.dataset.isCast==='1'){if(input.checked||CC_GAME.castGroup(charId)===id)CC_GAME.assignCastGroup(charId,input.checked?id:null);}else if(mine[charId]){if(input.checked)mine[charId].group=id;else if(mine[charId].group===id)delete mine[charId].group;}});saveMine(mine);
+      if(cur&&cur.fromCast)cur.group=CC_GAME.castGroup(cur.fromCast)||undefined;
       box.hidden=true;renderList();msg('Gang saved.');
     };
     box.querySelector('[data-default-restore]').onclick=()=>{CC_GAME.restoreDefaultGroup(id);box.hidden=true;renderList();msg('Default gang restored.');};
@@ -475,19 +499,19 @@
     $('#ccRestoreDeletedBtn').hidden=!deleted;
     for(const action of ['save','play','spawn','deck','cast','uncast','del']) { const button=el.querySelector('[data-a="'+action+'"]');if(button)button.disabled=deleted; }
     $('#ccCastNote').hidden = !id; $('#ccCastBtn').hidden = !id || deleted; $('#ccUncastBtn').hidden = deleted || !(id && castMap()[id]);
-    const original=['bully','cyborg','artist','ofmodel','ofmodel2','ofmodel3','scallywag'].includes(id)&&importedEditId!==id&&!castMap()[id];
-    $('#ccCastNote').innerHTML=original&&id==='scallywag'?'Scallywag · Animated character model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&['ofmodel','ofmodel2','ofmodel3'].includes(id)?'O.F. Model · Two-arm animated model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&id==='artist'?'The Artist · Animated character model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&id==='cyborg'?'Police Robot · Street and jetpack patrol<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="flying">Jetpack</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':original?'Bully · God Tier · Scallywag second in command<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="sitting">Sitting</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':'Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.';
+    const original=['bully','cyborg','artist','ofmodel','ofmodel2','ofmodel3','scallywag','bigbro'].includes(id)&&importedEditId!==id&&!castMap()[id];
+    $('#ccCastNote').innerHTML=original&&id==='bigbro'?'Big Bro · Imported character model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&id==='scallywag'?'Scallywag · Animated character model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&['ofmodel','ofmodel2','ofmodel3'].includes(id)?'O.F. Model · Two-arm animated model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&id==='artist'?'The Artist · Animated character model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&id==='cyborg'?'Cyborg Unit · Street and flight patrol<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="flying">Flying</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':original?'Bully · God Tier · Scallywag second in command<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="sitting">Sitting</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':'Body sliders reshape the original model and its existing clothes. Save applies changes throughout the city.';
     $('#ccCastNote').querySelectorAll('[data-bully-view]').forEach(button=>button.onclick=()=>{importedPose=button.dataset.bullyView;rebuild();});
-    const edit=$('#ccCastNote').querySelector('[data-bully-edit]');if(edit)edit.onclick=()=>{importedEditId=id;rebuild();syncCastBtns();};
+    const edit=$('#ccCastNote').querySelector('[data-bully-edit]');if(edit)edit.onclick=()=>{cur.preserveImported=true;importedEditId=id;rebuild();syncCastBtns();};
     if (id) $('#ccCastBtn').textContent = 'Update ' + (presets[id] ? presets[id].name : 'cast member');
   }
   async function applyCast() {
     if (!window.CC_GAME) return msg('Only available in the game.');
     if (!cur || !cur.fromCast) return;
-    if(built&&built.imported){msg(cur.name+'’s original model is selected. Choose Edit appearance to replace it.');return;}
+    if(built&&built.imported)cur.preserveImported=true;
     const id = cur.fromCast; const r = JSON.parse(JSON.stringify(cur)); r.id = id;
     msg('Updating ' + cur.name + '…');
-    const b = CC.liteBase ? null : await CC.build(finalRecipe(r));
+    const b = r.preserveImported ? await CC_GAME.buildImportedBody(id,r) : CC.liteBase ? null : await CC.build(finalRecipe(r));
     await CC_GAME.applyCast(id, b, r);
     const m = castMap(); m[id] = r;
     try { localStorage.setItem(CAST_STORE, JSON.stringify(m)); } catch (e) { return msg('Applied for this session, but browser storage could not save it.'); }
@@ -527,7 +551,7 @@
   }
   el.addEventListener('click', e => {
     const a = e.target.closest('[data-a]'); if (!a || a.closest('#ccPanel')) return;
-    ({ 'new-f': () => { cur = blank('f'); after(); }, 'new-m': () => { cur = blank('m'); after(); }, rand: randomize, close, save, play: playAs, spawn, deck: async () => { if (!window.CC_GAME || !CC_GAME.toSkydeck) return msg('Only available in the game.'); msg('Calling ' + cur.name + '…'); await CC_GAME.toSkydeck(JSON.parse(JSON.stringify(cur))); msg(cur.name + ' is on the Skydeck.'); }, cast: () => applyCast().catch(e=>msg('Could not update: '+e.message)), uncast: () => uncast().catch(e=>msg('Could not restore: '+e.message)), export: exportJSON, import: importJSON, credits,
+    ({ 'new-f': () => { cur = blank('f'); after(); }, 'new-m': () => { cur = blank('m'); after(); }, rand: randomize, close, save, play: () => playAs().catch(e=>msg('Could not play: '+e.message)), spawn, deck: async () => { if (!window.CC_GAME || !CC_GAME.toSkydeck) return msg('Only available in the game.'); msg('Calling ' + cur.name + '…'); await CC_GAME.toSkydeck(JSON.parse(JSON.stringify(cur))); msg(cur.name + ' is on the Skydeck.'); }, cast: () => applyCast().catch(e=>msg('Could not update: '+e.message)), uncast: () => uncast().catch(e=>msg('Could not restore: '+e.message)), export: exportJSON, import: importJSON, credits,
       dup: () => { if (!cur) return; cur = JSON.parse(JSON.stringify(cur)); cur.id = uid(); cur.name += ' (copy)'; delete cur.fromCast; $('#ccName').value = cur.name; save(); },
       restoredeleted: () => { if(cur&&cur.fromCast){CC_GAME.restoreDeletedCast(cur.fromCast);listTab='cast';el.querySelectorAll('[data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt==='cast'));renderList();syncCastBtns();msg('Character restored.');} },
       del: () => { if(cur&&cur.fromCast){const name=cur.name;CC_GAME.deleteCast(cur.fromCast);cur=blank(cur.sex);after();msg('Deleted '+name+'. Restore it from the Deleted tab.');return;} const m = loadMine(); if (cur && m[cur.id]) { delete m[cur.id]; saveMine(m); msg('Deleted'); renderList(); } else msg('Only saved characters can be deleted.'); } }[a.dataset.a] || (() => { }))();
@@ -550,12 +574,14 @@
     for (const entry of roster) {
       const savedRecipe = saved[entry.id] || saved[entry.id.replace(/^cc_/, '')];
       const r = savedRecipe ? JSON.parse(JSON.stringify(savedRecipe)) : blank(entry.sex || 'm');
-      Object.assign(r, { classId: r.classId || entry.classId, id: entry.id, name: entry.name, group: entry.group || 'NPC', fromCast: entry.id });
+      Object.assign(r, { classId: r.classId || entry.classId, id: entry.id, name: entry.name, group: window.CC_GAME&&CC_GAME.castGroup?CC_GAME.castGroup(entry.id)||undefined:entry.group || 'NPC', groupLabel:entry.group||'No group', fromCast: entry.id });
       presets[entry.id] = r;
     }
     importedEditId=null;importedPose='standing';
+    if(!id&&presets.bully)id='bully';
+    $('#ccWho').value='';
     if (id && presets[id]) {
-      cur = JSON.parse(JSON.stringify(castMap()[id] || presets[id])); cur.fromCast = id;
+      cur = JSON.parse(JSON.stringify(castMap()[id] || presets[id])); cur.fromCast = id;if(CC_GAME.castGroup)cur.group=CC_GAME.castGroup(id)||undefined;
       listTab = 'cast'; el.querySelectorAll('[data-lt]').forEach(x => x.classList.toggle('on', x.dataset.lt === 'cast'));
     }
     if (!cur) { const mine = Object.values(loadMine()).sort((a, b) => (b.saved || 0) - (a.saved || 0)); cur = mine.length ? JSON.parse(JSON.stringify(mine[0])) : blank('f'); }

@@ -1,0 +1,16 @@
+<!doctype html><html><meta charset="utf-8"><title>Uploaded model slider checks</title><button id="run">Test all uploaded model sliders</button><button id="play">Test uploaded model Play As</button><pre id="result">Ready</pre><iframe id="game" src="../" style="width:100%;height:65vh"></iframe><script>
+const result=document.querySelector('#result');
+document.querySelector('#run').onclick=async()=>{try{
+ const w=document.querySelector('#game').contentWindow,api=w.CC_GAME;
+ if(!api)throw Error('Game is still loading');
+ const ids=['fi','spy','artist','bigbro','bully','cyborg','scallywag','ofmodel','ofmodel2','ofmodel3'];
+ const keys=['heavy','thin','muscular','soft','older','hips','belly','shoulders','faceFull','bust','bustSmall'];let checks=0;const rows=[];
+ function signature(b){let sum=0,count=0,meshes=0,textures=0;b.scene.traverse(o=>{if(!o.isMesh)return;meshes++;textures+=[].concat(o.material).filter(m=>m.map).length;const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i);if(!Number.isFinite(x+y+z))throw Error('Nonfinite vertex');sum+=(x*x+y*y+z*z)*(1+i%17);count++;}});return{sum,count,meshes,textures,scale:b.scene.scale.x};}
+ const assert=(ok,s)=>{if(!ok)throw Error(s);};
+ for(const id of ids){result.textContent='Testing '+id+'… '+checks+' checks';const baselineBuilt=await api.buildImportedBody(id,{body:{},height:1});const base=signature(baselineBuilt);if(id==='bully'||id==='cyborg'){const bounds=new w.THREE.Box3().setFromObject(baselineBuilt.scene);assert(Math.abs(bounds.max.y-bounds.min.y-(id==='bully'?2.1:2.05))<.001,id+' original absolute height');}
+ for(const key of keys){const recipe={body:{[key]:1},height:1};const built=await api.buildImportedBody(id,recipe),test=signature(built);assert(built.scene.userData.importedBaseId===id,id+' identity');assert(test.count===base.count&&test.textures===base.textures,id+' geometry/texture preservation');assert(Math.abs(test.sum-base.sum)>.00001,id+' '+key+' has no effect');const restored=signature(await api.buildImportedBody(id,JSON.parse(JSON.stringify(recipe))));assert(Math.abs(test.sum-restored.sum)<.000001,id+' recipe round trip');checks++;}
+ const tall=signature(await api.buildImportedBody(id,{height:1.2}));assert(Math.abs(tall.scale/base.scale-1.2)<.00001,id+' height');const reset=signature(await api.buildImportedBody(id,{body:{},height:1}));assert(Math.abs(reset.sum-base.sum)<.000001,id+' reset mutates source');checks+=2;rows.push(id+': PASS (11 body sliders, height, reset)');}
+ result.textContent='PASS: '+checks+' model/slider checks\n'+rows.join('\n');
+}catch(e){result.textContent='FAIL: '+e.stack;}};
+document.querySelector('#play').onclick=async()=>{try{const w=document.querySelector('#game').contentWindow;let rows=[];for(const id of ['artist','bigbro','bully','cyborg','scallywag','ofmodel','fi','spy','proph']){await w.CC_GAME.playCast(id);const rig=w.streetDemo.rig;if(!rig.glb&&!rig.staticCharacter)throw Error(id+' has no imported model attached');if(!rig.root.visible)throw Error(id+' hidden');rows.push(id+': playable imported model');}result.textContent='PASS\n'+rows.join('\n');}catch(e){result.textContent='FAIL: '+e.message;}};
+</script></html>
