@@ -9,7 +9,7 @@ import json, math, os, glob, collections
 from pyproj import Transformer, Geod
 from shapely.geometry import LineString, Polygon, Point, mapping
 from shapely.ops import polygonize, unary_union
-HERE = os.path.dirname(os.path.abspath(__file__)); GD = os.path.join(HERE, 'geodata')
+HERE = os.path.dirname(os.path.abspath(__file__)); GD = os.path.abspath(os.path.join(HERE, '..', '..', 'geodata'))
 M = json.load(open(os.path.join(GD, 'manifest.json'))); NET = json.load(open(os.path.join(GD, 'network.json')))
 inv = Transformer.from_crs(M['crs'], 'EPSG:4326', always_xy=True); fwd = Transformer.from_crs('EPSG:4326', M['crs'], always_xy=True)
 GEOD = Geod(ellps='WGS84'); C = M['chunk_size']

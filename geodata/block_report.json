@@ -109,8 +109,8 @@
   {
    "planar_m": 0.821,
    "geodesic_m": 0.821,
-   "err_mm": 0.0,
-   "err_ppm": 0.0
+   "err_mm": -0.0,
+   "err_ppm": -0.0
   },
   {
    "planar_m": 8.678,
@@ -121,8 +121,8 @@
   {
    "planar_m": 10.056,
    "geodesic_m": 10.056,
-   "err_mm": -0.0,
-   "err_ppm": -0.0
+   "err_mm": 0.0,
+   "err_ppm": 0.0
   },
   {
    "planar_m": 16.238,
