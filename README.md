@@ -77,7 +77,7 @@ Default gangs support persistent name, colour, fighting style, territory, and le
 settings, member appearance links, and Restore Default Gang. Editing preserves their
 existing identities and does not create duplicate crews.
 
-Body → Class assigns Shooter, Brawler, Stealthy, Necro, Caster, or Shape Shifter.
+Body → Class assigns Shooter, Brawler, Stealthy, Necro, Caster, Shape Shifter, or Healer.
 Class is saved archetype metadata on recipes and spawned actors; it does not yet grant
 class-specific powers. Weapons separately assigns Unarmed, Pistol, Knife, or Baton,
 applied when playing, spawning, or updating the character.

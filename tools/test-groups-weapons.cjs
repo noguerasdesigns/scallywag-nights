@@ -17,7 +17,7 @@ ctx.CC_GAME.equipCharacterWeapon(ctx.P,'fists');assert.equal(ctx.P.armed,false);
 console.log('Default group and loadout checks passed: identity, persistence, territory, leadership, stats, restore, NPC weapons, player pistol/unarmed.');
 
 vm.runInContext(source.slice(source.indexOf('CC_GAME.characterClasses='),source.indexOf('CC_GAME.weaponChoices=')),ctx);
-assert.equal(ctx.CC_GAME.characterClasses.length,6);
+assert.equal(ctx.CC_GAME.characterClasses.length,7);
 for(const info of ctx.CC_GAME.characterClasses){ctx.CC_GAME.applyCharacterClass(actor,info.id);assert.equal(actor.classId,info.id);assert.equal(JSON.parse(JSON.stringify({classId:info.id})).classId,info.id);}
-ctx.CC_GAME.applyCharacterClass(actor,'invalid');assert.equal(actor.classId,'shape-shifter');ctx.CC_GAME.applyCharacterClass(actor,null);assert.equal(actor.classId,null);
-console.log('All six class assignments and recipe serialization passed.');
+ctx.CC_GAME.applyCharacterClass(actor,'invalid');assert.equal(actor.classId,'healer');ctx.CC_GAME.applyCharacterClass(actor,null);assert.equal(actor.classId,null);
+console.log('All seven class assignments and recipe serialization passed.');
