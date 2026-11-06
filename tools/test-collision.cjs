@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
 const helpers = source.slice(source.indexOf('const RADIUS ='), source.indexOf('/* ============================================================\n   5. CHARACTER'));
 const movement = source.slice(source.indexOf('function resolveWalls('), source.indexOf('\nfunction moveDir()'));
-const context = vm.createContext({ Math, solids: [], STEP: .3, clamp: (v, a, b) => Math.max(a, Math.min(b, v)) });
+const context = vm.createContext({ window:{}, Math, solids: [], STEP: .3, clamp: (v, a, b) => Math.max(a, Math.min(b, v)) });
 vm.runInContext(helpers + movement + '\nthis.move=resolveWalls;this.ceiling=shieldCeiling;', context);
 const body = (x, z, y = 0) => ({ x, z, y, vx: 38, vz: 5, vy: 16, scale: 1 });
 const wall = { x0: 0, x1: .04, z0: -10, z1: 10, h: 30 };

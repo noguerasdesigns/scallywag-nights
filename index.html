@@ -2495,6 +2495,7 @@ function groundAt(x, z, feet) {
   for (const b of solids) {
     if (b.h <= feet + STEP && x > b.x0 - 0.15 && x < b.x1 + 0.15 && z > b.z0 - 0.15 && z < b.z1 + 0.15) g = Math.max(g, b.h);
   }
+  if(window.CC_GAME&&CC_GAME.portGroundAt){const floor=CC_GAME.portGroundAt(x,z,feet);if(floor!==null&&floor<=feet+STEP)g=Math.max(g,floor);}
   const roof = window.__TR && trainRoofAt(x,z,feet);
   return roof ? Math.max(g,roof.y) : g;
 }
@@ -5768,10 +5769,10 @@ function flyPlayer(dt) {
   const spd = Math.hypot(P.vx, P.vz), speedT = clamp(spd / 38, 0, 1);
   if (has) { const st = angDiff(Math.atan2(dirX, dirZ), P.yaw) * damp(5, dt); P.yaw += st; P.turnRate += (st / dt - P.turnRate) * damp(12, dt); } else P.turnRate *= Math.exp(-8 * dt);
   const feet = P.y, [nx, nz] = resolveWalls(P, P.x + P.vx * dt, P.z + P.vz * dt, feet);
-  P.x = clamp(nx, -330, 420); P.z = clamp(nz, -330, 330);
+  P.x = PORT_GEOGRAPHY.active?xBound(P,nx,nz):clamp(nx,-330,420); P.z = PORT_GEOGRAPHY.active?zBound(P,nz):clamp(nz,-330,330);
   P.y = shieldCeiling(P, Math.min(180, P.y + P.vy * dt));
   const gy = groundAt(P.x, P.z, feet);
-  const overWater = gy < 0.5 && (P.x > EAST_X + 0.5 || Math.abs(P.x) > WORLD + 4 || Math.abs(P.z) > WORLD + 4);
+  const overWater = PORT_GEOGRAPHY.active?CC_GAME.portGroundAt(P.x,P.z,feet)===null:gy<.5&&(P.x>EAST_X+.5||Math.abs(P.x)>WORLD+4||Math.abs(P.z)>WORLD+4);
   if (overWater && P.y < 0.8) { P.y = 0.8; P.vy = Math.max(0, P.vy); }
   else if (P.y <= gy) {                                                 // touching down: a roof or the street
     P.y = gy; if (P.vy < -1 || up < 0) { P.flying = false; P.vy = 0; P.grounded = true; P.squat = Math.min(1, spd / 20 + 0.3); rig.root.rotation.x = 0; if (gy > 2) showBanner('Rooftop', 'X to take off again'); }
@@ -9407,8 +9408,18 @@ async function prepareOriginalArchitecture(b){
 }
 CC_GAME.cloneOriginalArchitecture=cloneOriginalArchitecture;
 
+// Port collision surfaces use the rendered geometry and the same world-space transform.
+function portPointInRing(x,z,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
+function portPointInGeometry(x,z,geometry){for(const rings of geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates){if(!portPointInRing(x,z,rings[0]))continue;if(!rings.slice(1).some(r=>portPointInRing(x,z,r)))return true;}return false;}
+function indexPortFloors(group,grid){group.updateMatrixWorld(true);const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),ab=new THREE.Vector3(),ac=new THREE.Vector3(),normal=new THREE.Vector3();group.traverse(mesh=>{if(!mesh.isMesh)return;const g=mesh.geometry,p=g.attributes.position,idx=g.index,count=idx?idx.count:p.count;for(let i=0;i<count;i+=3){a.fromBufferAttribute(p,idx?idx.getX(i):i).applyMatrix4(mesh.matrixWorld);b.fromBufferAttribute(p,idx?idx.getX(i+1):i+1).applyMatrix4(mesh.matrixWorld);c.fromBufferAttribute(p,idx?idx.getX(i+2):i+2).applyMatrix4(mesh.matrixWorld);normal.crossVectors(ab.subVectors(b,a),ac.subVectors(c,a));const length=normal.length();if(length<.00001)continue;const x0=Math.min(a.x,b.x,c.x),x1=Math.max(a.x,b.x,c.x),z0=Math.min(a.z,b.z,c.z),z1=Math.max(a.z,b.z,c.z),y0=Math.min(a.y,b.y,c.y),h=Math.max(a.y,b.y,c.y);
+ if(Math.abs(normal.y)/length>.97){const triangle={a:a.clone(),b:b.clone(),c:c.clone(),x0,x1,z0,z1};for(let x=Math.floor(x0/16);x<=Math.floor(x1/16);x++)for(let z=Math.floor(z0/16);z<=Math.floor(z1/16);z++){const key=x+','+z;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(triangle);}}
+ else if(h-y0>.35&&Math.abs(normal.y)/length<.2)solids.push({x0:x0-.025,x1:x1+.025,z0:z0-.025,z1:z1+.025,y0,h,portGeometry:true});
+ }});}
+function portTriangleHeight(x,z,t){const {a,b,c}=t,den=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);if(Math.abs(den)<1e-8)return null;const u=((b.z-c.z)*(x-c.x)+(c.x-b.x)*(z-c.z))/den,v=((c.z-a.z)*(x-c.x)+(a.x-c.x)*(z-c.z))/den,w=1-u-v;if(u<-.00001||v<-.00001||w<-.00001)return null;return u*a.y+v*b.y+w*c.y;}
+CC_GAME.portGroundAt=function(x,z,feet){const port=PORT_GEOGRAPHY;if(!port.active||!port.data)return null;let ground=portPointInGeometry(x,z,port.data.land)?.02:null;if(portPointInGeometry(x,z,port.data.roadSurface))ground=.04;for(const t of port.floorGrid.get(Math.floor(x/16)+','+Math.floor(z/16))||[]){if(x<t.x0||x>t.x1||z<t.z0||z>t.z1)continue;const y=portTriangleHeight(x,z,t);if(y!==null&&y<=feet+STEP&&(ground===null||y>ground))ground=y;}return ground;};
+
 // Port core geography preview. Existing geometry/materials are reused without modifying source assets.
-const PORT_GEOGRAPHY={active:false,root:null,data:null,review:[]};
+const PORT_GEOGRAPHY={active:false,root:null,data:null,review:[],floorGrid:new Map()};
 let portBuildPromise=null;
 async function buildPortMiami(){if(PORT_GEOGRAPHY.root)return PORT_GEOGRAPHY;if(!portBuildPromise)portBuildPromise=buildPortMiamiImpl().catch(error=>{portBuildPromise=null;throw error;});return portBuildPromise;}
 async function buildPortMiamiImpl(){
@@ -9424,12 +9435,11 @@ async function buildPortMiamiImpl(){
  for(const lot of data.buildingPlacements){const choices=BUILDINGS.filter(b=>b.objs&&b.W<lot.width*.92&&b.D<lot.depth*.92).sort((a,b)=>b.W*b.D-a.W*a.D);const b=choices.length?choices[parseInt(lot.id.slice(1),10)%Math.min(4,choices.length)]:null;if(!b){review.push({id:lot.id,issue:'No existing unscaled building asset fits this footprint; left unplaced.'});continue;}
   let group;try{group=await cloneOriginalArchitecture(b);}catch(error){review.push({id:lot.id,issue:error.message});continue;}
   group.name='PortLot_'+lot.id;group.position.set(lot.center[0],0,lot.center[1]);group.rotation.y=lot.yaw;root.add(group);
-  // Copy collision placement with the same rigid transform, keeping source colliders intact.
-  if(b.sol)for(let i=b.sol[0];i<b.sol[1];i++){const old=solids[i],corners=[[old.x0,old.z0],[old.x1,old.z0],[old.x1,old.z1],[old.x0,old.z1]].map(([x,z])=>{x-=b.cx;z-=b.cz;return [lot.center[0]+Math.cos(lot.yaw)*x+Math.sin(lot.yaw)*z,lot.center[1]-Math.sin(lot.yaw)*x+Math.cos(lot.yaw)*z];});solids.push({...old,x0:Math.min(...corners.map(p=>p[0])),x1:Math.max(...corners.map(p=>p[0])),z0:Math.min(...corners.map(p=>p[1])),z1:Math.max(...corners.map(p=>p[1]))});}
+  indexPortFloors(group,PORT_GEOGRAPHY.floorGrid);
  }
  scene.add(root);PORT_GEOGRAPHY.root=root;PORT_GEOGRAPHY.data=data;PORT_GEOGRAPHY.review=review;return PORT_GEOGRAPHY;
 }
-async function previewPortMiami(){const port=await buildPortMiami();port.active=true;const [x,z]=port.data.spawn;P.x=x;P.z=z;P.y=0.06;P.vx=P.vz=P.vy=0;P.inside=null;P.car=null;P.flying=false;P.grounded=true;rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);camera.position.set(P.x+8,P.y+6,P.z+10);showBanner('PortMiami · geographic preview','OSM road alignments · existing architecture · elevations pending review');return port;}
+async function previewPortMiami(){const port=await buildPortMiami();port.active=true;const [x,z]=port.data.spawn;P.x=x;P.z=z;P.y=groundAt(x,z,1);P.vx=P.vz=P.vy=0;P.inside=null;P.car=null;P.flying=false;P.grounded=true;rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);camera.position.set(P.x+8,P.y+6,P.z+10);showBanner('PortMiami · geographic preview','OSM road alignments · existing architecture · elevations pending review');return port;}
 CC_GAME.portMapData=()=>PORT_GEOGRAPHY.active?PORT_GEOGRAPHY.data:null;
 CC_GAME.previewPortMiami=previewPortMiami;
 if(new URLSearchParams(location.search).get('area')==='port')document.getElementById('playBtn').addEventListener('click',()=>previewPortMiami().catch(error=>showBanner('Port preview',error.message)));
