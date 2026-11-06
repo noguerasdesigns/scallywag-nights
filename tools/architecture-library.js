@@ -1,0 +1,28 @@
+// Extract complete triangles from the rendered city by its existing building lots.
+// Original city geometries, UVs, materials and textures remain untouched.
+const ORIGINAL_ARCHITECTURE=new Map();
+function architectureComponent(attribute,index,component){const data=attribute.isInterleavedBufferAttribute?attribute.data.array:attribute.array,offset=attribute.isInterleavedBufferAttribute?index*attribute.data.stride+attribute.offset+component:index*attribute.itemSize+component;const value=data[offset];if(!attribute.normalized)return value;const type=data.constructor.name,divisor={Int8Array:127,Uint8Array:255,Int16Array:32767,Uint16Array:65535,Int32Array:2147483647,Uint32Array:4294967295}[type];return divisor?Math.max(-1,value/divisor):value;}
+async function cloneOriginalArchitecture(building){
+ const id=building.n;if(!ORIGINAL_ARCHITECTURE.has(id))ORIGINAL_ARCHITECTURE.set(id,prepareOriginalArchitecture(building).catch(error=>{ORIGINAL_ARCHITECTURE.delete(id);throw error;}));
+ const template=await ORIGINAL_ARCHITECTURE.get(id);return template.clone(true);
+}
+async function prepareOriginalArchitecture(b){
+ for(let i=0;i<100&&!CYBER.city;i++)await new Promise(resolve=>setTimeout(resolve,100));
+ if(!CYBER.city)throw Error('Original city architecture has not loaded');CYBER.city.updateMatrixWorld(true);
+ const root=new THREE.Group();root.name='OriginalArchitecture_'+b.n;root.userData.sourceBuilding=b.n;
+ const meshes=[];CYBER.city.traverse(o=>{if(o.isMesh)meshes.push(o);});
+ const x0=b.cx-b.W/2-.45,x1=b.cx+b.W/2+.45,z0=b.cz-b.D/2-.45,z1=b.cz+b.D/2+.45,v=new THREE.Vector3();
+ for(const mesh of meshes){const g=mesh.geometry,pos=g.attributes.position,index=g.index,groups=g.groups.length?g.groups:[{start:0,count:index?index.count:pos.count,materialIndex:0}];
+  for(const group of groups){const chosen=[];for(let t=group.start;t<group.start+group.count;t+=3){const ids=[0,1,2].map(k=>index?index.getX(t+k):t+k);let fits=true,maxY=-Infinity;
+    for(const id of ids){v.set(architectureComponent(pos,id,0),architectureComponent(pos,id,1),architectureComponent(pos,id,2)).applyMatrix4(mesh.matrixWorld);if(v.x<x0||v.x>x1||v.z<z0||v.z>z1){fits=false;break;}maxY=Math.max(maxY,v.y);}if(fits&&maxY>.35)chosen.push(...ids);
+   }if(!chosen.length)continue;
+   const geometry=new THREE.BufferGeometry();for(const [name,attribute]of Object.entries(g.attributes)){const values=new Float32Array(chosen.length*attribute.itemSize);for(let i=0;i<chosen.length;i++)for(let k=0;k<attribute.itemSize;k++)values[i*attribute.itemSize+k]=architectureComponent(attribute,chosen[i],k);geometry.setAttribute(name,new THREE.BufferAttribute(values,attribute.itemSize,false));}
+   geometry.applyMatrix4(mesh.matrixWorld);geometry.translate(-b.cx,0,-b.cz);geometry.computeBoundingSphere();
+   const material=Array.isArray(mesh.material)?mesh.material[group.materialIndex]:mesh.material;const copy=new THREE.Mesh(geometry,material);copy.name=mesh.name;copy.castShadow=mesh.castShadow;copy.receiveShadow=mesh.receiveShadow;copy.userData={...mesh.userData,architectureSource:mesh.name};root.add(copy);
+  }
+  // Yield between source meshes so preparing a new district does not block controls.
+  await new Promise(resolve=>setTimeout(resolve,0));
+ }
+ if(!root.children.length)throw Error('No rendered architecture found for building '+b.n);return root;
+}
+CC_GAME.cloneOriginalArchitecture=cloneOriginalArchitecture;
