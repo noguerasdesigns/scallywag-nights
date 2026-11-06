@@ -103,3 +103,7 @@ The source seated file remains untouched.
 Run `node tools/test-bully.cjs` for immunity, location, leadership, pose switching,
 and model triangle-budget checks. The seated model is reduced from 1,995,000 to
 23,999 triangles and from about 70 MB to 2.9 MB.
+
+Selecting Bully in All Characters shows his supplied model, with Standing and
+Sitting previews. Edit appearance switches to the creator body and outfit. His
+Skydeck seat has warm key and cool rim lighting within the existing light budget.

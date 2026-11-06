@@ -148,9 +148,10 @@
     sc.userData.spine = findBone(sc, 'mixamorigSpine1'); sc.userData.head = findBone(sc, 'mixamorigHead');
   }
   const DEFAULT_POSE = 'callharvey3d_standingnatural';
-  let seat = null;
+  let seat = null, importedEditId = null, importedPose = 'standing';
   function posePreview() {
     if (!built) return;
+    if(built.imported){if(seat)seat.visible=false;return;}
     const sc = built.scene, name = (cur && cur.pose) || DEFAULT_POSE;
     if (!(CC.poses && CC.applyPose(sc, name))) relax(sc);
     if(CC.correctArmClearance)CC.correctArmClearance(sc);
@@ -195,15 +196,17 @@
   async function rebuild() {
     const my = ++busy; setLoad('Loading…');
     try {
-      const b = await CC.build(finalRecipe(cur));
+      const original = cur.fromCast === 'bully' && importedEditId !== 'bully' && !castMap().bully && window.CC_GAME && CC_GAME.previewBully;
+      const b = original ? await CC_GAME.previewBully(importedPose) : await CC.build(finalRecipe(cur));
       if (my !== busy) return;
       if (built) { S.remove(built.scene); }
-      built = b; posePreview(); S.add(b.scene); setLoad('');
+      built = b;if(b.imported){ctrl.dist=importedPose==='sitting'?4.4:5.3;ctrl.ty=1.0;} posePreview(); S.add(b.scene); syncCastBtns();setLoad('');
     } catch (e) { console.error(e); setLoad('Could not load: ' + e.message); }
   }
-  function queueRebuild() { clearTimeout(rebuildT); rebuildT = setTimeout(rebuild, 60); }
+  function queueRebuild() { if(cur&&cur.fromCast)importedEditId=cur.fromCast; clearTimeout(rebuildT); rebuildT = setTimeout(rebuild, 60); }
   function applyLive() { // cheap updates without reloading meshes
     if (!built) return;
+    if(built.imported){importedEditId=cur.fromCast;queueRebuild();return;}
     CC.applyBody(built.scene, cur.body); built.scene.scale.setScalar(cur.height || 1); posePreview();
     built.body.material.color.set(cur.skin.tone || '#ffffff');
     if (cur.skin.tex && cat.skins[cur.skin.tex]) { built.body.material.map = CC.tex(cat.skins[cur.skin.tex].tex); built.body.material.needsUpdate = true; }
@@ -243,6 +246,7 @@
     const isCast = listTab === 'cast' || listTab === 'deleted';
     const src = isCast ? presets[id] : loadMine()[id]; if (!src) return;
     const ov = isCast && castMap()[id];
+    importedEditId=null;importedPose='standing';
     cur = JSON.parse(JSON.stringify(ov || src)); if (isCast) { cur.fromCast = id; } else delete cur.fromCast;
     $('#ccName').value = cur.name; renderList(); renderPanel(); rebuild(); syncCastBtns(); msg('');
   });
@@ -381,7 +385,7 @@
     r.items = its.filter(Boolean).map(id => ({ id, color: Math.random() < 0.4 ? '#' + new THREE.Color().setHSL(Math.random(), 0.45, 0.35).getHexString() : null, dye: false }));
     r.items.forEach(i => { if (i.color) i.dye = true; });
     if (cur && cur.fromCast) { r.fromCast=cur.fromCast; r.id=cur.fromCast; }
-    cur = r; $('#ccName').value = r.name; renderPanel(); renderList(); rebuild(); syncCastBtns();
+    if(r.fromCast)importedEditId=r.fromCast;cur = r; $('#ccName').value = r.name; renderPanel(); renderList(); rebuild(); syncCastBtns();
   }
   async function playAs() {
     if (!window.CC_GAME) return msg('Play as is only available in the game.');
@@ -471,11 +475,16 @@
     $('#ccRestoreDeletedBtn').hidden=!deleted;
     for(const action of ['save','play','spawn','deck','cast','uncast','del']) { const button=el.querySelector('[data-a="'+action+'"]');if(button)button.disabled=deleted; }
     $('#ccCastNote').hidden = !id; $('#ccCastBtn').hidden = !id || deleted; $('#ccUncastBtn').hidden = deleted || !(id && castMap()[id]);
+    const original=id==='bully'&&importedEditId!=='bully'&&!castMap().bully;
+    $('#ccCastNote').innerHTML=original?'Bully · God Tier · Scallywag second in command<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="sitting">Sitting</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':'Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.';
+    $('#ccCastNote').querySelectorAll('[data-bully-view]').forEach(button=>button.onclick=()=>{importedPose=button.dataset.bullyView;rebuild();});
+    const edit=$('#ccCastNote').querySelector('[data-bully-edit]');if(edit)edit.onclick=()=>{importedEditId='bully';rebuild();syncCastBtns();};
     if (id) $('#ccCastBtn').textContent = 'Update ' + (presets[id] ? presets[id].name : 'cast member');
   }
   async function applyCast() {
     if (!window.CC_GAME) return msg('Only available in the game.');
     if (!cur || !cur.fromCast) return;
+    if(built&&built.imported){msg('Bully’s original model is selected. Choose Edit appearance to replace it.');return;}
     const id = cur.fromCast; const r = JSON.parse(JSON.stringify(cur)); r.id = id;
     msg('Updating ' + cur.name + '…');
     const b = CC.liteBase ? null : await CC.build(finalRecipe(r));
@@ -492,7 +501,7 @@
     delete m[id]; localStorage.setItem(CAST_STORE, JSON.stringify(m));
     const entry = CC_GAME.castRoster().find(x=>x.id===id);
     if(entry) presets[id].name=entry.name;
-    cur = JSON.parse(JSON.stringify(presets[id])); cur.fromCast = id; after(); msg('Original look restored.');
+    importedEditId=null;cur = JSON.parse(JSON.stringify(presets[id])); cur.fromCast = id; after(); msg('Original look restored.');
   }
 
   function jsonBox(title, text, onLoad) {
@@ -544,6 +553,7 @@
       Object.assign(r, { classId: r.classId || entry.classId, id: entry.id, name: entry.name, group: entry.group || 'NPC', fromCast: entry.id });
       presets[entry.id] = r;
     }
+    importedEditId=null;importedPose='standing';
     if (id && presets[id]) {
       cur = JSON.parse(JSON.stringify(castMap()[id] || presets[id])); cur.fromCast = id;
       listTab = 'cast'; el.querySelectorAll('[data-lt]').forEach(x => x.classList.toggle('on', x.dataset.lt === 'cast'));
