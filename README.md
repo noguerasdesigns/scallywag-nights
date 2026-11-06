@@ -31,3 +31,32 @@ Turn on GitHub Pages (Settings → Pages → Deploy from branch → main / root)
 ## Source
 - `index.html` — the whole game (Character Creator code is inlined between `<!-- CC:BEGIN -->` and `<!-- CC:END -->`)
 - `tools/creator/` — Character Creator source (`cc-core.js`, `cc-ui.js`) and the Blender/MakeHuman build scripts used to fit the asset library
+
+## Rendering performance
+The default mode prioritizes smooth play: pixel density is capped at 1, HDR bloom starts
+at 65% resolution and drops further after sustained slow frames, and live shadows are disabled.
+Only three nearby point lights are rendered, with fixed light slots to avoid shader churn.
+Offscreen NPCs skip rendering and animation while their simulation continues. Background
+civilians and traffic are reduced to 20 and 18; gang and police populations are unchanged.
+Reflections are captured once rather than refreshed during travel.
+
+Open `/?quality=high` to restore the heavier visual settings and background population.
+Open `/?profile` for a small live frame-rate and draw-call readout during local testing.
+
+During play, the HUD displays the map, current character name, health, and a compact Menu button.
+The menu opens options and Character Creator. Press Escape to pause.
+
+## Character collision shields
+Characters use swept collision shields against buildings and solid props, including fast
+flight and knockback. Crowd separation rechecks walls, and overhead surfaces block
+upward movement. Roof surfaces and rooftop glass railings are registered from the
+visible city model. Run `node tools/test-collision.cjs` for collision regression checks.
+
+## Transit
+Walk to a station elevator and click the boarding button (or press G). Wait for a
+stopped train, ride, and click Get off at any stop. These actions work with custom
+player characters too. Nearby followers board with the player and leave with them.
+Civilians walk to nearby Metromover stations; civilians and patrolling NPCs can board
+stopped trains and get off after one to three stops. Passengers are hidden inside
+the enclosed train cars, carried with the train, and excluded from street collisions.
+Run `node tools/test-transit.cjs` for passenger lifecycle regression checks.

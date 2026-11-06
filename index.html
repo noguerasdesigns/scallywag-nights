@@ -231,6 +231,48 @@ kbd { border-color: rgba(0, 240, 255, 0.35); border-radius: 1px; background: rgb
 .stat.score b { color: var(--accent); } .stat span.lbl { color: rgba(0, 240, 255, 0.65); }
 #reticle .ring { border-color: var(--alert); border-top-color: transparent; border-bottom-color: transparent; border-radius: 0; box-shadow: 0 0 12px rgba(255, 51, 85, 0.7); } #reticle .dot { background: var(--alert); border-radius: 0; }
 .tag { color: rgba(233, 246, 255, 0.72); }
+
+/* During play, keep only the map and player health on the HUD. */
+body.playing-hud .brand,
+body.playing-hud .topbar,
+body.playing-hud .readout > .speed,
+body.playing-hud .readout > .meter,
+body.playing-hud .vitals > .stats,
+body.playing-hud .keys,
+body.playing-hud #keysToggle,
+body.playing-hud .hud #tune,
+body.playing-hud #warHud,
+body.playing-hud #feed,
+body.playing-hud #banner,
+body.playing-hud #reticle,
+body.playing-hud #crosshair,
+body.playing-hud #prompt,
+body.playing-hud #carPrompt,
+body.playing-hud #flyBadge,
+body.playing-hud #towerPrompt,
+body.playing-hud #transitPrompt,
+body.playing-hud #loot,
+body.playing-hud #statusMap .hd,
+body.playing-hud #statusMap .ls { display: none !important; }
+body.playing-hud .readout {
+  position: fixed; left: max(20px, env(safe-area-inset-left, 0px));
+  top: max(20px, env(safe-area-inset-top, 0px)); width: min(220px, 40vw);
+}
+body.playing-hud .vitals { margin: 0; }
+body.playing-hud .hpbar { height: 10px; background: rgba(0, 0, 0, .65); }
+body.playing-hud #statusMap { visibility: visible !important; top: max(16px, env(safe-area-inset-top, 0px)); }
+
+
+#playerName { display: block; color: #e9f6ff; font: 700 16px var(--display); letter-spacing: .06em; text-shadow: 0 2px 5px #000; }
+#playMenuBtn { position: fixed; left: max(20px, env(safe-area-inset-left, 0px)); top: max(70px, calc(env(safe-area-inset-top, 0px) + 70px)); z-index: 5; border: 1px solid rgba(0,240,255,.3); border-radius: 4px; padding: 7px 11px; background: rgba(8,10,16,.8); color: #d9faff; font: 600 13px var(--display); cursor: pointer; }
+#playMenuBtn:hover { border-color: var(--accent); color: var(--accent); }
+body.in-menu #playMenuBtn { display: none; }
+#options { gap: 16px; }
+#optionsTuning { width: min(420px, 90vw); max-height: 48vh; overflow: auto; text-align: left; }
+#optionsTuning .tune { width: auto; max-width: none; max-height: none; }
+
+
+body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor:pointer; }
 </style>
 
 <canvas id="scene" aria-label="3D street scene with a controllable character"></canvas>
@@ -251,10 +293,11 @@ kbd { border-color: rgba(0, 240, 255, 0.35); border-radius: 1px; background: rgb
       <button type="button" class="btn ghost" id="ccBtn" aria-label="Character Creator" title="Character Creator (Z)">Creator</button>
       <button type="button" class="btn ghost" id="pauseBtn" aria-label="Pause">II</button>
     </div>
-    <section class="readout" aria-label="Speed">
+    <section class="readout" aria-label="Player status">
       <div class="speed"><span id="spd">0.0</span><small>m/s</small><span class="gait" id="gait">Idle</span></div>
       <div class="meter" id="meter"><i id="fill"></i></div>
       <div class="vitals">
+        <span id="playerName">The Artist</span>
         <div class="hpbar" role="img" aria-label="Health"><i id="hpfill"></i></div>
         <div class="stats"><span id="comboTxt"></span><span id="koTxt">KOs 0</span></div>
         <div class="stats"><span id="ammoTxt">Gun holstered. Press Q to draw.</span></div>
@@ -336,9 +379,16 @@ kbd { border-color: rgba(0, 240, 255, 0.35); border-radius: 1px; background: rgb
   <div class="cards" id="cards"></div>
 </div>
 
+<button type="button" id="playMenuBtn" aria-label="Open game menu">☰ Menu</button>
+<div class="screen" id="options" hidden>
+  <h2>Options</h2>
+  <div class="row-btns"><button type="button" class="btn ghost muteBtn">Sound: on</button><button type="button" class="btn ghost" id="optionsViewBtn">Camera view</button><button type="button" class="btn ghost" id="optionsGangBtn">Change gang</button></div>
+  <div id="optionsTuning"></div>
+  <button type="button" class="btn" id="optionsBackBtn">Back</button>
+</div>
 <div class="screen" id="pause" hidden>
-  <h2>Paused</h2>
-  <div class="row-btns"><button type="button" class="btn" id="resumeBtn">Resume</button><button type="button" class="btn ghost muteBtn">Sound: on</button><button type="button" class="btn ghost" id="quitBtn">Quit to menu</button></div>
+  <h2>Menu</h2>
+  <div class="row-btns"><button type="button" class="btn" id="resumeBtn">Resume</button><button type="button" class="btn ghost" id="optionsBtn">Options</button><button type="button" class="btn ghost" id="creatorMenuBtn">Character Creator</button><button type="button" class="btn ghost" id="quitBtn">Quit to menu</button></div>
 </div>
 
 <div class="screen" id="over" hidden>
@@ -1297,9 +1347,11 @@ function readInput() {
    3. SCENE SETUP
    ============================================================ */
 const canvas = $('#scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.shadowMap.enabled = true;
+const HIGH_QUALITY = new URLSearchParams(location.search).get('quality') === 'high';
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: HIGH_QUALITY, powerPreference: 'high-performance' });
+// Bound fill-rate cost on Retina displays; the city also uses HDR postprocessing.
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, HIGH_QUALITY ? 2 : 1));
+renderer.shadowMap.enabled = HIGH_QUALITY;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
@@ -2048,8 +2100,8 @@ function cyberWet(env) {
 function cyberProbe(size = 128) {
   const crt = new THREE.WebGLCubeRenderTarget(size, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const cc = new THREE.CubeCamera(0.5, 500, crt); scene.add(cc);
-  const pm = new THREE.PMREMGenerator(renderer); let env = null;
-  return { update(pos) { cc.position.copy(pos); cc.update(renderer, scene); const nx = pm.fromCubemap(crt.texture); const old = env; env = nx.texture; CYBER.probeEnv = env; cyberWet(env); if (typeof setCarEnv === 'function') setCarEnv(env); if (old) old.dispose(); } };
+  const pm = new THREE.PMREMGenerator(renderer); let env = null, envTarget = null;
+  return { update(pos) { cc.position.copy(pos); cc.update(renderer, scene); const nx = pm.fromCubemap(crt.texture); const old = envTarget; envTarget = nx; env = nx.texture; CYBER.probeEnv = env; cyberWet(env); if (typeof setCarEnv === 'function') setCarEnv(env); if (old) old.dispose(); } };
 }
 
 // light pools under every street light (additive discs) + a few real lights that follow the nearest lamps
@@ -2125,7 +2177,7 @@ function loadCyberCity() {
     loadGLBCharacter('models/cyber/' + name + '.glb.txt', name).then(g => {
       if (name === 'av') { cyberMat(g.scene); spawnAVs(g); upgradeAVs(); buildAirLanes(); return; }
       cyberMat(g.scene); scene.add(g.scene); CYBER.roots.push(g.scene); g.scene.updateMatrixWorld(true);
-      if (name === 'city') hideSteampunk();
+      if (name === 'city') { registerRoofShields(g.scene); hideSteampunk(); }
     }).catch(e => console.warn('[cyber] ' + name + ' not loaded: ' + e.message)).finally(() => {
       if (--left === 0 && CYBER.roots.length) { CYBER.probe = cyberProbe(); CYBER.probeT = 0; ground.position.y = -0.06; }
     });
@@ -2138,7 +2190,7 @@ function updateCyber(t, dt) {
   const fx = P.inside ? 1000 : camera.position.x, fz = P.inside ? 1000 : camera.position.z;
   updateLampLights(camera.position.x, camera.position.z);
   CYBER.probeT -= dt;
-  if (CYBER.probe && !P.inside && CYBER.probeT <= 0 && Math.hypot(fx - CYBER.probeAt.x, fz - CYBER.probeAt.z) > 18) {
+  if (CYBER.probe && (HIGH_QUALITY || !CYBER.probeEnv) && !P.inside && CYBER.probeT <= 0 && Math.hypot(fx - CYBER.probeAt.x, fz - CYBER.probeAt.z) > 18) {
     CYBER.probeAt.set(fx, 3, fz); CYBER.probe.update(CYBER.probeAt); CYBER.probeT = 1.5;
   }
 }
@@ -2147,9 +2199,11 @@ function updateCyber(t, dt) {
 const FX = (function () {
   if (!THREE.EffectComposer || !THREE.UnrealBloomPass) return null;
   const sz = new THREE.Vector2(innerWidth, innerHeight), pr = renderer.getPixelRatio();
-  const RT = renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget ? THREE.WebGLMultisampleRenderTarget : THREE.WebGLRenderTarget;
+  const RT = HIGH_QUALITY && renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget ? THREE.WebGLMultisampleRenderTarget : THREE.WebGLRenderTarget;
   const rt = new RT(sz.x * pr, sz.y * pr, { type: THREE.HalfFloatType, format: THREE.RGBAFormat }); if (rt.samples !== undefined) rt.samples = 4;
   const composer = new THREE.EffectComposer(renderer, rt);
+  composer.setPixelRatio(pr * (HIGH_QUALITY ? 1 : 0.65));
+  composer.setSize(sz.x, sz.y);
   composer.addPass(new THREE.RenderPass(scene, camera));
   const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(sz.x / 2, sz.y / 2), 0.85, 0.5, 0.82); composer.addPass(bloom);
   const grade = new THREE.ShaderPass({
@@ -2174,9 +2228,45 @@ const FX = (function () {
       }`
   });
   composer.addPass(grade);
-  return { composer, bloom, grade, setSize(w, h) { composer.setSize(w, h); bloom.setSize(w / 2, h / 2); grade.uniforms.uRes.value.set(w, h); } };
+  return { composer, bloom, grade, scale: HIGH_QUALITY ? 1 : 0.65, setSize(w, h) { composer.setSize(w, h); bloom.setSize(w / 2, h / 2); grade.uniforms.uRes.value.set(w, h); } };
 })();
+// Zero-intensity and distant lights still inflate Three.js forward-lighting shaders.
+// Keep only the strongest nearby point lights in the camera's render layer.
+let renderLights = [], lightScanAt = -Infinity;
+function budgetLights(now) {
+  if (HIGH_QUALITY) return;
+  if (now - lightScanAt > 1) {
+    renderLights = []; scene.traverse(o => { if (o.isPointLight && !o.userData.budgetSlot) renderLights.push(o); });
+    lightScanAt = now;
+  }
+  const ranked = [];
+  for (const light of renderLights) {
+    light.layers.set(31);
+    if (light.intensity <= 0) continue;
+    let shown = true;
+    for (let parent = light; parent; parent = parent.parent) if (!parent.visible) { shown = false; break; }
+    if (!shown) continue;
+    light.getWorldPosition(lightBudgetPosition);
+    const d = lightBudgetPosition.distanceTo(camera.position);
+    if (d > (light.distance || 30) + 20) continue;
+    ranked.push({ light, score: light.intensity / (1 + d * d) });
+  }
+  ranked.sort((a, b) => b.score - a.score);
+  for (let i = 0; i < lightSlots.length; i++) {
+    const slot = lightSlots[i], source = ranked[i] && ranked[i].light;
+    slot.intensity = source ? source.intensity : 0;
+    if (!source) continue;
+    source.getWorldPosition(slot.position); slot.color.copy(source.color);
+    slot.distance = source.distance; slot.decay = source.decay;
+  }
+}
+const lightBudgetPosition = new THREE.Vector3();
+const lightSlots = HIGH_QUALITY ? [] : Array.from({ length: 3 }, () => {
+  const light = new THREE.PointLight(0xffffff, 0, 30, 2);
+  light.userData.budgetSlot = true; scene.add(light); return light;
+});
 function renderFrame(now) {
+  budgetLights(now || 0);
   const ov = window.__camOverride; if (ov) { camera.position.set(ov[0], ov[1], ov[2]); camera.lookAt(ov[3], ov[4], ov[5]); if (ov[6]) { camera.fov = ov[6]; camera.updateProjectionMatrix(); } }
   if (!FX || !CYBER.on) { renderer.render(scene, camera); return; }
   FX.grade.uniforms.uTime.value = now || 0;
@@ -2214,8 +2304,48 @@ function updateCity(t, dt) {
   airship.userData.prop.rotation.x += 14 * dt;
 }
 
+// Build roof and rooftop railing shields from the visible city, rather than
+// relying on the older building shell's approximate roof heights.
+function registerRoofShields(root) {
+  const roofs = [], rails = [], props = [], seen = new Set();
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  root.traverse(mesh => {
+    if (!mesh.isMesh || Array.isArray(mesh.material)) return;
+    const name = mesh.material.userData.cyber || mesh.material.name;
+    const roofProp = ['AC', 'DECK', 'SLAB', 'PANEL'].includes(name);
+    if (name !== 'ROOF' && name !== 'GLASSRAIL' && !roofProp) return;
+    const geometry = mesh.geometry, positions = geometry.attributes.position, index = geometry.index;
+    const count = index ? index.count : positions.count;
+    for (let i = 0; i < count; i += 3) {
+      a.fromBufferAttribute(positions, index ? index.getX(i) : i).applyMatrix4(mesh.matrixWorld);
+      b.fromBufferAttribute(positions, index ? index.getX(i + 1) : i + 1).applyMatrix4(mesh.matrixWorld);
+      c.fromBufferAttribute(positions, index ? index.getX(i + 2) : i + 2).applyMatrix4(mesh.matrixWorld);
+      const x0 = Math.min(a.x,b.x,c.x), x1 = Math.max(a.x,b.x,c.x);
+      const z0 = Math.min(a.z,b.z,c.z), z1 = Math.max(a.z,b.z,c.z);
+      const y0 = Math.min(a.y,b.y,c.y), h = Math.max(a.y,b.y,c.y);
+      if (name === 'ROOF' || roofProp) {
+        const normalY = (b.z-a.z)*(c.x-a.x) - (b.x-a.x)*(c.z-a.z);
+        if (h-y0 > 0.03 || normalY <= 0 || x1-x0 < 0.1 || z1-z0 < 0.1) continue;
+      } else if (h-y0 < 0.35 || (x1-x0 > 0.15 && z1-z0 > 0.15)) continue;
+      const key = [name,x0,x1,z0,z1,y0,h].map(v => typeof v === 'number' ? v.toFixed(2) : v).join(':');
+      if (seen.has(key)) continue; seen.add(key);
+      const box = {x0,x1,z0,z1,y0: name === 'ROOF' ? h-0.15 : y0,h};
+      (name === 'ROOF' ? roofs : roofProp ? props : rails).push(box);
+    }
+  });
+  solids.push(...roofs);
+  for (const prop of props) {
+    const base = roofs.find(roof => prop.h > roof.h+0.05 && prop.h <= roof.h+2 && prop.x0 >= roof.x0-0.2 && prop.x1 <= roof.x1+0.2 && prop.z0 >= roof.z0-0.2 && prop.z1 <= roof.z1+0.2);
+    if (base) { prop.y0 = base.h; solids.push(prop); }
+  }
+  canvas.dataset.roofShields = String(roofs.length);
+  for (const rail of rails) if (roofs.some(roof => rail.y0 >= roof.h-0.05 && rail.y0 < roof.h+1 && rail.x1 >= roof.x0-0.2 && rail.x0 <= roof.x1+0.2 && rail.z1 >= roof.z0-0.2 && rail.z0 <= roof.z1+0.2)) solids.push(rail);
+}
+
 // collision helpers ------------------------------------------------
-const RADIUS = 0.38;
+const RADIUS = 0.6;
+function shieldRadius(S) { return (S.flying ? 1.1 : RADIUS) * (S.scale || 1); }
+function shieldHeight(S) { return 1.85 * (S.scale || 1); }
 function groundAt(x, z, feet) {
   let g = 0;
   for (const b of solids) {
@@ -3096,30 +3226,61 @@ const cam = { yaw: 0, pitch: 0.28, dist: CFG.camDist, focus: new THREE.Vector3(0
    7. MOVEMENT  -  the GTA part
    ============================================================ */
 function resolveWalls(S, nx, nz, feet) {
-  for (let pass = 0; pass < 3; pass++) {
-    for (const b of solids) {
-      if (b.h <= feet + STEP) continue;                      // low enough to step onto
-      if (b.y0 !== undefined && feet + 1.0 < b.y0) continue;  // a floor overhead (the pub gallery): walk under it
-      const qx = clamp(nx, b.x0, b.x1), qz = clamp(nz, b.z0, b.z1);
-      let dx = nx - qx, dz = nz - qz;
-      const d2 = dx * dx + dz * dz;
-      if (d2 >= RADIUS * RADIUS) continue;
-      let ux, uz;
-      if (d2 > 1e-8) {                                        // push out along the contact normal
-        const d = Math.sqrt(d2); ux = dx / d; uz = dz / d;
-        nx = qx + ux * RADIUS; nz = qz + uz * RADIUS;
-      } else {                                                // centre is inside the box: push out the shortest way
-        const l = nx - b.x0, r = b.x1 - nx, t = nz - b.z0, f = b.z1 - nz, m = Math.min(l, r, t, f);
-        if (m === l) { ux = -1; uz = 0; nx = b.x0 - RADIUS; }
-        else if (m === r) { ux = 1; uz = 0; nx = b.x1 + RADIUS; }
-        else if (m === t) { ux = 0; uz = -1; nz = b.z0 - RADIUS; }
-        else { ux = 0; uz = 1; nz = b.z1 + RADIUS; }
+  const radius = shieldRadius(S), height = shieldHeight(S), skin = 0.015;
+  // Gather nearby solids once, then sweep in steps smaller than the shield.
+  // This prevents sprinting, flight and knockback from tunnelling through thin props.
+  const minX = Math.min(S.x, nx) - radius - skin, maxX = Math.max(S.x, nx) + radius + skin;
+  const minZ = Math.min(S.z, nz) - radius - skin, maxZ = Math.max(S.z, nz) + radius + skin;
+  const nearby = [];
+  for (const b of solids) {
+    if (b.h <= feet + STEP || (b.y0 !== undefined && feet + height <= b.y0)) continue;
+    if (b.x1 < minX || b.x0 > maxX || b.z1 < minZ || b.z0 > maxZ) continue;
+    nearby.push(b);
+  }
+  if (!nearby.length) return [nx, nz];
+  const steps = Math.max(1, Math.ceil(Math.hypot(nx - S.x, nz - S.z) / (radius * 0.5)));
+  const stepX = (nx - S.x) / steps, stepZ = (nz - S.z) / steps;
+  let x = S.x, z = S.z;
+  for (let step = 0; step < steps; step++) {
+    x += stepX; z += stepZ;
+    for (let pass = 0; pass < 4; pass++) {
+      let contact = false;
+      for (const b of nearby) {
+        const qx = clamp(x, b.x0, b.x1), qz = clamp(z, b.z0, b.z1);
+        const dx = x - qx, dz = z - qz, d2 = dx * dx + dz * dz;
+        const clearance = radius + skin;
+        if (d2 >= clearance * clearance) continue;
+        let ux, uz;
+        if (d2 > 1e-10) {
+          const distance = Math.sqrt(d2); ux = dx / distance; uz = dz / distance;
+          x = qx + ux * clearance; z = qz + uz * clearance;
+        } else {
+          const left = x - b.x0, right = b.x1 - x, back = z - b.z0, front = b.z1 - z;
+          const nearest = Math.min(left, right, back, front);
+          if (nearest === left) { ux = -1; uz = 0; x = b.x0 - clearance; }
+          else if (nearest === right) { ux = 1; uz = 0; x = b.x1 + clearance; }
+          else if (nearest === back) { ux = 0; uz = -1; z = b.z0 - clearance; }
+          else { ux = 0; uz = 1; z = b.z1 + clearance; }
+        }
+        const into = S.vx * ux + S.vz * uz;
+        if (into < 0) { S.vx -= into * ux; S.vz -= into * uz; }
+        contact = true;
       }
-      const into = S.vx * ux + S.vz * uz;                     // slide: drop only the part of velocity pushing into the wall
-      if (into < 0) { S.vx -= into * ux; S.vz -= into * uz; }
+      if (!contact) break;
     }
   }
-  return [nx, nz];
+  return [x, z];
+}
+function shieldCeiling(S, nextY) {
+  if (nextY <= S.y) return nextY;
+  const radius = shieldRadius(S), height = shieldHeight(S);
+  for (const b of solids) {
+    if (b.y0 === undefined || S.y + height > b.y0 + 0.001 || nextY + height < b.y0) continue;
+    const dx = S.x - clamp(S.x, b.x0, b.x1), dz = S.z - clamp(S.z, b.z0, b.z1);
+    if (dx * dx + dz * dz >= radius * radius) continue;
+    nextY = Math.min(nextY, b.y0 - height); S.vy = Math.min(0, S.vy);
+  }
+  return nextY;
 }
 
 function moveDir() {
@@ -3184,7 +3345,7 @@ function stepPlayer(dt) {
   const feet = P.y, wasGrounded = P.grounded;
   const [nx, nz] = resolveWalls(P, P.x + P.vx * dt, P.z + P.vz * dt, feet);
   if (P.inside) { P.x = nx; P.z = nz; } else { P.x = xBound(P, nx, nz); P.z = clamp(nz, -WORLD, WORLD); }
-  P.y += P.vy * dt;
+  P.y = shieldCeiling(P, P.y + P.vy * dt);
   const gy = groundAt(P.x, P.z, feet);
   if (P.vy <= 0 && (P.y <= gy || (wasGrounded && P.y - gy < 0.35))) {
     if (!wasGrounded && P.vy < -5) P.squat = Math.min(1, -P.vy / 14);
@@ -3589,6 +3750,7 @@ function hurtPlayer(e, a) {
 }
 
 function stepEnemy(e, dt) {
+  if (e.transitRide) return;
   e.flash = Math.max(0, e.flash - dt); e.hurt = Math.max(0, e.hurt - dt);
   if (e.state === 'ko') {
     e.koT += dt; e.vx *= Math.exp(-5 * dt); e.vz *= Math.exp(-5 * dt);
@@ -3623,13 +3785,30 @@ function stepEnemy(e, dt) {
   stuckCheck(e, nx, nz, dt);
   e.x = xBound(e, nx, nz); e.z = zBound(e, nz); e.y = groundAt(e.x, e.z, e.y);
 }
-function separate() {                              // bodies push each other apart instead of overlapping
-  const bodies = (P.car ? [] : [P]).concat(enemies.filter(e => e.state !== 'ko'));
+function separate() {                              // character shields also respect walls after crowd pushes
+  const bodies = (P.car || P.inside || TR.ride ? [] : [P]).concat(enemies.filter(e => e.state !== 'ko' && !e.transitRide && !e.hidden && !(e.indoorT > 0)), CIVS.filter(e => !e.transitRide));
+  const moved = new Map();
   for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
-    const a = bodies[i], b = bodies[j]; let dx = b.x - a.x, dz = b.z - a.z; const d = Math.hypot(dx, dz);
-    if (d < 0.8 && d > 1e-4) { const push = (0.8 - d) / 2; dx /= d; dz /= d; a.x -= dx * push; a.z -= dz * push; b.x += dx * push; b.z += dz * push; }
+    const a = bodies[i], b = bodies[j];
+    if (Math.abs(a.y - b.y) >= Math.min(shieldHeight(a), shieldHeight(b))) continue;
+    let dx = b.x - a.x, dz = b.z - a.z;
+    const spacing = shieldRadius(a) + shieldRadius(b);
+    if (Math.abs(dx) >= spacing || Math.abs(dz) >= spacing) continue;
+    const d2 = dx * dx + dz * dz;
+    if (d2 >= spacing * spacing) continue;
+    if (!moved.has(a)) moved.set(a, [a.x, a.z]);
+    if (!moved.has(b)) moved.set(b, [b.x, b.z]);
+    const distance = Math.sqrt(d2);
+    if (distance < 1e-6) { dx = 1; dz = 0; } else { dx /= distance; dz /= distance; }
+    const push = (spacing - distance) * 0.5;
+    a.x -= dx * push; a.z -= dz * push; b.x += dx * push; b.z += dz * push;
+  }
+  for (const [body, start] of moved) {
+    const targetX = body.x, targetZ = body.z; body.x = start[0]; body.z = start[1];
+    [body.x, body.z] = resolveWalls(body, targetX, targetZ, body.y);
   }
 }
+
 function updateBar(e) {
   e.bar.g.position.set(e.x, e.y + 2.1 * e.scale, e.z); e.bar.g.quaternion.copy(camera.quaternion);
   e.bar.g.visible = e.state !== 'ko' && (e.hp < e.maxHp || e === WEAPON.target);
@@ -3891,6 +4070,13 @@ function resetPlayer() {
   cam.focus.set(P.x, 1.4, P.z); cam.yaw = 0;
 }
 function clearWorld() {
+  if (typeof TR !== 'undefined') {
+    TR.ride=null; TR.wait=null; rig.root.visible=true;
+    for(const line of TR.lines) for(const train of line.trains) {
+      for(const e of train.passengers) {e.transitRide=null;e.transitWait=null;e.rig.root.visible=true;}
+      train.passengers.length=0;
+    }
+  }
   for (const e of enemies.slice()) if (!e.gang) removeEnemy(e);
   for (const k of pickups) scene.remove(k.g); pickups.length = 0;
 }
@@ -3978,7 +4164,7 @@ function candidates() {
   }
   return list.sort((a, b) => a.score - b.score).map(o => o.e);
 }
-function validTarget(e) { return !!e && e.state !== 'ko' && enemies.includes(e) && Math.hypot(e.x - P.x, e.z - P.z) < WEAPON.range + 4 && losClear(P.x, P.z, e.x, e.z); }
+function validTarget(e) { return !!e && !e.transitRide && e.state !== 'ko' && enemies.includes(e) && Math.hypot(e.x - P.x, e.z - P.z) < WEAPON.range + 4 && losClear(P.x, P.z, e.x, e.z); }
 function cycleTarget() {
   const c = candidates(); if (!c.length) { WEAPON.target = null; return; }
   WEAPON.target = c[(c.indexOf(WEAPON.target) + 1) % c.length]; SFX.click();
@@ -4222,6 +4408,7 @@ function makeTurfLabel(g) {
 }
 
 function stepGangster(e, dt) {
+  if (e.transitRide) return;
   if (e.riotIdle || e.inHeli || e.atHQ) return;
   if (e.dropping) return stepDrop(e, dt);
   if (!e.fight && e.police && P.wanted > 0 && !P.jailT && Math.hypot(P.x - e.x, P.z - e.z) < 50) return stepCopChase(e, dt);
@@ -4262,8 +4449,9 @@ function stepGangster(e, dt) {
   stuckCheck(e, nx, nz, dt);
   e.x = xBound(e, nx, nz); e.z = zBound(e, nz); e.y = groundAt(e.x, e.z, e.y);
 }
-function gangVisual(e, dt, now, viewer) {            // distance LOD: hide far crews, animate mid-range ones at a third of the rate
-  const d = Math.hypot(e.x - viewer.x, e.z - viewer.z), vis = d < 80 && !(e.indoorT > 0) && !e.hidden;
+function gangVisual(e, dt, now, viewer) {
+  if (e.transitRide) { e.rig.root.visible=false; if(e.bar)e.bar.g.visible=false; return; }            // distance LOD: hide far crews, animate mid-range ones at a third of the rate
+  const d = Math.hypot(e.x - viewer.x, e.z - viewer.z), vis = d < (HIGH_QUALITY ? 80 : 60) && !(e.indoorT > 0) && !e.hidden && actorInView(e);
   e.rig.root.visible = vis; e.lodAcc += dt;
   if (!vis) { e.bar.g.visible = false; return; }
   if (d > 35 && (frameNo + e.lodSlot) % 3) { e.rig.root.position.set(e.x, e.y, e.z); return; }
@@ -5283,7 +5471,7 @@ function flyPlayer(dt) {
   if (has) { const st = angDiff(Math.atan2(dirX, dirZ), P.yaw) * damp(5, dt); P.yaw += st; P.turnRate += (st / dt - P.turnRate) * damp(12, dt); } else P.turnRate *= Math.exp(-8 * dt);
   const feet = P.y, [nx, nz] = resolveWalls(P, P.x + P.vx * dt, P.z + P.vz * dt, feet);
   P.x = clamp(nx, -330, 420); P.z = clamp(nz, -330, 330);
-  P.y = Math.min(180, P.y + P.vy * dt);
+  P.y = shieldCeiling(P, Math.min(180, P.y + P.vy * dt));
   const gy = groundAt(P.x, P.z, feet);
   const overWater = gy < 0.5 && (P.x > EAST_X + 0.5 || Math.abs(P.x) > WORLD + 4 || Math.abs(P.z) > WORLD + 4);
   if (overWater && P.y < 0.8) { P.y = 0.8; P.vy = Math.max(0, P.vy); }
@@ -5642,7 +5830,8 @@ UNKILLABLE.add('bully'); UNKILLABLE.add('proph');
 const EAST_X = 171.4;                                            // the waterfront lot east of the last road
 function xBound(e, x, z) { return e === P ? clamp(x, -WORLD, Math.abs(z) < 60 ? EAST_X : WORLD) : e.wide ? clamp(x, -WORLD, 420) : clamp(x, -WORLD, WORLD); }
 function zBound(e, z) { return e.wide ? clamp(z, -175, 300) : clamp(z, -WORLD, WORLD); }
-function moveNpc(e, wx, wz, face, dt, turn = 8) {                // shared integrator for the custom walkers below
+function moveNpc(e, wx, wz, face, dt, turn = 8) {
+  if (e.transitRide) return;                // shared integrator for the custom walkers below
   [wx, wz] = detour(e, wx, wz, dt);
   e.yaw += angDiff(face, e.yaw) * damp(turn, dt);
   const k = damp(e.stun > 0 ? 3 : 7, dt), pvx = e.vx, pvz = e.vz;
@@ -6233,7 +6422,7 @@ const ST_X0 = -142, ST_X1 = 205, ST_Z0 = -172, ST_Z1 = 142;
 const stP = (x, z) => [8 + (x - ST_X0) / (ST_X1 - ST_X0) * 246, 5 + (z - ST_Z0) / (ST_Z1 - ST_Z0) * 190];
 let stTick = 0, stListTxt = '';
 function drawStatusMap(now) {
-  const tune = document.getElementById('tune'); statusEl.style.visibility = tune && tune.open ? 'hidden' : '';
+  const tune = document.getElementById('tune'); statusEl.style.visibility = tune && tune.open && !tune.closest('#options') ? 'hidden' : '';
   if (now - stTick < 0.15) return; stTick = now;
   const c = stCx; c.clearRect(0, 0, 262, 200);
   // turfs
@@ -6438,6 +6627,7 @@ function threatNear(e) {
   return null;
 }
 function stepCivilian(e, dt) {
+  if (civilianTransit(e,dt)) return;
   e.flash = Math.max(0, e.flash - dt); e.hurt = Math.max(0, e.hurt - dt); e.stun = Math.max(0, e.stun - dt);
   if (e.state === 'ko') { e.koT += dt; if (e.koT > 25) { const p = pick(WANDER_PTS), [x, z] = toPavement(p[0], p[1]); Object.assign(e, { state: 'idle', hp: e.maxHp, koT: 0, x, z, y: 0, wgoal: null }); } return; }
   e.threatT = (e.threatT || 0) - dt;
@@ -6453,11 +6643,12 @@ function stepCivilian(e, dt) {
   moveNpc(e, wx, wz, face, dt, 6);
 }
 function updateCivilians(dt, now) {
-  if (!CIVS.length && enemies.length) spawnCivilians(34);
+  if (!CIVS.length && enemies.length) spawnCivilians(HIGH_QUALITY ? 34 : 20);
   const V_ = camera.position;
   for (const e of CIVS) {
+    if(e.transitRide){e.rig.root.visible=false;continue;}
     stepCivilian(e, dt);
-    const d = Math.hypot(e.x - P.x, e.z - P.z), vis = d < 75; e.rig.root.visible = vis; e.lodAcc += dt;
+    const d = Math.hypot(e.x - P.x, e.z - P.z), vis = d < (HIGH_QUALITY ? 75 : 55) && actorInView(e); e.rig.root.visible = vis; e.lodAcc += dt;
     if (!vis) continue;
     if (d > 32 && (frameNo + e.lodSlot) % 3) { e.rig.root.position.set(e.x, e.y, e.z); continue; }
     animateRig(e.rig, e, Math.min(e.lodAcc, 0.15), now); e.lodAcc = 0;
@@ -6468,7 +6659,7 @@ function updateCivilians(dt, now) {
 let PLAY_AS = 'artist';
 function playAs(id) {
   const done = g => { const sc = id === 'artist' ? g.scene : THREE.SkeletonUtils.clone(g.scene); useArtistModel({ scene: sc, animations: [] }, id === 'artist' ? { src: CHARACTER_ASSETS.artist.src } : { height: 'native', name: id });
-    PLAY_AS = id; const nm = id === 'artist' ? 'The Artist' : (CHAR_DB[id] && CHAR_DB[id].name) || id; showBanner('Now playing as', nm); const cr = document.querySelector('.hud .credit, .credit'); if (cr) cr.firstChild && (cr.firstChild.textContent = 'Character: ' + nm + ' '); };
+    PLAY_AS = id; const nm = id === 'artist' ? 'The Artist' : (CHAR_DB[id] && CHAR_DB[id].name) || id; $('#playerName').textContent = nm; showBanner('Now playing as', nm); const cr = document.querySelector('.hud .credit, .credit'); if (cr) cr.firstChild && (cr.firstChild.textContent = 'Character: ' + nm + ' '); };
   if (id === 'artist') { loadGLBCharacter(CHARACTER_ASSETS.artist.src, 'the-artist').then(done).catch(() => {}); return; }
   if (CHAR_MODELS[id]) done(CHAR_MODELS[id]);
   else loadGLBCharacter(CHAR_SRC(id), id).then(g => { CHAR_MODELS[id] = g; done(g); }).catch(e => showBanner('Could not load', id));
@@ -6549,7 +6740,7 @@ function initStreetLife() {
   spawnPolice();
   for (let i = 0; i < 3; i++) makeDrone(i);
   buildSignals();
-  if (CAR_DATA) spawnTraffic(26);
+  if (CAR_DATA) spawnTraffic(HIGH_QUALITY ? 26 : 18);
   loadCarKit(); loadEW();
 }
 
@@ -7139,7 +7330,7 @@ function updateDoors(dt, now) {
 promptEl.addEventListener('click', useDoor);
 addEventListener('keydown', e => {
   if (e.repeat) return;
-  if (e.code === 'KeyG' && game.inputOn) useDoor();
+  if (e.code === 'KeyG' && game.inputOn && !TR.ride && !nearKiosk()) useDoor();
   else if (e.code === 'KeyN' && (game.state === 'playing' || game.state === 'menu')) NUMBER_SPRITES.visible = !NUMBER_SPRITES.visible;
 });
 
@@ -7254,14 +7445,42 @@ if (window.matchMedia('(pointer: coarse)').matches) {
 cam.yaw = 0;
 resize();
 let last = performance.now(), frameNo = 0;
+let qualityElapsed = 0, qualityFrames = 0;
+function adaptRenderScale(elapsed) {
+  if (HIGH_QUALITY || !FX || game.state !== 'playing' || document.hidden) { qualityElapsed = qualityFrames = 0; return; }
+  // Ignore one-off loading/compilation stalls. Adjust only after sustained frame cost.
+  if (elapsed > 0.1) return;
+  qualityElapsed += elapsed; qualityFrames++;
+  if (qualityElapsed < 3) return;
+  const fps = qualityFrames / qualityElapsed;
+  const scale = fps < 52 ? Math.max(0.45, FX.scale - 0.1) : FX.scale;
+  if (Math.abs(scale - FX.scale) > 0.001) {
+    FX.scale = scale; FX.composer.setPixelRatio(renderer.getPixelRatio() * scale); FX.setSize(innerWidth, innerHeight);
+  }
+  qualityElapsed = qualityFrames = 0;
+}
+const actorFrustum = new THREE.Frustum(), actorViewProjection = new THREE.Matrix4();
+const actorBounds = new THREE.Sphere(new THREE.Vector3(), 4);
+function updateActorFrustum() {
+  camera.updateMatrixWorld();
+  actorViewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  actorFrustum.setFromProjectionMatrix(actorViewProjection);
+}
+function actorInView(e) {
+  actorBounds.center.set(e.x, e.y + 1.5, e.z);
+  return actorFrustum.intersectsSphere(actorBounds);
+}
 function menuCamera(t) {                           // slow orbit around the plaza behind the title screen
   const a = t * 0.15, r = 8.5;
   if (Math.abs(camera.fov - 56) > 0.01) { camera.fov = 56; camera.updateProjectionMatrix(); }
   camera.position.set(Math.sin(a) * r, 2.6, 3 + Math.cos(a) * r); camera.lookAt(0, 1.3, 3);
 }
 function frame(nowMs) {
+  adaptRenderScale((nowMs - last) / 1000);
   const dt = clamp((nowMs - last) / 1000, 0.001, 0.05); last = nowMs; frameNo++;
   const now = nowMs / 1000, st = game.state;
+  updateActorFrustum();
+  document.body.classList.toggle('playing-hud', st === 'playing' || st === 'paused');
   game.inputOn = (st === 'playing' || st === 'upgrade') && doorTransit <= 0;
   if (st !== 'playing' && st !== 'upgrade') { reticle.hidden = true; crosshair.hidden = true; }
   if (st === 'paused') { if (!window.CC_OPEN) renderFrame(now); requestAnimationFrame(frame); return; }
@@ -7545,7 +7764,7 @@ const TR = { lines: [], ride: null, wait: null, root: new THREE.Group(), prompt:
   }
   function addTrain(line, track, s, dir) {
     const cars = []; for (let i = 0; i < line.def.cars; i++) { const c = carMesh(line.kind, line.def.carLen); TR.root.add(c); cars.push(c); }
-    const T = { line, track, s, v: 0, dir, cars, state: 'run', dwellT: 0, stopIdx: -1, nextStop: null };
+    const T = { line, track, s, v: 0, dir, cars, state: 'run', dwellT: 0, stopIdx: -1, nextStop: null, passengers: [], boardClock: 0 };
     line.trains.push(T); return T;
   }
   // ---------- Metromover ----------
@@ -7615,7 +7834,7 @@ const TR = { lines: [], ride: null, wait: null, root: new THREE.Group(), prompt:
     flush(G);
     addTrain(L, 0, L.stations[0].s - 1, 1); addTrain(L, 1, L.stations[2].s + 1, -1);
   }
-  TR.prompt = (() => { const b = document.createElement('div'); b.id = 'transitPrompt'; b.hidden = true; document.body.appendChild(b); return b; })();
+  TR.prompt = (() => { const b = document.createElement('button'); b.type = 'button'; b.addEventListener('click', useTransit); b.id = 'transitPrompt'; b.hidden = true; document.body.appendChild(b); return b; })();
   const st = document.createElement('style');
   st.textContent = '#transitPrompt{position:fixed;left:50%;bottom:max(160px,calc(env(safe-area-inset-bottom,0px) + 160px));transform:translateX(-50%);z-index:4;padding:8px 14px;background:rgba(13,16,23,.88);border:1px solid rgba(255,255,255,.18);color:#fff;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}#transitPrompt[hidden]{display:none}#transitPrompt kbd{background:#fff;color:#000;padding:1px 6px;margin-right:6px;border-radius:3px}#transitPrompt small{color:#9fb0c8;font-weight:500;margin-left:8px;text-transform:none}';
   document.head.appendChild(st);
@@ -7655,6 +7874,7 @@ function updateTransit(dt) {
       T.s += step * T.dir; if (L.path.loop) T.s = ((T.s % L.path.L) + L.path.L) % L.path.L;
       if (n.d - step < 0.05) {
         T.state = 'dwell'; T.dwellT = D.dwell; T.stopIdx = n.i; T.s = L.stations[n.i].s; T.v = 0;
+        arriveNpcTrain(T);
         if (TR.ride && TR.ride.T === T) showBanner(L.stations[n.i].n, (L.kind === 'mover' ? 'Metromover' : 'Metrorail') + ' · press G to get off');
         if (TR.wait && TR.wait.L === L && TR.wait.st === n.i) boardTrain(T);
       }
@@ -7662,6 +7882,8 @@ function updateTransit(dt) {
     const y = D.deck + D.depth + (L.kind === 'rail' ? 0.25 : 0.0);
     for (let k = 0; k < T.cars.length; k++) { trainPose(T, k, _trp); T.cars[k].position.set(_trp.x, y, _trp.z); T.cars[k].rotation.y = _trp.yaw; }
   }
+  updateNpcTransit(dt);
+  if (TR.ride) rideStep(dt);
   // boarding prompt at the street elevators
   let t = '';
   if (TR.ride) {
@@ -7672,10 +7894,10 @@ function updateTransit(dt) {
     const k = nearKiosk();
     if (TR.wait) {
       if (!k || k.L !== TR.wait.L || k.i !== TR.wait.st) TR.wait = null;
-      else { const eta = etaTo(TR.wait.L, TR.wait.st); t = 'Waiting for the ' + TR.wait.L.def.name + '<small>' + (eta < 3 ? 'arriving' : 'about ' + Math.round(eta) + ' s') + '</small>'; }
+      else { const eta = etaTo(TR.wait.L, TR.wait.st); t = '<kbd>G</kbd>Cancel wait for the ' + TR.wait.L.def.name + '<small>' + (eta < 3 ? 'arriving' : 'about ' + Math.round(eta) + ' s') + '</small>'; }
     } else if (k) { const eta = etaTo(k.L, k.i); t = '<kbd>G</kbd>Ride the ' + k.L.def.name + ' from ' + k.L.stations[k.i].n + '<small>' + (eta < 1 ? 'train in the station' : 'next train ~' + Math.round(eta) + ' s') + '</small>'; }
   }
-  if (TR.prompt) { TR.prompt.hidden = !t; if (t && TR.prompt.innerHTML !== t) TR.prompt.innerHTML = t; }
+  if (TR.prompt) { const actionable = game.state === 'playing' && (!TR.ride || TR.ride.T.state === 'dwell'); TR.prompt.hidden = !t || !actionable; if (t && TR.prompt.innerHTML !== t) TR.prompt.innerHTML = t; }
 }
 function nearKiosk() {
   let best = null, bd = 6;
@@ -7693,6 +7915,9 @@ function etaTo(L, si) {
   return best;
 }
 function boardTrain(T) {
+  if (T.state !== 'dwell' || game.state !== 'playing' || TR.ride || P.car || P.inside) return false;
+  for (const e of enemies.concat(CIVS)) if (e.follow && Math.hypot(e.x-P.x,e.z-P.z)<14) boardNpcTrain(T,e,true);
+  P.flying = false; P.vx = P.vz = P.vy = 0; cam.rideYaw0 = undefined;
   TR.wait = null; TR.ride = { T }; P.armed = false; P.aiming = false; P.atk = null; rig.root.visible = false;
   if (document.pointerLockElement) document.exitPointerLock();
   const n = nextStopFor(T); showBanner('All aboard the ' + T.line.def.name, n && T.state !== 'dwell' ? 'Next stop: ' + T.line.stations[n.i].n : 'Doors closing');
@@ -7700,9 +7925,11 @@ function boardTrain(T) {
 function leaveTrain() {
   const R = TR.ride; if (!R) return; const T = R.T, L = T.line; if (T.state !== 'dwell') return;
   const st = L.stations[T.stopIdx]; TR.ride = null; rig.root.visible = true;
-  P.x = st.exit[0]; P.z = st.exit[1]; P.y = groundAt(P.x, P.z, 0); P.vx = P.vz = 0; P.vy = 0;
+  [P.x, P.z] = freeSpot(st.exit[0], st.exit[1]); P.y = groundAt(P.x, P.z, 0); P.vx = P.vz = 0; P.vy = 0;
   if (typeof rig !== 'undefined' && rig.root) rig.root.position.set(P.x, P.y, P.z);
-  cam.focus.set(P.x, P.y + 1.4, P.z); showBanner(st.n, 'Welcome to Brickell');
+  cam.focus.set(P.x, P.y + 1.4, P.z);
+  for (const e of T.passengers.slice()) if (e.transitRide && e.transitRide.withPlayer) leaveNpcTrain(e);
+  showBanner(st.n, 'Welcome to Brickell');
 }
 function rideStep(dt) {
   const T = TR.ride.T; trainPose(T, Math.min(1, T.cars.length - 1), _trp);
@@ -7723,15 +7950,84 @@ function rideCamera(dt) {
   cam.focus.set(P.x, P.y + 1.4, P.z);
   cam.fov += (66 - cam.fov) * damp(3, dt); if (Math.abs(camera.fov - cam.fov) > 0.01) { camera.fov = cam.fov; camera.updateProjectionMatrix(); }
 }
-addEventListener('keydown', e => {
-  if (e.code !== 'KeyG' || e.repeat || !TR.lines.length) return;
+function useTransit() {
+  if (game.state !== 'playing' || window.CC_OPEN || !TR.lines.length) return;
   if (TR.ride) { leaveTrain(); return; }
-  if (!game.inputOn || P.car) return;
+  if (!game.inputOn || P.car || P.inside || HELI.on) return;
   const k = nearKiosk(); if (!k) return;
-  const T = k.L.trains.find(T => T.state === 'dwell' && T.stopIdx === k.i);
-  if (T) boardTrain(T); else { TR.wait = { L: k.L, st: k.i }; showBanner(k.L.def.name, 'Waiting at ' + k.L.stations[k.i].n); }
+  if (TR.wait) { TR.wait = null; return; }
+  const train = k.L.trains.find(t => t.state === 'dwell' && t.stopIdx === k.i);
+  if (train) boardTrain(train);
+  else TR.wait = { L: k.L, st: k.i };
+}
+addEventListener('keydown', e => {
+  if (e.code !== 'KeyG' || e.repeat) return;
+  if (TR.ride || nearKiosk()) { e.preventDefault(); useTransit(); }
 });
-window.__TR = { TR, updateTransit, rideStep, nearKiosk, boardTrain, leaveTrain, P: () => P };
+function boardNpcTrain(T, e, withPlayer = false) {
+  if (T.state !== 'dwell' || e.transitRide || e.state === 'ko' || e.fight || e.jailed || e.police || e.inHeli || e.inside || e.indoorT > 0) return false;
+  if (T.passengers.length >= T.cars.length * 10) return false;
+  e.transitRide = { T, stops: 1 + Math.floor(Math.random()*3), withPlayer };
+  e.transitWait = null; e.vx = e.vz = e.vy = 0; e.atk = null; e.target = null;
+  e.rig.root.visible = false; if (e.bar) e.bar.g.visible = false;
+  T.passengers.push(e); return true;
+}
+function leaveNpcTrain(e) {
+  const ride = e.transitRide; if (!ride || ride.T.state !== 'dwell') return false;
+  const T = ride.T, station = T.line.stations[T.stopIdx], slot = T.passengers.indexOf(e);
+  if (slot >= 0) T.passengers.splice(slot,1); e.transitRide = null; e.transitWait = null; e.transitCooldown = 35;
+  const [x,z] = freeSpot(station.exit[0] + (slot%3-1)*1.4, station.exit[1] + Math.floor(slot/3)*1.4);
+  e.x=x;e.z=z;e.y=groundAt(x,z,0);e.vx=e.vz=e.vy=0;e.grounded=true;
+  e.wgoal=null;e.pauseT=1;e.home=[x,z];e.homeY=e.y;
+  e.rig.root.position.set(x,e.y,z); e.rig.root.visible=true; return true;
+}
+function arriveNpcTrain(T) {
+  for (const e of T.passengers.slice()) {
+    if (!e.transitRide) continue;
+    if (!e.transitRide.withPlayer && --e.transitRide.stops <= 0) leaveNpcTrain(e);
+  }
+  T.boardClock=0;
+}
+function updateNpcTransit(dt) {
+  for (const L of TR.lines) for (const T of L.trains) {
+    if (T.state === 'dwell' && (T.boardClock -= dt) <= 0) {
+      T.boardClock=0.75; const station=L.stations[T.stopIdx];
+      for (const e of CIVS.concat(enemies)) {
+        if (e.transitRide || e.transitCooldown > 0 || e.follow || e.special || e.fight || e.police || e.y > 3) continue;
+        if (!e.civ && e.role !== 'patrol') continue;
+        if (e.transitWait && (e.transitWait.L !== L || e.transitWait.station !== T.stopIdx)) continue;
+        if (Math.hypot(e.x-station.kiosk[0],e.z-station.kiosk[1]) < 7) boardNpcTrain(T,e);
+      }
+    }
+    for (let i=T.passengers.length-1;i>=0;i--) {
+      const e=T.passengers[i];
+      if (!e.transitRide || (!CIVS.includes(e) && !enemies.includes(e))) { T.passengers.splice(i,1);e.transitRide=null;continue; }
+      trainPose(T,Math.floor(i/10),_trp);e.x=_trp.x;e.z=_trp.z;e.y=L.def.deck+L.def.depth+0.5;
+      e.yaw=_trp.yaw;e.rig.root.visible=false;if(e.bar)e.bar.g.visible=false;
+    }
+  }
+}
+function civilianTransit(e, dt) {
+  if (e.transitRide) return true;
+  e.transitCooldown=Math.max(0,(e.transitCooldown||0)-dt);
+  if (e.panic > 0 || e.state === 'ko' || e.follow) { e.transitWait=null; return false; }
+  if (!e.transitWait && !e.transitCooldown) {
+    e.transitCooldown=10;
+    let best=null,dist=28;
+    for (const L of TR.lines) if(L.kind==='mover') L.stations.forEach((station,i)=>{
+      const d=Math.hypot(e.x-station.exit[0],e.z-station.exit[1]);
+      if(d<dist){dist=d;best={L,station:i};}
+    });
+    if(best){e.transitWait=best;e.transitCooldown=0;}
+  }
+  if (!e.transitWait) return false;
+  const station=e.transitWait.L.stations[e.transitWait.station];
+  const dx=station.exit[0]-e.x,dz=station.exit[1]-e.z,d=Math.hypot(dx,dz);
+  const speed=d<1.3?0:Math.min(e.speed||1.3,d);
+  moveNpc(e,d?dx/d*speed:0,d?dz/d*speed:0,Math.atan2(dx,dz),dt);
+  return true;
+}
+window.__TR = { TR, updateTransit, rideStep, nearKiosk, boardTrain, leaveTrain, boardNpcTrain, leaveNpcTrain, arriveNpcTrain, P: () => P };
 // ==== TRANSIT END ====
 // ==== ARSENAL BEGIN ====
 // ---------- Arsenal: pistol, M4 (holographic sight), Uzi, AK-47, M249 SAW, AA-12. First-person viewmodels with aim-down-sights,
@@ -8004,7 +8300,7 @@ window.CC_GAME = {
   playAs(b, r) {
     const rep = useArtistModel({ scene: b.scene, animations: [] }, { height: 'native', name: r.name });
     if (rep && rep.ok === false) { showBanner('Could not wear that character', (rep.warnings || [])[0] || ''); return; }
-    PLAY_AS = 'cc:' + r.id; showBanner('Now playing as', r.name);
+    PLAY_AS = 'cc:' + r.id; $('#playerName').textContent = r.name; showBanner('Now playing as', r.name);
     const cr = document.querySelector('.hud .credit, .credit'); if (cr && cr.firstChild) cr.firstChild.textContent = 'Character: ' + r.name + ' ';
   },
   async spawn(b, r, quiet) {
@@ -8247,6 +8543,28 @@ setTimeout(() => {                                   // characters you sent out 
   Object.values(m).filter(r => r.street).slice(0, 8).forEach((r, i) => setTimeout(() => CC.loadCatalog().then(() => CC.build(CC.ui.finalRecipe(r), { lite: true })).then(b => CC_GAME.spawn(b, r, true)).catch(() => { }), i * 900));
 }, 4000);
 // ==== CC GLUE END ====
+if (new URLSearchParams(location.search).has('profile')) {
+ const box=document.createElement('pre');box.id='perf-diagnostics';box.style.cssText='position:fixed;bottom:40px;left:10px;z-index:999;background:#000c;color:white;padding:8px;pointer-events:none';document.body.appendChild(box);
+ let prev=performance.now(),frames=[],renderTimes=[],lastDraw={};const rf=renderFrame,ff=frame;renderer.info.autoReset=false;
+ renderFrame=function(t){renderer.info.reset();const a=performance.now();rf(t);renderTimes.push(performance.now()-a);lastDraw={...renderer.info.render}};
+ frame=function(t){frames.push(t-prev);prev=t;ff(t)};
+ setInterval(()=>{const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;box.textContent=JSON.stringify({fps:+(1000/avg(frames)).toFixed(1),frameMs:+avg(frames).toFixed(1),renderMs:+avg(renderTimes).toFixed(1),draw:lastDraw,npcs:enemies.length,civs:CIVS.length});frames=[];renderTimes=[]},2000);
+}
+// The compact menu is the entry point for settings and character creation.
+$('#playMenuBtn').addEventListener('click', () => {
+  if (document.pointerLockElement) document.exitPointerLock();
+  if (game.state === 'playing') togglePause();
+});
+$('#optionsBtn').addEventListener('click', () => { screen('options'); $('#optionsBackBtn').focus(); });
+$('#optionsBackBtn').addEventListener('click', () => { screen('pause'); $('#optionsBtn').focus(); });
+$('#optionsViewBtn').addEventListener('click', () => {
+  setViewMode(!cam.fp); $('#optionsViewBtn').textContent = cam.fp ? 'Camera: first person' : 'Camera: third person';
+});
+$('#optionsGangBtn').addEventListener('click', () => openGangPick());
+$('#creatorMenuBtn').addEventListener('click', () => { togglePause(); CC.ui.toggle(); });
+$('#optionsTuning').appendChild($('#tune'));
+$('#tune').querySelector('summary').textContent = 'Movement & camera';
+$('#tune').open = true;
 window.streetDemo = { explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
 })();
 </script>
