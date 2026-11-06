@@ -18,14 +18,23 @@ function navVisibleBuildings(view,w,h,scale){
  if(!navBuildingIndex||navBuildingIndex.count!==BUILDINGS.length){const cells=new Map();for(const b of BUILDINGS){for(let x=Math.floor((b.cx-b.W/2)/52);x<=Math.floor((b.cx+b.W/2)/52);x++)for(let z=Math.floor((b.cz-b.D/2)/52);z<=Math.floor((b.cz+b.D/2)/52);z++){const key=x+','+z;if(!cells.has(key))cells.set(key,[]);cells.get(key).push(b);}}navBuildingIndex={count:BUILDINGS.length,cells};}
  const result=new Set();for(let x=Math.floor((view.x-w/scale/2)/52);x<=Math.floor((view.x+w/scale/2)/52);x++)for(let z=Math.floor((view.z-h/scale/2)/52);z<=Math.floor((view.z+h/scale/2)/52);z++)for(const b of navBuildingIndex.cells.get(x+','+z)||[])result.add(b);return result;
 }
+function activePortMap(){return window.CC_GAME&&CC_GAME.portMapData?CC_GAME.portMapData():null;}
+function navGeoPath(context,geometry,point){const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;context.beginPath();for(const rings of polygons)for(const ring of rings){ring.forEach((p,i)=>{const xy=point(p[0],p[1]);i?context.lineTo(...xy):context.moveTo(...xy);});context.closePath();}}
 function drawNavigationMap(c,w,h,view,mini=false){
  const scale=Math.min(w/380,h/340)*view.zoom,pr=mini?1:Math.min(devicePixelRatio||1,2),point=(x,z)=>[w/2+(x-view.x)*scale,h/2+(z-view.z)*scale];
- const key=[w,h,pr,view.x.toFixed(2),view.z.toFixed(2),view.zoom.toFixed(3),mapTerritories,BUILDINGS.length].join('|');let cache=navStaticCaches.get(c);
+ const port=activePortMap();
+ const key=[port?'port':'city',w,h,pr,view.x.toFixed(2),view.z.toFixed(2),view.zoom.toFixed(3),mapTerritories,BUILDINGS.length].join('|');let cache=navStaticCaches.get(c);
  if(!cache||cache.key!==key){const canvas=cache?cache.canvas:document.createElement('canvas');if(canvas.width!==Math.ceil(w*pr)||canvas.height!==Math.ceil(h*pr)){canvas.width=Math.ceil(w*pr);canvas.height=Math.ceil(h*pr);}const a=canvas.getContext('2d');a.setTransform(pr,0,0,pr,0,0);a.fillStyle=NAV.land;a.fillRect(0,0,w,h);const bay=point(EAST_X,0)[0];a.fillStyle=NAV.water;a.fillRect(bay,0,w,h);
   if(mapTerritories)for(const g of GANGS){const [x0,x1,z0,z1]=g.zone,[x,y]=point(x0,z0);a.fillStyle=hexCss(g.color)+'1c';a.strokeStyle=hexCss(g.color)+'66';a.lineWidth=1;a.setLineDash([4,4]);a.fillRect(x,y,(x1-x0)*scale,(z1-z0)*scale);a.strokeRect(x,y,(x1-x0)*scale,(z1-z0)*scale);a.setLineDash([]);}
+  if(port){
+    a.fillStyle=NAV.water;a.fillRect(0,0,w,h);navGeoPath(a,port.land,point);a.fillStyle=NAV.land;a.fill('evenodd');a.strokeStyle='#45606b';a.lineWidth=1;a.stroke();
+    navGeoPath(a,port.roadSurface,point);a.fillStyle=NAV.road;a.fill('evenodd');
+    if(scale>.3){a.fillStyle=NAV.building;a.strokeStyle=NAV.outline;a.lineWidth=.7;for(const lot of port.buildingPlacements){const [x,y]=point(...lot.center);if(x<-100||y<-100||x>w+100||y>h+100)continue;navGeoPath(a,lot.footprint,point);a.fill('evenodd');a.stroke();}}
+  }else{
   // Road widths are the game's ROAD constant; connected strokes share round joins.
   a.lineCap='square';a.lineJoin='round';for(const [color,width]of [[NAV.edge,ROAD+2],[NAV.road,ROAD]]){a.strokeStyle=color;a.lineWidth=width*scale;a.beginPath();for(const r of ROAD_LINES){a.moveTo(...point(r,-WORLD));a.lineTo(...point(r,WORLD));a.moveTo(...point(-WORLD,r));a.lineTo(...point(WORLD,r));}a.stroke();}
   if(scale>.45){a.fillStyle=NAV.building;a.strokeStyle=NAV.outline;a.lineWidth=.8;for(const b of navVisibleBuildings(view,w,h,scale)){const [x,y]=point(b.cx-b.W/2,b.cz-b.D/2),ww=b.W*scale,hh=b.D*scale;if(x>w||y>h||x+ww<0||y+hh<0)continue;a.fillRect(x,y,ww,hh);a.strokeRect(x+.5,y+.5,ww-1,hh-1);}}
+  }
   cache={key,canvas};navStaticCaches.set(c,cache);
  }c.clearRect(0,0,w,h);c.drawImage(cache.canvas,0,0,w,h);
  const reserve=navLabelGrid(),points=cityMapPoints().sort((a,b)=>b.priority-a.priority),visible=[];
