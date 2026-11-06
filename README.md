@@ -131,3 +131,21 @@ triangles and about 3.9 MB. Their jetpacks have visible thruster flames, stagger
 takeoffs, rooftop clearance, collision checks, and safe landings back on their
 walking beats. All Characters → Cyborg Unit includes Standing and Jetpack previews.
 Run `node tools/test-police-jetpack.cjs` and the police check in the browser harness.
+
+## The Artist model
+The supplied Artist mesh replaces the player’s appearance and is also visible in
+All Characters. Its optimized mesh has 23,999 triangles and a compatible skeleton
+with two arm chains, allowing the existing movement and combat animations to drive
+it. The original uploaded file is preserved outside the repository.
+
+## Supplied O.F. and Scallywag models
+The O.F. cast now shares the supplied bikini model. Its extra lowered arm and
+leftover fragments were removed and the opening closed; the resulting mesh has
+22,903 triangles and one left/right arm chain. The raised-hand pose is preserved
+in the Character screen, while gameplay uses the existing pool, dance, and combat
+animations. The pirate model now represents Scallywag (24,000 triangles).
+
+All three imports have compatible 25-joint skeletons and original-model previews
+in All Characters. `node tools/test-imported-characters.cjs` checks skin weights,
+arm chains, textures, and triangle budgets. Blender preparation sources live in
+`tools/characters/`; original uploads are never overwritten.

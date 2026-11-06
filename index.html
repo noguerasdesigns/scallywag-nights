@@ -983,8 +983,8 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
   async function rebuild() {
     const my = ++busy; setLoad('Loading…');
     try {
-      const original = ['bully','cyborg'].includes(cur.fromCast) && importedEditId !== cur.fromCast && !castMap()[cur.fromCast] && window.CC_GAME && CC_GAME.previewBully;
-      const b = original ? await (cur.fromCast==='bully'?CC_GAME.previewBully(importedPose):CC_GAME.previewPolice(importedPose)) : await CC.build(finalRecipe(cur));
+      const original = ['bully','cyborg','artist','ofmodel','ofmodel2','ofmodel3','scallywag'].includes(cur.fromCast) && importedEditId !== cur.fromCast && !castMap()[cur.fromCast] && window.CC_GAME && CC_GAME.previewBully;
+      const b = original ? await (cur.fromCast==='bully'?CC_GAME.previewBully(importedPose):cur.fromCast==='cyborg'?CC_GAME.previewPolice(importedPose):cur.fromCast==='artist'?CC_GAME.previewArtist():cur.fromCast==='scallywag'?CC_GAME.previewScallywag():CC_GAME.previewOFModel()) : await CC.build(finalRecipe(cur));
       if (my !== busy) return;
       if (built) { S.remove(built.scene); }
       built = b;if(b.imported){ctrl.dist=importedPose==='sitting'?4.4:5.3;ctrl.ty=1.0;} posePreview(); S.add(b.scene); syncCastBtns();setLoad('');
@@ -1262,8 +1262,8 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     $('#ccRestoreDeletedBtn').hidden=!deleted;
     for(const action of ['save','play','spawn','deck','cast','uncast','del']) { const button=el.querySelector('[data-a="'+action+'"]');if(button)button.disabled=deleted; }
     $('#ccCastNote').hidden = !id; $('#ccCastBtn').hidden = !id || deleted; $('#ccUncastBtn').hidden = deleted || !(id && castMap()[id]);
-    const original=['bully','cyborg'].includes(id)&&importedEditId!==id&&!castMap()[id];
-    $('#ccCastNote').innerHTML=original&&id==='cyborg'?'Police Robot · Street and jetpack patrol<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="flying">Jetpack</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':original?'Bully · God Tier · Scallywag second in command<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="sitting">Sitting</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':'Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.';
+    const original=['bully','cyborg','artist','ofmodel','ofmodel2','ofmodel3','scallywag'].includes(id)&&importedEditId!==id&&!castMap()[id];
+    $('#ccCastNote').innerHTML=original&&id==='scallywag'?'Scallywag · Animated character model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&['ofmodel','ofmodel2','ofmodel3'].includes(id)?'O.F. Model · Two-arm animated model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&id==='artist'?'The Artist · Animated character model<br><button class="ccbtn" data-bully-edit>Edit appearance</button>':original&&id==='cyborg'?'Police Robot · Street and jetpack patrol<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="flying">Jetpack</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':original?'Bully · God Tier · Scallywag second in command<br><button class="ccbtn" data-bully-view="standing">Standing</button> <button class="ccbtn" data-bully-view="sitting">Sitting</button> <button class="ccbtn" data-bully-edit>Edit appearance</button>':'Editing a cast appearance replaces its imported model with this editable body and outfit. Restore Original brings the imported model back. Changes apply to every NPC using this character.';
     $('#ccCastNote').querySelectorAll('[data-bully-view]').forEach(button=>button.onclick=()=>{importedPose=button.dataset.bullyView;rebuild();});
     const edit=$('#ccCastNote').querySelector('[data-bully-edit]');if(edit)edit.onclick=()=>{importedEditId=id;rebuild();syncCastBtns();};
     if (id) $('#ccCastBtn').textContent = 'Update ' + (presets[id] ? presets[id].name : 'cast member');
@@ -2881,7 +2881,7 @@ function updatePerson(rig) {
 const CHARACTER_ASSETS = {
   // The Artist: a professionally modelled, rigged GLB (see the README / asset brief). Artifact hosts do not serve
   // .glb, so a base64 copy ('.glb.txt') is accepted as well as a real '.glb' URL.
-  artist: { src: 'models/the-artist.glb.txt', height: 1.78 }
+  artist: { src: 'models/the-artist.glb?v=artist-v4', height: 1.78 }
 };
 const GLB_ROLES = ['hips', 'spine0', 'spine1', 'spine2', 'neck', 'head', 'shoulderL', 'upperArmL', 'foreArmL', 'handL', 'shoulderR', 'upperArmR', 'foreArmR', 'handR', 'upLegL', 'legL', 'footL', 'toeL', 'upLegR', 'legR', 'footR', 'toeR'];
 const GLB_SRC = { hips: 'Hips', spine0: 'LowerBack', spine1: 'Spine', spine2: 'Spine1', neck: 'Neck1', head: 'Head', shoulderL: 'LeftShoulder', upperArmL: 'LeftArm', foreArmL: 'LeftForeArm', handL: 'LeftHand',
@@ -3222,7 +3222,7 @@ function loadGLBCharacter(source, name) {                    // source: URL ('.g
    current body.
    ============================================================ */
 const CHAR_DB = JSON.parse(document.getElementById('char-db').textContent);
-const CHAR_SRC = id => 'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-standing-v2':id==='cyborg'?'?v=police-robot-v1':'');
+const CHAR_SRC = id => id==='artist'?CHARACTER_ASSETS.artist.src:['ofmodel','ofmodel2','ofmodel3'].includes(id)?'models/chars/ofmodel.glb?v=two-arms-v2':'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-standing-v2':id==='cyborg'?'?v=police-robot-v1':id==='scallywag'?'?v=scallywag-v2':'');
 const DELETED_CAST_STORE='scally_deleted_cast_v1';
 const DELETED_CAST=new Set((()=>{try{const value=JSON.parse(localStorage.getItem(DELETED_CAST_STORE)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}})());
 const DELETED_ACTORS=new Map(),DELETED_RIGS=new Map();
@@ -8736,6 +8736,18 @@ window.CC_GAME = {
   }
 };
 // Preview the authored models without building a replacement creator recipe.
+CC_GAME.previewScallywag=async function(){
+  const asset=await loadGLBCharacter(CHAR_SRC('scallywag'),'scallywag');
+  return {scene:THREE.SkeletonUtils.clone(asset.scene),imported:true};
+};
+CC_GAME.previewOFModel=async function(){
+  const asset=await loadGLBCharacter(CHAR_SRC('ofmodel'),'ofmodel');
+  return {scene:THREE.SkeletonUtils.clone(asset.scene),imported:true};
+};
+CC_GAME.previewArtist=async function(){
+  const asset=await loadGLBCharacter(CHARACTER_ASSETS.artist.src,'artist');
+  const model=THREE.SkeletonUtils.clone(asset.scene);return {scene:model,imported:true};
+};
 CC_GAME.previewPolice=async function(pose='standing'){
   const asset=await loadGLBCharacter(CHAR_SRC('cyborg'),'cyborg'),root=new THREE.Group(),model=asset.scene.clone(true),holder=new THREE.Group();holder.add(model);
   const previewRig={root,mats:[]};const report=attachStaticPolice(previewRig,{scene:model},holder,{warnings:[]});
@@ -8861,6 +8873,7 @@ function mhPoseFor(e) {
 }
 const _mhAx = new THREE.Vector3(1, 0, 0), _mhAy = new THREE.Vector3(0, 1, 0);
 function applyMHPose(rig, S, t) {
+  if(['ofmodel','ofmodel2','ofmodel3','scallywag'].includes(rig.char))return;
   if (!window.CC || !CC.poses || !rig.glb || S === P || S.pose || S.swimming || S.tanning) return;
   const name = mhPoseFor(S); if (!name || !CC.poses[name]) return;
   const spd = Math.hypot(S.vx || 0, S.vz || 0); S.mhSpd = (S.mhSpd == null ? spd : S.mhSpd * 0.85 + spd * 0.15);
