@@ -991,7 +991,9 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     const my = ++busy; setLoad('Loading…');
     try {
       const original = !!cur.fromCast && importedEditId !== cur.fromCast && !castMap()[cur.fromCast] && window.CC_GAME && CC_GAME.previewBully;
-      const b = cur.preserveImported ? await CC_GAME.buildImportedBody(cur.fromCast,cur) : original ? await (cur.fromCast==='bully'?CC_GAME.previewBully(importedPose):cur.fromCast==='cyborg'?CC_GAME.previewPolice(importedPose):cur.fromCast==='artist'?CC_GAME.previewArtist():cur.fromCast==='scallywag'?CC_GAME.previewScallywag():cur.fromCast==='bigbro'?CC_GAME.previewBigBro():['ofmodel','ofmodel2','ofmodel3'].includes(cur.fromCast)?CC_GAME.previewOFModel():CC_GAME.buildImportedBody(cur.fromCast,cur)) : await CC.build(finalRecipe(cur));
+      const importedId=window.CC_GAME&&CC_GAME.importedModelFor?CC_GAME.importedModelFor(cur,cur.fromCast):null;
+      if(importedId){cur.importedModelId=importedId;cur.preserveImported=true;}
+      const b = importedId ? await CC_GAME.buildImportedBody(importedId,cur) : cur.preserveImported ? await CC_GAME.buildImportedBody(cur.importedModelId||cur.fromCast,cur) : original ? await (cur.fromCast==='bully'?CC_GAME.previewBully(importedPose):cur.fromCast==='cyborg'?CC_GAME.previewPolice(importedPose):cur.fromCast==='artist'?CC_GAME.previewArtist():cur.fromCast==='scallywag'?CC_GAME.previewScallywag():cur.fromCast==='bigbro'?CC_GAME.previewBigBro():['ofmodel','ofmodel2','ofmodel3'].includes(cur.fromCast)?CC_GAME.previewOFModel():CC_GAME.buildImportedBody(cur.fromCast,cur)) : await CC.build(finalRecipe(cur));
       if (my !== busy) { releasePreview(b); return; }
       if (built) { S.remove(built.scene); releasePreview(built); }
       built = b;if(b.imported){ctrl.dist=importedPose==='sitting'?4.4:5.3;ctrl.ty=1.0;} posePreview(); S.add(b.scene); syncCastBtns();setLoad('');
@@ -1298,7 +1300,9 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
     if(built&&built.imported)cur.preserveImported=true;
     const id = cur.fromCast; const r = JSON.parse(JSON.stringify(cur)); r.id = id;
     msg('Updating ' + cur.name + '…');
-    const b = r.preserveImported ? await CC_GAME.buildImportedBody(id,r) : CC.liteBase ? null : await CC.build(finalRecipe(r));
+    const source=CC_GAME.importedModelFor?CC_GAME.importedModelFor(r,id):null;
+    if(source){r.preserveImported=true;r.importedModelId=source;}
+    const b = r.preserveImported ? await CC_GAME.buildImportedBody(r.importedModelId||id,r) : CC.liteBase ? null : await CC.build(finalRecipe(r));
     await CC_GAME.applyCast(id, b, r);
     const m = castMap(); m[id] = r;
     try { localStorage.setItem(CAST_STORE, JSON.stringify(m)); } catch (e) { return msg('Applied for this session, but browser storage could not save it.'); }
@@ -3556,7 +3560,7 @@ function stepPlayer(dt) {
   const busy = !!P.atk || P.blocking;
   const sprinting = has && !busy && (keys.ShiftLeft || keys.ShiftRight || touchSprint);
   if (sprinting) gait = CFG.sprintSpeed; else if (keys.KeyC) gait = CFG.walkSpeed;
-  const target = gait * inp.mag * (P.atk ? 0.3 : P.blocking ? 0.45 : 1) * P.speedMul * (P.aiming && P.armed ? 0.6 : 1);   // fighting slows you down
+  const target = gait * (gait>CFG.walkSpeed+.05?cyborgRunMultiplier(P):1) * inp.mag * (P.atk ? 0.3 : P.blocking ? 0.45 : 1) * P.speedMul * (P.aiming && P.armed ? 0.6 : 1);   // fighting slows you down
 
   // 2) acceleration: velocity eases toward the wanted velocity, never snaps
   const spd0 = Math.hypot(P.vx, P.vz);
@@ -4667,6 +4671,7 @@ function makeTurfLabel(g) {
 }
 
 function stepGangster(e, dt) {
+  if(stepMechFear(e,dt))return;
   if(e.state==='ko')return;
   if(e.noGroup&&!e.police&&!e.special)return stepCivilian(e,dt);
   if(e.police&&e.char==='cyborg'&&stepPoliceJetpack(e,dt))return;
@@ -4704,6 +4709,7 @@ function stepGangster(e, dt) {
     if (hd > 0.5 && e.stun <= 0) { wx = hx / hd * Math.min(1.3, hd * 2); wz = hz / hd * Math.min(1.3, hd * 2); if (hd > 1) { face = Math.atan2(hx, hz); turn = 7; } }
     if (playing && (dp < 4.5 || e.glare > 0)) face = Math.atan2(dxp, dzp);            // "They're watching us."
   }
+  if(e.char==='cyborg'){wx*=2;wz*=2;}
   [wx, wz] = kerbPush(e, wx, wz); [wx, wz] = detour(e, wx, wz, dt);
   e.yaw += angDiff(face, e.yaw) * damp(turn, dt);
   const k = damp(e.stun > 0 ? 3 : 6, dt), pvx = e.vx, pvz = e.vz;
@@ -4875,6 +4881,7 @@ const chest = (t, out) => out.set(t.x, t.y + 1.25 * (t.scale || 1), t.z);
 const MELEE = { knife: { pose: 'jab', dur: 0.72, hit: 0.36, dmg: 22, reach: 1.45, arc: 0.8, knock: 2.5 }, baton: { pose: 'hook', dur: 0.8, hit: 0.42, dmg: 16, reach: 1.7, arc: 0.9, knock: 4 },
   jab: { pose: 'jab', dur: 0.62, hit: 0.32, dmg: 8, reach: 1.35, arc: 0.8, knock: 2.5 }, cross: { pose: 'cross', dur: 0.7, hit: 0.36, dmg: 10, reach: 1.4, arc: 0.8, knock: 3 }, kick: { pose: 'kick', dur: 0.9, hit: 0.5, dmg: 13, reach: 1.7, arc: 0.7, knock: 5 } };
 function damageChar(t, dmg, fx, fz, kind, from) {
+  if(t&&t.indestructible||from&&from.policeMech&&isScallywagMechAlly(t))return;
   if(isGodTier(t)||isSkydeckProtected(t))return;
   if (t === P) { if(isSkydeckProtected(from)&&isSkydeckRival(P)){playerHit((P.hp+1)/.55,fx,fz,'gun');return;} if (from && from.fight && from.fight.playerHunt && from.gi !== P.gi) playerHit(dmg * (from.mean || 1) * (from.stats ? from.stats.str : 1), fx, fz, kind); return; }
   if (!t || t.state === 'ko') return;
@@ -4998,7 +5005,7 @@ function pickTarget(e, W) {
   for (const t of W.fighters) { if (!isHostile(e, t)) continue; let d = Math.hypot(t.x - e.x, t.z - e.z); if (t === e.lastHit) d *= 0.6; if (rivalStat(e, t)) d *= 0.7; if (d < bd) { bd = d; best = t; } }
   return best;
 }
-function steerTo(e, tx, tz, speed) {                // roads first: if a building is in the way, go round the corner of the block
+function steerTo(e, tx, tz, speed) {speed*=cyborgRunMultiplier(e);                // roads first: if a building is in the way, go round the corner of the block
   e.pathT = (e.pathT || 0) - 1;
   if (e.pathT <= 0 || !e.wpt) {
     e.pathT = 30;
@@ -5186,12 +5193,13 @@ function startWar(nearPlayer, forced) {
     if (!e.gang || e.police || e.fight || e.state === 'ko' || e.indoorT > 0 || e.goDoor || e.special || e.jailed || e.inHeli || e.riotIdle || e.riot || e.follow) continue;
     if (e.gi === a || e.gi === b) { e.fight = W; e.target = null; W.fighters.push(e); }
   }
-  WARS.push(W);
+  WARS.push(W);requestPoliceWarResponse(W);
   let bd = 1e9; for (const d of DRONES) if (!d.war) { const dd = d.g.position.distanceTo(W.pos); if (dd < bd) { bd = dd; W.drone = d; } }
   if (W.drone) W.drone.war = W;
   showBanner('Gang war', GANGS[a].name + ' vs ' + GANGS[b].name);
 }
 function callCops(W) {
+  requestPoliceWarResponse(W);if(!NPCS_ENABLED)return;
   W.copsIn = true; W.copsAt = W.t;
   for (const f of W.fighters) if (f.state === 'ko' && !f.police && !UNKILLABLE.has(f.char) && Math.random() < 0.5) f.toJail = true;
   for (const c of COPS) if (!c.fight && c.state !== 'ko') { c.fight = W; c.target = null; W.fighters.push(c); }
@@ -5979,7 +5987,7 @@ function riotPolice(R) {
   });
   let bd = 1e9; for (const dr of DRONES) if (!dr.war) { const dd = dr.g.position.distanceTo(W.pos); if (dd < bd) { bd = dd; W.drone = dr; } }
   if (W.drone) W.drone.war = W;
-  WARS.push(W); R.war = W;
+  WARS.push(W);requestPoliceWarResponse(W); R.war = W;
   if (Math.hypot(R.front.x - P.x, R.front.z - P.z) < 140) showBanner('Police swarm', 'Riot squad, cruisers and drones converging');
 }
 function stepRioter(e, dt) {
@@ -6131,8 +6139,8 @@ for (const id of ['proph', 'bully', 'alvin', 'ofmodel2', 'ofmodel3']) if (!CHAR_
 Object.assign(CHAR_DB.bully,{real:'God Tier · Second in command',tier:'God Tier',rank:'Second in command',location:'Skydeck'});
 UNKILLABLE.add('bully'); UNKILLABLE.add('proph');
 const EAST_X = 171.4;                                            // the waterfront lot east of the last road
-function xBound(e, x, z) { if(e===P&&PORT_GEOGRAPHY.active)return clamp(x,PORT_GEOGRAPHY.data.bounds[0]-50,PORT_GEOGRAPHY.data.bounds[2]+50);return e === P ? clamp(x, -WORLD, Math.abs(z) < 60 ? EAST_X : WORLD) : e.wide ? clamp(x, -WORLD, 420) : clamp(x, -WORLD, WORLD); }
-function zBound(e, z) { if(e===P&&PORT_GEOGRAPHY.active)return clamp(z,PORT_GEOGRAPHY.data.bounds[1]-50,PORT_GEOGRAPHY.data.bounds[3]+50);return e.wide ? clamp(z, -175, 300) : clamp(z, -WORLD, WORLD); }
+function xBound(e, x, z) { if((e===P||activePoliceWarActor(e))&&PORT_GEOGRAPHY.active)return clamp(x,PORT_GEOGRAPHY.data.bounds[0]-50,PORT_GEOGRAPHY.data.bounds[2]+50);return e === P ? clamp(x, -WORLD, Math.abs(z) < 60 ? EAST_X : WORLD) : e.wide ? clamp(x, -WORLD, 420) : clamp(x, -WORLD, WORLD); }
+function zBound(e, z) { if((e===P||activePoliceWarActor(e))&&PORT_GEOGRAPHY.active)return clamp(z,PORT_GEOGRAPHY.data.bounds[1]-50,PORT_GEOGRAPHY.data.bounds[3]+50);return e.wide ? clamp(z, -175, 300) : clamp(z, -WORLD, WORLD); }
 function moveNpc(e, wx, wz, face, dt, turn = 8) {
   if (e.transitRide) return;                // shared integrator for the custom walkers below
   [wx, wz] = detour(e, wx, wz, dt);
@@ -6594,18 +6602,18 @@ function updateMechs(dt, now) {
   for (let i = MECHS.length - 1; i >= 0; i--) {
     const M = MECHS[i], p = M.parts; M.t += dt;
     if (M.state === 'drop') {                                   // falls out of the sky on thrusters, lands with a quake
-      M.y = Math.max(0, M.y - dt * 32); if (Math.random() < 0.6) burst(M.x, M.y + 1, M.z, 0, 0, 0x3a7bff, 2); if (Math.random() < 0.6) puff(new V3(M.x, M.y + 2, M.z), true);
-      if (M.y <= 0) { M.state = 'fight'; explode(new V3(M.x, 0.2, M.z), 1.2, null); cam.shake = Math.max(cam.shake, 0.4); addDecal(new V3(M.x, 0.02, M.z), new V3(0, 1, 0), 4); }
+      const landing=groundAt(M.x,M.z,M.y+.5);M.y = Math.max(landing, M.y - dt * 32); if (Math.random() < 0.6) burst(M.x, M.y + 1, M.z, 0, 0, 0x3a7bff, 2); if (Math.random() < 0.6) puff(new V3(M.x, M.y + 2, M.z), true);
+      if (M.y <= landing+.01) { M.state = 'fight'; explode(new V3(M.x, 0.2, M.z), 1.2, M); cam.shake = Math.max(cam.shake, 0.4); addDecal(new V3(M.x, 0.02, M.z), new V3(0, 1, 0), 4); }
     } else if (M.state === 'fight') {
-      const W = M.war, targets = W && !W.over ? W.fighters.filter(f => !f.police && f.state !== 'ko' && !(f.indoorT > 0)) : [];
-      for (const e of enemies) if (e.gang && !e.police && e.gi <= 4 && e.state !== 'ko' && !(e.indoorT > 0) && !targets.includes(e) && Math.hypot(e.x - M.x, e.z - M.z) < 55) targets.push(e);   // any gang member in range
+      const W = M.war, targets = W && !W.over ? W.fighters.filter(f => !f.police && !isScallywagMechAlly(f) && f.state !== 'ko' && !(f.indoorT > 0)) : [];
+      for (const e of enemies) if (e.gang && !e.police && !isScallywagMechAlly(e) && e.gi <= 4 && e.state !== 'ko' && !(e.indoorT > 0) && !targets.includes(e) && Math.hypot(e.x - M.x, e.z - M.z) < 55) targets.push(e);   // any gang member in range
       let T = null, bd = 70; for (const f of targets) { const d = Math.hypot(f.x - M.x, f.z - M.z); if (d < bd) { bd = d; T = f; } }
       const goal = T || (W ? W.pos : null);
-      let moving = false;
+      let moving = false;const flight=updateMechFlight(M,goal,goal?Math.hypot(goal.x-M.x,goal.z-M.z):0,dt);
       if (goal) {
         const gx = goal.x - M.x, gz = goal.z - M.z, d = Math.hypot(gx, gz), want = Math.atan2(gx, gz);
         M.yaw += angDiff(want, M.yaw) * damp(1.6, dt);
-        if (d > 22) { const sp = 4.4; M.x += Math.sin(M.yaw) * sp * dt; M.z += Math.cos(M.yaw) * sp * dt; moving = true; }
+        if (d > 22 && flight.advance) { const sp = flight.speed; M.x += Math.sin(M.yaw) * sp * dt; M.z += Math.cos(M.yaw) * sp * dt; moving = true; }
         // crush anything in the way
         for (const c of CARS) if (!c.exploded && c.pos && Math.hypot(c.pos.x - M.x, c.pos.z - M.z) < 5.5) damageCar(c, new V3(c.pos.x, 0.8, c.pos.z), 0.35, false);
       }
@@ -6613,7 +6621,7 @@ function updateMechs(dt, now) {
       if (T && M.fireT <= 0 && bd < 65) {                       // alternating arm cannons, every hit explodes
         M.fireT = 0.9 + Math.random() * 0.5; M.armK ^= 1; const arm = M.armK ? p.armL : p.armR; arm.updateMatrixWorld(true);
         const mz = arm.localToWorld(new V3(0, -2.1, 2.3)), end = new V3(T.x + (Math.random() - 0.5) * 3, 0.3, T.z + (Math.random() - 0.5) * 3);
-        tracer(mz, end, 0x5fa8ff); tracer(mz.clone().add(new V3(0.5, 0, 0)), end, 0x5fa8ff); explode(end, 1.45, null); burst(mz.x, mz.y, mz.z, Math.sin(M.yaw), Math.cos(M.yaw), 0x9fd0ff, 5);
+        tracer(mz, end, 0x5fa8ff); tracer(mz.clone().add(new V3(0.5, 0, 0)), end, 0x5fa8ff); explode(end, 1.45, M); burst(mz.x, mz.y, mz.z, Math.sin(M.yaw), Math.cos(M.yaw), 0x9fd0ff, 5);
         arm.rotation.x = -0.25;
       }
       for (const arm of [p.armL, p.armR]) arm.rotation.x *= Math.exp(-6 * dt);
@@ -6796,7 +6804,7 @@ const mapCanvas=cityMap.querySelector('canvas'),mapContext=mapCanvas.getContext(
 let mapView={x:25,z:-10,zoom:1},mapTarget={...mapView},mapPreviousState=null,mapDrag=null,mapMoved=0,mapAnimation=0,mapDirty=true;
 const navStaticCaches=new WeakMap();
 function mapSecret(d){return ['lobby','skydeck','tower'].includes(d.kind)||/(scallywag|skydeck)/i.test(d.word||'');}
-function cityMapPoints(){return [{name:'Your location',x:P.x,z:P.z,type:'player',color:'#70e1d1',priority:100},{name:'Calle Ocho Hospital',x:HOSPITAL.x,z:HOSPITAL.z,type:'hospital',color:'#8cf2c6',priority:90},...DOORS.filter(d=>!mapSecret(d)&&d.kind!=='hospital').map(d=>({name:d.word||d.kind||'Business',x:d.x,z:d.z,type:'business',color:'#afc8d7',priority:40})),...(EXTRA?[{name:'City jail',x:(EXTRA.jail[0]+EXTRA.jail[1])/2,z:(EXTRA.jail[2]+EXTRA.jail[3])/2,type:'business',color:'#96acdb',priority:60}]:[]),...DAMAGED.map(b=>({name:'Damaged business',x:b.door.x,z:b.door.z,type:'mission',color:'#d89d70',priority:65})),...RIOT.fires.map(f=>({name:'Fire',x:f.g.position.x,z:f.g.position.z,type:'mission',color:'#f1a96d',priority:75})),...CARS.filter(c=>VEHICLES_ENABLED&&c.pos&&!c.exploded).map(c=>({name:c.police?'Police vehicle':'Vehicle',x:c.pos.x,z:c.pos.z,type:'vehicle',color:'#8398ab',priority:10})),...WARS.filter(w=>!w.over).map(w=>({name:w.riot?'Active disturbance':'Active conflict',x:w.pos.x,z:w.pos.z,type:'mission',color:'#f1a96d',priority:80}))];}
+function cityMapPoints(){return [{name:'Your location',x:P.x,z:P.z,type:'player',color:'#70e1d1',priority:100},{name:'Calle Ocho Hospital',x:HOSPITAL.x,z:HOSPITAL.z,type:'hospital',color:'#8cf2c6',priority:90},...(activePortMap()?.headquarters?.facilities||[]),...DOORS.filter(d=>!mapSecret(d)&&d.kind!=='hospital').map(d=>({name:d.word||d.kind||'Business',x:d.x,z:d.z,type:'business',color:'#afc8d7',priority:40})),...(EXTRA?[{name:'City jail',x:(EXTRA.jail[0]+EXTRA.jail[1])/2,z:(EXTRA.jail[2]+EXTRA.jail[3])/2,type:'business',color:'#96acdb',priority:60}]:[]),...DAMAGED.map(b=>({name:'Damaged business',x:b.door.x,z:b.door.z,type:'mission',color:'#d89d70',priority:65})),...RIOT.fires.map(f=>({name:'Fire',x:f.g.position.x,z:f.g.position.z,type:'mission',color:'#f1a96d',priority:75})),...CARS.filter(c=>VEHICLES_ENABLED&&c.pos&&!c.exploded).map(c=>({name:c.police?'Police vehicle':'Vehicle',x:c.pos.x,z:c.pos.z,type:'vehicle',color:'#8398ab',priority:10})),...WARS.filter(w=>!w.over).map(w=>({name:w.riot?'Active disturbance':'Active conflict',x:w.pos.x,z:w.pos.z,type:'mission',color:'#f1a96d',priority:80}))];}
 // Screen-space spatial grid. Every label and icon reserves its rectangle.
 function navLabelGrid(){const cells=new Map(),size=48;return box=>{const keys=[];for(let x=Math.floor(box.x/size);x<=Math.floor((box.x+box.w)/size);x++)for(let y=Math.floor(box.y/size);y<=Math.floor((box.y+box.h)/size);y++){const key=x+','+y;keys.push(key);for(const b of cells.get(key)||[])if(box.x<b.x+b.w&&box.x+box.w>b.x&&box.y<b.y+b.h&&box.y+box.h>b.y)return false;}for(const key of keys){if(!cells.has(key))cells.set(key,[]);cells.get(key).push(box);}return true;};}
 function navIcon(c,type,x,y,color,heading=0){c.save();c.translate(x,y);c.strokeStyle=color;c.fillStyle='#0b151f';c.lineWidth=1.5;c.beginPath();if(type==='player'){c.rotate(-heading+Math.PI);c.moveTo(0,-8);c.lineTo(5,6);c.lineTo(0,3);c.lineTo(-5,6);c.closePath();c.fillStyle=color;}else if(type==='hospital'){c.roundRect(-7,-7,14,14,3);}else if(type==='vehicle'){c.rect(-4,-6,8,12);}else{c.moveTo(0,-6);c.lineTo(6,0);c.lineTo(0,6);c.lineTo(-6,0);c.closePath();}c.fill();c.stroke();if(type==='hospital'){c.beginPath();c.moveTo(-4,0);c.lineTo(4,0);c.moveTo(0,-4);c.lineTo(0,4);c.stroke();}if(type==='mission'){c.fillStyle=color;c.fillRect(-1,-3,2,4);c.fillRect(-1,3,2,1);}c.restore();}
@@ -7028,6 +7036,7 @@ function threatNear(e) {
   return null;
 }
 function stepCivilian(e, dt) {
+  if(stepMechFear(e,dt))return;
   if(e.state==='ko')return;
   if(stepSkydeckDefender(e,dt))return;
   if (civilianTransit(e,dt)) return;
@@ -7062,9 +7071,11 @@ function updateCivilians(dt, now) {
 let PLAY_AS = 'artist';
 async function playAs(id) {
   if(isDeletedCharacter(id))throw new Error('Restore this character before playing as them.');
-  const g=CHAR_MODELS[id]||await loadGLBCharacter(CHAR_SRC(id),id);
+  const importedId=window.CC_GAME&&CC_GAME.importedModelFor?CC_GAME.importedModelFor(CC_GAME._castRecipes&&CC_GAME._castRecipes[id]||{},id):null;
+  let g=CHAR_MODELS[id];if(importedId&&(!g||g.scene.userData.importedBaseId!==importedId)){const built=await CC_GAME.buildImportedBody(importedId,CC_GAME._castRecipes&&CC_GAME._castRecipes[id]||{});g={scene:built.scene,animations:[]};}
+  if(!g)g=await loadGLBCharacter(CHAR_SRC(id),id);
   const sc=THREE.SkeletonUtils.clone(g.scene);
-  const report=useArtistModel({scene:sc,animations:[]},{height:'native',name:id});
+  const report=useArtistModel({scene:sc,animations:[]},{height:'native',name:importedId||id});
   if(report&&report.ok===false)throw new Error((report.warnings||[]).join(' ')||'Model could not be equipped');
   CHAR_MODELS[id]=g;PLAY_AS=id;rig.root.visible=true;
   const nm=CHAR_DB[id]?.name||id;$('#playerName').textContent=nm;
@@ -7136,7 +7147,7 @@ function envLabel() { const h = Math.floor(ENV.hour), m = Math.floor((ENV.hour %
 
 // ---------- tick ----------
 function updateStreetLife(dt, now) {
-  if(!NPCS_ENABLED){restoreSkydeckResidents();updatePoolPoses();updateEnv(dt,now);drawStatusMap(now);return;}
+  if(!NPCS_ENABLED){updatePoliceWarResponses(dt,now);restoreSkydeckResidents();updatePoolPoses();updateEnv(dt,now);drawStatusMap(now);return;}
   updateWars(dt); updateWarHud(); updateWarFx(dt); updateDrones(dt, now); updateTraffic(dt, now); updateDriveBys(dt); updateRiots(dt, now); updateCashPops(dt); updateLeaders(dt); updateCrowns(); updateScally(dt, now); updateWanted(dt); drawStatusMap(now); updatePoolPoses(); updateDanceFloor(now); updateCivilians(dt, now); updateEnv(dt, now); updateSignalLenses(now, dt); updateSmoke(dt);
   for (const e of enemies) if (e.fight && e.bar && e.rig.root.visible) {
     const show = e.state !== 'ko' && e.hp < e.maxHp && Math.hypot(e.x - P.x, e.z - P.z) < 28;
@@ -7906,7 +7917,7 @@ function menuCamera(t) {                           // slow orbit around the plaz
 function hideDisabledPopulation(){
   if(!NPCS_ENABLED){
     const actors=enemies.concat(CIVS,COPS,BOSSES.flatMap(b=>b.crew),Object.values(INTERIORS).flatMap(room=>[room.keeper,...room.extras||[]]));
-    for(const e of actors)if(e){if(e.rig&&!e.skydeckResident)e.rig.root.visible=false;if(e.bar)e.bar.g.visible=false;}
+    for(const e of actors)if(e){if(e.rig&&!e.skydeckResident&&!activePoliceWarActor(e))e.rig.root.visible=false;if(e.bar)e.bar.g.visible=false;}
   }
   if(!VEHICLES_ENABLED){for(const c of CARS)if(c.root)c.root.visible=false;for(const a of CYBER.avs)if(a.o)a.o.visible=false;for(const d of DRONES)if(d.g)d.g.visible=false;for(const ship of WARSHIPS)if(ship.g)ship.g.visible=false;if(HELI.g)HELI.g.visible=false;for(const line of TR.lines)for(const train of line.trains)for(const car of train.cars)car.visible=false;if(TR.prompt)TR.prompt.hidden=true;}
 }
@@ -7932,13 +7943,13 @@ function frame(nowMs) {
   if (freeze > 0) freeze -= dt;
   if (!P.car && !HELI.on && !P.jailT && !TR.ride) { combatPlayer(sdt); updateWeapon(sdt); }
   const s = P.jailT ? jailedPlayer(sdt) : TR.ride ? rideStep(sdt) : HELI.on ? flyHeli(sdt) : P.car ? driveCar(sdt) : P.flying ? flyPlayer(sdt) : stepPlayer(sdt);
-  for (const e of enemies.slice())if(NPCS_ENABLED||e.skydeckResident)(e.gang ? stepGangster : stepEnemy)(e,sdt);
+  for (const e of enemies.slice())if(NPCS_ENABLED||e.skydeckResident||activePoliceWarActor(e))(e.gang ? stepGangster : stepEnemy)(e,sdt);
   updateStreetLife(sdt, now);
   separate();
   updateGame(dt);
   updateDoors(dt, now);
   animateRig(rig, P, sdt, now); flyPose(sdt); updatePlayerModes(dt);
-  for (const e of enemies) { if(!NPCS_ENABLED&&!e.skydeckResident)continue; if (e.gang) { gangVisual(e, sdt, now, P); continue; } animateRig(e.rig, e, sdt, now); updateBar(e); }
+  for (const e of enemies) { if(!NPCS_ENABLED&&!e.skydeckResident&&!activePoliceWarActor(e))continue; if (e.gang) { gangVisual(e, sdt, now, P); continue; } animateRig(e.rig, e, sdt, now); updateBar(e); }
   updatePickups(now, dt);
   updateSparks(sdt);
   updateCity(now, dt); updateTransit(dt); updatePickupsArsenal(dt, now); updateNinjas(dt); updateBolts(dt);
@@ -8762,7 +8773,8 @@ function stepSkydeckDefender(e,dt){
 function characterGang(actor){return Number.isInteger(actor.gi)&&actor.gi>=0&&GANGS[actor.gi]&&!actor.police?GANGS[actor.gi]:null;}
 function respawnCharacter(actor){
   if(actor.deletedCast||isDeletedCharacter(actor.char))return;
-  const gang=characterGang(actor),hub=gang&&gang.spots&&gang.spots[0];
+  const gang=characterGang(actor),hub=PORT_POLICE_HQ.ready&&policePortMember(actor)?PORT_POLICE_HQ.respawn:gang&&gang.spots&&gang.spots[0];
+  if(actor===P&&PORT_POLICE_HQ.ready&&policePortMember(actor))PORT_GEOGRAPHY.active=true;
   const [x,z]=hub?freeSpot(hub[0],hub[1]):freeSpot(HOSPITAL.x,HOSPITAL.z);
   if(actor.fight&&actor.fight.fighters)actor.fight.fighters=actor.fight.fighters.filter(e=>e!==actor);
   const fi=FOLLOW.indexOf(actor);if(fi>=0)FOLLOW.splice(fi,1);
@@ -8898,12 +8910,20 @@ CC_GAME.buildImportedBody=async function(id,recipe){
   scene.userData.importedBodyHeight=bodyHeight;
   scene.userData.importedBaseId=id;return {scene,imported:true,preservesImportedModel:true,recipe};
 };
+// Resolve imported identity independently of old creator flags or preview timing.
+const IMPORTED_CHARACTER_IDS=new Set(['artist','bully','cyborg','bigbro','scallywag','ofmodel','ofmodel2','ofmodel3','spy','fi','proph','bob']);
+CC_GAME.importedModelFor=function(recipe={},id){
+ if(IMPORTED_CHARACTER_IDS.has(id))return id;
+ if(IMPORTED_CHARACTER_IDS.has(recipe.importedModelId))return recipe.importedModelId;
+ const name=String(recipe.name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ return ['doozy','kk','lilmachinegun'].includes(name)?'bigbro':null;
+};
 // These saved characters share Big Bro's source mesh and keep independent recipes.
 const sharedBigBroNames=new Set(['doozy','kk','lilmachinegun']);
 const creatorBuildOriginal=CC.build;
 CC.build=async function(recipe,options){
   const name=String(recipe&&recipe.name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-  const source=recipe&&recipe.importedModelId||(sharedBigBroNames.has(name)?'bigbro':null);
+  const source=CC_GAME.importedModelFor(recipe,recipe&&recipe.fromCast);
   if(source)return CC_GAME.buildImportedBody(source,recipe);
   return creatorBuildOriginal.call(CC,recipe,options);
 };
@@ -8967,7 +8987,7 @@ CC_GAME.equipCharacterWeapon=function(actor,kind){
   const holder=new THREE.Group();holder.position.set(-.04,0,0);hand.add(holder);rig.loadoutObj=holder;
   withProps(()=>{if(holder.parent&&PROP_TPL[kind])holder.add(PROP_TPL[kind].clone(true));});
 };
-CC_GAME.playCast = async id => {await playAs(id);const recipe=CC_GAME._castRecipes&&CC_GAME._castRecipes[id];if(recipe){CC_GAME.equipCharacterWeapon(P,recipe.weapon);CC_GAME.applyCharacterClass(P,recipe.classId);}};
+CC_GAME.playCast = async id => {const saved=CC_GAME._castRecipes&&CC_GAME._castRecipes[id]||{};const source=CC_GAME.importedModelFor(saved,id);if(source){const built=await CC_GAME.buildImportedBody(source,saved);CHAR_MODELS[id]={scene:built.scene,animations:[]};}await playAs(id);const recipe=CC_GAME._castRecipes&&CC_GAME._castRecipes[id];if(recipe){CC_GAME.equipCharacterWeapon(P,recipe.weapon);CC_GAME.applyCharacterClass(P,recipe.classId);}};
 CC_GAME.isCastDeleted = isDeletedCharacter;
 CC_GAME.deleteCast = function(id){
   if(!CHAR_DB[id])throw new Error('Unknown character');
@@ -8992,7 +9012,7 @@ CC_GAME.refreshCast = function (id) {
   for (const npcRig of CAST_RIGS) if (npcRig.char === id && npcRig.root.parent) dressNpc(npcRig);
   if (CC_GAME._castRecipes && CC_GAME._castRecipes[id]) { const recipe=CC_GAME._castRecipes[id];for(const actor of enemies.concat(CIVS))if(actor.rig&&actor.rig.char===id){if(recipe.weapon){actor._castOriginalWeapons=actor._castOriginalWeapons||{};if(!(id in actor._castOriginalWeapons))actor._castOriginalWeapons[id]=actor.weapon||'fists';}CC_GAME.equipCharacterWeapon(actor,recipe.weapon);CC_GAME.applyCharacterClass(actor,recipe.classId);} }
   if (PLAY_AS === id) {
-    if (CHAR_MODELS[id]) useArtistModel({scene:THREE.SkeletonUtils.clone(CHAR_MODELS[id].scene),animations:[]},{height:'native',name:id});
+    if (CHAR_MODELS[id]) useArtistModel({scene:THREE.SkeletonUtils.clone(CHAR_MODELS[id].scene),animations:[]},{height:'native',name:CHAR_MODELS[id].scene.userData.importedBaseId||id});
     else playAs(id);
     $('#playerName').textContent=CHAR_DB[id].name;
     if(CC_GAME._castRecipes&&CC_GAME._castRecipes[id]){CC_GAME.equipCharacterWeapon(P,CC_GAME._castRecipes[id].weapon);CC_GAME.applyCharacterClass(P,CC_GAME._castRecipes[id].classId);}
@@ -9000,7 +9020,9 @@ CC_GAME.refreshCast = function (id) {
 };
 CC_GAME.applyCast = async function (id, b, r) {
   if (!CHAR_DB[id]) throw new Error('Unknown character');
-  if(r&&r.preserveImported&&(!b||!b.preservesImportedModel))b=await CC_GAME.buildImportedBody(id,r);
+  const importedId=CC_GAME.importedModelFor(r,id);
+  if(importedId){r.preserveImported=true;r.importedModelId=importedId;b=await CC_GAME.buildImportedBody(importedId,r);}
+  else if(r&&r.preserveImported&&(!b||!b.preservesImportedModel))b=await CC_GAME.buildImportedBody(r.importedModelId||id,r);
   else if (CC.liteBase && r) b = await CC.build(CC.ui.finalRecipe(r), { lite: false });
   if (!b || !b.scene) throw new Error('Character model did not build');
   if (!CC_GAME._orig) CC_GAME._orig = {};
@@ -9041,7 +9063,7 @@ try{if(localStorage.getItem('scally_weston_model_version')!=='1'){
 }}catch(error){console.warn('Weston appearance migration',error);}
 setTimeout(() => {                                   // cast members restyled in the creator keep their new look
   let m = {}; try { m = JSON.parse(localStorage.getItem('scally_cc_cast_v1') || '{}') || {}; } catch (e) { }
-  Object.entries(m).forEach(([id, r], i) => setTimeout(() => CC.loadCatalog().then(() => r.preserveImported?CC_GAME.buildImportedBody(id,r):CC.build(CC.ui.finalRecipe(r))).then(b => CC_GAME.applyCast(id, b, r)).catch(() => { }), 1500 + i * 700));
+  Object.entries(m).forEach(([id, r], i) => setTimeout(() => CC.loadCatalog().then(() => CC_GAME.importedModelFor(r,id)?CC_GAME.buildImportedBody(CC_GAME.importedModelFor(r,id),r):r.preserveImported?CC_GAME.buildImportedBody(r.importedModelId||id,r):CC.build(CC.ui.finalRecipe(r))).then(b => CC_GAME.applyCast(id, b, r)).catch(() => { }), 1500 + i * 700));
 }, 5000);
 // ---------- MakeHuman poses in the street: idle people strike real poses instead of the generic idle ----------
 const MH_STAND = ['callharvey3d_standingnatural', 'callharvey3d_standingatease', 'callharvey3d_standingdefault', 'standing01', 'standing02', 'standing03', 'standing04', 'standing05', 'standing06', 'sohh_standing1', 'sohh_standing2', 'anrico_standing10', 'anrico_standing11', 'callharvey3d_curious', 'callharvey3d_standingmodest'];
@@ -9437,12 +9459,30 @@ async function buildPortMiamiImpl(){
   group.name='PortLot_'+lot.id;group.position.set(lot.center[0],0,lot.center[1]);group.rotation.y=lot.yaw;root.add(group);
   indexPortFloors(group,PORT_GEOGRAPHY.floorGrid);
  }
- scene.add(root);PORT_GEOGRAPHY.root=root;PORT_GEOGRAPHY.data=data;PORT_GEOGRAPHY.review=review;return PORT_GEOGRAPHY;
+ scene.add(root);PORT_GEOGRAPHY.root=root;PORT_GEOGRAPHY.data=data;PORT_GEOGRAPHY.review=review;installPortPoliceHQ(PORT_GEOGRAPHY);return PORT_GEOGRAPHY;
 }
 async function previewPortMiami(){const port=await buildPortMiami();port.active=true;const [x,z]=port.data.spawn;P.x=x;P.z=z;P.y=groundAt(x,z,1);P.vx=P.vz=P.vy=0;P.inside=null;P.car=null;P.flying=false;P.grounded=true;rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);camera.position.set(P.x+8,P.y+6,P.z+10);showBanner('PortMiami · geographic preview','OSM road alignments · existing architecture · elevations pending review');return port;}
 CC_GAME.portMapData=()=>PORT_GEOGRAPHY.active?PORT_GEOGRAPHY.data:null;
 CC_GAME.previewPortMiami=previewPortMiami;
 if(new URLSearchParams(location.search).get('area')==='port')document.getElementById('playBtn').addEventListener('click',()=>previewPortMiami().catch(error=>showBanner('Port preview',error.message)));
+
+// PortMiami is the operational home of police, allied agencies and their units.
+const PORT_POLICE_HQ={name:'PortMiami Police Command',ready:false,allies:['cyborg','dea','fbi','ice','bondsman'],units:['Patrol','Tactical response','Cyborg units','Drones','Mechs','Warships'],facilities:[],respawn:null};
+function policePortMember(actor){return !!actor&&(actor.police||PORT_POLICE_HQ.allies.includes(actor.char)||(actor===P&&PORT_POLICE_HQ.allies.includes(PLAY_AS)));}
+function assignPortPoliceUnits(){if(!PORT_POLICE_HQ.ready)return;for(const actor of enemies.concat(COPS,RIOT.swat))if(policePortMember(actor)){actor.homeBase='portmiami-police';actor.baseRespawn=PORT_POLICE_HQ.respawn.slice();}for(const group of [DRONES,MECHS,WARSHIPS,CARS.filter(c=>c.police)])for(const unit of group){unit.homeBase='portmiami-police';unit.baseLocation=PORT_POLICE_HQ.respawn.slice();}}
+function installPortPoliceHQ(port){
+ if(PORT_POLICE_HQ.ready)return;
+ const placed=new Set(port.root.children.filter(o=>o.name.startsWith('PortLot_')).map(o=>o.name.slice(8))),lots=port.data.buildingPlacements.filter(l=>placed.has(l.id)).sort((a,b)=>Math.hypot(a.center[0]-port.data.spawn[0],a.center[1]-port.data.spawn[1])-Math.hypot(b.center[0]-port.data.spawn[0],b.center[1]-port.data.spawn[1]));
+ if(!lots.length)throw Error('No existing port building is available for Police HQ');
+ const names=['PortMiami Police Command','Allied Agency Headquarters','Mech Factory','Police Drone & Air Unit Staging'];
+ PORT_POLICE_HQ.facilities=names.slice(0,lots.length).map((name,i)=>({name,x:lots[i].center[0],z:lots[i].center[1],lot:lots[i].id,type:'police',color:'#75b9ff',priority:85}));
+ PORT_POLICE_HQ.respawn=port.data.spawn.slice();PORT_POLICE_HQ.ready=true;port.data.headquarters=PORT_POLICE_HQ;assignPortPoliceUnits();
+ for(const facility of PORT_POLICE_HQ.facilities){const building=port.root.getObjectByName('PortLot_'+facility.lot);if(building)building.userData.facility={name:facility.name,faction:'Cyber Police',allies:PORT_POLICE_HQ.allies.slice()};}
+}
+CC_GAME.policeHeadquarters=()=>PORT_POLICE_HQ;
+const spawnPoliceBeforePortHQ=spawnPolice;spawnPolice=function(){const result=spawnPoliceBeforePortHQ();assignPortPoliceUnits();return result;};
+
+setInterval(assignPortPoliceUnits,1000);
 
 // Inventory uses existing owned weapons and loadout data; opening it never grants items.
 const inventoryButton=document.createElement('button');inventoryButton.id='inventoryShortcut';inventoryButton.textContent='Inventory [I]';inventoryButton.setAttribute('aria-label','Open inventory');document.body.appendChild(inventoryButton);
@@ -9459,6 +9499,67 @@ inventoryButton.onclick=openInventory;inventoryDialog.querySelector('[data-inven
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;if(e.code==='KeyI'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();toggleInventory();return;}if(inventoryDialog.open){if(e.code==='Escape'){e.preventDefault();inventoryDialog.close();}e.stopImmediatePropagation();}},{capture:true});
 function updateInventoryAmmo(){const show=P.armed&&GUNS[P.gunId]&&game.state==='playing'&&!window.CC_OPEN;inventoryAmmo.hidden=!show;if(!show)return;const text=GUNS[P.gunId].n+'|'+P.mag+'|'+P.reserve+'|'+(P.reloadT>0);if(inventoryAmmo.dataset.value===text)return;inventoryAmmo.dataset.value=text;inventoryAmmo.replaceChildren();const title=document.createElement('small');title.textContent=GUNS[P.gunId].n+(P.reloadT>0?' · RELOADING':'');inventoryAmmo.append(title,document.createTextNode(P.mag+' / '+P.reserve));}
 setInterval(updateInventoryAmmo,100);
+
+function cyborgRunMultiplier(actor){if(actor===P)return PLAY_AS==='cyborg'||rig.staticCharacter?.holder.children[0]?.userData.importedBaseId==='cyborg'?2:1;return actor&&actor.char==='cyborg'?2:1;}
+function updateMechFlight(mech,goal,distance,dt){const floor=groundAt(mech.x,mech.z,mech.y+.5);let altitude=floor+14;const gx=goal?mech.x+(goal.x-mech.x)*Math.min(1,35/Math.max(1,distance)):mech.x,gz=goal?mech.z+(goal.z-mech.z)*Math.min(1,35/Math.max(1,distance)):mech.z;for(const b of solids)if(b.x1>=Math.min(mech.x,gx)-5&&b.x0<=Math.max(mech.x,gx)+5&&b.z1>=Math.min(mech.z,gz)-5&&b.z0<=Math.max(mech.z,gz)+5)altitude=Math.max(altitude,b.h+4);const fly=!!goal&&(distance>45||altitude>floor+14.1&&distance>25);const target=fly?altitude:floor;mech.y+=(target-mech.y)*damp(2.8,dt);if(!fly&&Math.abs(mech.y-floor)<.08)mech.y=floor;mech.flying=fly||mech.y>floor+.3;mech.flightState=fly?(mech.y<altitude-.5?'takeoff':'cruise'):mech.flying?'landing':'ground';return {speed:mech.flying?14:4.4,advance:!fly||mech.y>=altitude-.5};}
+function mechLineOfSight(actor,mech){const start=[actor.x,(actor.y||0)+1.5,actor.z],end=[mech.x,mech.y+10,mech.z],delta=end.map((v,i)=>v-start[i]);for(const b of solids){if(b.h<Math.min(start[1],end[1])||b.x1<Math.min(start[0],end[0])||b.x0>Math.max(start[0],end[0])||b.z1<Math.min(start[2],end[2])||b.z0>Math.max(start[2],end[2]))continue;let low=.02,high=.97;const min=[b.x0,b.y0||0,b.z0],max=[b.x1,b.h,b.z1];for(let i=0;i<3&&low<=high;i++){if(Math.abs(delta[i])<1e-8){if(start[i]<min[i]||start[i]>max[i]){low=1;high=0;}}else{const a=(min[i]-start[i])/delta[i],c=(max[i]-start[i])/delta[i];low=Math.max(low,Math.min(a,c));high=Math.min(high,Math.max(a,c));}}if(low<=high)return false;}return true;}
+function stepMechFear(actor,dt){
+ if(actor===P||actor.police||actor.deletedCast||actor.state==='ko'||actor.jailed||actor.indoorT>0)return false;
+ actor.mechSightT=(actor.mechSightT||0)-dt;
+ if(actor.mechSightT<=0){actor.mechSightT=.35+(actor.lodSlot||0)*.04;let nearest=null,distance=85;for(const mech of MECHS){if(mech.state==='leave')continue;const d=Math.hypot(actor.x-mech.x,actor.z-mech.z,(actor.y||0)+1.5-mech.y-10);if(d<distance&&mechLineOfSight(actor,mech)){nearest=mech;distance=d;}}if(nearest)actor.mechFear={source:nearest,t:3.5};}
+ const fear=actor.mechFear;if(!fear)return false;fear.t-=dt;if(fear.t<=0){actor.mechFear=null;return false;}
+ actor.atk=null;actor.target=null;actor.fight=null;actor.npcAim=false;actor.aimAmt=0;actor.panic=Math.max(actor.panic||0,fear.t);actor.glare=0;
+ let dx=actor.x-fear.source.x,dz=actor.z-fear.source.z;if(Math.hypot(dx,dz)<.1){dx=Math.cos(actor.yaw||0);dz=Math.sin(actor.yaw||0);}const d=Math.hypot(dx,dz),speed=CFG.jogSpeed*1.5*cyborgRunMultiplier(actor);
+ moveNpc(actor,dx/d*speed,dz/d*speed,Math.atan2(dx,dz),dt,10);return true;
+}
+CC_GAME.cyborgRunMultiplier=cyborgRunMultiplier;CC_GAME.updateMechFlight=updateMechFlight;CC_GAME.stepMechFear=stepMechFear;
+
+// Wars receive one tracked response: two cyborg units and one indestructible Mech.
+let policeMechAssetPromise=null;
+function loadPoliceMechAsset(){if(!policeMechAssetPromise)policeMechAssetPromise=loadGLBCharacter('models/units/police-mech.glb?v=police-mech-v1','cyborg').catch(error=>{policeMechAssetPromise=null;throw error;});return policeMechAssetPromise;}
+function isScallywagMechAlly(actor){return !!actor&&(actor.gi===SCALLY||actor.char==='scallywag'||actor.char==='bully'||actor===P&&['scallywag','bully'].includes(PLAY_AS));}
+function activePoliceWarActor(actor){return !!(actor&&(actor.mechFear&&actor.mechFear.t>0||actor.fight&&!actor.fight.over&&actor.fight.policeResponse));}
+const originalMakePoliceMech=makeMech;
+makeMech=function(x,z){const mech=originalMakePoliceMech(x,z);if(!mech)return mech;mech.canFly=true;mech.policeMech=true;mech.indestructible=true;mech.hp=mech.maxHp=Infinity;mech.homeBase='portmiami-police';loadPoliceMechAsset().then(asset=>{if(!mech.root.parent)return;const model=asset.scene.clone(true);model.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(model),height=box.max.y-box.min.y;if(!Number.isFinite(height)||height<=0)throw Error('Mech model has no height');const holder=new THREE.Group(),scale=10/height;holder.scale.setScalar(scale);holder.position.set(-(box.min.x+box.max.x)*.5*scale,-box.min.y*scale,-(box.min.z+box.max.z)*.5*scale);holder.add(model);mech.root.traverse(o=>{if(o.isMesh)o.visible=false;});mech.root.add(holder);mech.importedVisual=holder;mech.modelSource='models/units/police-mech.glb';}).catch(error=>console.warn('Police Mech model',error));return mech;};
+function requestPoliceWarResponse(war){
+ if(!war||war.over||war.policeResponse)return;
+ const response=war.policeResponse={state:'loading',units:[],mechDeployed:false};war.spotted=true;war.copsIn=true;war.copsAt=war.t||0;
+ response.ready=Promise.all([loadGLBCharacter(CHAR_SRC('cyborg'),'cyborg'),loadPoliceMechAsset(),MECH_TPL?Promise.resolve(MECH_TPL):loadGLBCharacter('models/cyber/extra.glb.txt','mech-controller')]).then(([cyborg,model,controller])=>{
+  if(war.over){response.state='cancelled';return;}MECH_TPL=MECH_TPL||controller;CHAR_MODELS.cyborg=cyborg;
+  for(let i=0;i<2;i++){const angle=i*Math.PI,[x,z]=freeSpot(war.pos.x+Math.cos(angle)*18,war.pos.z+Math.sin(angle)*18),beat={...POLICE_BEATS[0],route:[[x,z]],spots:[[x,z]]};gangCast='cyborg';const actor=makeGangster(beat,5,x,z,Math.atan2(war.pos.x-x,war.pos.z-z),'patrol','idle');Object.assign(actor,{police:true,policeResponseWar:war,homeBase:'portmiami-police',wide:true,jetpackT:0,fight:war,target:null});applyStats(actor,'cyborg');armNpc(actor,'stunner');COPS.push(actor);dressNpc(actor.rig);war.fighters.push(actor);response.units.push(actor);}
+  response.state='deployed';deployMech(war);response.mechDeployed=!!war.mech;assignPortPoliceUnits();
+ }).catch(error=>{response.state='failed';response.error=error.message;console.warn('Police war response',error);});
+ return response;
+}
+function updatePoliceWarResponses(dt,now){
+ for(const war of WARS){if(!war.over&&!war.policeResponse)requestPoliceWarResponse(war);const response=war.policeResponse;if(!war.over&&response&&response.state==='deployed'&&!response.mechDeployed){deployMech(war);response.mechDeployed=!!war.mech;}}
+ if(WARS.some(w=>!w.over))updateWars(dt);if(MECHS.length)updateMechs(dt,now);
+}
+CC_GAME.policeMechAlly=isScallywagMechAlly;
+CC_GAME.policeWarResponse=requestPoliceWarResponse;
+
+// Two-way area transfer until the continuous mainland road migration is validated.
+const AREA_TRAVEL={brickell:null,port:null,busy:false};
+const areaTravelButton=document.createElement('button');areaTravelButton.id='areaTravelButton';areaTravelButton.textContent='Travel to PortMiami';document.body.appendChild(areaTravelButton);
+const travelStyle=document.createElement('style');travelStyle.textContent='#areaTravelButton{position:fixed;left:20px;top:154px;z-index:5;padding:8px 11px;border:1px solid #506878;border-radius:4px;background:#101d29e8;color:#dceef5;cursor:pointer}body.in-menu #areaTravelButton{display:none}#areaTravelButton:disabled{opacity:.6;cursor:wait}';document.head.appendChild(travelStyle);
+function areaTravelSnapshot(){return {x:P.x,y:P.y,z:P.z,yaw:P.yaw};}
+async function travelBetweenCityAndPort(){
+ if(AREA_TRAVEL.busy||game.state!=='playing'||window.CC_OPEN||cityMap.open||inventoryDialog.open)return;
+ if(P.inside){showBanner('City travel','Step outside the building first');return;}
+ AREA_TRAVEL.busy=true;areaTravelButton.disabled=true;
+ try{
+  const leavingPort=PORT_GEOGRAPHY.active;
+  if(P.car)exitCar();if(HELI.on){showBanner('City travel','Land and leave the helicopter first');return;}
+  if(!leavingPort){AREA_TRAVEL.brickell=areaTravelSnapshot();areaTravelButton.textContent='Connecting to PortMiami…';await buildPortMiami();PORT_GEOGRAPHY.active=true;}
+  else{AREA_TRAVEL.port=P.grounded&&!P.flying?areaTravelSnapshot():null;PORT_GEOGRAPHY.active=false;}
+  const saved=leavingPort?AREA_TRAVEL.brickell:AREA_TRAVEL.port;
+  const fallback=leavingPort?{x:0,z:0,y:0,yaw:0}:{x:PORT_GEOGRAPHY.data.spawn[0],z:PORT_GEOGRAPHY.data.spawn[1],y:.04,yaw:0};
+  const target=saved||fallback;Object.assign(P,{x:target.x,z:target.z,y:groundAt(target.x,target.z,Math.max(1,target.y||0)),yaw:target.yaw||0,vx:0,vz:0,vy:0,ax:0,az:0,flying:false,grounded:true,atk:null,aiming:false});rig.root.visible=true;rig.root.position.set(P.x,P.y,P.z);rig.root.rotation.x=0;cam.focus.set(P.x,P.y+1.4,P.z);camera.position.set(P.x+8,P.y+6,P.z+10);WEAPON.mouseFire=false;WEAPON.mouseAim=false;
+  const destination=leavingPort?'Brickell':'PortMiami';history.replaceState(null,'',leavingPort?location.pathname:location.pathname+'?area=port');showBanner(destination,'City transfer complete · use Travel to return');
+ }catch(error){showBanner('City travel unavailable',error.message);}finally{AREA_TRAVEL.busy=false;areaTravelButton.disabled=false;updateAreaTravelButton();}
+}
+function updateAreaTravelButton(){if(AREA_TRAVEL.busy)return;areaTravelButton.textContent=PORT_GEOGRAPHY.active?'Travel to Brickell':'Travel to PortMiami';}
+areaTravelButton.onclick=travelBetweenCityAndPort;CC_GAME.travelBetweenCityAndPort=travelBetweenCityAndPort;setInterval(updateAreaTravelButton,250);
 
 window.streetDemo = { stepPoliceJetpack, HOSPITAL, actorOnSkydeck, isSkydeckProtected, isSkydeckRival, updateSkydeckDefense, stepSkydeckDefender, respawnCharacter, updateCharacterRespawns, updateBullyTour, updateBullyEntourage, damageChar, npcFire, explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; updateCharacterRespawns(dt);updateSkydeckDefense(); for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
 })();

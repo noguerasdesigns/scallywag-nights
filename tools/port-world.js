@@ -17,7 +17,7 @@ async function buildPortMiamiImpl(){
   group.name='PortLot_'+lot.id;group.position.set(lot.center[0],0,lot.center[1]);group.rotation.y=lot.yaw;root.add(group);
   indexPortFloors(group,PORT_GEOGRAPHY.floorGrid);
  }
- scene.add(root);PORT_GEOGRAPHY.root=root;PORT_GEOGRAPHY.data=data;PORT_GEOGRAPHY.review=review;return PORT_GEOGRAPHY;
+ scene.add(root);PORT_GEOGRAPHY.root=root;PORT_GEOGRAPHY.data=data;PORT_GEOGRAPHY.review=review;installPortPoliceHQ(PORT_GEOGRAPHY);return PORT_GEOGRAPHY;
 }
 async function previewPortMiami(){const port=await buildPortMiami();port.active=true;const [x,z]=port.data.spawn;P.x=x;P.z=z;P.y=groundAt(x,z,1);P.vx=P.vz=P.vy=0;P.inside=null;P.car=null;P.flying=false;P.grounded=true;rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);camera.position.set(P.x+8,P.y+6,P.z+10);showBanner('PortMiami · geographic preview','OSM road alignments · existing architecture · elevations pending review');return port;}
 CC_GAME.portMapData=()=>PORT_GEOGRAPHY.active?PORT_GEOGRAPHY.data:null;

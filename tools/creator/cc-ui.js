@@ -204,7 +204,9 @@
     const my = ++busy; setLoad('Loading…');
     try {
       const original = !!cur.fromCast && importedEditId !== cur.fromCast && !castMap()[cur.fromCast] && window.CC_GAME && CC_GAME.previewBully;
-      const b = cur.preserveImported ? await CC_GAME.buildImportedBody(cur.fromCast,cur) : original ? await (cur.fromCast==='bully'?CC_GAME.previewBully(importedPose):cur.fromCast==='cyborg'?CC_GAME.previewPolice(importedPose):cur.fromCast==='artist'?CC_GAME.previewArtist():cur.fromCast==='scallywag'?CC_GAME.previewScallywag():cur.fromCast==='bigbro'?CC_GAME.previewBigBro():['ofmodel','ofmodel2','ofmodel3'].includes(cur.fromCast)?CC_GAME.previewOFModel():CC_GAME.buildImportedBody(cur.fromCast,cur)) : await CC.build(finalRecipe(cur));
+      const importedId=window.CC_GAME&&CC_GAME.importedModelFor?CC_GAME.importedModelFor(cur,cur.fromCast):null;
+      if(importedId){cur.importedModelId=importedId;cur.preserveImported=true;}
+      const b = importedId ? await CC_GAME.buildImportedBody(importedId,cur) : cur.preserveImported ? await CC_GAME.buildImportedBody(cur.importedModelId||cur.fromCast,cur) : original ? await (cur.fromCast==='bully'?CC_GAME.previewBully(importedPose):cur.fromCast==='cyborg'?CC_GAME.previewPolice(importedPose):cur.fromCast==='artist'?CC_GAME.previewArtist():cur.fromCast==='scallywag'?CC_GAME.previewScallywag():cur.fromCast==='bigbro'?CC_GAME.previewBigBro():['ofmodel','ofmodel2','ofmodel3'].includes(cur.fromCast)?CC_GAME.previewOFModel():CC_GAME.buildImportedBody(cur.fromCast,cur)) : await CC.build(finalRecipe(cur));
       if (my !== busy) { releasePreview(b); return; }
       if (built) { S.remove(built.scene); releasePreview(built); }
       built = b;if(b.imported){ctrl.dist=importedPose==='sitting'?4.4:5.3;ctrl.ty=1.0;} posePreview(); S.add(b.scene); syncCastBtns();setLoad('');
@@ -511,7 +513,9 @@
     if(built&&built.imported)cur.preserveImported=true;
     const id = cur.fromCast; const r = JSON.parse(JSON.stringify(cur)); r.id = id;
     msg('Updating ' + cur.name + '…');
-    const b = r.preserveImported ? await CC_GAME.buildImportedBody(id,r) : CC.liteBase ? null : await CC.build(finalRecipe(r));
+    const source=CC_GAME.importedModelFor?CC_GAME.importedModelFor(r,id):null;
+    if(source){r.preserveImported=true;r.importedModelId=source;}
+    const b = r.preserveImported ? await CC_GAME.buildImportedBody(r.importedModelId||id,r) : CC.liteBase ? null : await CC.build(finalRecipe(r));
     await CC_GAME.applyCast(id, b, r);
     const m = castMap(); m[id] = r;
     try { localStorage.setItem(CAST_STORE, JSON.stringify(m)); } catch (e) { return msg('Applied for this session, but browser storage could not save it.'); }
