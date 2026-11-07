@@ -12,6 +12,8 @@ for f in sorted((G/'chunks').glob('*.json')):
   if len(b['pts'])>=3:features[b['id']]=b
 occupied=[];tree=None;pending=[];chunks=collections.defaultdict(list);report=[]
 for id,b in sorted(features.items()):
+ if id==tower.get('lot'):
+  report.append({'id':id,'status':'private-landmark'});continue
  poly=Polygon(b['pts'],b.get('holes',[])).buffer(0)
  if not poly.intersects(land):continue
  if existing.intersects(poly) and existing.intersection(poly).area>=poly.area*.35:

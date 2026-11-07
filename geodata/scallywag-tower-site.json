@@ -1,0 +1,20 @@
+{
+  "source": "scallywag-towers",
+  "lot": "w995059087",
+  "x": 3125.897186856834,
+  "z": -545.0591490580954,
+  "yaw": 0,
+  "scale": 1,
+  "secret": true,
+  "referenceName": "Aston Martin Residences",
+  "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+  "referenceURL": "https://www.astonmartinresidences.com/location",
+  "osmId": "w995059087",
+  "siteOffsetMetres": [
+    0,
+    4
+  ],
+  "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry.",
+  "longitude": -80.18836304672564,
+  "latitude": 25.7706336607752
+}

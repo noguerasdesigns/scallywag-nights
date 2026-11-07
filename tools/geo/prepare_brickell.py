@@ -85,6 +85,10 @@ def candidate(source,entry):
   result=(score,{'source':source['id'],'n':source['n'],'name':source['name'],'lot':entry['data']['id'],'x':cx,'z':cz,'yaw':yaw,'width':source['width'],'depth':source['depth'],'clearanceWidth':width,'clearanceDepth':depth,'scale':1,'streetFacing':round(facing,4),'nearestRoad':[road.x,road.y],'footprint':mapping(foot)},foot)
   if best is None or score<best[0]:best=result
  return best
+site_file=GD/'scallywag-tower-site.json'
+fixed_tower=json.loads(site_file.read_text()) if site_file.exists() else None
+if fixed_tower:
+ used.add(fixed_tower['lot']);occupy(box(fixed_tower['x']-25,fixed_tower['z']-40,fixed_tower['x']+65,fixed_tower['z']+60))
 for source in sorted(inv['buildings'],key=lambda b:b['width']*b['depth'],reverse=True):
  options=[v for id,entry in lots.items() if id not in used and mainland.covers(entry['polygon'].centroid) for v in [candidate(source,entry)] if v]
  if not options:review.append({'source':source['id'],'reason':'No compatible OSM building lot without scale or street overlap. Original asset retained in rollback layout.'});continue
@@ -107,6 +111,8 @@ else:
  if not tower_options:raise RuntimeError('No compatible waterfront block for unscaled Scallywag Towers')
  _,tower_lot,tower_point=min(tower_options,key=lambda v:v[0]);review.append({'source':'scallywag-towers','reason':'Compatible lot is inland; waterfront fit needs review.'})
 tower={'source':'scallywag-towers','lot':tower_lot,'x':tower_point.x,'z':tower_point.y,'yaw':0,'scale':1,'coastDistance':tower_point.distance(coast),'secret':True}
+if fixed_tower:
+ tower={**fixed_tower,'coastDistance':Point(fixed_tower['x'],fixed_tower['z']).distance(coast)};tower_point=Point(tower['x'],tower['z'])
 occupy(box(tower_point.x-25,tower_point.y-40,tower_point.x+65,tower_point.y+60))
 # Reuse ordinary existing architecture for compatible additional real lots. Unique landmarks are never copied.
 skyline=json.loads((OUT/'skyline-assets.json').read_text())['assets'];background=[]

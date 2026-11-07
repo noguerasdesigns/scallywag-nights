@@ -20,7 +20,7 @@ assert all(q['n']!=1 and 'HOSPITAL' not in inv[q['n']]['name'] for q in d.get('i
 measured={int(m['source'].split(':')[1]):m['sourceGeometryBounds'] for m in json.loads((G/'migration/cyberpunk-city-inventory.json').read_text())['measuredOriginalModelGeometry']}
 for q in all_models:
  bounds=measured[q['n']] if isinstance(q['n'],int) else inv[q['n']]['modelBounds'];lo=bounds['min'];hi=bounds['max'];assert min(lo[0]+q['clearanceWidth']/2,lo[2]+q['clearanceDepth']/2,q['clearanceWidth']/2-hi[0],q['clearanceDepth']/2-hi[2])>=-.02,'Actual model exceeds fit bounds'
-assert len(d['lotStatus'])==len({q['id'] for q in d['lotStatus']});assert sum(q['status']!='placeholder' for q in d['lotStatus'])==len(all_models)
+assert len(d['lotStatus'])==len({q['id'] for q in d['lotStatus']});assert sum(q['status'] in {'original-building','existing-asset-instance'} for q in d['lotStatus'])==len(all_models)
 names={r.get('name') for r in d['roads']}
 for name in ['Brickell Avenue','South Miami Avenue','Southwest 8th Street','Southwest 7th Street','Southeast 8th Street','Southeast 12th Street','Brickell Key Drive']:assert name in names,'Missing '+name
 bridges=[r for r in d['roads'] if r.get('bridge') and 'Brickell Key' in (r.get('name') or '')];assert bridges,'Missing Brickell Key bridge'

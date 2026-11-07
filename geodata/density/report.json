@@ -4,8 +4,9 @@
   "junctions": 801,
   "statuses": {
     "generated": 4445,
-    "reserved-or-covered": 242,
-    "existing-architecture": 134
+    "reserved-or-covered": 241,
+    "existing-architecture": 134,
+    "private-landmark": 1
   },
   "lots": [
     {
@@ -23901,8 +23902,7 @@
     },
     {
       "id": "w995059087",
-      "status": "reserved-or-covered",
-      "reason": "Existing architecture, road, water, street prop or reserved helipad clearance."
+      "status": "private-landmark"
     },
     {
       "id": "w995059089",
