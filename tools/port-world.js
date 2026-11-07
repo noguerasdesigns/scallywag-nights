@@ -12,7 +12,7 @@ async function buildPortMiamiImpl(){
  function surface(geo,material,y){const polys=geo.type==='Polygon'?[geo.coordinates]:geo.coordinates;for(const rings of polys){const shape=new THREE.Shape(rings[0].map(p=>new THREE.Vector2(p[0],-p[1])));for(const ring of rings.slice(1))shape.holes.push(new THREE.Path(ring.map(p=>new THREE.Vector2(p[0],-p[1]))));const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),material);mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;root.add(mesh);}}
  surface(data.land,landMat,.02);surface(data.roadSurface,roadMat,.04);
  const review=[...data.review];
- for(const lot of data.buildingPlacements){const choices=BUILDINGS.filter(b=>b.objs&&b.W<lot.width*.92&&b.D<lot.depth*.92).sort((a,b)=>b.W*b.D-a.W*a.D);const b=choices.length?choices[parseInt(lot.id.slice(1),10)%Math.min(4,choices.length)]:null;if(!b){review.push({id:lot.id,issue:'No existing unscaled building asset fits this footprint; left unplaced.'});continue;}
+ for(const lot of data.buildingPlacements){if(geographicWorldActive()&&BRICKELL_GEOGRAPHY.data.generatedPortLots?.includes(lot.id))continue;const choices=BUILDINGS.filter(b=>b.objs&&b.W<lot.width*.92&&b.D<lot.depth*.92).sort((a,b)=>b.W*b.D-a.W*a.D);const b=choices.length?choices[parseInt(lot.id.slice(1),10)%Math.min(4,choices.length)]:null;if(!b){review.push({id:lot.id,issue:'No existing unscaled building asset fits this footprint; left unplaced.'});continue;}
   let group;try{group=await cloneOriginalArchitecture(b);}catch(error){review.push({id:lot.id,issue:error.message});continue;}
   group.name='PortLot_'+lot.id;group.position.set(lot.center[0],0,lot.center[1]);group.rotation.y=lot.yaw;root.add(group);
   indexPortFloors(group,PORT_GEOGRAPHY.floorGrid);

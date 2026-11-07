@@ -4,12 +4,19 @@ from shapely.geometry import Polygon,LineString,Point,box,shape,mapping
 from shapely.ops import unary_union,substring
 from shapely.strtree import STRtree
 R=pathlib.Path(__file__).resolve().parents[2];G=R/'geodata';out=G/'density';out.mkdir(exist_ok=True)
-r=json.loads((G/'brickell/runtime.json').read_text());land=shape(r['land']);roads=shape(r['roadSurface']);existing=unary_union([shape(b['footprint']) for b in r['buildingPlacements'] if not b.get('generated')]);tower=r['tower'];reserved=[box(tower['x']-25,tower['z']-40,tower['x']+65,tower['z']+60)];reserved += [box(p['x']-11,p['z']-11,p['x']+11,p['z']+11) for p in json.loads((G/'scallywag-helipads.json').read_text())['stops']]
+r=json.loads((G/'brickell/runtime.json').read_text());port=json.loads((G/'portmiami/runtime.json').read_text());port_source=json.loads((G/'portmiami/layout.json').read_text());port_ids={q['id'] for q in port['buildingPlacements']};land=shape(r['land']);roads=shape(r['roadSurface']);existing=unary_union([shape(b['footprint']) for b in r['buildingPlacements'] if not b.get('generated') and b['id'] not in port_ids]);tower=r['tower'];reserved=[box(tower['x']-25,tower['z']-40,tower['x']+65,tower['z']+60)];reserved += [box(p['x']-11,p['z']-11,p['x']+11,p['z']+11) for p in json.loads((G/'scallywag-helipads.json').read_text())['stops']]
 props=json.loads((G/'brickell/street-props.json').read_text())['placements'];obstacles=unary_union([existing.buffer(.5),roads.buffer(1.4),*reserved,*[shape(p['footprint']).buffer(.3) for p in props]])
 features={}
 for f in sorted((G/'chunks').glob('*.json')):
  for b in json.loads(f.read_text())['buildings']:
   if len(b['pts'])>=3:features[b['id']]=b
+for b in port_source['buildingFootprints']:
+ tags=b.get('tags',{})
+ try:height=float(str(tags.get('height','')).split()[0])
+ except (ValueError,IndexError):
+  try:height=float(tags.get('building:levels',3))*3.5
+  except ValueError:height=10.5
+ features.setdefault(b['id'],{'id':b['id'],'pts':b['points'],'h':height,'kind':tags.get('building'),'name':tags.get('name'),'port':True})
 occupied=[];tree=None;pending=[];chunks=collections.defaultdict(list);report=[]
 for id,b in sorted(features.items()):
  if id==tower.get('lot'):
@@ -39,11 +46,14 @@ for a,b,length,layer,way in net['edges']:
  if name:node_names[a].add(name);node_names[b].add(name)
 junctions=[{'x':net['nodes'][id][0],'z':net['nodes'][id][1],'names':sorted(ns)} for id,ns in node_names.items() if len(ns)>1 and land.buffer(25).covers(Point(*net['nodes'][id][:2]))]
 r['junctions']=junctions;r['generatedBuildingIndex']=[{'file':f'{x}_{z}.json','x':x,'z':z,'count':len(bs)} for (x,z),bs in chunks.items()]
-r['buildingPlacements']=[b for b in r['buildingPlacements'] if not b.get('generated')]+[{'id':q['id'],'center':q['center'],'footprint':q['footprint'],'generated':True} for bs in chunks.values() for q in bs]
+r['generatedPortLots']=sorted({q['osmId'] for bs in chunks.values() for q in bs if q['osmId'] in port_ids})
+r['buildingPlacements']=[b for b in r['buildingPlacements'] if not b.get('generated') and b['id'] not in set(r['generatedPortLots'])]+[{'id':q['id'],'center':q['center'],'footprint':q['footprint'],'generated':True} for bs in chunks.values() for q in bs]
 statuses={q['id']:q['status'] for q in report}
 for q in r.get('lotStatus',[]):
  if q['status']=='placeholder' and statuses.get(q['id'])=='generated':q['status']='generated-cyberpunk';q.pop('reason',None)
 r['review']=[q for q in r.get('review',[]) if 'Unfilled real-world lots' not in q.get('issue','')]
+from build_flight_obstacles import populate_flight_obstacles
+populate_flight_obstacles(r)
 (G/'brickell/runtime.json').write_text(json.dumps(r,separators=(',',':')))
 # Dash geometry follows real, rendered road centerlines; original road materials remain shared.
 marks=[]

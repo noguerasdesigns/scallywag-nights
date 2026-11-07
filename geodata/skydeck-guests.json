@@ -1,0 +1,151 @@
+{
+  "copies": 4,
+  "guests": [
+    {
+      "id": "ccmw4e7tmg2px",
+      "name": "Southside Hoe",
+      "sex": "f",
+      "height": 1,
+      "body": {
+        "hips": 0.42,
+        "bust": 1.2
+      },
+      "skin": {
+        "tex": "young_african_male",
+        "tone": "#ffffff"
+      },
+      "eyes": "brown",
+      "hairColor": "#2de2ff",
+      "items": [
+        {
+          "id": "matcreator_mc-scifi-armor_guardian",
+          "color": null,
+          "dye": false
+        },
+        {
+          "id": "elvs_50s_updo",
+          "color": null,
+          "dye": false
+        }
+      ],
+      "group": "default:0",
+      "hideHair": false,
+      "classId": "shooter",
+      "weapon": "fists",
+      "pose": "gpedroso_standing_posing",
+      "saved": 1793934569000
+    },
+    {
+      "id": "ccmw4ebqce3c3",
+      "name": "Southside Hoe 2",
+      "sex": "f",
+      "height": 1,
+      "body": {
+        "hips": 0.42,
+        "bust": 1.2
+      },
+      "skin": {
+        "tex": "middleage_african_female",
+        "tone": "#ffffff"
+      },
+      "eyes": "brown",
+      "hairColor": "#e6cf96",
+      "items": [
+        {
+          "id": "matcreator_mc-scifi-armor_guardian",
+          "color": "#a80000",
+          "dye": true
+        },
+        {
+          "id": "elvs_maxwell_hair",
+          "color": null,
+          "dye": false
+        }
+      ],
+      "group": "default:0",
+      "hideHair": false,
+      "classId": "shooter",
+      "weapon": "fists",
+      "pose": "gpedroso_standing_posing",
+      "saved": 1793934624832
+    },
+    {
+      "id": "ccmw5e09gx2w",
+      "name": "Ocho Kings Hoe",
+      "sex": "f",
+      "height": 1.04678787878788,
+      "body": {
+        "hips": 0.42,
+        "bust": 1.2
+      },
+      "skin": {
+        "tex": "ken1138_caucasian_male_tattooed_skin",
+        "tone": "#d9a982"
+      },
+      "eyes": "brown",
+      "hairColor": "#e6cf96",
+      "items": [
+        {
+          "id": "matcreator_mc-scifi-armor_guardian",
+          "color": "#a80000",
+          "dye": true
+        },
+        {
+          "id": "culturalibre_hair_13",
+          "color": null,
+          "dye": false
+        }
+      ],
+      "group": "default:0",
+      "hideHair": false,
+      "classId": "shooter",
+      "weapon": "fists",
+      "pose": "gpedroso_standing_posing",
+      "saved": 1793994512029
+    },
+    {
+      "id": "ccmw5k4rc32hw",
+      "name": "Blanca 1",
+      "sex": "f",
+      "height": 1.0496505002420473,
+      "body": {
+        "heavy": 0,
+        "thin": 0,
+        "muscular": 0.6653200094053998,
+        "hips": 0.42,
+        "belly": 0,
+        "older": 0.3937793964118608,
+        "bust": 1.2
+      },
+      "skin": {
+        "tex": "darthfurby_caucasian_female",
+        "tone": "#ecc9ad"
+      },
+      "eyes": "bobby_03_diffuse_hazel_eyes",
+      "hairColor": "#c8a060",
+      "items": [
+        {
+          "id": "elvs_flatshoe_gemmed1",
+          "color": null,
+          "dye": false
+        },
+        {
+          "id": "culturalibre_hair_05",
+          "color": "#317581",
+          "dye": true
+        },
+        {
+          "id": "culturalibre_heroine_lightning_earrings",
+          "color": null,
+          "dye": false
+        },
+        {
+          "id": "matcreator_mc-scifi-armor_guardian",
+          "color": null,
+          "dye": false
+        }
+      ],
+      "saved": 1794004845015
+    }
+  ]
+}

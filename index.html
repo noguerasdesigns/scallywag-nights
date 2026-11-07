@@ -2218,7 +2218,8 @@ function cyberMat(root) {
     if (!o.isMesh) return;
     const m = o.material, n = m.name || ''; let r = cache.get(m);
     if (!r) {
-      if (n.startsWith('NEON_')) { const c0 = m.color.clone().convertLinearToSRGB(); c0.lerp(new THREE.Color(0xffd6a0), n === 'NEON_ff3355' ? 0.15 : 0.55); r = new THREE.MeshBasicMaterial({ color: c0.multiplyScalar(n === 'NEON_ff3355' ? 1.5 : n === 'NEON_ffe7c2' ? 1.1 : 0.9) }); }
+      if (n==='RIVER'||n==='BAY_WATER') { r=cityWaterMaterial(n==='RIVER'?'river':'bay'); }
+      else if (n.startsWith('NEON_')) { const c0 = m.color.clone().convertLinearToSRGB(); c0.lerp(new THREE.Color(0xffd6a0), n === 'NEON_ff3355' ? 0.15 : 0.55); r = new THREE.MeshBasicMaterial({ color: c0.multiplyScalar(n === 'NEON_ff3355' ? 1.5 : n === 'NEON_ffe7c2' ? 1.1 : 0.9) }); }
       else if (n === 'HOLO') { r = new THREE.MeshBasicMaterial({ vertexColors: true }); r.color.setScalar(1.1); }
       else {
         r = m;
@@ -2429,6 +2430,7 @@ addEventListener('resize', () => { if (FX) FX.setSize(innerWidth, innerHeight); 
 addEventListener('keydown', e => { if (e.code === 'KeyY' && !e.repeat && !e.shiftKey && typeof cycleWeather === 'function') cycleWeather(); });
 
 function updateCity(t, dt) {
+  updateCityWater(t);
   updateCyber(t, dt);
   for (const sp of spinners) sp.o.rotation.z += sp.s * dt;
   blinkers.red.color.setHex(Math.sin(t * 3.2) > 0.2 ? 0xff2a2a : 0x3a0a0a);
@@ -2497,7 +2499,7 @@ const RADIUS = 0.6;
 function shieldRadius(S) { return (S.flying ? 1.1 : RADIUS) * (S.scale || 1); }
 function shieldHeight(S) { return 1.85 * (S.scale || 1); }
 function groundAt(x, z, feet) {
-  let g = 0;
+  let g=typeof privateNetworkFloor==='function'?privateNetworkFloor(x,z,feet):0;
   for (const b of solids) {
     if (b.h <= feet + STEP && x > b.x0 - 0.15 && x < b.x1 + 0.15 && z > b.z0 - 0.15 && z < b.z1 + 0.15) g = Math.max(g, b.h);
   }
@@ -2691,7 +2693,7 @@ function holdPosture(rig, k) {
     b.quaternion.copy(_poP.multiply(_poC).multiply(_poW));
   }
 }
-function animateRig(rig, S, dt, t) { if(isDeletedCharacter(rig.char)){rig.root.visible=false;return;} return rig.mocap ? animateMocap(rig, S, dt, t) : animateProcedural(rig, S, dt, t); }
+function animateRig(rig, S, dt, t) {if(Math.hypot(S.vx||0,S.vz||0)<.05&&S.grounded&&!S.atk&&!S.pose)t=0; if(isDeletedCharacter(rig.char)){rig.root.visible=false;return;} return rig.mocap ? animateMocap(rig, S, dt, t) : animateProcedural(rig, S, dt, t); }
 
 function mcPlay(rig, name, scale, fade, restart) {
   const clip = MOCAP.clips[name], act = rig.actions[name] || (rig.actions[name] = rig.mixer.clipAction(clip));
@@ -2723,12 +2725,12 @@ function animateMocap(rig, S, dt, t) {
     if (rig.loco === 'idle' && spd > 0.5) rig.loco = 'walk';
     else if (rig.loco === 'walk') { if (spd < 0.25) rig.loco = 'idle'; else if (spd > 3.0) rig.loco = 'run'; }
     else if (rig.loco === 'run' && spd < 2.5) rig.loco = 'walk';
-    const L = rig.loco, clipName = L === 'idle' ? (rig.idleClip || 'idle') : L, c = C[clipName].meta;
+    const L = rig.loco, requestedClip=L==='idle'?(rig.idleClip||'idle'):L,clipName=C[requestedClip]?requestedClip:'idle',c=C[clipName].meta;
     mcPlay(rig, clipName, L === 'idle' ? 1 : clamp(spd / c.speed, 0.6, 1.55), 0.2, false);
   }
   if (S.atk === null || S.atk === undefined) rig.atkRef = null;
   rig.wasGrounded = S.grounded; rig.wasBlocking = S.blocking;
-  rig.mixer.update(dt);
+  advanceCharacterMixer(rig,S,spd,dt);
 
   // layers on top of the recorded motion: body lean, landing squash, flinch, impact flash
   const fx = Math.sin(S.yaw), fz = Math.cos(S.yaw), accF = S.ax * fx + S.az * fz;
@@ -2987,6 +2989,7 @@ function attachGLBCharacter(rig, gltf, spec = {}) {
   });
   rep.triangles = Math.round(rep.triangles);
   if (!skinned.length) {
+    if(['blondie','coco'].includes(spec.name))return attachStaticSkydeckStaff(rig,gltf,holder,rep,spec.name);
     if(spec.name==='bully')return attachStaticBully(rig,gltf,holder,rep);
     if(spec.name==='cyborg')return attachStaticPolice(rig,gltf,holder,rep);
     rep.warnings.push('No skinned mesh: the model is not rigged.'); return rep;
@@ -3235,8 +3238,8 @@ function updateGLBCharacter(rig) {
 }
 function lightUploadedCharacter(gltf,name){
   const characterIds=new Set(["alvin", "bigbro", "bigmama", "bondsman", "bookie", "bouncer", "bruja", "bully", "bully-sitting", "chancletera", "civ_f1", "civ_f2", "civ_m1", "civ_m2", "civ_m3", "civ_m4", "clubowner", "crew", "cubanazo", "cyborg", "dea", "developer", "divorcee", "dj", "doctor", "enfermera", "exile", "exotica", "fbi", "fi", "finley", "fugitivo", "gee", "goneviral", "grifter", "hitman", "ice", "ingrid", "jinetera", "joshua", "kyle", "neighbor", "ofmodel", "ofmodel2", "ofmodel3", "omar", "patron", "podcaster", "proph", "rioter", "santero", "scallywag", "sidechick", "spy", "sugarmama", "surgeon", "surgeryqueen", "trapero", "twerker", "uzer", "artist", "the-artist"]);
-  if(!characterIds.has(name))return;
-  const uploaded=new Set(['artist','the-artist','bigbro','bully','bully-sitting','scallywag','ofmodel','ofmodel2','ofmodel3','spy','fi','finley','proph','bob','cyborg']).has(name);
+  if(!characterIds.has(name)&&!['blondie','coco','bobbybeyond','thaiky'].includes(name))return;
+  const uploaded=new Set(['artist','the-artist','bigbro','bully','bully-sitting','scallywag','ofmodel','ofmodel2','ofmodel3','spy','fi','finley','proph','bob','blondie','coco','bobbybeyond','thaiky','cyborg']).has(name);
   const env=glbEnvMap();
   gltf.scene.traverse(o=>{if(!o.isMesh)return;for(const m of [].concat(o.material)){
     if(!m.isMeshStandardMaterial)continue;
@@ -3268,7 +3271,11 @@ CHAR_DB.finley={name:'Finley',real:'Ex-spy · Special forces · Freelance contra
 for(const id of ['fi','spy'])if(CHAR_DB[id])Object.assign(CHAR_DB[id],{real:'Ex-spy · Special forces · Freelance contractor for hire',forHire:true});
 function isRedNoticeActor(actor){const id=actor===P?PLAY_AS:actor&&actor.char;return !!id&&(typeof CAST_AFFILIATIONS!=='undefined'&&CAST_AFFILIATIONS[id]==='red-notice');}
 
-const CHAR_SRC = id => id==='artist'?CHARACTER_ASSETS.artist.src:['ofmodel','ofmodel2','ofmodel3'].includes(id)?'models/chars/ofmodel.glb?v=two-arms-hi-v3':'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-hi-v3':id==='cyborg'?'?v=police-hi-v2':id==='scallywag'?'?v=scallywag-hi-v3':id==='bigbro'?'?v=big-bro-hi-v4':id==='spy'?'?v=weston-hi-v2':id==='fi'?'?v=fi-hi-v2':id==='proph'?'?v=proph-hi-v2':'');
+CHAR_DB.thaiky={name:'ThaiKy',real:'Scallywag tattoo artist',group:'Scallywags',card:''};
+CHAR_DB.blondie={name:'Blondie',real:'Skydeck waitress',group:'Scallywag Skydeck staff',card:''};
+CHAR_DB.coco={name:'Coco',real:'Skydeck dancer',group:'Scallywag Skydeck staff',card:''};
+CHAR_DB.bobbybeyond={name:'BobbyBeyond',real:'Underground cyber network operator',group:'Scallywag associates',card:'',classId:'stealthy'};
+const CHAR_SRC = id => ['blondie','coco'].includes(id)?'models/source-upload/'+id+'.glb':id==='artist'?CHARACTER_ASSETS.artist.src:['ofmodel','ofmodel2','ofmodel3'].includes(id)?'models/chars/ofmodel.glb?v=two-arms-hi-v3':'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-hi-v3':id==='cyborg'?'?v=police-hi-v2':id==='scallywag'?'?v=scallywag-hi-v3':id==='bigbro'?'?v=big-bro-hi-v4':id==='spy'?'?v=weston-hi-v2':id==='fi'?'?v=fi-hi-v2':id==='proph'?'?v=proph-hi-v2':'');
 const DELETED_CAST_STORE='scally_deleted_cast_v1';
 const DELETED_CAST=new Set((()=>{try{const value=JSON.parse(localStorage.getItem(DELETED_CAST_STORE)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}})());
 const DELETED_ACTORS=new Map(),DELETED_RIGS=new Map();
@@ -3495,7 +3502,7 @@ function resolveWalls(S, nx, nz, feet) {
   const minZ = Math.min(S.z, nz) - radius - skin, maxZ = Math.max(S.z, nz) + radius + skin;
   const nearby = [];
   for (const b of solids) {
-    if (b.h <= feet + STEP || (b.y0 !== undefined && feet + height <= b.y0)) continue;
+    if (b.h <= Math.max(feet,S.collisionFloor??feet) + STEP || feet + height <= (b.y0 ?? 0)) continue;
     if (b.x1 < minX || b.x0 > maxX || b.z1 < minZ || b.z0 > maxZ) continue;
     nearby.push(b);
   }
@@ -3812,16 +3819,11 @@ function updateCamera(dt, now, s) {
   const wantD = lerp(CFG.camDist, Math.min(CFG.camDist, 3), P.aimAmt);
   let maxD = wantD * (1 - 0.35 * upT);
   if (P.inside) maxD = Math.min(maxD, INTERIORS[P.inside.kind].camMax || 3.4);
-  outer: for (let d = 0.6; d <= wantD; d += 0.4) {      // pull the camera in if a building is in the way
-    const x = cam.focus.x + camDir.x * d, y = cam.focus.y + camDir.y * d, z = cam.focus.z + camDir.z * d;
-    for (const b of solids) {
-      if (b.h > 1.5 && y < b.h + 0.3 && (b.y0 === undefined || y > b.y0 - 0.3) && x > b.x0 - 0.35 && x < b.x1 + 0.35 && z > b.z0 - 0.35 && z < b.z1 + 0.35) { maxD = Math.max(1.4, d - 0.5); break outer; }
-    }
-  }
+  maxD = cameraWallDistance(cam.focus,camDir,maxD);
   cam.dist = maxD < cam.dist ? maxD : lerp(cam.dist, maxD, damp(2.5, dt));
   camWant.copy(cam.focus).addScaledVector(camDir, cam.dist);
   const shk = cam.shake;
-  camera.position.set(camWant.x + (Math.random() - 0.5) * shk, Math.min(P.inside ? (INTERIORS[P.inside.kind].ceil || 4.05) - 0.45 : 1e9, Math.max(0.5, camWant.y)) + (Math.random() - 0.5) * shk, camWant.z + (Math.random() - 0.5) * shk);
+  camera.position.set(camWant.x + (Math.random() - 0.5) * shk, Math.min(P.inside ? (INTERIORS[P.inside.kind].ceil || 4.05) - 0.45 : 1e9, Math.max(P.inside?(INTERIORS[P.inside.kind].floorY||0)+.5:.5,camWant.y)) + (Math.random() - 0.5) * shk, camWant.z + (Math.random() - 0.5) * shk);
   cam.shake *= Math.exp(-14 * dt);
   const lift = P.inside ? Math.min(upT, 0.35) : upT;                   // indoors the ceiling is the limit
   camera.lookAt(cam.focus.x - camDir.x * 6 * lift, cam.focus.y + 0.1 + 16 * Math.tan(lift * 1.15) * (1 - 0.25 * lift), cam.focus.z - camDir.z * 6 * lift);
@@ -4335,7 +4337,7 @@ function resetPlayer() {
   P.comboIdx = -1; P.comboTimer = 0; P.combo = 0; P.comboT = 0; P.kos = 0; P.bestCombo = 0; P.dmgMul = 1; P.speedMul = 1; P.guardMul = 1;
   P.arsenal = null; P.armed = false; P.mag = P.magSize = 12; P.reserve = 36; P.reloadT = 0; P.fireCool = 0; P.aiming = false; P.aimAmt = 0; P.aimHold = 0; P.recoil = 0; P.gunMul = 1; WEAPON.target = null;
   if (P.inside) leaveInterior(); P.inside = null;
-  cam.focus.set(P.x, 1.4, P.z); cam.yaw = 0;
+  cam.focus.set(P.x, 1.4, P.z); cam.yaw = 0;if(window.CC_GAME?.spawnOnSkydeck)CC_GAME.spawnOnSkydeck().catch(console.warn);
 }
 function clearWorld() {
   if (typeof TR !== 'undefined') {
@@ -4438,7 +4440,7 @@ function cycleTarget() {
   const c = candidates(); if (!c.length) { WEAPON.target = null; return; }
   WEAPON.target = c[(c.indexOf(WEAPON.target) + 1) % c.length]; SFX.click();
 }
-function inSolid(x, y, z) { for (const b of solids) if (y < b.h && (b.y0 === undefined || y > b.y0) && x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return true; return false; }
+function inSolid(x, y, z) { for (const b of solids) if (y < b.h && y > (b.y0 ?? 0) && x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return true; return false; }
 function startReload() { if (P.reloadT > 0 || P.mag >= P.magSize || P.reserve <= 0) return; P.reloadT = WEAPON.reload; SFX.reload(); }
 function tracer(a, b, col) {
   const t = tracers.find(q => q.life <= 0) || tracers[0], arr = t.l.geometry.attributes.position.array;
@@ -4678,6 +4680,8 @@ function makeTurfLabel(g) {
 }
 
 function stepGangster(e, dt) {
+  if(characterPlacementStep(e))return;
+  if(e.skydeckStaff)return stepSkydeckStaff(e,dt);
   if(stepMechFear(e,dt))return;
   if(e.state==='ko')return;
   if(e.noGroup&&!e.police&&!e.special)return stepCivilian(e,dt);
@@ -4867,7 +4871,7 @@ function addDecal(p, n, size = 0.11) {
   _dq.setFromUnitVectors(_dz, n); _dq.multiply(new THREE.Quaternion().setFromAxisAngle(_dz, Math.random() * 6.28));
   _dm.compose(_dp.copy(p).addScaledVector(n, 0.012), _dq, _ds.set(size, size, size)); decals.setMatrixAt(i, _dm); decals.instanceMatrix.needsUpdate = true;
 }
-function solidAt(x, y, z) { for (const b of solids) if (b.h > 0 && y < b.h && (b.y0 === undefined || y > b.y0) && x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return b; return null; }
+function solidAt(x, y, z) { for (const b of solids) if (b.h > 0 && y < b.h && y > (b.y0 ?? 0) && x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return b; return null; }
 function faceNormal(b, x, y, z) {
   const c = [[x - b.x0, -1, 0, 0], [b.x1 - x, 1, 0, 0], [z - b.z0, 0, 0, -1], [b.z1 - z, 0, 0, 1], [b.h - y, 0, 1, 0]].sort((a, c2) => a[0] - c2[0])[0];
   return new V3(c[1], c[2], c[3]);
@@ -6168,7 +6172,7 @@ function loadTower() {
   loadGLBCharacter('models/cyber/tower.glb.txt', 'tower').then(g => {
     cyberMat(g.scene); scene.add(g.scene); CYBER.roots.push(g.scene); TW.root = g.scene; g.scene.updateMatrixWorld(true);
     g.scene.traverse(o => { if (!o.isMesh) return; const n = o.material.userData.cyber || '';
-      if (n === 'BAY_WATER') { o.material.metalness = 0.95; o.material.roughness = 0.04; o.material.color.setHex(0x0a1626); if (CYBER.probeEnv) o.material.envMap = CYBER.probeEnv; }
+      if (n === 'BAY_WATER') o.material=cityWaterMaterial('bay');
       if (n === 'POOL_WATER') { o.material.emissiveIntensity = 0.9; }
       if (n === 'TW_RAIL') { o.material.transparent = true; o.material.opacity = 0.22; o.material.depthWrite = false; }
       if (n === 'TW_GLASS') o.material.emissiveIntensity = 0.7; });
@@ -7099,7 +7103,7 @@ async function playAs(id) {
   if(window.CC_GAME&&CC_GAME.castGroup){const group=castGroupInfo(CC_GAME.castGroup(id));P.gi=group?group.gi:-1;}
   showBanner('Now playing as',nm);
   const credit=document.querySelector('.hud .credit, .credit');if(credit&&credit.firstChild)credit.firstChild.textContent='Character: '+nm+' ';
-  return report;
+  if(window.CC_GAME?.spawnOnSkydeck)await CC_GAME.spawnOnSkydeck();return report;
 }
 
 // ---------- weather and time of day: night, dawn, day, dusk; clear, rain, storm, snow, fog, acid haze ----------
@@ -7956,7 +7960,7 @@ function frame(nowMs) {
   }
   if(window.CC_GAME&&CC_GAME.refreshMemberships&&frameNo%30===0)CC_GAME.refreshMemberships();
   if(NPCS_ENABLED){updateCharacterRespawns(dt);updateSkydeckDefense();}
-  updateScallywagShuttle(dt);
+  updateScallywagShuttle(dt);updateSkydeckStaff(dt);updateCharacterPlacements();
   const sdt = freeze > 0 ? dt * 0.08 : dt;           // hit-stop slows the simulation, not the camera
   if (freeze > 0) freeze -= dt;
   if (!SCALLY_SHUTTLE.riding && !P.car && !HELI.on && !P.jailT && !TR.ride) { combatPlayer(sdt); updateWeapon(sdt); }
@@ -8806,7 +8810,7 @@ function respawnCharacter(actor){
     aimAmt:0,hurt:0,flash:0,stun:0,follow:false,hidden:false,jailed:false,toJail:false,inHeli:false,
     indoorT:0,atHQ:false,goDoor:null,inDoor:null,transitRide:null,wgoal:null,guardOf:null,jetpackMode:null,jetpackT:30,flying:false,invuln:actor===P?3:0});
   if(stripped){actor.cash=0;if(actor===P){CC_GAME.equipCharacterWeapon(P,'fists');P.arsenal={};P.mag=P.reserve=0;}else armNpc(actor,'fists');}
-  if(actor===P){rig.root.visible=true;rig.root.position.set(x,actor.y,z);cam.focus.set(x,actor.y+1.4,z);endHunts();showBanner('Respawned',gang?gang.name+' turf':HOSPITAL.name);}
+  if(actor===P){rig.root.visible=true;rig.root.position.set(x,actor.y,z);cam.focus.set(x,actor.y+1.4,z);endHunts();showBanner('Respawned','Scallywag Skydeck');CC_GAME.spawnOnSkydeck?.().catch(console.warn);}
   else{
     if(!enemies.includes(actor)&&!CIVS.includes(actor)&&!COPS.includes(actor)){
       if(gang){enemies.push(actor);if(typeof BOSSES!=='undefined')for(const boss of BOSSES)boss.crew=boss.crew.filter(e=>e!==actor);actor.boss=actor.guard=false;}
@@ -8885,7 +8889,7 @@ window.CC_GAME = {
   playAs(b, r) {
     const rep = useArtistModel({ scene: b.scene, animations: [] }, { height: 'native', name: b.scene.userData.importedBaseId || r.name });
     if (rep && rep.ok === false) { showBanner('Could not wear that character', (rep.warnings || [])[0] || ''); return; }
-    PLAY_AS = 'cc:' + r.id; CC_GAME.equipCharacterWeapon(P,r.weapon); CC_GAME.applyCharacterClass(P,r.classId); $('#playerName').textContent = r.name; showBanner('Now playing as', r.name);
+    PLAY_AS = 'cc:' + r.id; CC_GAME.equipCharacterWeapon(P,r.weapon); CC_GAME.applyCharacterClass(P,r.classId); $('#playerName').textContent = r.name; showBanner('Now playing as', r.name);CC_GAME.spawnOnSkydeck?.().catch(console.warn);
     const cr = document.querySelector('.hud .credit, .credit'); if (cr && cr.firstChild) cr.firstChild.textContent = 'Character: ' + r.name + ' ';
   },
   async spawn(b, r, quiet) {
@@ -8921,7 +8925,7 @@ CC_GAME.buildImportedBody=async function(id,recipe){
   });
   const bodyHeight=Math.max(.4,Math.min(2,Number(recipe.height)||1));
   // Static uploads have arbitrary authoring units; use the same baseline as their original preview.
-  const baseline=id==='bully'?2.1:id==='cyborg'?2.05:null;
+  const baseline=id==='bully'?2.1:id==='cyborg'?2.05:['blondie','coco'].includes(id)?1.72:null;
   const factor=bodyHeight*(baseline?baseline/height:1);
   scene.scale.multiplyScalar(factor);
   if(baseline){scene.position.x-=(bounds.min.x+bounds.max.x)*.5*factor;scene.position.y-=bounds.min.y*factor;scene.position.z-=(bounds.min.z+bounds.max.z)*.5*factor;}
@@ -8929,7 +8933,7 @@ CC_GAME.buildImportedBody=async function(id,recipe){
   scene.userData.importedBaseId=id;return {scene,imported:true,preservesImportedModel:true,recipe};
 };
 // Resolve imported identity independently of old creator flags or preview timing.
-const IMPORTED_CHARACTER_IDS=new Set(['artist','bully','cyborg','bigbro','scallywag','ofmodel','ofmodel2','ofmodel3','spy','fi','finley','proph','bob']);
+const IMPORTED_CHARACTER_IDS=new Set(['artist','bully','cyborg','bigbro','scallywag','ofmodel','ofmodel2','ofmodel3','spy','fi','finley','proph','bob','blondie','coco','bobbybeyond','thaiky']);
 CC_GAME.importedModelFor=function(recipe={},id){
  if(IMPORTED_CHARACTER_IDS.has(id))return id;
  if(IMPORTED_CHARACTER_IDS.has(recipe.importedModelId))return recipe.importedModelId;
@@ -9022,7 +9026,7 @@ CC_GAME.restoreDeletedCast = function(id){
   CC_GAME.refreshCast(id);
 };
 CC_GAME.castRoster = function (options = {}) {
-  const female = new Set(['sugarmama','exotica','jinetera','sidechick','surgeryqueen','dj','bigmama','bruja','divorcee','ingrid','chancletera','neighbor','enfermera','twerker','ofmodel','ofmodel2','ofmodel3']);
+  const female = new Set(['sugarmama','exotica','jinetera','sidechick','surgeryqueen','dj','bigmama','bruja','divorcee','ingrid','chancletera','neighbor','enfermera','twerker','ofmodel','ofmodel2','ofmodel3','blondie','coco']);
   return Object.entries(CHAR_DB).filter(([id])=>options.includeDeleted||!isDeletedCharacter(id)).map(([id, value]) => ({id, name:value.name, group:CC_GAME.castGroup?(castGroupInfo(CC_GAME.castGroup(id))?.name||'No group'):value.group || 'City NPC', classId:value.classId, sex:female.has(id)?'f':'m'})).sort((a,b)=>a.name.localeCompare(b.name));
 };
 CC_GAME.refreshCast = function (id) {
@@ -9312,6 +9316,7 @@ if(!localStorage.getItem('scally_red_notice_v1')){
  localStorage.setItem('scally_red_notice_v1','1');
 }
 
+if(!localStorage.getItem('scally_thaiky_group_v1')){CAST_AFFILIATIONS.thaiky='default:'+SCALLY;localStorage.setItem(CAST_GROUP_STORE,JSON.stringify(CAST_AFFILIATIONS));localStorage.setItem('scally_thaiky_group_v1','1');}
 const CAST_GROUP_CACHE=new WeakMap();
 function castGroupInfo(groupId){
   if(!groupId)return null;
@@ -9462,8 +9467,8 @@ async function prepareOriginalArchitecture(b){
 CC_GAME.cloneOriginalArchitecture=cloneOriginalArchitecture;
 
 // Port collision surfaces use the rendered geometry and the same world-space transform.
-function portPointInRing(x,z,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j],dx=b[0]-a[0],dz=b[1]-a[1],length2=dx*dx+dz*dz;if(length2){const t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/length2));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<1e-6)return true;}if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
-function portPointInGeometry(x,z,geometry){if(!geometry||!geometry.coordinates)return false;for(const rings of geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates){if(!portPointInRing(x,z,rings[0]))continue;if(!rings.slice(1).some(r=>portPointInRing(x,z,r)))return true;}return false;}
+function portPointInRing(x,z,ring){if(!ring||ring.length<3)return false;let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j],dx=b[0]-a[0],dz=b[1]-a[1],length2=dx*dx+dz*dz;if(length2){const t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/length2));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<1e-6)return true;}if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
+function portPointInGeometry(x,z,geometry){if(!geometry||!geometry.coordinates||!geometry.coordinates.length)return false;for(const rings of geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates){if(!rings?.[0]?.length||!portPointInRing(x,z,rings[0]))continue;if(!rings.slice(1).some(r=>portPointInRing(x,z,r)))return true;}return false;}
 function indexPortFloors(group,grid,walls=true){group.updateMatrixWorld(true);const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),ab=new THREE.Vector3(),ac=new THREE.Vector3(),normal=new THREE.Vector3();group.traverse(mesh=>{if(!mesh.isMesh)return;const g=mesh.geometry,p=g.attributes.position,idx=g.index,count=idx?idx.count:p.count;for(let i=0;i<count;i+=3){a.fromBufferAttribute(p,idx?idx.getX(i):i).applyMatrix4(mesh.matrixWorld);b.fromBufferAttribute(p,idx?idx.getX(i+1):i+1).applyMatrix4(mesh.matrixWorld);c.fromBufferAttribute(p,idx?idx.getX(i+2):i+2).applyMatrix4(mesh.matrixWorld);normal.crossVectors(ab.subVectors(b,a),ac.subVectors(c,a));const length=normal.length();if(length<.00001)continue;const x0=Math.min(a.x,b.x,c.x),x1=Math.max(a.x,b.x,c.x),z0=Math.min(a.z,b.z,c.z),z1=Math.max(a.z,b.z,c.z),y0=Math.min(a.y,b.y,c.y),h=Math.max(a.y,b.y,c.y);
  if(Math.abs(normal.y)/length>.97){const triangle={a:a.clone(),b:b.clone(),c:c.clone(),x0,x1,z0,z1};for(let x=Math.floor(x0/16);x<=Math.floor(x1/16);x++)for(let z=Math.floor(z0/16);z<=Math.floor(z1/16);z++){const key=x+','+z;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(triangle);}}
  else if(walls&&h-y0>.35&&Math.abs(normal.y)/length<.2)solids.push({x0:x0-.025,x1:x1+.025,z0:z0-.025,z1:z1+.025,y0,h,portGeometry:true});
@@ -9485,7 +9490,7 @@ async function buildPortMiamiImpl(){
  function surface(geo,material,y){const polys=geo.type==='Polygon'?[geo.coordinates]:geo.coordinates;for(const rings of polys){const shape=new THREE.Shape(rings[0].map(p=>new THREE.Vector2(p[0],-p[1])));for(const ring of rings.slice(1))shape.holes.push(new THREE.Path(ring.map(p=>new THREE.Vector2(p[0],-p[1]))));const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),material);mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;root.add(mesh);}}
  surface(data.land,landMat,.02);surface(data.roadSurface,roadMat,.04);
  const review=[...data.review];
- for(const lot of data.buildingPlacements){const choices=BUILDINGS.filter(b=>b.objs&&b.W<lot.width*.92&&b.D<lot.depth*.92).sort((a,b)=>b.W*b.D-a.W*a.D);const b=choices.length?choices[parseInt(lot.id.slice(1),10)%Math.min(4,choices.length)]:null;if(!b){review.push({id:lot.id,issue:'No existing unscaled building asset fits this footprint; left unplaced.'});continue;}
+ for(const lot of data.buildingPlacements){if(geographicWorldActive()&&BRICKELL_GEOGRAPHY.data.generatedPortLots?.includes(lot.id))continue;const choices=BUILDINGS.filter(b=>b.objs&&b.W<lot.width*.92&&b.D<lot.depth*.92).sort((a,b)=>b.W*b.D-a.W*a.D);const b=choices.length?choices[parseInt(lot.id.slice(1),10)%Math.min(4,choices.length)]:null;if(!b){review.push({id:lot.id,issue:'No existing unscaled building asset fits this footprint; left unplaced.'});continue;}
   let group;try{group=await cloneOriginalArchitecture(b);}catch(error){review.push({id:lot.id,issue:error.message});continue;}
   group.name='PortLot_'+lot.id;group.position.set(lot.center[0],0,lot.center[1]);group.rotation.y=lot.yaw;root.add(group);
   indexPortFloors(group,PORT_GEOGRAPHY.floorGrid);
@@ -9503,7 +9508,7 @@ function policePortMember(actor){return !!actor&&(actor.police||PORT_POLICE_HQ.a
 function assignPortPoliceUnits(){if(!PORT_POLICE_HQ.ready)return;for(const actor of enemies.concat(COPS,RIOT.swat))if(policePortMember(actor)){actor.homeBase='portmiami-police';actor.baseRespawn=PORT_POLICE_HQ.respawn.slice();}for(const group of [DRONES,MECHS,WARSHIPS,CARS.filter(c=>c.police)])for(const unit of group){unit.homeBase='portmiami-police';unit.baseLocation=PORT_POLICE_HQ.respawn.slice();}}
 function installPortPoliceHQ(port){
  if(PORT_POLICE_HQ.ready)return;
- const placed=new Set(port.root.children.filter(o=>o.name.startsWith('PortLot_')).map(o=>o.name.slice(8))),lots=port.data.buildingPlacements.filter(l=>placed.has(l.id)).sort((a,b)=>Math.hypot(a.center[0]-port.data.spawn[0],a.center[1]-port.data.spawn[1])-Math.hypot(b.center[0]-port.data.spawn[0],b.center[1]-port.data.spawn[1]));
+ const placed=new Set([...(geographicWorldActive()?BRICKELL_GEOGRAPHY.data.generatedPortLots||[]:[]),...port.root.children.filter(o=>o.name.startsWith('PortLot_')).map(o=>o.name.slice(8))]),lots=port.data.buildingPlacements.filter(l=>placed.has(l.id)).sort((a,b)=>Math.hypot(a.center[0]-port.data.spawn[0],a.center[1]-port.data.spawn[1])-Math.hypot(b.center[0]-port.data.spawn[0],b.center[1]-port.data.spawn[1]));
  if(!lots.length)throw Error('No existing port building is available for Police HQ');
  const names=['PortMiami Police Command','Allied Agency Headquarters','Mech Factory','Police Drone & Air Unit Staging'];
  PORT_POLICE_HQ.facilities=names.slice(0,lots.length).map((name,i)=>({name,x:lots[i].center[0],z:lots[i].center[1],lot:lots[i].id,type:'police',color:'#75b9ff',priority:85}));
@@ -9608,7 +9613,7 @@ function geographicColliderStrips(box,old,q){
  for(let i=0;i<count;i++){const a=z0+(z1-z0)*i/count,b=z0+(z1-z0)*(i+1)/count,lo=interval(a+1e-7),hi=interval(b-1e-7);if(!lo||!hi)continue;const x0=Math.max(lo[0],hi[0]),x1=Math.min(lo[1],hi[1]);if(x1>x0)result.push({...box,x0,x1,z0:a,z1:b,geographicCollider:true});}return result;
 }
 
-function geographicSurface(parent,geo,material,y){if(!geo||!geo.coordinates||!geo.coordinates.length)return;const polygons=geo.type==='Polygon'?[geo.coordinates]:geo.type==='MultiPolygon'?geo.coordinates:[];for(const rings of polygons){if(!rings[0]?.length)continue;const shape=new THREE.Shape(rings[0].map(p=>new THREE.Vector2(p[0],-p[1])));for(const ring of rings.slice(1))shape.holes.push(new THREE.Path(ring.map(p=>new THREE.Vector2(p[0],-p[1]))));const geometry=new THREE.ShapeGeometry(shape),uv=geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/16,uv.getY(i)/16);const m=new THREE.Mesh(geometry,material);m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;parent.add(m);}}
+function geographicSurface(parent,geo,material,y){if(!geo||!geo.coordinates||!geo.coordinates.length)return;const polygons=geo.type==='Polygon'?[geo.coordinates]:geo.type==='MultiPolygon'?geo.coordinates:[];for(const rings of polygons){if(!rings[0]?.length)continue;const shape=new THREE.Shape(rings[0].map(p=>new THREE.Vector2(p[0],-p[1])));for(const ring of rings.slice(1))shape.holes.push(new THREE.Path(ring.map(p=>new THREE.Vector2(p[0],-p[1]))));const geometry=new THREE.ShapeGeometry(shape),uv=geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/16,uv.getY(i)/16);const m=new THREE.Mesh(geometry,material);m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=!material.userData.cityWater;parent.add(m);}}
 const GEOGRAPHIC_REQUESTS={active:0,queue:[]};
 function pumpGeographicRequests(){while(GEOGRAPHIC_REQUESTS.active<3&&GEOGRAPHIC_REQUESTS.queue.length){GEOGRAPHIC_REQUESTS.active++;GEOGRAPHIC_REQUESTS.queue.shift()();}}
 function geographicJSON(url){return new Promise((resolve,reject)=>{GEOGRAPHIC_REQUESTS.queue.push(async()=>{try{for(let attempt=0;attempt<3;attempt++){try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw Error('Geographic data unavailable: '+url);resolve(await response.json());return;}catch(error){if(attempt===2){reject(error);return;}await new Promise(r=>setTimeout(r,200*(attempt+1)));}}}finally{GEOGRAPHIC_REQUESTS.active--;pumpGeographicRequests();}});pumpGeographicRequests();});}
@@ -9663,7 +9668,8 @@ function installGeographicStreet(root,prepared){
 
 async function buildGeographicBrickell(){if(BRICKELL_GEOGRAPHY.ready)return BRICKELL_GEOGRAPHY;if(BRICKELL_GEOGRAPHY.promise)return BRICKELL_GEOGRAPHY.promise;return BRICKELL_GEOGRAPHY.promise=(async()=>{
  for(let i=0;i<150&&(!CYBER.city||!CYBER.street||!TW.root);i++)await new Promise(r=>setTimeout(r,100));if(!CYBER.city||!CYBER.street||!TW.root)throw Error('Original city assets are not ready');
- const r=await fetch('geodata/brickell/runtime.json',{cache:'no-cache'});if(!r.ok)throw Error('Brickell geographic data unavailable');const d=await r.json(),street=await prepareGeographicStreet(),skyline=await prepareGeographicSkyline(),root=new THREE.Group();root.name='Brickell_OSM';BRICKELL_GEOGRAPHY.root=root;BRICKELL_GEOGRAPHY.data=d;const materials=[];CYBER.street.traverse(o=>{if(o.isMesh)materials.push(...[].concat(o.material));});const find=p=>materials.find(m=>p.test((m.userData?.cyber||'')+' '+m.name));let riverMaterial;CYBER.city.traverse(o=>{if(o.isMesh&&o.material.userData?.cyber==='RIVER')riverMaterial=o.material;});let waterMaterial;TW.root.traverse(o=>{if(o.isMesh&&[].concat(o.material).some(m=>m.userData?.cyber==='BAY_WATER')){waterMaterial=[].concat(o.material).find(m=>m.userData?.cyber==='BAY_WATER');o.visible=false;}});BRICKELL_GEOGRAPHY.materials={river:riverMaterial||waterMaterial||ground.material,water:waterMaterial||ground.material,road:find(/ASPHALT|ROAD/i)||ground.material,marking:find(/MARK_Y/i)||ground.material,land:find(/PAVE|SIDEWALK|CONCRETE/i)||ground.material};
+ const r=await fetch('geodata/brickell/runtime.json',{cache:'no-cache'});if(!r.ok)throw Error('Brickell geographic data unavailable');const d=await r.json(),street=await prepareGeographicStreet(),skyline=await prepareGeographicSkyline(),root=new THREE.Group();root.name='Brickell_OSM';BRICKELL_GEOGRAPHY.root=root;BRICKELL_GEOGRAPHY.data=d;const materials=[];CYBER.street.traverse(o=>{if(o.isMesh)materials.push(...[].concat(o.material));});const find=p=>materials.find(m=>p.test((m.userData?.cyber||'')+' '+m.name));let riverMaterial;CYBER.city.traverse(o=>{if(o.isMesh&&o.material.userData?.cyber==='RIVER')riverMaterial=o.material;});let waterMaterial;TW.root.traverse(o=>{if(o.isMesh&&[].concat(o.material).some(m=>m.userData?.cyber==='BAY_WATER')){waterMaterial=[].concat(o.material).find(m=>m.userData?.cyber==='BAY_WATER');o.visible=false;}});BRICKELL_GEOGRAPHY.materials={river:cityWaterMaterial('river'),water:cityWaterMaterial('bay'),road:find(/ASPHALT|ROAD/i)||ground.material,marking:find(/MARK_Y/i)||ground.material,land:find(/PAVE|SIDEWALK|CONCRETE/i)||ground.material};
+ installCityWaterHorizon(root,d.bounds);
  // Prepare all templates before changing any source placement records.
  const records=[];const templates=new Map(skyline.templates);const copies=[];for(const q of d.placements){const b=BUILDINGS.find(b=>b.n===q.n);if(!b)throw Error('Missing original building '+q.n);if(q.n!==1)copies.push([b,q,await cloneOriginalArchitecture(b)]);else copies.push([b,q,null]);}
  for(const [b,q,copy]of copies){const old={cx:b.cx,cz:b.cz};records.push({b,q,old});if(copy)templates.set(b.n,copy);if(copy){copy.position.set(q.x,0,q.z);copy.rotation.y=q.yaw;root.add(copy);indexPortFloors(copy,BRICKELL_GEOGRAPHY.floorGrid,false);}else{const holder=new THREE.Group();holder.position.set(q.x,0,q.z);holder.rotation.y=q.yaw;for(const o of (b.geographicRoot?[b.geographicRoot]:b.objs||[])){if(!o.parent)continue;scene.attach(o);o.position.x-=old.cx;o.position.z-=old.cz;holder.add(o);}root.add(holder);indexPortFloors(holder,BRICKELL_GEOGRAPHY.floorGrid,false);}
@@ -9675,7 +9681,7 @@ async function buildGeographicBrickell(){if(BRICKELL_GEOGRAPHY.ready)return BRIC
  }
  const hospital=HOSPITAL.building;HOSPITAL.x=hospital.door.x+hospital.door.nx*3.5;HOSPITAL.z=hospital.door.z+hospital.door.nz*3.5;
  installGeographicInfill(root,d,templates);migrateGeographicAnchors(records);installGeographicStreet(root,street);migrateBrickellTower(d.tower);CYBER.city.visible=false;CYBER.street.visible=false;ground.visible=false;scene.add(root);BRICKELL_GEOGRAPHY.active=true;BRICKELL_GEOGRAPHY.ready=true;mapView={x:P.x>500?P.x:d.spawn[0],z:P.x>500?P.z:d.spawn[1],zoom:1};mapTarget={...mapView};mapDirty=true;
- if(new URLSearchParams(location.search).get('area')==='port'||PORT_GEOGRAPHY.root)await buildPortMiami();d.headquarters=PORT_GEOGRAPHY.data?.headquarters;await streamBrickell(P.x>500?P.x:d.spawn[0],P.x>500?P.z:d.spawn[1]);return BRICKELL_GEOGRAPHY;
+ if(new URLSearchParams(location.search).get('area')==='port'||PORT_GEOGRAPHY.root)await buildPortMiami();d.headquarters=PORT_GEOGRAPHY.data?.headquarters;await streamBrickell(P.x>500?P.x:d.tower.x,P.x>500?P.z:d.tower.z);return BRICKELL_GEOGRAPHY;
  })().catch(e=>{BRICKELL_GEOGRAPHY.promise=null;throw e;});}
 function migrateGeographicAnchors(records){
  const anchor=p=>{const source=records.reduce((a,b)=>Math.hypot(p[0]-b.old.cx,p[1]-b.old.cz)<Math.hypot(p[0]-a.old.cx,p[1]-a.old.cz)?b:a);return source.q.nearestRoad.slice();};
@@ -9718,25 +9724,144 @@ function updateMappedBuildingCollisions(){if(!geographicWorldActive())return;con
 setInterval(updateMappedBuildingCollisions,400);
 CC_GAME.mappedCityStats=()=>({loadedBuildings:MAPPED_CITY.buildings,loadedChunks:MAPPED_CITY.colliders.size,activeWalls:MAPPED_CITY.active.size});
 
+// Shared dielectric water with world-space, multi-scale wind ripples and existing scene reflections.
+const CITY_WATER={time:{value:0},rain:{value:1},hasEnvironment:{value:0},materials:new Map(),environment:null};
+function cityWaterMaterial(kind='bay'){if(CITY_WATER.materials.has(kind))return CITY_WATER.materials.get(kind);const river=kind==='river',WaterMaterial=THREE.MeshPhysicalMaterial||THREE.MeshStandardMaterial,material=new WaterMaterial({name:'Miami '+kind+' water',color:river?0x163f42:0x124a56,emissive:river?0x061c20:0x062831,emissiveIntensity:.4,metalness:0,roughness:river?.23:.18,clearcoat:.25,clearcoatRoughness:.2,reflectivity:.28,envMap:CYBER.probeEnv||null,envMapIntensity:1.1});material.userData.cityWater=true;material.userData.cyber=river?'RIVER':'BAY_WATER';material.extensions={...material.extensions,derivatives:true};
+ material.onBeforeCompile=shader=>{Object.assign(shader.uniforms,{uCityWaterTime:CITY_WATER.time,uCityWaterRain:CITY_WATER.rain,uCityWaterHasEnvironment:CITY_WATER.hasEnvironment});shader.vertexShader='varying vec3 vCityWaterWorld;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvCityWaterWorld=(modelMatrix*vec4(transformed,1.0)).xyz;');shader.fragmentShader='uniform float uCityWaterTime;\nuniform float uCityWaterRain;\nuniform float uCityWaterHasEnvironment;\nvarying vec3 vCityWaterWorld;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+ vec2 waterXZ=vCityWaterWorld.xz;
+ float warp=sin(waterXZ.x*.013+waterXZ.y*.021+uCityWaterTime*.05)*.7;
+ vec2 d0=vec2(.16,.09),d1=vec2(-.31,.22),d2=vec2(.91,.41),d3=vec2(-1.8,2.1),d4=vec2(4.4,-1.3);
+ float p0=dot(waterXZ,d0)+uCityWaterTime*.55;
+ float p1=dot(waterXZ,d1)-uCityWaterTime*.8+warp;
+ float p2=dot(waterXZ,d2)+uCityWaterTime*1.25+warp*.4;
+ float p3=dot(waterXZ,d3)-uCityWaterTime*1.8;
+ float p4=dot(waterXZ,d4)+uCityWaterTime*2.2;
+ float pixelFootprint=max(length(dFdx(waterXZ)),length(dFdy(waterXZ)));
+ float fine=1.0-smoothstep(.2,2.8,pixelFootprint);
+ vec2 slope=.21*d0*cos(p0)+.075*d1*cos(p1)+fine*.025*d2*cos(p2)+fine*fine*(.006*d3*cos(p3)+.0025*d4*cos(p4));
+ vec2 cell=floor(waterXZ/1.4),local=fract(waterXZ/1.4)-.5;
+ float seed=fract(sin(dot(cell,vec2(127.1,311.7)))*43758.5453);
+ float age=fract(uCityWaterTime*.45+seed),radius=.03+.34*age;
+ float ring=exp(-pow((length(local)-radius)*50.0,2.0))*pow(1.0-age,2.0);
+ slope+=normalize(local+vec2(.0001))*ring*.014*uCityWaterRain*fine;
+ normal=normalize(mat3(viewMatrix)*vec3(-slope.x,1.0,-slope.y));`);shader.fragmentShader=shader.fragmentShader.replace('#include <clearcoat_normal_fragment_maps>',`#include <clearcoat_normal_fragment_maps>
+ #ifdef CLEARCOAT
+ clearcoatNormal=normal;
+ #endif`);shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+ vec3 waterView=normalize(cameraPosition-vCityWaterWorld);
+ float waterFresnel=pow(1.0-clamp(dot(waterView,normalize(vec3(-slope.x,1.0,-slope.y))),0.0,1.0),5.0);
+ totalEmissiveRadiance+=vec3(.012,.026,.035)*waterFresnel*(1.0-uCityWaterHasEnvironment);
+ `);};material.customProgramCacheKey=()=> 'miami-water-natural-v2';CITY_WATER.materials.set(kind,material);return material;}
+function updateCityWater(time){CITY_WATER.time.value=time;CITY_WATER.rain.value=CYBER.rain?1:0;const environment=CYBER.probeEnv||null;CITY_WATER.hasEnvironment.value=environment?1:0;if(environment!==CITY_WATER.environment){CITY_WATER.environment=environment;for(const material of CITY_WATER.materials.values()){const changed=!!material.envMap!==!!environment;material.envMap=environment;if(changed)material.needsUpdate=true;}}}
+function installCityWaterHorizon(root,bounds){const [x0,z0,x1,z1]=bounds,mesh=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0+16000,z1-z0+16000),cityWaterMaterial('bay'));mesh.name='Continuous bay water';mesh.rotation.x=-Math.PI/2;mesh.position.set((x0+x1)/2,-.5,(z0+z1)/2);mesh.receiveShadow=false;root.add(mesh);}
+
 // Scallywag-only automatic neighborhood helicopter service. Shares existing art assets.
 const SCALLY_SHUTTLE={ready:false,loading:false,riding:false,phase:'parked',index:0,timer:0,pads:[],g:null,route:[],leg:0,error:null};
-function shuttleAllowed(){return P.gi===SCALLY||isScallywagMechAlly(P);}
+function shuttleAllowed(){return P.state!=='ko'&&!P.jailT;}
 function shuttleHome(){const [x,y,z]=TOWER.helipad;return {id:'tower',name:'Scallywag Towers',x,y,z};}
 function shuttleMoveToward(s,target,dt,speed){const dx=target.x-s.x,dy=target.y-s.y,dz=target.z-s.z,d=Math.hypot(dx,dy,dz),step=Math.min(d,speed*dt);if(d){s.x+=dx/d*step;s.y+=dy/d*step;s.z+=dz/d*step;}if(Math.hypot(dx,dz)>.01)s.yaw=Math.atan2(dx,dz);if(d<=step+.001){s.x=target.x;s.y=target.y;s.z=target.z;return true;}return false;}
 const shuttleUI=document.createElement('div');shuttleUI.id='scallywagShuttle';shuttleUI.hidden=true;document.body.appendChild(shuttleUI);
 const shuttleStyle=document.createElement('style');shuttleStyle.textContent='#scallywagShuttle{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:25;background:#101920f2;border:1px solid #91d8c4;border-radius:8px;padding:14px 18px;color:#e5f8ef;font:14px sans-serif;max-width:90vw;text-align:center}#scallywagShuttle[hidden]{display:none}#scallywagShuttle button{margin:9px 5px 0;padding:9px 14px;background:#213d3a;border:1px solid #91d8c4;color:white;border-radius:4px;cursor:pointer}';document.head.appendChild(shuttleStyle);
 function shuttlePad(p){const g=new THREE.Group();g.position.set(p.x,p.y-.04,p.z);const mat=new THREE.MeshStandardMaterial({color:0x16252c,roughness:.8}),paint=new THREE.MeshBasicMaterial({color:0x91d8c4,side:THREE.DoubleSide});const base=new THREE.Mesh(new THREE.BoxGeometry(20,.08,20),mat);g.add(base);const ring=new THREE.Mesh(new THREE.RingGeometry(7,7.18,48),paint);ring.rotation.x=-Math.PI/2;ring.position.y=.051;g.add(ring);for(const [x,z,w,d]of [[-2,0,.4,5],[2,0,.4,5],[0,0,4,.4]]){const bar=new THREE.Mesh(new THREE.BoxGeometry(w,.025,d),paint);bar.position.set(x,.06,z);g.add(bar);}const canvas=document.createElement('canvas');canvas.width=512;canvas.height=64;const c=canvas.getContext('2d');c.fillStyle='#91d8c4';c.font='bold 28px sans-serif';c.textAlign='center';c.fillText('SCALLYWAGS ONLY',256,42);const label=new THREE.Mesh(new THREE.PlaneGeometry(12,1.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,side:THREE.DoubleSide}));label.rotation.x=-Math.PI/2;label.position.set(0,.07,8.5);g.add(label);scene.add(g);p.root=g;solids.push({x0:p.x-10,x1:p.x+10,z0:p.z-10,z1:p.z+10,h:p.y,y0:p.y-.08,scallywagPad:true});}
-async function initScallywagShuttle(){const s=SCALLY_SHUTTLE;if(s.ready||s.loading||!HELI.ready||!TW.root)return;s.loading=true;try{if(geographicLayoutRequested())await buildGeographicBrickell();const home=shuttleHome();let stops;if(geographicWorldActive()){const data=await geographicJSON('geodata/scallywag-helipads.json');stops=data.stops;}else{stops=BUILDINGS.filter((b,i)=>i%7===0).map((b,i)=>({id:'district-'+i,name:GANGS[i]?.name||'City district '+(i+1),x:b.cx,z:b.cz,y:b.topY+.12}));}s.pads=[home,...stops];for(const p of stops)shuttlePad(p);s.g=HELI.g.clone(true);s.g.name='Scallywag neighborhood shuttle';s.g.visible=true;scene.add(s.g);s.rotor=s.g.children[HELI.g.children.indexOf(HELI.rotor)];s.tail=s.g.children[HELI.g.children.indexOf(HELI.tail)];Object.assign(s,{x:home.x,y:home.y,z:home.z,yaw:Math.PI/2,ready:true});s.g.position.set(s.x,s.y,s.z);s.g.rotation.y=s.yaw;}catch(e){s.error=e.message;console.warn('[Scallywag shuttle]',e);}finally{s.loading=false;}}
-function shuttleRenderUI(){const s=SCALLY_SHUTTLE;if(!s.ready||game.state!=='playing'||P.inside){shuttleUI.hidden=true;return;}if(s.riding){shuttleUI.hidden=false;const p=s.pads[s.index];shuttleUI.innerHTML='<b>SCALLYWAG AIR · '+(s.phase==='parked'?'Ready at '+p.name:s.phase==='dwell'?'Landed · '+p.name:'En route · '+p.name)+'</b><br><span>'+ (s.phase==='parked'?'Tour all reserved neighborhood pads, then return to the tower.':s.phase==='dwell'?'Departing in '+Math.ceil(s.timer)+'s · stay aboard to continue.':'Automatic flight · landing controls locked for safety.')+'</span>'+ (s.phase==='parked'?'<br><button data-action="go">Go — Full Tour</button>':'')+(['parked','dwell'].includes(s.phase)?'<button data-action="exit">Exit helicopter</button>':'');}else{const near=Math.hypot(P.x-s.x,P.z-s.z)<12&&Math.abs(P.y-s.y)<5&&['parked','dwell'].includes(s.phase);shuttleUI.hidden=!near;if(near)shuttleUI.innerHTML='<b>Scallywag Air · reserved for Scallywags</b><br><button data-action="board">Board helicopter [T]</button>';}}
-function shuttleBoard(){const s=SCALLY_SHUTTLE;if(!s.ready||s.riding||!['parked','dwell'].includes(s.phase)||Math.hypot(P.x-s.x,P.z-s.z)>12||Math.abs(P.y-s.y)>5||P.car||P.inside||HELI.on||TR.ride)return false;if(!shuttleAllowed()){showBanner('Scallywag Air','Reserved for Scallywags. Assign your character to the Scallywags to board.');return false;}s.riding=true;P.armed=false;P.atk=null;P.flying=false;P.vx=P.vy=P.vz=0;rig.root.visible=false;shuttleRenderUI();return true;}
+async function initScallywagShuttle(){const s=SCALLY_SHUTTLE;if(s.ready||s.loading||!HELI.ready||!TW.root)return;s.loading=true;try{if(geographicLayoutRequested())await buildGeographicBrickell();const home=shuttleHome();let stops;if(geographicWorldActive()){const data=await geographicJSON('geodata/scallywag-helipads.json');stops=data.stops;}else{stops=BUILDINGS.filter((b,i)=>i%7===0).map((b,i)=>({id:'district-'+i,name:GANGS[i]?.name||'City district '+(i+1),x:b.cx,z:b.cz,y:b.topY+.12}));}s.pads=[home,...stops];for(const p of stops)shuttlePad(p);const imported=await loadScallywagHelicopter();s.g=imported.clone(true);s.g.name='Scallywag neighborhood shuttle';s.g.visible=true;scene.add(s.g);s.rotor=s.g.getObjectByName('shuttleRotor');s.tail=s.g.getObjectByName('shuttleTailRotor');Object.assign(s,{x:home.x,y:home.y,z:home.z,yaw:Math.PI/2,ready:true});s.g.position.set(s.x,s.y,s.z);s.g.rotation.y=s.yaw;}catch(e){s.error=e.message;console.warn('[Scallywag shuttle]',e);}finally{s.loading=false;}}
+function shuttleMarkup(html){if(shuttleUI.innerHTML!==html)shuttleUI.innerHTML=html;}
+function shuttleRenderUI(){const s=SCALLY_SHUTTLE;if(!s.ready||game.state!=='playing'||P.inside){shuttleUI.hidden=true;return;}if(s.riding){shuttleUI.hidden=false;const p=s.pads[s.index];shuttleMarkup('<b>SCALLYWAG AIR · '+(s.phase==='parked'?'Ready at '+p.name:s.phase==='dwell'?'Landed · '+p.name:'En route · '+p.name)+'</b><br><span>'+(s.phase==='parked'?'Tour all reserved neighborhood pads, then return to the tower.':s.phase==='dwell'?'Departing in '+Math.ceil(s.timer)+'s · stay aboard to continue.':'Automatic flight · drag or use arrows to look around.')+'</span>'+(s.phase==='parked'?'<br><button data-action="go">Go — Full Tour</button>':'')+(['parked','dwell'].includes(s.phase)?'<button data-action="exit">Exit helicopter</button>':''));}else{const near=Math.hypot(P.x-s.x,P.z-s.z)<12&&Math.abs(P.y-s.y)<5&&['parked','dwell'].includes(s.phase);shuttleUI.hidden=!near;if(near)shuttleMarkup('<b>Scallywag Air · reserved helipad</b><br><button data-action="board">Board helicopter [T]</button>');}}
+
+function shuttleBoard(){const s=SCALLY_SHUTTLE;if(!s.ready||s.riding||!['parked','dwell'].includes(s.phase)||Math.hypot(P.x-s.x,P.z-s.z)>12||Math.abs(P.y-s.y)>5||P.car||P.inside||HELI.on||TR.ride)return false;if(!shuttleAllowed()){showBanner('Scallywag Air','You can board when you are conscious and out of custody.');return false;}s.riding=true;cam.yaw=s.yaw+Math.PI;cam.pitch=.3;P.armed=false;P.atk=null;P.flying=false;P.vx=P.vy=P.vz=0;rig.root.visible=false;shuttleRenderUI();return true;}
 function shuttleExit(){const s=SCALLY_SHUTTLE;if(!s.riding||!['parked','dwell'].includes(s.phase))return false;s.riding=false;P.x=s.x+5;P.z=s.z;P.y=s.y;P.vx=P.vy=P.vz=0;P.grounded=true;P.flying=false;rig.root.visible=true;rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);shuttleRenderUI();return true;}
-function shuttleSetLeg(index){const s=SCALLY_SHUTTLE,p=s.pads[index];s.index=index;const altitude=solids.reduce((height,b)=>Number.isFinite(b.h)&&b.h<1000?Math.max(height,b.h+45):height,Math.max(240,s.y+70,p.y+70));s.route=[{x:s.x,y:altitude,z:s.z},{x:p.x,y:altitude,z:p.z},{x:p.x,y:p.y,z:p.z}];s.leg=0;s.phase='flight';}
+function shuttleSegmentHits(a,b,box){let lo=0,hi=1;for(const axis of ['x','z']){const delta=b[axis]-a[axis],min=box[axis+'0']-9,max=box[axis+'1']+9;if(Math.abs(delta)<1e-8){if(a[axis]<min||a[axis]>max)return false;}else{let l=(min-a[axis])/delta,h=(max-a[axis])/delta;if(l>h)[l,h]=[h,l];lo=Math.max(lo,l);hi=Math.min(hi,h);if(lo>hi)return false;}}return true;}
+function planShuttleRoute(start,end,obstacles){const count=Math.max(1,Math.ceil(Math.hypot(end.x-start.x,end.z-start.z)/60)),points=Array.from({length:count+1},(_,i)=>({x:start.x+(end.x-start.x)*i/count,z:start.z+(end.z-start.z)*i/count})),heights=[];for(let i=0;i<count;i++){let height=65;for(const box of obstacles)if(Number.isFinite(box.x0)&&shuttleSegmentHits(points[i],points[i+1],box))height=Math.max(height,box.h+12);heights.push(height);}const route=points.map((p,i)=>({...p,y:Math.max(heights[Math.max(0,i-1)]||65,heights[Math.min(count-1,i)]||65,i===0?start.y+14:0,i===count?end.y+14:0)}));route.push({x:end.x,y:end.y,z:end.z});return route;}
+function shuttleSetLeg(index){const s=SCALLY_SHUTTLE,p=s.pads[index];s.index=index;const obstacles=typeof BRICKELL_GEOGRAPHY!=='undefined'&&BRICKELL_GEOGRAPHY.data?.flightObstacles||solids;s.route=planShuttleRoute(s,p,obstacles);s.leg=0;s.phase='flight';}
+
 function shuttleGo(){const s=SCALLY_SHUTTLE;if(!s.riding||s.phase!=='parked'||!shuttleAllowed())return false;shuttleSetLeg((s.index+1)%s.pads.length);shuttleRenderUI();return true;}
-shuttleUI.onclick=e=>{const a=e.target.dataset.action;if(a==='go')shuttleGo();if(a==='board')shuttleBoard();if(a==='exit')shuttleExit();};
+shuttleUI.onclick=e=>{const a=e.target.closest('[data-action]')?.dataset.action;if(a==='go')shuttleGo();if(a==='board')shuttleBoard();if(a==='exit')shuttleExit();};
 addEventListener('keydown',e=>{if(e.code!=='KeyT'||e.repeat||game.state!=='playing'||window.CC_OPEN||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(SCALLY_SHUTTLE.riding){e.preventDefault();e.stopImmediatePropagation();shuttleExit();}else if(shuttleBoard()){e.preventDefault();e.stopImmediatePropagation();}},true);
-function updateScallywagShuttle(dt){const s=SCALLY_SHUTTLE;if(!s.ready){if(!s.loading&&!s.error)initScallywagShuttle();return;}if(s.phase==='flight'){const p=s.pads[s.index];if(s.leg===2&&geographicWorldActive()&&!s.floorReady){s.floorReady=true;s.waitingFloor=true;streamBrickell(p.x,p.z).then(()=>{s.waitingFloor=false;}).catch(e=>{s.error=e.message;s.waitingFloor=true;showBanner('Scallywag Air','Holding above the helipad while ground data reloads');setTimeout(()=>{s.floorReady=false;},2000);});}if(!s.waitingFloor&&shuttleMoveToward(s,s.route[s.leg],dt,s.leg===1?110:22)){s.leg++;if(s.leg===3){s.phase=s.index===0?'parked':'dwell';s.timer=12;s.floorReady=false;showBanner('Scallywag Air',s.index===0?'Tour complete · back at Scallywag Towers':p.name+' · reserved helipad · 12 second stop');}}}else if(s.phase==='dwell'){s.timer-=dt;if(s.timer<=0)shuttleSetLeg((s.index+1)%s.pads.length);}s.g.visible=true;s.g.position.set(s.x,s.y,s.z);s.g.rotation.set(0,s.yaw,0);if(s.phase==='flight'){s.rotor.rotation.y+=dt*28;s.tail.rotation.x+=dt*40;}if(s.riding){Object.assign(P,{x:s.x,y:s.y+.8,z:s.z,vx:0,vy:0,vz:0,grounded:false});rig.root.visible=false;}s.uiTimer=(s.uiTimer||0)-dt;if(s.uiTimer<=0){shuttleRenderUI();s.uiTimer=.25;}}
-function shuttleCamera(dt){const s=SCALLY_SHUTTLE;const target=new V3(s.x-Math.sin(s.yaw)*23,s.y+10,s.z-Math.cos(s.yaw)*23);camera.position.lerp(target,damp(3,dt));camera.lookAt(s.x,s.y+2,s.z);cam.focus.set(s.x,s.y+2,s.z);}
+function updateScallywagShuttle(dt){const s=SCALLY_SHUTTLE;if(!s.ready){if(!s.loading&&!s.error)initScallywagShuttle();return;}if(s.phase==='flight'){const p=s.pads[s.index];if(s.leg===s.route.length-1&&geographicWorldActive()&&!s.floorReady){s.floorReady=true;s.waitingFloor=true;streamBrickell(p.x,p.z).then(()=>{s.waitingFloor=false;}).catch(e=>{s.error=e.message;s.waitingFloor=true;showBanner('Scallywag Air','Holding above the helipad while ground data reloads');setTimeout(()=>{s.floorReady=false;},2000);});}if(!s.waitingFloor&&shuttleMoveToward(s,s.route[s.leg],dt,Math.hypot(s.route[s.leg].x-s.x,s.route[s.leg].z-s.z)>1?75:18)){s.leg++;if(s.leg===s.route.length){s.phase=s.index===0?'parked':'dwell';s.timer=12;s.floorReady=false;showBanner('Scallywag Air',s.index===0?'Tour complete · back at Scallywag Towers':p.name+' · reserved helipad · 12 second stop');}}}else if(s.phase==='dwell'){s.timer-=dt;if(s.timer<=0)shuttleSetLeg((s.index+1)%s.pads.length);}s.g.visible=true;s.g.position.set(s.x,s.y,s.z);s.g.rotation.set(0,s.yaw,0);if(s.phase==='flight'){if(s.rotor)s.rotor.rotation.y+=dt*28;if(s.tail)s.tail.rotation.x+=dt*40;}if(s.riding){Object.assign(P,{x:s.x,y:s.y+.8,z:s.z,vx:0,vy:0,vz:0,grounded:false});rig.root.visible=false;}s.uiTimer=(s.uiTimer||0)-dt;if(s.uiTimer<=0){shuttleRenderUI();s.uiTimer=.25;}}
+function shuttleCamera(dt){const s=SCALLY_SHUTTLE;if(keys.ArrowLeft)cam.yaw+=2.2*dt;if(keys.ArrowRight)cam.yaw-=2.2*dt;if(keys.ArrowUp)cam.pitch-=1.2*dt;if(keys.ArrowDown)cam.pitch+=1.2*dt;cam.pitch=clamp(cam.pitch,-.35,1.15);const distance=clamp(CFG.camDist*2.4,12,30),target=new V3(s.x+Math.sin(cam.yaw)*Math.cos(cam.pitch)*distance,s.y+3+Math.sin(cam.pitch)*distance,s.z+Math.cos(cam.yaw)*Math.cos(cam.pitch)*distance);camera.position.lerp(target,damp(4,dt));camera.lookAt(s.x,s.y+2,s.z);cam.focus.set(s.x,s.y+2,s.z);}
+
 CC_GAME.scallywagShuttle={state:SCALLY_SHUTTLE,board:shuttleBoard,go:shuttleGo,exit:shuttleExit};
+
+let scallywagHelicopterPromise=null;
+function loadScallywagHelicopter(){if(scallywagHelicopterPromise)return scallywagHelicopterPromise;scallywagHelicopterPromise=loadGLBCharacter('models/vehicles/scallywag-neon-helicopter.glb','scallywag-helicopter').then(asset=>{const model=asset.scene;animateUploadedRotor(model);model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),factor=12.8/Math.max(size.x,size.z);if(!Number.isFinite(factor)||factor<=0)throw Error('Helicopter has invalid bounds');const wrapper=new THREE.Group();wrapper.name='Uploaded neon helicopter';model.scale.multiplyScalar(factor);model.position.x-=(bounds.min.x+bounds.max.x)*.5*factor;model.position.y-=bounds.min.y*factor;model.position.z-=(bounds.min.z+bounds.max.z)*.5*factor;model.traverse(o=>{if(o.isMesh){o.castShadow=false;for(const m of [].concat(o.material)){if(m.map)m.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());if(m.isMeshStandardMaterial){m.envMap=glbEnvMap();m.envMapIntensity=.8;m.roughness=Math.max(.35,m.roughness);m.needsUpdate=true;}}}});wrapper.add(model);if(HELI.g&&!HELI.on&&!HELI.bullyTour){HELI.g.clear();HELI.g.add(wrapper.clone(true));HELI.rotor=HELI.g.getObjectByName('shuttleRotor');HELI.tail=new THREE.Object3D();HELI.g.add(HELI.tail);}return wrapper;}).catch(error=>{scallywagHelicopterPromise=null;throw error;});return scallywagHelicopterPromise;}
+
+function animateUploadedRotor(model){const meshes=[];model.traverse(o=>{if(o.isMesh)meshes.push(o);});for(const mesh of meshes){const g=mesh.geometry,p=g.attributes.position,index=g.index;if(!index)continue;const body=[],rotor=[];for(let i=0;i<index.count;i+=3){const ids=[index.getX(i),index.getX(i+1),index.getX(i+2)],x=ids.reduce((n,id)=>n+p.getX(id),0)/3,y=ids.reduce((n,id)=>n+p.getY(id),0)/3,z=ids.reduce((n,id)=>n+p.getZ(id),0)/3,isRotor=ids.every(id=>p.getY(id)>.327)&&y<.365&&Math.hypot(x,z-.075)>.055&&z>-.355;(isRotor?rotor:body).push(...ids);}if(rotor.length<900)continue;const geometry=indices=>{const out=new THREE.BufferGeometry();for(const [key,a]of Object.entries(g.attributes))out.setAttribute(key,a);out.setIndex(new THREE.BufferAttribute(new Uint32Array(indices),1));out.computeBoundingSphere();return out;};mesh.geometry=geometry(body);const pivot=new THREE.Group();pivot.name='shuttleRotor';pivot.position.set(0,.347,.075);const blades=new THREE.Mesh(geometry(rotor),mesh.material);blades.position.set(0,-.347,-.075);pivot.add(blades);mesh.add(pivot);mesh.userData.rotorTriangles=rotor.length/3;return pivot;}throw Error('Uploaded helicopter rotor could not be identified safely');}
+
+// Named uploaded Skydeck staff and BobbyBeyond's private underground room.
+const SKYDECK_STAFF={ready:false,actors:{},network:null,returnPoint:null};
+function staffPathPoint(role,index){const x=TOWER.center[0],z=TOWER.center[1];const route=role==='waitress'?[[-15,-14],[-5,-16],[6,-16],[14,-12],[14,12],[5,17],[-7,17],[-15,12]]:[[0,-19]];const p=route[index%route.length];return [x+p[0],z+p[1],route.length];}
+function createSkydeckStaff(id,role,x,y,z){const e=castNpc(id,x,y,z,Math.PI,{special:'skydeckStaff',clip:'idle'});Object.assign(e,{skydeckResident:true,skydeckStaff:true,staffRole:role,staffStop:0,staffWait:0,geographicPosition:true});e.scale=1;e.rig.root.scale.setScalar(1);SKYDECK_STAFF.actors[id]=e;TW.cast[id]=e;const ready=CHAR_MODELS[id]?Promise.resolve(CHAR_MODELS[id]):loadGLBCharacter(CHAR_SRC(id),id);ready.then(g=>{CHAR_MODELS[id]=g;if(!isDeletedCharacter(id))dressNpc(e.rig);}).catch(error=>console.warn('[staff model]',id,error));return e;}
+function stepSkydeckStaff(e,dt){animateAuthoredStaff(e,dt);if(characterPlacementStep(e))return true;if(e.deletedCast||isDeletedCharacter(e.char)){e.rig.root.visible=false;return true;}e.fight=null;e.follow=false;e.target=null;e.atk=null;e.swimming=false;e.inHeli=false;e.y=e.staffRole==='hacker'?-12:TOWER.deck;e.homeY=e.y;e.grounded=true;if(e.staffRole==='guest')return stepSkydeckGuest(e,dt);if(e.staffRole==='barStanding'){e.x=TOWER.pool[1]+2.4;e.z=TOWER.center[1]+(e.char==='blondie'?-4:4);e.pose=null;e.vx=e.vz=0;e.yaw=Math.PI/2;return true;}if(e.staffRole==='bartender'){e.x=TOWER.bar[0]+.35;e.z=TOWER.bar[1];e.pose=null;e.vx=e.vz=0;e.yaw=Math.PI/2;return true;}if(e.staffRole==='barGuest'){e.x=TOWER.center[0]-8.05;e.z=TOWER.bar[1]-4.5+e.barSeat*3;e.y=TOWER.deck+.4;e.pose='drink';e.vx=e.vz=0;e.yaw=-Math.PI/2;return true;}if(e.staffRole==='hacker'){e.x=TOWER.center[0]+1;e.z=TOWER.center[1]-1.7;e.yaw=Math.PI;e.vx=e.vz=0;e.rig.idleClip='talkA';return true;}if(e.staffRole==='dancer'){const [x,z]=staffPathPoint('dancer',0);e.x=x;e.z=z;e.vx=e.vz=0;e.rig.idleClip='idle';e.danceT=(e.danceT||0)+dt;e.yaw=Math.PI+Math.sin(e.danceT*.6)*.3;e.pose='dance';return true;}e.pose=null;const [tx,tz,count]=staffPathPoint('waitress',e.staffStop);if(e.staffWait>0){e.staffWait-=dt;e.vx=e.vz=0;return true;}const dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz),step=Math.min(d,dt*.85);if(d<.15){e.staffStop=(e.staffStop+1)%count;e.staffWait=2.5;e.vx=e.vz=0;}else{[e.x,e.z]=resolveWalls(e,e.x+dx/d*step,e.z+dz/d*step,e.y);e.yaw=Math.atan2(dx,dz);e.vx=dx/d*.85;e.vz=dz/d*.85;}e.home=[e.x,e.z];return true;}
+function buildBobbyNetwork(){const x=TOWER.center[0],z=TOWER.center[1],root=new THREE.Group();root.name='BobbyBeyond private underground network';root.visible=false;scene.add(root);const dark=new THREE.MeshStandardMaterial({color:0x111923,roughness:.65}),metal=new THREE.MeshStandardMaterial({color:0x25323f,metalness:.5,roughness:.4}),cyan=new THREE.MeshBasicMaterial({color:0x44eadc}),pink=new THREE.MeshBasicMaterial({color:0xb04fd2});const part=(w,h,d,px,py,pz,mat=dark)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x+px,py,z+pz);root.add(o);if(h>=1&&py< -6)solids.push({x0:x+px-w/2,x1:x+px+w/2,z0:z+pz-d/2,z1:z+pz+d/2,y0:py-h/2,h:py+h/2});return o;};part(14,.2,12,0,-12.1,0);part(14,.2,12,0,-5.9,0);for(const sx of [-1,1])part(.25,6,12,sx*7,-9,0);part(14,6,.25,0,-9,-6);part(14,6,.25,0,-9,6);for(const sx of [-1,1]){solids.push({x0:x+sx*7-.15,x1:x+sx*7+.15,z0:z-6,z1:z+6,y0:-12,h:-6});}for(const sz of [-1,1])solids.push({x0:x-7,x1:x+7,z0:z+sz*6-.15,z1:z+sz*6+.15,y0:-12,h:-6});
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=256;const c=canvas.getContext('2d');c.fillStyle='#061322';c.fillRect(0,0,512,256);c.font='bold 23px monospace';c.fillStyle='#4cf7d6';c.fillText('BEYOND // PRIVATE MESH',22,36);c.font='16px monospace';['BRICKELL UPLINK     CONNECTED','DOWNTOWN RELAY     ENCRYPTED','SKYDECK NODE       PRIVATE','PORT MIRROR        ONLINE','LOCAL SIMULATION // NO PUBLIC ACCESS'].forEach((text,i)=>c.fillText(text,22,78+i*32));const screen=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas)});for(let i=0;i<3;i++){part(2.6,1.5,.1,-3+i*3,-9.8,-4.7,screen);part(2.9,.12,1.1,-3+i*3,-11,-4.6,metal);}for(const sx of [-1,1])for(let row=0;row<3;row++){part(1.25,3.4,1.2,sx*5.5,-10.2,-2.8+row*3,metal);for(let k=0;k<4;k++)part(.7,.045,.03,sx*5.5,-11.3+k*.7,-2.16+row*3,k%2?pink:cyan);}part(11,.05,.05,0,-6.5,-5.6,cyan);part(11,.05,.05,0,-6.5,5.6,pink);
+ const exitPivot=new THREE.Group();root.add(exitPivot);const room={ox:x,oz:z,doorZ:4.5,camMax:4,ceil:-6,floorY:-12,exitAmt:0,exitPivot,extras:[],root,lights:[0x73ffe2,0x995aff]};INTERIORS['bobby-network']=room;const hatch={x:x-21.5,z:z+12,y:.05};const hatchMesh=new THREE.Mesh(new THREE.BoxGeometry(1.4,.06,1.4),metal);hatchMesh.position.set(hatch.x,hatch.y,hatch.z);scene.add(hatchMesh);SKYDECK_STAFF.network={root,room,hatch,screen};return room;}
+function enterBobbyNetwork(){if(!SKYDECK_STAFF.ready||P.inside||SCALLY_SHUTTLE.riding||HELI.on||P.car||P.jailT)return false;const {hatch,room,root}=SKYDECK_STAFF.network;if(Math.hypot(P.x-hatch.x,P.z-hatch.z)>2.5||Math.abs(P.y) >2)return false;SKYDECK_STAFF.returnPoint={x:hatch.x-1.3,y:groundAt(hatch.x-1.3,hatch.z,1),z:hatch.z};P.inside={kind:'bobby-network',door:{n:'private',x:hatch.x,z:hatch.z,nx:-1,nz:0,word:'Private service access'}};Object.assign(P,{x:room.ox,y:-12,z:room.oz+3,vx:0,vy:0,vz:0,flying:false,grounded:true});root.visible=true;rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);cam.pitch=.2;cam.yaw=0;inLightA.position.set(room.ox-3,-8,room.oz-2);inLightB.position.set(room.ox+4,-8,room.oz+2);inLightA.color.setHex(0x73ffe2);inLightB.color.setHex(0x995aff);inLightA.intensity=2.5;inLightB.intensity=1.5;inLightA.distance=inLightB.distance=20;document.body.classList.add('inside');showBanner('BobbyBeyond','Private underground cyber network');return true;}
+function exitBobbyNetwork(){if(P.inside?.kind!=='bobby-network')return false;const point=SKYDECK_STAFF.returnPoint;leaveInterior();P.inside=null;Object.assign(P,{...point,vx:0,vy:0,vz:0,grounded:true,flying:false});rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);SKYDECK_STAFF.network.root.visible=false;return true;}
+const exitBeforeBobbyNetwork=exitInterior;exitInterior=function(){if(P.inside?.kind==='bobby-network')return exitBobbyNetwork();return exitBeforeBobbyNetwork();};
+const networkAccess=document.createElement('button');networkAccess.id='privateNetworkAccess';networkAccess.textContent='G · Open service hatch';networkAccess.hidden=true;networkAccess.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);padding:10px 16px;background:#101b25;color:#8bf8d8;border:1px solid #5e9b91;z-index:8';networkAccess.onclick=enterBobbyNetwork;document.body.appendChild(networkAccess);
+addEventListener('keydown',e=>{if(e.code==='KeyG'&&!e.repeat&&!networkAccess.hidden&&game.state==='playing'&&!window.CC_OPEN){e.preventDefault();e.stopImmediatePropagation();enterBobbyNetwork();}},true);
+function updateSkydeckStaff(dt){if(!TOWER||!TW.root||geographicLayoutRequested()&&!geographicWorldActive())return;installSkydeckColliders();if(!SKYDECK_STAFF.ready&&Math.hypot(P.x-TOWER.center[0],P.z-TOWER.center[1])<95){if(!TW.placed)placeTowerCast();const room=buildBobbyNetwork();createSkydeckStaff('blondie','barStanding',TOWER.center[0]-11,TOWER.deck,TOWER.center[1]-14);createSkydeckStaff('coco','barStanding',TOWER.center[0],TOWER.deck,TOWER.center[1]-19);room.keeper=createSkydeckStaff('bobbybeyond','hacker',TOWER.center[0]+1,-12,TOWER.center[1]-1.7);setupSkydeckBar();SKYDECK_STAFF.ready=true;loadRequestedSkydeckGuests();}if(!SKYDECK_STAFF.ready)return;const {hatch,root}=SKYDECK_STAFF.network;root.visible=P.inside?.kind==='bobby-network';const b=SKYDECK_STAFF.actors.bobbybeyond;if(b)b.hidden=!root.visible;networkAccess.hidden=!!P.inside||game.state!=='playing'||SCALLY_SHUTTLE.riding||Math.abs(P.y)>2||Math.hypot(P.x-hatch.x,P.z-hatch.z)>2.5;}
+CC_GAME.skydeckStaff={state:SKYDECK_STAFF,enterNetwork:enterBobbyNetwork,exitNetwork:exitBobbyNetwork};
+
+function attachStaticSkydeckStaff(rig,gltf,holder,rep,id){gltf.scene.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(gltf.scene),height=box.max.y-box.min.y;if(!Number.isFinite(height)||height<=0){rep.warnings.push('Uploaded model has invalid height');return rep;}detachGLBCharacter(rig);const scale=1.72*(gltf.scene.userData.importedBodyHeight||1)/height;holder.scale.setScalar(scale);holder.position.set(-(box.min.x+box.max.x)*.5*scale,-box.min.y*scale,-(box.min.z+box.max.z)*.5*scale);rig.root.traverse(o=>{if(o.isMesh)o.visible=false;});gltf.scene.traverse(o=>{if(o.isMesh)o.visible=true;});rig.root.add(holder);rig.staticCharacter={holder,baseY:holder.position.y,authoredStaff:true};rep.height=1.72;rep.convention='Preserved uploaded pose';rep.ok=true;return rep;}
+function animateAuthoredStaff(e,dt){const binding=e.rig.staticCharacter;if(!binding?.authoredStaff)return;binding.holder.rotation.set(0,0,0);binding.holder.position.y=binding.baseY;}
+
+function privateNetworkFloor(x,z,feet){const room=window.CC_GAME?.skydeckStaff?.state.network?.room;return room&&feet< -2&&Math.abs(x-room.ox)<8&&Math.abs(z-room.oz)<7?room.floorY:0;}
+
+function setupSkydeckBar(){createSkydeckStaff('fi','bartender',TOWER.bar[0]+.35,TOWER.deck,TOWER.bar[1]);for(const [i,id]of ['proph','spy','finley','thaiky'].entries()){const x=TOWER.center[0]-8.05,z=TOWER.bar[1]-4.5+i*3;let e=TW.cast[id]||enemies.find(q=>q.char===id&&!q.deletedCast);if(!e)e=createSkydeckStaff(id,'barGuest',x,TOWER.deck+.4,z);Object.assign(e,{skydeckStaff:true,skydeckResident:true,staffRole:'barGuest',barSeat:i,geographicPosition:true,follow:false});SKYDECK_STAFF.actors[id]=e;TW.cast[id]=e;const ready=CHAR_MODELS[id]?Promise.resolve(CHAR_MODELS[id]):loadGLBCharacter(CHAR_SRC(id),id);ready.then(g=>{CHAR_MODELS[id]=g;if(!isDeletedCharacter(id))dressNpc(e.rig);}).catch(error=>console.warn('[bar model]',id,error));if(e.rod){e.rod.parent?.remove(e.rod);e.rod=null;}if(!e.glass)addGlass(e);const seat=new THREE.Group(),material=new THREE.MeshStandardMaterial({color:0x29363e,metalness:.5,roughness:.4}),cushion=new THREE.MeshStandardMaterial({color:0x382047,roughness:.7});const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,.58,10),material);pole.position.y=.29;seat.add(pole);const base=new THREE.Mesh(new THREE.CylinderGeometry(.31,.34,.06,16),material);base.position.y=.03;seat.add(base);const top=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.11,20),cushion);top.position.y=.64;seat.add(top);seat.position.set(x,TOWER.deck,z);scene.add(seat);solids.push({x0:x-.32,x1:x+.32,z0:z-.32,z1:z+.32,y0:TOWER.deck,h:TOWER.deck+.62});}}
+let skydeckSpawnPromise=null;
+CC_GAME.spawnOnSkydeck=async function(){if(skydeckSpawnPromise)return skydeckSpawnPromise;skydeckSpawnPromise=(async()=>{if(geographicLayoutRequested())await buildGeographicBrickell();for(let i=0;i<150&&!TW.root;i++)await new Promise(r=>setTimeout(r,100));if(!TW.root)throw Error('Skydeck model is unavailable');if(P.inside){leaveInterior();P.inside=null;}if(P.car)exitCar();TR.ride=null;SCALLY_SHUTTLE.riding=false;HELI.on=false;PORT_GEOGRAPHY.active=false;const x=TOWER.center[0]-3,z=TOWER.center[1]+17;Object.assign(P,{x,y:TOWER.deck,z,vx:0,vy:0,vz:0,flying:false,grounded:true,state:'ok',atk:null,koT:0});rig.root.visible=true;rig.root.position.set(x,TOWER.deck,z);cam.focus.set(x,TOWER.deck+1.4,z);cam.yaw=0;cam.pitch=.25;mapView={x,z,zoom:1};mapTarget={...mapView};mapDirty=true;if(geographicWorldActive())await streamBrickell(x,z);updateSkydeckStaff(0);})().finally(()=>skydeckSpawnPromise=null);return skydeckSpawnPromise;};
+CC_GAME.onGeographicStart=()=>CC_GAME.spawnOnSkydeck().catch(error=>showBanner('Skydeck',error.message));
+function advanceCharacterMixer(rig,state,speed,dt){const hold=state.state!=='ko'&&state.grounded&&!state.atk&&!state.blocking&&speed<.05&&rig.loco==='idle';if(hold){if(rig.heldIdleAction!==rig.cur){rig.heldIdleAction=rig.cur;rig.idleBlendTime=0;}rig.idleBlendTime=(rig.idleBlendTime||0)+dt;if(rig.idleBlendTime>.3&&rig.cur)rig.cur.setEffectiveTimeScale(0);}else{rig.heldIdleAction=null;rig.idleBlendTime=0;}rig.mixer.update(dt);}
+
+// Four copies of each requested saved guest, retaining the original recipes.
+const SKYDECK_GUESTS={loading:false,ready:false,actors:[],error:null};
+function guestWalk(e,tx,tz,dt,speed=.8){const stage=e.guestCycle?.stage,navigate=['walk','walkToTan','approachTan','rejoin'].includes(stage);if(navigate){if(!e.guestRoute||e.guestRoute.tx!==tx||e.guestRoute.tz!==tz)e.guestRoute={tx,tz,points:skydeckGuestRoute(e,tx,tz),index:0};const route=e.guestRoute;if(!route.points.length){e.vx=e.vz=0;return true;}const p=route.points[route.index];tx=p[0];tz=p[1];if(Math.hypot(tx-e.x,tz-e.z)<.13){if(++route.index>=route.points.length){e.guestRoute=null;e.vx=e.vz=0;return true;}return false;}}const dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz),step=Math.min(d,speed*dt);e.vx=d>.08?dx/d*speed:0;e.vz=d>.08?dz/d*speed:0;if(d>.08){[e.x,e.z]=resolveWalls(e,e.x+dx/d*step,e.z+dz/d*step,e.y);e.yaw=Math.atan2(dx,dz);}return !navigate&&d<.12;}
+function reserveGuestLounger(e){const occupied=new Set(SKYDECK_GUESTS.actors.filter(q=>q!==e&&q.guestCycle&&['tan','approachTan','walkToTan'].includes(q.guestCycle.stage)).map(q=>q.guestCycle.seat));for(let i=0;i<TOWER.lounge.length;i++)if(!occupied.has(i))return i;return -1;}
+function stepSkydeckGuest(e,dt){const c=e.guestCycle,D=TOWER.deck,pool=TOWER.pool;e.pose=null;e.mhPose=null;e.customPose=null;e.tanning=false;e.swimming=false;e.y=D;e.collisionFloor=['enterPool','swim','leavePool'].includes(c.stage)?D:undefined;e.rig.idleClip='idle';c.time-=dt;
+ if(c.stage==='walk'||c.stage==='walkToTan'){const [x,z,n]=staffPathPoint('waitress',c.waypoint);if(guestWalk(e,x,z,dt,.7)){if(c.stage==='walkToTan'&&c.waypoint===c.gate)c.stage='approachTan';else c.waypoint=(c.waypoint+1)%n;}if(c.stage==='walk'&&c.time<=0){const seat=reserveGuestLounger(e);if(seat>=0){c.seat=seat;c.gate=TOWER.lounge[seat][1]<TOWER.center[1]?2:5;c.stage='walkToTan';}else c.time=3;}}
+ else if(c.stage==='approachTan'){const seat=TOWER.lounge[c.seat];if(guestWalk(e,seat[0],seat[1],dt)){c.stage='tan';c.time=24+c.index%5*2;}}
+ else if(c.stage==='tan'){const seat=TOWER.lounge[c.seat];e.x=seat[0];e.z=seat[1];e.y=D+.04;e.yaw=seat[2];e.pose='lounge';e.tanning=true;e.vx=e.vz=0;if(c.time<=0){c.side=seat[1]<TOWER.center[1]?-1:1;c.poolX=Math.max(pool[0]+2,Math.min(pool[1]-2,seat[0]));c.stage='enterPool';}}
+ else if(c.stage==='enterPool'){const targetZ=c.side<0?pool[2]+1.3:pool[3]-1.3;const progress=Math.max(0,Math.min(1,(c.side<0?e.z-pool[2]+.5:pool[3]-e.z+.5)/1.5));e.y=D-1.3*progress;if(guestWalk(e,c.poolX,targetZ,dt,.6)){c.stage='swim';c.time=32+c.index%5*3;c.swimPoint=0;}if(progress>.5){e.pose='swim';e.swimming=true;}}
+ else if(c.stage==='swim'){const t=c.swimPoint||0,x=pool[0]+2+(t%2)*(pool[1]-pool[0]-4),z=pool[2]+2+(Math.floor(t/2)%2)*(pool[3]-pool[2]-4);e.y=D-1.3;e.pose='swim';e.swimming=true;if(guestWalk(e,x,z,dt,.35))c.swimPoint=(t+1)%4;if(c.time<=0)c.stage='leavePool';}
+ else if(c.stage==='leavePool'){e.pose='swim';e.swimming=true;const targetZ=c.side<0?pool[2]-2:pool[3]+2;const progress=Math.max(0,Math.min(1,(c.side<0?pool[2]-e.z:e.z-pool[3])/2));e.y=D-1.3*(1-progress);if(guestWalk(e,c.poolX,targetZ,dt,.55)){c.stage='rejoin';e.pose=null;e.swimming=false;e.y=D;}}
+ else if(c.stage==='rejoin'){const [x,z]=staffPathPoint('waitress',c.gate);if(guestWalk(e,x,z,dt)){c.stage='walk';c.time=30+c.index%5*3;c.waypoint=(c.gate+1)%8;c.seat=-1;}}
+ e.home=[e.x,e.z];e.homeY=e.y;return true;}
+async function loadRequestedSkydeckGuests(){if(SKYDECK_GUESTS.ready||SKYDECK_GUESTS.loading)return;SKYDECK_GUESTS.loading=true;try{const defaults=await geographicJSON('geodata/skydeck-guests.json'),normalize=n=>String(n||'').toLowerCase().replace(/[^a-z0-9]/g,''),saved=Object.values(CC.ui.saved()),recipes=defaults.guests.map(r=>saved.find(q=>normalize(q.name)===normalize(r.name))||r);let index=0;for(const recipe of recipes){const id='cc_'+recipe.id,built=await CC.build(CC.ui.finalRecipe(recipe),{lite:false});CHAR_DB[id]={name:recipe.name,real:'Skydeck guest',group:'Scallywag guests',card:'',classId:recipe.classId};CHAR_MODELS[id]={scene:built.scene,animations:[]};for(let copy=0;copy<4;copy++){const [x,z]=staffPathPoint('waitress',index%8),e=castNpc(id,x,TOWER.deck,z,0,{special:'skydeckStaff'});Object.assign(e,{custom:true,skydeckStaff:true,skydeckResident:true,staffRole:'guest',geographicPosition:true,guest:recipe.id,guestInstance:id+':'+copy});e.guestCycle={index,stage:'walk',time:15+index,waypoint:index%8,seat:-1,side:index%2?-1:1,gate:index%2?2:5,poolX:(TOWER.pool[0]+TOWER.pool[1])/2};SKYDECK_GUESTS.actors.push(e);if(index%4===1){const seat=reserveGuestLounger(e);if(seat>=0){e.guestCycle.stage='tan';e.guestCycle.seat=seat;e.guestCycle.time=20+index;}}else if(index%4===2){e.guestCycle.stage='swim';e.guestCycle.time=25+index;e.x=TOWER.pool[0]+2+(index%3)*3;e.z=TOWER.pool[2]+2+(index%4)*3;}e.scale=1;e.rig.root.scale.setScalar(1);dressNpc(e.rig);if(copy===0)GUESTS.set(recipe.id,e);index++;}await new Promise(r=>setTimeout(r,0));}SKYDECK_GUESTS.ready=true;}catch(error){SKYDECK_GUESTS.error=error.message;console.warn('[Skydeck guests]',error);}finally{SKYDECK_GUESTS.loading=false;}}
+CC_GAME.skydeckGuests=SKYDECK_GUESTS;
+
+let skydeckNavigation=null;
+function skydeckNavGrid(){if(skydeckNavigation)return skydeckNavigation;const step=.65,x0=TOWER.center[0]-18,z0=TOWER.center[1]-23,w=60,h=72,valid=new Uint8Array(w*h),walls=solids.filter(b=>b.h>TOWER.deck+.3&&(b.y0??0)<TOWER.deck+1.8&&b.x1>x0&&b.x0<x0+w*step&&b.z1>z0&&b.z0<z0+h*step),floors=TOWER.solids.filter(b=>Math.abs(b.h-TOWER.deck)<.1);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=x0+i*step,z=z0+j*step;if(![[0,0],[.65,0],[-.65,0],[0,.65],[0,-.65]].every(([dx,dz])=>floors.some(b=>x+dx>b.x0&&x+dx<b.x1&&z+dz>b.z0&&z+dz<b.z1)))continue;if(walls.some(b=>{const dx=x-clamp(x,b.x0,b.x1),dz=z-clamp(z,b.z0,b.z1);return dx*dx+dz*dz<.72*.72;}))continue;valid[j*w+i]=1;}return skydeckNavigation={step,x0,z0,w,h,valid};}
+function skydeckGuestRoute(e,tx,tz){const g=skydeckNavGrid(),point=k=>[g.x0+(k%g.w)*g.step,g.z0+Math.floor(k/g.w)*g.step],nearest=(x,z)=>{let best=-1,d=Infinity;for(let k=0;k<g.valid.length;k++)if(g.valid[k]){const p=point(k),n=(p[0]-x)**2+(p[1]-z)**2;if(n<d){d=n;best=k;}}return best;},start=nearest(e.x,e.z),goal=nearest(tx,tz);if(start<0||goal<0)return [];const costs=new Map([[start,0]]),parents=new Map(),open=new Set([start]),closed=new Set(),heuristic=k=>Math.abs(k%g.w-goal%g.w)+Math.abs(Math.floor(k/g.w)-Math.floor(goal/g.w));while(open.size){let current=-1,best=Infinity;for(const k of open){const f=costs.get(k)+heuristic(k);if(f<best){best=f;current=k;}}if(current===goal){const path=[];let k=goal;while(k!==start){path.push(point(k));k=parents.get(k);}path.reverse();return path.length?path:[point(goal)];}open.delete(current);closed.add(current);for(const k of [current-1,current+1,current-g.w,current+g.w]){if(k<0||k>=g.valid.length||!g.valid[k]||closed.has(k)||Math.abs(k%g.w-current%g.w)+Math.abs(Math.floor(k/g.w)-Math.floor(current/g.w))!==1)continue;const next=costs.get(current)+1;if(next<(costs.get(k)??Infinity)){costs.set(k,next);parents.set(k,current);open.add(k);}}}return [];}
+
+// Instance-level character arrangement. Source models and saved character recipes are never edited.
+const CHARACTER_PLACEMENT_STORE='scally_character_placements_v1_'+(geographicLayoutRequested()?'geographic':'original');
+const CHARACTER_PLACEMENT={records:(()=>{try{return JSON.parse(localStorage.getItem(CHARACTER_PLACEMENT_STORE)||'{}');}catch{return {};}})(),counts:{},actors:new Map(),drag:null,selected:null,undo:[],restored:false};
+let skydeckCollisionLoading=false,skydeckCollisionReady=false;
+function installSkydeckColliders(){if(skydeckCollisionReady||skydeckCollisionLoading||!TW.root)return;skydeckCollisionLoading=true;geographicJSON('geodata/skydeck-colliders.json').then(data=>{const dx=TOWER.center[0]-data.center[0],dz=TOWER.center[1]-data.center[1];for(const b of data.solids)solids.push({...b,x0:b.x0+dx,x1:b.x1+dx,z0:b.z0+dz,z1:b.z1+dz,skydeckWall:true});skydeckCollisionReady=true;skydeckNavigation=null;}).catch(error=>{skydeckCollisionLoading=false;console.warn('[Skydeck collision]',error);});}
+// Analytic swept sphere against solid boxes: thin glass cannot fall between ray samples.
+function cameraWallDistance(origin,direction,distance){let limit=distance;const pad=.22;for(const b of solids){if(b.h<origin.y-distance-1||(b.y0??0)>origin.y+distance+1||b.x1<origin.x-distance-1||b.x0>origin.x+distance+1||b.z1<origin.z-distance-1||b.z0>origin.z+distance+1)continue;let near=0,far=limit;for(const [axis,min,max]of [['x',b.x0-pad,b.x1+pad],['y',(b.y0??0)-pad,b.h+pad],['z',b.z0-pad,b.z1+pad]]){const v=direction[axis],p=origin[axis];if(Math.abs(v)<1e-8){if(p<min||p>max){far=-1;break;}}else{const a=(min-p)/v,c=(max-p)/v;near=Math.max(near,Math.min(a,c));far=Math.min(far,Math.max(a,c));}if(far<near)break;}if(far>=near&&far>=0)limit=Math.min(limit,Math.max(.12,near-.04));}return limit;}
+function placementKey(e){if(e.placementKey)return e.placementKey;let key=e.guestInstance;if(!key){const n=CHARACTER_PLACEMENT.counts[e.char]||0;CHARACTER_PLACEMENT.counts[e.char]=n+1;key=e.char+':'+n;}e.placementKey=key;CHARACTER_PLACEMENT.actors.set(key,e);return key;}
+function characterPlacementStep(e){if(!e?.char)return false;const key=placementKey(e),record=CHARACTER_PLACEMENT.records[key];if(!record)return false;if(record.deleted){e.hidden=true;e.rig.root.visible=false;if(e.bar)e.bar.g.visible=false;return true;}e.hidden=false;Object.assign(e,{x:record.x,y:record.y,z:record.z,yaw:record.yaw||0,vx:0,vy:0,vz:0,grounded:true,flying:false,pose:null,swimming:false,follow:false,target:null,fight:null,atk:null});e.home=[e.x,e.z];e.homeY=e.y;return true;}
+function saveCharacterPlacement(){localStorage.setItem(CHARACTER_PLACEMENT_STORE,JSON.stringify(CHARACTER_PLACEMENT.records));}
+function rememberPlacement(){CHARACTER_PLACEMENT.undo.push(JSON.stringify(CHARACTER_PLACEMENT.records));if(CHARACTER_PLACEMENT.undo.length>30)CHARACTER_PLACEMENT.undo.shift();placementUndo.hidden=false;}
+function actorPlacementRecord(e){return {char:e.char,x:e.x,y:e.y,z:e.z,yaw:e.yaw||0};}
+function duplicatePlacedCharacter(e,record,key){const clone=castNpc(e.char,record.x,record.y,record.z,record.yaw,{special:'placedCharacter',clip:'idle'});Object.assign(clone,{skydeckResident:true,placementKey:key,scale:e.scale||1,custom:e.custom});clone.rig.root.scale.setScalar(clone.scale);CHARACTER_PLACEMENT.actors.set(key,clone);dressNpc(clone.rig);return clone;}
+function updateCharacterPlacements(){for(const e of enemies)if(e.char)placementKey(e);for(const [key,r]of Object.entries(CHARACTER_PLACEMENT.records)){if(!r.duplicate||CHARACTER_PLACEMENT.actors.has(key))continue;const source=enemies.find(e=>e.char===r.char&&e.rig&&(e.rig.glb||e.rig.staticCharacter||e.custom));if(source)duplicatePlacedCharacter(source,r,key);}for(const [key,e]of CHARACTER_PLACEMENT.actors)if(e.special==='placedCharacter'&&!CHARACTER_PLACEMENT.records[key]){e.hidden=true;e.rig.root.visible=false;}}
+const placementRay=new THREE.Raycaster(),placementPointer=new THREE.Vector2(),placementBox=new THREE.Box3(),placementHit=new THREE.Vector3();
+function placementPick(event){if(game.state!=='playing'||window.CC_OPEN||SCALLY_SHUTTLE.riding||document.pointerLockElement)return null;const rect=canvas.getBoundingClientRect();placementPointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);placementRay.setFromCamera(placementPointer,camera);let selected=null,nearest=Infinity;for(const e of enemies){if(!e.char||e.hidden||e.deletedCast||!e.rig.root.visible||Math.hypot(e.x-P.x,e.z-P.z)>100)continue;const h=shieldHeight(e),r=Math.max(.4,shieldRadius(e)*.75);placementBox.min.set(e.x-r,e.y,e.z-r);placementBox.max.set(e.x+r,e.y+h,e.z+r);const hit=placementRay.ray.intersectBox(placementBox,placementHit);if(!hit)continue;const d=hit.distanceTo(placementRay.ray.origin);if(d<nearest&&cameraWallDistance(placementRay.ray.origin,placementRay.ray.direction,d)>=d-.08){nearest=d;selected=e;}}return selected;}
+function placementDestination(event,e){const rect=canvas.getBoundingClientRect();placementPointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);placementRay.setFromCamera(placementPointer,camera);const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-e.y);if(!placementRay.ray.intersectPlane(plane,placementHit)||placementHit.distanceTo(placementRay.ray.origin)>150)return null;const x=placementHit.x,z=placementHit.z,y=groundAt(x,z,e.y+.3);if(Math.abs(y-e.y)>1.5)return null;const candidate={...e,x,z,vx:0,vz:0};const [cx,cz]=resolveWalls(candidate,x,z,y);if(Math.hypot(cx-x,cz-z)>.2)return null;return {x:cx,y,z:cz};}
+const placementMenu=document.createElement('div');placementMenu.id='characterPlacementMenu';placementMenu.hidden=true;placementMenu.style.cssText='position:fixed;z-index:70;background:#101923;border:1px solid #5d909c;border-radius:8px;padding:8px;color:#e9f3f4;box-shadow:0 8px 24px #0009;font:13px sans-serif';placementMenu.innerHTML='<div data-name style="padding:5px"></div><button data-action="duplicate">Duplicate</button> <button data-action="delete">Delete</button>';document.body.append(placementMenu);
+const placementUndo=document.createElement('button');placementUndo.hidden=true;placementUndo.textContent='Undo placement';placementUndo.style.cssText='position:fixed;right:18px;bottom:95px;z-index:10;background:#16232c;color:#cdebf1;border:1px solid #50737d;padding:8px;border-radius:6px';document.body.append(placementUndo);
+placementUndo.onclick=()=>{const previous=CHARACTER_PLACEMENT.undo.pop();if(!previous)return;CHARACTER_PLACEMENT.records=JSON.parse(previous);for(const [key,e]of CHARACTER_PLACEMENT.actors){e.hidden=false;e.rig.root.visible=true;if(!CHARACTER_PLACEMENT.records[key]&&e.special==='placedCharacter'){e.hidden=true;e.rig.root.visible=false;}}saveCharacterPlacement();placementUndo.hidden=!CHARACTER_PLACEMENT.undo.length;};
+canvas.addEventListener('mousedown',event=>{if(CHARACTER_PLACEMENT.drag||placementPick(event)){event.stopImmediatePropagation();event.preventDefault();}},true);
+canvas.addEventListener('pointerdown',event=>{const e=placementPick(event);if(!e||event.button!==0)return;event.stopImmediatePropagation();event.preventDefault();placementMenu.hidden=true;rememberPlacement();const key=placementKey(e),record={...CHARACTER_PLACEMENT.records[key],...actorPlacementRecord(e)};CHARACTER_PLACEMENT.records[key]=record;CHARACTER_PLACEMENT.drag={actor:e,key,startX:event.clientX,startY:event.clientY};dragging=false;WEAPON.mouseFire=WEAPON.mouseAim=false;canvas.setPointerCapture(event.pointerId);canvas.style.cursor='grabbing';},true);
+canvas.addEventListener('pointermove',event=>{const drag=CHARACTER_PLACEMENT.drag;if(!drag)return;event.stopImmediatePropagation();event.preventDefault();const target=placementDestination(event,drag.actor);if(target){Object.assign(CHARACTER_PLACEMENT.records[drag.key],target);characterPlacementStep(drag.actor);}},true);
+canvas.addEventListener('pointerup',event=>{if(!CHARACTER_PLACEMENT.drag)return;event.stopImmediatePropagation();CHARACTER_PLACEMENT.drag=null;dragging=false;canvas.style.cursor='';if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);saveCharacterPlacement();},true);
+canvas.addEventListener('pointercancel',()=>{CHARACTER_PLACEMENT.drag=null;dragging=false;canvas.style.cursor='';saveCharacterPlacement();});
+canvas.addEventListener('contextmenu',event=>{const e=placementPick(event);if(!e)return;event.preventDefault();event.stopImmediatePropagation();WEAPON.mouseAim=false;dragging=false;CHARACTER_PLACEMENT.selected=e;placementMenu.querySelector('[data-name]').textContent=CHAR_DB[e.char]?.name||e.char;placementMenu.style.left=Math.min(event.clientX,innerWidth-220)+'px';placementMenu.style.top=Math.min(event.clientY,innerHeight-95)+'px';placementMenu.hidden=false;},true);
+placementMenu.onclick=event=>{const action=event.target.dataset.action,e=CHARACTER_PLACEMENT.selected;if(!action||!e)return;rememberPlacement();const key=placementKey(e);if(action==='delete')CHARACTER_PLACEMENT.records[key]={...actorPlacementRecord(e),deleted:true};else{const record={...actorPlacementRecord(e),duplicate:true},newKey='copy:'+Date.now()+':'+Math.random().toString(36).slice(2,7);const [x,z]=resolveWalls(e,e.x+1.6,e.z,e.y);record.x=x;record.z=z;CHARACTER_PLACEMENT.records[newKey]=record;duplicatePlacedCharacter(e,record,newKey);}characterPlacementStep(e);saveCharacterPlacement();placementMenu.hidden=true;};
+addEventListener('pointerdown',event=>{if(!placementMenu.contains(event.target))placementMenu.hidden=true;});
+CC_GAME.characterPlacement={state:CHARACTER_PLACEMENT,pick:placementPick};
 
 window.streetDemo = { stepPoliceJetpack, HOSPITAL, actorOnSkydeck, isSkydeckProtected, isSkydeckRival, updateSkydeckDefense, stepSkydeckDefender, respawnCharacter, updateCharacterRespawns, updateBullyTour, updateBullyEntourage, damageChar, npcFire, explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; updateCharacterRespawns(dt);updateSkydeckDefense(); for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
 })();

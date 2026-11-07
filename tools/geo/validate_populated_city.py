@@ -9,6 +9,8 @@ for p in (G/'chunks').glob('*.json'):
  data=json.loads(p.read_text());imported_roads.extend(data['roads'])
  for b in data['buildings']:
   if len(b['pts'])>=3:source[b['id']]=Polygon(b['pts'],b.get('holes',[])).buffer(0)
+port=json.loads((G/'portmiami/layout.json').read_text())
+for b in port['buildingFootprints']:source.setdefault(b['id'],Polygon(b['points']).buffer(0))
 footprints=[];count=0
 for cell in r['generatedBuildingIndex']:
  buildings=json.loads((G/'density'/cell['file']).read_text())['buildings'];assert len(buildings)==cell['count']

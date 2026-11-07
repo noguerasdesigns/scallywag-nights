@@ -4,7 +4,7 @@ function policePortMember(actor){return !!actor&&(actor.police||PORT_POLICE_HQ.a
 function assignPortPoliceUnits(){if(!PORT_POLICE_HQ.ready)return;for(const actor of enemies.concat(COPS,RIOT.swat))if(policePortMember(actor)){actor.homeBase='portmiami-police';actor.baseRespawn=PORT_POLICE_HQ.respawn.slice();}for(const group of [DRONES,MECHS,WARSHIPS,CARS.filter(c=>c.police)])for(const unit of group){unit.homeBase='portmiami-police';unit.baseLocation=PORT_POLICE_HQ.respawn.slice();}}
 function installPortPoliceHQ(port){
  if(PORT_POLICE_HQ.ready)return;
- const placed=new Set(port.root.children.filter(o=>o.name.startsWith('PortLot_')).map(o=>o.name.slice(8))),lots=port.data.buildingPlacements.filter(l=>placed.has(l.id)).sort((a,b)=>Math.hypot(a.center[0]-port.data.spawn[0],a.center[1]-port.data.spawn[1])-Math.hypot(b.center[0]-port.data.spawn[0],b.center[1]-port.data.spawn[1]));
+ const placed=new Set([...(geographicWorldActive()?BRICKELL_GEOGRAPHY.data.generatedPortLots||[]:[]),...port.root.children.filter(o=>o.name.startsWith('PortLot_')).map(o=>o.name.slice(8))]),lots=port.data.buildingPlacements.filter(l=>placed.has(l.id)).sort((a,b)=>Math.hypot(a.center[0]-port.data.spawn[0],a.center[1]-port.data.spawn[1])-Math.hypot(b.center[0]-port.data.spawn[0],b.center[1]-port.data.spawn[1]));
  if(!lots.length)throw Error('No existing port building is available for Police HQ');
  const names=['PortMiami Police Command','Allied Agency Headquarters','Mech Factory','Police Drone & Air Unit Staging'];
  PORT_POLICE_HQ.facilities=names.slice(0,lots.length).map((name,i)=>({name,x:lots[i].center[0],z:lots[i].center[1],lot:lots[i].id,type:'police',color:'#75b9ff',priority:85}));

@@ -55,3 +55,5 @@ console.log('Visible roof import checks passed: surface height, deduplication an
 
 assert.equal(context.groundAt(2,2,12),11.4,'rooftop equipment must have a solid top');
 actor=body(-2,2,10);[x]=context.move(actor,2,2,10);assert(x<.4,'rooftop equipment must block movement through its sides');
+
+// Underground rooms must not collide with unbounded columns below surface buildings.

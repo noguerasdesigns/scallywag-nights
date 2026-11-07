@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><button id="exportGuests">Export the four requested guest recipes</button><pre id="result">Ready</pre><iframe id="game" src="../?layout=geographic" style="width:100%;height:50vh"></iframe><script>
+exportGuests.onclick=async()=>{const names=new Set(['blanca1','ochokingshoe','southsidehoe2','southsidehoe']);for(let i=0;i<300&&!game.contentWindow.CC?.ui;i++)await new Promise(r=>setTimeout(r,100));const guests=Object.values(game.contentWindow.CC.ui.saved()).filter(r=>names.has(r.name.toLowerCase().replace(/[^a-z0-9]/g,'')));result.textContent=JSON.stringify({copies:4,guests},null,2);};
+</script>
