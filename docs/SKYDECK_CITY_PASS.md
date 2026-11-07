@@ -26,3 +26,6 @@ Water shares existing environment reflections and physical dielectric materials 
 
 ## Validation
 Automated checks cover thin-wall tunneling, curved wall/bar proxies, camera clearance, all 16 guest cycles, actual-geometry route completion, imported Play As identity, tower relocation, rooftop protections, underground floor handling, helicopter access/tour/landings, low cruise and roof clearance, and water setup. Geographic validation finds no generated-building overlaps with roads, water, or other buildings and verifies 17,799 road support samples. Browser checks cover uploaded staff appearance, drag/duplicate/delete/undo, the underground hatch, boarding/Go, and free orbit in flight.
+
+## Follow-up city pass
+Mapped-building geometry jobs now run through one shared queue and yield between six-millisecond construction slices, preventing concurrent neighborhood loads from monopolizing a frame. This changes scheduling only: footprints, vertex data, materials, lighting, and rendering batches remain unchanged. The helicopter orbit also checks walls both at its requested location and along its smoothed camera path.
