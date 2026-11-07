@@ -1,3 +1,5 @@
+Current building fill layer: see `docs/MAPPED_CITY_DENSITY.md`. The preserved-asset migration counts below describe the original geographic stage; newly authorized footprint buildings now fill 649 of its formerly empty Brickell lots, plus mapped lots elsewhere in the playable territory.
+
 # Geographic Brickell — existing cyberpunk city
 
 ## Compare in the actual game
