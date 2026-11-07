@@ -9,4 +9,5 @@ inspect('models/chars/bigbro.glb');
 inspect('models/chars/spy.glb');
 inspect('models/chars/fi.glb');
 inspect('models/chars/proph.glb');
+inspect('models/chars/finley.glb');
 const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');const vm=require('node:vm');const line=source.split('\n').find(line=>line.startsWith('const CHAR_SRC ='));for(const id of ['ofmodel','ofmodel2','ofmodel3'])assert(vm.runInNewContext(line+'CHAR_SRC("'+id+'")',{CHARACTER_ASSETS:{artist:{src:'artist'}}}).includes('ofmodel.glb?v=two-arms-hi-v3'));

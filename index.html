@@ -3232,9 +3232,9 @@ function updateGLBCharacter(rig) {
   if(window.CC&&CC.correctArmClearance)CC.correctArmClearance(g.gltf.scene);
 }
 function lightUploadedCharacter(gltf,name){
-  const characterIds=new Set(["alvin", "bigbro", "bigmama", "bondsman", "bookie", "bouncer", "bruja", "bully", "bully-sitting", "chancletera", "civ_f1", "civ_f2", "civ_m1", "civ_m2", "civ_m3", "civ_m4", "clubowner", "crew", "cubanazo", "cyborg", "dea", "developer", "divorcee", "dj", "doctor", "enfermera", "exile", "exotica", "fbi", "fi", "fugitivo", "gee", "goneviral", "grifter", "hitman", "ice", "ingrid", "jinetera", "joshua", "kyle", "neighbor", "ofmodel", "ofmodel2", "ofmodel3", "omar", "patron", "podcaster", "proph", "rioter", "santero", "scallywag", "sidechick", "spy", "sugarmama", "surgeon", "surgeryqueen", "trapero", "twerker", "uzer", "artist", "the-artist"]);
+  const characterIds=new Set(["alvin", "bigbro", "bigmama", "bondsman", "bookie", "bouncer", "bruja", "bully", "bully-sitting", "chancletera", "civ_f1", "civ_f2", "civ_m1", "civ_m2", "civ_m3", "civ_m4", "clubowner", "crew", "cubanazo", "cyborg", "dea", "developer", "divorcee", "dj", "doctor", "enfermera", "exile", "exotica", "fbi", "fi", "finley", "fugitivo", "gee", "goneviral", "grifter", "hitman", "ice", "ingrid", "jinetera", "joshua", "kyle", "neighbor", "ofmodel", "ofmodel2", "ofmodel3", "omar", "patron", "podcaster", "proph", "rioter", "santero", "scallywag", "sidechick", "spy", "sugarmama", "surgeon", "surgeryqueen", "trapero", "twerker", "uzer", "artist", "the-artist"]);
   if(!characterIds.has(name))return;
-  const uploaded=new Set(['artist','the-artist','bigbro','bully','bully-sitting','scallywag','ofmodel','ofmodel2','ofmodel3','spy','fi','proph','bob','cyborg']).has(name);
+  const uploaded=new Set(['artist','the-artist','bigbro','bully','bully-sitting','scallywag','ofmodel','ofmodel2','ofmodel3','spy','fi','finley','proph','bob','cyborg']).has(name);
   const env=glbEnvMap();
   gltf.scene.traverse(o=>{if(!o.isMesh)return;for(const m of [].concat(o.material)){
     if(!m.isMeshStandardMaterial)continue;
@@ -3261,7 +3261,11 @@ function loadGLBCharacter(source, name) {                    // source: URL ('.g
    current body.
    ============================================================ */
 const CHAR_DB = JSON.parse(document.getElementById('char-db').textContent);
-CHAR_DB.fi={name:'Fi',real:'Fi',group:'No group',card:''};
+CHAR_DB.fi={name:'Fi',real:'Fi',group:'Red Notice',card:''};
+CHAR_DB.finley={name:'Finley',real:'Ex-spy · Special forces · Freelance contractor for hire',group:'Red Notice',card:'',classId:'stealthy',forHire:true};
+for(const id of ['fi','spy'])if(CHAR_DB[id])Object.assign(CHAR_DB[id],{real:'Ex-spy · Special forces · Freelance contractor for hire',forHire:true});
+function isRedNoticeActor(actor){const id=actor===P?PLAY_AS:actor&&actor.char;return !!id&&(typeof CAST_AFFILIATIONS!=='undefined'&&CAST_AFFILIATIONS[id]==='red-notice');}
+
 const CHAR_SRC = id => id==='artist'?CHARACTER_ASSETS.artist.src:['ofmodel','ofmodel2','ofmodel3'].includes(id)?'models/chars/ofmodel.glb?v=two-arms-hi-v3':'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-hi-v3':id==='cyborg'?'?v=police-hi-v2':id==='scallywag'?'?v=scallywag-hi-v3':id==='bigbro'?'?v=big-bro-hi-v4':id==='spy'?'?v=weston-hi-v2':id==='fi'?'?v=fi-hi-v2':id==='proph'?'?v=proph-hi-v2':'');
 const DELETED_CAST_STORE='scally_deleted_cast_v1';
 const DELETED_CAST=new Set((()=>{try{const value=JSON.parse(localStorage.getItem(DELETED_CAST_STORE)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}})());
@@ -6534,7 +6538,7 @@ function checkTrespass(dt) {
   trespassT -= dt; if (trespassT > 0) return; trespassT = 0.5;
   if (WARS.filter(w => !w.over && !w.riot).length >= 2) return;
   for (const e of enemies) {
-    if (e.role !== 'wander' || e.fight || e.state === 'ko' || e.police || e.indoorT > 0) continue;
+    if (isRedNoticeActor(e) || e.role !== 'wander' || e.fight || e.state === 'ko' || e.police || e.indoorT > 0) continue;
     const t = turfAt(e.x, e.z); if (t < 0 || t === e.gi || t > 4) continue;
     const busy = WARS.some(w => !w.over && (w.a === t || w.b === t || w.a === e.gi || w.b === e.gi)); if (busy) continue;
     const spotter = enemies.find(o => o.gi === t && !o.police && !o.fight && o.state !== 'ko' && !(o.indoorT > 0) && Math.hypot(o.x - e.x, o.z - e.z) < 16 && losClear(o.x, o.z, e.x, e.z));
@@ -6720,7 +6724,7 @@ function updateCCTV(now) { const on = (now * 1.2) % 1 < 0.18; for (const m of CC
 
 // ---------- the Artist and the law: hurt people near the cyborgs and they come for you; three stun hits and you're booked ----------
 P.wanted = 0; P.jailT = 0; P.stunHits = 0;
-function makeWanted(why) { if (game.mode !== 'roam') return; const was = P.wanted > 0; P.wanted = 30; if (!was) showBanner('WANTED', why + ' — the cyborgs are coming for you'); }
+function makeWanted(why) { if (game.mode !== 'roam' || isRedNoticeActor(P)) return; const was = P.wanted > 0; P.wanted = 30; if (!was) showBanner('WANTED', why + ' — the cyborgs are coming for you'); }
 function stepCopChase(e, dt) {
   const d = Math.hypot(P.x - e.x, P.z - e.z), los = losClear(e.x, e.z, P.x, P.z);
   let wx = 0, wz = 0, face = Math.atan2(P.x - e.x, P.z - e.z);
@@ -7977,7 +7981,7 @@ showBanner = function (title, sub) {
 };
 // the Weston walks any turf unbothered until he hits someone; then that crew knows him for a minute
 const _hurt0 = hurtEnemy;
-hurtEnemy = function (e, m, fx, fz) { if (PLAY_AS === 'spy' && e && e.gang && !e.police) { if (P.spyBlownGi !== e.gi) showBanner('Cover blown', (GANGS[e.gi] ? GANGS[e.gi].name : 'They') + ' know who you are'); P.spyBlownGi = e.gi; P.spyBlownT = 60; } return _hurt0(e, m, fx, fz); };
+hurtEnemy = function (e, m, fx, fz) { if (PLAY_AS === 'spy' && !isRedNoticeActor(P) && e && e.gang && !e.police) { if (P.spyBlownGi !== e.gi) showBanner('Cover blown', (GANGS[e.gi] ? GANGS[e.gi].name : 'They') + ' know who you are'); P.spyBlownGi = e.gi; P.spyBlownT = 60; } return _hurt0(e, m, fx, fz); };
 setInterval(() => { if (P.spyBlownT > 0) { P.spyBlownT -= 1; if (P.spyBlownT <= 0) { P.spyBlownGi = null; showBanner('Weston', 'Back under cover'); } } }, 1000);
 // bosses walk their turf with four bodyguards; they never fight: when trouble starts they run for cover in their HQ while the guards fight
 const BOSS = { guards: {}, hideT: {} };
@@ -8059,7 +8063,7 @@ function updateNinjas(dt) {
   for (const k in NJ.cool) NJ.cool[k] -= dt;
   // trespassing on a ninja crew's turf (they ignore the Weston until he strikes)
   if (P.state === 'ok' && !P.inside && !P.car && !(typeof TR !== 'undefined' && TR.ride))
-    GANGS.forEach((g, gi) => { if (gi !== P.gi && isNinjaGang(g) && inZone(g, P.x, P.z) && !(NJ.cool[gi] > 0) && !(PLAY_AS === 'spy' && P.spyBlownGi !== gi)) { NJ.trespass = (NJ.trespass || 0) + dt; if (NJ.trespass > 1.5) { NJ.trespass = 0; ninjaAmbush(gi); } } });
+    GANGS.forEach((g, gi) => { if (gi !== P.gi && isNinjaGang(g) && inZone(g, P.x, P.z) && !(NJ.cool[gi] > 0) && !isRedNoticeActor(P) && !(PLAY_AS === 'spy' && P.spyBlownGi !== gi)) { NJ.trespass = (NJ.trespass || 0) + dt; if (NJ.trespass > 1.5) { NJ.trespass = 0; ninjaAmbush(gi); } } });
   for (const e of enemies) {
     const N = e.ninja; if (!N) continue;
     if (e.state === 'ko') { e.ninja = null; e.riotIdle = false; continue; }
@@ -8911,7 +8915,7 @@ CC_GAME.buildImportedBody=async function(id,recipe){
   scene.userData.importedBaseId=id;return {scene,imported:true,preservesImportedModel:true,recipe};
 };
 // Resolve imported identity independently of old creator flags or preview timing.
-const IMPORTED_CHARACTER_IDS=new Set(['artist','bully','cyborg','bigbro','scallywag','ofmodel','ofmodel2','ofmodel3','spy','fi','proph','bob']);
+const IMPORTED_CHARACTER_IDS=new Set(['artist','bully','cyborg','bigbro','scallywag','ofmodel','ofmodel2','ofmodel3','spy','fi','finley','proph','bob']);
 CC_GAME.importedModelFor=function(recipe={},id){
  if(IMPORTED_CHARACTER_IDS.has(id))return id;
  if(IMPORTED_CHARACTER_IDS.has(recipe.importedModelId))return recipe.importedModelId;
@@ -9080,7 +9084,7 @@ function mhPoseFor(e) {
 }
 const _mhAx = new THREE.Vector3(1, 0, 0), _mhAy = new THREE.Vector3(0, 1, 0);
 function applyMHPose(rig, S, t) {
-  if(['ofmodel','ofmodel2','ofmodel3','scallywag','bigbro','spy','fi','proph'].includes(rig.char))return;
+  if(['ofmodel','ofmodel2','ofmodel3','scallywag','bigbro','spy','fi','finley','proph'].includes(rig.char))return;
   if (!window.CC || !CC.poses || !rig.glb || S === P || S.pose || S.swimming || S.tanning) return;
   const name = mhPoseFor(S); if (!name || !CC.poses[name]) return;
   const spd = Math.hypot(S.vx || 0, S.vz || 0); S.mhSpd = (S.mhSpd == null ? spd : S.mhSpd * 0.85 + spd * 0.15);
@@ -9247,7 +9251,7 @@ setInterval(() => {
   const own = turfAt(P.x, P.z), rival = own >= 0 && own !== P.gi && !(GANGS[own] && GANGS[own].retired) && !P.inside && !P.jailT && !(P.flying && P.y > 6);
   if (rival) {
     P.trespassT = (P.trespassT || 0) + 0.25; P.safeT = 0;
-    if (P.trespassT > 2.5 && !(PLAY_AS === 'spy' && P.spyBlownGi !== own)) {
+    if (P.trespassT > 2.5 && !isRedNoticeActor(P) && !(PLAY_AS === 'spy' && P.spyBlownGi !== own)) {
       const near = enemies.filter(e => e.gi === own && !e.police && !e.special && !e.fight && e.state !== 'ko' && Math.hypot(e.x - P.x, e.z - P.z) < 26 && losClear(e.x, e.z, P.x, P.z));
       if (near.length) startHunt(own, near);
     }
@@ -9284,6 +9288,16 @@ if (new URLSearchParams(location.search).has('profile')) {
 const CAST_GROUP_STORE='scally_cast_groups_v1';
 const BUILTIN_CAST_IDS=new Set(Object.keys(CHAR_DB).filter(id=>!id.startsWith('cc_')));
 const CAST_AFFILIATIONS=(()=>{try{return JSON.parse(localStorage.getItem(CAST_GROUP_STORE)||'{}')||{};}catch(e){return {};}})();
+// One-time roster migration; subsequent edits to Red Notice remain user controlled.
+if(!localStorage.getItem('scally_red_notice_v1')){
+ const groups=JSON.parse(localStorage.getItem('scally_cc_groups_v1')||'{}');
+ groups['red-notice']={id:'red-notice',name:'Red Notice',type:'gang',color:'#d83c4b',style:'stealth',turf:5,deployed:false,bio:'Ex-spies and special forces. Freelance contractors for hire.',covert:true};
+ for(const id of ['finley','fi','spy'])CAST_AFFILIATIONS[id]='red-notice';
+ localStorage.setItem('scally_cc_groups_v1',JSON.stringify(groups));
+ localStorage.setItem(CAST_GROUP_STORE,JSON.stringify(CAST_AFFILIATIONS));
+ localStorage.setItem('scally_red_notice_v1','1');
+}
+
 const CAST_GROUP_CACHE=new WeakMap();
 function castGroupInfo(groupId){
   if(!groupId)return null;
