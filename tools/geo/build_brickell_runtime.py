@@ -3,6 +3,7 @@ import json,math,pathlib
 from pyproj import Transformer
 from shapely.geometry import box,Polygon,LineString,Point,shape,mapping
 from shapely.ops import unary_union,polygonize
+from miami_shoreline import build_shoreline
 R=pathlib.Path(__file__).resolve().parents[2];G=R/'geodata';out=G/'brickell';d=json.loads((out/'layout.json').read_text());p=json.loads((G/'portmiami/runtime.json').read_text());raw=json.loads((G/'cache/miami_osm_overpass.json').read_text());fwd=Transformer.from_crs('EPSG:4326',d['crs'],always_xy=True)
 def xz(lon,lat):x,y=fwd.transform(lon,lat);return x,-y
 w,s=xz(-80.212,25.744);e,n=xz(-80.178,25.790);extent=box(w,n,e,s);coast=[];water=[];islands=[]
@@ -15,7 +16,9 @@ for f in raw['elements']:
    polygon=Polygon(pts).buffer(0);gps=[q for q in f['geometry']];
    if any(-80.202<=q['lon']<=-80.177 and 25.744<=q['lat']<=25.7732 for q in gps):islands.append(polygon)
  if t.get('natural')=='water' and len(pts)>3 and pts[0]==pts[-1]:water.append(Polygon(pts).buffer(0).intersection(extent))
-parts=list(polygonize(unary_union([extent.boundary,*coast])));anchor=Point(xz(-80.194,25.76));main=next(q for q in parts if q.covers(anchor));main=main.difference(unary_union(water)).buffer(0);main=unary_union([main,*islands]);main=main.difference(shape(d['extent'])).union(shape(d['land']));land=unary_union([main,shape(p['land'])]);roads=[];paths=[];seen=set()
+# Retain the previous road-selection envelope only for unchanged road import selection.
+# Rendered land and water always come from the complete directed shoreline below.
+parts=list(polygonize(unary_union([extent.boundary,*coast])));anchor=Point(xz(-80.194,25.76));main=next(q for q in parts if q.covers(anchor));main=main.difference(unary_union(water)).buffer(0);main=unary_union([main,*islands]);main=main.difference(shape(d['extent'])).union(shape(d['land']));coverage=box(*unary_union([extent,shape(p['land'])]).bounds);shoreline=build_shoreline(G,d['crs'],list(coverage.bounds));land=shoreline['land'];d['riverWater']=mapping(shoreline['river']);d['bayWater']=mapping(shoreline['bay']);d['shorelineSource']='geodata/shoreline/miami.json';roads=[];paths=[];seen=set()
 for f in (G/'chunks').glob('*.json'):
  j=json.loads(f.read_text())
  for key,target in [('roads',roads),('paths',paths)]:
@@ -39,3 +42,7 @@ d['portBounds']=p['bounds'];d['portLand']=p['land']
 d.update(land=mapping(land),roadSurface=mapping(road),sidewalkSurface=mapping(sidewalk),roads=roads,paths=paths,bounds=list(land.bounds),chunks=chunks,buildingPlacements=[{'id':q.get('instanceId',q['source']),'center':[q['x'],q['z']],'footprint':q['footprint']} for q in d['placements']+d.get('backgroundPlacements',[])+d.get('infillPlacements',[])]+p['buildingPlacements'])
 d['review'] += [{'issue':'Unfilled real-world lots require additional existing building assets; no new buildings generated.'},{'issue':'Road widths inferred where OSM has no width. Bridge roadway currently uses flat walkable deck; vertical survey profile pending.'},{'issue':'Metro, distant jail and unmapped environmental props retain legacy placement pending geographic review.'}]
 (out/'runtime.json').write_text(json.dumps(d,separators=(',',':')));print(len(chunks),'chunks;',len(roads),'roads; continuous OSM Port Boulevard bridge included')
+
+# Reuse the same authoritative shoreline and surface-occlusion writer as targeted repairs.
+from fix_biscayne_water import repair_runtime
+repair_runtime(R)

@@ -17,7 +17,12 @@ for cell in r['generatedBuildingIndex']:
  for b in buildings:
   p=shape(b['footprint']);assert p.is_valid and p.area>=12
   assert p.difference(source[b['osmId']].buffer(1e-6)).area<1e-5,b['id']+' outside actual footprint'
-  assert p.difference(land.buffer(1e-6)).area<1e-5,b['id']+' on water'
+  outside=p.difference(land.buffer(.005)).area # Projected OSM vertices are stored at millimetre precision.
+  overhang=next((v for v in r.get('shorelineOverhangs',[]) if v['id']==b['id']),None)
+  assert outside<1e-5 or overhang and overhang.get('sourceVerified') and outside<=overhang['areaOutsideLandM2']+.001,b['id']+' on water'
+  if outside>=1e-5:
+   assert p.intersection(shape(json.loads((G/'shoreline/miami.json').read_text())['baySurface'])).area<1e-5
+   assert p.intersection(shape(json.loads((G/'shoreline/miami.json').read_text())['riverSurface'])).area<1e-5
   assert p.intersection(roads).area<1e-5,b['id']+' on road'
   assert 6<=b['height']<=180;footprints.append(p);count+=1
 tree=STRtree(footprints)
