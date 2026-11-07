@@ -6331,7 +6331,7 @@ function callMeeting() {
 function updateTowerUi() {
   let t = '';
   if (onSkydeck() && !P.car && !TW.meeting) t = '<kbd>G</kbd> Call Bully, Proph & Alvin to a meeting';
-  else if (onSkydeck() && HELI.ready && !HELI.on && !HELI.bullyTour && Math.hypot(P.x - TOWER.helipad[0], P.z - TOWER.helipad[2]) < 9) t = '<kbd>T</kbd> Board the helicopter with your crew';
+  else if (onSkydeck() && HELI.ready && !HELI.on && !HELI.bullyTour && Math.hypot(P.x - TOWER.helipad[0], P.z - TOWER.helipad[2]) < 9) t = '<kbd>T</kbd> Board Scallywag Air · choose Go for the automatic tour';
   else if (nearHatch() && !P.car && !HELI.on) t = '<kbd>U</kbd> Scallywag underground';
   towerPrompt.hidden = !t; if (t && towerPrompt.innerHTML !== t) towerPrompt.innerHTML = t;
 }
@@ -6376,6 +6376,7 @@ function renderPhone() {
   }));
 }
 function teleportSkydeck() {
+  if(SCALLY_SHUTTLE.riding){showBanner('Scallywag Air','Exit at a helipad before travelling elsewhere');return;}
   if (!TOWER || P.jailT) return;
   if (P.gi !== SCALLY) { showBanner('Skydeck', 'Scallywags only'); return; }
   if (P.gi !== SCALLY) { showBanner('Skydeck', 'Scallywags only'); return; }
@@ -6704,8 +6705,9 @@ addEventListener('keydown', e => {
   else if (e.code === 'KeyO') teleportSkydeck();                     // shortcut: straight to the Skydeck
   else if (e.code === 'KeyI') toggleIntel();                         // gang intel: chains of command
   else if (e.code === 'KeyY' && e.shiftKey) poolParty();
+  else if (e.code === 'KeyT' && SCALLY_SHUTTLE.riding) { e.stopImmediatePropagation(); shuttleExit(); }
   else if (e.code === 'KeyT' && HELI.on) leaveHeli();
-  else if (e.code === 'KeyT' && !P.car && onSkydeck() && HELI.ready && Math.hypot(P.x - TOWER.helipad[0], P.z - TOWER.helipad[2]) < 9) { e.stopImmediatePropagation(); boardHeli(); }
+  else if (e.code === 'KeyT' && !P.car && onSkydeck() && HELI.ready && Math.hypot(P.x - TOWER.helipad[0], P.z - TOWER.helipad[2]) < 9) { e.stopImmediatePropagation(); if(SCALLY_SHUTTLE.ready)shuttleBoard();else boardHeli(); }
 }, true);
 
 // ---------- CCTV on every street corner: Blender camera + pole, instanced, red LED blinking ----------
@@ -7945,21 +7947,22 @@ function frame(nowMs) {
   }
   if(window.CC_GAME&&CC_GAME.refreshMemberships&&frameNo%30===0)CC_GAME.refreshMemberships();
   if(NPCS_ENABLED){updateCharacterRespawns(dt);updateSkydeckDefense();}
+  updateScallywagShuttle(dt);
   const sdt = freeze > 0 ? dt * 0.08 : dt;           // hit-stop slows the simulation, not the camera
   if (freeze > 0) freeze -= dt;
-  if (!P.car && !HELI.on && !P.jailT && !TR.ride) { combatPlayer(sdt); updateWeapon(sdt); }
-  const s = P.jailT ? jailedPlayer(sdt) : TR.ride ? rideStep(sdt) : HELI.on ? flyHeli(sdt) : P.car ? driveCar(sdt) : P.flying ? flyPlayer(sdt) : stepPlayer(sdt);
+  if (!SCALLY_SHUTTLE.riding && !P.car && !HELI.on && !P.jailT && !TR.ride) { combatPlayer(sdt); updateWeapon(sdt); }
+  const s = SCALLY_SHUTTLE.riding ? {inp:{x:0,z:0,mag:0},has:false,spd:0,speedT:0} : P.jailT ? jailedPlayer(sdt) : TR.ride ? rideStep(sdt) : HELI.on ? flyHeli(sdt) : P.car ? driveCar(sdt) : P.flying ? flyPlayer(sdt) : stepPlayer(sdt);
   for (const e of enemies.slice())if(NPCS_ENABLED||e.skydeckResident||activePoliceWarActor(e))(e.gang ? stepGangster : stepEnemy)(e,sdt);
   updateStreetLife(sdt, now);
-  separate();
+  if(!SCALLY_SHUTTLE.riding)separate();
   updateGame(dt);
-  updateDoors(dt, now);
-  animateRig(rig, P, sdt, now); flyPose(sdt); updatePlayerModes(dt);
+  if(!SCALLY_SHUTTLE.riding)updateDoors(dt, now);
+  animateRig(rig, P, sdt, now); if(!SCALLY_SHUTTLE.riding){flyPose(sdt); updatePlayerModes(dt);}
   for (const e of enemies) { if(!NPCS_ENABLED&&!e.skydeckResident&&!activePoliceWarActor(e))continue; if (e.gang) { gangVisual(e, sdt, now, P); continue; } animateRig(e.rig, e, sdt, now); updateBar(e); }
   updatePickups(now, dt);
   updateSparks(sdt);
   updateCity(now, dt); updateTransit(dt); updatePickupsArsenal(dt, now); updateNinjas(dt); updateBolts(dt);
-  if (TR.ride) rideCamera(dt); else if (HELI.on) heliCamera(dt); else if (P.car) driveCamera(dt); else updateCamera(dt, now, s);
+  if(SCALLY_SHUTTLE.riding)shuttleCamera(dt); else if (TR.ride) rideCamera(dt); else if (HELI.on) heliCamera(dt); else if (P.car) driveCamera(dt); else updateCamera(dt, now, s);
   updateViewmodel(dt); updateReticle();
   sun.position.set(P.x - 40, 70, P.z - 25); sun.target.position.set(P.x, 0, P.z);
   updateHud(s); updateGameHud();                    // (the old minimap is merged into the status map)
@@ -9563,7 +9566,7 @@ const areaTravelButton=document.createElement('button');areaTravelButton.id='are
 const travelStyle=document.createElement('style');travelStyle.textContent='#areaTravelButton{position:fixed;left:20px;top:154px;z-index:5;padding:8px 11px;border:1px solid #506878;border-radius:4px;background:#101d29e8;color:#dceef5;cursor:pointer}body.in-menu #areaTravelButton{display:none}#areaTravelButton:disabled{opacity:.6;cursor:wait}';document.head.appendChild(travelStyle);
 function areaTravelSnapshot(){return {x:P.x,y:P.y,z:P.z,yaw:P.yaw};}
 async function travelBetweenCityAndPort(){
- if(AREA_TRAVEL.busy||game.state!=='playing'||window.CC_OPEN||cityMap.open||inventoryDialog.open)return;
+ if(SCALLY_SHUTTLE.riding||AREA_TRAVEL.busy||game.state!=='playing'||window.CC_OPEN||cityMap.open||inventoryDialog.open)return;
  if(P.inside){showBanner('City travel','Step outside the building first');return;}
  AREA_TRAVEL.busy=true;areaTravelButton.disabled=true;
  try{
@@ -9690,6 +9693,26 @@ CC_GAME.previewGeographicBrickell=async()=>{const g=await buildGeographicBrickel
 let geographicStreamBusy=false;setInterval(()=>{if(!BRICKELL_GEOGRAPHY.active||P.inside||geographicStreamBusy)return;geographicStreamBusy=true;const bounds=BRICKELL_GEOGRAPHY.data.portBounds;if(bounds&&!PORT_GEOGRAPHY.root&&!portBuildPromise&&P.x>bounds[0]-150&&P.x<bounds[2]+150&&P.z>bounds[1]-150&&P.z<bounds[3]+150&&[-150,0,150].some(dx=>[-150,0,150].some(dz=>portPointInGeometry(P.x+dx,P.z+dz,BRICKELL_GEOGRAPHY.data.portLand))))buildPortMiami().catch(console.warn);updateGeographicInfill(P.x,P.z);if(PORT_GEOGRAPHY.data)PORT_GEOGRAPHY.active=portPointInGeometry(P.x,P.z,PORT_GEOGRAPHY.data.land);streamBrickell().catch(console.warn).finally(()=>geographicStreamBusy=false);},600);
 CC_GAME.geographicSpawn=()=>BRICKELL_GEOGRAPHY.active?(PORT_GEOGRAPHY.active?PORT_GEOGRAPHY.data.spawn:BRICKELL_GEOGRAPHY.data.spawn):null;
 CC_GAME.onGeographicStart=()=>{if(!geographicLayoutRequested())return;const port=new URLSearchParams(location.search).get('area')==='port';(port?Promise.all([buildGeographicBrickell(),previewPortMiami()]):CC_GAME.previewGeographicBrickell()).catch(e=>showBanner('Brickell geography',e.message));};
+
+// Scallywag-only automatic neighborhood helicopter service. Shares existing art assets.
+const SCALLY_SHUTTLE={ready:false,loading:false,riding:false,phase:'parked',index:0,timer:0,pads:[],g:null,route:[],leg:0,error:null};
+function shuttleAllowed(){return P.gi===SCALLY||isScallywagMechAlly(P);}
+function shuttleHome(){const [x,y,z]=TOWER.helipad;return {id:'tower',name:'Scallywag Towers',x,y,z};}
+function shuttleMoveToward(s,target,dt,speed){const dx=target.x-s.x,dy=target.y-s.y,dz=target.z-s.z,d=Math.hypot(dx,dy,dz),step=Math.min(d,speed*dt);if(d){s.x+=dx/d*step;s.y+=dy/d*step;s.z+=dz/d*step;}if(Math.hypot(dx,dz)>.01)s.yaw=Math.atan2(dx,dz);if(d<=step+.001){s.x=target.x;s.y=target.y;s.z=target.z;return true;}return false;}
+const shuttleUI=document.createElement('div');shuttleUI.id='scallywagShuttle';shuttleUI.hidden=true;document.body.appendChild(shuttleUI);
+const shuttleStyle=document.createElement('style');shuttleStyle.textContent='#scallywagShuttle{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:25;background:#101920f2;border:1px solid #91d8c4;border-radius:8px;padding:14px 18px;color:#e5f8ef;font:14px sans-serif;max-width:90vw;text-align:center}#scallywagShuttle[hidden]{display:none}#scallywagShuttle button{margin:9px 5px 0;padding:9px 14px;background:#213d3a;border:1px solid #91d8c4;color:white;border-radius:4px;cursor:pointer}';document.head.appendChild(shuttleStyle);
+function shuttlePad(p){const g=new THREE.Group();g.position.set(p.x,p.y-.04,p.z);const mat=new THREE.MeshStandardMaterial({color:0x16252c,roughness:.8}),paint=new THREE.MeshBasicMaterial({color:0x91d8c4,side:THREE.DoubleSide});const base=new THREE.Mesh(new THREE.BoxGeometry(20,.08,20),mat);g.add(base);const ring=new THREE.Mesh(new THREE.RingGeometry(7,7.18,48),paint);ring.rotation.x=-Math.PI/2;ring.position.y=.051;g.add(ring);for(const [x,z,w,d]of [[-2,0,.4,5],[2,0,.4,5],[0,0,4,.4]]){const bar=new THREE.Mesh(new THREE.BoxGeometry(w,.025,d),paint);bar.position.set(x,.06,z);g.add(bar);}const canvas=document.createElement('canvas');canvas.width=512;canvas.height=64;const c=canvas.getContext('2d');c.fillStyle='#91d8c4';c.font='bold 28px sans-serif';c.textAlign='center';c.fillText('SCALLYWAGS ONLY',256,42);const label=new THREE.Mesh(new THREE.PlaneGeometry(12,1.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,side:THREE.DoubleSide}));label.rotation.x=-Math.PI/2;label.position.set(0,.07,8.5);g.add(label);scene.add(g);p.root=g;solids.push({x0:p.x-10,x1:p.x+10,z0:p.z-10,z1:p.z+10,h:p.y,y0:p.y-.08,scallywagPad:true});}
+async function initScallywagShuttle(){const s=SCALLY_SHUTTLE;if(s.ready||s.loading||!HELI.ready||!TW.root)return;s.loading=true;try{if(geographicLayoutRequested())await buildGeographicBrickell();const home=shuttleHome();let stops;if(geographicWorldActive()){const data=await geographicJSON('geodata/scallywag-helipads.json');stops=data.stops;}else{stops=BUILDINGS.filter((b,i)=>i%7===0).map((b,i)=>({id:'district-'+i,name:GANGS[i]?.name||'City district '+(i+1),x:b.cx,z:b.cz,y:b.topY+.12}));}s.pads=[home,...stops];for(const p of stops)shuttlePad(p);s.g=HELI.g.clone(true);s.g.name='Scallywag neighborhood shuttle';s.g.visible=true;scene.add(s.g);s.rotor=s.g.children[HELI.g.children.indexOf(HELI.rotor)];s.tail=s.g.children[HELI.g.children.indexOf(HELI.tail)];Object.assign(s,{x:home.x,y:home.y,z:home.z,yaw:Math.PI/2,ready:true});s.g.position.set(s.x,s.y,s.z);s.g.rotation.y=s.yaw;}catch(e){s.error=e.message;console.warn('[Scallywag shuttle]',e);}finally{s.loading=false;}}
+function shuttleRenderUI(){const s=SCALLY_SHUTTLE;if(!s.ready||game.state!=='playing'||P.inside){shuttleUI.hidden=true;return;}if(s.riding){shuttleUI.hidden=false;const p=s.pads[s.index];shuttleUI.innerHTML='<b>SCALLYWAG AIR · '+(s.phase==='parked'?'Ready at '+p.name:s.phase==='dwell'?'Landed · '+p.name:'En route · '+p.name)+'</b><br><span>'+ (s.phase==='parked'?'Tour all reserved neighborhood pads, then return to the tower.':s.phase==='dwell'?'Departing in '+Math.ceil(s.timer)+'s · stay aboard to continue.':'Automatic flight · landing controls locked for safety.')+'</span>'+ (s.phase==='parked'?'<br><button data-action="go">Go — Full Tour</button>':'')+(['parked','dwell'].includes(s.phase)?'<button data-action="exit">Exit helicopter</button>':'');}else{const near=Math.hypot(P.x-s.x,P.z-s.z)<12&&Math.abs(P.y-s.y)<5&&['parked','dwell'].includes(s.phase);shuttleUI.hidden=!near;if(near)shuttleUI.innerHTML='<b>Scallywag Air · reserved for Scallywags</b><br><button data-action="board">Board helicopter [T]</button>';}}
+function shuttleBoard(){const s=SCALLY_SHUTTLE;if(!s.ready||s.riding||!['parked','dwell'].includes(s.phase)||Math.hypot(P.x-s.x,P.z-s.z)>12||Math.abs(P.y-s.y)>5||P.car||P.inside||HELI.on||TR.ride)return false;if(!shuttleAllowed()){showBanner('Scallywag Air','Reserved for Scallywags. Assign your character to the Scallywags to board.');return false;}s.riding=true;P.armed=false;P.atk=null;P.flying=false;P.vx=P.vy=P.vz=0;rig.root.visible=false;shuttleRenderUI();return true;}
+function shuttleExit(){const s=SCALLY_SHUTTLE;if(!s.riding||!['parked','dwell'].includes(s.phase))return false;s.riding=false;P.x=s.x+5;P.z=s.z;P.y=s.y;P.vx=P.vy=P.vz=0;P.grounded=true;P.flying=false;rig.root.visible=true;rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);shuttleRenderUI();return true;}
+function shuttleSetLeg(index){const s=SCALLY_SHUTTLE,p=s.pads[index];s.index=index;const altitude=solids.reduce((height,b)=>Number.isFinite(b.h)&&b.h<1000?Math.max(height,b.h+45):height,Math.max(240,s.y+70,p.y+70));s.route=[{x:s.x,y:altitude,z:s.z},{x:p.x,y:altitude,z:p.z},{x:p.x,y:p.y,z:p.z}];s.leg=0;s.phase='flight';}
+function shuttleGo(){const s=SCALLY_SHUTTLE;if(!s.riding||s.phase!=='parked'||!shuttleAllowed())return false;shuttleSetLeg((s.index+1)%s.pads.length);shuttleRenderUI();return true;}
+shuttleUI.onclick=e=>{const a=e.target.dataset.action;if(a==='go')shuttleGo();if(a==='board')shuttleBoard();if(a==='exit')shuttleExit();};
+addEventListener('keydown',e=>{if(e.code!=='KeyT'||e.repeat||game.state!=='playing'||window.CC_OPEN||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(SCALLY_SHUTTLE.riding){e.preventDefault();e.stopImmediatePropagation();shuttleExit();}else if(shuttleBoard()){e.preventDefault();e.stopImmediatePropagation();}},true);
+function updateScallywagShuttle(dt){const s=SCALLY_SHUTTLE;if(!s.ready){if(!s.loading&&!s.error)initScallywagShuttle();return;}if(s.phase==='flight'){const p=s.pads[s.index];if(s.leg===2&&geographicWorldActive()&&!s.floorReady){s.floorReady=true;s.waitingFloor=true;streamBrickell(p.x,p.z).then(()=>{s.waitingFloor=false;}).catch(e=>{s.error=e.message;s.waitingFloor=true;showBanner('Scallywag Air','Holding above the helipad while ground data reloads');setTimeout(()=>{s.floorReady=false;},2000);});}if(!s.waitingFloor&&shuttleMoveToward(s,s.route[s.leg],dt,s.leg===1?110:22)){s.leg++;if(s.leg===3){s.phase=s.index===0?'parked':'dwell';s.timer=12;s.floorReady=false;showBanner('Scallywag Air',s.index===0?'Tour complete · back at Scallywag Towers':p.name+' · reserved helipad · 12 second stop');}}}else if(s.phase==='dwell'){s.timer-=dt;if(s.timer<=0)shuttleSetLeg((s.index+1)%s.pads.length);}s.g.visible=true;s.g.position.set(s.x,s.y,s.z);s.g.rotation.set(0,s.yaw,0);if(s.phase==='flight'){s.rotor.rotation.y+=dt*28;s.tail.rotation.x+=dt*40;}if(s.riding){Object.assign(P,{x:s.x,y:s.y+.8,z:s.z,vx:0,vy:0,vz:0,grounded:false});rig.root.visible=false;}s.uiTimer=(s.uiTimer||0)-dt;if(s.uiTimer<=0){shuttleRenderUI();s.uiTimer=.25;}}
+function shuttleCamera(dt){const s=SCALLY_SHUTTLE;const target=new V3(s.x-Math.sin(s.yaw)*23,s.y+10,s.z-Math.cos(s.yaw)*23);camera.position.lerp(target,damp(3,dt));camera.lookAt(s.x,s.y+2,s.z);cam.focus.set(s.x,s.y+2,s.z);}
+CC_GAME.scallywagShuttle={state:SCALLY_SHUTTLE,board:shuttleBoard,go:shuttleGo,exit:shuttleExit};
 
 window.streetDemo = { stepPoliceJetpack, HOSPITAL, actorOnSkydeck, isSkydeckProtected, isSkydeckRival, updateSkydeckDefense, stepSkydeckDefender, respawnCharacter, updateCharacterRespawns, updateBullyTour, updateBullyEntourage, damageChar, npcFire, explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; updateCharacterRespawns(dt);updateSkydeckDefense(); for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
 })();

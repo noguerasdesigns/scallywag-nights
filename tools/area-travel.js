@@ -4,7 +4,7 @@ const areaTravelButton=document.createElement('button');areaTravelButton.id='are
 const travelStyle=document.createElement('style');travelStyle.textContent='#areaTravelButton{position:fixed;left:20px;top:154px;z-index:5;padding:8px 11px;border:1px solid #506878;border-radius:4px;background:#101d29e8;color:#dceef5;cursor:pointer}body.in-menu #areaTravelButton{display:none}#areaTravelButton:disabled{opacity:.6;cursor:wait}';document.head.appendChild(travelStyle);
 function areaTravelSnapshot(){return {x:P.x,y:P.y,z:P.z,yaw:P.yaw};}
 async function travelBetweenCityAndPort(){
- if(AREA_TRAVEL.busy||game.state!=='playing'||window.CC_OPEN||cityMap.open||inventoryDialog.open)return;
+ if(SCALLY_SHUTTLE.riding||AREA_TRAVEL.busy||game.state!=='playing'||window.CC_OPEN||cityMap.open||inventoryDialog.open)return;
  if(P.inside){showBanner('City travel','Step outside the building first');return;}
  AREA_TRAVEL.busy=true;areaTravelButton.disabled=true;
  try{

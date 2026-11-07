@@ -1,0 +1,47 @@
+{
+  "stops": [
+    {
+      "id": "brickell",
+      "name": "Brickell",
+      "x": 2460.417,
+      "z": 985.478,
+      "y": 0.08
+    },
+    {
+      "id": "key",
+      "name": "Brickell Key",
+      "x": 3513.512,
+      "z": -142.603,
+      "y": 0.08
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown",
+      "x": 2851.18,
+      "z": -1461.86,
+      "y": 0.08
+    },
+    {
+      "id": "overtown",
+      "name": "Overtown",
+      "x": 1858.028,
+      "z": -2247.174,
+      "y": 0.08
+    },
+    {
+      "id": "havana",
+      "name": "Little Havana",
+      "x": 1055.835,
+      "z": 170.175,
+      "y": 0.08
+    },
+    {
+      "id": "port",
+      "name": "PortMiami",
+      "x": 4606.392,
+      "z": -1371.555,
+      "y": 0.08
+    }
+  ],
+  "note": "Reserved pad clearances tested against current rendered land, roads and building footprints. Only represented playable districts included."
+}
