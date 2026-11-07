@@ -1,6 +1,7 @@
 // Extract complete triangles from the rendered city by its existing building lots.
 // Original city geometries, UVs, materials and textures remain untouched.
 const ORIGINAL_ARCHITECTURE=new Map();
+const ORIGINAL_ARCHITECTURE_SHIELDS=new Map(BUILDINGS.map(b=>[b.n,(b.sol?solids.slice(...b.sol):[]).map(s=>({...s,x0:s.x0-b.cx,x1:s.x1-b.cx,z0:s.z0-b.cz,z1:s.z1-b.cz}))]));
 const ORIGINAL_ARCHITECTURE_OWNERS=new WeakMap();
 const ORIGINAL_ARCHITECTURE_LOTS=BUILDINGS.filter(b=>b.n!==1).map(b=>({n:b.n,x0:b.cx-b.W/2,x1:b.cx+b.W/2,z0:b.cz-b.D/2,z1:b.cz+b.D/2}));
 function architectureOwner(x,z){let owner=null,distance=2.8;for(const b of ORIGINAL_ARCHITECTURE_LOTS){const dx=Math.max(b.x0-x,0,x-b.x1),dz=Math.max(b.z0-z,0,z-b.z1),d=Math.hypot(dx,dz);if(d<distance){owner=b.n;distance=d;}}return owner;}

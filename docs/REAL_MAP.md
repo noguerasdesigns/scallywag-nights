@@ -1,8 +1,10 @@
 # Real-world Miami map: audit, import pipeline and first validated block
 
-Status: **foundation + developer viewer.** The OpenStreetMap import, cached dataset, chunked game data, one validated Little Havana
-block and the developer viewer `realmap.html` exist. Game integration is **not built yet**.
-The playable game is unchanged and still runs on the original stylised Brickell grid.
+Status: **playable Brickell behind a development flag.** Open `/?layout=geographic` for the existing cyberpunk city on geographic Brickell streets, including Brickell Key. `/` and `/?layout=legacy` preserve the original grid for comparison. `realmap.html` remains a diagnostic data viewer; its footprint extrusions are not imported into the game.
+
+The original 35 interactive buildings, 71 skyline assemblies, source materials and unique landmarks are retained. Compatible additional lots reuse existing models with instancing; unmatched lots are explicitly identified. The source-repository audit, projection decisions, asset inventory, validation and remaining limitations are documented in `geodata/brickell/README.md`. The old source renderer and art style are not imported.
+
+The sections below describe the original foundation and its first validated block; the new Brickell adapter builds on that infrastructure.
 
 ## 1. Audit of the existing coordinate system and map
 

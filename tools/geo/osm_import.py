@@ -21,6 +21,7 @@ from pyproj import Transformer, Geod
 from shapely.geometry import LineString, Polygon, Point, box
 from shapely.ops import polygonize, unary_union
 import networkx as nx
+from osm_polygons import relation_polygons
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), 'cache', 'miami_osm_overpass.json')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), 'geodata')
@@ -30,7 +31,15 @@ PROJ = '+proj=tmerc +lat_0={:.6f} +lon_0={:.6f} +k=1 +x_0=0 +y_0=0 +ellps=WGS84 
 GEOD = Geod(ellps='WGS84')
 
 raw = json.load(open(SRC))
-els = raw['elements']
+els = list(raw['elements'])
+supplements=[];known={(e['type'],e['id']) for e in els}
+for filename in sys.argv[3:]:
+ supplement=json.load(open(filename));added=0
+ for element in supplement['elements']:
+  key=(element['type'],element['id'])
+  if key not in known:els.append(element);known.add(key);added+=1
+ supplements.append({**supplement.get('provenance',{}),'file':os.path.basename(filename),'addedFeatures':added})
+
 nodes_by_id = {}
 for e in els:
     if e['type'] == 'node': nodes_by_id[e['id']] = e
@@ -52,6 +61,8 @@ fwd = Transformer.from_crs('EPSG:4326', proj, always_xy=True)
 inv = Transformer.from_crs(proj, 'EPSG:4326', always_xy=True)
 def xz(lat, lon):
     e, n = fwd.transform(lon, lat); return (round(e, 3), round(-n, 3))
+
+STUDY_POLYGON=Polygon([xz(25.735,-80.245),xz(25.735,-80.185),xz(25.790,-80.185),xz(25.790,-80.245)])
 
 ROAD_DRIVE = {'motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link',
               'residential', 'unclassified', 'living_street', 'service', 'road', 'construction'}
@@ -115,6 +126,8 @@ for e in els:
             a = road_attrs(t, sid) if kind == 'roads' else {'highway': hw, 'footway': t.get('footway'), 'width': num(t.get('width')) or (2.0 if hw != 'steps' else 1.5),
                                                            'width_src': 'osm' if num(t.get('width')) else 'approx:2m', 'layer': int(num(t.get('layer')) or (1 if t.get('bridge') not in (None, 'no') else 0)),
                                                            'name': t.get('name')}
+            if kind == 'paths' and t.get('bridge') not in (None,'no'):a['bridge']=True
+            if kind == 'paths' and t.get('tunnel') not in (None,'no'):a['tunnel']=True
             if kind == 'paths': a['deck'] = round(a['layer'] * 6.5, 2) if a['layer'] > 0 else 0.0
             # split into per-chunk pieces (consecutive points in the same chunk), keep the node ids for the network
             ids = e.get('nodes', [None] * len(P)); piece = [0]
@@ -154,15 +167,25 @@ for e in els:
             a = {'kind': rw, 'name': t.get('name'), 'layer': int(num(t.get('layer')) or (1 if t.get('bridge') not in (None, 'no') else 0))}
             a['deck'] = round(a['layer'] * 6.5, 2) if a['layer'] > 0 else 0.0
             chunks[ck(*P[len(P) // 2])]['transit'].append({'id': sid, 'pts': P, 'gps': g, **a}); STATS['transit:' + rw] += 1; continue
-    if typ == 'relation' and 'building' in t:
-        outers = [m for m in e.get('members', []) if m.get('role') == 'outer' and m.get('geometry')]
-        for k, m in enumerate(outers):
-            g = [(p['lat'], p['lon']) for p in m['geometry'] if p]
-            if len(g) < 4: continue
-            P = [xz(a, b) for a, b in g]; h, mh, src = bldg_height(t, sid)
-            cx = sum(p[0] for p in P) / len(P); cz = sum(p[1] for p in P) / len(P)
-            chunks[ck(cx, cz)]['buildings'].append({'id': sid + ('.%d' % k if k else ''), 'pts': P[:-1] if P[0] == P[-1] else P, 'gps0': g[0], 'h': h, 'min_h': mh, 'h_src': src, 'kind': t.get('building'), 'name': t.get('name')})
-            STATS['buildings'] += 1
+    if typ == 'relation' and (t.get('natural')=='water' or 'building' in t):
+        geometry=relation_polygons(e,xz)
+        if t.get('natural')=='water':geometry=geometry.intersection(STUDY_POLYGON)
+        if geometry.is_empty:STATS['incomplete_polygon_relations_held']+=1;continue
+        polygons=[geometry] if geometry.geom_type=='Polygon' else list(geometry.geoms)
+        for k,polygon in enumerate(polygons):
+            P=list(polygon.exterior.coords);holes=[list(r.coords) for r in polygon.interiors];cx,cz=polygon.centroid.coords[0];id=sid+('.%d'%k if k else '')
+            if t.get('natural')=='water':
+                x0,z0,x1,z1=polygon.bounds
+                for ix in range(math.floor(x0/CHUNK),math.floor(x1/CHUNK)+1):
+                    for iz in range(math.floor(z0/CHUNK),math.floor(z1/CHUNK)+1):
+                        clipped=polygon.intersection(box(ix*CHUNK,iz*CHUNK,(ix+1)*CHUNK,(iz+1)*CHUNK))
+                        fragments=[clipped] if clipped.geom_type=='Polygon' else list(clipped.geoms) if clipped.geom_type=='MultiPolygon' else []
+                        for fragment in fragments:
+                            if fragment.is_empty or fragment.area<.001:continue
+                            chunks[ix,iz]['water'].append({'id':id,'pts':list(fragment.exterior.coords),'holes':[list(r.coords)for r in fragment.interiors],'closed':True,'kind':t.get('water','water'),'name':t.get('name'),'geometry_src':'osm:multipolygon'})
+                STATS['water']+=1
+            else:
+                h,mh,src=bldg_height(t,id);chunks[ck(cx,cz)]['buildings'].append({'id':id,'pts':P[:-1],'holes':holes,'h':h,'min_h':mh,'h_src':src,'kind':t.get('building'),'name':t.get('name'),'geometry_src':'osm:multipolygon'});STATS['buildings']+=1
 
 # ---------------- network tests ----------------
 und = nx.Graph(G)
@@ -198,6 +221,7 @@ manifest = {'name': 'Scallywag Nights - Miami real-world map', 'crs': proj, 'uni
             'bbox_wgs84': [lat0, lon0, lat1, lon1], 'bbox_local': [list(xz(lat0, lon0)), list(xz(lat1, lon1))], 'chunk_size': CHUNK, 'chunks': index,
             'source': {'name': 'OpenStreetMap via Overpass API', 'osm_base': raw.get('osm3s', {}).get('timestamp_osm_base'), 'license': 'ODbL 1.0',
                        'attribution': '© OpenStreetMap contributors', 'url': 'https://www.openstreetmap.org/copyright', 'file': os.path.basename(SRC)}}
+manifest['supplements']=supplements
 json.dump(manifest, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)
 nb = STATS['buildings']
 report = {'counts': dict(STATS), 'buildings': nb,

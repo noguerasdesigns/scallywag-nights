@@ -1,0 +1,1 @@
+{"water":{"type":"Polygon","coordinates":[[[5000.0,2500.0],[5250.0,2500.0],[5250.0,2250.0],[5000.0,2250.0],[5000.0,2500.0]]]},"river":{"type":"Polygon","coordinates":[]},"land":{"type":"Polygon","coordinates":[]},"roads":{"type":"Polygon","coordinates":[]},"sidewalks":{"type":"Polygon","coordinates":[]}}

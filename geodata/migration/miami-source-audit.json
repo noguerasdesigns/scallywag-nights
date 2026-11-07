@@ -1,0 +1,225 @@
+{
+ "source": {
+  "repository": "https://github.com/noguerasdesigns/slop-newyork",
+  "commit": "968dcb28958327bb9996219adfc85c34a2732d54",
+  "osm_base": "2026-07-28T02:16:18Z",
+  "scope": "Missing Brickell Key features outside original destination coverage only",
+  "coordinateSource": "Raw WGS84 geometry; generated source world coordinates are not copied",
+  "license": "ODbL-1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "sharedNodesUpdatedFromNewerSnapshot": 0,
+  "rawElements": 20967,
+  "rawLayers": {
+   "service": 3103,
+   "residential": 919,
+   "motorway_link": 124,
+   "motorway": 98,
+   "primary": 434,
+   "tertiary": 444,
+   "footway": 7584,
+   "unclassified": 64,
+   "secondary": 538,
+   "primary_link": 39,
+   "cycleway": 85,
+   "pedestrian": 57,
+   "living_street": 20,
+   "coastline": 66,
+   "beach": 2,
+   "building": 6823,
+   "construction": 103,
+   "trunk": 133,
+   "trunk_link": 19,
+   "water": 70,
+   "secondary_link": 17,
+   "tertiary_link": 10,
+   "path": 102,
+   "way": 38,
+   "steps": 75
+  },
+  "generatedCounts": {
+   "roads": 13790,
+   "buildings": 6823,
+   "parks": 39,
+   "beaches": 2,
+   "coast": 66,
+   "waters": 70
+  },
+  "frame": {
+   "lat": 25.78,
+   "lon": -80.17,
+   "bearingDeg": 0,
+   "units": "metres"
+  }
+ },
+ "destination": {
+  "osm_base": "2026-11-01T06:07:35Z",
+  "rawElements": 60016,
+  "rawLayers": {
+   "crossing": 6970,
+   "stop": 2619,
+   "node": 647,
+   "bus_stop": 637,
+   "traffic_signals": 757,
+   "way": 1362,
+   "residential": 2014,
+   "building": 24229,
+   "service": 4026,
+   "trunk": 223,
+   "footway": 13618,
+   "cycleway": 201,
+   "tertiary": 469,
+   "secondary": 989,
+   "secondary_link": 47,
+   "trunk_link": 38,
+   "water": 20,
+   "tertiary_link": 9,
+   "unclassified": 101,
+   "pedestrian": 42,
+   "coastline": 16,
+   "steps": 82,
+   "path": 12,
+   "primary": 444,
+   "motorway": 146,
+   "motorway_link": 176,
+   "living_street": 1,
+   "construction": 68,
+   "beach": 5,
+   "primary_link": 48
+  },
+  "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "chunkSizeM": 250
+ },
+ "transfer": {
+  "count": 62,
+  "layers": {
+   "service": 38,
+   "building": 10,
+   "pedestrian": 1,
+   "footway": 13
+  },
+  "coastline": "Use existing newer destination coastline way w23874279; it already covers Brickell Key.",
+  "overlapReview": [
+   {
+    "type": "way",
+    "id": 435517628,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 435536656,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 435585696,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 435745947,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 435847402,
+    "name": "888 Brickell Miami",
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 436040177,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 475897122,
+    "name": "Southwest 26th Road",
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 778778885,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 793665666,
+    "name": "Southwest 8th Street",
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 1061723262,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 1253704564,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 1253704565,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 1292709866,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 1301614418,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 1370359229,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 1370359230,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 1370359231,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   },
+   {
+    "type": "way",
+    "id": 1472055503,
+    "name": null,
+    "decision": "Older feature missing inside newer coverage: held for review, not imported."
+   }
+  ]
+ },
+ "rejectedSourceCode": [
+  "Pastel materials and procedural architecture",
+  "Approximate coastline closures at arbitrary world boundaries",
+  "Fixed 5m bridge height",
+  "Rounded source-world-coordinate road graph without destination OSM-node/layer semantics"
+ ],
+ "smallestSafePath": [
+  "Keep destination CRS, importer, network, chunks and playable geographic adapter",
+  "Import only the supplementary raw WGS84 ways through that importer",
+  "Restore the existing Brickell Key shoreline polygon in the playable land builder",
+  "Keep ordinary cyberpunk geometry/materials unchanged and place unit-scale copies only where compatible lots fit",
+  "Retain unique original landmarks and a development flag for grid comparison"
+ ]
+}
