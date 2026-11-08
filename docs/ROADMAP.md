@@ -24,13 +24,13 @@ Conditions: routes remain unapproved where held; access/direction/layer, complet
 
 Transition: Phase 2 Buildings and Architecture can safely begin **conditionally after separate authorization**, using this baseline and scoped architectural review. It must preserve established geography, recognizable models/materials and functioning stores/characters/police/helicopter systems; pull forward a dependency only with explicit scope approval, or hold the dependent change. No Phase 2 implementation is included here. Prior reports remain historical evidence; this closeout supersedes their administrative “Phase 1 closure blocked” wording only, without resolving their technical findings.
 
-### 2. Buildings and Architecture — PARTIAL
+### 2. Buildings and Architecture — ARCHITECTURE FOUNDATION COMPLETE — CONDITIONAL
 
 Present: 35 original interactive buildings, 71 original skyline assemblies, 105 additional reused placements, 4,557 footprint-derived mapped buildings and distinct mapped ground floors. Scallywag Towers remains at its recorded Aston Martin site. Skyline bases and materials are reused; bespoke landmarks retain their authored bases.
 
 Remaining: 580 mapped footprints cannot fit a safe new room; use categories are partly inferred; citywide street-level visual review exceeds the ten-building pilot. Architectural entrance orientation/spacing must be reviewed before considering every location finished.
 
-Exit criteria: resolve or explicitly accept reviewed lots, retain upper silhouettes/footprints, and validate all template categories and neighborhood samples without rebuilding recognizable assets.
+Owner-approved conditional closeout: Phase 2A–2C establish the existing architecture foundation, four-ID passive pilot and representative validation. Protected runtime `ddf0e81`; inspection checkpoint `d2c17de`; Phase 2C evidence `ef5db3e`. This is not citywide architectural or performance acceptance. C2-01–04, all 580 no-fit holds, geographic/access/navigation/vertical/migration restrictions and the strict Phase 2B performance hold remain registered in OPEN_DEPENDENCIES.md. Phase 3A is authorized only for the four existing jewelry/boutique/electronics/robotics stores; no new interior system or expansion follows.
 
 ### 3. Interactive Buildings and Interiors — PARTIAL
 

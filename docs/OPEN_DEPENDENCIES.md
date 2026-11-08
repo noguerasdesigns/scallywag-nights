@@ -155,3 +155,27 @@ Exit: reproduce each issue against an explicit baseline, assign actual code/fixt
 ## Conditions for the Phase 2 handoff
 
 Phase 2 means **Buildings and Architecture**, not the external faction document formerly called “Phase 2” (official Phase 6). It can begin after separate authorization with inventory, lot/footprint/frontage/entrance review and scoped architectural acceptance using the protected baseline. Dependencies GEO-01/02, INT-01 and PERF-01/02/03 constrain changes. No road/water repositioning, generic architecture replacement, character/store/police/helicopter redesign, live navigation activation or implicit migration is included in that permission. New or cross-system work needs its own approved scope. This register assigns work; it does not implement it.
+
+## Phase 2 conditional closeout and Phase 3A handoff
+
+Owner accepts **ARCHITECTURE FOUNDATION COMPLETE — CONDITIONAL**. Protected runtime `ddf0e81`; inspection checkpoint `d2c17de`; Phase 2C validation `ef5db3e`. Citywide architecture and performance are not fully accepted. All preceding geographic, navigation, access, vertical, migration, territory and no-fit restrictions remain open and unchanged. The 580 no-fit structures retain their existing holds; no fabricated rooms/openings are authorized.
+
+### C2-01 — Business sign occlusion — OPEN at Phase 3A start
+
+**Lead: Phase 3A; consumers: future Phase 2/3 storefront batches.** Confirmed crossed lettering at `w435566455:0`, `w300462441:0`, `w467880487:0`, `w300232869:0`. Only these four existing stores are approved for the smallest safe sign/trim layering correction. Preserve original labels, business identity, layouts, doors, fixtures, collision and shared assets. Close only the four-ID defect after normal street-angle/day-night, multi-envelope/camera, stream/reload and regression evidence; no broader storefront clearance is implied. Evidence: PHASE_2C_REPORT.md C2-01.
+
+### C2-02 — Bright interior surfaces — OPEN / DIAGNOSIS ONLY
+
+**Lead: Phase 3; consumer: Phase 12.** Normal gameplay confirms bright/low-detail room surfaces; a calibrated exposure cause is not established. Phase 3A may investigate at the four approved shops with controlled day/night comparisons. Global lighting/material/postprocessing changes are not authorized. Preserve the observation and uncertainty even if a local cause is identified. Evidence: Phase 2C C2-02.
+
+### C2-03 — PortMiami service identity signage — OPEN / HELD
+
+**Lead: separately approved architectural identity work; consumers: Phase 3/8.** Generic service/resident signage and mapped-versus-clone metadata attachment gaps remain. Registry identities and police/security behavior are protected. No PortMiami implementation is authorized by Phase 3A. Evidence: Phase 2C exact facility bindings.
+
+### C2-04 — Local skyline repetition — OPEN / HELD
+
+**Lead: separately approved Phase 2 architectural work.** Only the specific approximately 77m Brickell and 89m Downtown `skyline:29` pairs are subjective repetition candidates; one `skyline:12` view remains held. No citywide palette/template edit or skyline rollout is authorized. Evidence: Phase 2C C2-04.
+
+### PERF-2B — Strict passive-pilot performance acceptance — OPEN / HELD
+
+**Lead: Phase 12; consumers: any architecture expansion.** Nine alternating runs did not establish a reproducible facade-specific cause. Strict 5% acceptance still fails one lap-2 on/off pair (+5.36%) and a longer warm pair (+89.47%). Do not waive the guard or repeat that benchmark without a new diagnostic hypothesis. Phase 3A may measure its own four-store implementation/resource cost; it cannot close global budgets, context/GPU/GC uncertainty or this hold. Evidence: PHASE_2B_PERFORMANCE_ACCEPTANCE.md.
