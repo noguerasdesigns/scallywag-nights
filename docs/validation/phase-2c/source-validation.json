@@ -1,0 +1,25 @@
+{
+  "baseline": "d2c17de",
+  "pilotRuntime": "ddf0e81",
+  "hashes": {
+    "index.html": "5251f96bef52903e4b4894656fe6c853bb79066038e3ae2f969e41e47a133a41",
+    "tools/ground-floors.js": "ecf0b5deda08e25ec4f0c6c83e8eee0ba2b38f83fa9f8055950b353679f601af",
+    "tools/mapped-buildings.js": "847b7ff66eab23cc47710e60c2b5894dbf32e433c91685b42609cae9f82d8de3",
+    "tools/walkin-stores.js": "b1456c6bd000acf44747cbb36af3430c2eb810d200d2ccb9b676bd1a60942bb3",
+    "tools/brickell-world.js": "60ad754f6d6dd3e9f425d8d0d8f56d087239aa1fe9a6736e830407e42b9cef13",
+    "tools/port-police-hq.js": "ca8aa17586645f0181a0ef70bd753d4d5e6193ebfb1ed3ea08c8e83821ffc1d7",
+    "geodata/ground-floors/manifest.json": "2ef70a4d849e8cd8fb6f70feb4c6198fb77188cb73bc12578c3e886982e4fd03",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "geodata/portmiami/runtime.json": "1bcff3121ea96c1db23002f54078ff1e171308ffa14bd0203b418cbb60f62da3"
+  },
+  "heldCount": 580,
+  "heldIDsMatchPhase2A": true,
+  "heldNoRoomNoStore": true,
+  "classes": {
+    "irregular-containment-or-sampling": 112,
+    "road-distance-over-32m": 283,
+    "short-frontage": 86,
+    "thin-or-shallow-envelope": 99
+  },
+  "scope": "Read-only; no new classifications, rooms, openings or ownership assignments"
+}

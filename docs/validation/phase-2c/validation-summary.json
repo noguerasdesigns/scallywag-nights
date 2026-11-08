@@ -1,0 +1,20 @@
+{
+  "baseline": "d2c17de",
+  "runtime": "ddf0e81",
+  "sourceAndRuntimeUnchanged": true,
+  "normalViews": 35,
+  "heldViews": [
+    {
+      "index": 19,
+      "id": "brickell-lot:w954745215"
+    }
+  ],
+  "doorCases": 8,
+  "doorCasesPassed": 8,
+  "lifecycleCycles": 2,
+  "reloadViews": 4,
+  "rollbackViews": 4,
+  "noFitHolds": 580,
+  "performanceAcceptance": "HELD; no benchmark repeated",
+  "scope": "Representatives only; no citywide clearance or ownership approval"
+}
