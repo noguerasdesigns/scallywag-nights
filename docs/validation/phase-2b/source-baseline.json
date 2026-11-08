@@ -1,0 +1,486 @@
+{
+  "protectedRuntime": "4dc3b90",
+  "inspectionBaseline": "9588f65",
+  "gameSourceSHA256": "1845f1d0460f2a9bf21c0a22a0671c6f8c7920c40a09580dbd4aa59cc3a90513",
+  "records": [
+    {
+      "id": "w436125650:0",
+      "renderedBuilding": {
+        "id": "w436125650:0",
+        "osmId": "w436125650",
+        "center": [
+          2203.769,
+          449.754
+        ],
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                2203.937,
+                456.946
+              ],
+              [
+                2209.374,
+                456.801
+              ],
+              [
+                2209.344,
+                455.638
+              ],
+              [
+                2219.857,
+                455.359
+              ],
+              [
+                2219.524,
+                442.807
+              ],
+              [
+                2214.588,
+                442.93
+              ],
+              [
+                2204.235,
+                443.209
+              ],
+              [
+                2187.8164484221074,
+                443.64557509114286
+              ],
+              [
+                2188.108308540961,
+                456.40909504142974
+              ],
+              [
+                2198.088,
+                456.149
+              ],
+              [
+                2198.118,
+                457.091
+              ],
+              [
+                2203.937,
+                456.946
+              ]
+            ]
+          ]
+        },
+        "height": 13.9,
+        "style": 2,
+        "accent": 2
+      },
+      "baseAndLobby": {
+        "id": "w436125650:0",
+        "category": "commercial",
+        "height": 4.115,
+        "seed": 1913635136,
+        "variant": 2,
+        "categorySource": "osm",
+        "cell": "8_1.json",
+        "lobby": {
+          "origin": [
+            2187.962378481534,
+            450.0273350662863
+          ],
+          "u": [
+            0.022860766061382102,
+            0.9997386585378634
+          ],
+          "inward": [
+            0.9997386585378634,
+            -0.022860766061382102
+          ],
+          "width": 11.966856459220818,
+          "depth": 10,
+          "frontEdge": [
+            [
+              2187.8164484221074,
+              443.64557509114286
+            ],
+            [
+              2188.108308540961,
+              456.40909504142974
+            ]
+          ],
+          "id": "lobby-w436125650-0",
+          "buildingId": "w436125650:0",
+          "category": "commercial",
+          "name": "COMMERCIAL LOBBY",
+          "height": 3.995,
+          "facadeHeight": 4.1850000000000005,
+          "seed": 1913635136,
+          "architecturalLobby": true,
+          "doorType": "double-slide"
+        }
+      },
+      "cachedOSMTags": {
+        "addr:city": "Miami",
+        "addr:housenumber": "1230",
+        "addr:postcode": "33130",
+        "addr:state": "FL",
+        "addr:street": "Southwest 2nd Avenue",
+        "amenity": "bank",
+        "brand": "Chase",
+        "building": "yes",
+        "height": "13.9",
+        "name": "Chase",
+        "ref:miabldg": "93761"
+      }
+    },
+    {
+      "id": "w255188232:0",
+      "renderedBuilding": {
+        "id": "w255188232:0",
+        "osmId": "w255188232",
+        "center": [
+          2560.67,
+          -33.604
+        ],
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                2573.640003676566,
+                -28.194151283964114
+              ],
+              [
+                2573.038090088114,
+                -29.1271909296328
+              ],
+              [
+                2572.9745756704574,
+                -29.236121160769017
+              ],
+              [
+                2572.9211200094596,
+                -29.350324351674434
+              ],
+              [
+                2572.8781567471665,
+                -29.468874065291857
+              ],
+              [
+                2572.8460344093755,
+                -29.590808604781376
+              ],
+              [
+                2572.1360885149534,
+                -32.88068859919551
+              ],
+              [
+                2572.113614178619,
+                -33.017276145371035
+              ],
+              [
+                2572.1047381986596,
+                -33.15541546107687
+              ],
+              [
+                2571.9436555369507,
+                -44.106479589649965
+              ],
+              [
+                2548.596,
+                -43.684
+              ],
+              [
+                2548.961,
+                -23.344
+              ],
+              [
+                2573.719,
+                -23.792
+              ],
+              [
+                2573.640003676566,
+                -28.194151283964114
+              ]
+            ]
+          ]
+        },
+        "height": 6,
+        "style": 3,
+        "accent": 4
+      },
+      "baseAndLobby": {
+        "id": "w255188232:0",
+        "category": "apartment",
+        "height": 2.97,
+        "seed": 3578951171,
+        "variant": 2,
+        "categorySource": "inferred-existing-style",
+        "cell": "10_-1.json",
+        "lobby": {
+          "origin": [
+            2572.024196867805,
+            -38.63094752536342
+          ],
+          "u": [
+            -0.014707724875199939,
+            -0.9998918355647252
+          ],
+          "inward": [
+            -0.9998918355647252,
+            0.014707724875199939
+          ],
+          "width": 10.152248772376547,
+          "depth": 10,
+          "frontEdge": [
+            [
+              2572.1047381986596,
+              -33.15541546107687
+            ],
+            [
+              2571.9436555369507,
+              -44.106479589649965
+            ]
+          ],
+          "id": "lobby-w255188232-0",
+          "buildingId": "w255188232:0",
+          "category": "apartment",
+          "name": "RESIDENT ENTRY",
+          "height": 2.85,
+          "facadeHeight": 3.04,
+          "seed": 3578951171,
+          "architecturalLobby": true,
+          "doorType": "double-slide"
+        }
+      },
+      "cachedOSMTags": {
+        "building": "yes",
+        "source": "Bing"
+      }
+    },
+    {
+      "id": "w1179066271:0",
+      "renderedBuilding": {
+        "id": "w1179066271:0",
+        "osmId": "w1179066271",
+        "center": [
+          2607.901,
+          -103.409
+        ],
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                2614.408,
+                -120.77
+              ],
+              [
+                2605.38,
+                -120.303
+              ],
+              [
+                2606.006,
+                -99.054
+              ],
+              [
+                2597.399,
+                -98.864
+              ],
+              [
+                2594.63,
+                -98.786
+              ],
+              [
+                2594.872,
+                -91.209
+              ],
+              [
+                2615.357,
+                -91.877
+              ],
+              [
+                2614.408,
+                -120.77
+              ]
+            ]
+          ]
+        },
+        "height": 6,
+        "style": 0,
+        "accent": 2
+      },
+      "baseAndLobby": {
+        "id": "w1179066271:0",
+        "category": "commercial",
+        "height": 5.025,
+        "seed": 2344492718,
+        "variant": 2,
+        "categorySource": "osm",
+        "cell": "10_-1.json",
+        "lobby": {
+          "origin": [
+            2614.8824999999997,
+            -106.3235
+          ],
+          "u": [
+            -0.032827623157468525,
+            -0.9994610283336871
+          ],
+          "inward": [
+            -0.9994610283336871,
+            0.032827623157468525
+          ],
+          "width": 15,
+          "depth": 8,
+          "frontEdge": [
+            [
+              2615.357,
+              -91.877
+            ],
+            [
+              2614.408,
+              -120.77
+            ]
+          ],
+          "id": "lobby-w1179066271-0",
+          "buildingId": "w1179066271:0",
+          "category": "commercial",
+          "name": "COMMERCIAL LOBBY",
+          "height": 4.905,
+          "facadeHeight": 5.095000000000001,
+          "seed": 2344492718,
+          "architecturalLobby": true,
+          "doorType": "double-slide"
+        }
+      },
+      "cachedOSMTags": {
+        "brand": "Lululemon",
+        "building": "yes",
+        "clothes": "men;women",
+        "indoor": "room",
+        "level": "0",
+        "name": "Lululemon",
+        "official_name": "Lululemon Athletica",
+        "shop": "clothes"
+      }
+    },
+    {
+      "id": "w435374802:0",
+      "renderedBuilding": {
+        "id": "w435374802:0",
+        "osmId": "w435374802",
+        "center": [
+          2605.174,
+          -207.242
+        ],
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                2616.463,
+                -228.785
+              ],
+              [
+                2601.195,
+                -228.439
+              ],
+              [
+                2601.732,
+                -205.152
+              ],
+              [
+                2586.785,
+                -204.805
+              ],
+              [
+                2587.099,
+                -191.168
+              ],
+              [
+                2608.215,
+                -191.66
+              ],
+              [
+                2608.174,
+                -193.233
+              ],
+              [
+                2617.283,
+                -193.445
+              ],
+              [
+                2616.463,
+                -228.785
+              ]
+            ]
+          ]
+        },
+        "height": 10.1,
+        "style": 1,
+        "accent": 3
+      },
+      "baseAndLobby": {
+        "id": "w435374802:0",
+        "category": "apartment",
+        "height": 2.97,
+        "seed": 3742042981,
+        "variant": 1,
+        "categorySource": "inferred-existing-style",
+        "cell": "10_-1.json",
+        "lobby": {
+          "origin": [
+            2586.942,
+            -197.9865
+          ],
+          "u": [
+            0.02301949073510412,
+            0.9997350164149981
+          ],
+          "inward": [
+            0.9997350164149981,
+            -0.02301949073510412
+          ],
+          "width": 12.840614538942159,
+          "depth": 10,
+          "frontEdge": [
+            [
+              2586.785,
+              -204.805
+            ],
+            [
+              2587.099,
+              -191.168
+            ]
+          ],
+          "id": "lobby-w435374802-0",
+          "buildingId": "w435374802:0",
+          "category": "apartment",
+          "name": "RESIDENT ENTRY",
+          "height": 2.85,
+          "facadeHeight": 3.04,
+          "seed": 3742042981,
+          "architecturalLobby": true,
+          "doorType": "double-slide"
+        }
+      },
+      "cachedOSMTags": {
+        "building": "yes",
+        "height": "10.1",
+        "ref:miabldg": "5740"
+      }
+    }
+  ],
+  "ownership": "Mapped render buffers owned by merged cell batches; independent lobby roots own shared box/material instances, live door leaves, furniture, collision arrays. Existing materials/templates are shared and must not be disposed or mutated.",
+  "sourceHashes": {
+    "index.html": "1845f1d0460f2a9bf21c0a22a0671c6f8c7920c40a09580dbd4aa59cc3a90513",
+    "tools/ground-floors.js": "4490070f3a2f45e231ebbf0f6f4062baaf6bd66e968c661893673dca5cda1939",
+    "tools/mapped-buildings.js": "847b7ff66eab23cc47710e60c2b5894dbf32e433c91685b42609cae9f82d8de3",
+    "tools/walkin-stores.js": "b1456c6bd000acf44747cbb36af3430c2eb810d200d2ccb9b676bd1a60942bb3",
+    "tools/brickell-world.js": "60ad754f6d6dd3e9f425d8d0d8f56d087239aa1fe9a6736e830407e42b9cef13",
+    "geodata/ground-floors/manifest.json": "2ef70a4d849e8cd8fb6f70feb4c6198fb77188cb73bc12578c3e886982e4fd03"
+  },
+  "treeIDs": {
+    "geodata": "c52f2123e18cf6cf56c783fd88fc0c5d9c2efb1a",
+    "models": "cb9fe83c58e94d804ce1612edb68839aa998d2a1",
+    "cc": "d393357963c1034e88389673330d45a6ed93927b",
+    "tools/creator": "73285a9e2638992c65e614cb95b7d86b480e2f11"
+  }
+}

@@ -1,0 +1,4 @@
+PASS: four exact IDs only; original runtime/material/room/door functions and assets preserved; decorations stay within existing frontage envelope outside the aperture; shared references unchanged; repeated install deduplicated; URL rollback and exclusive-resource teardown pass.
+PASS: exclusive surface disposal, visible/player/camera/helicopter/loading pins, rollback, concurrent reload deduplication, persistent mapped/interior/material/data ownership and bounded data-only prefetch.
+PASS: actual facade aperture, original upper walls, retained material groups, doorway collision opening, and all five fully-open door clearance states.
+PASS: 28 fitted stores, eight categories, five door styles, seeded variation, clear aisles, interior bounds, both-sided proximity, occupancy safety, hysteresis and delayed close; no teleport path.
