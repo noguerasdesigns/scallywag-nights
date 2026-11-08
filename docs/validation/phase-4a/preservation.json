@@ -1,0 +1,18 @@
+{
+  "productionTrackedSourcesMatchFe46cba": true,
+  "pilotRuntimeAdded": false,
+  "migrationInventoryDrift": [
+    {
+      "file": "index.html",
+      "inventorySHA256": "5b88b393edfa53cc69f9c13337d033f924172f3a4519d3bf9b967d2495ab05fd",
+      "currentSHA256": "9117d17c4089e0196a5fd4f1ef9a696b105f647c2914faab0a26dbed9109087a",
+      "protectedFe46cbaSHA256": "9117d17c4089e0196a5fd4f1ef9a696b105f647c2914faab0a26dbed9109087a"
+    },
+    {
+      "file": "tools/brickell-world.js",
+      "inventorySHA256": "70425e75cc1a271e1a365a0a29d87dc190eabc54fbfee1805bbd11a7ec08575c",
+      "currentSHA256": "60ad754f6d6dd3e9f425d8d0d8f56d087239aa1fe9a6736e830407e42b9cef13",
+      "protectedFe46cbaSHA256": "60ad754f6d6dd3e9f425d8d0d8f56d087239aa1fe9a6736e830407e42b9cef13"
+    }
+  ]
+}

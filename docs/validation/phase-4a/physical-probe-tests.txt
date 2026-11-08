@@ -1,0 +1,1 @@
+Phase 1C probe regression passed: carried feet under canopy, actual thin-wall contact, missing support held, collider restoration.

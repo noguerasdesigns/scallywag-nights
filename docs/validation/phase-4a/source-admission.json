@@ -1,0 +1,3224 @@
+{
+  "version": 1,
+  "status": "inspection-only; no runtime implementation",
+  "runtimeEnabled": false,
+  "activePilotNPCs": 0,
+  "protectedRuntime": "fe46cba",
+  "sourceSHA256": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/network.json": "cb5cdbf1a8f6b86b56c058536a346fb7a1d58ab993143eef0e434d1c422c37df",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "geodata/preparation/navigation-contract.json": "f155927e1d2baacc368eed6e02ffe9dd0a49053a2d22005271c9dd6ff637c90c",
+    "docs/validation/phase-3-closeout/phase4a-candidates.json": "db1d03f6621303edebfb21d35293d082b80c99c9a63679d31bd267234bb9b0dd"
+  },
+  "coordinateSystem": {
+    "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+    "units": "metre",
+    "axes": [
+      "east-X",
+      "south-Z"
+    ]
+  },
+  "policy": "Reuse existing Phase 1C access review. Absent tags remain public-assumption-only; no grants inferred.",
+  "records": [
+    {
+      "pilotId": "npc-pilot-brickell-jewelry",
+      "area": "Brickell",
+      "castId": "civ_m1",
+      "businessId": "w435566455:0",
+      "inspectionAnchorXZ": [
+        2598.1673255044507,
+        453.07399289146673
+      ],
+      "approvedSpawn": null,
+      "approvedRoute": null,
+      "localSearchRadiusMetres": 40,
+      "nearbyPedestrianWays": [
+        {
+          "osmWayId": "w1060152486",
+          "distanceFromInspectionAnchorMetres": 4.788,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "9740347326",
+            "9740347330",
+            "9740347331",
+            "9740347335",
+            "13037199832",
+            "13037199839",
+            "11490984455",
+            "9740347332",
+            "9740347333",
+            "9740347334",
+            "9740335701",
+            "9740335702",
+            "9740335703",
+            "9740335704",
+            "9740335705",
+            "9740335706",
+            "9740335707",
+            "9740335708",
+            "9740335709",
+            "9740335710",
+            "9740335711",
+            "9740335712",
+            "9740335713",
+            "9740335714",
+            "11490984451",
+            "9740347318",
+            "9740347319",
+            "9740335715",
+            "9740335716",
+            "9740347317",
+            "9740347320",
+            "9740347321",
+            "9740347322",
+            "9740347323",
+            "9740347324",
+            "9740347325",
+            "9740347326",
+            "9740347327"
+          ],
+          "geometryWorldXZ": [
+            [
+              2452.921055079287,
+              363.18962126004516
+            ],
+            [
+              2454.2651836529394,
+              362.4581949981576
+            ],
+            [
+              2455.880255618544,
+              362.18093422358385
+            ],
+            [
+              2496.5088676726264,
+              360.755286662583
+            ],
+            [
+              2526.162727692505,
+              359.68612527748076
+            ],
+            [
+              2554.482357409128,
+              358.6503904987261
+            ],
+            [
+              2581.05646142126,
+              357.6924849321778
+            ],
+            [
+              2631.18512510894,
+              355.9986834704915
+            ],
+            [
+              2632.729958849127,
+              355.66602287717905
+            ],
+            [
+              2634.0140049874617,
+              355.5328259291749
+            ],
+            [
+              2635.2178936975497,
+              355.88709609103813
+            ],
+            [
+              2636.291512395321,
+              356.96149056831734
+            ],
+            [
+              2637.1646009294946,
+              358.56768995919896
+            ],
+            [
+              2637.566233871728,
+              360.37339520827555
+            ],
+            [
+              2638.485274309165,
+              391.1712681138024
+            ],
+            [
+              2638.3453876736526,
+              393.9741406507172
+            ],
+            [
+              2637.874425667503,
+              396.6552164109184
+            ],
+            [
+              2636.9322713426845,
+              400.86521043611407
+            ],
+            [
+              2627.460121799798,
+              440.88240973183616
+            ],
+            [
+              2626.6481092547224,
+              443.75188610832083
+            ],
+            [
+              2625.78571916185,
+              445.5246072116812
+            ],
+            [
+              2624.562051192493,
+              446.6437722043473
+            ],
+            [
+              2623.037325324643,
+              447.25338871932456
+            ],
+            [
+              2620.7400737435064,
+              447.5086482036671
+            ],
+            [
+              2584.3646940452195,
+              448.75659155806795
+            ],
+            [
+              2522.448255989965,
+              450.7294295050059
+            ],
+            [
+              2491.4298461100725,
+              451.754525629744
+            ],
+            [
+              2460.581969515835,
+              452.7573603950418
+            ],
+            [
+              2457.652614148195,
+              452.52525794094885
+            ],
+            [
+              2456.1276700617827,
+              452.0048547391423
+            ],
+            [
+              2455.304839092824,
+              450.841771719956
+            ],
+            [
+              2454.903162501439,
+              448.6815512054731
+            ],
+            [
+              2453.945082313597,
+              421.4620104801089
+            ],
+            [
+              2452.5938881417264,
+              384.12792856359516
+            ],
+            [
+              2451.777909942719,
+              365.7932660588992
+            ],
+            [
+              2451.9782752993483,
+              364.3308751619623
+            ],
+            [
+              2452.921055079287,
+              363.18962126004516
+            ],
+            [
+              2451.135039470043,
+              361.29553960493786
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1037135313",
+          "distanceFromInspectionAnchorMetres": 12.565,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "9524900702",
+            "9554238625",
+            "9554238626",
+            "9554238627",
+            "9554238628",
+            "9554238629",
+            "9554238630",
+            "9554238659",
+            "9554238631",
+            "9554238632",
+            "9554238633",
+            "9554238634",
+            "9554238635",
+            "9554238658",
+            "9554238636",
+            "9554238637"
+          ],
+          "geometryWorldXZ": [
+            [
+              2599.2634417107397,
+              557.9316555795959
+            ],
+            [
+              2597.768262442417,
+              555.8159682729539
+            ],
+            [
+              2599.0421135168367,
+              554.7521882370994
+            ],
+            [
+              2600.0650758983334,
+              553.2342415678463
+            ],
+            [
+              2600.676635943083,
+              551.2510814502431
+            ],
+            [
+              2601.588956414523,
+              548.2597245457516
+            ],
+            [
+              2618.7793631212276,
+              475.4820882722776
+            ],
+            [
+              2618.9597795084146,
+              474.6844051449148
+            ],
+            [
+              2619.921966950956,
+              470.2639185404368
+            ],
+            [
+              2619.7409208454274,
+              467.88209062324967
+            ],
+            [
+              2619.2490416696037,
+              466.286893234941
+            ],
+            [
+              2618.225636406601,
+              465.52268378660875
+            ],
+            [
+              2616.1389002614437,
+              465.0134886818999
+            ],
+            [
+              2611.474084143086,
+              465.10303814491243
+            ],
+            [
+              2571.8885200551313,
+              466.7282474524747
+            ],
+            [
+              2568.527781402004,
+              466.4630181334117
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1037135316",
+          "distanceFromInspectionAnchorMetres": 17.938,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "9554238658",
+            "9554238659"
+          ],
+          "geometryWorldXZ": [
+            [
+              2611.474084143086,
+              465.10303814491243
+            ],
+            [
+              2618.9597795084146,
+              474.6844051449148
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1037135317",
+          "distanceFromInspectionAnchorMetres": 24.536,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "crossing": "traffic_signals",
+            "crossing:markings": "ladder",
+            "crossing:signals": "yes",
+            "footway": "crossing",
+            "highway": "footway",
+            "surface": "asphalt"
+          },
+          "sourceNodeIds": [
+            "9554238660",
+            "9554238668",
+            "12552264377"
+          ],
+          "geometryWorldXZ": [
+            [
+              2626.0470145534377,
+              447.87318386854815
+            ],
+            [
+              2623.239657332372,
+              455.79482308344984
+            ],
+            [
+              2619.991134599527,
+              464.9351770175338
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1356251703",
+          "distanceFromInspectionAnchorMetres": 24.839,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "12552264377",
+            "9554238633",
+            "12552264378"
+          ],
+          "geometryWorldXZ": [
+            [
+              2619.991134599527,
+              464.9351770175338
+            ],
+            [
+              2619.2490416696037,
+              466.286893234941
+            ],
+            [
+              2621.315655044461,
+              466.4969740574782
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1208137358",
+          "distanceFromInspectionAnchorMetres": 26.759,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "crossing": "traffic_signals",
+            "crossing:markings": "ladder",
+            "crossing:signals": "yes",
+            "footway": "crossing",
+            "highway": "footway",
+            "surface": "asphalt"
+          },
+          "sourceNodeIds": [
+            "12552264378",
+            "9554238666",
+            "9554238662"
+          ],
+          "geometryWorldXZ": [
+            [
+              2621.315655044461,
+              466.4969740574782
+            ],
+            [
+              2631.2170469367647,
+              466.0186350210598
+            ],
+            [
+              2641.931013223164,
+              465.49581252191126
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1071017382",
+          "distanceFromInspectionAnchorMetres": 27.167,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "9554238660",
+            "9740335712"
+          ],
+          "geometryWorldXZ": [
+            [
+              2626.0470145534377,
+              447.87318386854815
+            ],
+            [
+              2624.562051192493,
+              446.6437722043473
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1208137356",
+          "distanceFromInspectionAnchorMetres": 28.361,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "crossing": "traffic_signals",
+            "crossing:markings": "ladder",
+            "crossing:signals": "yes",
+            "footway": "crossing",
+            "highway": "footway",
+            "surface": "asphalt"
+          },
+          "sourceNodeIds": [
+            "9554238663",
+            "9554238667",
+            "9554238660"
+          ],
+          "geometryWorldXZ": [
+            [
+              2649.1094423723603,
+              443.4704449228191
+            ],
+            [
+              2635.928048128745,
+              445.9878838835362
+            ],
+            [
+              2626.0470145534377,
+              447.87318386854815
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1037135314",
+          "distanceFromInspectionAnchorMetres": 32.523,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "9554238637",
+            "10736767180",
+            "9554238638"
+          ],
+          "geometryWorldXZ": [
+            [
+              2568.527781402004,
+              466.4630181334117
+            ],
+            [
+              2565.3978625719105,
+              466.6408806356812
+            ],
+            [
+              2562.7494706424327,
+              466.79649222108895
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1037135315",
+          "distanceFromInspectionAnchorMetres": 37.983,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "9554238638",
+            "9554238639",
+            "9554238640",
+            "9554238655",
+            "9554238641",
+            "9554238642",
+            "9554238643",
+            "9554238644",
+            "9554238645",
+            "9554238646",
+            "9554238647",
+            "9554238657",
+            "9554238648",
+            "9554238649",
+            "9554238650",
+            "9554238651",
+            "9554238656",
+            "9554238654",
+            "10736767177",
+            "9554238652",
+            "9554238653",
+            "9554238625"
+          ],
+          "geometryWorldXZ": [
+            [
+              2562.7494706424327,
+              466.79649222108895
+            ],
+            [
+              2545.7254872153735,
+              467.59742762891204
+            ],
+            [
+              2542.4252491052193,
+              468.93855327227993
+            ],
+            [
+              2538.171754044773,
+              469.105546848114
+            ],
+            [
+              2503.2810543765418,
+              470.48592327911496
+            ],
+            [
+              2499.7094304938573,
+              469.07963747364255
+            ],
+            [
+              2457.4451311653393,
+              469.6747156872047
+            ],
+            [
+              2455.739820681126,
+              470.28434644061355
+            ],
+            [
+              2455.017716899068,
+              471.325853496499
+            ],
+            [
+              2454.75714235644,
+              472.6996279327253
+            ],
+            [
+              2457.666525198967,
+              527.3822458726887
+            ],
+            [
+              2457.8179967836054,
+              532.7220235006508
+            ],
+            [
+              2458.595451329984,
+              559.5870838703466
+            ],
+            [
+              2459.518722385696,
+              561.3594617703272
+            ],
+            [
+              2461.2242423656503,
+              561.8133603108605
+            ],
+            [
+              2469.41026248635,
+              561.4351675825644
+            ],
+            [
+              2472.7809827346837,
+              561.3126749956721
+            ],
+            [
+              2540.0850592221395,
+              559.0509974095806
+            ],
+            [
+              2571.2742196951995,
+              557.815264095284
+            ],
+            [
+              2593.434734197583,
+              557.2570153191863
+            ],
+            [
+              2595.60153322534,
+              556.7137469262932
+            ],
+            [
+              2597.768262442417,
+              555.8159682729539
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        }
+      ],
+      "publicExplicitWays": 0,
+      "outcome": "HELD: access admission fails before physical activation tests",
+      "runtimeEligible": false
+    },
+    {
+      "pilotId": "npc-pilot-brickell-boutique",
+      "area": "Brickell",
+      "castId": "civ_f1",
+      "businessId": "w300462441:0",
+      "inspectionAnchorXZ": [
+        2610.644539049702,
+        -38.580668707821445
+      ],
+      "approvedSpawn": null,
+      "approvedRoute": null,
+      "localSearchRadiusMetres": 40,
+      "nearbyPedestrianWays": [
+        {
+          "osmWayId": "w856865193",
+          "distanceFromInspectionAnchorMetres": 12.02,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "9533171983",
+            "9740335253",
+            "9740335254",
+            "9740335255",
+            "9740335256",
+            "9740335262",
+            "9740335257",
+            "9740335258",
+            "9740335259",
+            "9740335260",
+            "9740335272",
+            "9740335271",
+            "9740335269",
+            "9740335270",
+            "9740335273",
+            "7989064001",
+            "7989064002",
+            "7989064003",
+            "7989064014",
+            "7989064004",
+            "7989064005",
+            "7989064006",
+            "7989049782",
+            "9533171963",
+            "7989138505",
+            "7989138513",
+            "8923673521",
+            "7989138512",
+            "8923673522",
+            "7989138506",
+            "7989138507",
+            "9533171987",
+            "9533171986",
+            "9533171985",
+            "9533171984",
+            "9533171983",
+            "9533171982"
+          ],
+          "geometryWorldXZ": [
+            [
+              2442.696435101516,
+              25.487432749420563
+            ],
+            [
+              2443.6997678541456,
+              26.43999338155846
+            ],
+            [
+              2444.9839293488076,
+              27.093384073649965
+            ],
+            [
+              2446.8499239912476,
+              27.757745426416232
+            ],
+            [
+              2449.207375407441,
+              27.934564038335914
+            ],
+            [
+              2497.9805835287366,
+              26.45200699999497
+            ],
+            [
+              2616.9141397442977,
+              22.850666425141135
+            ],
+            [
+              2619.542379002879,
+              22.69504780602256
+            ],
+            [
+              2621.85954962979,
+              22.08527421262629
+            ],
+            [
+              2623.454385907721,
+              21.16544716450765
+            ],
+            [
+              2624.2466287730813,
+              19.902347523587892
+            ],
+            [
+              2624.5071965199863,
+              18.62827493230205
+            ],
+            [
+              2624.547087476021,
+              17.44287367713393
+            ],
+            [
+              2624.463844460946,
+              2.376208386933024
+            ],
+            [
+              2623.033564621359,
+              -26.85951838339497
+            ],
+            [
+              2622.15520615116,
+              -55.17584500256602
+            ],
+            [
+              2621.9434592815574,
+              -60.64855406993424
+            ],
+            [
+              2620.2675091584697,
+              -64.12685309209724
+            ],
+            [
+              2617.999837640496,
+              -66.91817166389596
+            ],
+            [
+              2615.3513997916134,
+              -67.53804036896652
+            ],
+            [
+              2612.321795994728,
+              -68.00273608117993
+            ],
+            [
+              2603.444013749043,
+              -67.53569041135209
+            ],
+            [
+              2583.130409179797,
+              -66.6343522889248
+            ],
+            [
+              2491.332673767161,
+              -64.00222413397681
+            ],
+            [
+              2444.59620537488,
+              -62.45359687381605
+            ],
+            [
+              2441.8777384376817,
+              -62.076427466177925
+            ],
+            [
+              2440.2628141066643,
+              -61.278481397135614
+            ],
+            [
+              2438.948971542786,
+              -59.738335356869065
+            ],
+            [
+              2438.2069917745057,
+              -57.83270626440808
+            ],
+            [
+              2437.8061197231796,
+              -55.727728126627724
+            ],
+            [
+              2437.7764868256736,
+              -53.22399449199679
+            ],
+            [
+              2438.8564032137697,
+              -17.739940790443523
+            ],
+            [
+              2440.874027909383,
+              -10.771972647074074
+            ],
+            [
+              2441.0776222991663,
+              5.280652990219755
+            ],
+            [
+              2441.9538638751096,
+              24.21354906280281
+            ],
+            [
+              2442.696435101516,
+              25.487432749420563
+            ],
+            [
+              2440.1792989870187,
+              29.753097733595194
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w856865192",
+          "distanceFromInspectionAnchorMetres": 28.047,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "9740323691",
+            "9740323690",
+            "9740323689",
+            "12688409683",
+            "9740323688",
+            "9740323687",
+            "9740323686",
+            "9740335277",
+            "9740335276",
+            "9740335275",
+            "9740335274",
+            "7989063999",
+            "7989063998",
+            "7989063997",
+            "7989063996",
+            "7989063995",
+            "7989063994",
+            "7989063993",
+            "7989063992",
+            "7989063991",
+            "7989063990",
+            "12177738649",
+            "12177738650",
+            "9740323700",
+            "9740323699",
+            "9740323698",
+            "9740323697",
+            "9740323696",
+            "9740323695",
+            "9740323691"
+          ],
+          "geometryWorldXZ": [
+            [
+              2730.340190275015,
+              18.6954722660946
+            ],
+            [
+              2728.253778584864,
+              19.438158576678372
+            ],
+            [
+              2726.036858131032,
+              19.704498437812433
+            ],
+            [
+              2681.476904640504,
+              20.93223882420272
+            ],
+            [
+              2647.5403097584262,
+              21.858588233848188
+            ],
+            [
+              2645.8549404851324,
+              21.5265723176975
+            ],
+            [
+              2644.2397102702002,
+              20.78463979282923
+            ],
+            [
+              2642.7949149466554,
+              19.533064655527927
+            ],
+            [
+              2641.711167571612,
+              17.83827953366815
+            ],
+            [
+              2640.978425490686,
+              15.644894306860417
+            ],
+            [
+              2640.696984275342,
+              12.85318301670866
+            ],
+            [
+              2638.2970614756164,
+              -49.35179484016031
+            ],
+            [
+              2638.024088780592,
+              -59.987046047505146
+            ],
+            [
+              2639.237007132893,
+              -64.46297928104812
+            ],
+            [
+              2641.523653198922,
+              -67.14441925795533
+            ],
+            [
+              2644.9541568696204,
+              -68.48559673325019
+            ],
+            [
+              2649.789257796677,
+              -68.88538881128285
+            ],
+            [
+              2705.8548993986874,
+              -70.78007910082934
+            ],
+            [
+              2709.726579233809,
+              -73.10734518027488
+            ],
+            [
+              2739.9310690437414,
+              -74.71994417520422
+            ],
+            [
+              2746.722429797352,
+              -74.5219412775464
+            ],
+            [
+              2749.9426582348556,
+              -73.9465315616737
+            ],
+            [
+              2751.136756101101,
+              -72.26285651567572
+            ],
+            [
+              2751.668798719823,
+              -70.46825934345097
+            ],
+            [
+              2751.7394987493417,
+              -68.16395776545204
+            ],
+            [
+              2750.1961369832657,
+              -61.00696205772403
+            ],
+            [
+              2733.4890311130916,
+              13.521189019541351
+            ],
+            [
+              2732.436237229953,
+              16.03621308066748
+            ],
+            [
+              2731.4334039401597,
+              17.598480673953546
+            ],
+            [
+              2730.340190275015,
+              18.6954722660946
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1194505032",
+          "distanceFromInspectionAnchorMetres": 29.277,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "11087107053",
+            "7989064014"
+          ],
+          "geometryWorldXZ": [
+            [
+              2617.728570494495,
+              -69.02302223396896
+            ],
+            [
+              2617.999837640496,
+              -66.91817166389596
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1194505033",
+          "distanceFromInspectionAnchorMetres": 29.277,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "7989064014",
+            "11087107054"
+          ],
+          "geometryWorldXZ": [
+            [
+              2617.999837640496,
+              -66.91817166389596
+            ],
+            [
+              2619.554666956304,
+              -67.18436226208135
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w856865197",
+          "distanceFromInspectionAnchorMetres": 29.959,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "crossing": "traffic_signals",
+            "crossing:markings": "ladder",
+            "crossing:signals": "yes",
+            "footway": "crossing",
+            "highway": "footway",
+            "surface": "asphalt"
+          },
+          "sourceNodeIds": [
+            "11087107054",
+            "7989064015",
+            "7989064017"
+          ],
+          "geometryWorldXZ": [
+            [
+              2619.554666956304,
+              -67.18436226208135
+            ],
+            [
+              2628.482399339956,
+              -68.69280237583976
+            ],
+            [
+              2638.694132214356,
+              -70.34552447308535
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w856865198",
+          "distanceFromInspectionAnchorMetres": 31.256,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "crossing": "traffic_signals",
+            "crossing:markings": "ladder",
+            "crossing:signals": "yes",
+            "footway": "crossing",
+            "highway": "footway",
+            "surface": "asphalt"
+          },
+          "sourceNodeIds": [
+            "11087107052",
+            "7989064013",
+            "11087107053"
+          ],
+          "geometryWorldXZ": [
+            [
+              2615.5587980198584,
+              -84.03388403394821
+            ],
+            [
+              2616.462870200289,
+              -77.77474218956414
+            ],
+            [
+              2617.728570494495,
+              -69.02302223396896
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        }
+      ],
+      "publicExplicitWays": 0,
+      "outcome": "HELD: access admission fails before physical activation tests",
+      "runtimeEligible": false
+    },
+    {
+      "pilotId": "npc-pilot-downtown-electronics",
+      "area": "Downtown",
+      "castId": "civ_m2",
+      "businessId": "w467880487:0",
+      "inspectionAnchorXZ": [
+        2627.951879430341,
+        -842.166932957813
+      ],
+      "approvedSpawn": null,
+      "approvedRoute": null,
+      "localSearchRadiusMetres": 40,
+      "nearbyPedestrianWays": [
+        {
+          "osmWayId": "w1077290135",
+          "distanceFromInspectionAnchorMetres": 5.458,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "10234099492",
+            "10234099493",
+            "10234099494",
+            "11361217724",
+            "11361217723",
+            "11361217722",
+            "10234099495",
+            "10234099503",
+            "10234099504",
+            "10234099507",
+            "11105710861",
+            "10234099505",
+            "10234099506",
+            "11103124769",
+            "11337024851",
+            "11337024852",
+            "11337024854",
+            "11337024853",
+            "11103124770",
+            "11105710866",
+            "9877780731",
+            "9877780732",
+            "9877780733",
+            "10234099489",
+            "10234099490",
+            "10234099491",
+            "10234099492"
+          ],
+          "geometryWorldXZ": [
+            [
+              2765.989296948521,
+              -811.0212379037612
+            ],
+            [
+              2766.3480145364065,
+              -774.5399650445586
+            ],
+            [
+              2766.198709337977,
+              -769.0007071089774
+            ],
+            [
+              2765.4367524037943,
+              -767.1061321555059
+            ],
+            [
+              2763.7919890859275,
+              -765.5991185020937
+            ],
+            [
+              2761.796120687162,
+              -764.1917377738068
+            ],
+            [
+              2758.496043274819,
+              -763.6592829185583
+            ],
+            [
+              2735.2945629978854,
+              -762.9343619540314
+            ],
+            [
+              2714.350052843643,
+              -762.1877880828716
+            ],
+            [
+              2697.688705668221,
+              -761.7301606307815
+            ],
+            [
+              2679.994171955372,
+              -761.2501877560328
+            ],
+            [
+              2679.191698852661,
+              -761.2278681742775
+            ],
+            [
+              2617.4714327405045,
+              -759.7420680492934
+            ],
+            [
+              2612.2252436560743,
+              -759.696716435245
+            ],
+            [
+              2610.726240200667,
+              -832.703429341569
+            ],
+            [
+              2611.37791265804,
+              -834.4096400015393
+            ],
+            [
+              2612.1500960217527,
+              -835.4068534496536
+            ],
+            [
+              2613.4740320455126,
+              -836.1382931260804
+            ],
+            [
+              2615.8011490601416,
+              -836.4157148074993
+            ],
+            [
+              2661.351305672911,
+              -837.5104961022208
+            ],
+            [
+              2668.6939064386147,
+              -837.6449179848073
+            ],
+            [
+              2762.131258646552,
+              -840.5001975453685
+            ],
+            [
+              2763.5657111793194,
+              -840.3453990188344
+            ],
+            [
+              2765.6729811243563,
+              -836.6234791273367
+            ],
+            [
+              2765.584420504269,
+              -828.4143260247396
+            ],
+            [
+              2766.2088576448905,
+              -816.3721771113005
+            ],
+            [
+              2765.989296948521,
+              -811.0212379037612
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1077290116",
+          "distanceFromInspectionAnchorMetres": 8.969,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "9877780651",
+            "9877780652",
+            "9877780653",
+            "9877780654",
+            "9877780655",
+            "9877780656",
+            "9877780657",
+            "9877780658",
+            "9877780659",
+            "9877780661",
+            "9877780662",
+            "9877780663",
+            "9877780667",
+            "9547367384"
+          ],
+          "geometryWorldXZ": [
+            [
+              2759.1827998901085,
+              -933.5918387396961
+            ],
+            [
+              2760.426841437412,
+              -932.5507236717425
+            ],
+            [
+              2761.3500328316195,
+              -930.8559128077617
+            ],
+            [
+              2762.0426910273754,
+              -928.3190912155644
+            ],
+            [
+              2762.2047264391945,
+              -920.9408737295845
+            ],
+            [
+              2764.103372392017,
+              -859.5112376441269
+            ],
+            [
+              2763.802855544735,
+              -857.5502883442234
+            ],
+            [
+              2763.181215536477,
+              -856.2318222849548
+            ],
+            [
+              2762.1582954614137,
+              -855.1237630302352
+            ],
+            [
+              2760.4732247855063,
+              -854.5473313692187
+            ],
+            [
+              2757.5041133017994,
+              -854.3805348010179
+            ],
+            [
+              2669.1423892150156,
+              -852.0469991246897
+            ],
+            [
+              2615.4070849818245,
+              -850.8619411454832
+            ],
+            [
+              2615.186556380569,
+              -850.0974841626476
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1036291199",
+          "distanceFromInspectionAnchorMetres": 14.709,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "crossing": "traffic_signals",
+            "crossing:markings": "lines",
+            "footway": "crossing",
+            "highway": "footway",
+            "surface": "asphalt"
+          },
+          "sourceNodeIds": [
+            "9547367383",
+            "9547367385",
+            "9547367384"
+          ],
+          "geometryWorldXZ": [
+            [
+              2610.2540258258905,
+              -836.5586381089732
+            ],
+            [
+              2612.018509765465,
+              -841.4002711442487
+            ],
+            [
+              2615.186556380569,
+              -850.0974841626476
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1077290120",
+          "distanceFromInspectionAnchorMetres": 15.264,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "9877780645",
+            "9877780668",
+            "9877780669",
+            "9877780670",
+            "9877780671",
+            "9877780677",
+            "9877780672",
+            "9877780673",
+            "9877780674",
+            "11337024847",
+            "9877780675",
+            "9877780676",
+            "9877780667"
+          ],
+          "geometryWorldXZ": [
+            [
+              2610.948363384524,
+              -926.9589660085178
+            ],
+            [
+              2609.5542882155537,
+              -925.8840805285847
+            ],
+            [
+              2608.49139470683,
+              -923.978376403148
+            ],
+            [
+              2608.221128063176,
+              -921.1090031424359
+            ],
+            [
+              2608.1819359445244,
+              -916.3895734692519
+            ],
+            [
+              2608.238974302543,
+              -881.5035299782683
+            ],
+            [
+              2608.272545068801,
+              -863.877715296789
+            ],
+            [
+              2608.474715171853,
+              -856.0120525349738
+            ],
+            [
+              2609.0570036491545,
+              -853.497358315797
+            ],
+            [
+              2609.889767398516,
+              -852.4893833740457
+            ],
+            [
+              2610.6523018354205,
+              -851.5478653414478
+            ],
+            [
+              2612.7388497565594,
+              -850.9389626319875
+            ],
+            [
+              2615.4070849818245,
+              -850.8619411454832
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1222383237",
+          "distanceFromInspectionAnchorMetres": 18.3,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "9547367383",
+            "11337024852",
+            "11337024855"
+          ],
+          "geometryWorldXZ": [
+            [
+              2610.2540258258905,
+              -836.5586381089732
+            ],
+            [
+              2611.37791265804,
+              -834.4096400015393
+            ],
+            [
+              2609.140883174837,
+              -835.0960623900079
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1222383236",
+          "distanceFromInspectionAnchorMetres": 20.096,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "crossing": "traffic_signals",
+            "crossing:markings": "lines",
+            "footway": "crossing",
+            "highway": "footway",
+            "surface": "asphalt"
+          },
+          "sourceNodeIds": [
+            "9547367378",
+            "9547367386",
+            "11337024855"
+          ],
+          "geometryWorldXZ": [
+            [
+              2598.8994748148334,
+              -834.3074745206076
+            ],
+            [
+              2604.285995096703,
+              -834.7184375147198
+            ],
+            [
+              2609.140883174837,
+              -835.0960623900079
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1222383234",
+          "distanceFromInspectionAnchorMetres": 20.804,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "11337024847",
+            "11337024845"
+          ],
+          "geometryWorldXZ": [
+            [
+              2609.889767398516,
+              -852.4893833740457
+            ],
+            [
+              2608.45539670559,
+              -852.2453742368635
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1222383232",
+          "distanceFromInspectionAnchorMetres": 21.947,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "crossing": "traffic_signals",
+            "crossing:markings": "yes",
+            "footway": "crossing",
+            "highway": "footway",
+            "surface": "asphalt"
+          },
+          "sourceNodeIds": [
+            "11337024844",
+            "11337024846",
+            "11337024845"
+          ],
+          "geometryWorldXZ": [
+            [
+              2598.2741064277006,
+              -851.8667014962194
+            ],
+            [
+              2603.8211532668693,
+              -852.0782836952396
+            ],
+            [
+              2608.45539670559,
+              -852.2453742368635
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1036291198",
+          "distanceFromInspectionAnchorMetres": 30.097,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "9547367372",
+            "9547367373",
+            "9547367374",
+            "9547367371",
+            "9547367375",
+            "9547367376",
+            "9547367380",
+            "9547367379",
+            "9877780715",
+            "9547367378"
+          ],
+          "geometryWorldXZ": [
+            [
+              2413.6411996913002,
+              -819.5823176176357
+            ],
+            [
+              2413.4698122404457,
+              -824.3017076253784
+            ],
+            [
+              2413.7303592838407,
+              -825.7087188342367
+            ],
+            [
+              2414.362135292214,
+              -826.6505027935748
+            ],
+            [
+              2415.7161880272197,
+              -827.3154574206939
+            ],
+            [
+              2418.3542732667906,
+              -827.5707442591823
+            ],
+            [
+              2544.3918804612954,
+              -832.2473556594242
+            ],
+            [
+              2557.0708724945025,
+              -832.6929405509829
+            ],
+            [
+              2596.582344465819,
+              -834.2516268602682
+            ],
+            [
+              2598.8994748148334,
+              -834.3074745206076
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1222383233",
+          "distanceFromInspectionAnchorMetres": 31.223,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "11337024842",
+            "11337024844"
+          ],
+          "geometryWorldXZ": [
+            [
+              2595.124368683485,
+              -852.0433379850928
+            ],
+            [
+              2598.2741064277006,
+              -851.8667014962194
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1077290130",
+          "distanceFromInspectionAnchorMetres": 32.026,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "crossing": "traffic_signals",
+            "crossing:markings": "lines",
+            "footway": "crossing",
+            "highway": "footway",
+            "surface": "asphalt"
+          },
+          "sourceNodeIds": [
+            "9877780711",
+            "9877780714",
+            "9877780713"
+          ],
+          "geometryWorldXZ": [
+            [
+              2592.6075295413734,
+              -847.3677363681117
+            ],
+            [
+              2594.9259625575805,
+              -840.7765110590275
+            ],
+            [
+              2596.4314389866227,
+              -836.5005233993012
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1077290131",
+          "distanceFromInspectionAnchorMetres": 32.026,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "9877780713",
+            "9877780715",
+            "11103124767"
+          ],
+          "geometryWorldXZ": [
+            [
+              2596.4314389866227,
+              -836.5005233993012
+            ],
+            [
+              2596.582344465819,
+              -834.2516268602682
+            ],
+            [
+              2597.2070474847196,
+              -820.0713284896527
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1077290127",
+          "distanceFromInspectionAnchorMetres": 34.281,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "9877780689",
+            "9877780697",
+            "9877780694",
+            "9877780695",
+            "9877780696",
+            "9877780698",
+            "9877780699",
+            "9877780700",
+            "9877780701",
+            "9877780703",
+            "9877780704",
+            "9877780705",
+            "9877780712",
+            "9877780706",
+            "9877780707",
+            "9877780708",
+            "11105710858",
+            "11105710855",
+            "9877780709",
+            "9877780710",
+            "11337024841",
+            "11337024842",
+            "11337024843",
+            "11337024848",
+            "11337024849",
+            "11337024850"
+          ],
+          "geometryWorldXZ": [
+            [
+              2507.1594885921404,
+              -925.5208289439835
+            ],
+            [
+              2485.4929943504812,
+              -924.8187941941368
+            ],
+            [
+              2418.7581776734637,
+              -922.6239577459556
+            ],
+            [
+              2416.8724695439023,
+              -922.1250823186376
+            ],
+            [
+              2414.9969095196407,
+              -920.9836586187776
+            ],
+            [
+              2414.2248721121077,
+              -919.1334155768125
+            ],
+            [
+              2414.1152247777927,
+              -915.3445639153533
+            ],
+            [
+              2416.1132997945547,
+              -849.8823407862109
+            ],
+            [
+              2416.524832124763,
+              -848.4311385255887
+            ],
+            [
+              2417.879141912098,
+              -847.678051313585
+            ],
+            [
+              2420.4471182945445,
+              -847.3240107790476
+            ],
+            [
+              2473.490269401949,
+              -848.7851079497559
+            ],
+            [
+              2489.4796149001845,
+              -848.3338931292676
+            ],
+            [
+              2492.9001697783774,
+              -848.2459101737813
+            ],
+            [
+              2495.7691400430413,
+              -847.548508962191
+            ],
+            [
+              2498.7584165438825,
+              -847.1945631961612
+            ],
+            [
+              2501.7777041435397,
+              -847.2726834986986
+            ],
+            [
+              2539.6542165785145,
+              -848.2326538219265
+            ],
+            [
+              2589.076234512235,
+              -849.4941074162515
+            ],
+            [
+              2591.7444155798657,
+              -849.6940424996919
+            ],
+            [
+              2593.549880252472,
+              -850.1929270808184
+            ],
+            [
+              2595.124368683485,
+              -852.0433379850928
+            ],
+            [
+              2595.655632241786,
+              -853.9489364483737
+            ],
+            [
+              2595.9557324260822,
+              -858.1588080503208
+            ],
+            [
+              2595.8925532183607,
+              -873.4027490583165
+            ],
+            [
+              2594.929392537671,
+              -874.3996208502833
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1222383235",
+          "distanceFromInspectionAnchorMetres": 35.725,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "9877780710",
+            "9877780711"
+          ],
+          "geometryWorldXZ": [
+            [
+              2591.7444155798657,
+              -849.6940424996919
+            ],
+            [
+              2592.6075295413734,
+              -847.3677363681117
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1196605002",
+          "distanceFromInspectionAnchorMetres": 37.861,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "covered": "yes",
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "11103124767",
+            "11103124768"
+          ],
+          "geometryWorldXZ": [
+            [
+              2597.2070474847196,
+              -820.0713284896527
+            ],
+            [
+              2597.6307477486644,
+              -807.8518771999964
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        }
+      ],
+      "publicExplicitWays": 0,
+      "outcome": "HELD: access admission fails before physical activation tests",
+      "runtimeEligible": false
+    },
+    {
+      "pilotId": "npc-pilot-downtown-robotics",
+      "area": "Downtown",
+      "castId": "civ_f2",
+      "businessId": "w300232869:0",
+      "inspectionAnchorXZ": [
+        2797.1826054599087,
+        -703.9230944691305
+      ],
+      "approvedSpawn": null,
+      "approvedRoute": null,
+      "localSearchRadiusMetres": 40,
+      "nearbyPedestrianWays": [
+        {
+          "osmWayId": "w1060155524",
+          "distanceFromInspectionAnchorMetres": 15.245,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "level": "0"
+          },
+          "sourceNodeIds": [
+            "9740300980",
+            "9740372747",
+            "9740372746",
+            "9740372745",
+            "9740372744",
+            "9740372743",
+            "9740372742",
+            "9740372741",
+            "9740372740",
+            "9740372739",
+            "11420973307",
+            "9740372738",
+            "9740372737",
+            "9740372736",
+            "9740372735",
+            "9740372734",
+            "9740372733",
+            "9740372732",
+            "9740372731",
+            "9740372730",
+            "9740372729",
+            "9740372728",
+            "9740372727",
+            "9740372726",
+            "9740372717",
+            "9740372718",
+            "9740372719",
+            "9740372720",
+            "9740372721",
+            "9740372722",
+            "9740372723",
+            "9740372724",
+            "9740372755",
+            "9740372725",
+            "9740372754",
+            "9740372753",
+            "11105710872",
+            "9740372752",
+            "9740372751",
+            "9740372750",
+            "9740372749",
+            "9740372747"
+          ],
+          "geometryWorldXZ": [
+            [
+              2781.228214742912,
+              -754.1698119855481
+            ],
+            [
+              2782.6730576729856,
+              -752.3532497548816
+            ],
+            [
+              2781.5899709583614,
+              -751.1233134960918
+            ],
+            [
+              2780.7477720240495,
+              -749.2065639099744
+            ],
+            [
+              2780.1265619836104,
+              -745.8275050577618
+            ],
+            [
+              2779.977164363379,
+              -740.7535421617176
+            ],
+            [
+              2780.24026050916,
+              -729.8634783046907
+            ],
+            [
+              2781.5380212782966,
+              -711.9831286776458
+            ],
+            [
+              2783.1199149514846,
+              -678.6151631833617
+            ],
+            [
+              2783.53169118526,
+              -676.2223042337005
+            ],
+            [
+              2811.0265918780424,
+              -677.003614199024
+            ],
+            [
+              2855.4036156345546,
+              -678.2649907571146
+            ],
+            [
+              2859.636651649493,
+              -678.5428671251323
+            ],
+            [
+              2865.203766796364,
+              -679.0426029913291
+            ],
+            [
+              2871.5933828323136,
+              -679.7419319937834
+            ],
+            [
+              2883.5499185261506,
+              -681.8272838191444
+            ],
+            [
+              2889.9894330877455,
+              -683.6898700945443
+            ],
+            [
+              2895.9073178451217,
+              -685.6188159390688
+            ],
+            [
+              2900.591426007795,
+              -687.3591599640927
+            ],
+            [
+              2906.148049427428,
+              -689.930581376821
+            ],
+            [
+              2913.3495044024107,
+              -693.6545266027947
+            ],
+            [
+              2917.6823016490575,
+              -696.3918600066054
+            ],
+            [
+              2922.1354056341265,
+              -699.4172612040775
+            ],
+            [
+              2926.528243006679,
+              -702.7971610535051
+            ],
+            [
+              2929.827857444888,
+              -705.4567206077
+            ],
+            [
+              2931.502621306978,
+              -707.3293504110417
+            ],
+            [
+              2933.5885651181898,
+              -709.6119744283061
+            ],
+            [
+              2935.07262069764,
+              -712.0163281035607
+            ],
+            [
+              2935.944678587531,
+              -714.8969194783716
+            ],
+            [
+              2936.0042273072027,
+              -717.7662519742931
+            ],
+            [
+              2934.872409068476,
+              -755.3551918542132
+            ],
+            [
+              2934.3706390008333,
+              -756.3521412538636
+            ],
+            [
+              2933.307151726424,
+              -757.2714168375984
+            ],
+            [
+              2932.3942397822566,
+              -757.6921955100505
+            ],
+            [
+              2930.849391367333,
+              -758.0463633927794
+            ],
+            [
+              2929.424988359347,
+              -758.0682045483654
+            ],
+            [
+              2871.0751582957278,
+              -756.5044184712351
+            ],
+            [
+              2793.8270635952945,
+              -754.4383517493208
+            ],
+            [
+              2789.784641397234,
+              -754.149458178678
+            ],
+            [
+              2787.0863837703673,
+              -753.7943784755046
+            ],
+            [
+              2784.689090284609,
+              -753.2731859257162
+            ],
+            [
+              2782.6730576729856,
+              -752.3532497548816
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1119021874",
+          "distanceFromInspectionAnchorMetres": 27.493,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "11148623213",
+            "11420967402",
+            "11420967403",
+            "11420967404",
+            "11148623212",
+            "10234099499",
+            "10234099500",
+            "10234099501",
+            "10234099498",
+            "11361217717",
+            "11361217721",
+            "11361217718",
+            "11361217720",
+            "11361217719",
+            "11361217716",
+            "10234099508",
+            "10234099512",
+            "10234099509",
+            "10234099510",
+            "11361217734",
+            "11361217733",
+            "11361217732",
+            "11361217731",
+            "11361217730",
+            "10234099511",
+            "10234227720",
+            "12021395358",
+            "10234227719"
+          ],
+          "geometryWorldXZ": [
+            [
+              2766.128887217769,
+              -671.2444261412438
+            ],
+            [
+              2767.9745866609715,
+              -671.3002047567858
+            ],
+            [
+              2769.148125303239,
+              -671.7435886244052
+            ],
+            [
+              2770.00058709165,
+              -672.585729583197
+            ],
+            [
+              2770.451714428845,
+              -673.8709245605778
+            ],
+            [
+              2770.390685389839,
+              -677.8923898692799
+            ],
+            [
+              2769.1271215644806,
+              -724.1225070169241
+            ],
+            [
+              2768.350614081587,
+              -743.7976766534003
+            ],
+            [
+              2768.2288873560938,
+              -750.2674677359273
+            ],
+            [
+              2767.8172832030377,
+              -751.86267878874
+            ],
+            [
+              2767.3657941419497,
+              -752.3168008363571
+            ],
+            [
+              2766.5731823502565,
+              -753.1032050911906
+            ],
+            [
+              2765.6402552092713,
+              -753.3245789276768
+            ],
+            [
+              2764.376287363531,
+              -753.6345112178259
+            ],
+            [
+              2761.647892047998,
+              -753.489921015403
+            ],
+            [
+              2722.61760234251,
+              -752.3296650990195
+            ],
+            [
+              2714.67310974226,
+              -752.1286189834922
+            ],
+            [
+              2685.8442308405397,
+              -751.3915518894673
+            ],
+            [
+              2622.1780129773206,
+              -749.3846473106305
+            ],
+            [
+              2617.7744351897422,
+              -749.2729899601645
+            ],
+            [
+              2616.8816802554784,
+              -749.2617347358589
+            ],
+            [
+              2614.263688959558,
+              -748.7848432279918
+            ],
+            [
+              2613.4212246872494,
+              -748.0867341016971
+            ],
+            [
+              2613.190750874456,
+              -746.8791371693998
+            ],
+            [
+              2613.2715900773333,
+              -743.8879708736563
+            ],
+            [
+              2614.028886984075,
+              -718.7400330163251
+            ],
+            [
+              2614.4321056788685,
+              -708.736270203965
+            ],
+            [
+              2614.7843042692502,
+              -703.1084860800017
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w992922132",
+          "distanceFromInspectionAnchorMetres": 29.026,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "covered": "yes",
+            "highway": "footway",
+            "level": "2"
+          },
+          "sourceNodeIds": [
+            "6612213377",
+            "9173265886"
+          ],
+          "geometryWorldXZ": [
+            [
+              2809.5117691859537,
+              -677.6458423750556
+            ],
+            [
+              2811.345124173193,
+              -641.4086160663153
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "vertical-level-held",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1231452158",
+          "distanceFromInspectionAnchorMetres": 30.271,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "highway": "footway"
+          },
+          "sourceNodeIds": [
+            "11420967464",
+            "11420973306",
+            "11420973307"
+          ],
+          "geometryWorldXZ": [
+            [
+              2818.1705043150187,
+              -668.4858056744017
+            ],
+            [
+              2811.1989901365178,
+              -668.2073599266791
+            ],
+            [
+              2811.0265918780424,
+              -677.003614199024
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "not-a-verified-noncrossing-sidewalk",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        },
+        {
+          "osmWayId": "w1231452149",
+          "distanceFromInspectionAnchorMetres": 30.882,
+          "source": "geodata/cache/miami_osm_overpass.json",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "sourceNodeIds": [
+            "9740372739",
+            "11420967401",
+            "11420967390",
+            "11420967391",
+            "11420967392",
+            "11420967393",
+            "11420967394",
+            "11420967451",
+            "11420967395",
+            "11420967396",
+            "11420967397",
+            "11420967400",
+            "11420967398",
+            "11420967399",
+            "11420967452",
+            "11420967453",
+            "11420967454",
+            "11420967455",
+            "11420967456",
+            "11420967457",
+            "11420967458",
+            "11420967459",
+            "11420967460",
+            "11420967461",
+            "11420967462",
+            "11420967463",
+            "11420967464"
+          ],
+          "geometryWorldXZ": [
+            [
+              2783.53169118526,
+              -676.2223042337005
+            ],
+            [
+              2784.074144035745,
+              -672.5332939361076
+            ],
+            [
+              2784.606556810277,
+              -668.8885953708551
+            ],
+            [
+              2785.6010235115937,
+              -662.2749690899333
+            ],
+            [
+              2787.2984309112535,
+              -652.0277589560067
+            ],
+            [
+              2789.9486303576214,
+              -642.545163388575
+            ],
+            [
+              2791.634468441491,
+              -639.6097296284684
+            ],
+            [
+              2792.547491700191,
+              -638.6793325430748
+            ],
+            [
+              2794.79492763169,
+              -636.4198033934366
+            ],
+            [
+              2796.941908333746,
+              -634.8471173718109
+            ],
+            [
+              2798.9783976833605,
+              -633.9834292007613
+            ],
+            [
+              2800.924497367094,
+              -633.640409412967
+            ],
+            [
+              2804.7866014851816,
+              -632.9654427626708
+            ],
+            [
+              2807.8460770256606,
+              -632.9660922730747
+            ],
+            [
+              2822.4813569851976,
+              -633.1907780862784
+            ],
+            [
+              2823.7351717553993,
+              -633.5123209504172
+            ],
+            [
+              2824.7581938091676,
+              -634.199403515633
+            ],
+            [
+              2825.720830434692,
+              -635.817063182999
+            ],
+            [
+              2826.4025330771524,
+              -637.7337810469602
+            ],
+            [
+              2826.552598696882,
+              -639.6060714562292
+            ],
+            [
+              2826.2301432802165,
+              -646.4414071888518
+            ],
+            [
+              2826.2076983709503,
+              -657.5863248905316
+            ],
+            [
+              2825.052209998294,
+              -666.5596239571402
+            ],
+            [
+              2824.1892753036873,
+              -667.8002261869163
+            ],
+            [
+              2822.654348620342,
+              -668.6307822412577
+            ],
+            [
+              2820.3371877682903,
+              -668.5859738448805
+            ],
+            [
+              2818.1705043150187,
+              -668.4858056744017
+            ]
+          ],
+          "presentInPreparedNetwork": false,
+          "accessReview": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "holds": [
+            "no-verified-access-context:public-assumption-only",
+            "spawn-pocket-and-connector-unverified",
+            "complete-capsule-sweep-unverified",
+            "ground-and-chunk-availability-unverified"
+          ],
+          "runtimeEligible": false
+        }
+      ],
+      "publicExplicitWays": 0,
+      "outcome": "HELD: access admission fails before physical activation tests",
+      "runtimeEligible": false
+    }
+  ]
+}

@@ -188,3 +188,10 @@ Phase 3 is **INTERACTIVE INTERIOR FOUNDATION COMPLETE — CONDITIONAL**, protect
 C2-02 remains unresolved. **PERF-2B remains separately OPEN / HELD**, alongside PERF-01–03; closeout does not pass the 5% guard or approve release budgets. C2-03/04 and every outstanding access, navigation, territory, vertical and migration dependency retain their IDs and gates above.
 
 [PHASE_4A_PLAN.md](PHASE_4A_PLAN.md) is an approval-pending four-NPC plan, not live navigation. Its four source-backed storefront inspection anchors have no approved NPC spawn pocket or route. The sidewalk-only search selected distant PortMiami data and was rejected. NAV-01/02 and INT-01 require local access, full-body support/clearance and streaming validation before any slot becomes eligible. No route, faction ownership, Port permission or coordinate migration is approved. Citywide NPC/vehicle flags remain disabled; protected police/helicopter/Skydeck systems remain untouched.
+
+
+## Phase 4A pre-activation findings
+
+Implementation authorization does not grant unverified route access. [PHASE_4A_REPORT.md](PHASE_4A_REPORT.md) holds all four NPC slots at zero active actors. Raw cached sidewalk ways near all four storefront anchors were found, correcting the previous network-only search limitation, but no inspected local pedestrian way has explicit access metadata or a reviewed authorization context. NAV-01/02 and INT-01 remain open; source geometry is not physical admission. No prepared/live road graph, save or protected runtime changed.
+
+The existing `tools/navigation/test_preparation.py` fails an old migration-inventory hash assertion for `index.html` and `tools/brickell-world.js`; both current files exactly match `fe46cba`. Retain this preparation-evidence drift under MIG-05 / QA-01 until a semantic review justifies refreshing provenance. Do not regenerate migrations or reset saves to make the fixture pass. All Phase 2B performance and other geographic/access/vertical/territory holds remain separate and unresolved.

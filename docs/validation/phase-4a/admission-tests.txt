@@ -1,0 +1,1 @@
+PASS: four source-backed inspections; absent/restricted/conditional/directional/tunnel gates; no approved spawns/routes; citywide flags disabled.

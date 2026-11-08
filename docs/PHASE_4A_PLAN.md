@@ -1,6 +1,6 @@
 # Phase 4A proposed plan — controlled geographic pedestrian pilot
 
-**PLAN ONLY — awaiting approval. No runtime changes or NPC activation.** Baseline: `fe46cba`; authorities: ROADMAP, PHASE_3_CLOSEOUT and OPEN_DEPENDENCIES. This plan does not approve routes or resolve Phase 2B performance acceptance.
+**Implementation authorized conditionally; pre-activation admission HELD.** See [PHASE_4A_REPORT.md](PHASE_4A_REPORT.md). No NPC activation or runtime controller shipped. The original proposed scope below remains the acceptance plan. Baseline: `fe46cba`; authorities: ROADMAP, PHASE_3_CLOSEOUT and OPEN_DEPENDENCIES. This plan does not approve routes or resolve Phase 2B performance acceptance.
 
 ## Scope and explicit population
 
