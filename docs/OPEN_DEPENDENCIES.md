@@ -1,0 +1,157 @@
+# Open Dependencies — Phase 1 Conditional Closeout
+
+Recorded November 8, 2026 against protected baseline `4dc3b90f75b0ffa60b7d71e9ef15e84fb598c8ec`. Authority: [ROADMAP.md](ROADMAP.md), [Phase 1A](PHASE_1A_REPORT.md), [Phase 1B](PHASE_1B_REPORT.md), [Phase 1C](PHASE_1C_REPORT.md), [Phase 1D](PHASE_1D_REPORT.md), and [development audit](DEVELOPMENT_AUDIT.md).
+
+**Every item below remains OPEN / HELD.** A lead phase is an administrative assignment, not approval, a person assignment or permission to implement. Consumer phases must satisfy their prerequisite before the dependent feature; a later-numbered lead does not permit an earlier consumer to proceed unsafely. Pull a prerequisite forward only under separately approved scope, otherwise hold that feature. Close an item only with linked evidence, explicit disposition/approval where required, preservation checks and a recorded commit. Keep its ID and history after closure.
+
+## Geography and architectural data
+
+### GEO-01 — Geographic coverage, widths and source uncertainty
+
+**Lead: Phase 2 Buildings and Architecture. Consumers: 3, 4, 5, 8, 9, 12.** Existing cached context is broader than physically validated playable coverage. Some widths/use classifications and support profiles remain inferred. Minimap/data identity is confirmed, not exhaustive zoom/shoreline/street-level acceptance. Phase 1 did not certify every building approach or all real Miami geography.
+
+Exit: document supported coverage and provenance per affected architectural section, review source widths/frontage/road-water separation and representative map zooms, and retain unsupported areas as held. Do not regenerate source data, expand the city or change passing shorelines merely to close this record. Evidence: Phase 1A limitations, Phase 1B vertical/source audit, Phase 1C physical limits.
+
+### GEO-02 — Unfilled lots, room fits and architectural review
+
+**Lead: Phase 2. Consumers: 3, 4, 5, 10.** Port source lot `w435882523` (~22.39 × 17.22 m) cannot fit a suitable existing unscaled original model. The nearby 120 m route has no confirmed actual collision defect. The roadmap also retains 580 mapped footprints without a safe new-room fit, partly inferred building uses and review beyond the ten-building pilot.
+
+Exit: review each affected lot/asset identity and spacing against verified footprints; approve a disposition without stretching or deleting existing models. Room-fit/entry behavior belongs to Phase 3. Do not treat a source-footprint warning as a rendered obstruction or force a building into the lot. Evidence: Phase 1C §2; roadmap Phases 2–3.
+
+### INT-01 — Entrances, old transfers and vertical interiors
+
+**Lead: Phase 3 Interactive Buildings and Interiors. Consumers: 4, 5, 9, 10, 11.** Three external approaches and two fitted lobbies passed representative probes; that is not all entrances or transfers. Older interiors use a separate transfer system; new elevator/stairwell details are not certified working floor travel. Door-lock permission, camera/entry clearance, portal/room persistence and all-size support remain incomplete.
+
+Exit: preserve existing door/store identities and test each proposed connector/transfer, locks, support, headroom, camera and stream return before admitting navigation. Do not rebuild functioning stores to standardize them. Evidence: Phase 1C §2; development audit; roadmap Phase 3.
+
+## Navigation and access
+
+### NAV-01 — Common source-node routing contract
+
+**Lead: Phase 4 NPCs and Population. Consumers: 5, 8, 9.** Preparation uses original OSM IDs, directed edges, layers and access provenance; live adapters remain inactive. Unknown/conditional access, turn-restriction completeness, crossing/sidewalk continuity, ambiguous snaps and coverage failures are not approved. Missing OSM tags/relations are not permission. Separate pedestrian, road/ground-hover and aerial profiles remain required; never connect layers by rounded XY alone.
+
+Exit: approved profile/access/condition/turn semantics, deterministic route tests, explicit off-network anchors, physical coverage and failure/stream-boundary acceptance. Reuse existing components through a reviewed adapter; do not replace police/shuttle logic or activate legacy grid walkers. Evidence: Phase 1B contract; Phase 1C §§1,6.
+
+### ACCESS-01 — Brickell Key destination-only bridge
+
+**Lead: Phase 4. Consumers: 5, 8, 9.** Ways `w38997223` / `w38997220` carry `access=destination`. The 995.452 m geometry probe passes, but no authorized-destination context is approved.
+
+Exit: source-backed, reviewed purpose/way-scoped permission plus the applicable profile and complete physical acceptance. Keep `runtimeEligible:false` until all gates pass. Do not relabel the bridge public to force success. Evidence: Phase 1C §1; preparation access review.
+
+### ACCESS-02 — Mainland–PortMiami pedestrian corridor
+
+**Lead: Phase 4. Consumers: 3, 8, 9.** The 4,912.642 m source-node route is topology only. Representative start/Port/lot segments and the 21.496 m source connector pass a 0.6 m-radius, 1.85 m-high body probe; the entire route, crossing/sidewalk continuity and destination permission are not certified.
+
+Exit: full route and approved entrance/activity connectors, multi-size clearance/support, direction/layer/access and unloaded-boundary/failure tests. No fabricated coordinates or unauthorized shortcut. Evidence: Phase 1C §§1–2; identical Phase 1D physical records.
+
+### ACCESS-03 — Mainland–PortMiami road/hover and metro
+
+**Lead: Phase 5 Hover Vehicles and Transportation. Consumers: 8, 9.** Road/ground-hover access remains restricted/disconnected in preparation. Tunnel exclusion, direction, vehicle envelope, bridge approach/clearance and turn legality cannot be bypassed by hovering. Legacy metro identities/placement/boarding require migration review (MIG-02).
+
+Exit: source-supported authorized routes, actual vehicle-size physical validation and vertical data, approved transport anchors and safe boarding/arrival/reload tests. No live ambient vehicles or traffic activation under this closeout. Evidence: Phase 1B profiles; Phase 1C §§1,3,6.
+
+### ACCESS-04 — Police-specific permissions and dispatch compatibility
+
+**Lead: Phase 8 Autonomous Police and Surveillance. Consumers: 5, 6, 9.** A police name/HQ/faction label is not access authority. No police grants are shipped by Phase 1 preparation. Existing rounded/bidirectional live navigation is functioning legacy behavior, not a certified legal road graph; stale API aliases, approximate labels, maximum-pool/long-distance arrival and unit dressing remain audit issues.
+
+Exit: reviewed explicit source authorization and individual way scope, unchanged required direction/physical rules, approved dispatch adapters and route/arrival/return/model/perception regressions. Do not rewrite police behavior or grant a global private-road override. Evidence: Phase 1C §§1,6; roadmap Phase 8; development audit.
+
+### NAV-02 — Full body clearance and unsupported transitions
+
+**Lead: Phase 4. Consumers: 3, 5, 7, 8, 10.** Representative scale-1 sampling is not swept citywide/all-speed/all-size/stair/jump/flight certification. Approved sidewalks, crossings, off-network activity/entrance links, missing collision/support surfaces and chunk-failure behavior need consumer-specific acceptance.
+
+Exit: test actual collision envelopes and complete paths at supported sizes/speeds, including unloaded boundaries and failure handling; record any untested/blocked transition as held. Existing passed probes must remain passing. Evidence: Phase 1C §2 limitations and §6 acceptance plan.
+
+### NAV-03 — Skydeck activity connector safety
+
+**Lead: Phase 10 Nightlife and Activities. Consumers: 4, 3.** Straight links between existing waitress waypoints have 279 collision and 111 headroom findings. These are not the existing authored A* planner's output and do not establish that it fails. Existing Skydeck navigation is protected.
+
+Exit: reuse and validate authored planner detours/body clearance before any future activity adapter; do not simplify to direct links or alter walls/behavior as a closeout fix. Evidence: Phase 1C §2; Phase 1D identical physical results.
+
+### NAV-04 — Aerial corridors and landing envelopes
+
+**Lead: Phase 5. Consumers: 8, 9, 12.** No new aerial edges/corridors are approved. Existing helicopter pads/planner remain working protected systems; hover road mode cannot silently become unrestricted flight. Obstacle/altitude/landing clearance, pad authority, stream approach/abort and safe failure need distinct acceptance.
+
+Exit: approved corridor/pad envelopes and streamed obstacle/landing tests without invented heights or rewritten helicopter behavior. Evidence: Phase 1B aerial contract; Phase 1C §6.
+
+## Vertical geography and environment
+
+### VERT-01 — Terrain, bridge deck and tunnel profiles
+
+**Lead: Phase 11 World Persistence and Environmental Systems. Consumers: 2, 3, 4, 5, 8.** No surveyed DEM/deck profiles are established by preparation. Across 330 bridge-tagged ways: zero `ele`, `height`, `bridge:height`, `maxheight:physical`; two `maxheight` and two `incline` tags. These tags are not complete measured profiles. The 131 tunnel-tagged ways do not establish playable interiors, approaches or headroom. Existing flat support and OSM layers remain approximations, not newly accepted surveys.
+
+Exit: acquire verifiable profiles or explicitly approve limited approximations with scope/error/headroom/support acceptance. Consumers must hold affected routes until this prerequisite is satisfied, even if Phase 11 otherwise occurs later. Never invent deck/tunnel heights. Evidence: Phase 1C §3; vertical-review JSON.
+
+### VERT-02 — Connected-water datum decision
+
+**Lead: Phase 11. Consumers: 2, 3, 5, 12.** Bay -0.08 m, tidal river -0.35 m and horizon -0.5 m remain unchanged; river/bay difference is 0.27 m. Connected polygons do not prove a common accepted physical datum.
+
+Exit: an explicit owner-approved datum/profile decision supported by source evidence and shoreline/bridge/floor regressions before any elevation change. Preserve current levels and passing shoreline geometry meanwhile; do not lift terrain to hide water errors. Evidence: Phase 1B §3, Phase 1C §3.
+
+## Territory and location migration
+
+### TERR-01 — Official boundary registration and ownership
+
+**Lead: Phase 6 Factions and Territory. Consumers: 4, 8, 9, 11.** The owner's uploaded territory drawing is a pending reference. No approved geographic polygons/control-point registration or assigned ownership was created; the preparation registry remains empty. Live grid rectangles and legacy faction/alliance conflicts remain historical audit findings, not official Miami ownership.
+
+Exit: register the actual source with provenance/hash, measured source/world controls, residuals, ring/hole/overlap tests and explicit ownership approval. Then separately authorize any faction/perception migration. Never invent boundaries or infer approval from legacy rectangles/heuristic homes. Evidence: Phase 1B §4; roadmap Phase 6; development audit.
+
+### MIG-01 — Gang HQ, homes and patrol identities
+
+**Lead: Phase 6. Consumers: 4, 8, 9, 11.** Of 158 reviewed records, 30 have existing nearest-building/road heuristics requiring approval and five are runtime-selected HQ identities. Existing transforms are observations, not authoritative turf or approved destinations.
+
+Exit: resolve actual selectors and stable instances, approve source-backed destinations individually, preserve IDs and prevent double transforms; never overwrite affiliation or user placements to make an anchor fit. Evidence: Phase 1C §4 and migration-review JSON.
+
+### MIG-02 — Metro/station and transport destinations
+
+**Lead: Phase 5. Consumers: 8, 9, 11.** Seven station records have exact-name cached candidates; Brickell modes/platforms and Government Center multiple nodes are unresolved. Eighth Street lacks an exact-name match. Legacy route/deck data is not automatically geographically migrated or vertically accepted.
+
+Exit: verify station/mode/platform/entrance identity and source coordinates, then approve transforms and physical access. No guessed aliases or nearest-station substitution. Save migration requires MIG-05. Evidence: Phase 1C §4.
+
+### MIG-03 — Jail, cells and police anchors
+
+**Lead: Phase 8. Consumers: 3, 5, 9, 11.** No verified cached prison POI destination was found. Jail bounds/cells/dispatch/agency families cannot be relocated by guessed coordinates or an unrelated building label.
+
+Exit: approved source-backed site, coherent interior/vertical access and transfer/return identity tests; preserve old IDs and held placements until individually approved. Evidence: Phase 1B inventory; Phase 1C §4.
+
+### MIG-04 — Pickups, hatches and activities
+
+**Lead: Phase 11 for underground/instance coordination. Consumers and action owners: Phase 7 pickups; Phase 10 activity anchors; Phase 3 interiors; Phase 9 mission anchors.** Twelve pickups have proposed rigid transforms from unique original footprint containment; original Y is retained but actual support is unverified. Underground hatches/cells and dynamic activity families lack a coherent approved instance/vertical plan. Proposals are not applied.
+
+Exit: verify location by identity/source/support and obtain individual destination approvals within the responsible consumer phase; coordinate hatches with VERT-01 and interior ownership. Do not invent coordinates or migrate an unrelated gameplay family in an architectural change. Evidence: Phase 1B 158-entry inventory; Phase 1C §4.
+
+### MIG-05 — Persistent/user-created placements and double migration
+
+**Lead: Phase 11. Consumers: 3, 4, 5, 6, 7, 8, 9, 10.** Review totals: 43 already-integrated frames, 30 heuristics, five runtime identities, 19 source-backed proposals and 61 pending-source/instance records (158 total). The 43 integrated frames (35 doors + eight tower activities) must not be transformed twice. Every approved destination remains null; source-backed candidates are not approvals. Dynamic saves cannot be exhaustively inferred from source; origin-specific stores and family records remain separate.
+
+Exit: approved instance inventory and versioned migration/export/restore plan, immutable ID/frame tracking, no-op and rollback tests, explicit consent/scope for user-data changes. Preserve current saves and placements; no resets or automated migrations are authorized here. Evidence: Phase 1C §4; roadmap Phase 11.
+
+## Performance, retention and validation
+
+### PERF-01 — Cold streaming, target budgets and future simulation headroom
+
+**Lead: Phase 12 Optimization and Playable Release. Consumers: 2, 3, 4, 5, 8, 10, 11.** Phase 1D measured a 117.2 ms worst stream RAF gap and 1,334.7 ms maximum readiness versus proposed 100/1,000 ms targets. Warm rebuild wait reaches 26 ms. Phase 1C desktop CPU/frame/heap/buffer targets remain proposals, not accepted budgets. Fixed 1280×720 camera traversal does not certify 1080p, live AI/traffic, all hardware or maximum coverage.
+
+Exit: explicit budget approval, measured cold/warm profiles, supported hardware/quality conditions and bounded live-system budgets before activation. Pull forward profiling under approved scope; do not degrade visuals or turn on populations to claim readiness. Evidence: Phase 1C §5; Phase 1D matched measurements.
+
+### PERF-02 — Protected mapped/shared/interior retention
+
+**Lead: Phase 12. Consumers: 2, 3, 5, 11.** Surface-only management is protected and reversible; 149 floor/parent cells and 93 mapped groups remain retained on the measured route. Non-surface buffers remain 337,889,852 bytes. Mapped groups own lobby attachments and persistent collision/index associations; templates/materials/textures are shared. No safe whole-chunk eviction contract or allocation-isolated heap analysis is established.
+
+Exit: explicit render/interior/collision/template ownership and reconstruction tests plus heap attribution before any further eviction. Never recursively dispose a chunk or shared resources. Preserve the existing eight-cold-surface-cell policy, 12-entry data-only prefetch, pins and URL rollback pending separately approved changes. Evidence: Phase 1D ownership report/cache tests.
+
+### PERF-03 — GPU plateau, long-session and failure evidence
+
+**Lead: Phase 12. Consumers: 4, 5, 8, 11.** CPU geometry buffers/mesh endpoint counts are stable across three Phase 1D laps. GPU geometry resource endpoints 3,813 → 4,306 → 4,311 do not certify a complete plateau or attribute individual uploads/disposals. No GPU byte/timer, forced-GC isolated heap, thermal control, extended failure traversal or release-device coverage was captured. The paired benchmark is not a universal speed claim.
+
+Exit: longer identical-condition traversals with allocation/disposal attribution, GPU timing/resource stability, network/load-failure and sustained-session/device evidence. Keep speculation bounded and working collision/interior/helicopter references pinned. Evidence: Phase 1D measurement limitations and raw before/after JSON.
+
+### QA-01 — Historical fixture failures and release infrastructure
+
+**Lead: Phase 12. Consumers: Phase 4 cast/model membership; Phase 7 character editor; Phase 8 Port HQ.** The audit records four unrelated failing harnesses (Bully, cast membership, character editor, Port HQ), an empty optional clothing asset and no full repository CI/release gate. The 23-check geographic pass does not resolve them. The old unavailable geographic-checkpoint dependency was repaired in Phase 1A and is not being reopened here.
+
+Exit: reproduce each issue against an explicit baseline, assign actual code/fixture causes, repair only under approved system scope, verify asset loading and build a release gate. Do not rewrite protected characters/police to make unrelated fixtures green during closeout. Evidence: development audit; Phase 1A limitations; Phase 1D regression section.
+
+## Conditions for the Phase 2 handoff
+
+Phase 2 means **Buildings and Architecture**, not the external faction document formerly called “Phase 2” (official Phase 6). It can begin after separate authorization with inventory, lot/footprint/frontage/entrance review and scoped architectural acceptance using the protected baseline. Dependencies GEO-01/02, INT-01 and PERF-01/02/03 constrain changes. No road/water repositioning, generic architecture replacement, character/store/police/helicopter redesign, live navigation activation or implicit migration is included in that permission. New or cross-system work needs its own approved scope. This register assigns work; it does not implement it.

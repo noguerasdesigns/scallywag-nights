@@ -2,10 +2,11 @@
 
 Recorded November 7, 2026 from the owner's externally established roadmap. Phase names, numbering and milestone grouping below are official. Status and acceptance criteria are audit recommendations based on repository commit `59c7f65`; they are not a claim that previously requested work shipped. See [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md) for evidence and test results.
 
-**This is a planning document. No new game features were implemented during this audit.**
+**Planning status updated November 8, 2026:** Phase 1A–1D are complete at protected runtime baseline `4dc3b90`. Phase 1 is **FOUNDATION COMPLETE — CONDITIONAL**, not fully complete or release-approved. See [PHASE_1_CLOSEOUT.md](PHASE_1_CLOSEOUT.md) and [OPEN_DEPENDENCIES.md](OPEN_DEPENDENCIES.md). Other phase statuses retain their audit meaning unless explicitly updated below. This closeout changes documentation only; Phase 2 implementation has not started.
 
 ## Status definitions
 
+- **FOUNDATION COMPLETE — CONDITIONAL:** the Phase 1 development baseline, rollback and focused validation are established; explicitly registered geographic/navigation/migration/performance holds transfer to the named future-phase gates. This does not approve those holds or certify live navigation/release readiness.
 - **COMPLETE:** the explicitly scoped feature is implemented and supported by repository evidence/checks. It does not certify an entire release.
 - **PARTIAL:** useful implementation exists, but coverage, integration, enabled behavior or validation is incomplete.
 - **NOT STARTED:** no integrated implementation of the phase's defining capability was found. Assets or descriptive metadata alone do not count.
@@ -13,13 +14,15 @@ Recorded November 7, 2026 from the owner's externally established roadmap. Phase
 
 ## Milestone 1 — Build New Miami
 
-### 1. Geography and World Foundation — PARTIAL
+### 1. Geography and World Foundation — FOUNDATION COMPLETE — CONDITIONAL
 
-Present: local metre-based projection, cached OSM data, geographic Brickell/Downtown/Port context, shared shoreline and water chunks, road surfaces, sidewalks, geographic building placement and collision floors. The legacy grid remains a rollback/comparison mode.
+Phase 1A–1D establish the existing metre-based geographic Miami development world, legacy rollback, repeatable 23-check geographic gate, inactive navigation contracts, all 158 legacy-location reviews, representative physical validation and a bounded/reversible surface-geometry cache. Existing cyberpunk architecture and protected gameplay systems remain intact. Protected runtime baseline: `4dc3b90f75b0ffa60b7d71e9ef15e84fb598c8ec`.
 
-Remaining: surveyed/explicitly accepted vertical profiles, audited tunnels and transport/jail anchors, authoritative neighborhood ownership boundaries, source-data coverage/width uncertainties, and a reproducible end-to-end foundation gate. The geographic map is opt-in through `?layout=geographic`; `/` still selects the legacy grid.
+Development: `http://127.0.0.1:8000/?layout=geographic` when serving the repository on port 8000 (use the same path on another local server port). `/` and `?layout=legacy` retain the grid. `?layout=geographic&surfaceCache=off` retains geographic mode while disabling surface-cache release, yielding and prefetch. URLs are mode selections, not a claim that a server is running.
 
-Exit criteria: document the canonical world mode and supported extent; verify mainland/island/bridge connectivity and player support; distinguish approximated widths/heights from surveyed data; list all held anchors without silently moving or deleting them; preserve architecture/material identity and the rollback option.
+Conditions: routes remain unapproved where held; access/direction/layer, complete physical navigation, vertical/tunnel data, the river/bay datum, territory registration, remaining location/instance migrations, mapped/shared retention, cold-streaming budgets and GPU plateau evidence remain open. [OPEN_DEPENDENCIES.md](OPEN_DEPENDENCIES.md) assigns lead phases and consumer gates, including Phases 4, 5, 6, 8, 11 and 12. No population/vehicle activation, migration, boundary ownership or budget approval follows from closeout.
+
+Transition: Phase 2 Buildings and Architecture can safely begin **conditionally after separate authorization**, using this baseline and scoped architectural review. It must preserve established geography, recognizable models/materials and functioning stores/characters/police/helicopter systems; pull forward a dependency only with explicit scope approval, or hold the dependent change. No Phase 2 implementation is included here. Prior reports remain historical evidence; this closeout supersedes their administrative “Phase 1 closure blocked” wording only, without resolving their technical findings.
 
 ### 2. Buildings and Architecture — PARTIAL
 
@@ -109,15 +112,15 @@ Exit criteria: explicit save schema/migrations/export/restore, consistent damage
 
 ### 12. Optimization and Playable Release — PARTIAL
 
-Present: chunk visibility, geometry/material reuse, instancing, collision grids, request limits, light pools, adaptive effects, imported-asset budgets and 39 Node regression files.
+Present: chunk visibility, geometry/material reuse, instancing, collision grids, request limits, light pools, adaptive effects and imported-asset budgets. Phase 1D adds protected hidden-surface geometry release/reload and bounded data-only prefetch. The focused geographic gate passes 23/23 checks; matched three-lap evidence and cache/collision regressions are recorded in PHASE_1D_REPORT.md.
 
-Remaining: four failing harnesses, missing historical checkpoint dependency for a geographic validator, an empty optional clothing asset, retained city chunks without true eviction, no repository CI/release gate, and limited hardware/long-session performance evidence.
+Remaining: four historical unrelated failing harnesses, an empty optional clothing asset, retained mapped/shared/interior/collision resources without a safe whole-chunk eviction contract, no repository CI/release gate, and limited hardware/long-session/GPU performance evidence. The missing geographic-validator checkpoint issue was repaired in Phase 1A; it is not an open blocker. Cold-gap/readiness and other proposed budgets remain unapproved or unmet; surface-only eviction is not global memory stabilization. See PERF-01–03 and QA-01 in OPEN_DEPENDENCIES.md.
 
 Exit criteria: reproducible checks, tested asset integrity/loading failures, long-travel memory plateau, device-specific budgets and end-to-end release smoke tests. No visual downgrade is authorized by this planning document.
 
-## Recommended order for Phase 1
+## Original Phase 1 audit sequence and handoff
 
-Only after the owner reviews this audit:
+The following sequence is retained as planning history. Phase 1A–1D now supply the evidence and conditional handoff above; unfinished items remain explicit dependencies, not silently completed tasks:
 
 1. Record the supported geographic extent, metre axes, legacy/geographic entry modes, accepted approximations and protected asset/identity baseline.
 2. Make existing foundation checks reproducible without an unavailable checkpoint tag or mutating route data; establish a small repeatable read-only smoke suite.
@@ -126,6 +129,6 @@ Only after the owner reviews this audit:
 5. Acquire/validate vertical data or formally retain documented approximations; resolve the river/bay datum/profile decision explicitly. Do not lift terrain to conceal water or bridge errors.
 6. Register the owner's official neighborhood/territory reference for later faction use without inventing political boundaries or enabling population.
 7. Verify locomotion, landing, roof support, bridge continuity, missing-chunk behavior, minimap alignment and preserved landmarks throughout the approved extent.
-8. Close Phase 1 only with reviewed exceptions, source provenance, repeatable tests and committed evidence. Then progress through Phases 2–3; reuse already completed later-phase components rather than rebuilding them.
+8. Record reviewed exceptions, source provenance, repeatable tests and committed evidence. Phase 1 is now conditionally closed through PHASE_1_CLOSEOUT.md; proceed to separately authorized Phase 2–3 work within its gates, reusing existing later-phase components.
 
 The old document title “Police Phase 1” describes an earlier feature package; it corresponds to **official roadmap Phase 8**, not Geography Phase 1. Likewise the external faction draft called “Phase 2” belongs to official Phase 6. Existing names are preserved; this roadmap disambiguates them.
