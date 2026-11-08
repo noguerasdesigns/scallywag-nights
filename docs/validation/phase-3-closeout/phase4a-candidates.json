@@ -1,0 +1,270 @@
+{
+  "status": "planning-only",
+  "runtimeEnabled": false,
+  "maxNPCs": 4,
+  "sourceSHA256": {
+    "geodata/network.json": "cb5cdbf1a8f6b86b56c058536a346fb7a1d58ab993143eef0e434d1c422c37df",
+    "geodata/preparation/navigation-contract.json": "f155927e1d2baacc368eed6e02ffe9dd0a49053a2d22005271c9dd6ff637c90c",
+    "docs/validation/phase-3a/after-views.json": "d16ca44df16a4f07ce37615d068ff4087458a46331c70f3cf4b366fb6dee35c4"
+  },
+  "candidates": [
+    {
+      "pilotId": "npc-pilot-brickell-jewelry",
+      "areaLabel": "Brickell",
+      "areaAuthority": "storefront inspection context, not an approved neighborhood/territory polygon",
+      "castId": "civ_m1",
+      "scale": 1,
+      "businessId": "w435566455:0",
+      "storeStreet": "Southwest 13th Street",
+      "validatedPlayerStagingXZ": [
+        2598.1673255044507,
+        453.07399289146673
+      ],
+      "runtimeEligible": false,
+      "approval": "PROPOSED ONLY; no physical, public-access, crossing or navigation authorization",
+      "requiredGates": [
+        "source foot/access/sidewalk/crossing review",
+        "full capsule sweep/support/headroom along segment and endpoint turnaround",
+        "loaded collision/floor coverage",
+        "actor-player clearance and spawn pocket",
+        "bounded streaming/performance comparison",
+        "explicit Phase4A plan approval",
+        "source-backed local sidewalk connector; reject remote PortMiami matches"
+      ],
+      "rejectedRemoteMatch": {
+        "reason": "Outside local pilot area; nearest qualifying sidewalk-only match is PortMiami, not a valid local spawn",
+        "distanceMetres": 2187.588,
+        "edge": {
+          "nodeIds": [
+            "4693467110",
+            "13098768020",
+            "4693467110"
+          ],
+          "edgeId": "port:w1425050988:0:13098768020",
+          "wayId": "w1425050988",
+          "segmentMetres": 4.750657108723125,
+          "roundTripMetres": 9.50131421744625,
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "source": "geodata/portmiami/source.osm",
+          "tagSource": "geodata/portmiami/source.osm"
+        },
+        "node": {
+          "nodeId": "4693467110",
+          "xz": [
+            4225.366634019672,
+            -1009.0357831069873
+          ],
+          "layer": 0,
+          "y": null,
+          "support": "pending existing groundAt/body validation; do not assume road/sidewalk height"
+        }
+      },
+      "proposedInspectionAnchor": {
+        "xz": [
+          2598.1673255044507,
+          453.07399289146673
+        ],
+        "source": "Phase 3A actual-player storefront staging; not a certified NPC spawn",
+        "spawnY": null,
+        "approvedRoute": null
+      }
+    },
+    {
+      "pilotId": "npc-pilot-brickell-boutique",
+      "areaLabel": "Brickell",
+      "areaAuthority": "storefront inspection context, not an approved neighborhood/territory polygon",
+      "castId": "civ_f1",
+      "scale": 1,
+      "businessId": "w300462441:0",
+      "storeStreet": "South Miami Avenue",
+      "validatedPlayerStagingXZ": [
+        2610.644539049702,
+        -38.580668707821445
+      ],
+      "runtimeEligible": false,
+      "approval": "PROPOSED ONLY; no physical, public-access, crossing or navigation authorization",
+      "requiredGates": [
+        "source foot/access/sidewalk/crossing review",
+        "full capsule sweep/support/headroom along segment and endpoint turnaround",
+        "loaded collision/floor coverage",
+        "actor-player clearance and spawn pocket",
+        "bounded streaming/performance comparison",
+        "explicit Phase4A plan approval",
+        "source-backed local sidewalk connector; reject remote PortMiami matches"
+      ],
+      "rejectedRemoteMatch": {
+        "reason": "Outside local pilot area; nearest qualifying sidewalk-only match is PortMiami, not a valid local spawn",
+        "distanceMetres": 1878.753,
+        "edge": {
+          "nodeIds": [
+            "13098768024",
+            "13098768005",
+            "13098768024"
+          ],
+          "edgeId": "port:w1425050992:0:13098768005",
+          "wayId": "w1425050992",
+          "segmentMetres": 7.213020006538103,
+          "roundTripMetres": 14.426040013076205,
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway"
+          },
+          "source": "geodata/portmiami/source.osm",
+          "tagSource": "geodata/portmiami/source.osm"
+        },
+        "node": {
+          "nodeId": "13098768024",
+          "xz": [
+            4191.47847836156,
+            -1053.804122487959
+          ],
+          "layer": 0,
+          "y": null,
+          "support": "pending existing groundAt/body validation; do not assume road/sidewalk height"
+        }
+      },
+      "proposedInspectionAnchor": {
+        "xz": [
+          2610.644539049702,
+          -38.580668707821445
+        ],
+        "source": "Phase 3A actual-player storefront staging; not a certified NPC spawn",
+        "spawnY": null,
+        "approvedRoute": null
+      }
+    },
+    {
+      "pilotId": "npc-pilot-downtown-electronics",
+      "areaLabel": "Downtown",
+      "areaAuthority": "storefront inspection context, not an approved neighborhood/territory polygon",
+      "castId": "civ_m2",
+      "scale": 1,
+      "businessId": "w467880487:0",
+      "storeStreet": "Southeast 1st Street",
+      "validatedPlayerStagingXZ": [
+        2627.951879430341,
+        -842.166932957813
+      ],
+      "runtimeEligible": false,
+      "approval": "PROPOSED ONLY; no physical, public-access, crossing or navigation authorization",
+      "requiredGates": [
+        "source foot/access/sidewalk/crossing review",
+        "full capsule sweep/support/headroom along segment and endpoint turnaround",
+        "loaded collision/floor coverage",
+        "actor-player clearance and spawn pocket",
+        "bounded streaming/performance comparison",
+        "explicit Phase4A plan approval",
+        "source-backed local sidewalk connector; reject remote PortMiami matches"
+      ],
+      "rejectedRemoteMatch": {
+        "reason": "Outside local pilot area; nearest qualifying sidewalk-only match is PortMiami, not a valid local spawn",
+        "distanceMetres": 1503.714,
+        "edge": {
+          "nodeIds": [
+            "11837820604",
+            "11837820586",
+            "11837820604"
+          ],
+          "edgeId": "port:w1274947382:1:11837820586",
+          "wayId": "w1274947382",
+          "segmentMetres": 3.7071283004986975,
+          "roundTripMetres": 7.414256600997395,
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "source": "geodata/portmiami/source.osm",
+          "tagSource": "geodata/portmiami/source.osm"
+        },
+        "node": {
+          "nodeId": "11837820604",
+          "xz": [
+            3950.4594169952193,
+            -1557.79990823587
+          ],
+          "layer": 0,
+          "y": null,
+          "support": "pending existing groundAt/body validation; do not assume road/sidewalk height"
+        }
+      },
+      "proposedInspectionAnchor": {
+        "xz": [
+          2627.951879430341,
+          -842.166932957813
+        ],
+        "source": "Phase 3A actual-player storefront staging; not a certified NPC spawn",
+        "spawnY": null,
+        "approvedRoute": null
+      }
+    },
+    {
+      "pilotId": "npc-pilot-downtown-robotics",
+      "areaLabel": "Downtown",
+      "areaAuthority": "storefront inspection context, not an approved neighborhood/territory polygon",
+      "castId": "civ_f2",
+      "scale": 1,
+      "businessId": "w300232869:0",
+      "storeStreet": "Southeast 1st Avenue",
+      "validatedPlayerStagingXZ": [
+        2797.1826054599087,
+        -703.9230944691305
+      ],
+      "runtimeEligible": false,
+      "approval": "PROPOSED ONLY; no physical, public-access, crossing or navigation authorization",
+      "requiredGates": [
+        "source foot/access/sidewalk/crossing review",
+        "full capsule sweep/support/headroom along segment and endpoint turnaround",
+        "loaded collision/floor coverage",
+        "actor-player clearance and spawn pocket",
+        "bounded streaming/performance comparison",
+        "explicit Phase4A plan approval",
+        "source-backed local sidewalk connector; reject remote PortMiami matches"
+      ],
+      "rejectedRemoteMatch": {
+        "reason": "Outside local pilot area; nearest qualifying sidewalk-only match is PortMiami, not a valid local spawn",
+        "distanceMetres": 1434.975,
+        "edge": {
+          "nodeIds": [
+            "11837820604",
+            "11837820586",
+            "11837820604"
+          ],
+          "edgeId": "port:w1274947382:1:11837820586",
+          "wayId": "w1274947382",
+          "segmentMetres": 3.7071283004986975,
+          "roundTripMetres": 7.414256600997395,
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "source": "geodata/portmiami/source.osm",
+          "tagSource": "geodata/portmiami/source.osm"
+        },
+        "node": {
+          "nodeId": "11837820604",
+          "xz": [
+            3950.4594169952193,
+            -1557.79990823587
+          ],
+          "layer": 0,
+          "y": null,
+          "support": "pending existing groundAt/body validation; do not assume road/sidewalk height"
+        }
+      },
+      "proposedInspectionAnchor": {
+        "xz": [
+          2797.1826054599087,
+          -703.9230944691305
+        ],
+        "source": "Phase 3A actual-player storefront staging; not a certified NPC spawn",
+        "spawnY": null,
+        "approvedRoute": null
+      }
+    }
+  ]
+}

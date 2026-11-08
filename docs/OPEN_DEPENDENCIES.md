@@ -1,8 +1,8 @@
-# Open Dependencies — Phase 1 Conditional Closeout
+# Open Dependencies — Conditional Foundation Closeouts
 
 Recorded November 8, 2026 against protected baseline `4dc3b90f75b0ffa60b7d71e9ef15e84fb598c8ec`. Authority: [ROADMAP.md](ROADMAP.md), [Phase 1A](PHASE_1A_REPORT.md), [Phase 1B](PHASE_1B_REPORT.md), [Phase 1C](PHASE_1C_REPORT.md), [Phase 1D](PHASE_1D_REPORT.md), and [development audit](DEVELOPMENT_AUDIT.md).
 
-**Every item below remains OPEN / HELD.** A lead phase is an administrative assignment, not approval, a person assignment or permission to implement. Consumer phases must satisfy their prerequisite before the dependent feature; a later-numbered lead does not permit an earlier consumer to proceed unsafely. Pull a prerequisite forward only under separately approved scope, otherwise hold that feature. Close an item only with linked evidence, explicit disposition/approval where required, preservation checks and a recorded commit. Keep its ID and history after closure.
+**All unresolved items below remain OPEN / HELD; C2-01 records only its explicit four-ID resolution.** A lead phase is an administrative assignment, not approval, a person assignment or permission to implement. Consumer phases must satisfy their prerequisite before the dependent feature; a later-numbered lead does not permit an earlier consumer to proceed unsafely. Pull a prerequisite forward only under separately approved scope, otherwise hold that feature. Close an item only with linked evidence, explicit disposition/approval where required, preservation checks and a recorded commit. Keep its ID and history after closure.
 
 ## Geography and architectural data
 
@@ -166,7 +166,7 @@ Owner accepts **ARCHITECTURE FOUNDATION COMPLETE — CONDITIONAL**. Protected ru
 
 ### C2-02 — Bright interior surfaces — OPEN / DIAGNOSIS ONLY
 
-**Lead: Phase 3; consumer: Phase 12.** Normal gameplay confirms bright/low-detail room surfaces; a calibrated exposure cause is not established. Phase 3A may investigate at the four approved shops with controlled day/night comparisons. Global lighting/material/postprocessing changes are not authorized. Preserve the observation and uncertainty even if a local cause is identified. Evidence: Phase 2C C2-02. Phase3B controlled investigation (PHASE_3B_REPORT.md) confirms a strong sun contribution despite opaque room-shell blockers; default shadow maps and room shadow eligibility are disabled. A floor-only no-directional shader was rejected because it ignores potential frontage/glazing light paths. No production lighting changed; correction remains HELD.
+**Lead: Phase 3; consumer: Phase 12. OPEN / CORRECTION HELD.** Phase 3B confirms sunlight reaches interior floors despite opaque room-shell blockers because default shadowing does not account for those obstructions: shadow maps are disabled and room floors/ceilings lack shadow eligibility. Eligibility flags alone did not correct it. Hemisphere light also contributes; a calibrated physical exposure model was not established. The tested blanket floor directional-light suppression was rejected: it removes valid frontage illumination, darkens other rooms and leaves inconsistent wall/furniture lighting. No production correction or global lighting change shipped. Preserve original floor colors, interiors and four signs at `fe46cba`. Evidence: [PHASE_3B_REPORT.md](PHASE_3B_REPORT.md), its 80 controlled views and shell-only ray limitations. A future separately approved local solution must preserve usable frontage light and pass day/night, neighboring-room, streaming and collision validation.
 
 ### C2-03 — PortMiami service identity signage — OPEN / HELD
 
@@ -179,3 +179,12 @@ Owner accepts **ARCHITECTURE FOUNDATION COMPLETE — CONDITIONAL**. Protected ru
 ### PERF-2B — Strict passive-pilot performance acceptance — OPEN / HELD
 
 **Lead: Phase 12; consumers: any architecture expansion.** Nine alternating runs did not establish a reproducible facade-specific cause. Strict 5% acceptance still fails one lap-2 on/off pair (+5.36%) and a longer warm pair (+89.47%). Do not waive the guard or repeat that benchmark without a new diagnostic hypothesis. Phase 3A may measure its own four-store implementation/resource cost; it cannot close global budgets, context/GPU/GC uncertainty or this hold. Evidence: PHASE_2B_PERFORMANCE_ACCEPTANCE.md.
+
+
+## Phase 3 conditional closeout and Phase 4 preparation
+
+Phase 3 is **INTERACTIVE INTERIOR FOUNDATION COMPLETE — CONDITIONAL**, protected runtime `fe46cba`. [PHASE_3_CLOSEOUT.md](PHASE_3_CLOSEOUT.md) associates Phase 3A player/camera/size evidence and Phase 3B streaming/regression evidence with that unchanged runtime. Preserve all **388 business records, 3,589 fitted lobbies, 580 no-fit holds**, original interiors, door controllers and four approved sign corrections. No citywide interior/navigation acceptance follows.
+
+C2-02 remains unresolved. **PERF-2B remains separately OPEN / HELD**, alongside PERF-01–03; closeout does not pass the 5% guard or approve release budgets. C2-03/04 and every outstanding access, navigation, territory, vertical and migration dependency retain their IDs and gates above.
+
+[PHASE_4A_PLAN.md](PHASE_4A_PLAN.md) is an approval-pending four-NPC plan, not live navigation. Its four source-backed storefront inspection anchors have no approved NPC spawn pocket or route. The sidewalk-only search selected distant PortMiami data and was rejected. NAV-01/02 and INT-01 require local access, full-body support/clearance and streaming validation before any slot becomes eligible. No route, faction ownership, Port permission or coordinate migration is approved. Citywide NPC/vehicle flags remain disabled; protected police/helicopter/Skydeck systems remain untouched.

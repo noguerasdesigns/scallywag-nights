@@ -2,7 +2,7 @@
 
 Recorded November 7, 2026 from the owner's externally established roadmap. Phase names, numbering and milestone grouping below are official. Status and acceptance criteria are audit recommendations based on repository commit `59c7f65`; they are not a claim that previously requested work shipped. See [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md) for evidence and test results.
 
-**Planning status updated November 8, 2026:** Phase 1A–1D are complete at protected runtime baseline `4dc3b90`. Phase 1 is **FOUNDATION COMPLETE — CONDITIONAL**, not fully complete or release-approved. See [PHASE_1_CLOSEOUT.md](PHASE_1_CLOSEOUT.md) and [OPEN_DEPENDENCIES.md](OPEN_DEPENDENCIES.md). Other phase statuses retain their audit meaning unless explicitly updated below. This closeout changes documentation only; Phase 2 implementation has not started.
+**Planning status updated November 8, 2026:** Phase 1A–1D are complete at protected runtime baseline `4dc3b90`. Phase 1 is **FOUNDATION COMPLETE — CONDITIONAL**, not fully complete or release-approved. See [PHASE_1_CLOSEOUT.md](PHASE_1_CLOSEOUT.md) and [OPEN_DEPENDENCIES.md](OPEN_DEPENDENCIES.md). Other phase statuses retain their audit meaning unless explicitly updated below. Phase 2 and Phase 3 now have separately approved conditional foundation closeouts; neither is citywide or performance acceptance. This closeout changes documentation only.
 
 ## Status definitions
 
@@ -32,9 +32,11 @@ Remaining: 580 mapped footprints cannot fit a safe new room; use categories are 
 
 Owner-approved conditional closeout: Phase 2A–2C establish the existing architecture foundation, four-ID passive pilot and representative validation. Protected runtime `ddf0e81`; inspection checkpoint `d2c17de`; Phase 2C evidence `ef5db3e`. This is not citywide architectural or performance acceptance. C2-01–04, all 580 no-fit holds, geographic/access/navigation/vertical/migration restrictions and the strict Phase 2B performance hold remain registered in OPEN_DEPENDENCIES.md. Phase 3A is authorized only for the four existing jewelry/boutique/electronics/robotics stores; no new interior system or expansion follows.
 
-### 3. Interactive Buildings and Interiors — PARTIAL
+### 3. Interactive Buildings and Interiors — INTERACTIVE INTERIOR FOUNDATION COMPLETE — CONDITIONAL
 
-Phase 3A initial four-store scope: existing jewelry/boutique/electronics/robotics sign layering corrected without new interiors;24 size/camera player cases pass and existing business layouts/doors/collision remain intact. See PHASE_3A_REPORT.md for stream/reload and resource evidence. Bright-surface diagnosis and strict/global performance acceptance remain held. No Phase 3B or citywide/Port interior expansion is authorized.
+Owner-approved conditional closeout: protected runtime **`fe46cba`** retains the four corrected original signs and functioning jewelry/boutique/electronics/robotics interiors. Phase 3A records 24 first/third-person, multi-size player entry/exit cases. Phase 3B diagnoses sunlight reaching floors despite opaque shell blockers under default shadowing, but establishes no safe production correction. Blanket directional-light suppression was rejected because it removes valid frontage illumination and darkens other rooms. See [PHASE_3_CLOSEOUT.md](PHASE_3_CLOSEOUT.md), [PHASE_3A_REPORT.md](PHASE_3A_REPORT.md) and [PHASE_3B_REPORT.md](PHASE_3B_REPORT.md).
+
+C2-02, all 580 no-fit holds, unverified interiors/navigation and the independent Phase 2B strict performance acceptance remain open. Interior lighting realism, citywide navigation and every interior are not complete. No Phase 3C or citywide interior rollout is authorized.
 
 Present: 388 existing walk-in businesses; 30 business categories/150 layout templates; 3,589 new fitted lobby specifications; automatic doors, furniture collision and continuous entry. Older interactive interiors and BobbyBeyond's room also exist.
 
@@ -45,6 +47,8 @@ Exit criteria: document intentional entry modes, verify door/window/camera/colli
 ## Milestone 2 — Bring the City to Life
 
 ### 4. NPCs and Population — PARTIAL
+
+Planning only: [PHASE_4A_PLAN.md](PHASE_4A_PLAN.md) proposes at most four controlled geographic NPCs (two Brickell, two Downtown), subject to spawn/route verification and separate approval. No NPC implementation or activation follows from Phase 3 closeout.
 
 Present: cast and creator libraries, imported rig handling, patrol/civilian code, Skydeck staff/guests, placement/duplicate/delete controls and animation safeguards.
 
