@@ -1,0 +1,6951 @@
+{
+  "baseline": "bc02199",
+  "runtimeBaseline": "4dc3b90",
+  "areaPolicy": "Port land membership; otherwise existing build_business_catalog.py merchandising hints, not approved administrative or territory boundaries",
+  "totalRows": 4769,
+  "families": {
+    "mapped": 4557,
+    "original-interactive": 35,
+    "original-skyline": 71,
+    "reused-infill": 105,
+    "protected-landmark": 1
+  },
+  "mappedByArea": {
+    "Brickell (provisional)": {
+      "count": 234,
+      "heightRange": [
+        6,
+        180
+      ],
+      "facades": {
+        "FAC_glass": 66,
+        "FAC_office": 52,
+        "FAC_stucco": 54,
+        "FAC_aqua": 62
+      },
+      "configurations": {
+        "fitted-lobby": 169,
+        "preserved-business": 25,
+        "base-only-no-fit": 40
+      }
+    },
+    "Downtown (provisional)": {
+      "count": 647,
+      "heightRange": [
+        6,
+        180
+      ],
+      "facades": {
+        "FAC_stucco": 181,
+        "FAC_aqua": 163,
+        "FAC_glass": 141,
+        "FAC_office": 162
+      },
+      "configurations": {
+        "fitted-lobby": 465,
+        "preserved-business": 83,
+        "base-only-no-fit": 99
+      }
+    },
+    "Little Havana (provisional)": {
+      "count": 2473,
+      "heightRange": [
+        6,
+        93.8
+      ],
+      "facades": {
+        "FAC_glass": 593,
+        "FAC_office": 640,
+        "FAC_stucco": 606,
+        "FAC_aqua": 634
+      },
+      "configurations": {
+        "base-only-no-fit": 313,
+        "fitted-lobby": 2031,
+        "preserved-business": 129
+      }
+    },
+    "Overtown (provisional)": {
+      "count": 1127,
+      "heightRange": [
+        6,
+        180
+      ],
+      "facades": {
+        "FAC_stucco": 254,
+        "FAC_glass": 297,
+        "FAC_office": 273,
+        "FAC_aqua": 303
+      },
+      "configurations": {
+        "preserved-business": 151,
+        "fitted-lobby": 866,
+        "base-only-no-fit": 110
+      }
+    },
+    "PortMiami (land polygon)": {
+      "count": 76,
+      "heightRange": [
+        6,
+        34.4
+      ],
+      "facades": {
+        "FAC_stucco": 17,
+        "FAC_aqua": 22,
+        "FAC_glass": 20,
+        "FAC_office": 17
+      },
+      "configurations": {
+        "fitted-lobby": 58,
+        "base-only-no-fit": 18
+      }
+    }
+  },
+  "allPlacementFamiliesByArea": {
+    "Brickell (provisional)": {
+      "mapped": 234,
+      "original-interactive": 21,
+      "original-skyline": 27,
+      "reused-infill": 63
+    },
+    "Downtown (provisional)": {
+      "mapped": 647,
+      "original-interactive": 8,
+      "original-skyline": 38,
+      "reused-infill": 35,
+      "protected-landmark": 1
+    },
+    "Little Havana (provisional)": {
+      "mapped": 2473,
+      "original-interactive": 6,
+      "original-skyline": 6,
+      "reused-infill": 7
+    },
+    "Overtown (provisional)": {
+      "mapped": 1127
+    },
+    "PortMiami (land polygon)": {
+      "mapped": 76
+    }
+  },
+  "baseCategories": {
+    "commercial": 43,
+    "apartment": 4255,
+    "residential": 111,
+    "office": 71,
+    "hotel": 18,
+    "industrial": 59
+  },
+  "noFitClasses": {
+    "thin-or-shallow-envelope": 99,
+    "short-frontage": 86,
+    "irregular-containment-or-sampling": 112,
+    "road-distance-over-32m": 283
+  },
+  "noFitByArea": {
+    "Overtown (provisional)": 110,
+    "Downtown (provisional)": 99,
+    "Brickell (provisional)": 40,
+    "PortMiami (land polygon)": 18,
+    "Little Havana (provisional)": 313
+  },
+  "noFitSamples": {
+    "thin-or-shallow-envelope": [
+      {
+        "id": "w352674178:0",
+        "area": "Overtown (provisional)",
+        "classCode": "thin-or-shallow-envelope",
+        "footprintArea": 60.358,
+        "minEnvelope": 4.113,
+        "maxEdge": 15.023,
+        "nearestEligibleEdgeRoadMetres": 19.772,
+        "streetEligibleEdges": 2,
+        "cell": "10_-10.json",
+        "baseCategory": "office",
+        "height": 6,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      },
+      {
+        "id": "w435375442:0",
+        "area": "Downtown (provisional)",
+        "classCode": "thin-or-shallow-envelope",
+        "footprintArea": 33.397,
+        "minEnvelope": 4.226,
+        "maxEdge": 8.118,
+        "nearestEligibleEdgeRoadMetres": 7.025,
+        "streetEligibleEdges": 2,
+        "cell": "10_-4.json",
+        "baseCategory": "apartment",
+        "height": 9.3,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      },
+      {
+        "id": "w637612786:0",
+        "area": "Brickell (provisional)",
+        "classCode": "thin-or-shallow-envelope",
+        "footprintArea": 65.013,
+        "minEnvelope": 3.979,
+        "maxEdge": 16.403,
+        "nearestEligibleEdgeRoadMetres": 1.55,
+        "streetEligibleEdges": 2,
+        "cell": "10_1.json",
+        "baseCategory": "apartment",
+        "height": 6,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      }
+    ],
+    "short-frontage": [
+      {
+        "id": "w435880735:0",
+        "area": "Downtown (provisional)",
+        "classCode": "short-frontage",
+        "footprintArea": 34.64,
+        "minEnvelope": 5.775,
+        "maxEdge": 0,
+        "nearestEligibleEdgeRoadMetres": 0,
+        "streetEligibleEdges": 0,
+        "cell": "10_-2.json",
+        "baseCategory": "apartment",
+        "height": 9.0,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      },
+      {
+        "id": "w435844851:1",
+        "area": "Downtown (provisional)",
+        "classCode": "short-frontage",
+        "footprintArea": 42.802,
+        "minEnvelope": 6.157,
+        "maxEdge": 0,
+        "nearestEligibleEdgeRoadMetres": 0,
+        "streetEligibleEdges": 0,
+        "cell": "10_-3.json",
+        "baseCategory": "residential",
+        "height": 45.3,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      },
+      {
+        "id": "w643474954:0",
+        "area": "Brickell (provisional)",
+        "classCode": "short-frontage",
+        "footprintArea": 17.048,
+        "minEnvelope": 5.196,
+        "maxEdge": 0,
+        "nearestEligibleEdgeRoadMetres": 0,
+        "streetEligibleEdges": 0,
+        "cell": "10_3.json",
+        "baseCategory": "apartment",
+        "height": 6,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      }
+    ],
+    "irregular-containment-or-sampling": [
+      {
+        "id": "w648161691:0",
+        "area": "Overtown (provisional)",
+        "classCode": "irregular-containment-or-sampling",
+        "footprintArea": 60.028,
+        "minEnvelope": 5.939,
+        "maxEdge": 14.108,
+        "nearestEligibleEdgeRoadMetres": 16.911,
+        "streetEligibleEdges": 1,
+        "cell": "10_-6.json",
+        "baseCategory": "apartment",
+        "height": 6,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      },
+      {
+        "id": "w637613166:0",
+        "area": "Brickell (provisional)",
+        "classCode": "irregular-containment-or-sampling",
+        "footprintArea": 50.289,
+        "minEnvelope": 5.488,
+        "maxEdge": 9.164,
+        "nearestEligibleEdgeRoadMetres": 2.385,
+        "streetEligibleEdges": 2,
+        "cell": "10_1.json",
+        "baseCategory": "apartment",
+        "height": 6,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      },
+      {
+        "id": "w435388039:0",
+        "area": "Brickell (provisional)",
+        "classCode": "irregular-containment-or-sampling",
+        "footprintArea": 126.774,
+        "minEnvelope": 5.593,
+        "maxEdge": 22.675,
+        "nearestEligibleEdgeRoadMetres": 15.131,
+        "streetEligibleEdges": 2,
+        "cell": "10_2.json",
+        "baseCategory": "apartment",
+        "height": 9.7,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      }
+    ],
+    "road-distance-over-32m": [
+      {
+        "id": "w483446242:0",
+        "area": "Downtown (provisional)",
+        "classCode": "road-distance-over-32m",
+        "footprintArea": 294.843,
+        "minEnvelope": 10.177,
+        "maxEdge": 28.233,
+        "nearestEligibleEdgeRoadMetres": 39.32,
+        "streetEligibleEdges": 0,
+        "cell": "11_-5.json",
+        "baseCategory": "residential",
+        "height": 30.9,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      },
+      {
+        "id": "w648134828:0",
+        "area": "Downtown (provisional)",
+        "classCode": "road-distance-over-32m",
+        "footprintArea": 290.116,
+        "minEnvelope": 10.008,
+        "maxEdge": 28.416,
+        "nearestEligibleEdgeRoadMetres": 38.905,
+        "streetEligibleEdges": 0,
+        "cell": "11_-6.json",
+        "baseCategory": "apartment",
+        "height": 13.2,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      },
+      {
+        "id": "w300463192:0",
+        "area": "Brickell (provisional)",
+        "classCode": "road-distance-over-32m",
+        "footprintArea": 94.898,
+        "minEnvelope": 10.736,
+        "maxEdge": 6.692,
+        "nearestEligibleEdgeRoadMetres": 63.757,
+        "streetEligibleEdges": 0,
+        "cell": "12_0.json",
+        "baseCategory": "commercial",
+        "height": 6,
+        "sourceReason": "No contained street-facing room fits; architectural base retained, no fabricated entrance."
+      }
+    ]
+  },
+  "categorySources": {
+    "osm": 903,
+    "inferred-existing-style": 3595,
+    "inferred-port-warehouse-style": 59
+  },
+  "businessCategories": {
+    "convenience": 28,
+    "tattoo": 18,
+    "restaurant": 30,
+    "boutique": 9,
+    "barber": 35,
+    "electronics": 20,
+    "nightclub": 12,
+    "gym": 6,
+    "boxing": 21,
+    "robotics": 18,
+    "cafeteria": 13,
+    "bar": 16,
+    "fastfood": 13,
+    "cigar": 12,
+    "garage": 13,
+    "pawn": 15,
+    "vr": 13,
+    "motorcycle": 7,
+    "salon": 7,
+    "clinic": 12,
+    "laundry": 9,
+    "jewelry": 8,
+    "bakery": 5,
+    "florist": 5,
+    "bank": 12,
+    "sneaker": 8,
+    "pharmacy": 5,
+    "gun": 5,
+    "liquor": 5,
+    "cyberclinic": 8
+  },
+  "catalogLayouts": 150,
+  "lobbySeedsByCategory": {
+    "commercial": {
+      "count": 24,
+      "variants": {
+        "2": 6,
+        "1": 10,
+        "0": 8
+      }
+    },
+    "apartment": {
+      "count": 3388,
+      "variants": {
+        "2": 1145,
+        "1": 1085,
+        "0": 1158
+      }
+    },
+    "residential": {
+      "count": 73,
+      "variants": {
+        "1": 32,
+        "2": 21,
+        "0": 20
+      }
+    },
+    "office": {
+      "count": 43,
+      "variants": {
+        "0": 16,
+        "1": 15,
+        "2": 12
+      }
+    },
+    "hotel": {
+      "count": 17,
+      "variants": {
+        "0": 7,
+        "2": 6,
+        "1": 4
+      }
+    },
+    "industrial": {
+      "count": 44,
+      "variants": {
+        "2": 16,
+        "1": 14,
+        "0": 14
+      }
+    }
+  },
+  "portLotCount": 92,
+  "portDensitySkipLots": 66,
+  "tower": {
+    "source": "scallywag-towers",
+    "lot": "w995059087",
+    "x": 3125.897186856834,
+    "z": -545.0591490580954,
+    "yaw": 0,
+    "scale": 1,
+    "secret": true,
+    "referenceName": "Aston Martin Residences",
+    "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+    "referenceURL": "https://www.astonmartinresidences.com/location",
+    "osmId": "w995059087",
+    "siteOffsetMetres": [
+      0,
+      4
+    ],
+    "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry."
+  },
+  "portLots": [
+    {
+      "id": "w123899155",
+      "center": [
+        4038.353135597073,
+        -1496.9630323067204
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4117.177,
+              -1517.171
+            ],
+            [
+              4114.41,
+              -1511.387
+            ],
+            [
+              4117.199,
+              -1510.069
+            ],
+            [
+              4114.944,
+              -1505.305
+            ],
+            [
+              4110.082,
+              -1495.122
+            ],
+            [
+              4112.379,
+              -1494.037
+            ],
+            [
+              4114.545,
+              -1498.591
+            ],
+            [
+              4122.871,
+              -1494.661
+            ],
+            [
+              4113.378,
+              -1474.75
+            ],
+            [
+              4105.052,
+              -1478.68
+            ],
+            [
+              4109.653,
+              -1488.309
+            ],
+            [
+              4107.346,
+              -1489.394
+            ],
+            [
+              4099.036,
+              -1471.965
+            ],
+            [
+              4077.655,
+              -1427.113
+            ],
+            [
+              4074.866,
+              -1428.419
+            ],
+            [
+              4072.199,
+              -1422.835
+            ],
+            [
+              4065.308,
+              -1426.079
+            ],
+            [
+              4011.075,
+              -1451.631
+            ],
+            [
+              3965.3,
+              -1473.231
+            ],
+            [
+              3956.973,
+              -1477.162
+            ],
+            [
+              3959.65,
+              -1482.768
+            ],
+            [
+              3957.071,
+              -1483.986
+            ],
+            [
+              3984.167,
+              -1540.827
+            ],
+            [
+              3996.757,
+              -1567.242
+            ],
+            [
+              3999.335,
+              -1566.024
+            ],
+            [
+              4001.951,
+              -1571.508
+            ],
+            [
+              4052.491,
+              -1547.639
+            ],
+            [
+              4058.059,
+              -1545.07
+            ],
+            [
+              4117.177,
+              -1517.171
+            ]
+          ]
+        ]
+      },
+      "width": 145.38597466255558,
+      "depth": 104.55586933462457,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w123899159",
+      "center": [
+        3950.066185865911,
+        -1600.9766096783399
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3890.583,
+              -1540.367
+            ],
+            [
+              3891.666,
+              -1543.17
+            ],
+            [
+              3893.12,
+              -1544.145
+            ],
+            [
+              3893.641,
+              -1546.295
+            ],
+            [
+              3894.684,
+              -1547.647
+            ],
+            [
+              3895.235,
+              -1549.663
+            ],
+            [
+              3896.779,
+              -1550.705
+            ],
+            [
+              3897.731,
+              -1552.489
+            ],
+            [
+              3897.631,
+              -1553.851
+            ],
+            [
+              3898.182,
+              -1555.391
+            ],
+            [
+              3899.626,
+              -1557.253
+            ],
+            [
+              3899.355,
+              -1558.427
+            ],
+            [
+              3900.036,
+              -1560.222
+            ],
+            [
+              3901.149,
+              -1560.577
+            ],
+            [
+              3901.5,
+              -1561.297
+            ],
+            [
+              3901.419,
+              -1562.915
+            ],
+            [
+              3902.031,
+              -1565.042
+            ],
+            [
+              3903.084,
+              -1566.039
+            ],
+            [
+              3903.965,
+              -1568.776
+            ],
+            [
+              3904.697,
+              -1569.995
+            ],
+            [
+              3904.246,
+              -1570.515
+            ],
+            [
+              3904.295,
+              -1571.967
+            ],
+            [
+              3904.757,
+              -1572.809
+            ],
+            [
+              3906.02,
+              -1574.283
+            ],
+            [
+              3906.371,
+              -1575.025
+            ],
+            [
+              3906.18,
+              -1575.557
+            ],
+            [
+              3906.33,
+              -1577.063
+            ],
+            [
+              3907.012,
+              -1577.64
+            ],
+            [
+              3907.604,
+              -1578.039
+            ],
+            [
+              3907.934,
+              -1579.39
+            ],
+            [
+              3907.463,
+              -1580.564
+            ],
+            [
+              3907.893,
+              -1582.027
+            ],
+            [
+              3909.087,
+              -1583.157
+            ],
+            [
+              3909.768,
+              -1584.487
+            ],
+            [
+              3909.658,
+              -1584.908
+            ],
+            [
+              3909.768,
+              -1586.171
+            ],
+            [
+              3910.4,
+              -1586.913
+            ],
+            [
+              3910.179,
+              -1587.633
+            ],
+            [
+              3911.372,
+              -1590.248
+            ],
+            [
+              3912.485,
+              -1590.935
+            ],
+            [
+              3912.855,
+              -1592.697
+            ],
+            [
+              3912.434,
+              -1593.506
+            ],
+            [
+              3913.426,
+              -1595.489
+            ],
+            [
+              3914.529,
+              -1595.799
+            ],
+            [
+              3914.629,
+              -1596.929
+            ],
+            [
+              3914.378,
+              -1597.871
+            ],
+            [
+              3915.682,
+              -1599.544
+            ],
+            [
+              3915.2,
+              -1600.84
+            ],
+            [
+              3915.871,
+              -1602.602
+            ],
+            [
+              3917.336,
+              -1603.865
+            ],
+            [
+              3916.633,
+              -1604.718
+            ],
+            [
+              3917.114,
+              -1607.1
+            ],
+            [
+              3918.558,
+              -1609.272
+            ],
+            [
+              3918.647,
+              -1610.989
+            ],
+            [
+              3920.252,
+              -1612.175
+            ],
+            [
+              3920.672,
+              -1614.801
+            ],
+            [
+              3921.785,
+              -1616.718
+            ],
+            [
+              3921.845,
+              -1619.077
+            ],
+            [
+              3922.586,
+              -1620.895
+            ],
+            [
+              3924.311,
+              -1622.479
+            ],
+            [
+              3924.872,
+              -1623.654
+            ],
+            [
+              3924.25,
+              -1625.216
+            ],
+            [
+              3924.38,
+              -1627.077
+            ],
+            [
+              3923.226,
+              -1628.738
+            ],
+            [
+              3922.683,
+              -1633.247
+            ],
+            [
+              3923.415,
+              -1634.765
+            ],
+            [
+              3924.407,
+              -1635.851
+            ],
+            [
+              3924.568,
+              -1637.169
+            ],
+            [
+              3926.312,
+              -1638.3
+            ],
+            [
+              3926.764,
+              -1639.186
+            ],
+            [
+              3927.174,
+              -1641.59
+            ],
+            [
+              3928.718,
+              -1643.773
+            ],
+            [
+              3930.844,
+              -1645.38
+            ],
+            [
+              3932.258,
+              -1646.954
+            ],
+            [
+              3933.501,
+              -1650.577
+            ],
+            [
+              3934.684,
+              -1651.475
+            ],
+            [
+              3935.385,
+              -1653.613
+            ],
+            [
+              3936.147,
+              -1654.621
+            ],
+            [
+              3936.006,
+              -1656.051
+            ],
+            [
+              3937.39,
+              -1658.012
+            ],
+            [
+              3937.52,
+              -1660.615
+            ],
+            [
+              3938.291,
+              -1662.632
+            ],
+            [
+              3939.555,
+              -1663.784
+            ],
+            [
+              3939.825,
+              -1665.413
+            ],
+            [
+              3940.647,
+              -1666.588
+            ],
+            [
+              3939.935,
+              -1667.219
+            ],
+            [
+              3940.054,
+              -1670.487
+            ],
+            [
+              3941.227,
+              -1673.213
+            ],
+            [
+              3943.032,
+              -1676.127
+            ],
+            [
+              3944.777,
+              -1677.268
+            ],
+            [
+              3947.345,
+              -1676.682
+            ],
+            [
+              3948.258,
+              -1674.433
+            ],
+            [
+              3952.628,
+              -1685.325
+            ],
+            [
+              3989.012,
+              -1671.355
+            ],
+            [
+              3987.899,
+              -1669.537
+            ],
+            [
+              3991.942,
+              -1666.127
+            ],
+            [
+              3995.403,
+              -1666.593
+            ],
+            [
+              3999.426,
+              -1664.257
+            ],
+            [
+              3999.867,
+              -1662.251
+            ],
+            [
+              4001.332,
+              -1661.078
+            ],
+            [
+              4003.419,
+              -1660.48
+            ],
+            [
+              4004.803,
+              -1659.096
+            ],
+            [
+              4005.836,
+              -1659.849
+            ],
+            [
+              4008.575,
+              -1659.263
+            ],
+            [
+              4009.087,
+              -1657.978
+            ],
+            [
+              4011.925,
+              -1657.159
+            ],
+            [
+              4013.521,
+              -1655.498
+            ],
+            [
+              4013.541,
+              -1653.559
+            ],
+            [
+              4012.8,
+              -1651.698
+            ],
+            [
+              4013.172,
+              -1649.139
+            ],
+            [
+              4014.085,
+              -1646.48
+            ],
+            [
+              4013.424,
+              -1644.054
+            ],
+            [
+              4010.676,
+              -1641.516
+            ],
+            [
+              4008.862,
+              -1639.333
+            ],
+            [
+              4008.311,
+              -1634.658
+            ],
+            [
+              4005.493,
+              -1633.072
+            ],
+            [
+              4003.327,
+              -1631.211
+            ],
+            [
+              4000.91,
+              -1631.819
+            ],
+            [
+              3999.686,
+              -1633.536
+            ],
+            [
+              3997.358,
+              -1633.945
+            ],
+            [
+              3996.025,
+              -1632.793
+            ],
+            [
+              3995.945,
+              -1630.898
+            ],
+            [
+              3997.079,
+              -1628.993
+            ],
+            [
+              3998.855,
+              -1628.717
+            ],
+            [
+              4000.431,
+              -1624.718
+            ],
+            [
+              3998.927,
+              -1621.438
+            ],
+            [
+              3996.711,
+              -1620.429
+            ],
+            [
+              3995.108,
+              -1613.704
+            ],
+            [
+              3992.58,
+              -1613.072
+            ],
+            [
+              3990.796,
+              -1608.241
+            ],
+            [
+              3991.649,
+              -1606.491
+            ],
+            [
+              3989.945,
+              -1603.688
+            ],
+            [
+              3988.671,
+              -1603.477
+            ],
+            [
+              3987.669,
+              -1602.07
+            ],
+            [
+              3988.081,
+              -1600.341
+            ],
+            [
+              3987.69,
+              -1598.137
+            ],
+            [
+              3988.804,
+              -1595.966
+            ],
+            [
+              3987.651,
+              -1593.185
+            ],
+            [
+              3988.194,
+              -1589.961
+            ],
+            [
+              3985.787,
+              -1587.368
+            ],
+            [
+              3983.23,
+              -1586.824
+            ],
+            [
+              3981.054,
+              -1584.087
+            ],
+            [
+              3978.246,
+              -1582.114
+            ],
+            [
+              3977.807,
+              -1576.83
+            ],
+            [
+              3975.269,
+              -1575.699
+            ],
+            [
+              3971.939,
+              -1576.684
+            ],
+            [
+              3969.962,
+              -1578.655
+            ],
+            [
+              3967.655,
+              -1579.264
+            ],
+            [
+              3965.529,
+              -1577.48
+            ],
+            [
+              3963.704,
+              -1576.837
+            ],
+            [
+              3963.624,
+              -1573.857
+            ],
+            [
+              3967.155,
+              -1572.805
+            ],
+            [
+              3969.111,
+              -1572.839
+            ],
+            [
+              3972.823,
+              -1571.477
+            ],
+            [
+              3973.275,
+              -1569.838
+            ],
+            [
+              3972.874,
+              -1568.143
+            ],
+            [
+              3971.611,
+              -1567.223
+            ],
+            [
+              3970.538,
+              -1565.505
+            ],
+            [
+              3968.773,
+              -1563.721
+            ],
+            [
+              3968.413,
+              -1561.893
+            ],
+            [
+              3968.734,
+              -1560.143
+            ],
+            [
+              3967.692,
+              -1558.016
+            ],
+            [
+              3965.966,
+              -1557.605
+            ],
+            [
+              3965.877,
+              -1554.913
+            ],
+            [
+              3963.701,
+              -1552.608
+            ],
+            [
+              3962.87,
+              -1548.099
+            ],
+            [
+              3960.904,
+              -1547.555
+            ],
+            [
+              3958.507,
+              -1546.558
+            ],
+            [
+              3955.588,
+              -1546.856
+            ],
+            [
+              3953.682,
+              -1549.747
+            ],
+            [
+              3950.07,
+              -1550.71
+            ],
+            [
+              3948.617,
+              -1548.527
+            ],
+            [
+              3946.591,
+              -1547.13
+            ],
+            [
+              3946.541,
+              -1545.258
+            ],
+            [
+              3945.569,
+              -1543.275
+            ],
+            [
+              3946.974,
+              -1541.912
+            ],
+            [
+              3947.245,
+              -1539.054
+            ],
+            [
+              3945.912,
+              -1536.738
+            ],
+            [
+              3944.718,
+              -1536.461
+            ],
+            [
+              3944.588,
+              -1534.954
+            ],
+            [
+              3943.536,
+              -1533.481
+            ],
+            [
+              3943.406,
+              -1531.221
+            ],
+            [
+              3941.702,
+              -1528.251
+            ],
+            [
+              3939.395,
+              -1528.217
+            ],
+            [
+              3937.83,
+              -1527.552
+            ],
+            [
+              3936.265,
+              -1527.496
+            ],
+            [
+              3934.059,
+              -1526.41
+            ],
+            [
+              3932.625,
+              -1523.928
+            ],
+            [
+              3931.221,
+              -1523.207
+            ],
+            [
+              3940.17,
+              -1518.391
+            ],
+            [
+              3932.782,
+              -1504.64
+            ],
+            [
+              3900.208,
+              -1520.395
+            ],
+            [
+              3905.281,
+              -1530.988
+            ],
+            [
+              3904.388,
+              -1531.386
+            ],
+            [
+              3902.591,
+              -1534.787
+            ],
+            [
+              3900.053,
+              -1535.44
+            ],
+            [
+              3895.871,
+              -1534.951
+            ],
+            [
+              3893.262,
+              -1537.266
+            ],
+            [
+              3891.356,
+              -1538.295
+            ],
+            [
+              3890.583,
+              -1540.367
+            ]
+          ]
+        ]
+      },
+      "width": 174.8571448616214,
+      "depth": 77.75545549778181,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w263238668",
+      "center": [
+        4171.8876679137575,
+        -1445.1321162804272
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4191.049,
+              -1460.273
+            ],
+            [
+              4191.14,
+              -1455.587
+            ],
+            [
+              4191.478,
+              -1435.28
+            ],
+            [
+              4191.59,
+              -1430.882
+            ],
+            [
+              4152.682,
+              -1429.917
+            ],
+            [
+              4152.57,
+              -1434.459
+            ],
+            [
+              4152.75,
+              -1436.01
+            ],
+            [
+              4152.293,
+              -1454.533
+            ],
+            [
+              4152.191,
+              -1459.452
+            ],
+            [
+              4191.049,
+              -1460.273
+            ]
+          ]
+        ]
+      },
+      "width": 39.01569626680551,
+      "depth": 29.538781612048226,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w263238669",
+      "center": [
+        4174.911654405805,
+        -1466.1275858836082
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4191.14,
+              -1455.587
+            ],
+            [
+              4205.855,
+              -1455.901
+            ],
+            [
+              4205.56,
+              -1469.184
+            ],
+            [
+              4205.438,
+              -1475.034
+            ],
+            [
+              4143.56,
+              -1473.707
+            ],
+            [
+              4143.642,
+              -1469.608
+            ],
+            [
+              4141.756,
+              -1469.563
+            ],
+            [
+              4141.878,
+              -1463.847
+            ],
+            [
+              4143.935,
+              -1463.892
+            ],
+            [
+              4144.067,
+              -1457.81
+            ],
+            [
+              4144.138,
+              -1454.364
+            ],
+            [
+              4152.293,
+              -1454.533
+            ],
+            [
+              4152.191,
+              -1459.452
+            ],
+            [
+              4191.049,
+              -1460.273
+            ],
+            [
+              4191.14,
+              -1455.587
+            ]
+          ]
+        ]
+      },
+      "width": 63.791927187281466,
+      "depth": 19.356832242993853,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w263238670",
+      "center": [
+        4141.51090791572,
+        -1446.130614643087
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4144.067,
+              -1457.81
+            ],
+            [
+              4131.148,
+              -1457.495
+            ],
+            [
+              4131.556,
+              -1435.494
+            ],
+            [
+              4152.75,
+              -1436.01
+            ],
+            [
+              4152.293,
+              -1454.533
+            ],
+            [
+              4144.138,
+              -1454.364
+            ],
+            [
+              4144.067,
+              -1457.81
+            ]
+          ]
+        ]
+      },
+      "width": 21.20028046984326,
+      "depth": 22.004880013904263,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w263238671",
+      "center": [
+        4177.00886843891,
+        -1424.3651403348972
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4152.57,
+              -1434.459
+            ],
+            [
+              4144.205,
+              -1434.246
+            ],
+            [
+              4144.306,
+              -1429.914
+            ],
+            [
+              4142.912,
+              -1429.88
+            ],
+            [
+              4143.085,
+              -1423.222
+            ],
+            [
+              4145.683,
+              -1423.279
+            ],
+            [
+              4145.876,
+              -1415.28
+            ],
+            [
+              4208.475,
+              -1416.829
+            ],
+            [
+              4207.998,
+              -1435.684
+            ],
+            [
+              4191.478,
+              -1435.28
+            ],
+            [
+              4191.59,
+              -1430.882
+            ],
+            [
+              4152.682,
+              -1429.917
+            ],
+            [
+              4152.57,
+              -1434.459
+            ]
+          ]
+        ]
+      },
+      "width": 65.22009131060491,
+      "depth": 19.00753996191937,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564799",
+      "center": [
+        4272.658450904773,
+        -1470.076978605612
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4221.698,
+              -1503.212
+            ],
+            [
+              4219.553,
+              -1498.702
+            ],
+            [
+              4217.007,
+              -1493.35
+            ],
+            [
+              4214.581,
+              -1488.253
+            ],
+            [
+              4227.863,
+              -1481.987
+            ],
+            [
+              4323.619,
+              -1436.94
+            ],
+            [
+              4325.954,
+              -1441.859
+            ],
+            [
+              4328.43,
+              -1447.056
+            ],
+            [
+              4330.745,
+              -1451.909
+            ],
+            [
+              4281.358,
+              -1475.147
+            ],
+            [
+              4272.018,
+              -1479.542
+            ],
+            [
+              4234.79,
+              -1497.056
+            ],
+            [
+              4221.698,
+              -1503.212
+            ]
+          ]
+        ]
+      },
+      "width": 120.58437082671185,
+      "depth": 16.58422553048491,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564802",
+      "center": [
+        4347.728144212411,
+        -1450.0424765269797
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4347.583,
+              -1461.885
+            ],
+            [
+              4343.243,
+              -1452.379
+            ],
+            [
+              4338.663,
+              -1442.362
+            ],
+            [
+              4347.872,
+              -1438.2
+            ],
+            [
+              4352.432,
+              -1448.183
+            ],
+            [
+              4356.793,
+              -1457.723
+            ],
+            [
+              4347.583,
+              -1461.885
+            ]
+          ]
+        ]
+      },
+      "width": 21.506106788164022,
+      "depth": 10.106660764867316,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564806",
+      "center": [
+        4412.303903964019,
+        -1489.04463661919
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4366.022,
+              -1514.126
+            ],
+            [
+              4460.714,
+              -1469.179
+            ],
+            [
+              4458.278,
+              -1464.116
+            ],
+            [
+              4453.142,
+              -1466.585
+            ],
+            [
+              4449.932,
+              -1467.968
+            ],
+            [
+              4387.914,
+              -1497.582
+            ],
+            [
+              4383.289,
+              -1499.763
+            ],
+            [
+              4376.257,
+              -1503.129
+            ],
+            [
+              4370.037,
+              -1505.974
+            ],
+            [
+              4363.586,
+              -1509.052
+            ],
+            [
+              4366.022,
+              -1514.126
+            ]
+          ]
+        ]
+      },
+      "width": 104.84286127522724,
+      "depth": 5.717440846668864,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564807",
+      "center": [
+        4384.223281134508,
+        -1495.7808892102653
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4380.533,
+              -1493.979
+            ],
+            [
+              4385.157,
+              -1491.799
+            ],
+            [
+              4387.914,
+              -1497.582
+            ],
+            [
+              4383.289,
+              -1499.763
+            ],
+            [
+              4380.533,
+              -1493.979
+            ]
+          ]
+        ]
+      },
+      "width": 6.427581649561112,
+      "depth": 5.113410225887714,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564808",
+      "center": [
+        4450.37101077121,
+        -1464.6049852064575
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4449.932,
+              -1467.968
+            ],
+            [
+              4447.596,
+              -1462.628
+            ],
+            [
+              4450.817,
+              -1461.244
+            ],
+            [
+              4453.142,
+              -1466.585
+            ],
+            [
+              4449.932,
+              -1467.968
+            ]
+          ]
+        ]
+      },
+      "width": 5.841741573426441,
+      "depth": 3.505712536604922,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564817",
+      "center": [
+        4586.329664567951,
+        -1395.518093940123
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4581.273,
+              -1403.104
+            ],
+            [
+              4577.424,
+              -1394.395
+            ],
+            [
+              4585.871,
+              -1390.709
+            ],
+            [
+              4585.169,
+              -1389.125
+            ],
+            [
+              4589.543,
+              -1387.199
+            ],
+            [
+              4592.4,
+              -1393.658
+            ],
+            [
+              4594.196,
+              -1392.872
+            ],
+            [
+              4595.899,
+              -1396.706
+            ],
+            [
+              4581.273,
+              -1403.104
+            ]
+          ]
+        ]
+      },
+      "width": 15.977080298559097,
+      "depth": 11.26225472973061,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564820",
+      "center": [
+        4645.526107344237,
+        -1322.9142268973392
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4671.37,
+              -1306.82
+            ],
+            [
+              4673.255,
+              -1310.698
+            ],
+            [
+              4675.029,
+              -1314.354
+            ],
+            [
+              4623.413,
+              -1339.141
+            ],
+            [
+              4619.364,
+              -1330.82
+            ],
+            [
+              4628.985,
+              -1326.203
+            ],
+            [
+              4627.441,
+              -1323.034
+            ],
+            [
+              4641.586,
+              -1316.237
+            ],
+            [
+              4643.511,
+              -1320.204
+            ],
+            [
+              4654.637,
+              -1314.868
+            ],
+            [
+              4671.37,
+              -1306.82
+            ]
+          ]
+        ]
+      },
+      "width": 57.306982382657644,
+      "depth": 12.779775742209072,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564821",
+      "center": [
+        4639.951889466725,
+        -1312.182796442295
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4654.637,
+              -1314.868
+            ],
+            [
+              4652.622,
+              -1310.857
+            ],
+            [
+              4667.54,
+              -1303.273
+            ],
+            [
+              4663.461,
+              -1294.099
+            ],
+            [
+              4625.489,
+              -1312.077
+            ],
+            [
+              4613.149,
+              -1317.922
+            ],
+            [
+              4619.364,
+              -1330.82
+            ],
+            [
+              4628.985,
+              -1326.203
+            ],
+            [
+              4627.441,
+              -1323.034
+            ],
+            [
+              4641.586,
+              -1316.237
+            ],
+            [
+              4643.511,
+              -1320.204
+            ],
+            [
+              4654.637,
+              -1314.868
+            ]
+          ]
+        ]
+      },
+      "width": 55.667159686649285,
+      "depth": 15.057242125866855,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564822",
+      "center": [
+        4766.430111837247,
+        -1278.0943233025203
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4738.177,
+              -1325.533
+            ],
+            [
+              4729.457,
+              -1307.461
+            ],
+            [
+              4719.985,
+              -1287.815
+            ],
+            [
+              4711.546,
+              -1270.319
+            ],
+            [
+              4794.684,
+              -1230.655
+            ],
+            [
+              4821.315,
+              -1285.869
+            ],
+            [
+              4738.177,
+              -1325.533
+            ]
+          ]
+        ]
+      },
+      "width": 92.37590602308768,
+      "depth": 61.30030870569512,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564823",
+      "center": [
+        4721.380102490478,
+        -1299.3064584652493
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4722.736,
+              -1310.704
+            ],
+            [
+              4729.457,
+              -1307.461
+            ],
+            [
+              4719.985,
+              -1287.815
+            ],
+            [
+              4713.334,
+              -1291.292
+            ],
+            [
+              4722.736,
+              -1310.704
+            ]
+          ]
+        ]
+      },
+      "width": 7.501144410998164,
+      "depth": 21.810182344580628,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564824",
+      "center": [
+        4808.682054441455,
+        -1226.353974351682
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4805.928,
+              -1231.014
+            ],
+            [
+              4803.382,
+              -1226.017
+            ],
+            [
+              4811.95,
+              -1221.699
+            ],
+            [
+              4813.774,
+              -1225.289
+            ],
+            [
+              4812.088,
+              -1226.13
+            ],
+            [
+              4812.81,
+              -1227.549
+            ],
+            [
+              4805.928,
+              -1231.014
+            ]
+          ]
+        ]
+      },
+      "width": 9.607744042718233,
+      "depth": 5.61112039956715,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564826",
+      "center": [
+        4905.668906247646,
+        -1208.303785861296
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4903.263,
+              -1235.259
+            ],
+            [
+              4901.239,
+              -1231.038
+            ],
+            [
+              4897.791,
+              -1223.858
+            ],
+            [
+              4900.921,
+              -1222.363
+            ],
+            [
+              4886.128,
+              -1188.823
+            ],
+            [
+              4903.324,
+              -1180.421
+            ],
+            [
+              4910.12,
+              -1193.286
+            ],
+            [
+              4916.505,
+              -1205.364
+            ],
+            [
+              4926.579,
+              -1224.179
+            ],
+            [
+              4905.451,
+              -1234.23
+            ],
+            [
+              4903.263,
+              -1235.259
+            ]
+          ]
+        ]
+      },
+      "width": 49.51193745118271,
+      "depth": 25.814575266832197,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564827",
+      "center": [
+        4899.3176718151,
+        -1246.3398071979284
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4890.547,
+              -1256.68
+            ],
+            [
+              4888.713,
+              -1252.791
+            ],
+            [
+              4899.909,
+              -1247.577
+            ],
+            [
+              4901.239,
+              -1231.038
+            ],
+            [
+              4903.263,
+              -1235.259
+            ],
+            [
+              4905.451,
+              -1234.23
+            ],
+            [
+              4903.639,
+              -1250.581
+            ],
+            [
+              4890.547,
+              -1256.68
+            ]
+          ]
+        ]
+      },
+      "width": 27.556672576649444,
+      "depth": 11.831995790471822,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564828",
+      "center": [
+        4917.10517963084,
+        -1238.3646039728771
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4912.498,
+              -1246.219
+            ],
+            [
+              4908.458,
+              -1237.942
+            ],
+            [
+              4916.896,
+              -1233.858
+            ],
+            [
+              4915.893,
+              -1231.808
+            ],
+            [
+              4920.438,
+              -1229.605
+            ],
+            [
+              4925.48,
+              -1239.943
+            ],
+            [
+              4912.498,
+              -1246.219
+            ]
+          ]
+        ]
+      },
+      "width": 11.514282907134463,
+      "depth": 14.42222148254629,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564829",
+      "center": [
+        4989.031535607512,
+        -1186.9683517634999
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4926.333,
+              -1236.841
+            ],
+            [
+              4922.515,
+              -1228.885
+            ],
+            [
+              4931.805,
+              -1224.469
+            ],
+            [
+              4933.97,
+              -1228.967
+            ],
+            [
+              4938.033,
+              -1227.03
+            ],
+            [
+              4936.349,
+              -1223.54
+            ],
+            [
+              4938.606,
+              -1222.466
+            ],
+            [
+              4930.107,
+              -1204.804
+            ],
+            [
+              4949.81,
+              -1195.439
+            ],
+            [
+              4946.783,
+              -1189.533
+            ],
+            [
+              4956.445,
+              -1184.484
+            ],
+            [
+              4954.901,
+              -1181.57
+            ],
+            [
+              5006.658,
+              -1157.184
+            ],
+            [
+              5004.744,
+              -1153.184
+            ],
+            [
+              5030.106,
+              -1141.007
+            ],
+            [
+              5048.288,
+              -1178.803
+            ],
+            [
+              4926.333,
+              -1236.841
+            ]
+          ]
+        ]
+      },
+      "width": 135.060042609257,
+      "depth": 41.9418852613124,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564830",
+      "center": [
+        4929.883822000255,
+        -1182.4522739418571
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4916.505,
+              -1205.364
+            ],
+            [
+              4910.12,
+              -1193.286
+            ],
+            [
+              4903.324,
+              -1180.421
+            ],
+            [
+              4903.725,
+              -1180.211
+            ],
+            [
+              4943.264,
+              -1159.542
+            ],
+            [
+              4944.507,
+              -1161.891
+            ],
+            [
+              4950.962,
+              -1174.102
+            ],
+            [
+              4954.901,
+              -1181.57
+            ],
+            [
+              4956.445,
+              -1184.484
+            ],
+            [
+              4946.783,
+              -1189.533
+            ],
+            [
+              4916.505,
+              -1205.364
+            ]
+          ]
+        ]
+      },
+      "width": 45.193719218258096,
+      "depth": 28.211602777876355,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564831",
+      "center": [
+        4977.960525961523,
+        -1165.0470106031503
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4954.901,
+              -1181.57
+            ],
+            [
+              4950.962,
+              -1174.102
+            ],
+            [
+              4960.603,
+              -1169.497
+            ],
+            [
+              4958.849,
+              -1165.863
+            ],
+            [
+              4972.543,
+              -1159.331
+            ],
+            [
+              4974.007,
+              -1162.367
+            ],
+            [
+              4985.293,
+              -1156.988
+            ],
+            [
+              5002.689,
+              -1148.874
+            ],
+            [
+              5004.744,
+              -1153.184
+            ],
+            [
+              5006.658,
+              -1157.184
+            ],
+            [
+              4954.901,
+              -1181.57
+            ]
+          ]
+        ]
+      },
+      "width": 57.59445278332341,
+      "depth": 12.59837909283138,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564832",
+      "center": [
+        4970.540128747666,
+        -1155.7778526540162
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4950.962,
+              -1174.102
+            ],
+            [
+              4944.507,
+              -1161.891
+            ],
+            [
+              4956.445,
+              -1156.179
+            ],
+            [
+              4994.629,
+              -1137.947
+            ],
+            [
+              4998.448,
+              -1145.859
+            ],
+            [
+              4983.399,
+              -1153.043
+            ],
+            [
+              4985.293,
+              -1156.988
+            ],
+            [
+              4974.007,
+              -1162.367
+            ],
+            [
+              4972.543,
+              -1159.331
+            ],
+            [
+              4958.849,
+              -1165.863
+            ],
+            [
+              4960.603,
+              -1169.497
+            ],
+            [
+              4950.962,
+              -1174.102
+            ]
+          ]
+        ]
+      },
+      "width": 55.57760130275561,
+      "depth": 13.808272368927893,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564836",
+      "center": [
+        5424.353161964765,
+        -985.5380546362155
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5353.728,
+              -1037.673
+            ],
+            [
+              5351.854,
+              -1033.728
+            ],
+            [
+              5348.607,
+              -1026.891
+            ],
+            [
+              5346.099,
+              -1028.076
+            ],
+            [
+              5344.044,
+              -1023.743
+            ],
+            [
+              5346.683,
+              -1022.503
+            ],
+            [
+              5340.609,
+              -1009.716
+            ],
+            [
+              5361.086,
+              -999.998
+            ],
+            [
+              5406.012,
+              -978.945
+            ],
+            [
+              5425.155,
+              -969.979
+            ],
+            [
+              5446.755,
+              -959.818
+            ],
+            [
+              5447.547,
+              -961.491
+            ],
+            [
+              5461.473,
+              -954.938
+            ],
+            [
+              5460.27,
+              -952.412
+            ],
+            [
+              5480.717,
+              -942.694
+            ],
+            [
+              5495.004,
+              -935.975
+            ],
+            [
+              5508.834,
+              -964.829
+            ],
+            [
+              5466.355,
+              -984.83
+            ],
+            [
+              5462.787,
+              -977.351
+            ],
+            [
+              5459.467,
+              -978.911
+            ],
+            [
+              5391.525,
+              -1010.922
+            ],
+            [
+              5387.833,
+              -1012.66
+            ],
+            [
+              5391.311,
+              -1019.962
+            ],
+            [
+              5353.728,
+              -1037.673
+            ]
+          ]
+        ]
+      },
+      "width": 174.18694078763122,
+      "depth": 32.00365528176702,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564838",
+      "center": [
+        5426.37195656984,
+        -997.3090803358523
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5394.131,
+              -1015.975
+            ],
+            [
+              5391.525,
+              -1010.922
+            ],
+            [
+              5459.467,
+              -978.911
+            ],
+            [
+              5461.591,
+              -984.13
+            ],
+            [
+              5459.705,
+              -984.772
+            ],
+            [
+              5455.0,
+              -986.587
+            ],
+            [
+              5451.488,
+              -988.557
+            ],
+            [
+              5448.608,
+              -990.451
+            ],
+            [
+              5445.388,
+              -991.347
+            ],
+            [
+              5441.987,
+              -992.664
+            ],
+            [
+              5439.619,
+              -993.915
+            ],
+            [
+              5438.325,
+              -994.867
+            ],
+            [
+              5437.864,
+              -993.858
+            ],
+            [
+              5417.046,
+              -1003.654
+            ],
+            [
+              5417.487,
+              -1004.663
+            ],
+            [
+              5414.508,
+              -1005.736
+            ],
+            [
+              5412.039,
+              -1006.965
+            ],
+            [
+              5409.21,
+              -1008.836
+            ],
+            [
+              5406.752,
+              -1010.042
+            ],
+            [
+              5404.053,
+              -1011.049
+            ],
+            [
+              5400.903,
+              -1012.2
+            ],
+            [
+              5398.555,
+              -1013.429
+            ],
+            [
+              5396.268,
+              -1014.957
+            ],
+            [
+              5394.131,
+              -1015.975
+            ]
+          ]
+        ]
+      },
+      "width": 75.10538918746202,
+      "depth": 5.811077416970814,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564840",
+      "center": [
+        5408.731525969668,
+        -955.0248305829955
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5361.086,
+              -999.998
+            ],
+            [
+              5356.596,
+              -990.258
+            ],
+            [
+              5352.768,
+              -981.748
+            ],
+            [
+              5346.066,
+              -984.792
+            ],
+            [
+              5338.048,
+              -968.326
+            ],
+            [
+              5461.993,
+              -909.65
+            ],
+            [
+              5477.627,
+              -942.626
+            ],
+            [
+              5424.855,
+              -967.376
+            ],
+            [
+              5424.063,
+              -965.691
+            ],
+            [
+              5423.2,
+              -966.101
+            ],
+            [
+              5404.158,
+              -975.022
+            ],
+            [
+              5406.012,
+              -978.945
+            ],
+            [
+              5361.086,
+              -999.998
+            ]
+          ]
+        ]
+      },
+      "width": 137.15301361200923,
+      "depth": 38.67821140477185,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564841",
+      "center": [
+        5414.632849279597,
+        -972.5130943983901
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5404.158,
+              -975.022
+            ],
+            [
+              5406.012,
+              -978.945
+            ],
+            [
+              5425.155,
+              -969.979
+            ],
+            [
+              5423.2,
+              -966.101
+            ],
+            [
+              5404.158,
+              -975.022
+            ]
+          ]
+        ]
+      },
+      "width": 21.15326474019719,
+      "depth": 4.3411114741612655,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564842",
+      "center": [
+        5341.4543345296615,
+        -991.1695882453332
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5340.609,
+              -1009.716
+            ],
+            [
+              5330.857,
+              -989.262
+            ],
+            [
+              5324.162,
+              -975.222
+            ],
+            [
+              5335.54,
+              -969.865
+            ],
+            [
+              5342.184,
+              -983.793
+            ],
+            [
+              5345.291,
+              -990.32
+            ],
+            [
+              5350.95,
+              -987.652
+            ],
+            [
+              5352.974,
+              -991.896
+            ],
+            [
+              5356.596,
+              -990.258
+            ],
+            [
+              5361.086,
+              -999.998
+            ],
+            [
+              5340.609,
+              -1009.716
+            ]
+          ]
+        ]
+      },
+      "width": 38.25554328894912,
+      "depth": 22.80505411214959,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564843",
+      "center": [
+        5327.565573144039,
+        -967.6504556216736
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5321.674,
+              -976.296
+            ],
+            [
+              5316.863,
+              -966.767
+            ],
+            [
+              5325.652,
+              -962.594
+            ],
+            [
+              5330.247,
+              -960.568
+            ],
+            [
+              5333.758,
+              -959.007
+            ],
+            [
+              5338.048,
+              -968.326
+            ],
+            [
+              5335.54,
+              -969.865
+            ],
+            [
+              5324.162,
+              -975.222
+            ],
+            [
+              5321.674,
+              -976.296
+            ]
+          ]
+        ]
+      },
+      "width": 18.59106379569253,
+      "depth": 10.790331985087406,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564844",
+      "center": [
+        5479.731527233162,
+        -922.2493787323068
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5480.717,
+              -942.694
+            ],
+            [
+              5471.306,
+              -922.904
+            ],
+            [
+              5464.461,
+              -908.521
+            ],
+            [
+              5478.738,
+              -901.802
+            ],
+            [
+              5485.563,
+              -916.141
+            ],
+            [
+              5495.004,
+              -935.975
+            ],
+            [
+              5480.717,
+              -942.694
+            ]
+          ]
+        ]
+      },
+      "width": 37.91224743886156,
+      "depth": 15.787921305053208,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564845",
+      "center": [
+        5469.3390188441235,
+        -900.485821716878
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5461.993,
+              -909.65
+            ],
+            [
+              5457.483,
+              -900.253
+            ],
+            [
+              5461.205,
+              -898.604
+            ],
+            [
+              5466.231,
+              -896.213
+            ],
+            [
+              5476.736,
+              -891.299
+            ],
+            [
+              5481.135,
+              -900.662
+            ],
+            [
+              5478.738,
+              -901.802
+            ],
+            [
+              5464.461,
+              -908.521
+            ],
+            [
+              5461.993,
+              -909.65
+            ]
+          ]
+        ]
+      },
+      "width": 10.45051174333188,
+      "depth": 21.23311686363571,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564846",
+      "center": [
+        5384.681376332562,
+        -903.8217656227822
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5313.484,
+              -940.742
+            ],
+            [
+              5313.765,
+              -938.615
+            ],
+            [
+              5313.656,
+              -936.643
+            ],
+            [
+              5312.844,
+              -934.937
+            ],
+            [
+              5314.459,
+              -934.76
+            ],
+            [
+              5316.897,
+              -933.31
+            ],
+            [
+              5317.921,
+              -931.748
+            ],
+            [
+              5444.625,
+              -871.489
+            ],
+            [
+              5449.992,
+              -870.56
+            ],
+            [
+              5450.032,
+              -871.092
+            ],
+            [
+              5451.065,
+              -870.804
+            ],
+            [
+              5451.978,
+              -870.24
+            ],
+            [
+              5452.871,
+              -869.165
+            ],
+            [
+              5453.393,
+              -870.274
+            ],
+            [
+              5454.856,
+              -871.991
+            ],
+            [
+              5455.849,
+              -872.889
+            ],
+            [
+              5457.063,
+              -873.344
+            ],
+            [
+              5449.297,
+              -877.118
+            ],
+            [
+              5321.068,
+              -937.466
+            ],
+            [
+              5313.484,
+              -940.742
+            ]
+          ]
+        ]
+      },
+      "width": 158.61082820668622,
+      "depth": 7.08260597209176,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564847",
+      "center": [
+        5458.437911481339,
+        -886.3776171203458
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5461.205,
+              -898.604
+            ],
+            [
+              5460.523,
+              -897.64
+            ],
+            [
+              5459.551,
+              -896.931
+            ],
+            [
+              5458.207,
+              -896.387
+            ],
+            [
+              5458.508,
+              -895.379
+            ],
+            [
+              5458.298,
+              -893.629
+            ],
+            [
+              5457.086,
+              -890.238
+            ],
+            [
+              5455.582,
+              -886.959
+            ],
+            [
+              5454.75,
+              -886.504
+            ],
+            [
+              5454.59,
+              -884.576
+            ],
+            [
+              5453.738,
+              -883.114
+            ],
+            [
+              5452.125,
+              -880.321
+            ],
+            [
+              5450.791,
+              -878.482
+            ],
+            [
+              5449.297,
+              -877.118
+            ],
+            [
+              5457.063,
+              -873.344
+            ],
+            [
+              5457.012,
+              -875.138
+            ],
+            [
+              5457.883,
+              -878.462
+            ],
+            [
+              5458.775,
+              -880.701
+            ],
+            [
+              5459.898,
+              -882.595
+            ],
+            [
+              5460.76,
+              -883.482
+            ],
+            [
+              5460.85,
+              -884.557
+            ],
+            [
+              5461.752,
+              -886.706
+            ],
+            [
+              5463.035,
+              -889.067
+            ],
+            [
+              5464.228,
+              -890.762
+            ],
+            [
+              5465.391,
+              -892.214
+            ],
+            [
+              5466.343,
+              -892.547
+            ],
+            [
+              5465.881,
+              -893.843
+            ],
+            [
+              5465.891,
+              -895.083
+            ],
+            [
+              5466.231,
+              -896.213
+            ],
+            [
+              5461.205,
+              -898.604
+            ]
+          ]
+        ]
+      },
+      "width": 24.579810341302874,
+      "depth": 8.996291812270307,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564848",
+      "center": [
+        5322.59259204815,
+        -950.3419394304825
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5313.484,
+              -940.742
+            ],
+            [
+              5315.318,
+              -942.593
+            ],
+            [
+              5316.842,
+              -944.477
+            ],
+            [
+              5318.275,
+              -947.734
+            ],
+            [
+              5318.576,
+              -949.851
+            ],
+            [
+              5319.588,
+              -950.892
+            ],
+            [
+              5320.992,
+              -953.308
+            ],
+            [
+              5322.174,
+              -956.61
+            ],
+            [
+              5322.554,
+              -958.737
+            ],
+            [
+              5322.393,
+              -959.967
+            ],
+            [
+              5323.587,
+              -960.421
+            ],
+            [
+              5324.479,
+              -961.075
+            ],
+            [
+              5325.652,
+              -962.594
+            ],
+            [
+              5330.247,
+              -960.568
+            ],
+            [
+              5329.836,
+              -958.984
+            ],
+            [
+              5329.857,
+              -957.588
+            ],
+            [
+              5330.149,
+              -956.259
+            ],
+            [
+              5328.604,
+              -955.217
+            ],
+            [
+              5327.0,
+              -953.0
+            ],
+            [
+              5325.517,
+              -950.341
+            ],
+            [
+              5324.846,
+              -947.405
+            ],
+            [
+              5323.322,
+              -945.344
+            ],
+            [
+              5321.929,
+              -942.374
+            ],
+            [
+              5321.128,
+              -939.405
+            ],
+            [
+              5321.068,
+              -937.466
+            ],
+            [
+              5313.484,
+              -940.742
+            ]
+          ]
+        ]
+      },
+      "width": 25.036484972181263,
+      "depth": 8.596169852748643,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564851",
+      "center": [
+        5082.360955611994,
+        -997.5959788874419
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5080.383,
+              -1030.397
+            ],
+            [
+              5076.263,
+              -1021.688
+            ],
+            [
+              5067.264,
+              -1025.894
+            ],
+            [
+              5046.868,
+              -982.791
+            ],
+            [
+              5058.987,
+              -977.112
+            ],
+            [
+              5057.544,
+              -974.076
+            ],
+            [
+              5071.028,
+              -967.767
+            ],
+            [
+              5075.949,
+              -978.182
+            ],
+            [
+              5099.205,
+              -967.301
+            ],
+            [
+              5112.464,
+              -995.335
+            ],
+            [
+              5109.465,
+              -996.741
+            ],
+            [
+              5113.644,
+              -1005.583
+            ],
+            [
+              5110.424,
+              -1007.088
+            ],
+            [
+              5114.002,
+              -1014.656
+            ],
+            [
+              5080.383,
+              -1030.397
+            ]
+          ]
+        ]
+      },
+      "width": 60.822698154607586,
+      "depth": 53.934939106172656,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564854",
+      "center": [
+        4390.286422107986,
+        -1364.0976892006775
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4375.365,
+              -1378.108
+            ],
+            [
+              4370.684,
+              -1368.003
+            ],
+            [
+              4382.612,
+              -1362.523
+            ],
+            [
+              4385.94,
+              -1369.703
+            ],
+            [
+              4388.348,
+              -1368.596
+            ],
+            [
+              4383.386,
+              -1357.893
+            ],
+            [
+              4401.243,
+              -1349.7
+            ],
+            [
+              4407.919,
+              -1364.105
+            ],
+            [
+              4389.982,
+              -1372.33
+            ],
+            [
+              4389.631,
+              -1371.577
+            ],
+            [
+              4375.365,
+              -1378.108
+            ]
+          ]
+        ]
+      },
+      "width": 35.468414882007686,
+      "depth": 15.876690863402652,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564862",
+      "center": [
+        4148.068584590697,
+        -1059.5465030739047
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4156.812,
+              -1055.544
+            ],
+            [
+              4150.202,
+              -1053.237
+            ],
+            [
+              4143.903,
+              -1051.042
+            ],
+            [
+              4142.317,
+              -1055.55
+            ],
+            [
+              4141.906,
+              -1055.406
+            ],
+            [
+              4140.5,
+              -1059.372
+            ],
+            [
+              4140.862,
+              -1059.494
+            ],
+            [
+              4139.426,
+              -1063.57
+            ],
+            [
+              4145.694,
+              -1065.754
+            ],
+            [
+              4152.394,
+              -1068.083
+            ],
+            [
+              4156.812,
+              -1055.544
+            ]
+          ]
+        ]
+      },
+      "width": 14.139519009109836,
+      "depth": 13.306817780083033,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564864",
+      "center": [
+        4216.704549893235,
+        -978.8918388971493
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4190.429,
+              -1009.49
+            ],
+            [
+              4174.351,
+              -975.219
+            ],
+            [
+              4244.747,
+              -942.527
+            ],
+            [
+              4250.792,
+              -954.815
+            ],
+            [
+              4247.06,
+              -956.642
+            ],
+            [
+              4256.081,
+              -976.242
+            ],
+            [
+              4246.531,
+              -981.081
+            ],
+            [
+              4248.025,
+              -982.964
+            ],
+            [
+              4230.458,
+              -990.935
+            ],
+            [
+              4231.691,
+              -994.082
+            ],
+            [
+              4230.748,
+              -994.691
+            ],
+            [
+              4234.958,
+              -1004.264
+            ],
+            [
+              4225.367,
+              -1009.036
+            ],
+            [
+              4215.896,
+              -1013.231
+            ],
+            [
+              4211.516,
+              -1004.334
+            ],
+            [
+              4210.061,
+              -1004.367
+            ],
+            [
+              4208.768,
+              -1001.253
+            ],
+            [
+              4190.429,
+              -1009.49
+            ]
+          ]
+        ]
+      },
+      "width": 77.92372518519771,
+      "depth": 52.158784378129205,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564869",
+      "center": [
+        4271.162328315033,
+        -1052.7721048283472
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4234.957,
+              -1098.475
+            ],
+            [
+              4212.253,
+              -1051.529
+            ],
+            [
+              4218.563,
+              -1048.517
+            ],
+            [
+              4217.892,
+              -1047.121
+            ],
+            [
+              4226.519,
+              -1043.003
+            ],
+            [
+              4225.818,
+              -1041.562
+            ],
+            [
+              4238.107,
+              -1035.684
+            ],
+            [
+              4250.828,
+              -1029.594
+            ],
+            [
+              4251.53,
+              -1031.035
+            ],
+            [
+              4300.568,
+              -1007.576
+            ],
+            [
+              4301.841,
+              -1010.202
+            ],
+            [
+              4307.981,
+              -1007.268
+            ],
+            [
+              4330.204,
+              -1053.217
+            ],
+            [
+              4323.472,
+              -1056.439
+            ],
+            [
+              4324.665,
+              -1058.899
+            ],
+            [
+              4317.051,
+              -1062.541
+            ],
+            [
+              4242.661,
+              -1098.123
+            ],
+            [
+              4241.358,
+              -1095.42
+            ],
+            [
+              4234.957,
+              -1098.475
+            ]
+          ]
+        ]
+      },
+      "width": 105.67694324826007,
+      "depth": 58.29697241762711,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268564894",
+      "center": [
+        6073.3946167497215,
+        -677.8524809395956
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6007.874,
+              -728.654
+            ],
+            [
+              6003.124,
+              -718.881
+            ],
+            [
+              5992.421,
+              -696.331
+            ],
+            [
+              6101.733,
+              -644.634
+            ],
+            [
+              6108.967,
+              -641.214
+            ],
+            [
+              6138.836,
+              -627.081
+            ],
+            [
+              6149.77,
+              -649.387
+            ],
+            [
+              6154.289,
+              -659.404
+            ],
+            [
+              6007.874,
+              -728.654
+            ]
+          ]
+        ]
+      },
+      "width": 162.31283803968063,
+      "depth": 35.82665549945787,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w268564896",
+      "center": [
+        6177.183108392009,
+        -460.4876135931532
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6151.856,
+              -476.918
+            ],
+            [
+              6147.747,
+              -468.331
+            ],
+            [
+              6164.753,
+              -462.068
+            ],
+            [
+              6201.797,
+              -442.753
+            ],
+            [
+              6205.906,
+              -451.341
+            ],
+            [
+              6168.31,
+              -470.644
+            ],
+            [
+              6151.856,
+              -476.918
+            ]
+          ]
+        ]
+      },
+      "width": 59.837224234976325,
+      "depth": 10.886534879451167,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268600677",
+      "center": [
+        4279.146369131035,
+        -1482.9505446898054
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4272.018,
+              -1479.542
+            ],
+            [
+              4274.113,
+              -1484.162
+            ],
+            [
+              4277.06,
+              -1490.655
+            ],
+            [
+              4286.159,
+              -1486.615
+            ],
+            [
+              4283.332,
+              -1479.878
+            ],
+            [
+              4281.358,
+              -1475.147
+            ],
+            [
+              4272.018,
+              -1479.542
+            ]
+          ]
+        ]
+      },
+      "width": 12.427082024710508,
+      "depth": 10.321360525135235,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268600678",
+      "center": [
+        4598.904922369944,
+        -1340.0631450808596
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4572.629,
+              -1337.207
+            ],
+            [
+              4579.054,
+              -1350.547
+            ],
+            [
+              4584.667,
+              -1362.204
+            ],
+            [
+              4586.252,
+              -1361.451
+            ],
+            [
+              4625.177,
+              -1342.919
+            ],
+            [
+              4613.149,
+              -1317.922
+            ],
+            [
+              4572.629,
+              -1337.207
+            ]
+          ]
+        ]
+      },
+      "width": 44.98989231525962,
+      "depth": 27.74578954474681,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w268600679",
+      "center": [
+        4577.553344413858,
+        -1371.0592915253173
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4574.426,
+              -1391.436
+            ],
+            [
+              4567.41,
+              -1375.991
+            ],
+            [
+              4560.073,
+              -1359.847
+            ],
+            [
+              4579.054,
+              -1350.547
+            ],
+            [
+              4584.667,
+              -1362.204
+            ],
+            [
+              4586.252,
+              -1361.451
+            ],
+            [
+              4595.403,
+              -1381.429
+            ],
+            [
+              4574.426,
+              -1391.436
+            ]
+          ]
+        ]
+      },
+      "width": 35.24737951566383,
+      "depth": 23.23883343304499,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w435386395",
+      "center": [
+        5683.3517501064825,
+        -712.6906289173104
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5687.581,
+              -714.177
+            ],
+            [
+              5684.875,
+              -708.515
+            ],
+            [
+              5679.066,
+              -711.226
+            ],
+            [
+              5681.922,
+              -716.878
+            ],
+            [
+              5687.581,
+              -714.177
+            ]
+          ]
+        ]
+      },
+      "width": 6.4134394853750845,
+      "depth": 6.330988861736743,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w435575081",
+      "center": [
+        4139.766704991948,
+        -1002.5060496314449
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4150.388,
+              -1005.544
+            ],
+            [
+              4143.962,
+              -992.481
+            ],
+            [
+              4134.15,
+              -996.92
+            ],
+            [
+              4131.261,
+              -999.623
+            ],
+            [
+              4130.457,
+              -1002.215
+            ],
+            [
+              4130.457,
+              -1005.239
+            ],
+            [
+              4131.73,
+              -1007.92
+            ],
+            [
+              4134.197,
+              -1009.76
+            ],
+            [
+              4137.055,
+              -1010.98
+            ],
+            [
+              4138.921,
+              -1010.903
+            ],
+            [
+              4140.686,
+              -1010.161
+            ],
+            [
+              4150.388,
+              -1005.544
+            ]
+          ]
+        ]
+      },
+      "width": 17.868574579965955,
+      "depth": 14.7647690204184,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w435583456",
+      "center": [
+        5145.758865865833,
+        -942.6414960743381
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5151.544,
+              -945.287
+            ],
+            [
+              5147.234,
+              -936.455
+            ],
+            [
+              5139.97,
+              -939.998
+            ],
+            [
+              5144.29,
+              -948.829
+            ],
+            [
+              5151.544,
+              -945.287
+            ]
+          ]
+        ]
+      },
+      "width": 9.83101582537374,
+      "depth": 8.08198876070319,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w435806067",
+      "center": [
+        4182.280499999999,
+        -1481.1084999999998
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4186.61,
+              -1477.199
+            ],
+            [
+              4178.415,
+              -1476.742
+            ],
+            [
+              4177.951,
+              -1485.018
+            ],
+            [
+              4186.146,
+              -1485.475
+            ],
+            [
+              4186.61,
+              -1477.199
+            ]
+          ]
+        ]
+      },
+      "width": 8.291451864790702,
+      "depth": 8.20773220651352,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w435809479",
+      "center": [
+        5694.514831072811,
+        -674.6652984847677
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5691.728,
+              -681.453
+            ],
+            [
+              5699.052,
+              -677.634
+            ],
+            [
+              5702.399,
+              -684.637
+            ],
+            [
+              5717.61,
+              -676.756
+            ],
+            [
+              5706.866,
+              -655.181
+            ],
+            [
+              5692.057,
+              -662.498
+            ],
+            [
+              5694.913,
+              -669.035
+            ],
+            [
+              5687.197,
+              -672.688
+            ],
+            [
+              5684.492,
+              -666.317
+            ],
+            [
+              5670.947,
+              -672.681
+            ],
+            [
+              5681.38,
+              -693.868
+            ],
+            [
+              5694.754,
+              -687.902
+            ],
+            [
+              5691.728,
+              -681.453
+            ]
+          ]
+        ]
+      },
+      "width": 40.1642965840245,
+      "depth": 24.523855534317097,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w435880108",
+      "center": [
+        4083.399891105381,
+        -1299.0794965329444
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4084.647,
+              -1292.722
+            ],
+            [
+              4078.769,
+              -1292.72
+            ],
+            [
+              4078.756,
+              -1303.854
+            ],
+            [
+              4089.559,
+              -1303.857
+            ],
+            [
+              4089.561,
+              -1297.753
+            ],
+            [
+              4084.646,
+              -1297.752
+            ],
+            [
+              4084.647,
+              -1292.722
+            ]
+          ]
+        ]
+      },
+      "width": 11.134003661844613,
+      "depth": 10.803000403072778,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w435882523",
+      "center": [
+        5441.94547900204,
+        -703.2640712179274
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5454.392,
+              -709.503
+            ],
+            [
+              5452.357,
+              -705.204
+            ],
+            [
+              5449.701,
+              -699.675
+            ],
+            [
+              5446.935,
+              -693.88
+            ],
+            [
+              5444.81,
+              -689.436
+            ],
+            [
+              5429.5,
+              -697.107
+            ],
+            [
+              5431.494,
+              -701.274
+            ],
+            [
+              5434.311,
+              -707.124
+            ],
+            [
+              5436.856,
+              -712.421
+            ],
+            [
+              5438.941,
+              -717.064
+            ],
+            [
+              5454.392,
+              -709.503
+            ]
+          ]
+        ]
+      },
+      "width": 22.386813705680993,
+      "depth": 17.221559659540876,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w436030868",
+      "center": [
+        5223.4035,
+        -821.8009999999999
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5234.135,
+              -825.084
+            ],
+            [
+              5227.52,
+              -811.356
+            ],
+            [
+              5212.672,
+              -818.518
+            ],
+            [
+              5219.287,
+              -832.246
+            ],
+            [
+              5234.135,
+              -825.084
+            ]
+          ]
+        ]
+      },
+      "width": 16.491155723731534,
+      "depth": 15.23864074961059,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w436039946",
+      "center": [
+        5132.9085000000005,
+        -682.5650000000002
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5139.157,
+              -684.772
+            ],
+            [
+              5134.867,
+              -676.24
+            ],
+            [
+              5126.66,
+              -680.358
+            ],
+            [
+              5130.95,
+              -688.89
+            ],
+            [
+              5139.157,
+              -684.772
+            ]
+          ]
+        ]
+      },
+      "width": 9.557493962327397,
+      "depth": 9.182195497814442,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w436107874",
+      "center": [
+        5072.696148100129,
+        -889.1437196303025
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5088.431,
+              -891.476
+            ],
+            [
+              5082.949,
+              -876.983
+            ],
+            [
+              5056.965,
+              -886.811
+            ],
+            [
+              5062.437,
+              -901.304
+            ],
+            [
+              5088.431,
+              -891.476
+            ]
+          ]
+        ]
+      },
+      "width": 27.78988341105323,
+      "depth": 15.49514014257127,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w436123047",
+      "center": [
+        4841.075960178995,
+        -1245.8574957168162
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4857.161,
+              -1268.5
+            ],
+            [
+              4853.372,
+              -1260.589
+            ],
+            [
+              4833.537,
+              -1219.17
+            ],
+            [
+              4824.989,
+              -1223.222
+            ],
+            [
+              4843.291,
+              -1261.416
+            ],
+            [
+              4848.613,
+              -1272.552
+            ],
+            [
+              4857.161,
+              -1268.5
+            ]
+          ]
+        ]
+      },
+      "width": 54.73252477844407,
+      "depth": 9.459682837023944,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w464464152",
+      "center": [
+        4310.187635454435,
+        -1116.898701630208
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4271.056,
+              -1167.207
+            ],
+            [
+              4266.906,
+              -1158.475
+            ],
+            [
+              4248.592,
+              -1119.905
+            ],
+            [
+              4254.481,
+              -1117.138
+            ],
+            [
+              4252.025,
+              -1111.952
+            ],
+            [
+              4328.22,
+              -1076.171
+            ],
+            [
+              4337.731,
+              -1071.71
+            ],
+            [
+              4348.646,
+              -1066.584
+            ],
+            [
+              4353.848,
+              -1077.531
+            ],
+            [
+              4373.565,
+              -1119.06
+            ],
+            [
+              4352.758,
+              -1128.835
+            ],
+            [
+              4271.056,
+              -1167.207
+            ]
+          ]
+        ]
+      },
+      "width": 113.47763027372464,
+      "depth": 58.10388942453119,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955415",
+      "center": [
+        5213.480627206398,
+        -1061.2661597859385
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5343.156,
+              -1037.048
+            ],
+            [
+              5340.681,
+              -1030.688
+            ],
+            [
+              5335.489,
+              -1019.729
+            ],
+            [
+              5339.452,
+              -1017.847
+            ],
+            [
+              5330.532,
+              -999.044
+            ],
+            [
+              5326.489,
+              -1000.959
+            ],
+            [
+              5317.69,
+              -982.421
+            ],
+            [
+              5308.289,
+              -986.882
+            ],
+            [
+              5304.651,
+              -979.203
+            ],
+            [
+              5084.174,
+              -1084.074
+            ],
+            [
+              5114.412,
+              -1146.612
+            ],
+            [
+              5149.536,
+              -1130.263
+            ],
+            [
+              5151.871,
+              -1135.183
+            ],
+            [
+              5161.001,
+              -1130.843
+            ],
+            [
+              5162.083,
+              -1133.126
+            ],
+            [
+              5164.872,
+              -1131.809
+            ],
+            [
+              5163.99,
+              -1129.958
+            ],
+            [
+              5172.157,
+              -1126.084
+            ],
+            [
+              5169.15,
+              -1119.735
+            ],
+            [
+              5180.266,
+              -1114.466
+            ],
+            [
+              5216.915,
+              -1097.076
+            ],
+            [
+              5343.156,
+              -1037.048
+            ]
+          ]
+        ]
+      },
+      "width": 258.9968633854725,
+      "depth": 77.76997262111654,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w480955423",
+      "center": [
+        5208.642139875974,
+        -934.087800994027
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5183.616,
+              -988.239
+            ],
+            [
+              5219.894,
+              -970.772
+            ],
+            [
+              5221.297,
+              -973.653
+            ],
+            [
+              5234.841,
+              -967.122
+            ],
+            [
+              5233.308,
+              -963.975
+            ],
+            [
+              5266.737,
+              -947.88
+            ],
+            [
+              5243.785,
+              -900.754
+            ],
+            [
+              5237.842,
+              -888.532
+            ],
+            [
+              5235.025,
+              -882.759
+            ],
+            [
+              5231.373,
+              -884.519
+            ],
+            [
+              5229.639,
+              -880.951
+            ],
+            [
+              5157.524,
+              -915.676
+            ],
+            [
+              5158.777,
+              -918.236
+            ],
+            [
+              5151.282,
+              -921.833
+            ],
+            [
+              5162.468,
+              -944.803
+            ],
+            [
+              5183.616,
+              -988.239
+            ]
+          ]
+        ]
+      },
+      "width": 80.1003142997486,
+      "depth": 92.40334857256988,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w480955434",
+      "center": [
+        4146.2329790874155,
+        -1189.7445001694919
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4177.389,
+              -1200.711
+            ],
+            [
+              4152.038,
+              -1147.515
+            ],
+            [
+              4134.763,
+              -1155.741
+            ],
+            [
+              4136.748,
+              -1159.896
+            ],
+            [
+              4128.662,
+              -1163.749
+            ],
+            [
+              4131.899,
+              -1170.541
+            ],
+            [
+              4115.005,
+              -1178.59
+            ],
+            [
+              4140.396,
+              -1231.874
+            ],
+            [
+              4157.902,
+              -1223.538
+            ],
+            [
+              4156.088,
+              -1219.715
+            ],
+            [
+              4164.124,
+              -1215.884
+            ],
+            [
+              4160.685,
+              -1208.671
+            ],
+            [
+              4177.389,
+              -1200.711
+            ]
+          ]
+        ]
+      },
+      "width": 71.15723379672471,
+      "depth": 46.80084297006955,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955437",
+      "center": [
+        3949.100117472424,
+        -1307.7259951328047
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3999.855,
+              -1305.902
+            ],
+            [
+              3979.616,
+              -1263.786
+            ],
+            [
+              3896.11,
+              -1303.478
+            ],
+            [
+              3919.286,
+              -1351.698
+            ],
+            [
+              3998.157,
+              -1314.21
+            ],
+            [
+              3995.23,
+              -1308.105
+            ],
+            [
+              3999.855,
+              -1305.902
+            ]
+          ]
+        ]
+      },
+      "width": 92.65832865562534,
+      "depth": 53.500733079491376,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955440",
+      "center": [
+        4870.816977962803,
+        -1231.8128726264872
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4889.533,
+              -1257.987
+            ],
+            [
+              4885.324,
+              -1249.223
+            ],
+            [
+              4883.529,
+              -1245.5
+            ],
+            [
+              4886.429,
+              -1244.116
+            ],
+            [
+              4866.423,
+              -1202.487
+            ],
+            [
+              4850.863,
+              -1209.881
+            ],
+            [
+              4870.939,
+              -1251.666
+            ],
+            [
+              4872.554,
+              -1250.902
+            ],
+            [
+              4874.057,
+              -1254.027
+            ],
+            [
+              4878.478,
+              -1263.234
+            ],
+            [
+              4889.533,
+              -1257.987
+            ]
+          ]
+        ]
+      },
+      "width": 60.10761856192949,
+      "depth": 17.231749162660467,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955442",
+      "center": [
+        5002.017418158828,
+        -1017.1471714393676
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5017.179,
+              -1028.966
+            ],
+            [
+              5012.779,
+              -1019.747
+            ],
+            [
+              5017.344,
+              -1017.566
+            ],
+            [
+              5014.247,
+              -1011.084
+            ],
+            [
+              5009.592,
+              -1013.298
+            ],
+            [
+              5001.995,
+              -997.386
+            ],
+            [
+              4987.969,
+              -1004.073
+            ],
+            [
+              4990.645,
+              -1009.701
+            ],
+            [
+              4987.144,
+              -1011.373
+            ],
+            [
+              4992.135,
+              -1021.844
+            ],
+            [
+              4991.693,
+              -1022.531
+            ],
+            [
+              4991.472,
+              -1023.306
+            ],
+            [
+              4991.482,
+              -1024.115
+            ],
+            [
+              4991.733,
+              -1024.89
+            ],
+            [
+              4992.204,
+              -1025.566
+            ],
+            [
+              4992.765,
+              -1025.976
+            ],
+            [
+              4993.417,
+              -1026.154
+            ],
+            [
+              4994.16,
+              -1026.077
+            ],
+            [
+              4995.002,
+              -1025.667
+            ],
+            [
+              4995.645,
+              -1025.08
+            ],
+            [
+              4995.946,
+              -1024.659
+            ],
+            [
+              5001.338,
+              -1036.515
+            ],
+            [
+              5017.179,
+              -1028.966
+            ]
+          ]
+        ]
+      },
+      "width": 26.269959074796773,
+      "depth": 35.04050379781712,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955443",
+      "center": [
+        4863.56427042883,
+        -1103.967893908944
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4828.747,
+              -1149.064
+            ],
+            [
+              4834.426,
+              -1146.075
+            ],
+            [
+              4835.97,
+              -1148.867
+            ],
+            [
+              4916.149,
+              -1110.931
+            ],
+            [
+              4915.036,
+              -1108.903
+            ],
+            [
+              4921.066,
+              -1106.612
+            ],
+            [
+              4918.169,
+              -1099.886
+            ],
+            [
+              4917.628,
+              -1098.645
+            ],
+            [
+              4910.762,
+              -1084.329
+            ],
+            [
+              4902.583,
+              -1067.31
+            ],
+            [
+              4899.787,
+              -1061.47
+            ],
+            [
+              4893.928,
+              -1064.282
+            ],
+            [
+              4891.162,
+              -1058.542
+            ],
+            [
+              4816.058,
+              -1094.664
+            ],
+            [
+              4811.484,
+              -1096.867
+            ],
+            [
+              4812.586,
+              -1099.16
+            ],
+            [
+              4806.015,
+              -1101.629
+            ],
+            [
+              4828.747,
+              -1149.064
+            ]
+          ]
+        ]
+      },
+      "width": 58.042621916317586,
+      "depth": 101.94170812022962,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w480955446",
+      "center": [
+        4120.938020515848,
+        -1049.9025430374888
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4095.624,
+              -1089.613
+            ],
+            [
+              4122.46,
+              -1076.859
+            ],
+            [
+              4123.824,
+              -1077.336
+            ],
+            [
+              4123.673,
+              -1077.834
+            ],
+            [
+              4133.402,
+              -1081.404
+            ],
+            [
+              4139.426,
+              -1063.57
+            ],
+            [
+              4140.862,
+              -1059.494
+            ],
+            [
+              4140.5,
+              -1059.372
+            ],
+            [
+              4141.906,
+              -1055.406
+            ],
+            [
+              4142.317,
+              -1055.55
+            ],
+            [
+              4143.903,
+              -1051.042
+            ],
+            [
+              4150.339,
+              -1033.695
+            ],
+            [
+              4140.47,
+              -1030.091
+            ],
+            [
+              4140.399,
+              -1030.634
+            ],
+            [
+              4139.065,
+              -1030.157
+            ],
+            [
+              4139.116,
+              -1029.404
+            ],
+            [
+              4126.445,
+              -1003.31
+            ],
+            [
+              4108.357,
+              -1011.968
+            ],
+            [
+              4116.186,
+              -1028.499
+            ],
+            [
+              4120.259,
+              -1026.562
+            ],
+            [
+              4121.593,
+              -1027.061
+            ],
+            [
+              4123.757,
+              -1034.174
+            ],
+            [
+              4117.647,
+              -1038.293
+            ],
+            [
+              4116.233,
+              -1037.75
+            ],
+            [
+              4114.348,
+              -1033.916
+            ],
+            [
+              4097.815,
+              -1041.699
+            ],
+            [
+              4105.694,
+              -1058.286
+            ],
+            [
+              4109.346,
+              -1056.537
+            ],
+            [
+              4111.111,
+              -1057.014
+            ],
+            [
+              4113.155,
+              -1064.116
+            ],
+            [
+              4107.186,
+              -1068.191
+            ],
+            [
+              4105.45,
+              -1067.581
+            ],
+            [
+              4103.686,
+              -1063.714
+            ],
+            [
+              4087.203,
+              -1071.685
+            ],
+            [
+              4095.624,
+              -1089.613
+            ]
+          ]
+        ]
+      },
+      "width": 91.64114228485771,
+      "depth": 46.82924042904893,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w480955447",
+      "center": [
+        4891.345272466273,
+        -798.5872385218627
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4826.86,
+              -878.749
+            ],
+            [
+              4977.852,
+              -806.252
+            ],
+            [
+              4974.895,
+              -800.091
+            ],
+            [
+              4994.459,
+              -790.693
+            ],
+            [
+              4974.834,
+              -749.828
+            ],
+            [
+              4978.175,
+              -748.223
+            ],
+            [
+              4973.805,
+              -739.115
+            ],
+            [
+              4970.745,
+              -740.587
+            ],
+            [
+              4962.456,
+              -723.335
+            ],
+            [
+              4943.634,
+              -732.379
+            ],
+            [
+              4940.487,
+              -725.841
+            ],
+            [
+              4788.782,
+              -798.682
+            ],
+            [
+              4804.448,
+              -831.302
+            ],
+            [
+              4798.358,
+              -834.225
+            ],
+            [
+              4805.044,
+              -848.164
+            ],
+            [
+              4810.843,
+              -845.374
+            ],
+            [
+              4826.86,
+              -878.749
+            ]
+          ]
+        ]
+      },
+      "width": 199.33365750784694,
+      "depth": 88.66124174449335,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955448",
+      "center": [
+        4994.788703037707,
+        -803.3133357370509
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5008.608,
+              -803.062
+            ],
+            [
+              5003.647,
+              -792.757
+            ],
+            [
+              4980.963,
+              -803.572
+            ],
+            [
+              4985.934,
+              -813.866
+            ],
+            [
+              5008.608,
+              -803.062
+            ]
+          ]
+        ]
+      },
+      "width": 25.173467164940348,
+      "depth": 11.436899750181269,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955449",
+      "center": [
+        5080.039261746212,
+        -713.641762346911
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5105.571,
+              -714.593
+            ],
+            [
+              5095.348,
+              -693.186
+            ],
+            [
+              5054.504,
+              -712.69
+            ],
+            [
+              5064.738,
+              -734.098
+            ],
+            [
+              5105.571,
+              -714.593
+            ]
+          ]
+        ]
+      },
+      "width": 23.728403440599728,
+      "depth": 45.2618862928947,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955450",
+      "center": [
+        5120.8141947036565,
+        -738.8017832356036
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5140.034,
+              -750.312
+            ],
+            [
+              5123.606,
+              -716.572
+            ],
+            [
+              5101.594,
+              -727.298
+            ],
+            [
+              5118.022,
+              -761.028
+            ],
+            [
+              5140.034,
+              -750.312
+            ]
+          ]
+        ]
+      },
+      "width": 37.52688081895446,
+      "depth": 24.486223953255017,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955451",
+      "center": [
+        5628.903435047706,
+        -493.6227678087198
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5634.169,
+              -542.383
+            ],
+            [
+              5667.84,
+              -526.378
+            ],
+            [
+              5628.192,
+              -442.918
+            ],
+            [
+              5594.119,
+              -459.1
+            ],
+            [
+              5598.178,
+              -467.654
+            ],
+            [
+              5593.102,
+              -470.078
+            ],
+            [
+              5624.241,
+              -535.621
+            ],
+            [
+              5629.719,
+              -533.008
+            ],
+            [
+              5634.169,
+              -542.383
+            ]
+          ]
+        ]
+      },
+      "width": 92.41140522286864,
+      "depth": 43.34960759388396,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955454",
+      "center": [
+        4427.220970296374,
+        -1346.6011189127253
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4437.675,
+              -1347.563
+            ],
+            [
+              4433.295,
+              -1337.979
+            ],
+            [
+              4416.742,
+              -1345.662
+            ],
+            [
+              4421.172,
+              -1355.213
+            ],
+            [
+              4437.675,
+              -1347.563
+            ]
+          ]
+        ]
+      },
+      "width": 10.537264643971893,
+      "depth": 18.24911710066505,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955455",
+      "center": [
+        4445.2835,
+        -1315.7154999999998
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4449.18,
+              -1317.19
+            ],
+            [
+              4446.634,
+              -1311.794
+            ],
+            [
+              4441.387,
+              -1314.241
+            ],
+            [
+              4443.933,
+              -1319.637
+            ],
+            [
+              4449.18,
+              -1317.19
+            ]
+          ]
+        ]
+      },
+      "width": 5.992437365063722,
+      "depth": 5.789485678866024,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955456",
+      "center": [
+        4437.96339440573,
+        -1323.887029403501
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4444.633,
+              -1326.162
+            ],
+            [
+              4439.391,
+              -1315.448
+            ],
+            [
+              4433.863,
+              -1318.127
+            ],
+            [
+              4436.69,
+              -1323.922
+            ],
+            [
+              4431.202,
+              -1326.568
+            ],
+            [
+              4433.608,
+              -1331.498
+            ],
+            [
+              4444.633,
+              -1326.162
+            ]
+          ]
+        ]
+      },
+      "width": 12.263530011612133,
+      "depth": 11.927546117011712,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w480955457",
+      "center": [
+        4361.979,
+        -1349.0224999999998
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4366.05,
+              -1338.998
+            ],
+            [
+              4358.326,
+              -1338.829
+            ],
+            [
+              4357.908,
+              -1359.047
+            ],
+            [
+              4365.632,
+              -1359.216
+            ],
+            [
+              4366.05,
+              -1338.998
+            ]
+          ]
+        ]
+      },
+      "width": 20.23162758210588,
+      "depth": 7.7258430205996,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w646882682",
+      "center": [
+        4625.1653581866585,
+        -1083.68215724929
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4637.826,
+              -1085.194
+            ],
+            [
+              4632.393,
+              -1073.582
+            ],
+            [
+              4626.635,
+              -1076.25
+            ],
+            [
+              4625.893,
+              -1074.666
+            ],
+            [
+              4616.402,
+              -1079.05
+            ],
+            [
+              4616.743,
+              -1079.759
+            ],
+            [
+              4612.861,
+              -1081.552
+            ],
+            [
+              4619.015,
+              -1094.726
+            ],
+            [
+              4632.599,
+              -1088.45
+            ],
+            [
+              4632.278,
+              -1087.763
+            ],
+            [
+              4637.826,
+              -1085.194
+            ]
+          ]
+        ]
+      },
+      "width": 21.135596295600504,
+      "depth": 15.326523771586157,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w646882687",
+      "center": [
+        4554.630898927399,
+        -1128.774727121003
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4560.758,
+              -1119.489
+            ],
+            [
+              4558.994,
+              -1115.788
+            ],
+            [
+              4543.103,
+              -1123.305
+            ],
+            [
+              4551.803,
+              -1141.476
+            ],
+            [
+              4565.939,
+              -1134.779
+            ],
+            [
+              4559.012,
+              -1120.319
+            ],
+            [
+              4560.758,
+              -1119.489
+            ]
+          ]
+        ]
+      },
+      "width": 17.58883159517188,
+      "depth": 20.146176275575076,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w646882688",
+      "center": [
+        4603.250771941277,
+        -1096.245101392307
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4601.487,
+              -1107.184
+            ],
+            [
+              4606.102,
+              -1105.003
+            ],
+            [
+              4606.673,
+              -1106.21
+            ],
+            [
+              4616.746,
+              -1101.472
+            ],
+            [
+              4614.36,
+              -1096.442
+            ],
+            [
+              4615.323,
+              -1095.999
+            ],
+            [
+              4608.998,
+              -1082.714
+            ],
+            [
+              4588.803,
+              -1092.201
+            ],
+            [
+              4592.101,
+              -1099.137
+            ],
+            [
+              4592.803,
+              -1098.805
+            ],
+            [
+              4598.226,
+              -1110.207
+            ],
+            [
+              4602.068,
+              -1108.402
+            ],
+            [
+              4601.487,
+              -1107.184
+            ]
+          ]
+        ]
+      },
+      "width": 22.35995467055357,
+      "depth": 20.313609522578815,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w646882689",
+      "center": [
+        5362.6268013670415,
+        -650.5894076402368
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5365.27,
+              -652.047
+            ],
+            [
+              5363.024,
+              -647.593
+            ],
+            [
+              5359.984,
+              -649.131
+            ],
+            [
+              5362.229,
+              -653.586
+            ],
+            [
+              5365.27,
+              -652.047
+            ]
+          ]
+        ]
+      },
+      "width": 4.9931849915797875,
+      "depth": 3.408251405026394,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w646882690",
+      "center": [
+        5441.204008548132,
+        -641.2048441253625
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5445.643,
+              -641.057
+            ],
+            [
+              5444.16,
+              -637.888
+            ],
+            [
+              5436.765,
+              -641.352
+            ],
+            [
+              5438.249,
+              -644.522
+            ],
+            [
+              5445.643,
+              -641.057
+            ]
+          ]
+        ]
+      },
+      "width": 8.166928533613815,
+      "depth": 3.5001650427995363,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w754035418",
+      "center": [
+        5966.316949382584,
+        -720.9543961143287
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5902.765,
+              -738.722
+            ],
+            [
+              5905.281,
+              -743.941
+            ],
+            [
+              5906.694,
+              -746.855
+            ],
+            [
+              5966.351,
+              -718.299
+            ],
+            [
+              5984.402,
+              -727.724
+            ],
+            [
+              5996.496,
+              -734.82
+            ],
+            [
+              6007.874,
+              -728.654
+            ],
+            [
+              6003.124,
+              -718.881
+            ],
+            [
+              5992.421,
+              -696.331
+            ],
+            [
+              5902.765,
+              -738.722
+            ]
+          ]
+        ]
+      },
+      "width": 99.32632386511986,
+      "depth": 36.537459295757586,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w828518186",
+      "center": [
+        5673.634520371253,
+        -860.5670388271437
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5597.293,
+              -924.385
+            ],
+            [
+              5586.679,
+              -902.734
+            ],
+            [
+              5591.947,
+              -900.177
+            ],
+            [
+              5582.957,
+              -881.827
+            ],
+            [
+              5589.267,
+              -878.772
+            ],
+            [
+              5580.608,
+              -861.109
+            ],
+            [
+              5656.267,
+              -824.427
+            ],
+            [
+              5658.595,
+              -823.298
+            ],
+            [
+              5661.311,
+              -828.85
+            ],
+            [
+              5666.783,
+              -839.997
+            ],
+            [
+              5672.421,
+              -837.263
+            ],
+            [
+              5682.654,
+              -858.128
+            ],
+            [
+              5714.9,
+              -842.5
+            ],
+            [
+              5812.863,
+              -794.993
+            ],
+            [
+              5822.704,
+              -815.072
+            ],
+            [
+              5597.293,
+              -924.385
+            ]
+          ]
+        ]
+      },
+      "width": 250.6212573964417,
+      "depth": 64.21482864548499,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w828518187",
+      "center": [
+        5567.564319788853,
+        -929.4697244225788
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5535.767,
+              -940.634
+            ],
+            [
+              5540.397,
+              -950.097
+            ],
+            [
+              5594.304,
+              -923.985
+            ],
+            [
+              5586.356,
+              -907.763
+            ],
+            [
+              5571.909,
+              -914.759
+            ],
+            [
+              5575.216,
+              -921.518
+            ],
+            [
+              5539.459,
+              -938.841
+            ],
+            [
+              5535.767,
+              -940.634
+            ]
+          ]
+        ]
+      },
+      "width": 59.939853447129046,
+      "depth": 18.06603857929678,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w828518188",
+      "center": [
+        5524.115891937024,
+        -885.2361706048878
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5511.539,
+              -925.036
+            ],
+            [
+              5506.468,
+              -914.92
+            ],
+            [
+              5502.033,
+              -917.122
+            ],
+            [
+              5477.658,
+              -868.821
+            ],
+            [
+              5472.647,
+              -858.538
+            ],
+            [
+              5481.225,
+              -854.277
+            ],
+            [
+              5519.912,
+              -835.083
+            ],
+            [
+              5529.494,
+              -830.323
+            ],
+            [
+              5540.268,
+              -851.764
+            ],
+            [
+              5551.192,
+              -873.516
+            ],
+            [
+              5559.401,
+              -889.849
+            ],
+            [
+              5571.909,
+              -914.759
+            ],
+            [
+              5575.216,
+              -921.518
+            ],
+            [
+              5539.459,
+              -938.841
+            ],
+            [
+              5528.344,
+              -916.701
+            ],
+            [
+              5511.539,
+              -925.036
+            ]
+          ]
+        ]
+      },
+      "width": 102.32183321307865,
+      "depth": 63.60389092313395,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w828518189",
+      "center": [
+        4826.588285179924,
+        -1277.7645436040052
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4816.916,
+              -1273.703
+            ],
+            [
+              4824.634,
+              -1289.36
+            ],
+            [
+              4833.262,
+              -1285.153
+            ],
+            [
+              4830.555,
+              -1279.679
+            ],
+            [
+              4835.572,
+              -1277.233
+            ],
+            [
+              4830.56,
+              -1267.05
+            ],
+            [
+              4816.916,
+              -1273.703
+            ]
+          ]
+        ]
+      },
+      "width": 17.491483223236077,
+      "depth": 15.179525769066732,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w828518190",
+      "center": [
+        5721.234846691816,
+        -714.0936499383633
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5718.731,
+              -727.451
+            ],
+            [
+              5733.761,
+              -719.515
+            ],
+            [
+              5723.738,
+              -700.732
+            ],
+            [
+              5708.708,
+              -708.68
+            ],
+            [
+              5718.731,
+              -727.451
+            ]
+          ]
+        ]
+      },
+      "width": 21.353746769258755,
+      "depth": 17.001986146164704,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w828518191",
+      "center": [
+        6058.948023911335,
+        -736.1840437589406
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5973.637,
+              -797.89
+            ],
+            [
+              5956.972,
+              -762.83
+            ],
+            [
+              6024.836,
+              -730.933
+            ],
+            [
+              6142.385,
+              -675.683
+            ],
+            [
+              6164.167,
+              -707.267
+            ],
+            [
+              6014.563,
+              -778.422
+            ],
+            [
+              5973.637,
+              -797.89
+            ]
+          ]
+        ]
+      },
+      "width": 38.81914250727333,
+      "depth": 210.98390036476093,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w952486629",
+      "center": [
+        4001.2335110274366,
+        -1220.7525767166164
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3986.644,
+              -1240.49
+            ],
+            [
+              3984.609,
+              -1239.393
+            ],
+            [
+              3981.52,
+              -1236.179
+            ],
+            [
+              3975.205,
+              -1221.399
+            ],
+            [
+              3974.664,
+              -1219.46
+            ],
+            [
+              3974.866,
+              -1216.912
+            ],
+            [
+              3976.752,
+              -1214.442
+            ],
+            [
+              3979.912,
+              -1212.438
+            ],
+            [
+              3983.142,
+              -1211.63
+            ],
+            [
+              3986.904,
+              -1209.559
+            ],
+            [
+              3995.783,
+              -1205.485
+            ],
+            [
+              4000.156,
+              -1205.221
+            ],
+            [
+              4004.198,
+              -1208.767
+            ],
+            [
+              4006.544,
+              -1211.504
+            ],
+            [
+              4010.446,
+              -1211.173
+            ],
+            [
+              4014.689,
+              -1209.235
+            ],
+            [
+              4017.376,
+              -1213.723
+            ],
+            [
+              4033.247,
+              -1206.627
+            ],
+            [
+              4037.286,
+              -1215.734
+            ],
+            [
+              4033.183,
+              -1217.805
+            ],
+            [
+              4033.163,
+              -1219.001
+            ],
+            [
+              3986.644,
+              -1240.49
+            ]
+          ]
+        ]
+      },
+      "width": 59.35172658741506,
+      "depth": 28.289305741724267,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w952486630",
+      "center": [
+        4031.528387952689,
+        -1269.453873681708
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4042.85,
+              -1225.972
+            ],
+            [
+              4040.144,
+              -1220.167
+            ],
+            [
+              4034.847,
+              -1222.613
+            ],
+            [
+              4033.163,
+              -1219.001
+            ],
+            [
+              3986.644,
+              -1240.49
+            ],
+            [
+              4024.646,
+              -1321.895
+            ],
+            [
+              4076.461,
+              -1297.971
+            ],
+            [
+              4060.683,
+              -1264.176
+            ],
+            [
+              4042.85,
+              -1225.972
+            ]
+          ]
+        ]
+      },
+      "width": 90.07571724603031,
+      "depth": 57.07472306208176,
+      "placementStatus": "runtime-fit-or-review-not-certified-rendered"
+    },
+    {
+      "id": "w952486631",
+      "center": [
+        4034.443814203448,
+        -1128.1246964395946
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4012.411,
+              -1181.672
+            ],
+            [
+              4041.203,
+              -1167.766
+            ],
+            [
+              4040.121,
+              -1164.553
+            ],
+            [
+              4051.698,
+              -1158.674
+            ],
+            [
+              4046.316,
+              -1143.96
+            ],
+            [
+              4075.386,
+              -1107.033
+            ],
+            [
+              4070.272,
+              -1101.415
+            ],
+            [
+              4067.316,
+              -1091.521
+            ],
+            [
+              4066.516,
+              -1084.829
+            ],
+            [
+              4066.789,
+              -1077.329
+            ],
+            [
+              4060.602,
+              -1072.519
+            ],
+            [
+              4054.684,
+              -1071.443
+            ],
+            [
+              4041.49,
+              -1082.14
+            ],
+            [
+              4031.536,
+              -1093.105
+            ],
+            [
+              4011.616,
+              -1124.141
+            ],
+            [
+              3991.699,
+              -1143.134
+            ],
+            [
+              3996.811,
+              -1155.178
+            ],
+            [
+              4006.495,
+              -1173.106
+            ],
+            [
+              4012.411,
+              -1181.672
+            ]
+          ]
+        ]
+      },
+      "width": 115.49921894381396,
+      "depth": 56.61658849259815,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w1302246409",
+      "center": [
+        6271.883655641935,
+        -595.6464927153932
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6196.68,
+              -682.123
+            ],
+            [
+              6161.607,
+              -604.868
+            ],
+            [
+              6158.981,
+              -599.859
+            ],
+            [
+              6156.707,
+              -594.142
+            ],
+            [
+              6347.679,
+              -510.102
+            ],
+            [
+              6352.209,
+              -519.687
+            ],
+            [
+              6385.929,
+              -590.916
+            ],
+            [
+              6387.993,
+              -595.293
+            ],
+            [
+              6352.165,
+              -611.561
+            ],
+            [
+              6205.539,
+              -678.106
+            ],
+            [
+              6196.68,
+              -682.123
+            ]
+          ]
+        ]
+      },
+      "width": 210.4270942927718,
+      "depth": 96.63915510710004,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w1302246410",
+      "center": [
+        6507.37413538009,
+        -510.4622295305137
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6385.929,
+              -590.916
+            ],
+            [
+              6391.859,
+              -588.504
+            ],
+            [
+              6397.818,
+              -606.498
+            ],
+            [
+              6496.697,
+              -561.656
+            ],
+            [
+              6601.367,
+              -510.725
+            ],
+            [
+              6972.64,
+              -340.651
+            ],
+            [
+              6971.409,
+              -336.285
+            ],
+            [
+              6701.103,
+              -459.36
+            ],
+            [
+              6694.169,
+              -443.37
+            ],
+            [
+              6688.14,
+              -445.361
+            ],
+            [
+              6686.496,
+              -443.178
+            ],
+            [
+              6667.316,
+              -443.534
+            ],
+            [
+              6679.18,
+              -469.519
+            ],
+            [
+              6607.009,
+              -501.998
+            ],
+            [
+              6583.661,
+              -452.399
+            ],
+            [
+              6581.464,
+              -452.941
+            ],
+            [
+              6578.369,
+              -444.398
+            ],
+            [
+              6552.445,
+              -451.231
+            ],
+            [
+              6487.574,
+              -468.338
+            ],
+            [
+              6456.083,
+              -475.69
+            ],
+            [
+              6446.843,
+              -477.945
+            ],
+            [
+              6437.101,
+              -481.153
+            ],
+            [
+              6418.7,
+              -489.486
+            ],
+            [
+              6352.209,
+              -519.687
+            ],
+            [
+              6385.929,
+              -590.916
+            ]
+          ]
+        ]
+      },
+      "width": 639.6680642215686,
+      "depth": 97.94096850810989,
+      "placementStatus": "density-owned-skip"
+    },
+    {
+      "id": "w1470806298",
+      "center": [
+        5346.1586348793,
+        -1032.086128801871
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5348.607,
+              -1026.891
+            ],
+            [
+              5346.099,
+              -1028.076
+            ],
+            [
+              5340.681,
+              -1030.688
+            ],
+            [
+              5343.156,
+              -1037.048
+            ],
+            [
+              5351.854,
+              -1033.728
+            ],
+            [
+              5348.607,
+              -1026.891
+            ]
+          ]
+        ]
+      },
+      "width": 9.28266070879409,
+      "depth": 7.568840911909348,
+      "placementStatus": "density-owned-skip"
+    }
+  ],
+  "sourceHashes": {
+    "index.html": "1845f1d0460f2a9bf21c0a22a0671c6f8c7920c40a09580dbd4aa59cc3a90513",
+    "tools/ground-floors.js": "4490070f3a2f45e231ebbf0f6f4062baaf6bd66e968c661893673dca5cda1939",
+    "tools/mapped-buildings.js": "847b7ff66eab23cc47710e60c2b5894dbf32e433c91685b42609cae9f82d8de3",
+    "tools/walkin-stores.js": "b1456c6bd000acf44747cbb36af3430c2eb810d200d2ccb9b676bd1a60942bb3",
+    "geodata/ground-floors/manifest.json": "2ef70a4d849e8cd8fb6f70feb4c6198fb77188cb73bc12578c3e886982e4fd03"
+  }
+}
