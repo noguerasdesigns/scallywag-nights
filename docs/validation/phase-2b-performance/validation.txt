@@ -1,0 +1,1 @@
+PASS: four exact IDs only; original runtime/material/room/door functions and assets preserved; decorations stay within existing frontage envelope outside the aperture; shared references unchanged; repeated install deduplicated; URL rollback and exclusive-resource teardown pass.

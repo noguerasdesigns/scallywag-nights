@@ -1,0 +1,3232 @@
+{
+  "completedRuns": 9,
+  "order": [
+    [
+      "original",
+      "on",
+      "off"
+    ],
+    [
+      "off",
+      "on",
+      "original"
+    ],
+    [
+      "on",
+      "original",
+      "off"
+    ]
+  ],
+  "runs": [
+    {
+      "round": 1,
+      "condition": "original",
+      "sourceSHA256": "1845f1d0460f2a9bf21c0a22a0671c6f8c7920c40a09580dbd4aa59cc3a90513",
+      "gcSupported": false,
+      "returns": [
+        {
+          "lap": 1,
+          "loadingMs": 909.1000000014901,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.299999999995634,
+            "p99Ms": 33.400000000001455,
+            "maxMs": 34.19999999999709,
+            "cpuP95Ms": 11.600000001490116,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5892,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10.8,
+              "heapUsedBytes": 1480713612,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 6.666666666666667,
+            "legacyIndexedP95Ms": 33.299999999995634
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.30000000000291,
+            "p99Ms": 34.10000000000582,
+            "maxMs": 34.39999999999418,
+            "cpuP95Ms": 11.699999995529652,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5892,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 11.3,
+              "heapUsedBytes": 1482431464,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 6.833333333333333
+          }
+        },
+        {
+          "lap": 2,
+          "loadingMs": 898.7999999970198,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 34.30000000000291,
+            "maxMs": 50,
+            "cpuP95Ms": 13.700000002980232,
+            "changes": [],
+            "longTasks": [
+              {
+                "start": 117258.60000000149,
+                "duration": 50,
+                "name": "self"
+              }
+            ],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5892,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 12.2,
+              "heapUsedBytes": 987845366,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 13.666666666666666,
+            "legacyIndexedP95Ms": 33.40000000000873
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.40000000000873,
+            "p99Ms": 34.30000000000291,
+            "maxMs": 34.39999999999418,
+            "cpuP95Ms": 12.799999997019768,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5892,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 11.9,
+              "heapUsedBytes": 992335395,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 16.333333333333332
+          }
+        },
+        {
+          "lap": 3,
+          "loadingMs": 928.1000000014901,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.30000000001746,
+            "p99Ms": 33.60000000000582,
+            "maxMs": 34.19999999998254,
+            "cpuP95Ms": 12.5,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5892,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 11,
+              "heapUsedBytes": 1015496454,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 9.333333333333334,
+            "legacyIndexedP95Ms": 33.30000000001746
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.29999999998836,
+            "p99Ms": 33.40000000002328,
+            "maxMs": 34.20000000001164,
+            "cpuP95Ms": 11.799999997019768,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5892,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10,
+              "heapUsedBytes": 1025372850,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "condition": "on",
+      "sourceSHA256": "5251f96bef52903e4b4894656fe6c853bb79066038e3ae2f969e41e47a133a41",
+      "gcSupported": false,
+      "returns": [
+        {
+          "lap": 1,
+          "loadingMs": 937.3999999985099,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.30000000000291,
+            "p99Ms": 33.70000000001164,
+            "maxMs": 33.89999999999418,
+            "cpuP95Ms": 11.5,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5896,
+              "textures": 285,
+              "programs": 80,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 10.5,
+              "heapUsedBytes": 1049264060,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 10.0,
+            "legacyIndexedP95Ms": 33.30000000000291
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 33.60000000000582,
+            "maxMs": 33.90000000000873,
+            "cpuP95Ms": 11.899999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5896,
+              "textures": 285,
+              "programs": 80,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 10.9,
+              "heapUsedBytes": 1069778832,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 12.0
+          }
+        },
+        {
+          "lap": 2,
+          "loadingMs": 941.8999999985099,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.30000000001746,
+            "p99Ms": 34.29999999998836,
+            "maxMs": 34.39999999999418,
+            "cpuP95Ms": 12.300000004470348,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5896,
+              "textures": 285,
+              "programs": 80,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 12.1,
+              "heapUsedBytes": 1020200175,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 13.666666666666666,
+            "legacyIndexedP95Ms": 33.39999999999418
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 34.10000000000582,
+            "maxMs": 34.30000000001746,
+            "cpuP95Ms": 12.099999994039536,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5896,
+              "textures": 285,
+              "programs": 80,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 10.8,
+              "heapUsedBytes": 1028395783,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 12.333333333333334
+          }
+        },
+        {
+          "lap": 3,
+          "loadingMs": 981.1000000014901,
+          "originalWindow": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 33.40000000002328,
+            "p99Ms": 34.10000000000582,
+            "maxMs": 34.39999999999418,
+            "cpuP95Ms": 12.299999997019768,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5896,
+              "textures": 285,
+              "programs": 80,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 11.8,
+              "heapUsedBytes": 1003708632,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 13.0,
+            "legacyIndexedP95Ms": 33.40000000002328
+          },
+          "steady": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 33.30000000001746,
+            "p99Ms": 33.79999999998836,
+            "maxMs": 34.30000000001746,
+            "cpuP95Ms": 12.200000002980232,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5896,
+              "textures": 285,
+              "programs": 80,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 12.5,
+              "heapUsedBytes": 1007206256,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 13.333333333333334
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "condition": "off",
+      "sourceSHA256": "5251f96bef52903e4b4894656fe6c853bb79066038e3ae2f969e41e47a133a41",
+      "gcSupported": false,
+      "returns": [
+        {
+          "lap": 1,
+          "loadingMs": 900.6999999955297,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.29999999998836,
+            "p99Ms": 33.40000000000873,
+            "maxMs": 33.80000000000291,
+            "cpuP95Ms": 10.700000002980232,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.5,
+              "heapUsedBytes": 1216705835,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 6.666666666666667,
+            "legacyIndexedP95Ms": 33.29999999998836
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.30000000000291,
+            "p99Ms": 33.40000000000873,
+            "maxMs": 34.19999999999709,
+            "cpuP95Ms": 10.899999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10.1,
+              "heapUsedBytes": 1219118471,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 10.0
+          }
+        },
+        {
+          "lap": 2,
+          "loadingMs": 934.3999999985099,
+          "originalWindow": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 33.30000000001746,
+            "p99Ms": 34.20000000001164,
+            "maxMs": 34.40000000002328,
+            "cpuP95Ms": 11,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10.5,
+              "heapUsedBytes": 1222018795,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 11.666666666666666,
+            "legacyIndexedP95Ms": 33.39999999999418
+          },
+          "steady": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 34.10000000000582,
+            "maxMs": 50,
+            "cpuP95Ms": 11.299999997019768,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.9,
+              "heapUsedBytes": 1004270302,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 15.0
+          }
+        },
+        {
+          "lap": 3,
+          "loadingMs": 934.3000000044703,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 33.69999999998254,
+            "maxMs": 34.19999999998254,
+            "cpuP95Ms": 10.800000004470348,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.9,
+              "heapUsedBytes": 1000670949,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 9.666666666666666,
+            "legacyIndexedP95Ms": 33.39999999999418
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.30000000001746,
+            "p99Ms": 33.69999999998254,
+            "maxMs": 34.20000000001164,
+            "cpuP95Ms": 10.600000001490116,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 79,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10.1,
+              "heapUsedBytes": 1023083137,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 9.166666666666666
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "condition": "off",
+      "sourceSHA256": "5251f96bef52903e4b4894656fe6c853bb79066038e3ae2f969e41e47a133a41",
+      "gcSupported": false,
+      "returns": [
+        {
+          "lap": 1,
+          "loadingMs": 960.3999999985099,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 33.5,
+            "maxMs": 34.19999999999709,
+            "cpuP95Ms": 11.5,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 281,
+              "programs": 75,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10.4,
+              "heapUsedBytes": 1024590825,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 13.666666666666666,
+            "legacyIndexedP95Ms": 33.39999999999418
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 34.30000000000291,
+            "maxMs": 34.40000000000873,
+            "cpuP95Ms": 11.899999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 281,
+              "programs": 75,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10.3,
+              "heapUsedBytes": 1045343573,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 15.333333333333334
+          }
+        },
+        {
+          "lap": 2,
+          "loadingMs": 973,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.30000000001746,
+            "p99Ms": 33.40000000002328,
+            "maxMs": 34.30000000001746,
+            "cpuP95Ms": 11.5,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 281,
+              "programs": 75,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 11.1,
+              "heapUsedBytes": 1064170625,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 14.0,
+            "legacyIndexedP95Ms": 33.30000000001746
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 34.29999999998836,
+            "maxMs": 34.30000000001746,
+            "cpuP95Ms": 11.899999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 281,
+              "programs": 75,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 11,
+              "heapUsedBytes": 1069140701,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 14.833333333333334
+          }
+        },
+        {
+          "lap": 3,
+          "loadingMs": 951.7000000029802,
+          "originalWindow": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 34,
+            "maxMs": 34.30000000001746,
+            "cpuP95Ms": 11.5,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 281,
+              "programs": 75,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 11.2,
+              "heapUsedBytes": 1067397501,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 13.666666666666666,
+            "legacyIndexedP95Ms": 33.39999999999418
+          },
+          "steady": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 33.90000000002328,
+            "maxMs": 35.29999999998836,
+            "cpuP95Ms": 12.899999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 281,
+              "programs": 75,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 12,
+              "heapUsedBytes": 1093000149,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 17.333333333333332
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "condition": "on",
+      "sourceSHA256": "5251f96bef52903e4b4894656fe6c853bb79066038e3ae2f969e41e47a133a41",
+      "gcSupported": false,
+      "returns": [
+        {
+          "lap": 1,
+          "loadingMs": 867.8000000044703,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 17.19999999999709,
+            "p99Ms": 33.30000000000291,
+            "maxMs": 33.40000000000873,
+            "cpuP95Ms": 9.700000002980232,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5894,
+              "textures": 285,
+              "programs": 75,
+              "fullFrameDrawCalls": 1961,
+              "fullFrameTriangles": 415408,
+              "lastRenderCpuMs": 8.8,
+              "heapUsedBytes": 1259587776,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 3.3333333333333335,
+            "legacyIndexedP95Ms": 17.30000000000291
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 17.19999999999709,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 33.69999999999709,
+            "cpuP95Ms": 9.700000002980232,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5894,
+              "textures": 285,
+              "programs": 75,
+              "fullFrameDrawCalls": 1961,
+              "fullFrameTriangles": 415408,
+              "lastRenderCpuMs": 9.6,
+              "heapUsedBytes": 1240681928,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 3.1666666666666665
+          }
+        },
+        {
+          "lap": 2,
+          "loadingMs": 860.2000000029802,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 17,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 33.40000000002328,
+            "cpuP95Ms": 9.699999995529652,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5894,
+              "textures": 285,
+              "programs": 75,
+              "fullFrameDrawCalls": 1961,
+              "fullFrameTriangles": 415408,
+              "lastRenderCpuMs": 8.8,
+              "heapUsedBytes": 1275354579,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 3.0,
+            "legacyIndexedP95Ms": 17
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 17.800000000017462,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 34.30000000001746,
+            "cpuP95Ms": 9.699999995529652,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5894,
+              "textures": 285,
+              "programs": 75,
+              "fullFrameDrawCalls": 1961,
+              "fullFrameTriangles": 415408,
+              "lastRenderCpuMs": 8.8,
+              "heapUsedBytes": 990089169,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 4.833333333333333
+          }
+        },
+        {
+          "lap": 3,
+          "loadingMs": 883.5,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 17.699999999982538,
+            "p99Ms": 33.29999999998836,
+            "maxMs": 33.39999999999418,
+            "cpuP95Ms": 9.700000002980232,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5894,
+              "textures": 285,
+              "programs": 75,
+              "fullFrameDrawCalls": 1961,
+              "fullFrameTriangles": 415408,
+              "lastRenderCpuMs": 8.7,
+              "heapUsedBytes": 994306911,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 4.0,
+            "legacyIndexedP95Ms": 17.70000000001164
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 17.60000000000582,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 34.29999999998836,
+            "cpuP95Ms": 9.700000002980232,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5894,
+              "textures": 285,
+              "programs": 75,
+              "fullFrameDrawCalls": 1961,
+              "fullFrameTriangles": 415408,
+              "lastRenderCpuMs": 9,
+              "heapUsedBytes": 1011473307,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 3.6666666666666665
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "condition": "original",
+      "sourceSHA256": "1845f1d0460f2a9bf21c0a22a0671c6f8c7920c40a09580dbd4aa59cc3a90513",
+      "gcSupported": false,
+      "returns": [
+        {
+          "lap": 1,
+          "loadingMs": 927.7000000029802,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.30000000000291,
+            "p99Ms": 33.40000000000873,
+            "maxMs": 33.69999999999709,
+            "cpuP95Ms": 10.300000004470348,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.7,
+              "heapUsedBytes": 1235217659,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 9.666666666666666,
+            "legacyIndexedP95Ms": 33.30000000000291
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.30000000000291,
+            "p99Ms": 33.40000000000873,
+            "maxMs": 33.80000000000291,
+            "cpuP95Ms": 10.399999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.6,
+              "heapUsedBytes": 1244431859,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 10.5
+          }
+        },
+        {
+          "lap": 2,
+          "loadingMs": 1003.5,
+          "originalWindow": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 33.29999999998836,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 33.40000000002328,
+            "cpuP95Ms": 10.299999997019768,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.6,
+              "heapUsedBytes": 1261973918,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 10.666666666666666,
+            "legacyIndexedP95Ms": 33.29999999998836
+          },
+          "steady": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 33.39999999999418,
+            "p99Ms": 33.79999999998836,
+            "maxMs": 50,
+            "cpuP95Ms": 10.299999997019768,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10.3,
+              "heapUsedBytes": 994610519,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 12.5
+          }
+        },
+        {
+          "lap": 3,
+          "loadingMs": 928.5999999940395,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.30000000001746,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 34.19999999998254,
+            "cpuP95Ms": 10.100000001490116,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10.1,
+              "heapUsedBytes": 993607467,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 9.333333333333334,
+            "legacyIndexedP95Ms": 33.30000000001746
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 33.30000000001746,
+            "p99Ms": 33.80000000001746,
+            "maxMs": 34.30000000001746,
+            "cpuP95Ms": 10.200000002980232,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.8,
+              "heapUsedBytes": 1020674303,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 9.166666666666666
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "condition": "on",
+      "sourceSHA256": "5251f96bef52903e4b4894656fe6c853bb79066038e3ae2f969e41e47a133a41",
+      "gcSupported": false,
+      "returns": [
+        {
+          "lap": 1,
+          "loadingMs": 886.2999999970198,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 17.5,
+            "p99Ms": 33.5,
+            "maxMs": 33.80000000000291,
+            "cpuP95Ms": 10.899999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 285,
+              "programs": 79,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 10.7,
+              "heapUsedBytes": 1020511568,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 4.333333333333333,
+            "legacyIndexedP95Ms": 17.5
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 32.39999999999418,
+            "p99Ms": 33.40000000000873,
+            "maxMs": 34.19999999999709,
+            "cpuP95Ms": 11,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 285,
+              "programs": 79,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 10.3,
+              "heapUsedBytes": 1021805308,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 5.166666666666667
+          }
+        },
+        {
+          "lap": 2,
+          "loadingMs": 885.8000000044703,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 17.70000000001164,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 33.5,
+            "cpuP95Ms": 10.899999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 285,
+              "programs": 79,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 9.7,
+              "heapUsedBytes": 1032875508,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 4.666666666666667,
+            "legacyIndexedP95Ms": 17.70000000001164
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 17.70000000001164,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 34.29999999998836,
+            "cpuP95Ms": 10.800000004470348,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 285,
+              "programs": 79,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 10.1,
+              "heapUsedBytes": 1027095248,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 4.5
+          }
+        },
+        {
+          "lap": 3,
+          "loadingMs": 881.5,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 17.699999999982538,
+            "p99Ms": 33.40000000002328,
+            "maxMs": 34.20000000001164,
+            "cpuP95Ms": 10.799999997019768,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 285,
+              "programs": 79,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 9.7,
+              "heapUsedBytes": 1059651560,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 4.666666666666667,
+            "legacyIndexedP95Ms": 17.70000000001164
+          },
+          "steady": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 17.60000000000582,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 34.29999999998836,
+            "cpuP95Ms": 10.899999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5895,
+              "textures": 285,
+              "programs": 79,
+              "fullFrameDrawCalls": 1962,
+              "fullFrameTriangles": 415416,
+              "lastRenderCpuMs": 9.7,
+              "heapUsedBytes": 1053414640,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15568,
+              "uniqueGeometryBufferBytes": 364375056,
+              "visibleGeometryBufferBytes": 129907576,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": true,
+              "ids": [
+                "w1179066271:0",
+                "w255188232:0",
+                "w435374802:0",
+                "w436125650:0"
+              ],
+              "roots": 4,
+              "attachedRoots": 4,
+              "duplicateRoots": 0,
+              "boxes": 27,
+              "drawObjects": 12,
+              "ownedBufferBytes": 2288,
+              "ownedTextures": 4,
+              "textureTexels": 131072
+            },
+            "over25msPct": 4.666666666666667
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "condition": "original",
+      "sourceSHA256": "1845f1d0460f2a9bf21c0a22a0671c6f8c7920c40a09580dbd4aa59cc3a90513",
+      "gcSupported": false,
+      "returns": [
+        {
+          "lap": 1,
+          "loadingMs": 880.3999999985099,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 17.69999999999709,
+            "p99Ms": 33.40000000000873,
+            "maxMs": 33.40000000000873,
+            "cpuP95Ms": 10.300000004470348,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 10,
+              "heapUsedBytes": 1032246945,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 4.666666666666667,
+            "legacyIndexedP95Ms": 17.70000000001164
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 32.29999999998836,
+            "p99Ms": 33.40000000000873,
+            "maxMs": 34.39999999999418,
+            "cpuP95Ms": 10.300000004470348,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.8,
+              "heapUsedBytes": 1033665105,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 5.166666666666667
+          }
+        },
+        {
+          "lap": 2,
+          "loadingMs": 880.4000000059605,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 32.5,
+            "p99Ms": 33.40000000002328,
+            "maxMs": 33.80000000001746,
+            "cpuP95Ms": 10.299999997019768,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.8,
+              "heapUsedBytes": 1076130633,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 5.333333333333333,
+            "legacyIndexedP95Ms": 32.70000000001164
+          },
+          "steady": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 32.80000000001746,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 34.39999999999418,
+            "cpuP95Ms": 10.600000001490116,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.6,
+              "heapUsedBytes": 1071781325,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 6.166666666666667
+          }
+        },
+        {
+          "lap": 3,
+          "loadingMs": 886.3000000044703,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 32.70000000001164,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 34.09999999997672,
+            "cpuP95Ms": 10.5,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.8,
+              "heapUsedBytes": 1080443837,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 5.333333333333333,
+            "legacyIndexedP95Ms": 33.20000000001164
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 32.40000000002328,
+            "p99Ms": 33.39999999999418,
+            "maxMs": 34.20000000001164,
+            "cpuP95Ms": 10.5,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5891,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1951,
+              "fullFrameTriangles": 415086,
+              "lastRenderCpuMs": 9.8,
+              "heapUsedBytes": 1094734209,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": null,
+            "over25msPct": 5.333333333333333
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "condition": "off",
+      "sourceSHA256": "5251f96bef52903e4b4894656fe6c853bb79066038e3ae2f969e41e47a133a41",
+      "gcSupported": false,
+      "returns": [
+        {
+          "lap": 1,
+          "loadingMs": 832.8999999985099,
+          "originalWindow": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 16.80000000000291,
+            "p99Ms": 17.19999999999709,
+            "maxMs": 17.39999999999418,
+            "cpuP95Ms": 9.899999998509884,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5890,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1950,
+              "fullFrameTriangles": 415078,
+              "lastRenderCpuMs": 9.4,
+              "heapUsedBytes": 1217690145,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 0.0,
+            "legacyIndexedP95Ms": 16.80000000000291
+          },
+          "steady": {
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 17.10000000000582,
+            "p99Ms": 17.39999999999418,
+            "maxMs": 17.59999999999127,
+            "cpuP95Ms": 10.099999994039536,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5890,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1950,
+              "fullFrameTriangles": 415078,
+              "lastRenderCpuMs": 9.1,
+              "heapUsedBytes": 1235660881,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 0.0
+          }
+        },
+        {
+          "lap": 2,
+          "loadingMs": 836.8999999985099,
+          "originalWindow": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 16.79999999998836,
+            "p99Ms": 17.199999999982538,
+            "maxMs": 17.5,
+            "cpuP95Ms": 10,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5890,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1950,
+              "fullFrameTriangles": 415078,
+              "lastRenderCpuMs": 9.5,
+              "heapUsedBytes": 1263268492,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 0.0,
+            "legacyIndexedP95Ms": 16.79999999998836
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 17.20000000001164,
+            "p99Ms": 33.29999999998836,
+            "maxMs": 50,
+            "cpuP95Ms": 10.100000001490116,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5890,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1950,
+              "fullFrameTriangles": 415078,
+              "lastRenderCpuMs": 9.4,
+              "heapUsedBytes": 991181958,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 1.3333333333333333
+          }
+        },
+        {
+          "lap": 3,
+          "loadingMs": 861.7000000029802,
+          "originalWindow": {
+            "p50Ms": 16.70000000001164,
+            "p95Ms": 17.60000000000582,
+            "p99Ms": 33.29999999998836,
+            "maxMs": 34.29999999998836,
+            "cpuP95Ms": 10.299999997019768,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5890,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1950,
+              "fullFrameTriangles": 415078,
+              "lastRenderCpuMs": 9,
+              "heapUsedBytes": 1002763709,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 2.0,
+            "legacyIndexedP95Ms": 17.60000000000582
+          },
+          "steady": {
+            "p50Ms": 16.699999999982538,
+            "p95Ms": 17.60000000000582,
+            "p99Ms": 33.29999999998836,
+            "maxMs": 33.40000000002328,
+            "cpuP95Ms": 10.200000002980232,
+            "changes": [],
+            "longTasks": [],
+            "gcEntries": [],
+            "stats": {
+              "chunks": 87,
+              "floorTiles": 87,
+              "mappedChunks": 84,
+              "geometries": 5890,
+              "textures": 281,
+              "programs": 80,
+              "fullFrameDrawCalls": 1950,
+              "fullFrameTriangles": 415078,
+              "lastRenderCpuMs": 10.2,
+              "heapUsedBytes": 1013079285,
+              "heapLimitBytes": 4395630592,
+              "uniqueGeometryObjects": 15564,
+              "uniqueGeometryBufferBytes": 364372768,
+              "visibleGeometryBufferBytes": 129905288,
+              "floorGridCells": 9718,
+              "floorTriangleReferences": 240059,
+              "uniqueFloorTriangles": 96944,
+              "mappedColliderCells": 84,
+              "mappedColliderRecords": 106429,
+              "pixelRatio": 1,
+              "canvasPixels": [
+                1280,
+                720
+              ],
+              "effectScale": 1,
+              "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+            },
+            "decorations": {
+              "enabled": false,
+              "ids": [],
+              "roots": 0,
+              "attachedRoots": 0,
+              "duplicateRoots": 0,
+              "boxes": 0,
+              "drawObjects": 0,
+              "ownedBufferBytes": 0,
+              "ownedTextures": 0,
+              "textureTexels": 0
+            },
+            "over25msPct": 1.8333333333333333
+          }
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "round": 1,
+      "lap": 1,
+      "window": "originalWindow",
+      "p95Ms": {
+        "original": 33.299999999995634,
+        "on": 33.30000000000291,
+        "off": 33.29999999998836
+      },
+      "onVsOriginalPct": 2.184918912462308e-11,
+      "onVsOffPct": 4.369837824924616e-11
+    },
+    {
+      "round": 1,
+      "lap": 1,
+      "window": "steady",
+      "p95Ms": {
+        "original": 33.30000000000291,
+        "on": 33.39999999999418,
+        "off": 33.30000000000291
+      },
+      "onVsOriginalPct": 0.30030030027405896,
+      "onVsOffPct": 0.30030030027405896
+    },
+    {
+      "round": 1,
+      "lap": 2,
+      "window": "originalWindow",
+      "p95Ms": {
+        "original": 33.39999999999418,
+        "on": 33.30000000001746,
+        "off": 33.30000000001746
+      },
+      "onVsOriginalPct": -0.29940119753513184,
+      "onVsOffPct": 0.0
+    },
+    {
+      "round": 1,
+      "lap": 2,
+      "window": "steady",
+      "p95Ms": {
+        "original": 33.40000000000873,
+        "on": 33.39999999999418,
+        "off": 33.39999999999418
+      },
+      "onVsOriginalPct": -4.356515148629114e-11,
+      "onVsOffPct": 0.0
+    },
+    {
+      "round": 1,
+      "lap": 3,
+      "window": "originalWindow",
+      "p95Ms": {
+        "original": 33.30000000001746,
+        "on": 33.40000000002328,
+        "off": 33.39999999999418
+      },
+      "onVsOriginalPct": 0.3003003003176241,
+      "onVsOffPct": 8.713030297258229e-11
+    },
+    {
+      "round": 1,
+      "lap": 3,
+      "window": "steady",
+      "p95Ms": {
+        "original": 33.29999999998836,
+        "on": 33.30000000001746,
+        "off": 33.30000000001746
+      },
+      "onVsOriginalPct": 8.739675649849232e-11,
+      "onVsOffPct": 0.0
+    },
+    {
+      "round": 2,
+      "lap": 1,
+      "window": "originalWindow",
+      "p95Ms": {
+        "off": 33.39999999999418,
+        "on": 17.19999999999709,
+        "original": 33.30000000000291
+      },
+      "onVsOriginalPct": -48.348348348361604,
+      "onVsOffPct": -48.50299401197579
+    },
+    {
+      "round": 2,
+      "lap": 1,
+      "window": "steady",
+      "p95Ms": {
+        "off": 33.39999999999418,
+        "on": 17.19999999999709,
+        "original": 33.30000000000291
+      },
+      "onVsOriginalPct": -48.348348348361604,
+      "onVsOffPct": -48.50299401197579
+    },
+    {
+      "round": 2,
+      "lap": 2,
+      "window": "originalWindow",
+      "p95Ms": {
+        "off": 33.30000000001746,
+        "on": 17,
+        "original": 33.29999999998836
+      },
+      "onVsOriginalPct": -48.948948948931104,
+      "onVsOffPct": -48.948948948975726
+    },
+    {
+      "round": 2,
+      "lap": 2,
+      "window": "steady",
+      "p95Ms": {
+        "off": 33.39999999999418,
+        "on": 17.800000000017462,
+        "original": 33.39999999999418
+      },
+      "onVsOriginalPct": -46.706586826285736,
+      "onVsOffPct": -46.706586826285736
+    },
+    {
+      "round": 2,
+      "lap": 3,
+      "window": "originalWindow",
+      "p95Ms": {
+        "off": 33.39999999999418,
+        "on": 17.699999999982538,
+        "original": 33.30000000001746
+      },
+      "onVsOriginalPct": -46.84684684692716,
+      "onVsOffPct": -47.00598802399514
+    },
+    {
+      "round": 2,
+      "lap": 3,
+      "window": "steady",
+      "p95Ms": {
+        "off": 33.39999999999418,
+        "on": 17.60000000000582,
+        "original": 33.30000000001746
+      },
+      "onVsOriginalPct": -47.14714714715738,
+      "onVsOffPct": -47.305389221530284
+    },
+    {
+      "round": 3,
+      "lap": 1,
+      "window": "originalWindow",
+      "p95Ms": {
+        "on": 17.5,
+        "original": 17.69999999999709,
+        "off": 16.80000000000291
+      },
+      "onVsOriginalPct": -1.1299435028086058,
+      "onVsOffPct": 4.166666666648622
+    },
+    {
+      "round": 3,
+      "lap": 1,
+      "window": "steady",
+      "p95Ms": {
+        "on": 32.39999999999418,
+        "original": 32.29999999998836,
+        "off": 17.10000000000582
+      },
+      "onVsOriginalPct": 0.30959752323793666,
+      "onVsOffPct": 89.47368421042779
+    },
+    {
+      "round": 3,
+      "lap": 2,
+      "window": "originalWindow",
+      "p95Ms": {
+        "on": 17.70000000001164,
+        "original": 32.5,
+        "off": 16.79999999998836
+      },
+      "onVsOriginalPct": -45.53846153842572,
+      "onVsOffPct": 5.357142857285169
+    },
+    {
+      "round": 3,
+      "lap": 2,
+      "window": "steady",
+      "p95Ms": {
+        "on": 17.70000000001164,
+        "original": 32.80000000001746,
+        "off": 17.20000000001164
+      },
+      "onVsOriginalPct": -46.036585365846896,
+      "onVsOffPct": 2.9069767441840755
+    },
+    {
+      "round": 3,
+      "lap": 3,
+      "window": "originalWindow",
+      "p95Ms": {
+        "on": 17.699999999982538,
+        "original": 32.70000000001164,
+        "off": 17.60000000000582
+      },
+      "onVsOriginalPct": -45.87155963310019,
+      "onVsOffPct": 0.5681818180493403
+    },
+    {
+      "round": 3,
+      "lap": 3,
+      "window": "steady",
+      "p95Ms": {
+        "on": 17.60000000000582,
+        "original": 32.40000000002328,
+        "off": 17.60000000000582
+      },
+      "onVsOriginalPct": -45.67901234570009,
+      "onVsOffPct": 0.0
+    }
+  ],
+  "legacyIndexedPrimaryComparisons": [
+    {
+      "round": 1,
+      "lap": 1,
+      "p95Ms": {
+        "original": 33.299999999995634,
+        "on": 33.30000000000291,
+        "off": 33.29999999998836
+      },
+      "onVsOriginalPct": 2.184918912462308e-11,
+      "onVsOffPct": 4.369837824924616e-11
+    },
+    {
+      "round": 1,
+      "lap": 2,
+      "p95Ms": {
+        "original": 33.40000000000873,
+        "on": 33.39999999999418,
+        "off": 33.39999999999418
+      },
+      "onVsOriginalPct": -4.356515148629114e-11,
+      "onVsOffPct": 0.0
+    },
+    {
+      "round": 1,
+      "lap": 3,
+      "p95Ms": {
+        "original": 33.30000000001746,
+        "on": 33.40000000002328,
+        "off": 33.39999999999418
+      },
+      "onVsOriginalPct": 0.3003003003176241,
+      "onVsOffPct": 8.713030297258229e-11
+    },
+    {
+      "round": 2,
+      "lap": 1,
+      "p95Ms": {
+        "off": 33.39999999999418,
+        "on": 17.30000000000291,
+        "original": 33.30000000000291
+      },
+      "onVsOriginalPct": -48.048048048043846,
+      "onVsOffPct": -48.20359281435351
+    },
+    {
+      "round": 2,
+      "lap": 2,
+      "p95Ms": {
+        "off": 33.30000000001746,
+        "on": 17,
+        "original": 33.29999999998836
+      },
+      "onVsOriginalPct": -48.948948948931104,
+      "onVsOffPct": -48.948948948975726
+    },
+    {
+      "round": 2,
+      "lap": 3,
+      "p95Ms": {
+        "off": 33.39999999999418,
+        "on": 17.70000000001164,
+        "original": 33.30000000001746
+      },
+      "onVsOriginalPct": -46.84684684683976,
+      "onVsOffPct": -47.00598802390801
+    },
+    {
+      "round": 3,
+      "lap": 1,
+      "p95Ms": {
+        "on": 17.5,
+        "original": 17.70000000001164,
+        "off": 16.80000000000291
+      },
+      "onVsOriginalPct": -1.1299435028898852,
+      "onVsOffPct": 4.166666666648622
+    },
+    {
+      "round": 3,
+      "lap": 2,
+      "p95Ms": {
+        "on": 17.70000000001164,
+        "original": 32.70000000001164,
+        "off": 16.79999999998836
+      },
+      "onVsOriginalPct": -45.871559633011195,
+      "onVsOffPct": 5.357142857285169
+    },
+    {
+      "round": 3,
+      "lap": 3,
+      "p95Ms": {
+        "on": 17.70000000001164,
+        "original": 33.20000000001164,
+        "off": 17.60000000000582
+      },
+      "onVsOriginalPct": -46.686746987935436,
+      "onVsOffPct": 0.5681818182146969
+    }
+  ],
+  "decision": {
+    "recommendation": "HOLD formal acceptance; preserve pilot unchanged",
+    "guardPassed": false,
+    "failures": [
+      {
+        "round": 3,
+        "lap": 1,
+        "window": "steady",
+        "p95Ms": {
+          "on": 32.39999999999418,
+          "original": 32.29999999998836,
+          "off": 17.10000000000582
+        },
+        "onVsOriginalPct": 0.30959752323793666,
+        "onVsOffPct": 89.47368421042779
+      },
+      {
+        "round": 3,
+        "lap": 2,
+        "window": "originalWindow",
+        "p95Ms": {
+          "on": 17.70000000001164,
+          "original": 32.5,
+          "off": 16.79999999998836
+        },
+        "onVsOriginalPct": -45.53846153842572,
+        "onVsOffPct": 5.357142857285169
+      }
+    ],
+    "sampledFrameIntervals": 64800,
+    "facadeSpecificCausationEstablished": false
+  }
+}
