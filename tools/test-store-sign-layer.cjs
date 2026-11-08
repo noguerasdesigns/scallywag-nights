@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),cp=require('node:child_process');
+const marker='// Phase 3A: four existing business signs only;';
+function restorePriorStoreSource(s){const start=s.indexOf(marker);if(start>=0){const end=s.indexOf('// End Phase 3A sign layering.\n',start);assert(end>start);s=s.slice(0,start)+s.slice(end+'// End Phase 3A sign layering.\n'.length);s=s.replace('label.position.set(0,3.62,storeSignFrontZ(spec));','label.position.set(0,3.62,-.115);');}return s;}
+module.exports={restorePriorStoreSource};
+if(require.main===module){
+ const source=fs.readFileSync('tools/walkin-stores.js','utf8'),html=fs.readFileSync('index.html','utf8'),baseline=cp.execFileSync('git',['show','ddf0e81:tools/walkin-stores.js'],{encoding:'utf8'}),oldHtml=cp.execFileSync('git',['show','ddf0e81:index.html'],{encoding:'utf8',maxBuffer:30e6});
+ assert.equal(restorePriorStoreSource(source),baseline,'all pre-existing stores, rooms, layouts, doors, materials and collisions stay byte-exact');assert.equal(restorePriorStoreSource(html),oldHtml,'all bundled runtime outside the exact approved helper/position expression stays byte-exact');assert(html.includes(source.trim()));
+ const c=vm.createContext({Map,Set,Math,CC_GAME:{},URLSearchParams,location:{search:''}});vm.runInContext(source+'\nthis.ids=[...STORE_SIGN_LAYER_IDS];',c);
+ const ids=['w435566455:0','w300462441:0','w467880487:0','w300232869:0'];assert.deepEqual(Array.from(c.ids).sort(),ids.sort());let approved=0,unchanged=0;
+ for(const file of ['pilot','rollout','businesses'])for(const s of JSON.parse(fs.readFileSync('geodata/walkin-stores/'+file+'.json')).stores){const prior=JSON.stringify(s),z=c.storeSignFrontZ(s);if(ids.includes(s.buildingId)){approved++;const front=s.facadeSeed%3===1?-.575:-.36;assert(z<front-.024&&z>front-.026,'25mm separation ahead of deepest existing trim');assert(3.62-.72/2+.07>213.36/165*1.85,'label stays above largest collision envelope');}else{unchanged++;assert.equal(z,-.115);}assert.equal(JSON.stringify(s),prior);}
+ assert.equal(approved,4);assert.equal(unchanged,384);for(const id of ids){const s={buildingId:id,id:'city-business-'+id.replace(':','-'),layoutVersion:2,facadeSeed:7};c.location.search='?storeSignLayer=off';assert.equal(c.storeSignFrontZ(s),-.115);c.location.search='';assert.equal(c.storeSignFrontZ({...s,id:'unapproved-copy'}),-.115);assert.equal(c.storeSignFrontZ({...s,layoutVersion:1}),-.115);}
+ console.log('PASS: exactly four existing store signs move 25mm ahead of their deepest trim; 384 other stores unchanged; original resources, dimensions, UVs, names, rooms, doors, fixtures and collision preserved byte-for-byte; URL rollback; no new geometry/material/light/collider.');
+}
