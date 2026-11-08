@@ -32,6 +32,11 @@ function addCell(x){const cell={file:x+'_0.json',x,z:0};geo.data.chunks.push(cel
 })().catch(e=>{console.error(e);process.exitCode=1;});
 // Enforce bundle/source identity and preservation outside the explicitly scoped adapter.
 const cp=require('node:child_process'),html=fs.readFileSync('index.html','utf8'),baseline=cp.execFileSync('git',['show','4969eff:index.html'],{encoding:'utf8',maxBuffer:30e6});
-function outsideAdapter(s){const a=s.indexOf('// Geographic placement adapter.'),b=s.indexOf('// Generated architecture occupies',a);return s.slice(0,a)+s.slice(b);}
+function outsideAdapter(s){
+ // Phase 2B's separately tested, four-ID passive layer is an approved later change.
+ // Restore only that exact queue hook and remove its appended namespace before the old scope comparison.
+ const pilot=s.indexOf('\n// Four-building passive facade pilot.');if(pilot>=0){const end=s.indexOf('// Geographic placement adapter.',pilot);s=s.slice(0,pilot)+'\n'+s.slice(end);s=s.replace('function queueArchitecturalLobby(spec,parent){if(spec){GROUND_FLOORS.pending.set(spec.id,{spec,parent});installPilotFacade(spec,parent);}}','function queueArchitecturalLobby(spec,parent){if(spec)GROUND_FLOORS.pending.set(spec.id,{spec,parent});}');}
+ const a=s.indexOf('// Geographic placement adapter.'),b=s.indexOf('// Generated architecture occupies',a);return s.slice(0,a)+s.slice(b);
+}
 assert.equal(outsideAdapter(html),outsideAdapter(baseline),'all unrelated runtime code must remain byte-identical');
 assert(html.includes(source),'bundled geographic adapter must match its editable source');
