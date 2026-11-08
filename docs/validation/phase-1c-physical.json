@@ -1,0 +1,264 @@
+{
+  "completed": true,
+  "guard": null,
+  "actorsUnchanged": true,
+  "storageIsolation": {
+    "isolated": true,
+    "persistentWritesForwarded": 0
+  },
+  "ambientStorageChangedDuringRun": false,
+  "cameraDistanceMetres": 0,
+  "scope": "paused instrumented camera traversal plus detached exact collision-function probes; no live navigation or player movement",
+  "rows": [],
+  "physical": [
+    {
+      "id": "brickell-key-geometry",
+      "scope": "existing historical physical path; destination access remains held",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 6683,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "mainland-public-start",
+      "scope": "representative mainland source-route section",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 1201,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "port-lot-review",
+      "scope": "actual route section nearest source lot w435882523",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 803,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "port-arrival",
+      "scope": "representative Port route arrival; ground-vehicle access is held",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 1211,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "mainland-anchor-connector",
+      "scope": "21.496m off-network source anchor connector, approval pending",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 144,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "door-approach-1",
+      "scope": "existing original door external approach only; no interior transfer invoked",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 21,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "door-approach-2",
+      "scope": "existing original door external approach only; no interior transfer invoked",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 21,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "door-approach-3",
+      "scope": "existing original door external approach only; no interior transfer invoked",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 21,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "lobby-w954745216:0",
+      "scope": "existing fitted proximity-door lobby; physical fixture only",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 54,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "lobby-w483446239:0",
+      "scope": "existing fitted proximity-door lobby; physical fixture only",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 54,
+      "blocked": 0,
+      "unsupported": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 0,
+      "examples": [],
+      "missingRoomStates": 0,
+      "status": "representative-physical-pass",
+      "runtimeEligible": false
+    },
+    {
+      "id": "skydeck-activity-waypoint-links",
+      "scope": "straight links between existing activity waypoints, not a replacement for authored A* routes",
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "samples": 748,
+      "blocked": 279,
+      "unsupported": 0,
+      "lowHeadroom": 111,
+      "stepDiscontinuities": 0,
+      "maxCorrectionMetres": 2.0139,
+      "examples": [
+        {
+          "worldXZ": [
+            3111.191304503893,
+            -559.1179725875071
+          ],
+          "wantedXZ": [
+            3111.3383633274225,
+            -559.1473843522131
+          ],
+          "actualXZ": [
+            3111.26362324127,
+            -559.2238920905653
+          ],
+          "feet": 110,
+          "nearbyColliderRefs": [
+            "installed-solid"
+          ]
+        },
+        {
+          "worldXZ": [
+            3111.3383633274225,
+            -559.1473843522131
+          ],
+          "wantedXZ": [
+            3111.4854221509518,
+            -559.1767961169189
+          ],
+          "actualXZ": [
+            3111.2990827496583,
+            -559.3586346079313
+          ],
+          "feet": 110,
+          "nearbyColliderRefs": [
+            "installed-solid"
+          ]
+        },
+        {
+          "worldXZ": [
+            3111.4854221509518,
+            -559.1767961169189
+          ],
+          "wantedXZ": [
+            3111.632480974481,
+            -559.2062078816248
+          ],
+          "actualXZ": [
+            3111.392748091001,
+            -559.5355395715349
+          ],
+          "feet": 110,
+          "nearbyColliderRefs": [
+            "installed-solid"
+          ]
+        },
+        {
+          "worldXZ": [
+            3111.632480974481,
+            -559.2062078816248
+          ],
+          "wantedXZ": [
+            3111.779539798011,
+            -559.2356196463306
+          ],
+          "actualXZ": [
+            3111.5106441445846,
+            -559.7435936597445
+          ],
+          "feet": 110,
+          "nearbyColliderRefs": [
+            "installed-solid"
+          ]
+        }
+      ],
+      "missingRoomStates": 0,
+      "status": "held-findings",
+      "runtimeEligible": false
+    }
+  ]
+}

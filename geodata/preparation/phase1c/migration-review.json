@@ -1,0 +1,2551 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "runtimeEnabled": false,
+  "baseline": "5e71015",
+  "reviewed": 158,
+  "readinessCounts": {
+    "runtime-selected-identity-review": 5,
+    "existing-heuristic-needs-approval": 30,
+    "pending-source-or-instance-review": 61,
+    "source-backed-proposal-review": 19,
+    "already-integrated-frame": 43
+  },
+  "records": [
+    {
+      "sourceId": "default:0/hq",
+      "kind": "gang-hq",
+      "readiness": "runtime-selected-identity-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placeBosses/hqDoor"
+      ],
+      "reason": "Existing HQ door selector; chosen door/affiliation must be observed in a later approved instance inventory, not invented."
+    },
+    {
+      "sourceId": "default:0/spots/0",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2102.9322619535606,
+        153.19623156399373
+      ]
+    },
+    {
+      "sourceId": "default:0/spots/1",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2102.9322619535606,
+        153.19623156399373
+      ]
+    },
+    {
+      "sourceId": "default:0/route/0",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2110.780810273019,
+        -323.0492272047658
+      ]
+    },
+    {
+      "sourceId": "default:0/route/1",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2013.082113798186,
+        823.1393217621678
+      ]
+    },
+    {
+      "sourceId": "default:0/route/2",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        1817.276,
+        1836.18
+      ]
+    },
+    {
+      "sourceId": "default:0/route/3",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2110.780810273019,
+        -323.0492272047658
+      ]
+    },
+    {
+      "sourceId": "default:1/hq",
+      "kind": "gang-hq",
+      "readiness": "runtime-selected-identity-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placeBosses/hqDoor"
+      ],
+      "reason": "Existing HQ door selector; chosen door/affiliation must be observed in a later approved instance inventory, not invented."
+    },
+    {
+      "sourceId": "default:1/spots/0",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2997.529045004799,
+        866.8845815689524
+      ]
+    },
+    {
+      "sourceId": "default:1/spots/1",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2997.529045004799,
+        866.8845815689524
+      ]
+    },
+    {
+      "sourceId": "default:1/route/0",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2820.659091816008,
+        609.563621130133
+      ]
+    },
+    {
+      "sourceId": "default:1/route/1",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        3377.946393032293,
+        -766.4291635872173
+      ]
+    },
+    {
+      "sourceId": "default:1/route/2",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        3377.946393032293,
+        -766.4291635872173
+      ]
+    },
+    {
+      "sourceId": "default:1/route/3",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2820.659091816008,
+        609.563621130133
+      ]
+    },
+    {
+      "sourceId": "default:2/hq",
+      "kind": "gang-hq",
+      "readiness": "runtime-selected-identity-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placeBosses/hqDoor"
+      ],
+      "reason": "Existing HQ door selector; chosen door/affiliation must be observed in a later approved instance inventory, not invented."
+    },
+    {
+      "sourceId": "default:2/spots/0",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2561.246,
+        -508.239
+      ]
+    },
+    {
+      "sourceId": "default:2/spots/1",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        3013.36307096024,
+        -575.2144060090773
+      ]
+    },
+    {
+      "sourceId": "default:2/route/0",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2561.246,
+        -508.239
+      ]
+    },
+    {
+      "sourceId": "default:2/route/1",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        3381.964441135094,
+        -634.9512171978056
+      ]
+    },
+    {
+      "sourceId": "default:2/route/2",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        3253.81,
+        -663.9
+      ]
+    },
+    {
+      "sourceId": "default:2/route/3",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2561.246,
+        -508.239
+      ]
+    },
+    {
+      "sourceId": "default:3/hq",
+      "kind": "gang-hq",
+      "readiness": "runtime-selected-identity-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placeBosses/hqDoor"
+      ],
+      "reason": "Existing HQ door selector; chosen door/affiliation must be observed in a later approved instance inventory, not invented."
+    },
+    {
+      "sourceId": "default:3/spots/0",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2895.8888598816766,
+        626.9520743176082
+      ]
+    },
+    {
+      "sourceId": "default:3/spots/1",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2618.3562584257234,
+        774.6589212711066
+      ]
+    },
+    {
+      "sourceId": "default:3/route/0",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2895.8888598816766,
+        626.9520743176082
+      ]
+    },
+    {
+      "sourceId": "default:3/route/1",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2081.400649038543,
+        705.8778085299244
+      ]
+    },
+    {
+      "sourceId": "default:3/route/2",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2618.346,
+        871.791
+      ]
+    },
+    {
+      "sourceId": "default:3/route/3",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2895.8888598816766,
+        626.9520743176082
+      ]
+    },
+    {
+      "sourceId": "default:4/hq",
+      "kind": "gang-hq",
+      "readiness": "runtime-selected-identity-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placeBosses/hqDoor"
+      ],
+      "reason": "Existing HQ door selector; chosen door/affiliation must be observed in a later approved instance inventory, not invented."
+    },
+    {
+      "sourceId": "default:4/spots/0",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        3028.514,
+        128.95
+      ]
+    },
+    {
+      "sourceId": "default:4/spots/1",
+      "kind": "home",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.spots"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2185.499,
+        705.904
+      ]
+    },
+    {
+      "sourceId": "default:4/route/0",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2922.525709391896,
+        164.71976635827954
+      ]
+    },
+    {
+      "sourceId": "default:4/route/1",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        3039.671506835264,
+        427.8598166298061
+      ]
+    },
+    {
+      "sourceId": "default:4/route/2",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        3012.5386043377234,
+        796.12984387199
+      ]
+    },
+    {
+      "sourceId": "default:4/route/3",
+      "kind": "patrol-anchor",
+      "readiness": "existing-heuristic-needs-approval",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:GANGS.route"
+      ],
+      "reason": "Mathematically present but not an approved home/patrol/neighborhood destination.",
+      "observedWorldXZ": [
+        2185.499,
+        705.904
+      ]
+    },
+    {
+      "sourceId": "transit-data/mover",
+      "kind": "metro-route",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/0",
+      "kind": "metro-station",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "n462517397",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Brickell",
+          "tags": {
+            "name": "Brickell",
+            "network": "MDT",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "subway",
+            "subway": "yes"
+          },
+          "worldXZ": [
+            2414.0905782164236,
+            213.1836309189363
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        },
+        {
+          "sourceId": "n462742178",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Brickell",
+          "tags": {
+            "monorail": "yes",
+            "name": "Brickell",
+            "network": "MDT",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "monorail"
+          },
+          "worldXZ": [
+            2432.861463309591,
+            330.7002689995575
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "Exact cached station-name matches only; mode/platform/entrance/route identity and approval still required."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/1",
+      "kind": "metro-station",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "n462742190",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Riverwalk",
+          "tags": {
+            "monorail": "yes",
+            "name": "Riverwalk",
+            "network": "MDT",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "monorail",
+            "wikidata": "Q7338787"
+          },
+          "worldXZ": [
+            2700.3618045584035,
+            -590.6240152247574
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "Exact cached station-name matches only; mode/platform/entrance/route identity and approval still required."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/2",
+      "kind": "metro-station",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "Exact cached station-name matches only; mode/platform/entrance/route identity and approval still required."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/3",
+      "kind": "metro-station",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "n462742181",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Tenth Street Promenade",
+          "tags": {
+            "gtfs_id": "8212",
+            "monorail": "yes",
+            "name": "Tenth Street Promenade",
+            "network": "MDT",
+            "ntd_id": "4034",
+            "old_route_ref": "24",
+            "operator": "Miami-Dade Transit",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "monorail",
+            "was:highway": "bus_stop",
+            "wikidata": "Q7700881"
+          },
+          "worldXZ": [
+            2703.9618375647524,
+            188.63310388961798
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "Exact cached station-name matches only; mode/platform/entrance/route identity and approval still required."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/4",
+      "kind": "metro-station",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "n6997477912",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Financial District",
+          "tags": {
+            "monorail": "yes",
+            "name": "Financial District",
+            "network": "MDT",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "monorail",
+            "wikidata": "Q5449592"
+          },
+          "worldXZ": [
+            2668.830689015492,
+            585.4809459358348
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "Exact cached station-name matches only; mode/platform/entrance/route identity and approval still required."
+    },
+    {
+      "sourceId": "transit-data/rail",
+      "kind": "metro-route",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "transit-data/rail/stations/0",
+      "kind": "metro-station",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "n6612182883",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Government Center",
+          "tags": {
+            "name": "Government Center",
+            "network": "MDT",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "subway",
+            "subway": "yes",
+            "wheelchair": "yes",
+            "wikidata": "Q5588707",
+            "wikipedia": "en:Government Center (MDT station)"
+          },
+          "worldXZ": [
+            2349.1043208136525,
+            -1146.4072972211154
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        },
+        {
+          "sourceId": "n8430170707",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Government Center",
+          "tags": {
+            "monorail": "yes",
+            "name": "Government Center",
+            "network": "MDT",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "monorail",
+            "wheelchair": "yes",
+            "wikidata": "Q5588707",
+            "wikipedia": "en:Government Center (MDT station)"
+          },
+          "worldXZ": [
+            2349.144467153581,
+            -1146.2743628589626
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "Exact cached station-name matches only; mode/platform/entrance/route identity and approval still required."
+    },
+    {
+      "sourceId": "transit-data/rail/stations/1",
+      "kind": "metro-station",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "n462517397",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Brickell",
+          "tags": {
+            "name": "Brickell",
+            "network": "MDT",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "subway",
+            "subway": "yes"
+          },
+          "worldXZ": [
+            2414.0905782164236,
+            213.1836309189363
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        },
+        {
+          "sourceId": "n462742178",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Brickell",
+          "tags": {
+            "monorail": "yes",
+            "name": "Brickell",
+            "network": "MDT",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "monorail"
+          },
+          "worldXZ": [
+            2432.861463309591,
+            330.7002689995575
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "Exact cached station-name matches only; mode/platform/entrance/route identity and approval still required."
+    },
+    {
+      "sourceId": "transit-data/rail/stations/2",
+      "kind": "metro-station",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "n462429749",
+          "sourceRef": "geodata/cache/miami_osm_overpass.json",
+          "name": "Vizcaya",
+          "tags": {
+            "name": "Vizcaya",
+            "network": "MDT",
+            "public_transport": "station",
+            "railway": "station",
+            "station": "subway",
+            "subway": "yes",
+            "wheelchair": "yes",
+            "wikidata": "Q7938003"
+          },
+          "worldXZ": [
+            780.4987626509644,
+            1773.1128269804278
+          ],
+          "pointKind": "source-node",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html#transit-data"
+      ],
+      "reason": "Exact cached station-name matches only; mode/platform/entrance/route identity and approval still required."
+    },
+    {
+      "sourceId": "extra-data/jail",
+      "kind": "jail",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#extra-data"
+      ],
+      "reason": "Cached prison POI context only; no entrance, interior, cell or transfer coordinates approved."
+    },
+    {
+      "sourceId": "extra-data/cells/0",
+      "kind": "jail-cell",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#extra-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "extra-data/cells/1",
+      "kind": "jail-cell",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#extra-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "extra-data/cells/2",
+      "kind": "jail-cell",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#extra-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "extra-data/cells/3",
+      "kind": "jail-cell",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#extra-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "extra-data/cells/4",
+      "kind": "jail-cell",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#extra-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "extra-data/cells/5",
+      "kind": "jail-cell",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#extra-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "extra-data/cells/6",
+      "kind": "jail-cell",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#extra-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "extra-data/cells/7",
+      "kind": "jail-cell",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#extra-data"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/0",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/1",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/2",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/3",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/4",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/5",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/6",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/7",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/8",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/9",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/10",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/11",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/12",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/13",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HATCHES/14",
+      "kind": "hatch",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:HATCH_NAMES/pts"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "PICKS/spots/0",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/1",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/2",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/3",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/4",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/5",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/6",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/7",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/8",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:1",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            2086.4839807278795,
+            0,
+            -334.99507741302887
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/spots/9",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/10",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/11",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/12",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/13",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/14",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/spots/15",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/ROOF/0",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:27",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            2960.649543499968,
+            64,
+            807.5745065221047
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/1",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:31",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            3066.6498039390726,
+            64,
+            -55.027330075139325
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/2",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:10",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            2599.6022406049756,
+            56,
+            721.7478594259951
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/3",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:35",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            2807.479216387274,
+            64,
+            659.1844510397656
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/4",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:6",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            1839.9216559866977,
+            44,
+            1825.846582050624
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/5",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:20",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            3280.853967829792,
+            52,
+            -656.4815546557891
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/6",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:3",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            2293.774927318036,
+            40,
+            498.40208958576443
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/7",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:16",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            2932.6297672683813,
+            52,
+            128.421894272781
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/8",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:22",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            3101.609338347125,
+            56,
+            49.71493649778376
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/9",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:12",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            2062.443000877188,
+            56,
+            678.879957013256
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/ROOF/10",
+      "kind": "pickup",
+      "readiness": "source-backed-proposal-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [
+        {
+          "sourceId": "building:33",
+          "sourceRef": "geodata/brickell/source-inventory.json + runtime.placements",
+          "worldXYZ": [
+            2990.131452308135,
+            56,
+            883.3082221591759
+          ],
+          "pointKind": "existing-source-location-rigid-transform",
+          "approval": "pending",
+          "applied": false
+        }
+      ],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "Unique authored building footprint contains original pickup; Y retained, actual roof/support and gameplay placement must be checked."
+    },
+    {
+      "sourceId": "PICKS/extra/0",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/extra/1",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/extra/2",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/extra/3",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/extra/4",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "PICKS/extra/5",
+      "kind": "pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:placePickups"
+      ],
+      "reason": "No unique original authored building owner; no nearest-point guess permitted."
+    },
+    {
+      "sourceId": "building:1/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2085.6356999045856,
+        -320.84301679823386
+      ]
+    },
+    {
+      "sourceId": "building:2/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2107.8694832386436,
+        172.0052728220986
+      ]
+    },
+    {
+      "sourceId": "building:3/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2288.760323891489,
+        486.2183558625084
+      ]
+    },
+    {
+      "sourceId": "building:4/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        1951.582959119024,
+        1353.7369857258068
+      ]
+    },
+    {
+      "sourceId": "building:5/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2089.0731071834402,
+        813.2872640355544
+      ]
+    },
+    {
+      "sourceId": "building:6/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        1838.3932140245656,
+        1830.51421221961
+      ]
+    },
+    {
+      "sourceId": "building:7/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2026.4013750465797,
+        830.2044279725542
+      ]
+    },
+    {
+      "sourceId": "building:8/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2545.831344171191,
+        -520.4457789258555
+      ]
+    },
+    {
+      "sourceId": "building:9/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2505.3820297746024,
+        197.11802114191534
+      ]
+    },
+    {
+      "sourceId": "building:10/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2595.022200359093,
+        721.8010002896938
+      ]
+    },
+    {
+      "sourceId": "building:11/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2201.145026246542,
+        716.6075245699012
+      ]
+    },
+    {
+      "sourceId": "building:12/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2068.916556183248,
+        693.1546695713491
+      ]
+    },
+    {
+      "sourceId": "building:13/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2599.590304875504,
+        880.2230203467855
+      ]
+    },
+    {
+      "sourceId": "building:14/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3008.6988654825273,
+        -536.5866701159479
+      ]
+    },
+    {
+      "sourceId": "building:15/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2997.2933431198717,
+        -332.08686153082806
+      ]
+    },
+    {
+      "sourceId": "building:16/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2927.4563825605724,
+        139.8290534019888
+      ]
+    },
+    {
+      "sourceId": "building:17/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3026.1111871823036,
+        145.5910481160842
+      ]
+    },
+    {
+      "sourceId": "building:18/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2818.167925178482,
+        757.7625979149898
+      ]
+    },
+    {
+      "sourceId": "building:19/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2633.786674342768,
+        778.322454332927
+      ]
+    },
+    {
+      "sourceId": "building:20/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3265.5827924298196,
+        -654.9306008965254
+      ]
+    },
+    {
+      "sourceId": "building:21/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3375.556256650732,
+        -654.1051086029015
+      ]
+    },
+    {
+      "sourceId": "building:22/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3099.9486507248744,
+        36.79453294231789
+      ]
+    },
+    {
+      "sourceId": "building:23/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3048.220000777445,
+        418.8136564743851
+      ]
+    },
+    {
+      "sourceId": "building:24/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3015.566472078062,
+        813.9697524384035
+      ]
+    },
+    {
+      "sourceId": "building:25/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2993.8404389145676,
+        752.9392361223203
+      ]
+    },
+    {
+      "sourceId": "building:26/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3043.0105367556457,
+        622.3631514416124
+      ]
+    },
+    {
+      "sourceId": "building:27/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2971.7920579463694,
+        814.155203024793
+      ]
+    },
+    {
+      "sourceId": "building:28/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2891.455679834338,
+        645.2416803843499
+      ]
+    },
+    {
+      "sourceId": "building:29/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3283.9869998412805,
+        -728.8007902380333
+      ]
+    },
+    {
+      "sourceId": "building:30/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3375.735240295315,
+        -733.9855042608834
+      ]
+    },
+    {
+      "sourceId": "building:31/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3066.4792773048543,
+        -39.328476821302516
+      ]
+    },
+    {
+      "sourceId": "building:32/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        3033.3368576729567,
+        380.07850979525585
+      ]
+    },
+    {
+      "sourceId": "building:33/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2991.7164049031635,
+        873.8542321976561
+      ]
+    },
+    {
+      "sourceId": "building:34/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2866.1827579201486,
+        560.0963330044339
+      ]
+    },
+    {
+      "sourceId": "building:35/door",
+      "kind": "building-interaction",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "geodata/brickell/source-inventory.json"
+      ],
+      "reason": "Existing rigid transform; preserve and do not transform twice.",
+      "observedWorldXZ": [
+        2811.7332952812876,
+        647.5428708324959
+      ]
+    },
+    {
+      "sourceId": "tower-data/pool",
+      "kind": "activity",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#tower-data"
+      ],
+      "reason": "Existing tower-relative transform; activity identity preserved. Vertical/interaction access remains separate."
+    },
+    {
+      "sourceId": "tower-data/bar",
+      "kind": "activity",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#tower-data"
+      ],
+      "reason": "Existing tower-relative transform; activity identity preserved. Vertical/interaction access remains separate."
+    },
+    {
+      "sourceId": "tower-data/lounge",
+      "kind": "activity",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#tower-data"
+      ],
+      "reason": "Existing tower-relative transform; activity identity preserved. Vertical/interaction access remains separate."
+    },
+    {
+      "sourceId": "tower-data/helipad",
+      "kind": "activity",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#tower-data"
+      ],
+      "reason": "Existing tower-relative transform; activity identity preserved. Vertical/interaction access remains separate."
+    },
+    {
+      "sourceId": "tower-data/elevator",
+      "kind": "activity",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#tower-data"
+      ],
+      "reason": "Existing tower-relative transform; activity identity preserved. Vertical/interaction access remains separate."
+    },
+    {
+      "sourceId": "tower-data/dance",
+      "kind": "activity",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#tower-data"
+      ],
+      "reason": "Existing tower-relative transform; activity identity preserved. Vertical/interaction access remains separate."
+    },
+    {
+      "sourceId": "tower-data/tattooDoor",
+      "kind": "activity",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#tower-data"
+      ],
+      "reason": "Existing tower-relative transform; activity identity preserved. Vertical/interaction access remains separate."
+    },
+    {
+      "sourceId": "tower-data/lobbyDoor",
+      "kind": "activity",
+      "readiness": "already-integrated-frame",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html#tower-data"
+      ],
+      "reason": "Existing tower-relative transform; activity identity preserved. Vertical/interaction access remains separate."
+    },
+    {
+      "sourceId": "actor.home",
+      "kind": "dynamic-home",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:makeGangster/spawnCivAt/respawnCharacter"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "CHARACTER_PLACEMENT.records",
+      "kind": "saved-location",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "tools/character-placement.js"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "INTERIORS",
+      "kind": "interior-instance",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:buildInterior"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "BobbyBeyond.network",
+      "kind": "activity",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "tools/skydeck-staff.js:buildBobbyNetwork"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "policeHQ.facilities",
+      "kind": "agency-location",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "tools/port-police-hq.js"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "RIOT.front",
+      "kind": "activity",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:startRiot"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "pickups.drop",
+      "kind": "dynamic-pickup",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:dropPickup"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "WANDER_PTS",
+      "kind": "patrol-anchor",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:WANDER_PTS"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "HELI.legacyPad",
+      "kind": "transport-anchor",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:loadHeli/boardHeli"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "AVS.legacyLanes",
+      "kind": "transport-anchor",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:CYBER.avs"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "summon.followers",
+      "kind": "dynamic-home",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:summon/updateScally"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "CLASHES",
+      "kind": "activity",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:CLASHES"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    },
+    {
+      "sourceId": "INTERIORS.fishing",
+      "kind": "activity",
+      "readiness": "pending-source-or-instance-review",
+      "migrationApplied": false,
+      "approvedDestination": null,
+      "proposals": [],
+      "evidence": [
+        "index.html:buildInterior/placeTowerCast"
+      ],
+      "reason": "No verified fixed destination or instance identity. Keep pending; do not read or change user-created placements."
+    }
+  ]
+}

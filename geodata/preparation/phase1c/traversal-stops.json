@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "status": "camera-validation-only",
+  "runtimeEnabled": false,
+  "stops": [
+    {
+      "id": "brickell-spawn",
+      "worldXZ": [
+        2922.525709391896,
+        164.71976635827954
+      ],
+      "sourceRef": "runtime.spawn"
+    },
+    {
+      "id": "west-coverage",
+      "worldXZ": [
+        755.069,
+        -2027.434
+      ],
+      "sourceRef": "geodata/brickell/runtime.json",
+      "osmWayId": "w11154503",
+      "pointIndex": 2,
+      "status": "camera-sample-only"
+    },
+    {
+      "id": "south-coverage",
+      "worldXZ": [
+        758.371,
+        2389.716
+      ],
+      "sourceRef": "geodata/brickell/runtime.json",
+      "osmWayId": "w771610950",
+      "pointIndex": 3,
+      "status": "camera-sample-only"
+    },
+    {
+      "id": "brickell-key",
+      "worldXZ": [
+        3520.868,
+        -168.839
+      ],
+      "sourceRef": "brickell-key-route.json"
+    },
+    {
+      "id": "north-coverage",
+      "worldXZ": [
+        1073.879,
+        -2690.481
+      ],
+      "sourceRef": "geodata/brickell/runtime.json",
+      "osmWayId": "w11130838",
+      "pointIndex": 5,
+      "status": "camera-sample-only"
+    },
+    {
+      "id": "port-spawn",
+      "worldXZ": [
+        5736.21,
+        -785.466
+      ],
+      "sourceRef": "portmiami/runtime.json"
+    },
+    {
+      "id": "east-port-coverage",
+      "worldXZ": [
+        7060.411,
+        -290.047
+      ],
+      "sourceRef": "geodata/brickell/runtime.json",
+      "osmWayId": "w1302246412",
+      "pointIndex": 14,
+      "status": "camera-sample-only"
+    },
+    {
+      "id": "brickell-return",
+      "worldXZ": [
+        2922.525709391896,
+        164.71976635827954
+      ],
+      "sourceRef": "runtime.spawn"
+    }
+  ]
+}

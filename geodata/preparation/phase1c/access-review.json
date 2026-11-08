@@ -1,0 +1,5009 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "runtimeEnabled": false,
+  "authorizationGrants": [],
+  "policy": "No global police override. Explicit source tags plus reviewed way-scoped evidence would be needed; none approved.",
+  "cachedCategories": {
+    "public-assumption-only": 21963,
+    "restricted": 1579,
+    "public-explicit": 249,
+    "conditional-held": 6,
+    "destination-only": 10,
+    "permissive-review": 59,
+    "unknown-held": 9
+  },
+  "ways": [
+    {
+      "osmWayId": "w38997223",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Local",
+        "access": "destination",
+        "bicycle": "designated",
+        "bridge": "yes",
+        "cycleway:right": "shared_lane",
+        "highway": "residential",
+        "lanes": "2",
+        "layer": "1",
+        "name": "Brickell Key Drive",
+        "name:etymology:wikidata": "Q4965978",
+        "oneway": "yes",
+        "sidewalk": "separate",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "destination-only",
+        "sourceKey": "access",
+        "sourceValue": "destination",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "destination-only",
+        "sourceKey": "access",
+        "sourceValue": "destination",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w38997220",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Local",
+        "access": "destination",
+        "bicycle": "designated",
+        "bridge": "yes",
+        "cycleway:right": "shared_lane",
+        "highway": "residential",
+        "lanes": "2",
+        "layer": "1",
+        "maxspeed": "30 mph",
+        "name": "Brickell Key Drive",
+        "name:etymology:wikidata": "Q4965978",
+        "oneway": "yes",
+        "sidewalk": "separate",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "destination-only",
+        "sourceKey": "access",
+        "sourceValue": "destination",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "destination-only",
+        "sourceKey": "access",
+        "sourceValue": "destination",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w38964479",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Minor Arterial",
+        "NHS": "intermodal",
+        "bridge": "yes",
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "layer": "1",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk": "no"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w42778597",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Minor Arterial",
+        "NHS": "intermodal",
+        "bridge": "yes",
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "layer": "1",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w11169964",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Minor Arterial",
+        "NHS": "intermodal",
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk": "right",
+        "turn:lanes": "slight_left;through|none|none|right"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w38964714",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Minor Arterial",
+        "NHS": "intermodal",
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk:right": "separate"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w87573107",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Minor Arterial",
+        "NHS": "intermodal",
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk": "no"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w515940729",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Minor Arterial",
+        "NHS": "intermodal",
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk": "right"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w587577191",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Minor Arterial",
+        "NHS": "intermodal",
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "placement": "middle_of:3",
+        "ref": "SR 886",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "turn:lanes": "left|through|through|through;right"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w617152562",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Minor Arterial",
+        "NHS": "intermodal",
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk": "no"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w1385131766",
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "tags": {
+        "HFCS": "Urban Minor Arterial",
+        "NHS": "intermodal",
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk": "no",
+        "turn:lanes": "left|through|through|through"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w11169967",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "4",
+        "maxspeed": "15 mph",
+        "maxspeed:type": "sign",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial",
+        "tiger:zip_left": "33132",
+        "tiger:zip_right": "33132"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w43180752",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "bridge": "yes",
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "1",
+        "layer": "1",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w48421721",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "HFCS": "Urban Minor Arterial",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "NHS": "intermodal",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk": "no",
+        "sidewalk:both": "no",
+        "surface": "concrete"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w48421722",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "HFCS": "Urban Minor Arterial",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "NHS": "intermodal",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk:both": "no",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w86847705",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "HFCS": "Urban Minor Arterial",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "40 mph",
+        "maxspeed:advisory": "40 mph",
+        "name": "Port Boulevard",
+        "NHS": "intermodal",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "surface": "concrete"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w117810518",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "access": "no",
+        "highway": "tertiary",
+        "name": "East Port Boulevard",
+        "sidewalk:both": "no",
+        "source": "Yahoo",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "restricted",
+        "sourceKey": "access",
+        "sourceValue": "no",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "restricted",
+        "sourceKey": "access",
+        "sourceValue": "no",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w134544938",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "tiger:cfcc": "A49",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w134544939",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w161932688",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "access": "no",
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "2",
+        "motor_vehicle": "no",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial",
+        "tiger:zip_left": "33132",
+        "tiger:zip_right": "33132"
+      },
+      "pedestrian": {
+        "category": "restricted",
+        "sourceKey": "access",
+        "sourceValue": "no",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "restricted",
+        "sourceKey": "motor_vehicle",
+        "sourceValue": "no",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w161932689",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "destination": "Cargo",
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "tiger:cfcc": "A49",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial",
+        "turn:lanes": "merge_to_right|none"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w161932690",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "highway": "tertiary",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "surface": "asphalt",
+        "tiger:cfcc": "A49",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w197370866",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "HFCS": "Urban Minor Arterial",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "NHS": "intermodal",
+        "oneway": "yes",
+        "ref": "SR 886",
+        "sidewalk": "no",
+        "sidewalk:both": "no",
+        "source:maxspeed": "FDOT \"Maximum Speed Limits\" GIS data, updated August 27, 2011: http://www.dot.state.fl.us/planning/statistics/gis/roaddata.shtm",
+        "surface": "asphalt",
+        "tiger:cfcc": "A49",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w283838525",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "destination": "Miami Beach;Downtown",
+        "destination:ref": "US 1",
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w283838526",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "2",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial",
+        "tiger:zip_left": "33132",
+        "tiger:zip_right": "33132"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w352281862",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "bridge": "yes",
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "2",
+        "layer": "1",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial",
+        "tiger:zip_left": "33132",
+        "tiger:zip_right": "33132"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w352281863",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "35 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "tiger:cfcc": "A49",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w475614718",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial",
+        "tiger:zip_left": "33132",
+        "tiger:zip_right": "33132"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w475614765",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "fdot:sis": "yes (connector)",
+        "HFCS": "Urban Minor Arterial",
+        "hgv": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "NHS": "intermodal",
+        "oneway": "yes",
+        "placement": "middle_of:2",
+        "ref": "SR 886",
+        "sidewalk": "no",
+        "sidewalk:both": "no",
+        "surface": "concrete",
+        "turn:lanes": "none|none|none|right"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w475614766",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial",
+        "tiger:zip_left": "33132",
+        "tiger:zip_right": "33132"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w475614767",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "35 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "placement": "right_of:1",
+        "surface": "asphalt",
+        "tiger:cfcc": "A49",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w561125241",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "35 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "tiger:cfcc": "A49",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w672132696",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "40 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w1273991521",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w1273991523",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "access": "no",
+        "highway": "tertiary",
+        "lanes": "4",
+        "name": "East Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "restricted",
+        "sourceKey": "access",
+        "sourceValue": "no",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "restricted",
+        "sourceKey": "access",
+        "sourceValue": "no",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w1347873326",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "bridge": "yes",
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "2",
+        "layer": "1",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial",
+        "tiger:zip_left": "33132",
+        "tiger:zip_right": "33132"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w1385121625",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "access": "no",
+        "highway": "tertiary",
+        "name": "East Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "source": "Yahoo",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "restricted",
+        "sourceKey": "access",
+        "sourceValue": "no",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "restricted",
+        "sourceKey": "access",
+        "sourceValue": "no",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": false,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w1429422942",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "surface": "asphalt"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w1429422943",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "highway": "tertiary",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "sidewalk:both": "no",
+        "surface": "asphalt",
+        "tiger:cfcc": "A49",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    },
+    {
+      "osmWayId": "w1429422944",
+      "source": "geodata/portmiami/source.osm",
+      "tags": {
+        "expressway": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "35 mph",
+        "name": "Port Boulevard",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "tiger:cfcc": "A49",
+        "tiger:county": "Miami-Dade, FL",
+        "tiger:name_base": "Port",
+        "tiger:name_type": "Blvd",
+        "tiger:reviewed": "aerial"
+      },
+      "pedestrian": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "vehicle": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      }
+    }
+  ],
+  "mainlandPortRoute": {
+    "status": "topology-only",
+    "lengthMetres": 4912.642,
+    "nodeIds": [
+      "11151481125",
+      "12685954394",
+      "3043048376",
+      "9709886314",
+      "7989042469",
+      "3104912221",
+      "13196405772",
+      "3906696656",
+      "13196405778",
+      "7989030307",
+      "9954693656",
+      "9954693666",
+      "7989042463",
+      "7989022073",
+      "532210517",
+      "7989022070",
+      "2093978537",
+      "3043290282",
+      "532210531",
+      "7527842682",
+      "7989042459",
+      "7989022075",
+      "532214037",
+      "99416090",
+      "7989022077",
+      "7989042460",
+      "2093978539",
+      "2093978542",
+      "2093978544",
+      "2093978546",
+      "99416080",
+      "9173470944",
+      "9173470945",
+      "12020089289",
+      "99078090",
+      "9709929982",
+      "5610237852",
+      "9709929980",
+      "7683315525",
+      "12021395311",
+      "12021395310",
+      "12021395309",
+      "12021395308",
+      "12021395307",
+      "99078080",
+      "9740335091",
+      "12021395337",
+      "7490887697",
+      "2095388108",
+      "7490887714",
+      "7490887706",
+      "98995138",
+      "7490887713",
+      "99078077",
+      "9740300996",
+      "9740281014",
+      "99078075",
+      "9740281015",
+      "12021376561",
+      "9740300926",
+      "99078071",
+      "9740300928",
+      "13076652375",
+      "9740372812",
+      "99197282",
+      "9740372869",
+      "12021408373",
+      "9680144578",
+      "7706402243",
+      "9740372862",
+      "99197285",
+      "9740372855",
+      "13120459820",
+      "8861873972",
+      "99178101",
+      "9768123433",
+      "7684062109",
+      "8861873958",
+      "99180789",
+      "8861873951",
+      "9768168071",
+      "99197289",
+      "9768168059",
+      "1018792393",
+      "9191795803",
+      "6085524910",
+      "2095388209",
+      "9411201863",
+      "9411201861",
+      "5612452669",
+      "99043180",
+      "2095388212",
+      "5612452672",
+      "99292060",
+      "3906698630",
+      "463243526",
+      "5037574860",
+      "99332951",
+      "12823762877",
+      "12823762878",
+      "12823762879",
+      "12823762876",
+      "99440238",
+      "12823762880",
+      "12823762881",
+      "12823762882",
+      "99440241",
+      "12823762883",
+      "99440244",
+      "12823917565",
+      "99440246",
+      "99032394",
+      "12823941529",
+      "99440249",
+      "12823941530",
+      "12823941531",
+      "99440250",
+      "12823941527",
+      "12823941528",
+      "12823941526",
+      "12823941525",
+      "12823941524",
+      "99440251",
+      "12823941523",
+      "463238873",
+      "12823941522",
+      "12823941521",
+      "99440255",
+      "12823941520",
+      "12823941519",
+      "12823941518",
+      "12823941517",
+      "12823941516",
+      "12823941515",
+      "12823941514",
+      "463237037",
+      "1738845611",
+      "12823941513",
+      "12823941512",
+      "12823941511",
+      "12823941510",
+      "12823941509",
+      "12823941508",
+      "99440262",
+      "463237044",
+      "99395380",
+      "12823941465",
+      "12823941466",
+      "1738845571",
+      "12823941467",
+      "99440271",
+      "12823941451",
+      "4693467127",
+      "12823941450",
+      "99440273",
+      "1738845567",
+      "4693467130",
+      "463255053",
+      "99059704",
+      "99440275",
+      "463255206",
+      "4693467131",
+      "541006265",
+      "12823941470",
+      "2876580082",
+      "11105726977",
+      "5440622234",
+      "5440622231",
+      "12863381287",
+      "12863381286",
+      "12863381285",
+      "2876580034",
+      "12863381284",
+      "12863381283",
+      "12863381282",
+      "99060784",
+      "4241813854",
+      "3580349260",
+      "3580349256",
+      "99033404",
+      "4241813883",
+      "4241813864",
+      "4241813853",
+      "11829774197",
+      "541006277",
+      "13140195615",
+      "13140195618",
+      "13140180094",
+      "13140180095",
+      "13140195611",
+      "13140180097",
+      "13140180098",
+      "13140180099",
+      "13140180100",
+      "13140195601",
+      "13140195602",
+      "13140195603",
+      "13140195604",
+      "13140195605",
+      "13140195606",
+      "13140195607",
+      "13140195608",
+      "13140195609",
+      "1326303411",
+      "12285287630",
+      "12467648124",
+      "12285287629",
+      "12285287628",
+      "12467648127",
+      "12285287627",
+      "12285287626",
+      "12079089946",
+      "12467973821",
+      "12467973822",
+      "12079089945",
+      "12079089949",
+      "12079089950",
+      "12823859236",
+      "12823859235",
+      "12079089951",
+      "12467973837",
+      "12823859234",
+      "12823859233",
+      "12467973838",
+      "12467973839",
+      "12467973840",
+      "12467973841",
+      "12467973842",
+      "12823859232",
+      "12467973843",
+      "12467973825"
+    ],
+    "edges": [
+      {
+        "id": "network-edge:49375",
+        "a": "11151481125",
+        "b": "12685954394",
+        "length": 85.63,
+        "layer": 0,
+        "way": "w300208693",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:49355",
+        "a": "12685954394",
+        "b": "3043048376",
+        "length": 8.04,
+        "layer": 0,
+        "way": "w300208693",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:49356",
+        "a": "3043048376",
+        "b": "9709886314",
+        "length": 157.441,
+        "layer": 0,
+        "way": "w739839202",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50741",
+        "a": "9709886314",
+        "b": "7989042469",
+        "length": 25.917,
+        "layer": 0,
+        "way": "w739839202",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50742",
+        "a": "7989042469",
+        "b": "3104912221",
+        "length": 3.707,
+        "layer": 0,
+        "way": "w739839202",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50743",
+        "a": "3104912221",
+        "b": "13196405772",
+        "length": 5.037,
+        "layer": 0,
+        "way": "w739839202",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50744",
+        "a": "13196405772",
+        "b": "3906696656",
+        "length": 10.232,
+        "layer": 0,
+        "way": "w739839202",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50747",
+        "a": "3906696656",
+        "b": "13196405778",
+        "length": 6.257,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52210",
+        "a": "13196405778",
+        "b": "7989030307",
+        "length": 6.054,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52211",
+        "a": "7989030307",
+        "b": "9954693656",
+        "length": 37.736,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52212",
+        "a": "9954693656",
+        "b": "9954693666",
+        "length": 16.138,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52214",
+        "a": "9954693666",
+        "b": "7989042463",
+        "length": 16.986,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52215",
+        "a": "7989042463",
+        "b": "7989022073",
+        "length": 3.988,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52216",
+        "a": "7989022073",
+        "b": "532210517",
+        "length": 14.761,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:51976",
+        "a": "532210517",
+        "b": "7989022070",
+        "length": 13.856,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52217",
+        "a": "7989022070",
+        "b": "2093978537",
+        "length": 31.568,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52218",
+        "a": "2093978537",
+        "b": "3043290282",
+        "length": 15.409,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50587",
+        "a": "3043290282",
+        "b": "532210531",
+        "length": 41.126,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52219",
+        "a": "532210531",
+        "b": "7527842682",
+        "length": 24.316,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52220",
+        "a": "7527842682",
+        "b": "7989042459",
+        "length": 19.32,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52221",
+        "a": "7989042459",
+        "b": "7989022075",
+        "length": 3.616,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52222",
+        "a": "7989022075",
+        "b": "532214037",
+        "length": 9.91,
+        "layer": 0,
+        "way": "w86302448",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50973",
+        "a": "532214037",
+        "b": "99416090",
+        "length": 14.899,
+        "layer": 0,
+        "way": "w132683282",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52112",
+        "a": "99416090",
+        "b": "7989022077",
+        "length": 9.821,
+        "layer": 0,
+        "way": "w42599444",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52111",
+        "a": "7989022077",
+        "b": "7989042460",
+        "length": 4.014,
+        "layer": 0,
+        "way": "w42599444",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52110",
+        "a": "7989042460",
+        "b": "2093978539",
+        "length": 21.829,
+        "layer": 0,
+        "way": "w42599444",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52109",
+        "a": "2093978539",
+        "b": "2093978542",
+        "length": 16.917,
+        "layer": 0,
+        "way": "w42599444",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52108",
+        "a": "2093978542",
+        "b": "2093978544",
+        "length": 12.178,
+        "layer": 0,
+        "way": "w42599444",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52107",
+        "a": "2093978544",
+        "b": "2093978546",
+        "length": 14.963,
+        "layer": 0,
+        "way": "w42599444",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52106",
+        "a": "2093978546",
+        "b": "99416080",
+        "length": 10.085,
+        "layer": 0,
+        "way": "w42599444",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52810",
+        "a": "99416080",
+        "b": "9173470944",
+        "length": 52.586,
+        "layer": 1,
+        "way": "w992945512",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52244",
+        "a": "9173470944",
+        "b": "9173470945",
+        "length": 40.803,
+        "layer": 1,
+        "way": "w992945513",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52243",
+        "a": "9173470945",
+        "b": "12020089289",
+        "length": 10.042,
+        "layer": 1,
+        "way": "w128504278",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52242",
+        "a": "12020089289",
+        "b": "99078090",
+        "length": 36.721,
+        "layer": 1,
+        "way": "w128504278",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52531",
+        "a": "99078090",
+        "b": "9709929982",
+        "length": 8.722,
+        "layer": 0,
+        "way": "w587326342",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52355",
+        "a": "9709929982",
+        "b": "5610237852",
+        "length": 32.354,
+        "layer": 0,
+        "way": "w587326342",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52354",
+        "a": "5610237852",
+        "b": "9709929980",
+        "length": 13.006,
+        "layer": 0,
+        "way": "w213240950",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52353",
+        "a": "9709929980",
+        "b": "7683315525",
+        "length": 5.352,
+        "layer": 0,
+        "way": "w213240950",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50405",
+        "a": "7683315525",
+        "b": "12021395311",
+        "length": 5.719,
+        "layer": 0,
+        "way": "w213240950",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52209",
+        "a": "12021395311",
+        "b": "12021395310",
+        "length": 5.75,
+        "layer": 0,
+        "way": "w86302423",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52208",
+        "a": "12021395310",
+        "b": "12021395309",
+        "length": 12.376,
+        "layer": 0,
+        "way": "w86302423",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52206",
+        "a": "12021395309",
+        "b": "12021395308",
+        "length": 12.709,
+        "layer": 0,
+        "way": "w86302423",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52205",
+        "a": "12021395308",
+        "b": "12021395307",
+        "length": 23.384,
+        "layer": 0,
+        "way": "w86302423",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50846",
+        "a": "12021395307",
+        "b": "99078080",
+        "length": 7.629,
+        "layer": 0,
+        "way": "w86302423",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52722",
+        "a": "99078080",
+        "b": "9740335091",
+        "length": 9.251,
+        "layer": 0,
+        "way": "w800883754",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:52721",
+        "a": "9740335091",
+        "b": "12021395337",
+        "length": 3.08,
+        "layer": 0,
+        "way": "w800883754",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50508",
+        "a": "12021395337",
+        "b": "7490887697",
+        "length": 6.809,
+        "layer": 0,
+        "way": "w800883754",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50507",
+        "a": "7490887697",
+        "b": "2095388108",
+        "length": 10.083,
+        "layer": 0,
+        "way": "w190680613",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50505",
+        "a": "2095388108",
+        "b": "7490887714",
+        "length": 13.462,
+        "layer": 0,
+        "way": "w190680613",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59412",
+        "a": "7490887714",
+        "b": "7490887706",
+        "length": 3.922,
+        "layer": 0,
+        "way": "w800883755",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:50077",
+        "a": "7490887706",
+        "b": "98995138",
+        "length": 9.516,
+        "layer": 0,
+        "way": "w800883755",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59077",
+        "a": "98995138",
+        "b": "7490887713",
+        "length": 29.237,
+        "layer": 0,
+        "way": "w42603033",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:58932",
+        "a": "7490887713",
+        "b": "99078077",
+        "length": 19.301,
+        "layer": 0,
+        "way": "w42603033",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59177",
+        "a": "99078077",
+        "b": "9740300996",
+        "length": 9.704,
+        "layer": 0,
+        "way": "w190532765",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59176",
+        "a": "9740300996",
+        "b": "9740281014",
+        "length": 71.833,
+        "layer": 0,
+        "way": "w190532765",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:58929",
+        "a": "9740281014",
+        "b": "99078075",
+        "length": 6.058,
+        "layer": 0,
+        "way": "w190532765",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:58928",
+        "a": "99078075",
+        "b": "9740281015",
+        "length": 9.1,
+        "layer": 0,
+        "way": "w11118628",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:58927",
+        "a": "9740281015",
+        "b": "12021376561",
+        "length": 3.159,
+        "layer": 0,
+        "way": "w11118628",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:58926",
+        "a": "12021376561",
+        "b": "9740300926",
+        "length": 75.491,
+        "layer": 0,
+        "way": "w11118628",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:58923",
+        "a": "9740300926",
+        "b": "99078071",
+        "length": 6.573,
+        "layer": 0,
+        "way": "w11118628",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59150",
+        "a": "99078071",
+        "b": "9740300928",
+        "length": 6.229,
+        "layer": 0,
+        "way": "w190525115",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59149",
+        "a": "9740300928",
+        "b": "13076652375",
+        "length": 5.83,
+        "layer": 0,
+        "way": "w190525115",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59148",
+        "a": "13076652375",
+        "b": "9740372812",
+        "length": 88.569,
+        "layer": 0,
+        "way": "w190525115",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59142",
+        "a": "9740372812",
+        "b": "99197282",
+        "length": 6.107,
+        "layer": 0,
+        "way": "w190525115",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59464",
+        "a": "99197282",
+        "b": "9740372869",
+        "length": 7.792,
+        "layer": 0,
+        "way": "w1053340224",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59463",
+        "a": "9740372869",
+        "b": "12021408373",
+        "length": 3.259,
+        "layer": 0,
+        "way": "w1053340224",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59462",
+        "a": "12021408373",
+        "b": "9680144578",
+        "length": 23.043,
+        "layer": 0,
+        "way": "w1053340224",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59466",
+        "a": "9680144578",
+        "b": "7706402243",
+        "length": 4.787,
+        "layer": 0,
+        "way": "w1053340226",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59465",
+        "a": "7706402243",
+        "b": "9740372862",
+        "length": 61.535,
+        "layer": 0,
+        "way": "w1053340226",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59070",
+        "a": "9740372862",
+        "b": "99197285",
+        "length": 7.249,
+        "layer": 0,
+        "way": "w1053340226",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59205",
+        "a": "99197285",
+        "b": "9740372855",
+        "length": 5.509,
+        "layer": 0,
+        "way": "w190675500",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59204",
+        "a": "9740372855",
+        "b": "13120459820",
+        "length": 3.58,
+        "layer": 0,
+        "way": "w190675500",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59203",
+        "a": "13120459820",
+        "b": "8861873972",
+        "length": 89.257,
+        "layer": 0,
+        "way": "w190675500",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59201",
+        "a": "8861873972",
+        "b": "99178101",
+        "length": 6.65,
+        "layer": 0,
+        "way": "w190675500",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59958",
+        "a": "99178101",
+        "b": "9768123433",
+        "length": 8.348,
+        "layer": 0,
+        "way": "w87659221",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59957",
+        "a": "9768123433",
+        "b": "7684062109",
+        "length": 71.996,
+        "layer": 0,
+        "way": "w87659221",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59956",
+        "a": "7684062109",
+        "b": "8861873958",
+        "length": 20.477,
+        "layer": 0,
+        "way": "w87659221",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59954",
+        "a": "8861873958",
+        "b": "99180789",
+        "length": 5.632,
+        "layer": 0,
+        "way": "w87659221",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59953",
+        "a": "99180789",
+        "b": "8861873951",
+        "length": 7.547,
+        "layer": 0,
+        "way": "w87659221",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59952",
+        "a": "8861873951",
+        "b": "9768168071",
+        "length": 91.662,
+        "layer": 0,
+        "way": "w87659221",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59950",
+        "a": "9768168071",
+        "b": "99197289",
+        "length": 8.999,
+        "layer": 0,
+        "way": "w87659221",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59951",
+        "a": "99197289",
+        "b": "9768168059",
+        "length": 8.848,
+        "layer": 0,
+        "way": "w587577179",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:61674",
+        "a": "9768168059",
+        "b": "1018792393",
+        "length": 27.015,
+        "layer": 0,
+        "way": "w587577179",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59934",
+        "a": "1018792393",
+        "b": "9191795803",
+        "length": 11.221,
+        "layer": 0,
+        "way": "w87573105",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59935",
+        "a": "9191795803",
+        "b": "6085524910",
+        "length": 40.459,
+        "layer": 0,
+        "way": "w87573105",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59937",
+        "a": "6085524910",
+        "b": "2095388209",
+        "length": 54.086,
+        "layer": 0,
+        "way": "w87573105",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59939",
+        "a": "2095388209",
+        "b": "9411201863",
+        "length": 3.276,
+        "layer": 0,
+        "way": "w87573105",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59940",
+        "a": "9411201863",
+        "b": "9411201861",
+        "length": 1.05,
+        "layer": 0,
+        "way": "w87573105",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59941",
+        "a": "9411201861",
+        "b": "5612452669",
+        "length": 4.506,
+        "layer": 0,
+        "way": "w87573105",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59942",
+        "a": "5612452669",
+        "b": "99043180",
+        "length": 7.862,
+        "layer": 0,
+        "way": "w87573105",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:59944",
+        "a": "99043180",
+        "b": "2095388212",
+        "length": 8.055,
+        "layer": 0,
+        "way": "w587577216",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64212",
+        "a": "2095388212",
+        "b": "5612452672",
+        "length": 21.479,
+        "layer": 0,
+        "way": "w587577216",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64213",
+        "a": "5612452672",
+        "b": "99292060",
+        "length": 15.545,
+        "layer": 0,
+        "way": "w587577216",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63906",
+        "a": "99292060",
+        "b": "3906698630",
+        "length": 12.438,
+        "layer": 0,
+        "way": "w11169964",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64004",
+        "a": "3906698630",
+        "b": "463243526",
+        "length": 12.826,
+        "layer": 0,
+        "way": "w11169964",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64005",
+        "a": "463243526",
+        "b": "5037574860",
+        "length": 11.426,
+        "layer": 0,
+        "way": "w1385131766",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64204",
+        "a": "5037574860",
+        "b": "99332951",
+        "length": 16.425,
+        "layer": 0,
+        "way": "w1385131766",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64031",
+        "a": "99332951",
+        "b": "12823762877",
+        "length": 6.603,
+        "layer": 0,
+        "way": "w87573107",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64033",
+        "a": "12823762877",
+        "b": "12823762878",
+        "length": 6.764,
+        "layer": 0,
+        "way": "w87573107",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64034",
+        "a": "12823762878",
+        "b": "12823762879",
+        "length": 3.859,
+        "layer": 0,
+        "way": "w87573107",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64035",
+        "a": "12823762879",
+        "b": "12823762876",
+        "length": 4.063,
+        "layer": 0,
+        "way": "w87573107",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64036",
+        "a": "12823762876",
+        "b": "99440238",
+        "length": 6.377,
+        "layer": 0,
+        "way": "w87573107",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64037",
+        "a": "99440238",
+        "b": "12823762880",
+        "length": 6.375,
+        "layer": 0,
+        "way": "w87573107",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64038",
+        "a": "12823762880",
+        "b": "12823762881",
+        "length": 7.484,
+        "layer": 0,
+        "way": "w87573107",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64039",
+        "a": "12823762881",
+        "b": "12823762882",
+        "length": 8.476,
+        "layer": 0,
+        "way": "w87573107",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64040",
+        "a": "12823762882",
+        "b": "99440241",
+        "length": 11.71,
+        "layer": 0,
+        "way": "w87573107",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64042",
+        "a": "99440241",
+        "b": "12823762883",
+        "length": 9.083,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64217",
+        "a": "12823762883",
+        "b": "99440244",
+        "length": 9.375,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64218",
+        "a": "99440244",
+        "b": "12823917565",
+        "length": 21.944,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64219",
+        "a": "12823917565",
+        "b": "99440246",
+        "length": 22.607,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64220",
+        "a": "99440246",
+        "b": "99032394",
+        "length": 33.336,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64221",
+        "a": "99032394",
+        "b": "12823941529",
+        "length": 32.586,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64222",
+        "a": "12823941529",
+        "b": "99440249",
+        "length": 16.483,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64223",
+        "a": "99440249",
+        "b": "12823941530",
+        "length": 23.043,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64224",
+        "a": "12823941530",
+        "b": "12823941531",
+        "length": 18.381,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:64225",
+        "a": "12823941531",
+        "b": "99440250",
+        "length": 16.619,
+        "layer": 0,
+        "way": "w617152562",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63775",
+        "a": "99440250",
+        "b": "12823941527",
+        "length": 7.515,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63776",
+        "a": "12823941527",
+        "b": "12823941528",
+        "length": 17.576,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63777",
+        "a": "12823941528",
+        "b": "12823941526",
+        "length": 14.003,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63778",
+        "a": "12823941526",
+        "b": "12823941525",
+        "length": 11.296,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63779",
+        "a": "12823941525",
+        "b": "12823941524",
+        "length": 12.044,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63780",
+        "a": "12823941524",
+        "b": "99440251",
+        "length": 10.751,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63781",
+        "a": "99440251",
+        "b": "12823941523",
+        "length": 13.269,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63782",
+        "a": "12823941523",
+        "b": "463238873",
+        "length": 12.075,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63783",
+        "a": "463238873",
+        "b": "12823941522",
+        "length": 12.233,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63784",
+        "a": "12823941522",
+        "b": "12823941521",
+        "length": 13.814,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63785",
+        "a": "12823941521",
+        "b": "99440255",
+        "length": 10.454,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63786",
+        "a": "99440255",
+        "b": "12823941520",
+        "length": 8.111,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63787",
+        "a": "12823941520",
+        "b": "12823941519",
+        "length": 12.997,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63788",
+        "a": "12823941519",
+        "b": "12823941518",
+        "length": 12.601,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63789",
+        "a": "12823941518",
+        "b": "12823941517",
+        "length": 10.631,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63790",
+        "a": "12823941517",
+        "b": "12823941516",
+        "length": 12.045,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63791",
+        "a": "12823941516",
+        "b": "12823941515",
+        "length": 10.719,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63792",
+        "a": "12823941515",
+        "b": "12823941514",
+        "length": 9.439,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63793",
+        "a": "12823941514",
+        "b": "463237037",
+        "length": 9.644,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63794",
+        "a": "463237037",
+        "b": "1738845611",
+        "length": 14.538,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63795",
+        "a": "1738845611",
+        "b": "12823941513",
+        "length": 11.716,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63796",
+        "a": "12823941513",
+        "b": "12823941512",
+        "length": 11.121,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63797",
+        "a": "12823941512",
+        "b": "12823941511",
+        "length": 10.553,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63798",
+        "a": "12823941511",
+        "b": "12823941510",
+        "length": 11.304,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63799",
+        "a": "12823941510",
+        "b": "12823941509",
+        "length": 11.705,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63800",
+        "a": "12823941509",
+        "b": "12823941508",
+        "length": 13.214,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63801",
+        "a": "12823941508",
+        "b": "99440262",
+        "length": 11.985,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63802",
+        "a": "99440262",
+        "b": "463237044",
+        "length": 15.183,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63803",
+        "a": "463237044",
+        "b": "99395380",
+        "length": 359.993,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63804",
+        "a": "99395380",
+        "b": "12823941465",
+        "length": 17.25,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63805",
+        "a": "12823941465",
+        "b": "12823941466",
+        "length": 15.804,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63806",
+        "a": "12823941466",
+        "b": "1738845571",
+        "length": 9.902,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63807",
+        "a": "1738845571",
+        "b": "12823941467",
+        "length": 14.847,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "network-edge:63808",
+        "a": "12823941467",
+        "b": "99440271",
+        "length": 13.757,
+        "layer": 1,
+        "way": "w38964479",
+        "source": "geodata/network.json",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w48421721:0:99440271",
+        "a": "99440271",
+        "b": "12823941451",
+        "length": 10.5133473206193,
+        "layer": 0,
+        "way": "w48421721",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w48421721:1:12823941451",
+        "a": "12823941451",
+        "b": "4693467127",
+        "length": 10.886946791120923,
+        "layer": 0,
+        "way": "w48421721",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w48421721:2:4693467127",
+        "a": "4693467127",
+        "b": "12823941450",
+        "length": 13.254342548596417,
+        "layer": 0,
+        "way": "w48421721",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w48421721:3:12823941450",
+        "a": "12823941450",
+        "b": "99440273",
+        "length": 17.165476164746536,
+        "layer": 0,
+        "way": "w48421721",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w48421721:4:99440273",
+        "a": "99440273",
+        "b": "1738845567",
+        "length": 18.797166944328335,
+        "layer": 0,
+        "way": "w48421721",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w48421721:5:1738845567",
+        "a": "1738845567",
+        "b": "4693467130",
+        "length": 15.48598972362896,
+        "layer": 0,
+        "way": "w48421721",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w475614765:0:4693467130",
+        "a": "4693467130",
+        "b": "463255053",
+        "length": 90.18971442297457,
+        "layer": 0,
+        "way": "w475614765",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w197370866:0:463255053",
+        "a": "463255053",
+        "b": "99059704",
+        "length": 16.472207846182602,
+        "layer": 0,
+        "way": "w197370866",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w197370866:1:99059704",
+        "a": "99059704",
+        "b": "99440275",
+        "length": 41.838400580806415,
+        "layer": 0,
+        "way": "w197370866",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932689:0:99440275",
+        "a": "99440275",
+        "b": "463255206",
+        "length": 23.537024428072655,
+        "layer": 0,
+        "way": "w161932689",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932689:1:463255206",
+        "a": "463255206",
+        "b": "4693467131",
+        "length": 47.95118203994168,
+        "layer": 0,
+        "way": "w161932689",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932689:2:4693467131",
+        "a": "4693467131",
+        "b": "541006265",
+        "length": 64.56148190271568,
+        "layer": 0,
+        "way": "w161932689",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:0:541006265",
+        "a": "541006265",
+        "b": "12823941470",
+        "length": 69.61921422918267,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:1:12823941470",
+        "a": "12823941470",
+        "b": "2876580082",
+        "length": 14.091253538708814,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:2:2876580082",
+        "a": "2876580082",
+        "b": "11105726977",
+        "length": 18.756112376502546,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:3:11105726977",
+        "a": "11105726977",
+        "b": "5440622234",
+        "length": 12.989651511710546,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:4:5440622234",
+        "a": "5440622234",
+        "b": "5440622231",
+        "length": 59.63302534597258,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:5:5440622231",
+        "a": "5440622231",
+        "b": "12863381287",
+        "length": 57.55916548537907,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:6:12863381287",
+        "a": "12863381287",
+        "b": "12863381286",
+        "length": 23.864442496624076,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:7:12863381286",
+        "a": "12863381286",
+        "b": "12863381285",
+        "length": 20.253430885468823,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:8:12863381285",
+        "a": "12863381285",
+        "b": "2876580034",
+        "length": 36.26714011634931,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:9:2876580034",
+        "a": "2876580034",
+        "b": "12863381284",
+        "length": 33.575454795995384,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:10:12863381284",
+        "a": "12863381284",
+        "b": "12863381283",
+        "length": 58.12649595474277,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:11:12863381283",
+        "a": "12863381283",
+        "b": "12863381282",
+        "length": 62.38499248969568,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:12:12863381282",
+        "a": "12863381282",
+        "b": "99060784",
+        "length": 67.31552856511031,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w134544938:13:99060784",
+        "a": "99060784",
+        "b": "4241813854",
+        "length": 18.788203600583575,
+        "layer": 0,
+        "way": "w134544938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w475614767:0:4241813854",
+        "a": "4241813854",
+        "b": "3580349260",
+        "length": 17.863100147653082,
+        "layer": 0,
+        "way": "w475614767",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w475614767:1:3580349260",
+        "a": "3580349260",
+        "b": "3580349256",
+        "length": 34.17297736210608,
+        "layer": 0,
+        "way": "w475614767",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w352281863:0:3580349256",
+        "a": "3580349256",
+        "b": "99033404",
+        "length": 49.26625170641395,
+        "layer": 0,
+        "way": "w352281863",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w561125241:0:99033404",
+        "a": "99033404",
+        "b": "4241813883",
+        "length": 33.75815408027329,
+        "layer": 0,
+        "way": "w561125241",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w561125241:1:4241813883",
+        "a": "4241813883",
+        "b": "4241813864",
+        "length": 36.575161061654256,
+        "layer": 0,
+        "way": "w561125241",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w561125241:2:4241813864",
+        "a": "4241813864",
+        "b": "4241813853",
+        "length": 124.01229237298753,
+        "layer": 0,
+        "way": "w561125241",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w561125241:3:4241813853",
+        "a": "4241813853",
+        "b": "11829774197",
+        "length": 104.30102101272689,
+        "layer": 0,
+        "way": "w561125241",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w561125241:4:11829774197",
+        "a": "11829774197",
+        "b": "541006277",
+        "length": 19.376916969536595,
+        "layer": 0,
+        "way": "w561125241",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422944:0:541006277",
+        "a": "541006277",
+        "b": "13140195615",
+        "length": 20.119048740057398,
+        "layer": 0,
+        "way": "w1429422944",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422936:0:13140195615",
+        "a": "13140195615",
+        "b": "13140195618",
+        "length": 48.40552117646745,
+        "layer": 0,
+        "way": "w1429422936",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422936:1:13140195618",
+        "a": "13140195618",
+        "b": "13140180094",
+        "length": 26.590488506653337,
+        "layer": 0,
+        "way": "w1429422936",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422936:2:13140180094",
+        "a": "13140180094",
+        "b": "13140180095",
+        "length": 41.813747826957965,
+        "layer": 0,
+        "way": "w1429422936",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422938:0:13140180095",
+        "a": "13140180095",
+        "b": "13140195611",
+        "length": 11.201475306875334,
+        "layer": 0,
+        "way": "w1429422938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422938:1:13140195611",
+        "a": "13140195611",
+        "b": "13140180097",
+        "length": 5.918394425719921,
+        "layer": 0,
+        "way": "w1429422938",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422940:0:13140180097",
+        "a": "13140180097",
+        "b": "13140180098",
+        "length": 21.83503923400385,
+        "layer": 0,
+        "way": "w1429422940",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:0:13140180098",
+        "a": "13140180098",
+        "b": "13140180099",
+        "length": 39.85499041445932,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:1:13140180099",
+        "a": "13140180099",
+        "b": "13140180100",
+        "length": 10.509458641245109,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:2:13140180100",
+        "a": "13140180100",
+        "b": "13140195601",
+        "length": 4.13504501915966,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:3:13140195601",
+        "a": "13140195601",
+        "b": "13140195602",
+        "length": 5.789961623410246,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:4:13140195602",
+        "a": "13140195602",
+        "b": "13140195603",
+        "length": 4.457473901349484,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:5:13140195603",
+        "a": "13140195603",
+        "b": "13140195604",
+        "length": 4.751648303520041,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:6:13140195604",
+        "a": "13140195604",
+        "b": "13140195605",
+        "length": 4.761536852180387,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:7:13140195605",
+        "a": "13140195605",
+        "b": "13140195606",
+        "length": 7.511697073716874,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:8:13140195606",
+        "a": "13140195606",
+        "b": "13140195607",
+        "length": 6.63530937377571,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:9:13140195607",
+        "a": "13140195607",
+        "b": "13140195608",
+        "length": 6.612033074057339,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:10:13140195608",
+        "a": "13140195608",
+        "b": "13140195609",
+        "length": 5.042481911472235,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1429422941:11:13140195609",
+        "a": "13140195609",
+        "b": "1326303411",
+        "length": 21.485005204483393,
+        "layer": 0,
+        "way": "w1429422941",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1327851615:7:12285287630",
+        "a": "1326303411",
+        "b": "12285287630",
+        "length": 17.65047612326488,
+        "layer": 0,
+        "way": "w1327851615",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1327851615:6:12467648124",
+        "a": "12285287630",
+        "b": "12467648124",
+        "length": 2.732909293550961,
+        "layer": 0,
+        "way": "w1327851615",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1327851615:5:12285287629",
+        "a": "12467648124",
+        "b": "12285287629",
+        "length": 4.402881387230206,
+        "layer": 0,
+        "way": "w1327851615",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1327851615:4:12285287628",
+        "a": "12285287629",
+        "b": "12285287628",
+        "length": 8.92633731303079,
+        "layer": 0,
+        "way": "w1327851615",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1327851615:3:12467648127",
+        "a": "12285287628",
+        "b": "12467648127",
+        "length": 4.29326376762319,
+        "layer": 0,
+        "way": "w1327851615",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1327851615:2:12285287627",
+        "a": "12467648127",
+        "b": "12285287627",
+        "length": 4.965258052654381,
+        "layer": 0,
+        "way": "w1327851615",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1327851615:1:12285287626",
+        "a": "12285287627",
+        "b": "12285287626",
+        "length": 4.204723885200964,
+        "layer": 0,
+        "way": "w1327851615",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w1327851615:0:12079089946",
+        "a": "12285287626",
+        "b": "12079089946",
+        "length": 10.480717901712021,
+        "layer": 0,
+        "way": "w1327851615",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:18:12467973821",
+        "a": "12079089946",
+        "b": "12467973821",
+        "length": 6.3613964367726705,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:17:12467973822",
+        "a": "12467973821",
+        "b": "12467973822",
+        "length": 6.4310028218185264,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:16:12079089945",
+        "a": "12467973822",
+        "b": "12079089945",
+        "length": 8.047308990030624,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:15:12079089949",
+        "a": "12079089945",
+        "b": "12079089949",
+        "length": 59.08712654802696,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:14:12079089950",
+        "a": "12079089949",
+        "b": "12079089950",
+        "length": 5.779479837012746,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:13:12823859236",
+        "a": "12079089950",
+        "b": "12823859236",
+        "length": 4.419912554125065,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:12:12823859235",
+        "a": "12823859236",
+        "b": "12823859235",
+        "length": 4.976684768241237,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:11:12079089951",
+        "a": "12823859235",
+        "b": "12079089951",
+        "length": 5.4880222264266525,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:10:12467973837",
+        "a": "12079089951",
+        "b": "12467973837",
+        "length": 4.960724674021856,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:9:12823859234",
+        "a": "12467973837",
+        "b": "12823859234",
+        "length": 4.248781714518222,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:8:12823859233",
+        "a": "12823859234",
+        "b": "12823859233",
+        "length": 4.857170496029596,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:7:12467973838",
+        "a": "12823859233",
+        "b": "12467973838",
+        "length": 4.711328605732192,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:6:12467973839",
+        "a": "12467973838",
+        "b": "12467973839",
+        "length": 4.303149628560208,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:5:12467973840",
+        "a": "12467973839",
+        "b": "12467973840",
+        "length": 5.046309448120676,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:4:12467973841",
+        "a": "12467973840",
+        "b": "12467973841",
+        "length": 4.155494268068935,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:3:12467973842",
+        "a": "12467973841",
+        "b": "12467973842",
+        "length": 3.922413619386703,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:2:12823859232",
+        "a": "12467973842",
+        "b": "12823859232",
+        "length": 2.6099511163410027,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:1:12467973843",
+        "a": "12823859232",
+        "b": "12467973843",
+        "length": 2.850650445104669,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      },
+      {
+        "id": "port:w161932720:0:12467973825",
+        "a": "12467973843",
+        "b": "12467973825",
+        "length": 36.780827315378865,
+        "layer": 0,
+        "way": "w161932720",
+        "source": "geodata/portmiami/source.osm",
+        "eligibility": "source-topology-only"
+      }
+    ],
+    "points": [
+      [
+        2943.444,
+        169.671
+      ],
+      [
+        2860.117,
+        149.948
+      ],
+      [
+        2852.292,
+        148.099
+      ],
+      [
+        2890.048,
+        -4.747
+      ],
+      [
+        2896.262,
+        -29.908
+      ],
+      [
+        2896.993,
+        -33.542
+      ],
+      [
+        2898.126,
+        -38.45
+      ],
+      [
+        2900.421,
+        -48.421
+      ],
+      [
+        2901.844,
+        -54.514
+      ],
+      [
+        2903.227,
+        -60.408
+      ],
+      [
+        2911.705,
+        -97.179
+      ],
+      [
+        2915.253,
+        -112.923
+      ],
+      [
+        2919.021,
+        -129.486
+      ],
+      [
+        2919.953,
+        -133.363
+      ],
+      [
+        2923.602,
+        -147.667
+      ],
+      [
+        2926.748,
+        -161.161
+      ],
+      [
+        2933.914,
+        -191.905
+      ],
+      [
+        2936.87,
+        -207.028
+      ],
+      [
+        2944.766,
+        -247.388
+      ],
+      [
+        2949.545,
+        -271.23
+      ],
+      [
+        2953.333,
+        -290.175
+      ],
+      [
+        2954.044,
+        -293.72
+      ],
+      [
+        2956.049,
+        -303.426
+      ],
+      [
+        2941.242,
+        -305.084
+      ],
+      [
+        2943.437,
+        -314.656
+      ],
+      [
+        2944.339,
+        -318.567
+      ],
+      [
+        2949.239,
+        -339.839
+      ],
+      [
+        2952.837,
+        -356.369
+      ],
+      [
+        2954.028,
+        -368.489
+      ],
+      [
+        2954.767,
+        -383.434
+      ],
+      [
+        2954.514,
+        -393.515
+      ],
+      [
+        2952.716,
+        -446.071
+      ],
+      [
+        2951.323,
+        -486.85
+      ],
+      [
+        2951.0,
+        -496.887
+      ],
+      [
+        2949.828,
+        -533.59
+      ],
+      [
+        2949.595,
+        -542.309
+      ],
+      [
+        2948.585,
+        -574.647
+      ],
+      [
+        2948.502,
+        -587.653
+      ],
+      [
+        2948.41,
+        -593.003
+      ],
+      [
+        2948.239,
+        -598.72
+      ],
+      [
+        2948.157,
+        -604.47
+      ],
+      [
+        2947.984,
+        -616.844
+      ],
+      [
+        2947.77,
+        -629.551
+      ],
+      [
+        2946.561,
+        -652.904
+      ],
+      [
+        2946.038,
+        -660.515
+      ],
+      [
+        2946.006,
+        -669.766
+      ],
+      [
+        2946.015,
+        -672.845
+      ],
+      [
+        2945.522,
+        -679.636
+      ],
+      [
+        2945.329,
+        -689.718
+      ],
+      [
+        2945.567,
+        -703.178
+      ],
+      [
+        2945.626,
+        -707.1
+      ],
+      [
+        2945.624,
+        -716.616
+      ],
+      [
+        2945.417,
+        -745.852
+      ],
+      [
+        2943.788,
+        -765.084
+      ],
+      [
+        2942.191,
+        -774.655
+      ],
+      [
+        2937.982,
+        -846.365
+      ],
+      [
+        2937.639,
+        -852.414
+      ],
+      [
+        2937.357,
+        -861.509
+      ],
+      [
+        2937.256,
+        -864.667
+      ],
+      [
+        2934.932,
+        -940.122
+      ],
+      [
+        2934.72,
+        -946.691
+      ],
+      [
+        2934.538,
+        -952.917
+      ],
+      [
+        2934.356,
+        -958.744
+      ],
+      [
+        2931.638,
+        -1047.272
+      ],
+      [
+        2931.446,
+        -1053.376
+      ],
+      [
+        2931.203,
+        -1061.164
+      ],
+      [
+        2931.102,
+        -1064.421
+      ],
+      [
+        2930.385,
+        -1087.453
+      ],
+      [
+        2930.284,
+        -1092.239
+      ],
+      [
+        2928.445,
+        -1153.746
+      ],
+      [
+        2928.222,
+        -1160.991
+      ],
+      [
+        2928.051,
+        -1166.497
+      ],
+      [
+        2927.939,
+        -1170.076
+      ],
+      [
+        2925.161,
+        -1259.29
+      ],
+      [
+        2924.959,
+        -1265.937
+      ],
+      [
+        2924.636,
+        -1274.279
+      ],
+      [
+        2921.882,
+        -1346.222
+      ],
+      [
+        2921.095,
+        -1366.684
+      ],
+      [
+        2920.883,
+        -1372.311
+      ],
+      [
+        2920.681,
+        -1379.856
+      ],
+      [
+        2918.243,
+        -1471.485
+      ],
+      [
+        2918.001,
+        -1480.481
+      ],
+      [
+        2926.848,
+        -1480.616
+      ],
+      [
+        2953.859,
+        -1481.021
+      ],
+      [
+        2965.073,
+        -1481.422
+      ],
+      [
+        3005.506,
+        -1482.882
+      ],
+      [
+        3059.559,
+        -1484.767
+      ],
+      [
+        3062.718,
+        -1485.632
+      ],
+      [
+        3063.731,
+        -1485.909
+      ],
+      [
+        3067.793,
+        -1487.86
+      ],
+      [
+        3074.121,
+        -1492.525
+      ],
+      [
+        3079.948,
+        -1498.088
+      ],
+      [
+        3094.227,
+        -1514.133
+      ],
+      [
+        3104.536,
+        -1525.768
+      ],
+      [
+        3112.799,
+        -1535.065
+      ],
+      [
+        3121.553,
+        -1544.439
+      ],
+      [
+        3130.248,
+        -1551.853
+      ],
+      [
+        3142.492,
+        -1562.801
+      ],
+      [
+        3147.827,
+        -1566.691
+      ],
+      [
+        3153.634,
+        -1570.16
+      ],
+      [
+        3157.014,
+        -1572.022
+      ],
+      [
+        3160.665,
+        -1573.806
+      ],
+      [
+        3166.331,
+        -1576.732
+      ],
+      [
+        3172.188,
+        -1579.249
+      ],
+      [
+        3179.048,
+        -1582.241
+      ],
+      [
+        3186.961,
+        -1585.279
+      ],
+      [
+        3198.114,
+        -1588.849
+      ],
+      [
+        3207.011,
+        -1590.679
+      ],
+      [
+        3216.248,
+        -1592.276
+      ],
+      [
+        3238.013,
+        -1595.073
+      ],
+      [
+        3260.471,
+        -1597.671
+      ],
+      [
+        3293.6,
+        -1601.38
+      ],
+      [
+        3326.007,
+        -1604.789
+      ],
+      [
+        3342.396,
+        -1606.544
+      ],
+      [
+        3365.335,
+        -1608.732
+      ],
+      [
+        3383.66,
+        -1610.166
+      ],
+      [
+        3400.25,
+        -1611.145
+      ],
+      [
+        3407.763,
+        -1611.335
+      ],
+      [
+        3425.336,
+        -1611.661
+      ],
+      [
+        3439.338,
+        -1611.532
+      ],
+      [
+        3450.632,
+        -1611.313
+      ],
+      [
+        3462.669,
+        -1610.895
+      ],
+      [
+        3473.391,
+        -1610.111
+      ],
+      [
+        3486.602,
+        -1608.863
+      ],
+      [
+        3498.598,
+        -1607.492
+      ],
+      [
+        3510.725,
+        -1605.889
+      ],
+      [
+        3524.397,
+        -1603.91
+      ],
+      [
+        3534.719,
+        -1602.251
+      ],
+      [
+        3542.703,
+        -1600.824
+      ],
+      [
+        3555.393,
+        -1598.013
+      ],
+      [
+        3567.65,
+        -1595.092
+      ],
+      [
+        3577.972,
+        -1592.547
+      ],
+      [
+        3589.588,
+        -1589.359
+      ],
+      [
+        3599.91,
+        -1586.471
+      ],
+      [
+        3608.948,
+        -1583.748
+      ],
+      [
+        3618.167,
+        -1580.914
+      ],
+      [
+        3631.9,
+        -1576.143
+      ],
+      [
+        3642.834,
+        -1571.936
+      ],
+      [
+        3653.217,
+        -1567.951
+      ],
+      [
+        3662.937,
+        -1563.843
+      ],
+      [
+        3673.29,
+        -1559.304
+      ],
+      [
+        3683.953,
+        -1554.477
+      ],
+      [
+        3695.931,
+        -1548.897
+      ],
+      [
+        3706.806,
+        -1543.859
+      ],
+      [
+        3720.679,
+        -1537.692
+      ],
+      [
+        4045.641,
+        -1382.789
+      ],
+      [
+        4061.231,
+        -1375.404
+      ],
+      [
+        4075.466,
+        -1368.54
+      ],
+      [
+        4084.294,
+        -1364.056
+      ],
+      [
+        4097.436,
+        -1357.147
+      ],
+      [
+        4109.495,
+        -1350.526
+      ],
+      [
+        4118.383962392029,
+        -1344.9120157216948
+      ],
+      [
+        4127.5035705816035,
+        -1338.9657263828424
+      ],
+      [
+        4138.2787806847655,
+        -1331.2474076780823
+      ],
+      [
+        4152.094034540556,
+        -1321.0595554577885
+      ],
+      [
+        4166.521760290112,
+        -1309.0107291735171
+      ],
+      [
+        4178.601614115309,
+        -1299.3208886545908
+      ],
+      [
+        4248.873859155911,
+        -1242.7877464754124
+      ],
+      [
+        4262.558564090455,
+        -1233.6191870366388
+      ],
+      [
+        4298.314737464268,
+        -1211.8948267739786
+      ],
+      [
+        4317.146842792824,
+        -1197.775927106446
+      ],
+      [
+        4359.88454728987,
+        -1176.031859562613
+      ],
+      [
+        4418.101784074065,
+        -1148.1223936650422
+      ],
+      [
+        4480.3226426738265,
+        -1116.891003286173
+      ],
+      [
+        4493.214030158171,
+        -1111.2010511755964
+      ],
+      [
+        4510.118544584853,
+        -1103.0752193118367
+      ],
+      [
+        4521.806264857229,
+        -1097.4070413655836
+      ],
+      [
+        4575.730187467222,
+        -1071.9451427273273
+      ],
+      [
+        4627.49760104581,
+        -1046.7818277081044
+      ],
+      [
+        4649.16755079912,
+        -1036.7855837453103
+      ],
+      [
+        4667.7774402957275,
+        -1028.7934954352042
+      ],
+      [
+        4701.014542853335,
+        -1014.2814154397664
+      ],
+      [
+        4731.773736412048,
+        -1000.8209854178247
+      ],
+      [
+        4785.145881865813,
+        -977.7970061431893
+      ],
+      [
+        4842.511029910978,
+        -953.2791131322545
+      ],
+      [
+        4903.7595940640795,
+        -925.3507444870286
+      ],
+      [
+        4922.427793374638,
+        -923.2306197175294
+      ],
+      [
+        4938.570289877754,
+        -915.5814267187886
+      ],
+      [
+        4969.440745253391,
+        -900.9251186334685
+      ],
+      [
+        5013.965734776059,
+        -879.8374714151096
+      ],
+      [
+        5044.996331685819,
+        -866.5440511505022
+      ],
+      [
+        5078.294681622913,
+        -851.4125509554526
+      ],
+      [
+        5190.410861187246,
+        -798.4124477527079
+      ],
+      [
+        5285.962311336761,
+        -756.5959036747697
+      ],
+      [
+        5303.900639230512,
+        -749.2691510775693
+      ],
+      [
+        5322.581338095562,
+        -741.798701819452
+      ],
+      [
+        5369.651325425721,
+        -730.506634997821
+      ],
+      [
+        5393.710278130725,
+        -719.1831693728088
+      ],
+      [
+        5431.494406661851,
+        -701.2736987363054
+      ],
+      [
+        5441.597634953583,
+        -696.436568684748
+      ],
+      [
+        5446.935193114027,
+        -693.8796436834488
+      ],
+      [
+        5467.792367846558,
+        -687.4184363251309
+      ],
+      [
+        5503.28969786139,
+        -669.2977348278174
+      ],
+      [
+        5512.670700043989,
+        -664.5600646216815
+      ],
+      [
+        5516.433058953699,
+        -662.8444735442387
+      ],
+      [
+        5521.750472043219,
+        -660.5534533269621
+      ],
+      [
+        5525.95410224337,
+        -659.0706968663142
+      ],
+      [
+        5530.558845667039,
+        -657.8983063159792
+      ],
+      [
+        5535.2437037984755,
+        -657.047226129987
+      ],
+      [
+        5542.707164092231,
+        -656.1973123868243
+      ],
+      [
+        5549.327844806276,
+        -655.7569518885982
+      ],
+      [
+        5555.9382481310695,
+        -655.9037485370006
+      ],
+      [
+        5560.953555482902,
+        -656.4265448588911
+      ],
+      [
+        5582.410444438816,
+        -655.327743252481
+      ],
+      [
+        5581.710854493109,
+        -672.9643495384366
+      ],
+      [
+        5583.9370761333485,
+        -674.5495089674235
+      ],
+      [
+        5587.617446454696,
+        -676.9661675713154
+      ],
+      [
+        5594.8576465548485,
+        -682.1871828304152
+      ],
+      [
+        5598.287166601957,
+        -684.7699151093913
+      ],
+      [
+        5602.1979728095785,
+        -687.829225870965
+      ],
+      [
+        5605.196000791943,
+        -690.7773661606624
+      ],
+      [
+        5609.33472940024,
+        -700.406300330244
+      ],
+      [
+        5613.786572874496,
+        -704.9503573618515
+      ],
+      [
+        5617.927291824515,
+        -709.8709512153608
+      ],
+      [
+        5622.117333437817,
+        -716.7413757480825
+      ],
+      [
+        5649.8809333846075,
+        -768.8995107003327
+      ],
+      [
+        5653.118888972585,
+        -773.6867887157314
+      ],
+      [
+        5655.8859606753,
+        -777.133372702543
+      ],
+      [
+        5659.284900673385,
+        -780.7685615795981
+      ],
+      [
+        5663.3057153192785,
+        -784.5037238975062
+      ],
+      [
+        5667.236553109495,
+        -787.5298275901212
+      ],
+      [
+        5670.746360077708,
+        -789.924279741137
+      ],
+      [
+        5674.978398890611,
+        -792.3079644337053
+      ],
+      [
+        5679.3009336670075,
+        -794.1820803154036
+      ],
+      [
+        5683.322686485589,
+        -795.7126360942015
+      ],
+      [
+        5688.1871188610785,
+        -797.0552219240385
+      ],
+      [
+        5692.279434666795,
+        -797.7770833776674
+      ],
+      [
+        5696.171231388493,
+        -798.2662120708907
+      ],
+      [
+        5698.779234089349,
+        -798.3670423342769
+      ],
+      [
+        5701.588108917225,
+        -797.8808014870624
+      ],
+      [
+        5736.21029523337,
+        -785.465751237712
+      ]
+    ],
+    "runtimeEligible": false
+  }
+}

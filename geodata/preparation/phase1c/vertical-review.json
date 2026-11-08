@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "runtimeEnabled": false,
+  "bridgeWays": 330,
+  "tunnelWays": 131,
+  "bridgeTagAvailability": {
+    "ele": 0,
+    "height": 0,
+    "maxheight": 2,
+    "maxheight:physical": 0,
+    "bridge:height": 0,
+    "incline": 2
+  },
+  "waterLevels": {
+    "bay": -0.08,
+    "river": -0.35,
+    "horizon": -0.5,
+    "reference": "Existing game world Y datum; original render offsets preserved independently of terrain."
+  },
+  "riverBayDifferenceMetres": 0.27,
+  "surveyedTerrainSource": null,
+  "surveyedBridgeProfiles": null,
+  "tunnelInteriorsAdded": false,
+  "limits": "Cached ele/height/maxheight tags have different meanings; none is automatically a surveyed deck/headroom profile."
+}
