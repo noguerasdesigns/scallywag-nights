@@ -1,0 +1,151 @@
+{
+  "pass": true,
+  "sourceSHA256": "1845f1d0460f2a9bf21c0a22a0671c6f8c7920c40a09580dbd4aa59cc3a90513",
+  "before": {
+    "surfaceGeometryBytes": 6090418,
+    "surfaceMeshes": 7414,
+    "uniqueGeometryBufferBytes": 343980270,
+    "geometries": 4562,
+    "textures": 282,
+    "programs": 60,
+    "chunks": 149,
+    "floorTiles": 149,
+    "mappedChunks": 93,
+    "floorTriangleReferences": 221922,
+    "mappedColliderRecords": 96681,
+    "streamMs": {
+      "min": 0.6,
+      "max": 1349.2
+    },
+    "streamMaxFrameMs": {
+      "min": 0.3,
+      "max": 167.3
+    },
+    "medianFrameMs": {
+      "min": 16.7,
+      "max": 16.7
+    },
+    "p95FrameMs": {
+      "min": 16.8,
+      "max": 17.7
+    },
+    "heapUsedBytes": {
+      "min": 954454285,
+      "max": 1330319785
+    },
+    "coldLapStreamSumMs": 2724.3,
+    "repeatLapStreamMaxMs": 1.2,
+    "lapEndpoints": [
+      {
+        "lap": 1,
+        "surfaceGeometryBytes": 6090418,
+        "surfaceMeshes": 7414,
+        "geometries": 4234,
+        "uniqueGeometryBufferBytes": 343980270,
+        "heapUsedBytes": 977369643
+      },
+      {
+        "lap": 2,
+        "surfaceGeometryBytes": 6090418,
+        "surfaceMeshes": 7414,
+        "geometries": 4562,
+        "uniqueGeometryBufferBytes": 343980270,
+        "heapUsedBytes": 961829555
+      },
+      {
+        "lap": 3,
+        "surfaceGeometryBytes": 6090418,
+        "surfaceMeshes": 7414,
+        "geometries": 4562,
+        "uniqueGeometryBufferBytes": 343980270,
+        "heapUsedBytes": 961441590
+      }
+    ]
+  },
+  "after": {
+    "surfaceGeometryBytes": 2712320,
+    "surfaceMeshes": 2492,
+    "uniqueGeometryBufferBytes": 340602172,
+    "geometries": 4311,
+    "textures": 282,
+    "programs": 59,
+    "chunks": 149,
+    "floorTiles": 149,
+    "mappedChunks": 93,
+    "floorTriangleReferences": 221922,
+    "mappedColliderRecords": 96681,
+    "streamMs": {
+      "min": 1.4,
+      "max": 1334.7
+    },
+    "streamMaxFrameMs": {
+      "min": 0.9,
+      "max": 117.2
+    },
+    "medianFrameMs": {
+      "min": 16.7,
+      "max": 16.7
+    },
+    "p95FrameMs": {
+      "min": 16.9,
+      "max": 17.7
+    },
+    "heapUsedBytes": {
+      "min": 919984482,
+      "max": 1258213852
+    },
+    "coldLapStreamSumMs": 2696.8,
+    "repeatLapStreamMaxMs": 26,
+    "lapEndpoints": [
+      {
+        "lap": 1,
+        "surfaceGeometryBytes": 2712320,
+        "surfaceMeshes": 2492,
+        "geometries": 3813,
+        "uniqueGeometryBufferBytes": 340602172,
+        "heapUsedBytes": 960902766
+      },
+      {
+        "lap": 2,
+        "surfaceGeometryBytes": 2712320,
+        "surfaceMeshes": 2492,
+        "geometries": 4306,
+        "uniqueGeometryBufferBytes": 340602172,
+        "heapUsedBytes": 961435653
+      },
+      {
+        "lap": 3,
+        "surfaceGeometryBytes": 2712320,
+        "surfaceMeshes": 2492,
+        "geometries": 4311,
+        "uniqueGeometryBufferBytes": 340602172,
+        "heapUsedBytes": 972772594
+      }
+    ]
+  },
+  "roundTrip": {
+    "pass": true,
+    "key": "6_-2.json",
+    "before": {
+      "hash": 3182002125,
+      "bytes": 61302,
+      "meshes": 109
+    },
+    "after": {
+      "hash": 3182002125,
+      "bytes": 61302,
+      "meshes": 109
+    },
+    "checks": {
+      "released": true,
+      "geometryBytesIdentical": true,
+      "groupIdentity": true,
+      "mapDataIdentity": true,
+      "mappedIdentity": true,
+      "colliderIdentity": true,
+      "floorIndexUnchanged": true,
+      "storeIdentity": true,
+      "materialsIdentical": true
+    }
+  }
+}
