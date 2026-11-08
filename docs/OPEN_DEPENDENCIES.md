@@ -166,7 +166,7 @@ Owner accepts **ARCHITECTURE FOUNDATION COMPLETE — CONDITIONAL**. Protected ru
 
 ### C2-02 — Bright interior surfaces — OPEN / DIAGNOSIS ONLY
 
-**Lead: Phase 3; consumer: Phase 12.** Normal gameplay confirms bright/low-detail room surfaces; a calibrated exposure cause is not established. Phase 3A may investigate at the four approved shops with controlled day/night comparisons. Global lighting/material/postprocessing changes are not authorized. Preserve the observation and uncertainty even if a local cause is identified. Evidence: Phase 2C C2-02.
+**Lead: Phase 3; consumer: Phase 12.** Normal gameplay confirms bright/low-detail room surfaces; a calibrated exposure cause is not established. Phase 3A may investigate at the four approved shops with controlled day/night comparisons. Global lighting/material/postprocessing changes are not authorized. Preserve the observation and uncertainty even if a local cause is identified. Evidence: Phase 2C C2-02. Phase3B controlled investigation (PHASE_3B_REPORT.md) confirms a strong sun contribution despite opaque room-shell blockers; default shadow maps and room shadow eligibility are disabled. A floor-only no-directional shader was rejected because it ignores potential frontage/glazing light paths. No production lighting changed; correction remains HELD.
 
 ### C2-03 — PortMiami service identity signage — OPEN / HELD
 

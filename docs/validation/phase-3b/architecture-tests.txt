@@ -1,0 +1,23 @@
+test-ground-floors: PASS
+PASS: height-aware material splitting, preserved upper UV interpolation, real facade apertures for existing shops and lobbies, deterministic contained furnishings and clear entry corridors.
+
+test-architecture-library: PASS
+Architecture checks passed: quantized/interleaved attributes decode correctly; source arrays untouched; geometry cached and materials reused.
+
+test-store-collision: PASS
+PASS: all registered rooms support swept entry/exit, solid furniture, rotated walls, real floors, ceilings, closed doors, and unobstructed camera rays.
+
+test-walkin-stores: PASS
+PASS: 28 fitted stores, eight categories, five door styles, seeded variation, clear aisles, interior bounds, both-sided proximity, occupancy safety, hysteresis and delayed close; no teleport path.
+
+test-store-facade: PASS
+PASS: actual facade aperture, original upper walls, retained material groups, doorway collision opening, and all five fully-open door clearance states.
+
+test-pilot-facades: PASS
+PASS: four exact IDs only; original runtime/material/room/door functions and assets preserved; decorations stay within existing frontage envelope outside the aperture; shared references unchanged; repeated install deduplicated; URL rollback and exclusive-resource teardown pass.
+
+test-geographic-surface-cache: PASS
+PASS: exclusive surface disposal, visible/player/camera/helicopter/loading pins, rollback, concurrent reload deduplication, persistent mapped/interior/material/data ownership and bounded data-only prefetch.
+
+test-store-sign-layer: PASS
+PASS: exactly four existing store signs move 25mm ahead of their deepest trim; 384 other stores unchanged; original resources, dimensions, UVs, names, rooms, doors, fixtures and collision preserved byte-for-byte; URL rollback; no new geometry/material/light/collider.

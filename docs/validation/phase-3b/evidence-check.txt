@@ -1,0 +1,1 @@
+PASS: 80 controlled views, exact source/sign/layout/collision preservation, shader diagnostic and geometry-ray evidence. Production unchanged; correction held.

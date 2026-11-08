@@ -1,0 +1,692 @@
+{
+  "runtimeCommit": "fe46cba",
+  "productionLightingModified": false,
+  "diagnosticViews": 80,
+  "decision": "HOLD: no safe production correction demonstrated",
+  "conditions": [
+    {
+      "id": "w435566455:0",
+      "hour": 13,
+      "mode": "first",
+      "measures": [
+        {
+          "index": 0,
+          "variant": "baseline",
+          "meanDisplayLuma255": 152.81928888888888,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 1,
+          "variant": "sun-off",
+          "meanDisplayLuma255": 70.24466666666666,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 2,
+          "variant": "hemi-off",
+          "meanDisplayLuma255": 123.69264444444444,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 3,
+          "variant": "emissive-off",
+          "meanDisplayLuma255": 146.49295555555554,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 4,
+          "variant": "diffuse-only",
+          "meanDisplayLuma255": 140.21333333333334,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 5,
+          "variant": "shadow-eligible-only",
+          "meanDisplayLuma255": 153.00986666666665,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 6,
+          "variant": "raw-render",
+          "meanDisplayLuma255": 163.72375555555556,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 7,
+          "variant": "floor-no-directional",
+          "meanDisplayLuma255": 66.33451111111111,
+          "whiteProbeCount": 0
+        }
+      ],
+      "deepSunBlocked": 9,
+      "shellSunUnblocked": [],
+      "shellRimUnblocked": []
+    },
+    {
+      "id": "w300462441:0",
+      "hour": 13,
+      "mode": "first",
+      "measures": [
+        {
+          "index": 8,
+          "variant": "baseline",
+          "meanDisplayLuma255": 164.04673333333332,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 9,
+          "variant": "sun-off",
+          "meanDisplayLuma255": 69.82384444444445,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 10,
+          "variant": "hemi-off",
+          "meanDisplayLuma255": 135.14377777777779,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 11,
+          "variant": "emissive-off",
+          "meanDisplayLuma255": 157.84813333333332,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 12,
+          "variant": "diffuse-only",
+          "meanDisplayLuma255": 141.3953111111111,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 13,
+          "variant": "shadow-eligible-only",
+          "meanDisplayLuma255": 164.26137777777777,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 14,
+          "variant": "raw-render",
+          "meanDisplayLuma255": 174.15973333333332,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 15,
+          "variant": "floor-no-directional",
+          "meanDisplayLuma255": 66.89006666666666,
+          "whiteProbeCount": 0
+        }
+      ],
+      "deepSunBlocked": 9,
+      "shellSunUnblocked": [],
+      "shellRimUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ],
+        [
+          -5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          -5,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "w467880487:0",
+      "hour": 13,
+      "mode": "first",
+      "measures": [
+        {
+          "index": 16,
+          "variant": "baseline",
+          "meanDisplayLuma255": 153.1164,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 17,
+          "variant": "sun-off",
+          "meanDisplayLuma255": 74.02768888888889,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 18,
+          "variant": "hemi-off",
+          "meanDisplayLuma255": 121.47184444444443,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 19,
+          "variant": "emissive-off",
+          "meanDisplayLuma255": 145.90684444444443,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 20,
+          "variant": "diffuse-only",
+          "meanDisplayLuma255": 149.28853333333333,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 21,
+          "variant": "shadow-eligible-only",
+          "meanDisplayLuma255": 153.2275111111111,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 22,
+          "variant": "raw-render",
+          "meanDisplayLuma255": 163.7681111111111,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 23,
+          "variant": "floor-no-directional",
+          "meanDisplayLuma255": 71.59317777777777,
+          "whiteProbeCount": 0
+        }
+      ],
+      "deepSunBlocked": 9,
+      "shellSunUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ]
+      ],
+      "shellRimUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ],
+        [
+          -5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "w300232869:0",
+      "hour": 13,
+      "mode": "first",
+      "measures": [
+        {
+          "index": 24,
+          "variant": "baseline",
+          "meanDisplayLuma255": 254.99999999999997,
+          "whiteProbeCount": 9
+        },
+        {
+          "index": 25,
+          "variant": "sun-off",
+          "meanDisplayLuma255": 156.81604444444443,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 26,
+          "variant": "hemi-off",
+          "meanDisplayLuma255": 254.6550444444444,
+          "whiteProbeCount": 6
+        },
+        {
+          "index": 27,
+          "variant": "emissive-off",
+          "meanDisplayLuma255": 254.99999999999997,
+          "whiteProbeCount": 9
+        },
+        {
+          "index": 28,
+          "variant": "diffuse-only",
+          "meanDisplayLuma255": 254.99999999999997,
+          "whiteProbeCount": 9
+        },
+        {
+          "index": 29,
+          "variant": "shadow-eligible-only",
+          "meanDisplayLuma255": 254.99999999999997,
+          "whiteProbeCount": 9
+        },
+        {
+          "index": 30,
+          "variant": "raw-render",
+          "meanDisplayLuma255": 254.99999999999997,
+          "whiteProbeCount": 9
+        },
+        {
+          "index": 31,
+          "variant": "floor-no-directional",
+          "meanDisplayLuma255": 149.719,
+          "whiteProbeCount": 0
+        }
+      ],
+      "deepSunBlocked": 9,
+      "shellSunUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ],
+        [
+          -5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "shellRimUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ]
+      ]
+    },
+    {
+      "id": "w435566455:0",
+      "hour": 22,
+      "mode": "first",
+      "measures": [
+        {
+          "index": 32,
+          "variant": "baseline",
+          "meanDisplayLuma255": 66.9259111111111,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 33,
+          "variant": "sun-off",
+          "meanDisplayLuma255": 54.30191111111111,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 34,
+          "variant": "hemi-off",
+          "meanDisplayLuma255": 54.28617777777777,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 35,
+          "variant": "emissive-off",
+          "meanDisplayLuma255": 60.09082222222222,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 36,
+          "variant": "diffuse-only",
+          "meanDisplayLuma255": 51.5388,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 37,
+          "variant": "shadow-eligible-only",
+          "meanDisplayLuma255": 66.84644444444444,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 38,
+          "variant": "raw-render",
+          "meanDisplayLuma255": 80.94753333333333,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 39,
+          "variant": "floor-no-directional",
+          "meanDisplayLuma255": 50.074466666666666,
+          "whiteProbeCount": 0
+        }
+      ],
+      "deepSunBlocked": 9,
+      "shellSunUnblocked": [],
+      "shellRimUnblocked": []
+    },
+    {
+      "id": "w300462441:0",
+      "hour": 22,
+      "mode": "first",
+      "measures": [
+        {
+          "index": 40,
+          "variant": "baseline",
+          "meanDisplayLuma255": 68.05408888888888,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 41,
+          "variant": "sun-off",
+          "meanDisplayLuma255": 53.373799999999996,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 42,
+          "variant": "hemi-off",
+          "meanDisplayLuma255": 55.20015555555555,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 43,
+          "variant": "emissive-off",
+          "meanDisplayLuma255": 61.67146666666666,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 44,
+          "variant": "diffuse-only",
+          "meanDisplayLuma255": 51.428266666666666,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 45,
+          "variant": "shadow-eligible-only",
+          "meanDisplayLuma255": 67.74437777777777,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 46,
+          "variant": "raw-render",
+          "meanDisplayLuma255": 82.26673333333333,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 47,
+          "variant": "floor-no-directional",
+          "meanDisplayLuma255": 49.90006666666667,
+          "whiteProbeCount": 0
+        }
+      ],
+      "deepSunBlocked": 9,
+      "shellSunUnblocked": [],
+      "shellRimUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ],
+        [
+          -5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          -5,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "w467880487:0",
+      "hour": 22,
+      "mode": "first",
+      "measures": [
+        {
+          "index": 48,
+          "variant": "baseline",
+          "meanDisplayLuma255": 69.85048888888889,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 49,
+          "variant": "sun-off",
+          "meanDisplayLuma255": 57.48482222222222,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 50,
+          "variant": "hemi-off",
+          "meanDisplayLuma255": 55.97695555555555,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 51,
+          "variant": "emissive-off",
+          "meanDisplayLuma255": 62.29926666666667,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 52,
+          "variant": "diffuse-only",
+          "meanDisplayLuma255": 55.916288888888886,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 53,
+          "variant": "shadow-eligible-only",
+          "meanDisplayLuma255": 69.67595555555555,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 54,
+          "variant": "raw-render",
+          "meanDisplayLuma255": 83.3795111111111,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 55,
+          "variant": "floor-no-directional",
+          "meanDisplayLuma255": 53.502199999999995,
+          "whiteProbeCount": 0
+        }
+      ],
+      "deepSunBlocked": 9,
+      "shellSunUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ]
+      ],
+      "shellRimUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ],
+        [
+          -5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "w300232869:0",
+      "hour": 22,
+      "mode": "first",
+      "measures": [
+        {
+          "index": 56,
+          "variant": "baseline",
+          "meanDisplayLuma255": 143.91962222222222,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 57,
+          "variant": "sun-off",
+          "meanDisplayLuma255": 119.19155555555555,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 58,
+          "variant": "hemi-off",
+          "meanDisplayLuma255": 115.06528888888887,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 59,
+          "variant": "emissive-off",
+          "meanDisplayLuma255": 129.1566,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 60,
+          "variant": "diffuse-only",
+          "meanDisplayLuma255": 132.3902,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 61,
+          "variant": "shadow-eligible-only",
+          "meanDisplayLuma255": 144.08613333333332,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 62,
+          "variant": "raw-render",
+          "meanDisplayLuma255": 154.6437111111111,
+          "whiteProbeCount": 0
+        },
+        {
+          "index": 63,
+          "variant": "floor-no-directional",
+          "meanDisplayLuma255": 111.45057777777777,
+          "whiteProbeCount": 0
+        }
+      ],
+      "deepSunBlocked": 9,
+      "shellSunUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ],
+        [
+          -5,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "shellRimUnblocked": [
+        [
+          -5,
+          0.2
+        ],
+        [
+          0,
+          0.2
+        ],
+        [
+          5,
+          0.2
+        ]
+      ]
+    }
+  ],
+  "productionSHA256": "9117d17c4089e0196a5fd4f1ef9a696b105f647c2914faab0a26dbed9109087a",
+  "normalStreamingCycles": 3
+}
