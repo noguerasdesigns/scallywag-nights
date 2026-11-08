@@ -1,0 +1,9 @@
+{
+  "medianMs": 16.7,
+  "p95Ms": 33.2,
+  "loadedStores": 154,
+  "detailedStores": 11,
+  "visibleInteriors": 7,
+  "pooledLights": 2,
+  "updateCpuMs": 0.29697
+}
