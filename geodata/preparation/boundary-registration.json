@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "status": "pending-registration",
+  "runtimeEnabled": false,
+  "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "coordinateOrder": [
+    "x",
+    "z"
+  ],
+  "features": [],
+  "pendingSources": [
+    {
+      "source": "Owner supplied territories.png",
+      "status": "pending-source-registration",
+      "ownershipAssigned": false
+    }
+  ],
+  "rules": {
+    "geometry": "GeoJSON Polygon/MultiPolygon in existing world metres; closed rings; holes retained",
+    "registration": "record source asset hash, control-point world/source pairs, transform type/parameters, residuals and reviewer approval",
+    "ownership": "nullable; retain existing faction ID only after explicit owner approval; no overwrite policy",
+    "overlaps": "report ambiguity; no automatic trimming or reassignment",
+    "frameConversion": "WGS84 via current projection with z=-north; image via measured transform, never guessed rectangle"
+  }
+}

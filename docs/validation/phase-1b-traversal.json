@@ -1,0 +1,224 @@
+{
+  "pass": true,
+  "scope": "paused camera/geometry-stream traversal; not live gameplay, nav or collision certification",
+  "cameraDistanceMetres": 11938,
+  "actorsUnchanged": true,
+  "storageIsolation": {
+    "isolated": true,
+    "persistentWritesForwarded": 0,
+    "policy": "all game localStorage writes remain in the fixture Map"
+  },
+  "ambientStorageChangedDuringRun": true,
+  "rows": [
+    {
+      "lap": 1,
+      "stop": "Brickell",
+      "worldXZ": [
+        2922.525709391896,
+        164.71976635827954
+      ],
+      "streamMs": 3651.7,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 33.6,
+      "chunks": 60,
+      "floorTiles": 60,
+      "mappedChunks": 55,
+      "geometries": 2677,
+      "textures": 274,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1540154429,
+      "heapMetric": "Chromium estimate, may be quantized"
+    },
+    {
+      "lap": 1,
+      "stop": "Brickell Key",
+      "worldXZ": [
+        3520.868,
+        -168.839
+      ],
+      "streamMs": 44.9,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 33.4,
+      "chunks": 72,
+      "floorTiles": 72,
+      "mappedChunks": 56,
+      "geometries": 2933,
+      "textures": 275,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1528413648,
+      "heapMetric": "Chromium estimate, may be quantized"
+    },
+    {
+      "lap": 1,
+      "stop": "PortMiami",
+      "worldXZ": [
+        5736.21,
+        -785.466
+      ],
+      "streamMs": 129.1,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 33.4,
+      "chunks": 102,
+      "floorTiles": 102,
+      "mappedChunks": 67,
+      "geometries": 2935,
+      "textures": 276,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1539358916,
+      "heapMetric": "Chromium estimate, may be quantized"
+    },
+    {
+      "lap": 1,
+      "stop": "Brickell Key return",
+      "worldXZ": [
+        3520.868,
+        -168.839
+      ],
+      "streamMs": 0.6,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 33.6,
+      "chunks": 102,
+      "floorTiles": 102,
+      "mappedChunks": 67,
+      "geometries": 2936,
+      "textures": 276,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1552002888,
+      "heapMetric": "Chromium estimate, may be quantized"
+    },
+    {
+      "lap": 1,
+      "stop": "Brickell return",
+      "worldXZ": [
+        2922.525709391896,
+        164.71976635827954
+      ],
+      "streamMs": 1,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 33.4,
+      "chunks": 102,
+      "floorTiles": 102,
+      "mappedChunks": 67,
+      "geometries": 2936,
+      "textures": 276,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1537348194,
+      "heapMetric": "Chromium estimate, may be quantized"
+    },
+    {
+      "lap": 2,
+      "stop": "Brickell",
+      "worldXZ": [
+        2922.525709391896,
+        164.71976635827954
+      ],
+      "streamMs": 1.2,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 34,
+      "chunks": 102,
+      "floorTiles": 102,
+      "mappedChunks": 67,
+      "geometries": 2936,
+      "textures": 276,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1558908498,
+      "heapMetric": "Chromium estimate, may be quantized"
+    },
+    {
+      "lap": 2,
+      "stop": "Brickell Key",
+      "worldXZ": [
+        3520.868,
+        -168.839
+      ],
+      "streamMs": 0.6,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 17.3,
+      "chunks": 102,
+      "floorTiles": 102,
+      "mappedChunks": 67,
+      "geometries": 2936,
+      "textures": 276,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1536478626,
+      "heapMetric": "Chromium estimate, may be quantized"
+    },
+    {
+      "lap": 2,
+      "stop": "PortMiami",
+      "worldXZ": [
+        5736.21,
+        -785.466
+      ],
+      "streamMs": 0.5,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 33.4,
+      "chunks": 102,
+      "floorTiles": 102,
+      "mappedChunks": 67,
+      "geometries": 2936,
+      "textures": 276,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1542673282,
+      "heapMetric": "Chromium estimate, may be quantized"
+    },
+    {
+      "lap": 2,
+      "stop": "Brickell Key return",
+      "worldXZ": [
+        3520.868,
+        -168.839
+      ],
+      "streamMs": 0.7,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 33.4,
+      "chunks": 102,
+      "floorTiles": 102,
+      "mappedChunks": 67,
+      "geometries": 2936,
+      "textures": 276,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1554688062,
+      "heapMetric": "Chromium estimate, may be quantized"
+    },
+    {
+      "lap": 2,
+      "stop": "Brickell return",
+      "worldXZ": [
+        2922.525709391896,
+        164.71976635827954
+      ],
+      "streamMs": 0.9,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 33.4,
+      "chunks": 102,
+      "floorTiles": 102,
+      "mappedChunks": 67,
+      "geometries": 2936,
+      "textures": 276,
+      "programs": 57,
+      "lastRenderPassDrawCalls": 1,
+      "lastRenderPassTriangles": 1,
+      "heapUsedBytes": 1540246826,
+      "heapMetric": "Chromium estimate, may be quantized"
+    }
+  ]
+}

@@ -1,0 +1,4540 @@
+{
+  "version": 1,
+  "status": "inventory-only",
+  "runtimeEnabled": false,
+  "baseline": "5fb397f",
+  "sourceHashes": {
+    "index.html": "5b88b393edfa53cc69f9c13337d033f924172f3a4519d3bf9b967d2495ab05fd",
+    "tools/brickell-world.js": "70425e75cc1a271e1a365a0a29d87dc190eabc54fbfee1805bbd11a7ec08575c"
+  },
+  "identityPolicy": "sourceId is an audit pointer, not a replacement for game IDs; absent original persistent IDs retain array path/index.",
+  "entries": [
+    {
+      "sourceId": "default:0/hq",
+      "kind": "gang-hq",
+      "sourceRef": "index.html:placeBosses/hqDoor",
+      "legacy": {
+        "frame": "legacy-grid",
+        "selection": "existing DOORS/turf/kind/distance sort",
+        "groupId": "default:0"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "HQ door is selected at runtime; preserve group ID and selected building identity. No official neighborhood assignment inferred."
+    },
+    {
+      "sourceId": "default:0/spots/0",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -84,
+          -52
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2102.9322619535606,
+          153.19623156399373
+        ],
+        "buildingId": "building:2",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:0/spots/1",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -104,
+          -26
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2102.9322619535606,
+          153.19623156399373
+        ],
+        "buildingId": "building:2",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:0/route/0",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -84,
+          -104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2110.780810273019,
+          -323.0492272047658
+        ],
+        "buildingId": "building:1",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:0/route/1",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -84,
+          104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2013.082113798186,
+          823.1393217621678
+        ],
+        "buildingId": "building:7",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:0/route/2",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -129,
+          104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          1817.276,
+          1836.18
+        ],
+        "buildingId": "building:6",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:0/route/3",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -129,
+          -104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2110.780810273019,
+          -323.0492272047658
+        ],
+        "buildingId": "building:1",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:1/hq",
+      "kind": "gang-hq",
+      "sourceRef": "index.html:placeBosses/hqDoor",
+      "legacy": {
+        "frame": "legacy-grid",
+        "selection": "existing DOORS/turf/kind/distance sort",
+        "groupId": "default:1"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "HQ door is selected at runtime; preserve group ID and selected building identity. No official neighborhood assignment inferred."
+    },
+    {
+      "sourceId": "default:1/spots/0",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          84,
+          52
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2997.529045004799,
+          866.8845815689524
+        ],
+        "buildingId": "building:33",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:1/spots/1",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          104,
+          26
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2997.529045004799,
+          866.8845815689524
+        ],
+        "buildingId": "building:33",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:1/route/0",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          84,
+          104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2820.659091816008,
+          609.563621130133
+        ],
+        "buildingId": "building:35",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:1/route/1",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          84,
+          -104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          3377.946393032293,
+          -766.4291635872173
+        ],
+        "buildingId": "building:30",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:1/route/2",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          129,
+          -104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          3377.946393032293,
+          -766.4291635872173
+        ],
+        "buildingId": "building:30",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:1/route/3",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          129,
+          104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2820.659091816008,
+          609.563621130133
+        ],
+        "buildingId": "building:35",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:2/hq",
+      "kind": "gang-hq",
+      "sourceRef": "index.html:placeBosses/hqDoor",
+      "legacy": {
+        "frame": "legacy-grid",
+        "selection": "existing DOORS/turf/kind/distance sort",
+        "groupId": "default:2"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "HQ door is selected at runtime; preserve group ID and selected building identity. No official neighborhood assignment inferred."
+    },
+    {
+      "sourceId": "default:2/spots/0",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -52,
+          -84
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2561.246,
+          -508.239
+        ],
+        "buildingId": "building:8",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:2/spots/1",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          26,
+          -104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          3013.36307096024,
+          -575.2144060090773
+        ],
+        "buildingId": "building:14",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:2/route/0",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -72,
+          -84
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2561.246,
+          -508.239
+        ],
+        "buildingId": "building:8",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:2/route/1",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          72,
+          -84
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          3381.964441135094,
+          -634.9512171978056
+        ],
+        "buildingId": "building:21",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:2/route/2",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          72,
+          -129
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          3253.81,
+          -663.9
+        ],
+        "buildingId": "building:20",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:2/route/3",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -72,
+          -129
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2561.246,
+          -508.239
+        ],
+        "buildingId": "building:8",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:3/hq",
+      "kind": "gang-hq",
+      "sourceRef": "index.html:placeBosses/hqDoor",
+      "legacy": {
+        "frame": "legacy-grid",
+        "selection": "existing DOORS/turf/kind/distance sort",
+        "groupId": "default:3"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "HQ door is selected at runtime; preserve group ID and selected building identity. No official neighborhood assignment inferred."
+    },
+    {
+      "sourceId": "default:3/spots/0",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          52,
+          84
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2895.8888598816766,
+          626.9520743176082
+        ],
+        "buildingId": "building:28",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:3/spots/1",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -26,
+          104
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2618.3562584257234,
+          774.6589212711066
+        ],
+        "buildingId": "building:19",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:3/route/0",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          72,
+          84
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2895.8888598816766,
+          626.9520743176082
+        ],
+        "buildingId": "building:28",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:3/route/1",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -72,
+          84
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2081.400649038543,
+          705.8778085299244
+        ],
+        "buildingId": "building:12",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:3/route/2",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -72,
+          129
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2618.346,
+          871.791
+        ],
+        "buildingId": "building:13",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:3/route/3",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          72,
+          129
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2895.8888598816766,
+          626.9520743176082
+        ],
+        "buildingId": "building:28",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:4/hq",
+      "kind": "gang-hq",
+      "sourceRef": "index.html:placeBosses/hqDoor",
+      "legacy": {
+        "frame": "legacy-grid",
+        "selection": "existing DOORS/turf/kind/distance sort",
+        "groupId": "default:4"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "HQ door is selected at runtime; preserve group ID and selected building identity. No official neighborhood assignment inferred."
+    },
+    {
+      "sourceId": "default:4/spots/0",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          26,
+          -52
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          3028.514,
+          128.95
+        ],
+        "buildingId": "building:17",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:4/spots/1",
+      "kind": "home",
+      "sourceRef": "index.html:GANGS.spots",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -52,
+          26
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2185.499,
+          705.904
+        ],
+        "buildingId": "building:11",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:4/route/0",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -26,
+          -26
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2922.525709391896,
+          164.71976635827954
+        ],
+        "buildingId": "building:16",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:4/route/1",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          26,
+          -26
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          3039.671506835264,
+          427.8598166298061
+        ],
+        "buildingId": "building:23",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:4/route/2",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          26,
+          26
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          3012.5386043377234,
+          796.12984387199
+        ],
+        "buildingId": "building:24",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "default:4/route/3",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:GANGS.route",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -26,
+          26
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-nearest-building-road-heuristic",
+        "reference": "tools/brickell-world.js:migrateGeographicAnchors",
+        "observedXZ": [
+          2185.499,
+          705.904
+        ],
+        "buildingId": "building:11",
+        "approved": false
+      },
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/mover",
+      "kind": "metro-route",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "path": [
+          [
+            -20,
+            64
+          ],
+          [
+            -20,
+            62.494
+          ],
+          [
+            -20,
+            60.988
+          ],
+          [
+            -20,
+            59.482
+          ],
+          [
+            -20,
+            57.976
+          ],
+          [
+            -20,
+            56.471
+          ],
+          [
+            -20,
+            54.965
+          ],
+          [
+            -20,
+            53.459
+          ],
+          [
+            -20,
+            51.953
+          ],
+          [
+            -20,
+            50.447
+          ],
+          [
+            -20,
+            48.941
+          ],
+          [
+            -20,
+            47.435
+          ],
+          [
+            -20,
+            45.929
+          ],
+          [
+            -20,
+            44.424
+          ],
+          [
+            -20,
+            42.918
+          ],
+          [
+            -20,
+            41.412
+          ],
+          [
+            -20,
+            39.906
+          ],
+          [
+            -20,
+            38.4
+          ],
+          [
+            -20,
+            36.894
+          ],
+          [
+            -20,
+            35.388
+          ],
+          [
+            -20,
+            33.882
+          ],
+          [
+            -20,
+            32.376
+          ],
+          [
+            -20,
+            30.871
+          ],
+          [
+            -20,
+            29.365
+          ],
+          [
+            -20,
+            27.859
+          ],
+          [
+            -20,
+            26.353
+          ],
+          [
+            -20,
+            24.847
+          ],
+          [
+            -20,
+            23.341
+          ],
+          [
+            -20,
+            21.835
+          ],
+          [
+            -20,
+            20.329
+          ],
+          [
+            -20,
+            18.824
+          ],
+          [
+            -20,
+            17.318
+          ],
+          [
+            -20,
+            15.812
+          ],
+          [
+            -20,
+            14.306
+          ],
+          [
+            -20,
+            12.8
+          ],
+          [
+            -20,
+            11.294
+          ],
+          [
+            -20,
+            9.788
+          ],
+          [
+            -20,
+            8.282
+          ],
+          [
+            -20,
+            6.776
+          ],
+          [
+            -20,
+            5.271
+          ],
+          [
+            -20,
+            3.765
+          ],
+          [
+            -20,
+            2.259
+          ],
+          [
+            -20,
+            0.753
+          ],
+          [
+            -20,
+            -0.753
+          ],
+          [
+            -20,
+            -2.259
+          ],
+          [
+            -20,
+            -3.765
+          ],
+          [
+            -20,
+            -5.271
+          ],
+          [
+            -20,
+            -6.776
+          ],
+          [
+            -20,
+            -8.282
+          ],
+          [
+            -20,
+            -9.788
+          ],
+          [
+            -20,
+            -11.294
+          ],
+          [
+            -20,
+            -12.8
+          ],
+          [
+            -20,
+            -14.306
+          ],
+          [
+            -20,
+            -15.812
+          ],
+          [
+            -20,
+            -17.318
+          ],
+          [
+            -20,
+            -18.824
+          ],
+          [
+            -20,
+            -20.329
+          ],
+          [
+            -20,
+            -21.835
+          ],
+          [
+            -20,
+            -23.341
+          ],
+          [
+            -20,
+            -24.847
+          ],
+          [
+            -20,
+            -26.353
+          ],
+          [
+            -20,
+            -27.859
+          ],
+          [
+            -20,
+            -29.365
+          ],
+          [
+            -20,
+            -30.871
+          ],
+          [
+            -20,
+            -32.376
+          ],
+          [
+            -20,
+            -33.882
+          ],
+          [
+            -20,
+            -35.388
+          ],
+          [
+            -20,
+            -36.894
+          ],
+          [
+            -20,
+            -38.4
+          ],
+          [
+            -20,
+            -39.906
+          ],
+          [
+            -20,
+            -41.412
+          ],
+          [
+            -20,
+            -42.918
+          ],
+          [
+            -20,
+            -44.424
+          ],
+          [
+            -20,
+            -45.929
+          ],
+          [
+            -20,
+            -47.435
+          ],
+          [
+            -20,
+            -48.941
+          ],
+          [
+            -20,
+            -50.447
+          ],
+          [
+            -20,
+            -51.953
+          ],
+          [
+            -20,
+            -53.459
+          ],
+          [
+            -20,
+            -54.965
+          ],
+          [
+            -20,
+            -56.471
+          ],
+          [
+            -20,
+            -57.976
+          ],
+          [
+            -20,
+            -59.482
+          ],
+          [
+            -20,
+            -60.988
+          ],
+          [
+            -20,
+            -62.494
+          ],
+          [
+            -20,
+            -64
+          ],
+          [
+            -19.902,
+            -65.251
+          ],
+          [
+            -19.608,
+            -66.472
+          ],
+          [
+            -19.128,
+            -67.632
+          ],
+          [
+            -18.472,
+            -68.702
+          ],
+          [
+            -17.657,
+            -69.657
+          ],
+          [
+            -16.702,
+            -70.472
+          ],
+          [
+            -15.632,
+            -71.128
+          ],
+          [
+            -14.472,
+            -71.608
+          ],
+          [
+            -13.251,
+            -71.902
+          ],
+          [
+            -12,
+            -72
+          ],
+          [
+            -10.5,
+            -72
+          ],
+          [
+            -9,
+            -72
+          ],
+          [
+            -7.5,
+            -72
+          ],
+          [
+            -6,
+            -72
+          ],
+          [
+            -4.5,
+            -72
+          ],
+          [
+            -3,
+            -72
+          ],
+          [
+            -1.5,
+            -72
+          ],
+          [
+            0,
+            -72
+          ],
+          [
+            1.5,
+            -72
+          ],
+          [
+            3,
+            -72
+          ],
+          [
+            4.5,
+            -72
+          ],
+          [
+            6,
+            -72
+          ],
+          [
+            7.5,
+            -72
+          ],
+          [
+            9,
+            -72
+          ],
+          [
+            10.5,
+            -72
+          ],
+          [
+            12,
+            -72
+          ],
+          [
+            13.5,
+            -72
+          ],
+          [
+            15,
+            -72
+          ],
+          [
+            16.5,
+            -72
+          ],
+          [
+            18,
+            -72
+          ],
+          [
+            19.5,
+            -72
+          ],
+          [
+            21,
+            -72
+          ],
+          [
+            22.5,
+            -72
+          ],
+          [
+            24,
+            -72
+          ],
+          [
+            25.251,
+            -71.902
+          ],
+          [
+            26.472,
+            -71.608
+          ],
+          [
+            27.632,
+            -71.128
+          ],
+          [
+            28.702,
+            -70.472
+          ],
+          [
+            29.657,
+            -69.657
+          ],
+          [
+            30.472,
+            -68.702
+          ],
+          [
+            31.128,
+            -67.632
+          ],
+          [
+            31.608,
+            -66.472
+          ],
+          [
+            31.902,
+            -65.251
+          ],
+          [
+            32,
+            -64
+          ],
+          [
+            32,
+            -62.494
+          ],
+          [
+            32,
+            -60.988
+          ],
+          [
+            32,
+            -59.482
+          ],
+          [
+            32,
+            -57.976
+          ],
+          [
+            32,
+            -56.471
+          ],
+          [
+            32,
+            -54.965
+          ],
+          [
+            32,
+            -53.459
+          ],
+          [
+            32,
+            -51.953
+          ],
+          [
+            32,
+            -50.447
+          ],
+          [
+            32,
+            -48.941
+          ],
+          [
+            32,
+            -47.435
+          ],
+          [
+            32,
+            -45.929
+          ],
+          [
+            32,
+            -44.424
+          ],
+          [
+            32,
+            -42.918
+          ],
+          [
+            32,
+            -41.412
+          ],
+          [
+            32,
+            -39.906
+          ],
+          [
+            32,
+            -38.4
+          ],
+          [
+            32,
+            -36.894
+          ],
+          [
+            32,
+            -35.388
+          ],
+          [
+            32,
+            -33.882
+          ],
+          [
+            32,
+            -32.376
+          ],
+          [
+            32,
+            -30.871
+          ],
+          [
+            32,
+            -29.365
+          ],
+          [
+            32,
+            -27.859
+          ],
+          [
+            32,
+            -26.353
+          ],
+          [
+            32,
+            -24.847
+          ],
+          [
+            32,
+            -23.341
+          ],
+          [
+            32,
+            -21.835
+          ],
+          [
+            32,
+            -20.329
+          ],
+          [
+            32,
+            -18.824
+          ],
+          [
+            32,
+            -17.318
+          ],
+          [
+            32,
+            -15.812
+          ],
+          [
+            32,
+            -14.306
+          ],
+          [
+            32,
+            -12.8
+          ],
+          [
+            32,
+            -11.294
+          ],
+          [
+            32,
+            -9.788
+          ],
+          [
+            32,
+            -8.282
+          ],
+          [
+            32,
+            -6.776
+          ],
+          [
+            32,
+            -5.271
+          ],
+          [
+            32,
+            -3.765
+          ],
+          [
+            32,
+            -2.259
+          ],
+          [
+            32,
+            -0.753
+          ],
+          [
+            32,
+            0.753
+          ],
+          [
+            32,
+            2.259
+          ],
+          [
+            32,
+            3.765
+          ],
+          [
+            32,
+            5.271
+          ],
+          [
+            32,
+            6.776
+          ],
+          [
+            32,
+            8.282
+          ],
+          [
+            32,
+            9.788
+          ],
+          [
+            32,
+            11.294
+          ],
+          [
+            32,
+            12.8
+          ],
+          [
+            32,
+            14.306
+          ],
+          [
+            32,
+            15.812
+          ],
+          [
+            32,
+            17.318
+          ],
+          [
+            32,
+            18.824
+          ],
+          [
+            32,
+            20.329
+          ],
+          [
+            32,
+            21.835
+          ],
+          [
+            32,
+            23.341
+          ],
+          [
+            32,
+            24.847
+          ],
+          [
+            32,
+            26.353
+          ],
+          [
+            32,
+            27.859
+          ],
+          [
+            32,
+            29.365
+          ],
+          [
+            32,
+            30.871
+          ],
+          [
+            32,
+            32.376
+          ],
+          [
+            32,
+            33.882
+          ],
+          [
+            32,
+            35.388
+          ],
+          [
+            32,
+            36.894
+          ],
+          [
+            32,
+            38.4
+          ],
+          [
+            32,
+            39.906
+          ],
+          [
+            32,
+            41.412
+          ],
+          [
+            32,
+            42.918
+          ],
+          [
+            32,
+            44.424
+          ],
+          [
+            32,
+            45.929
+          ],
+          [
+            32,
+            47.435
+          ],
+          [
+            32,
+            48.941
+          ],
+          [
+            32,
+            50.447
+          ],
+          [
+            32,
+            51.953
+          ],
+          [
+            32,
+            53.459
+          ],
+          [
+            32,
+            54.965
+          ],
+          [
+            32,
+            56.471
+          ],
+          [
+            32,
+            57.976
+          ],
+          [
+            32,
+            59.482
+          ],
+          [
+            32,
+            60.988
+          ],
+          [
+            32,
+            62.494
+          ],
+          [
+            32,
+            64
+          ],
+          [
+            31.902,
+            65.251
+          ],
+          [
+            31.608,
+            66.472
+          ],
+          [
+            31.128,
+            67.632
+          ],
+          [
+            30.472,
+            68.702
+          ],
+          [
+            29.657,
+            69.657
+          ],
+          [
+            28.702,
+            70.472
+          ],
+          [
+            27.632,
+            71.128
+          ],
+          [
+            26.472,
+            71.608
+          ],
+          [
+            25.251,
+            71.902
+          ],
+          [
+            24,
+            72
+          ],
+          [
+            22.5,
+            72
+          ],
+          [
+            21,
+            72
+          ],
+          [
+            19.5,
+            72
+          ],
+          [
+            18,
+            72
+          ],
+          [
+            16.5,
+            72
+          ],
+          [
+            15,
+            72
+          ],
+          [
+            13.5,
+            72
+          ],
+          [
+            12,
+            72
+          ],
+          [
+            10.5,
+            72
+          ],
+          [
+            9,
+            72
+          ],
+          [
+            7.5,
+            72
+          ],
+          [
+            6,
+            72
+          ],
+          [
+            4.5,
+            72
+          ],
+          [
+            3,
+            72
+          ],
+          [
+            1.5,
+            72
+          ],
+          [
+            0,
+            72
+          ],
+          [
+            -1.5,
+            72
+          ],
+          [
+            -3,
+            72
+          ],
+          [
+            -4.5,
+            72
+          ],
+          [
+            -6,
+            72
+          ],
+          [
+            -7.5,
+            72
+          ],
+          [
+            -9,
+            72
+          ],
+          [
+            -10.5,
+            72
+          ],
+          [
+            -12,
+            72
+          ],
+          [
+            -13.251,
+            71.902
+          ],
+          [
+            -14.472,
+            71.608
+          ],
+          [
+            -15.632,
+            71.128
+          ],
+          [
+            -16.702,
+            70.472
+          ],
+          [
+            -17.657,
+            69.657
+          ],
+          [
+            -18.472,
+            68.702
+          ],
+          [
+            -19.128,
+            67.632
+          ],
+          [
+            -19.608,
+            66.472
+          ],
+          [
+            -19.902,
+            65.251
+          ]
+        ],
+        "z0": null,
+        "z1": null,
+        "deck": 9.6
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/0",
+      "kind": "metro-station",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "n": "Brickell",
+        "p": [
+          -20,
+          0
+        ],
+        "side": [
+          1,
+          0
+        ],
+        "kiosk": [
+          -15.4,
+          2.6
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/1",
+      "kind": "metro-station",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "n": "Riverwalk",
+        "p": [
+          -20,
+          -52
+        ],
+        "side": [
+          1,
+          0
+        ],
+        "kiosk": [
+          -15.4,
+          -49.4
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/2",
+      "kind": "metro-station",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "n": "Eighth Street",
+        "p": [
+          6,
+          -72
+        ],
+        "side": [
+          0,
+          1
+        ],
+        "kiosk": [
+          8.6,
+          -67.4
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/3",
+      "kind": "metro-station",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "n": "Tenth Street Promenade",
+        "p": [
+          32,
+          0
+        ],
+        "side": [
+          1,
+          0
+        ],
+        "kiosk": [
+          36.6,
+          2.6
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/mover/stations/4",
+      "kind": "metro-station",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "n": "Financial District",
+        "p": [
+          6,
+          72
+        ],
+        "side": [
+          0,
+          -1
+        ],
+        "kiosk": [
+          8.6,
+          67.4
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/rail",
+      "kind": "metro-route",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "path": null,
+        "z0": -142,
+        "z1": 142,
+        "deck": 13.5
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/rail/stations/0",
+      "kind": "metro-station",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "n": "Government Center",
+        "p": [
+          -78,
+          -104
+        ],
+        "kiosk": [
+          -69,
+          -101.5
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/rail/stations/1",
+      "kind": "metro-station",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "n": "Brickell",
+        "p": [
+          -78,
+          0
+        ],
+        "kiosk": [
+          -69,
+          2.5
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "transit-data/rail/stations/2",
+      "kind": "metro-station",
+      "sourceRef": "index.html#transit-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "n": "Vizcaya",
+        "p": [
+          -78,
+          104
+        ],
+        "kiosk": [
+          -69,
+          106.5
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "extra-data/jail",
+      "kind": "jail",
+      "sourceRef": "index.html#extra-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "bounds": [
+          -24,
+          24,
+          -162,
+          -140.5
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "extra-data/cells/0",
+      "kind": "jail-cell",
+      "sourceRef": "index.html#extra-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -20.3,
+          -142.7
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "extra-data/cells/1",
+      "kind": "jail-cell",
+      "sourceRef": "index.html#extra-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -14.5,
+          -142.7
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "extra-data/cells/2",
+      "kind": "jail-cell",
+      "sourceRef": "index.html#extra-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -8.7,
+          -142.7
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "extra-data/cells/3",
+      "kind": "jail-cell",
+      "sourceRef": "index.html#extra-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          -2.9,
+          -142.7
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "extra-data/cells/4",
+      "kind": "jail-cell",
+      "sourceRef": "index.html#extra-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          2.9,
+          -142.7
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "extra-data/cells/5",
+      "kind": "jail-cell",
+      "sourceRef": "index.html#extra-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          8.7,
+          -142.7
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "extra-data/cells/6",
+      "kind": "jail-cell",
+      "sourceRef": "index.html#extra-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          14.5,
+          -142.7
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "extra-data/cells/7",
+      "kind": "jail-cell",
+      "sourceRef": "index.html#extra-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "xz": [
+          20.3,
+          -142.7
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/0",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          137.5,
+          -26
+        ],
+        "name": "Scallywag Towers",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/1",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          10,
+          10
+        ],
+        "name": "The Plaza",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/2",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          -104,
+          0
+        ],
+        "name": "Brass Serpents turf (W)",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/3",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          104,
+          0
+        ],
+        "name": "Neon Saints turf (E)",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/4",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          0,
+          -104
+        ],
+        "name": "Chrome Owls turf (N)",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/5",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          0,
+          104
+        ],
+        "name": "Ocho Kings turf (S)",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/6",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          -104,
+          -104
+        ],
+        "name": "North-west corner",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/7",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          104,
+          -104
+        ],
+        "name": "North-east corner",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/8",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          -104,
+          104
+        ],
+        "name": "South-west corner",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/9",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          104,
+          104
+        ],
+        "name": "South-east corner",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/10",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          0,
+          -52
+        ],
+        "name": "Central north",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/11",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          0,
+          52
+        ],
+        "name": "Central south",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/12",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          -52,
+          0
+        ],
+        "name": "Central west",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/13",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          52,
+          0
+        ],
+        "name": "Central east",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "HATCHES/14",
+      "kind": "hatch",
+      "sourceRef": "index.html:HATCH_NAMES/pts",
+      "legacy": {
+        "frame": "legacy-grid",
+        "sourceLiteralXZ": [
+          30,
+          -137
+        ],
+        "name": "Detention Center",
+        "postprocess": "toPavement except index0/index14; preserve existing runtime index"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/0",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "uzi",
+        "xyz": [
+          -36.7,
+          0,
+          -36.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/1",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ak",
+        "xyz": [
+          36.7,
+          0,
+          -36.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/2",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "aa12",
+        "xyz": [
+          -36.7,
+          0,
+          36.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/3",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "saw",
+        "xyz": [
+          36.7,
+          0,
+          36.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/4",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ak",
+        "xyz": [
+          15.3,
+          0,
+          -88.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/5",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "uzi",
+        "xyz": [
+          -88.7,
+          0,
+          -15.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/6",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "aa12",
+        "xyz": [
+          88.7,
+          0,
+          15.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/7",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "saw",
+        "xyz": [
+          -15.3,
+          0,
+          88.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/8",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "m4",
+        "xyz": [
+          -88.7,
+          0,
+          -88.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/9",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "m4",
+        "xyz": [
+          88.7,
+          0,
+          88.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/10",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ak",
+        "xyz": [
+          -88.7,
+          0,
+          88.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/11",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "uzi",
+        "xyz": [
+          88.7,
+          0,
+          -88.7
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/12",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          15.3,
+          0,
+          -15.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/13",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          -67.3,
+          0,
+          15.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/14",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          67.3,
+          0,
+          15.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/spots/15",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          -15.3,
+          0,
+          -67.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/0",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "sniper",
+        "xyz": [
+          45.2,
+          64,
+          105.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/1",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          105.5,
+          64,
+          -50.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/2",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          -50.5,
+          56,
+          -6.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/3",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          105.5,
+          64,
+          105.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/4",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          -110.9,
+          44,
+          105.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/5",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          53.5,
+          52,
+          -109.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/6",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          -102.5,
+          40,
+          1.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/7",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          -7.199999999999999,
+          52,
+          -50.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/8",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          53.5,
+          56,
+          -57.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/9",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ak",
+        "xyz": [
+          -50.5,
+          56,
+          98.1
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/ROOF/10",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "saw",
+        "xyz": [
+          105.5,
+          56,
+          47.3
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/extra/0",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          -18.5,
+          0,
+          -32.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/extra/1",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          33.5,
+          0,
+          47.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/extra/2",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          -70.5,
+          0,
+          67.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/extra/3",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          85.5,
+          0,
+          -52.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/extra/4",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          -52.5,
+          0,
+          -70.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "PICKS/extra/5",
+      "kind": "pickup",
+      "sourceRef": "index.html:placePickups",
+      "legacy": {
+        "frame": "legacy-grid",
+        "itemId": "ammo",
+        "xyz": [
+          67.5,
+          0,
+          85.5
+        ],
+        "runtimeIndex": "existing concatenation order; no persistent ID added to game"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "No approved geographic destination; preserve existing implementation."
+    },
+    {
+      "sourceId": "building:1/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 1,
+        "xz": [
+          -102.8,
+          -90.18
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2085.6356999045856,
+          -320.84301679823386
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:2/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 2,
+        "xz": [
+          -99.54961314913817,
+          -65.81
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2107.8694832386436,
+          172.0052728220986
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:3/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 3,
+        "xz": [
+          -97.80388299073093,
+          13.81
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2288.760323891489,
+          486.2183558625084
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:4/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 4,
+        "xz": [
+          -102.163670356269,
+          38.19
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          1951.582959119024,
+          1353.7369857258068
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:5/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 5,
+        "xz": [
+          -90.19,
+          58.93386895652808
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2089.0731071834402,
+          813.2872640355544
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:6/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 6,
+        "xz": [
+          -106.90995698750021,
+          102.63600576389581
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          1838.3932140245656,
+          1830.51421221961
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:7/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 7,
+        "xz": [
+          -96.52289823069408,
+          90.19
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2026.4013750465797,
+          830.2044279725542
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:8/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 8,
+        "xz": [
+          -52.09095663612243,
+          -117.81
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2545.831344171191,
+          -520.4457789258555
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:9/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 9,
+        "xz": [
+          -50.10996795317624,
+          -38.19
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2505.3820297746024,
+          197.11802114191534
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:10/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 10,
+        "xz": [
+          -49.35370049579069,
+          -1.8654098214209065
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2595.022200359093,
+          721.8010002896938
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:11/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 11,
+        "xz": [
+          -38.19,
+          5.367434120524408
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2201.145026246542,
+          716.6075245699012
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:12/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 12,
+        "xz": [
+          -65.81,
+          94.74169136069986
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2068.916556183248,
+          693.1546695713491
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:13/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 13,
+        "xz": [
+          -38.19,
+          110.12968041462254
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2599.590304875504,
+          880.2230203467855
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:14/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 14,
+        "xz": [
+          -5.495416204445064,
+          -117.81
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3008.6988654825273,
+          -536.5866701159479
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:15/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 15,
+        "xz": [
+          2.76553453062661,
+          -90.19
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2997.2933431198717,
+          -332.08686153082806
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:16/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 16,
+        "xz": [
+          -9.513242039662348,
+          -38.19
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2927.4563825605724,
+          139.8290534019888
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:17/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 17,
+        "xz": [
+          13.81,
+          -53.51590932125691
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3026.1111871823036,
+          145.5910481160842
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:18/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 18,
+        "xz": [
+          -13.81,
+          46.290680528851226
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2818.167925178482,
+          757.7625979149898
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:19/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 19,
+        "xz": [
+          -0.07342199853155762,
+          117.81
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2633.786674342768,
+          778.322454332927
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:20/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 20,
+        "xz": [
+          38.19,
+          -108.19629910749876
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3265.5827924298196,
+          -654.9306008965254
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:21/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 21,
+        "xz": [
+          48.22652703372296,
+          -101.36980453401804
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3375.556256650732,
+          -654.1051086029015
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:22/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 22,
+        "xz": [
+          65.81,
+          -61.561292223585376
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3099.9486507248744,
+          36.79453294231789
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:23/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 23,
+        "xz": [
+          58.26080104347784,
+          -38.19
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3048.220000777445,
+          418.8136564743851
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:24/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 24,
+        "xz": [
+          53.23927342310549,
+          2.2583569512935355
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3015.566472078062,
+          813.9697524384035
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:25/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 25,
+        "xz": [
+          65.81,
+          -2.7189235193654895
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2993.8404389145676,
+          752.9392361223203
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:26/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 26,
+        "xz": [
+          65.81,
+          51.55379039992113
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3043.0105367556457,
+          622.3631514416124
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:27/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 27,
+        "xz": [
+          41.20937415325006,
+          117.81
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2971.7920579463694,
+          814.155203024793
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:28/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 28,
+        "xz": [
+          58.47511373090322,
+          90.19
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2891.455679834338,
+          645.2416803843499
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:29/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 29,
+        "xz": [
+          103.72497840155847,
+          -106.79159106478096
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3283.9869998412805,
+          -728.8007902380333
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:30/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 30,
+        "xz": [
+          117.81,
+          -100.16432870468681
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3375.735240295315,
+          -733.9855042608834
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:31/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 31,
+        "xz": [
+          102.02336760377511,
+          -65.81
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3066.4792773048543,
+          -39.328476821302516
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:32/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 32,
+        "xz": [
+          107.43636732769664,
+          13.81
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          3033.3368576729567,
+          380.07850979525585
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:33/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 33,
+        "xz": [
+          102.5170650491491,
+          38.19
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2991.7164049031635,
+          873.8542321976561
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:34/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 34,
+        "xz": [
+          90.19,
+          60.54424545724629
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2866.1827579201486,
+          560.0963330044339
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "building:35/door",
+      "kind": "building-interaction",
+      "sourceRef": "geodata/brickell/source-inventory.json",
+      "legacy": {
+        "frame": "legacy-grid",
+        "doorNumber": 35,
+        "xz": [
+          104.055189646082,
+          117.81
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-rigid-building-transform",
+        "observedXZ": [
+          2811.7332952812876,
+          647.5428708324959
+        ],
+        "reference": "tools/brickell-world.js",
+        "approved": false
+      },
+      "reason": "Already transformed in game; do not apply transform twice. Interaction review remains separate."
+    },
+    {
+      "sourceId": "tower-data/pool",
+      "kind": "activity",
+      "sourceRef": "index.html#tower-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "value": [
+          148.6037562328446,
+          167.7737562328446,
+          -9.94,
+          9.94
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-tower-relative-translation",
+        "reference": "tools/brickell-world.js:migrateBrickellTower",
+        "towerSite": {
+          "source": "scallywag-towers",
+          "lot": "w995059087",
+          "x": 3125.897186856834,
+          "z": -545.0591490580954,
+          "yaw": 0,
+          "scale": 1,
+          "secret": true,
+          "referenceName": "Aston Martin Residences",
+          "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+          "referenceURL": "https://www.astonmartinresidences.com/location",
+          "osmId": "w995059087",
+          "siteOffsetMetres": [
+            0,
+            4
+          ],
+          "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry."
+        },
+        "approved": false
+      },
+      "reason": "Keep existing tower-relative activity and identity; no activity behavior change."
+    },
+    {
+      "sourceId": "tower-data/bar",
+      "kind": "activity",
+      "sourceRef": "index.html#tower-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "value": [
+          142.2137562328446,
+          0
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-tower-relative-translation",
+        "reference": "tools/brickell-world.js:migrateBrickellTower",
+        "towerSite": {
+          "source": "scallywag-towers",
+          "lot": "w995059087",
+          "x": 3125.897186856834,
+          "z": -545.0591490580954,
+          "yaw": 0,
+          "scale": 1,
+          "secret": true,
+          "referenceName": "Aston Martin Residences",
+          "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+          "referenceURL": "https://www.astonmartinresidences.com/location",
+          "osmId": "w995059087",
+          "siteOffsetMetres": [
+            0,
+            4
+          ],
+          "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry."
+        },
+        "approved": false
+      },
+      "reason": "Keep existing tower-relative activity and identity; no activity behavior change."
+    },
+    {
+      "sourceId": "tower-data/lounge",
+      "kind": "activity",
+      "sourceRef": "index.html#tower-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "value": [
+          [
+            150.2,
+            -11.94,
+            0
+          ],
+          [
+            153.4,
+            -11.94,
+            0
+          ],
+          [
+            156.59,
+            -11.94,
+            0
+          ],
+          [
+            159.79,
+            -11.94,
+            0
+          ],
+          [
+            162.98,
+            -11.94,
+            0
+          ],
+          [
+            166.17,
+            -11.94,
+            0
+          ],
+          [
+            150.2,
+            11.94,
+            3.141592653589793
+          ],
+          [
+            153.4,
+            11.94,
+            3.141592653589793
+          ],
+          [
+            156.59,
+            11.94,
+            3.141592653589793
+          ],
+          [
+            159.79,
+            11.94,
+            3.141592653589793
+          ],
+          [
+            162.98,
+            11.94,
+            3.141592653589793
+          ],
+          [
+            166.17,
+            11.94,
+            3.141592653589793
+          ]
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-tower-relative-translation",
+        "reference": "tools/brickell-world.js:migrateBrickellTower",
+        "towerSite": {
+          "source": "scallywag-towers",
+          "lot": "w995059087",
+          "x": 3125.897186856834,
+          "z": -545.0591490580954,
+          "yaw": 0,
+          "scale": 1,
+          "secret": true,
+          "referenceName": "Aston Martin Residences",
+          "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+          "referenceURL": "https://www.astonmartinresidences.com/location",
+          "osmId": "w995059087",
+          "siteOffsetMetres": [
+            0,
+            4
+          ],
+          "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry."
+        },
+        "approved": false
+      },
+      "reason": "Keep existing tower-relative activity and identity; no activity behavior change."
+    },
+    {
+      "sourceId": "tower-data/helipad",
+      "kind": "activity",
+      "sourceRef": "index.html#tower-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "value": [
+          157,
+          110.5,
+          -30.799999999999997
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-tower-relative-translation",
+        "reference": "tools/brickell-world.js:migrateBrickellTower",
+        "towerSite": {
+          "source": "scallywag-towers",
+          "lot": "w995059087",
+          "x": 3125.897186856834,
+          "z": -545.0591490580954,
+          "yaw": 0,
+          "scale": 1,
+          "secret": true,
+          "referenceName": "Aston Martin Residences",
+          "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+          "referenceURL": "https://www.astonmartinresidences.com/location",
+          "osmId": "w995059087",
+          "siteOffsetMetres": [
+            0,
+            4
+          ],
+          "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry."
+        },
+        "approved": false
+      },
+      "reason": "Keep existing tower-relative activity and identity; no activity behavior change."
+    },
+    {
+      "sourceId": "tower-data/elevator",
+      "kind": "activity",
+      "sourceRef": "index.html#tower-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "value": [
+          143,
+          10
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-tower-relative-translation",
+        "reference": "tools/brickell-world.js:migrateBrickellTower",
+        "towerSite": {
+          "source": "scallywag-towers",
+          "lot": "w995059087",
+          "x": 3125.897186856834,
+          "z": -545.0591490580954,
+          "yaw": 0,
+          "scale": 1,
+          "secret": true,
+          "referenceName": "Aston Martin Residences",
+          "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+          "referenceURL": "https://www.astonmartinresidences.com/location",
+          "osmId": "w995059087",
+          "siteOffsetMetres": [
+            0,
+            4
+          ],
+          "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry."
+        },
+        "approved": false
+      },
+      "reason": "Keep existing tower-relative activity and identity; no activity behavior change."
+    },
+    {
+      "sourceId": "tower-data/dance",
+      "kind": "activity",
+      "sourceRef": "index.html#tower-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "value": [
+          150.41375623284458,
+          162.41375623284458,
+          -22.732,
+          -16.732
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-tower-relative-translation",
+        "reference": "tools/brickell-world.js:migrateBrickellTower",
+        "towerSite": {
+          "source": "scallywag-towers",
+          "lot": "w995059087",
+          "x": 3125.897186856834,
+          "z": -545.0591490580954,
+          "yaw": 0,
+          "scale": 1,
+          "secret": true,
+          "referenceName": "Aston Martin Residences",
+          "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+          "referenceURL": "https://www.astonmartinresidences.com/location",
+          "osmId": "w995059087",
+          "siteOffsetMetres": [
+            0,
+            4
+          ],
+          "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry."
+        },
+        "approved": false
+      },
+      "reason": "Keep existing tower-relative activity and identity; no activity behavior change."
+    },
+    {
+      "sourceId": "tower-data/tattooDoor",
+      "kind": "activity",
+      "sourceRef": "index.html#tower-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "value": [
+          140.4,
+          -9
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-tower-relative-translation",
+        "reference": "tools/brickell-world.js:migrateBrickellTower",
+        "towerSite": {
+          "source": "scallywag-towers",
+          "lot": "w995059087",
+          "x": 3125.897186856834,
+          "z": -545.0591490580954,
+          "yaw": 0,
+          "scale": 1,
+          "secret": true,
+          "referenceName": "Aston Martin Residences",
+          "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+          "referenceURL": "https://www.astonmartinresidences.com/location",
+          "osmId": "w995059087",
+          "siteOffsetMetres": [
+            0,
+            4
+          ],
+          "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry."
+        },
+        "approved": false
+      },
+      "reason": "Keep existing tower-relative activity and identity; no activity behavior change."
+    },
+    {
+      "sourceId": "tower-data/lobbyDoor",
+      "kind": "activity",
+      "sourceRef": "index.html#tower-data",
+      "legacy": {
+        "frame": "legacy-grid",
+        "value": [
+          140.4,
+          10
+        ]
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": {
+        "kind": "existing-tower-relative-translation",
+        "reference": "tools/brickell-world.js:migrateBrickellTower",
+        "towerSite": {
+          "source": "scallywag-towers",
+          "lot": "w995059087",
+          "x": 3125.897186856834,
+          "z": -545.0591490580954,
+          "yaw": 0,
+          "scale": 1,
+          "secret": true,
+          "referenceName": "Aston Martin Residences",
+          "referenceAddress": "300 Biscayne Boulevard Way, Miami, FL 33131",
+          "referenceURL": "https://www.astonmartinresidences.com/location",
+          "osmId": "w995059087",
+          "siteOffsetMetres": [
+            0,
+            4
+          ],
+          "note": "Existing fictional tower retained unchanged on the real site; waterfront podium extends over the river without changing coastline geometry."
+        },
+        "approved": false
+      },
+      "reason": "Keep existing tower-relative activity and identity; no activity behavior change."
+    },
+    {
+      "sourceId": "actor.home",
+      "kind": "dynamic-home",
+      "sourceRef": "index.html:makeGangster/spawnCivAt/respawnCharacter",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "CHARACTER_PLACEMENT.records",
+      "kind": "saved-location",
+      "sourceRef": "tools/character-placement.js",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "INTERIORS",
+      "kind": "interior-instance",
+      "sourceRef": "index.html:buildInterior",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "BobbyBeyond.network",
+      "kind": "activity",
+      "sourceRef": "tools/skydeck-staff.js:buildBobbyNetwork",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "policeHQ.facilities",
+      "kind": "agency-location",
+      "sourceRef": "tools/port-police-hq.js",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "RIOT.front",
+      "kind": "activity",
+      "sourceRef": "index.html:startRiot",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "pickups.drop",
+      "kind": "dynamic-pickup",
+      "sourceRef": "index.html:dropPickup",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "WANDER_PTS",
+      "kind": "patrol-anchor",
+      "sourceRef": "index.html:WANDER_PTS",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "HELI.legacyPad",
+      "kind": "transport-anchor",
+      "sourceRef": "index.html:loadHeli/boardHeli",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "AVS.legacyLanes",
+      "kind": "transport-anchor",
+      "sourceRef": "index.html:CYBER.avs",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "summon.followers",
+      "kind": "dynamic-home",
+      "sourceRef": "index.html:summon/updateScally",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "CLASHES",
+      "kind": "activity",
+      "sourceRef": "index.html:CLASHES",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    },
+    {
+      "sourceId": "INTERIORS.fishing",
+      "kind": "activity",
+      "sourceRef": "index.html:buildInterior/placeTowerCast",
+      "legacy": {
+        "frame": "runtime-or-browser-dependent",
+        "instances": "not enumerated; no browser saved data read"
+      },
+      "status": "pending",
+      "approvedDestination": null,
+      "observedIntegration": null,
+      "reason": "Template/family record only. Preserve runtime actor/placement identity; enumerate instances in a future approved migration, never invent coordinates."
+    }
+  ]
+}

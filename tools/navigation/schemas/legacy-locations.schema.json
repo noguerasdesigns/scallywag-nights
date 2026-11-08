@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "status": {
+      "const": "inventory-only"
+    },
+    "runtimeEnabled": {
+      "const": false
+    },
+    "baseline": {
+      "type": "string"
+    },
+    "sourceHashes": {
+      "type": "object"
+    },
+    "identityPolicy": {
+      "type": "string"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "sourceRef": {
+            "type": "string"
+          },
+          "legacy": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "status": {
+            "const": "pending"
+          },
+          "approvedDestination": {
+            "const": null
+          },
+          "observedIntegration": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sourceId",
+          "kind",
+          "sourceRef",
+          "legacy",
+          "status",
+          "approvedDestination",
+          "observedIntegration",
+          "reason"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "status",
+    "runtimeEnabled",
+    "baseline",
+    "sourceHashes",
+    "identityPolicy",
+    "entries"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schemaChecks": "PASS including negative enabled-state fixtures",
+  "boundaryChecks": "PASS closure/holes/overlap/ownership rules; registry remains empty",
+  "accessChecks": "PASS private/conditional/one-way/profile separation",
+  "sources": {
+    "edges": 79944,
+    "metadataWays": 23875,
+    "coordinateConflicts": 0
+  },
+  "longDistanceProbes": {
+    "brickellKeyPhysicalGeometry": {
+      "footprintCapsuleRadiusMetres": 0.42,
+      "potentialFootprintConflicts": [],
+      "distanceMetres": 995.452,
+      "samples": 3451,
+      "maxStepMetres": 0.299754,
+      "chunkTransitions": 6,
+      "uniqueChunks": 6,
+      "unsupportedSamples": 0,
+      "firstUnsupported": []
+    },
+    "mainlandPortTopology": {
+      "footprintCapsuleRadiusMetres": 0.42,
+      "potentialFootprintConflicts": [
+        "w435882523"
+      ],
+      "distanceMetres": 4912.642,
+      "samples": 16723,
+      "maxStepMetres": 0.299994,
+      "chunkTransitions": 23,
+      "uniqueChunks": 24,
+      "unsupportedSamples": 0,
+      "firstUnsupported": []
+    }
+  },
+  "routes": [
+    {
+      "name": "public-mainland",
+      "profile": "pedestrian",
+      "status": "topology-only",
+      "reason": null,
+      "lengthMetres": 599.673,
+      "snapMetres": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "public-mainland",
+      "profile": "road_vehicle",
+      "status": "topology-only",
+      "reason": null,
+      "lengthMetres": 600.779,
+      "snapMetres": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "public-mainland",
+      "profile": "hover_vehicle",
+      "status": "topology-only",
+      "reason": null,
+      "lengthMetres": 600.779,
+      "snapMetres": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "public-mainland",
+      "profile": "aerial",
+      "status": "pending",
+      "reason": "no-approved-edges",
+      "lengthMetres": null,
+      "snapMetres": null
+    },
+    {
+      "name": "brickell-key",
+      "profile": "pedestrian",
+      "status": "pending",
+      "reason": "disconnected-or-restricted",
+      "lengthMetres": null,
+      "snapMetres": null
+    },
+    {
+      "name": "brickell-key",
+      "profile": "road_vehicle",
+      "status": "pending",
+      "reason": "disconnected-or-restricted",
+      "lengthMetres": null,
+      "snapMetres": null
+    },
+    {
+      "name": "brickell-key",
+      "profile": "hover_vehicle",
+      "status": "pending",
+      "reason": "disconnected-or-restricted",
+      "lengthMetres": null,
+      "snapMetres": null
+    },
+    {
+      "name": "brickell-key",
+      "profile": "aerial",
+      "status": "pending",
+      "reason": "no-approved-edges",
+      "lengthMetres": null,
+      "snapMetres": null
+    },
+    {
+      "name": "mainland-port",
+      "profile": "pedestrian",
+      "status": "topology-only",
+      "reason": null,
+      "lengthMetres": 4912.642,
+      "snapMetres": [
+        21.496,
+        0.0
+      ]
+    },
+    {
+      "name": "mainland-port",
+      "profile": "road_vehicle",
+      "status": "pending",
+      "reason": "disconnected-or-restricted",
+      "lengthMetres": null,
+      "snapMetres": null
+    },
+    {
+      "name": "mainland-port",
+      "profile": "hover_vehicle",
+      "status": "pending",
+      "reason": "disconnected-or-restricted",
+      "lengthMetres": null,
+      "snapMetres": null
+    },
+    {
+      "name": "mainland-port",
+      "profile": "aerial",
+      "status": "pending",
+      "reason": "no-approved-edges",
+      "lengthMetres": null,
+      "snapMetres": null
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "status": {
+      "const": "preparation-only"
+    },
+    "runtimeEnabled": {
+      "const": false
+    },
+    "crs": {
+      "type": "string"
+    },
+    "units": {
+      "const": "metre"
+    },
+    "axes": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "const": "east"
+        },
+        "y": {
+          "const": "up"
+        },
+        "z": {
+          "const": "south"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "pedestrian",
+              "road_vehicle",
+              "hover_vehicle",
+              "aerial"
+            ]
+          },
+          "runtimeEligible": {
+            "const": false
+          },
+          "medium": {
+            "enum": [
+              "air",
+              "ground"
+            ]
+          },
+          "accessKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "directionPolicy": {
+            "type": "string"
+          },
+          "physicalAcceptance": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "runtimeEligible",
+          "medium",
+          "accessKeys",
+          "directionPolicy",
+          "physicalAcceptance"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nodeIdentity": {
+      "type": "string"
+    },
+    "edgeIdentity": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "object"
+    },
+    "sourceHashes": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "status",
+    "runtimeEnabled",
+    "crs",
+    "units",
+    "axes",
+    "profiles",
+    "sources",
+    "nodeIdentity",
+    "edgeIdentity",
+    "rules",
+    "sourceHashes"
+  ]
+}

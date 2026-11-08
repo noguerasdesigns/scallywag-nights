@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "status": {
+      "enum": [
+        "pending-registration",
+        "registered-review"
+      ]
+    },
+    "runtimeEnabled": {
+      "const": false
+    },
+    "crs": {
+      "type": "string"
+    },
+    "coordinateOrder": {
+      "const": [
+        "x",
+        "z"
+      ]
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "Feature"
+          },
+          "id": {
+            "type": "string"
+          },
+          "properties": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "ownerId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "approvalStatus": {
+                "enum": [
+                  "pending",
+                  "approved"
+                ]
+              },
+              "registration": {
+                "type": "object",
+                "properties": {
+                  "sourceAssetSHA256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "sourceFrame": {
+                    "enum": [
+                      "wgs84",
+                      "image-pixels",
+                      "world-metres"
+                    ]
+                  },
+                  "controlPoints": {
+                    "type": "array",
+                    "minItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "worldXZ": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "worldXZ"
+                      ]
+                    }
+                  },
+                  "transform": {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "parameters"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "identity",
+                          "projection",
+                          "similarity-2d",
+                          "affine-2d"
+                        ]
+                      },
+                      "parameters": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "maxResidualMetres": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "reviewer": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "sourceRef": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sourceAssetSHA256",
+                  "sourceFrame",
+                  "controlPoints",
+                  "transform",
+                  "maxResidualMetres",
+                  "reviewer",
+                  "sourceRef"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "ownerId",
+              "approvalStatus",
+              "registration"
+            ]
+          },
+          "geometry": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "Polygon"
+                  },
+                  "coordinates": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "minItems": 4
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "type",
+                  "coordinates"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "MultiPolygon"
+                  },
+                  "coordinates": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "minItems": 4
+                      },
+                      "minItems": 1
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "type",
+                  "coordinates"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "properties",
+          "geometry"
+        ]
+      }
+    },
+    "pendingSources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rules": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "status",
+    "runtimeEnabled",
+    "crs",
+    "coordinateOrder",
+    "features",
+    "pendingSources",
+    "rules"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "status": "preparation-only",
+  "runtimeEnabled": false,
+  "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "units": "metre",
+  "axes": {
+    "x": "east",
+    "y": "up",
+    "z": "south"
+  },
+  "nodeIdentity": "OSM node ID; layer remains an edge attribute. No rounded-XY joins.",
+  "edgeIdentity": "source path + original edge index/way segment + directed endpoint IDs",
+  "sources": [
+    "geodata/network.json",
+    "geodata/cache/miami_osm_overpass.json",
+    "geodata/supplements/brickell-key-osm.json",
+    "geodata/portmiami/source.osm"
+  ],
+  "profiles": [
+    {
+      "id": "pedestrian",
+      "runtimeEligible": false,
+      "medium": "ground",
+      "accessKeys": [
+        "foot",
+        "access"
+      ],
+      "directionPolicy": "foot-specific directions; source segments may reverse",
+      "physicalAcceptance": "pending collision/body clearance, streaming and vertical-profile approval"
+    },
+    {
+      "id": "road_vehicle",
+      "runtimeEligible": false,
+      "medium": "ground",
+      "accessKeys": [
+        "motorcar",
+        "motor_vehicle",
+        "vehicle",
+        "access"
+      ],
+      "directionPolicy": "retain OSM one-way direction",
+      "physicalAcceptance": "pending collision/body clearance, streaming and vertical-profile approval"
+    },
+    {
+      "id": "hover_vehicle",
+      "runtimeEligible": false,
+      "medium": "ground",
+      "accessKeys": [
+        "motorcar",
+        "motor_vehicle",
+        "vehicle",
+        "access"
+      ],
+      "directionPolicy": "retain OSM one-way direction",
+      "physicalAcceptance": "pending collision/body clearance, streaming and vertical-profile approval"
+    },
+    {
+      "id": "aerial",
+      "runtimeEligible": false,
+      "medium": "air",
+      "accessKeys": [],
+      "directionPolicy": "approved air corridors only; ground edges forbidden",
+      "physicalAcceptance": "pending collision/body clearance, streaming and vertical-profile approval"
+    }
+  ],
+  "rules": {
+    "restrictedAccess": "private/no/destination/customers/delivery/permit held without explicit route authorization",
+    "conditionalAccess": "held until condition evaluator exists",
+    "turnRestrictions": "not certified; cached restriction relations absent",
+    "unknownMetadata": "missing source/highway or unknown explicit access values held; absent access tags use diagnostic profile defaults, not legal admission",
+    "tunnels": "held: source alignment exists, playable interior/profile missing",
+    "bridges": "topology only; existing flat deck is an approximation, not surveyed clearance",
+    "aerial": "reuse existing helipads/flightObstacles/shuttle route planner as references; no new corridor approved"
+  },
+  "sourceHashes": {
+    "geodata/network.json": "cb5cdbf1a8f6b86b56c058536a346fb7a1d58ab993143eef0e434d1c422c37df",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "geodata/portmiami/source.osm": "58158e104a2a92c0d3d72006aa0e073486bcd2942b233f3902d1ef52a88447fd"
+  }
+}

@@ -1,0 +1,4634 @@
+{
+  "version": 1,
+  "status": "audit-only",
+  "runtimeEnabled": false,
+  "waterLevels": {
+    "bay": -0.08,
+    "river": -0.35,
+    "horizon": -0.5,
+    "reference": "Existing game world Y datum; original render offsets preserved independently of terrain."
+  },
+  "riverBayDifferenceMetres": 0.27,
+  "terrain": "fixed land .02, road .04, sidewalk .06 plus existing indexed model surfaces; no DEM",
+  "bridgeWays": [
+    {
+      "osmWayId": "w463516437",
+      "name": "Fair Isle Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w617957303",
+      "name": null,
+      "tags": {
+        "bridge": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w617957305",
+      "name": null,
+      "tags": {
+        "bridge": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w617957311",
+      "name": null,
+      "tags": {
+        "bridge": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w617957313",
+      "name": null,
+      "tags": {
+        "bridge": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w741043848",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38771874",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38771914",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38771934",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38771939",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w83150111",
+      "name": "Northwest 29th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w690064102",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1254206941",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773109",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773145",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773178",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773182",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w83150125",
+      "name": "Northwest 22nd Avenue",
+      "tags": {
+        "bridge": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1073424149",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1153619379",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1153619383",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773549",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773861",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38774021",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38774422",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098814",
+      "name": "Northwest 17th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1215255216",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1256750763",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1256750765",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773434",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773526",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773876",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38773921",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w398329014",
+      "name": "Northwest 18th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w846617568",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1184927559",
+      "name": "South River Drive",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1227928011",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1227928015",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1267999853",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w82541658",
+      "name": "Northwest 22nd Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w218132949",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098819",
+      "name": "Northwest 22nd Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098820",
+      "name": "Northwest 22nd Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1385487612",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w82541675",
+      "name": "Northwest 17th Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098815",
+      "name": "Northwest 17th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w647830808",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w82541661",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w190854633",
+      "name": "Vizcaya Station Pedestrian Overpass",
+      "tags": {
+        "bridge": "yes",
+        "foot": "designated",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1445904249",
+      "name": "Vizcaya Station Pedestrian Overpass",
+      "tags": {
+        "bridge": "yes",
+        "foot": "designated",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1445904250",
+      "name": "Vizcaya Station Pedestrian Overpass",
+      "tags": {
+        "bridge": "yes",
+        "foot": "designated",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38885596",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w199395562",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1",
+        "maxheight": "14'0\""
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11114376",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38886350",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38886660",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38886777",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w42676938",
+      "name": "Rickenbacker Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w42676982",
+      "name": "Rickenbacker Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w135234458",
+      "name": "Rickenbacker Trail",
+      "tags": {
+        "bridge": "yes",
+        "foot": "designated",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1350813627",
+      "name": "Rickenbacker Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w42677342",
+      "name": "Rickenbacker Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w42691106",
+      "name": "Rickenbacker Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w135234446",
+      "name": "Rickenbacker Trail",
+      "tags": {
+        "bridge": "yes",
+        "foot": "designated",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38886801",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38886855",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38887035",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38887082",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w995609963",
+      "name": null,
+      "tags": {
+        "bridge": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11106017",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11108431",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38887566",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38905633",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38922582",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87567877",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87567889",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w800870299",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w800883753",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "3"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38027978",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38906509",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w49238453",
+      "name": "Downtown Distributor",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87384077",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w626299870",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w793665669",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w800870297",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w800870298",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w800870301",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w860141799",
+      "name": null,
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w860141800",
+      "name": null,
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w901166896",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w965031110",
+      "name": "Southwest 2nd Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w965031111",
+      "name": "Southwest 2nd Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w965031112",
+      "name": "Southwest 2nd Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w965031113",
+      "name": "Southwest 2nd Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w965031119",
+      "name": "Southwest 2nd Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w965031120",
+      "name": "Southwest 2nd Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946546",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946548",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946551",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946553",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946554",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946555",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946556",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1020799025",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11113612",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w42599476",
+      "name": "Brickell Avenue Bridge",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w48421717",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w49234653",
+      "name": "South Miami Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w49234654",
+      "name": "South Miami Avenue",
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w128504278",
+      "name": "Brickell Avenue Bridge",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w518594579",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w705231776",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w756212655",
+      "name": "South Miami Avenue",
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w856861616",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992945511",
+      "name": "Brickell Avenue Bridge",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992945512",
+      "name": "Brickell Avenue Bridge",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992945513",
+      "name": "Brickell Avenue Bridge",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992945514",
+      "name": "Brickell Avenue Bridge",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992945515",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992945516",
+      "name": null,
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992945517",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992945518",
+      "name": null,
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946536",
+      "name": "South Miami Avenue",
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946537",
+      "name": "South Miami Avenue",
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946538",
+      "name": "South Miami Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w992946539",
+      "name": "South Miami Avenue",
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1036287056",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1036287057",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1122560485",
+      "name": "South Miami Avenue",
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1536276840",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1536276842",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1536276846",
+      "name": null,
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1536276851",
+      "name": null,
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1536278565",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w47472961",
+      "name": "Northwest 5th Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w184336543",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w197933281",
+      "name": "Northwest 7th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w197933283",
+      "name": "Northwest 7th Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w197933287",
+      "name": "Northwest 7th Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098798",
+      "name": "Northwest 7th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098799",
+      "name": "Northwest 7th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098801",
+      "name": "Northwest 7th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1049540589",
+      "name": "Northwest 7th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1177998180",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38774494",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098800",
+      "name": "Northwest 7th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1177998182",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w82541705",
+      "name": "Northwest 12th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w288346049",
+      "name": "Northwest 12th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w362940000",
+      "name": "Northwest 11th Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w822382388",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098806",
+      "name": "Northwest 12th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098807",
+      "name": "Northwest 12th Avenue",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098808",
+      "name": "Northwest 12th Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098809",
+      "name": "Northwest 12th Avenue",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1233881281",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1234178154",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1234178167",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1234178239",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1253512913",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w134123814",
+      "name": "Northwest 7th Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1177998188",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1233881277",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11103958",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11105136",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11106011",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11107148",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38905696",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38905767",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38906294",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38922639",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "3"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38922717",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w48422098",
+      "name": "Southwest 1st Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w48422100",
+      "name": "West Flagler Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w49238454",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "3"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w463464155",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w463464167",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w681756935",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w800870300",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098790",
+      "name": "Southwest 1st Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098791",
+      "name": "Southwest 1st Street",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098792",
+      "name": "West Flagler Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w993098793",
+      "name": "West Flagler Street",
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1253512877",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1253512878",
+      "name": null,
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1253512879",
+      "name": null,
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1253512882",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1253512883",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1253512884",
+      "name": null,
+      "tags": {
+        "bridge": "movable",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1253512897",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1253512898",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w467885108",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w995322730",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1240325906",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11103602",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11113522",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11139927",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38837846",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38838235",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38906969",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38906978",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38907299",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38922966",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87383919",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87567884",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w190680625",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w800883750",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38837929",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87383988",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87384021",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w681756926",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w823175685",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38997223",
+      "name": "Brickell Key Drive",
+      "tags": {
+        "access": "destination",
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w856861642",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38997220",
+      "name": "Brickell Key Drive",
+      "tags": {
+        "access": "destination",
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w856861641",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w170175384",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w170175388",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1060157505",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38964479",
+      "name": "Port Boulevard",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38974825",
+      "name": null,
+      "tags": {
+        "access": "no",
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w42778597",
+      "name": "Port Boulevard",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1425055937",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w959125594",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1060520442",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38825524",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w119562097",
+      "name": null,
+      "tags": {
+        "bridge": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w119567006",
+      "name": null,
+      "tags": {
+        "bridge": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w424761049",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w424761050",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11103606",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38836388",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38837482",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38837524",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38837719",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w49236280",
+      "name": "Northwest 14th Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w83187885",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w190680579",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w302769403",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1202362225",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1215255217",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1228342141",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1257243489",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "3"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1482127373",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1482127374",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1",
+        "maxheight": "14'9\""
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11105999",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "3"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38825578",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38834602",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "3"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38907348",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38986043",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87553314",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w915813273",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1257218168",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "3"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1257218169",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "3"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1257243492",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "3"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11105119",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w49238724",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w979311451",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1215255205",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1215255208",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1215255210",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1255043266",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1257218170",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1257243493",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1432550375",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1432550376",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1480616934",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38840231",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87553279",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87553408",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w522182929",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w996955361",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1126837777",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1215255213",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1231038253",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1231038254",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1233497538",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1255043263",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1255043264",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1302911176",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1573959818",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1573959819",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w49238725",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w87553256",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1126837774",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1126837780",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1210323717",
+      "name": "Dolphin Expressway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1215255211",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1215255215",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1233497536",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "foot": "no",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1255043262",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1257218167",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1257218171",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1257218172",
+      "name": null,
+      "tags": {
+        "bridge": "viaduct",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w11137691",
+      "name": "MacArthur Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w199543159",
+      "name": "Carnival Arts Bridge",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w424241064",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w484753326",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "2"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w680707624",
+      "name": "MacArthur Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38842400",
+      "name": "MacArthur Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w39028112",
+      "name": "Venetian Way",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w230521236",
+      "name": "MacArthur Causeway Path",
+      "tags": {
+        "bridge": "yes",
+        "foot": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w230521237",
+      "name": "MacArthur Causeway Path",
+      "tags": {
+        "bridge": "yes",
+        "foot": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1061545706",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1335994107",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1464991283",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w34440368",
+      "name": "Bridge Road",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38842647",
+      "name": "MacArthur Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38842698",
+      "name": "Fountain Street",
+      "tags": {
+        "access": "private",
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w38842710",
+      "name": "Fountain Street",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w43180752",
+      "name": "Port Boulevard",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w117927874",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w117928197",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w117928208",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w117928685",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w161932722",
+      "name": "Port Miami Tunnel",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w283838529",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w283838536",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w301237009",
+      "name": null,
+      "tags": {
+        "access": "no",
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w352281862",
+      "name": "Port Boulevard",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w403303029",
+      "name": "Venetian Way",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w424241056",
+      "name": "MacArthur Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w424241066",
+      "name": "Port Miami Tunnel",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1119777532",
+      "name": "MacArthur Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1127361123",
+      "name": "Bridge Road",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1197585329",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1202366009",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1202366010",
+      "name": null,
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1335994109",
+      "name": "MacArthur Causeway",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1347873326",
+      "name": "Port Boulevard",
+      "tags": {
+        "bridge": "yes",
+        "layer": "1"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    }
+  ],
+  "tunnelWays": [
+    {
+      "osmWayId": "w822419637",
+      "name": null,
+      "tags": {
+        "access": "customers",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w891751259",
+      "name": null,
+      "tags": {
+        "access": "customers",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1112861741",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1452323021",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w762819385",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w453601798",
+      "name": "Bayshore Villas Drive",
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1418715305",
+      "name": "Bayshore Villas Drive",
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1418715307",
+      "name": "Bayshore Villas Drive",
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1418715308",
+      "name": "Bayshore Villas Drive",
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w617957335",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w617957340",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w617957389",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w617957390",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w617957393",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w817119786",
+      "name": null,
+      "tags": {
+        "access": "customers",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1040684219",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "maxheight": "14'3\"",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1293563517",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w776928678",
+      "name": null,
+      "tags": {
+        "access": "customers",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w732243150",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w731359393",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1386929137",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1125567096",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1423041893",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1442562705",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w763737028",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w732614206",
+      "name": null,
+      "tags": {
+        "maxheight": "10'0\"",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w846956709",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1313159778",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w846956700",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w674674001",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w674674002",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w674674007",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w674674008",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w846966520",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w846966523",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1180254369",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1299444159",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w793781311",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w793781314",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w647830784",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w647830786",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w777610118",
+      "name": null,
+      "tags": {
+        "access": "customers",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w584669349",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1190566416",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1190566419",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w781719340",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w894145325",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w894145327",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w894145330",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1202955699",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1202955704",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1421048090",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w791621248",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w773751322",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w758315565",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w773751324",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1152835693",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1211527926",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w738170274",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1112044258",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w732258214",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w812503025",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1041291404",
+      "name": "Southwest 2nd Court",
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1205194936",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w779578586",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1177208673",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1213004072",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1214770666",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1229231958",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1320024237",
+      "name": null,
+      "tags": {
+        "maxheight": "11'6\"",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1458534130",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1458534131",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w644378858",
+      "name": "Southwest 5th Street",
+      "tags": {
+        "maxheight": "19'0\"",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w732613527",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w801460644",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w818613564",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1471977311",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1471977314",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w300225800",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w823662840",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w907910026",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w756842531",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w738577735",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w896870235",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1118023452",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1443037339",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1479759615",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1479759618",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1176472409",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w835838946",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w835838947",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w907909990",
+      "name": "Metromover entry",
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w792862987",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1447348746",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w823175681",
+      "name": "World Paseo",
+      "tags": {
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w907910004",
+      "name": "Northeast 1st Avenue",
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w907910056",
+      "name": "Northeast 11th Street",
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1313008633",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w732280074",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w732280076",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w738185878",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w762768580",
+      "name": "Mandarin Oriental Miami",
+      "tags": {
+        "access": "permissive",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w117635462",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w777611417",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1059036885",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1354612640",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1455234692",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w462220482",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w709818815",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w709818824",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w761193303",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w775198479",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w810360136",
+      "name": "Northwest 12th Avenue",
+      "tags": {
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w810360137",
+      "name": "Northwest 12th Avenue",
+      "tags": {
+        "layer": "-1",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1117796746",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1227695868",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1303639720",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1303639722",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w907910068",
+      "name": "Northeast Miami Place",
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/cache/miami_osm_overpass.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w480955406",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/supplements/brickell-key-osm.json",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w117926324",
+      "name": null,
+      "tags": {
+        "layer": "-1",
+        "tunnel": "yes"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w161932691",
+      "name": "Port Miami Tunnel",
+      "tags": {
+        "foot": "no",
+        "layer": "-1",
+        "maxheight": "15'0\"",
+        "tunnel": "yes"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w161932692",
+      "name": "Port Miami Tunnel",
+      "tags": {
+        "foot": "no",
+        "layer": "-1",
+        "maxheight": "15'0\"",
+        "tunnel": "yes"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w192456528",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "passage"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w192457120",
+      "name": null,
+      "tags": {
+        "access": "private",
+        "tunnel": "passage"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w740031761",
+      "name": null,
+      "tags": {
+        "maxheight": "default",
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w771645504",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1161332501",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1161332502",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1185660017",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    },
+    {
+      "osmWayId": "w1185660018",
+      "name": null,
+      "tags": {
+        "tunnel": "building_passage"
+      },
+      "source": "geodata/portmiami/source.osm",
+      "status": "vertical-profile-pending"
+    }
+  ],
+  "coordinateConflicts": [],
+  "approximations": {
+    "flatDecks": "existing render/walkable approximation retained, not newly approved survey data",
+    "tunnels": "excluded from prep eligibility; no live tunnel interiors added",
+    "waterDatum": "existing offsets retained; no hydrological equivalence claimed"
+  }
+}
