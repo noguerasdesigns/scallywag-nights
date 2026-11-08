@@ -160,9 +160,9 @@ Phase 2 means **Buildings and Architecture**, not the external faction document 
 
 Owner accepts **ARCHITECTURE FOUNDATION COMPLETE — CONDITIONAL**. Protected runtime `ddf0e81`; inspection checkpoint `d2c17de`; Phase 2C validation `ef5db3e`. Citywide architecture and performance are not fully accepted. All preceding geographic, navigation, access, vertical, migration, territory and no-fit restrictions remain open and unchanged. The 580 no-fit structures retain their existing holds; no fabricated rooms/openings are authorized.
 
-### C2-01 — Business sign occlusion — OPEN at Phase 3A start
+### C2-01 — Business sign occlusion — FOUR APPROVED IDs CORRECTED / VALIDATED IN PHASE 3A
 
-**Lead: Phase 3A; consumers: future Phase 2/3 storefront batches.** Confirmed crossed lettering at `w435566455:0`, `w300462441:0`, `w467880487:0`, `w300232869:0`. Only these four existing stores are approved for the smallest safe sign/trim layering correction. Preserve original labels, business identity, layouts, doors, fixtures, collision and shared assets. Close only the four-ID defect after normal street-angle/day-night, multi-envelope/camera, stream/reload and regression evidence; no broader storefront clearance is implied. Evidence: PHASE_2C_REPORT.md C2-01.
+**Lead: Phase 3A; consumers: future Phase 2/3 storefront batches.** Confirmed crossed lettering at `w435566455:0`, `w300462441:0`, `w467880487:0`, `w300232869:0`. Only these four existing stores are approved for the smallest safe sign/trim layering correction. Preserve original labels, business identity, layouts, doors, fixtures, collision and shared assets. Close only the four-ID defect after normal street-angle/day-night, multi-envelope/camera, stream/reload and regression evidence; no broader storefront clearance is implied. Phase 3A implementation `fe46cba` moves only each original label ahead of its trim; original 384 other business signs and all room/door/fixture/collision code remain exact. Twenty-four normal day/night paired views and 24 actual-player size/camera cases support the four-ID correction; reload/resource evidence is in PHASE_3A_REPORT.md. This resolves the four named sign-overlap cases only, not citywide storefront readiness. Historical evidence: PHASE_2C_REPORT.md C2-01.
 
 ### C2-02 — Bright interior surfaces — OPEN / DIAGNOSIS ONLY
 

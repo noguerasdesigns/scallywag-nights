@@ -34,6 +34,8 @@ Owner-approved conditional closeout: Phase 2A–2C establish the existing archit
 
 ### 3. Interactive Buildings and Interiors — PARTIAL
 
+Phase 3A initial four-store scope: existing jewelry/boutique/electronics/robotics sign layering corrected without new interiors;24 size/camera player cases pass and existing business layouts/doors/collision remain intact. See PHASE_3A_REPORT.md for stream/reload and resource evidence. Bright-surface diagnosis and strict/global performance acceptance remain held. No Phase 3B or citywide/Port interior expansion is authorized.
+
 Present: 388 existing walk-in businesses; 30 business categories/150 layout templates; 3,589 new fitted lobby specifications; automatic doors, furniture collision and continuous entry. Older interactive interiors and BobbyBeyond's room also exist.
 
 Remaining: older interiors still use a separate transfer system; new elevator/stairwell portals are visual details rather than functioning floor travel; many fixtures have no business/service interaction; physical room availability depends on streaming and fit.

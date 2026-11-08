@@ -1,0 +1,7946 @@
+[
+  {
+    "id": "w435566455:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2598.0707396692233,
+        447.07477034379997
+      ],
+      "u": [
+        0.9998704246111286,
+        -0.016097639204601166
+      ],
+      "inward": [
+        -0.016097639204601166,
+        -0.9998704246111286
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2587.339479338446,
+          447.24754068759995
+        ],
+        [
+          2608.802,
+          446.902
+        ]
+      ],
+      "street": "Southwest 13th Street",
+      "buildingId": "w435566455:0",
+      "osmId": "w435566455",
+      "cell": "10_1.json",
+      "center": [
+        2607.359,
+        401.117
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w435566455-0",
+      "name": "Nova Current Jewelry Store 212",
+      "category": "jewelry",
+      "seed": 2158288915,
+      "facadeSeed": 2158288915,
+      "layoutSeed": 2277407782,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "jewelry-one-sided",
+      "entrance": [
+        2598.0707396692233,
+        0.13,
+        447.07477034379997
+      ],
+      "doorType": "security",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "jewel case",
+        "luxury plinth",
+        "security cabinet",
+        "consultation desk"
+      ],
+      "location": {
+        "buildingId": "w435566455:0",
+        "cell": "10_1.json",
+        "street": "Southwest 13th Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "121.6",
+    "angle": "front",
+    "pose": [
+      0,
+      -6
+    ]
+  },
+  {
+    "id": "w435566455:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2598.0707396692233,
+        447.07477034379997
+      ],
+      "u": [
+        0.9998704246111286,
+        -0.016097639204601166
+      ],
+      "inward": [
+        -0.016097639204601166,
+        -0.9998704246111286
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2587.339479338446,
+          447.24754068759995
+        ],
+        [
+          2608.802,
+          446.902
+        ]
+      ],
+      "street": "Southwest 13th Street",
+      "buildingId": "w435566455:0",
+      "osmId": "w435566455",
+      "cell": "10_1.json",
+      "center": [
+        2607.359,
+        401.117
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w435566455-0",
+      "name": "Nova Current Jewelry Store 212",
+      "category": "jewelry",
+      "seed": 2158288915,
+      "facadeSeed": 2158288915,
+      "layoutSeed": 2277407782,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "jewelry-one-sided",
+      "entrance": [
+        2598.0707396692233,
+        0.13,
+        447.07477034379997
+      ],
+      "doorType": "security",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "jewel case",
+        "luxury plinth",
+        "security cabinet",
+        "consultation desk"
+      ],
+      "location": {
+        "buildingId": "w435566455:0",
+        "cell": "10_1.json",
+        "street": "Southwest 13th Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "121.6",
+    "angle": "oblique",
+    "pose": [
+      4,
+      -8
+    ]
+  },
+  {
+    "id": "w435566455:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2598.0707396692233,
+        447.07477034379997
+      ],
+      "u": [
+        0.9998704246111286,
+        -0.016097639204601166
+      ],
+      "inward": [
+        -0.016097639204601166,
+        -0.9998704246111286
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2587.339479338446,
+          447.24754068759995
+        ],
+        [
+          2608.802,
+          446.902
+        ]
+      ],
+      "street": "Southwest 13th Street",
+      "buildingId": "w435566455:0",
+      "osmId": "w435566455",
+      "cell": "10_1.json",
+      "center": [
+        2607.359,
+        401.117
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w435566455-0",
+      "name": "Nova Current Jewelry Store 212",
+      "category": "jewelry",
+      "seed": 2158288915,
+      "facadeSeed": 2158288915,
+      "layoutSeed": 2277407782,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "jewelry-one-sided",
+      "entrance": [
+        2598.0707396692233,
+        0.13,
+        447.07477034379997
+      ],
+      "doorType": "security",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "jewel case",
+        "luxury plinth",
+        "security cabinet",
+        "consultation desk"
+      ],
+      "location": {
+        "buildingId": "w435566455:0",
+        "cell": "10_1.json",
+        "street": "Southwest 13th Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "121.6",
+    "angle": "interior",
+    "pose": [
+      0,
+      3.5
+    ]
+  },
+  {
+    "id": "w300462441:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2604.646853967043,
+        -38.41401442719271
+      ],
+      "u": [
+        -0.02777571343812285,
+        -0.9996141804431364
+      ],
+      "inward": [
+        -0.9996141804431364,
+        0.02777571343812285
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2604.892707934087,
+          -29.566028854385422
+        ],
+        [
+          2604.401,
+          -47.262
+        ]
+      ],
+      "street": "South Miami Avenue",
+      "buildingId": "w300462441:0",
+      "osmId": "w300462441",
+      "cell": "10_-1.json",
+      "center": [
+        2591.543,
+        -38.277
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "OSM commercial building",
+      "id": "city-business-w300462441-0",
+      "name": "Neon Horizon Clothing Boutique 113",
+      "category": "boutique",
+      "seed": 1205858340,
+      "facadeSeed": 1205858340,
+      "layoutSeed": 1086680081,
+      "layoutIndex": 0,
+      "layoutVersion": 2,
+      "layoutTemplate": "boutique-gallery",
+      "entrance": [
+        2604.646853967043,
+        0.13,
+        -38.41401442719271
+      ],
+      "doorType": "slide",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "clothing rack",
+        "mannequin",
+        "fitting room",
+        "checkout"
+      ],
+      "location": {
+        "buildingId": "w300462441:0",
+        "cell": "10_-1.json",
+        "street": "South Miami Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "front",
+    "pose": [
+      0,
+      -6
+    ]
+  },
+  {
+    "id": "w300462441:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2604.646853967043,
+        -38.41401442719271
+      ],
+      "u": [
+        -0.02777571343812285,
+        -0.9996141804431364
+      ],
+      "inward": [
+        -0.9996141804431364,
+        0.02777571343812285
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2604.892707934087,
+          -29.566028854385422
+        ],
+        [
+          2604.401,
+          -47.262
+        ]
+      ],
+      "street": "South Miami Avenue",
+      "buildingId": "w300462441:0",
+      "osmId": "w300462441",
+      "cell": "10_-1.json",
+      "center": [
+        2591.543,
+        -38.277
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "OSM commercial building",
+      "id": "city-business-w300462441-0",
+      "name": "Neon Horizon Clothing Boutique 113",
+      "category": "boutique",
+      "seed": 1205858340,
+      "facadeSeed": 1205858340,
+      "layoutSeed": 1086680081,
+      "layoutIndex": 0,
+      "layoutVersion": 2,
+      "layoutTemplate": "boutique-gallery",
+      "entrance": [
+        2604.646853967043,
+        0.13,
+        -38.41401442719271
+      ],
+      "doorType": "slide",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "clothing rack",
+        "mannequin",
+        "fitting room",
+        "checkout"
+      ],
+      "location": {
+        "buildingId": "w300462441:0",
+        "cell": "10_-1.json",
+        "street": "South Miami Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "oblique",
+    "pose": [
+      4,
+      -8
+    ]
+  },
+  {
+    "id": "w300462441:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2604.646853967043,
+        -38.41401442719271
+      ],
+      "u": [
+        -0.02777571343812285,
+        -0.9996141804431364
+      ],
+      "inward": [
+        -0.9996141804431364,
+        0.02777571343812285
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2604.892707934087,
+          -29.566028854385422
+        ],
+        [
+          2604.401,
+          -47.262
+        ]
+      ],
+      "street": "South Miami Avenue",
+      "buildingId": "w300462441:0",
+      "osmId": "w300462441",
+      "cell": "10_-1.json",
+      "center": [
+        2591.543,
+        -38.277
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "OSM commercial building",
+      "id": "city-business-w300462441-0",
+      "name": "Neon Horizon Clothing Boutique 113",
+      "category": "boutique",
+      "seed": 1205858340,
+      "facadeSeed": 1205858340,
+      "layoutSeed": 1086680081,
+      "layoutIndex": 0,
+      "layoutVersion": 2,
+      "layoutTemplate": "boutique-gallery",
+      "entrance": [
+        2604.646853967043,
+        0.13,
+        -38.41401442719271
+      ],
+      "doorType": "slide",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "clothing rack",
+        "mannequin",
+        "fitting room",
+        "checkout"
+      ],
+      "location": {
+        "buildingId": "w300462441:0",
+        "cell": "10_-1.json",
+        "street": "South Miami Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "interior",
+    "pose": [
+      0,
+      3.5
+    ]
+  },
+  {
+    "id": "w467880487:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2628.089,
+        -836.1685
+      ],
+      "u": [
+        -0.9997388263021539,
+        0.022853428276552644
+      ],
+      "inward": [
+        0.022853428276552644,
+        0.9997388263021539
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2642.022,
+          -836.487
+        ],
+        [
+          2614.156,
+          -835.85
+        ]
+      ],
+      "street": "Southeast 1st Street",
+      "buildingId": "w467880487:0",
+      "osmId": "w467880487",
+      "cell": "10_-4.json",
+      "center": [
+        2627.113,
+        -824.828
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w467880487-0",
+      "name": "Cobalt Signal Electronics Store 020",
+      "category": "electronics",
+      "seed": 197763913,
+      "facadeSeed": 197763913,
+      "layoutSeed": 215170940,
+      "layoutIndex": 4,
+      "layoutVersion": 2,
+      "layoutTemplate": "electronics-perimeter",
+      "entrance": [
+        2628.089,
+        0.13,
+        -836.1685
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "demo station",
+        "hologram",
+        "wall screen",
+        "repair desk"
+      ],
+      "location": {
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "street": "Southeast 1st Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "front",
+    "pose": [
+      0,
+      -6
+    ]
+  },
+  {
+    "id": "w467880487:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2628.089,
+        -836.1685
+      ],
+      "u": [
+        -0.9997388263021539,
+        0.022853428276552644
+      ],
+      "inward": [
+        0.022853428276552644,
+        0.9997388263021539
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2642.022,
+          -836.487
+        ],
+        [
+          2614.156,
+          -835.85
+        ]
+      ],
+      "street": "Southeast 1st Street",
+      "buildingId": "w467880487:0",
+      "osmId": "w467880487",
+      "cell": "10_-4.json",
+      "center": [
+        2627.113,
+        -824.828
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w467880487-0",
+      "name": "Cobalt Signal Electronics Store 020",
+      "category": "electronics",
+      "seed": 197763913,
+      "facadeSeed": 197763913,
+      "layoutSeed": 215170940,
+      "layoutIndex": 4,
+      "layoutVersion": 2,
+      "layoutTemplate": "electronics-perimeter",
+      "entrance": [
+        2628.089,
+        0.13,
+        -836.1685
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "demo station",
+        "hologram",
+        "wall screen",
+        "repair desk"
+      ],
+      "location": {
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "street": "Southeast 1st Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "oblique",
+    "pose": [
+      4,
+      -8
+    ]
+  },
+  {
+    "id": "w467880487:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2628.089,
+        -836.1685
+      ],
+      "u": [
+        -0.9997388263021539,
+        0.022853428276552644
+      ],
+      "inward": [
+        0.022853428276552644,
+        0.9997388263021539
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2642.022,
+          -836.487
+        ],
+        [
+          2614.156,
+          -835.85
+        ]
+      ],
+      "street": "Southeast 1st Street",
+      "buildingId": "w467880487:0",
+      "osmId": "w467880487",
+      "cell": "10_-4.json",
+      "center": [
+        2627.113,
+        -824.828
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w467880487-0",
+      "name": "Cobalt Signal Electronics Store 020",
+      "category": "electronics",
+      "seed": 197763913,
+      "facadeSeed": 197763913,
+      "layoutSeed": 215170940,
+      "layoutIndex": 4,
+      "layoutVersion": 2,
+      "layoutTemplate": "electronics-perimeter",
+      "entrance": [
+        2628.089,
+        0.13,
+        -836.1685
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "demo station",
+        "hologram",
+        "wall screen",
+        "repair desk"
+      ],
+      "location": {
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "street": "Southeast 1st Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "interior",
+    "pose": [
+      0,
+      3.5
+    ]
+  },
+  {
+    "id": "w300232869:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2800.0336318008685,
+        -698.6437338257238
+      ],
+      "u": [
+        -0.8798934405677918,
+        0.4751710568266694
+      ],
+      "inward": [
+        0.4751710568266694,
+        0.8798934405677918
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2815.8062636017376,
+          -707.1614676514475
+        ],
+        [
+          2784.261,
+          -690.126
+        ]
+      ],
+      "street": "Southeast 1st Avenue",
+      "buildingId": "w300232869:0",
+      "osmId": "w300232869",
+      "cell": "11_-3.json",
+      "center": [
+        2828.879,
+        -696.13
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w300232869-0",
+      "name": "Nova Arc Robotics Store 210",
+      "category": "robotics",
+      "seed": 2130570751,
+      "facadeSeed": 2130570751,
+      "layoutSeed": 2045211082,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "robotics-one-sided",
+      "entrance": [
+        2800.0336318008685,
+        0.13,
+        -698.6437338257238
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "robot display",
+        "parts shelf",
+        "repair desk",
+        "hologram"
+      ],
+      "location": {
+        "buildingId": "w300232869:0",
+        "cell": "11_-3.json",
+        "street": "Southeast 1st Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "33.0",
+    "angle": "front",
+    "pose": [
+      0,
+      -6
+    ]
+  },
+  {
+    "id": "w300232869:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2800.0336318008685,
+        -698.6437338257238
+      ],
+      "u": [
+        -0.8798934405677918,
+        0.4751710568266694
+      ],
+      "inward": [
+        0.4751710568266694,
+        0.8798934405677918
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2815.8062636017376,
+          -707.1614676514475
+        ],
+        [
+          2784.261,
+          -690.126
+        ]
+      ],
+      "street": "Southeast 1st Avenue",
+      "buildingId": "w300232869:0",
+      "osmId": "w300232869",
+      "cell": "11_-3.json",
+      "center": [
+        2828.879,
+        -696.13
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w300232869-0",
+      "name": "Nova Arc Robotics Store 210",
+      "category": "robotics",
+      "seed": 2130570751,
+      "facadeSeed": 2130570751,
+      "layoutSeed": 2045211082,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "robotics-one-sided",
+      "entrance": [
+        2800.0336318008685,
+        0.13,
+        -698.6437338257238
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "robot display",
+        "parts shelf",
+        "repair desk",
+        "hologram"
+      ],
+      "location": {
+        "buildingId": "w300232869:0",
+        "cell": "11_-3.json",
+        "street": "Southeast 1st Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "33.0",
+    "angle": "oblique",
+    "pose": [
+      4,
+      -8
+    ]
+  },
+  {
+    "id": "w300232869:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 13,
+    "spec": {
+      "origin": [
+        2800.0336318008685,
+        -698.6437338257238
+      ],
+      "u": [
+        -0.8798934405677918,
+        0.4751710568266694
+      ],
+      "inward": [
+        0.4751710568266694,
+        0.8798934405677918
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2815.8062636017376,
+          -707.1614676514475
+        ],
+        [
+          2784.261,
+          -690.126
+        ]
+      ],
+      "street": "Southeast 1st Avenue",
+      "buildingId": "w300232869:0",
+      "osmId": "w300232869",
+      "cell": "11_-3.json",
+      "center": [
+        2828.879,
+        -696.13
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w300232869-0",
+      "name": "Nova Arc Robotics Store 210",
+      "category": "robotics",
+      "seed": 2130570751,
+      "facadeSeed": 2130570751,
+      "layoutSeed": 2045211082,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "robotics-one-sided",
+      "entrance": [
+        2800.0336318008685,
+        0.13,
+        -698.6437338257238
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "robot display",
+        "parts shelf",
+        "repair desk",
+        "hologram"
+      ],
+      "location": {
+        "buildingId": "w300232869:0",
+        "cell": "11_-3.json",
+        "street": "Southeast 1st Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "33.0",
+    "angle": "interior",
+    "pose": [
+      0,
+      3.5
+    ]
+  },
+  {
+    "id": "w435566455:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2598.0707396692233,
+        447.07477034379997
+      ],
+      "u": [
+        0.9998704246111286,
+        -0.016097639204601166
+      ],
+      "inward": [
+        -0.016097639204601166,
+        -0.9998704246111286
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2587.339479338446,
+          447.24754068759995
+        ],
+        [
+          2608.802,
+          446.902
+        ]
+      ],
+      "street": "Southwest 13th Street",
+      "buildingId": "w435566455:0",
+      "osmId": "w435566455",
+      "cell": "10_1.json",
+      "center": [
+        2607.359,
+        401.117
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w435566455-0",
+      "name": "Nova Current Jewelry Store 212",
+      "category": "jewelry",
+      "seed": 2158288915,
+      "facadeSeed": 2158288915,
+      "layoutSeed": 2277407782,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "jewelry-one-sided",
+      "entrance": [
+        2598.0707396692233,
+        0.13,
+        447.07477034379997
+      ],
+      "doorType": "security",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "jewel case",
+        "luxury plinth",
+        "security cabinet",
+        "consultation desk"
+      ],
+      "location": {
+        "buildingId": "w435566455:0",
+        "cell": "10_1.json",
+        "street": "Southwest 13th Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "121.6",
+    "angle": "front",
+    "pose": [
+      0,
+      -6
+    ]
+  },
+  {
+    "id": "w435566455:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2598.0707396692233,
+        447.07477034379997
+      ],
+      "u": [
+        0.9998704246111286,
+        -0.016097639204601166
+      ],
+      "inward": [
+        -0.016097639204601166,
+        -0.9998704246111286
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2587.339479338446,
+          447.24754068759995
+        ],
+        [
+          2608.802,
+          446.902
+        ]
+      ],
+      "street": "Southwest 13th Street",
+      "buildingId": "w435566455:0",
+      "osmId": "w435566455",
+      "cell": "10_1.json",
+      "center": [
+        2607.359,
+        401.117
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w435566455-0",
+      "name": "Nova Current Jewelry Store 212",
+      "category": "jewelry",
+      "seed": 2158288915,
+      "facadeSeed": 2158288915,
+      "layoutSeed": 2277407782,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "jewelry-one-sided",
+      "entrance": [
+        2598.0707396692233,
+        0.13,
+        447.07477034379997
+      ],
+      "doorType": "security",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "jewel case",
+        "luxury plinth",
+        "security cabinet",
+        "consultation desk"
+      ],
+      "location": {
+        "buildingId": "w435566455:0",
+        "cell": "10_1.json",
+        "street": "Southwest 13th Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "121.6",
+    "angle": "oblique",
+    "pose": [
+      4,
+      -8
+    ]
+  },
+  {
+    "id": "w435566455:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2598.0707396692233,
+        447.07477034379997
+      ],
+      "u": [
+        0.9998704246111286,
+        -0.016097639204601166
+      ],
+      "inward": [
+        -0.016097639204601166,
+        -0.9998704246111286
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2587.339479338446,
+          447.24754068759995
+        ],
+        [
+          2608.802,
+          446.902
+        ]
+      ],
+      "street": "Southwest 13th Street",
+      "buildingId": "w435566455:0",
+      "osmId": "w435566455",
+      "cell": "10_1.json",
+      "center": [
+        2607.359,
+        401.117
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w435566455-0",
+      "name": "Nova Current Jewelry Store 212",
+      "category": "jewelry",
+      "seed": 2158288915,
+      "facadeSeed": 2158288915,
+      "layoutSeed": 2277407782,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "jewelry-one-sided",
+      "entrance": [
+        2598.0707396692233,
+        0.13,
+        447.07477034379997
+      ],
+      "doorType": "security",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "jewel case",
+        "luxury plinth",
+        "security cabinet",
+        "consultation desk"
+      ],
+      "location": {
+        "buildingId": "w435566455:0",
+        "cell": "10_1.json",
+        "street": "Southwest 13th Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "121.6",
+    "angle": "interior",
+    "pose": [
+      0,
+      3.5
+    ]
+  },
+  {
+    "id": "w300462441:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2604.646853967043,
+        -38.41401442719271
+      ],
+      "u": [
+        -0.02777571343812285,
+        -0.9996141804431364
+      ],
+      "inward": [
+        -0.9996141804431364,
+        0.02777571343812285
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2604.892707934087,
+          -29.566028854385422
+        ],
+        [
+          2604.401,
+          -47.262
+        ]
+      ],
+      "street": "South Miami Avenue",
+      "buildingId": "w300462441:0",
+      "osmId": "w300462441",
+      "cell": "10_-1.json",
+      "center": [
+        2591.543,
+        -38.277
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "OSM commercial building",
+      "id": "city-business-w300462441-0",
+      "name": "Neon Horizon Clothing Boutique 113",
+      "category": "boutique",
+      "seed": 1205858340,
+      "facadeSeed": 1205858340,
+      "layoutSeed": 1086680081,
+      "layoutIndex": 0,
+      "layoutVersion": 2,
+      "layoutTemplate": "boutique-gallery",
+      "entrance": [
+        2604.646853967043,
+        0.13,
+        -38.41401442719271
+      ],
+      "doorType": "slide",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "clothing rack",
+        "mannequin",
+        "fitting room",
+        "checkout"
+      ],
+      "location": {
+        "buildingId": "w300462441:0",
+        "cell": "10_-1.json",
+        "street": "South Miami Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "front",
+    "pose": [
+      0,
+      -6
+    ]
+  },
+  {
+    "id": "w300462441:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2604.646853967043,
+        -38.41401442719271
+      ],
+      "u": [
+        -0.02777571343812285,
+        -0.9996141804431364
+      ],
+      "inward": [
+        -0.9996141804431364,
+        0.02777571343812285
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2604.892707934087,
+          -29.566028854385422
+        ],
+        [
+          2604.401,
+          -47.262
+        ]
+      ],
+      "street": "South Miami Avenue",
+      "buildingId": "w300462441:0",
+      "osmId": "w300462441",
+      "cell": "10_-1.json",
+      "center": [
+        2591.543,
+        -38.277
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "OSM commercial building",
+      "id": "city-business-w300462441-0",
+      "name": "Neon Horizon Clothing Boutique 113",
+      "category": "boutique",
+      "seed": 1205858340,
+      "facadeSeed": 1205858340,
+      "layoutSeed": 1086680081,
+      "layoutIndex": 0,
+      "layoutVersion": 2,
+      "layoutTemplate": "boutique-gallery",
+      "entrance": [
+        2604.646853967043,
+        0.13,
+        -38.41401442719271
+      ],
+      "doorType": "slide",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "clothing rack",
+        "mannequin",
+        "fitting room",
+        "checkout"
+      ],
+      "location": {
+        "buildingId": "w300462441:0",
+        "cell": "10_-1.json",
+        "street": "South Miami Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "oblique",
+    "pose": [
+      4,
+      -8
+    ]
+  },
+  {
+    "id": "w300462441:0",
+    "area": "Brickell (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2604.646853967043,
+        -38.41401442719271
+      ],
+      "u": [
+        -0.02777571343812285,
+        -0.9996141804431364
+      ],
+      "inward": [
+        -0.9996141804431364,
+        0.02777571343812285
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2604.892707934087,
+          -29.566028854385422
+        ],
+        [
+          2604.401,
+          -47.262
+        ]
+      ],
+      "street": "South Miami Avenue",
+      "buildingId": "w300462441:0",
+      "osmId": "w300462441",
+      "cell": "10_-1.json",
+      "center": [
+        2591.543,
+        -38.277
+      ],
+      "height": 3.4,
+      "neighborhood": "Brickell",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "OSM commercial building",
+      "id": "city-business-w300462441-0",
+      "name": "Neon Horizon Clothing Boutique 113",
+      "category": "boutique",
+      "seed": 1205858340,
+      "facadeSeed": 1205858340,
+      "layoutSeed": 1086680081,
+      "layoutIndex": 0,
+      "layoutVersion": 2,
+      "layoutTemplate": "boutique-gallery",
+      "entrance": [
+        2604.646853967043,
+        0.13,
+        -38.41401442719271
+      ],
+      "doorType": "slide",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "clothing rack",
+        "mannequin",
+        "fitting room",
+        "checkout"
+      ],
+      "location": {
+        "buildingId": "w300462441:0",
+        "cell": "10_-1.json",
+        "street": "South Miami Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "interior",
+    "pose": [
+      0,
+      3.5
+    ]
+  },
+  {
+    "id": "w467880487:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2628.089,
+        -836.1685
+      ],
+      "u": [
+        -0.9997388263021539,
+        0.022853428276552644
+      ],
+      "inward": [
+        0.022853428276552644,
+        0.9997388263021539
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2642.022,
+          -836.487
+        ],
+        [
+          2614.156,
+          -835.85
+        ]
+      ],
+      "street": "Southeast 1st Street",
+      "buildingId": "w467880487:0",
+      "osmId": "w467880487",
+      "cell": "10_-4.json",
+      "center": [
+        2627.113,
+        -824.828
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w467880487-0",
+      "name": "Cobalt Signal Electronics Store 020",
+      "category": "electronics",
+      "seed": 197763913,
+      "facadeSeed": 197763913,
+      "layoutSeed": 215170940,
+      "layoutIndex": 4,
+      "layoutVersion": 2,
+      "layoutTemplate": "electronics-perimeter",
+      "entrance": [
+        2628.089,
+        0.13,
+        -836.1685
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "demo station",
+        "hologram",
+        "wall screen",
+        "repair desk"
+      ],
+      "location": {
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "street": "Southeast 1st Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "front",
+    "pose": [
+      0,
+      -6
+    ]
+  },
+  {
+    "id": "w467880487:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2628.089,
+        -836.1685
+      ],
+      "u": [
+        -0.9997388263021539,
+        0.022853428276552644
+      ],
+      "inward": [
+        0.022853428276552644,
+        0.9997388263021539
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2642.022,
+          -836.487
+        ],
+        [
+          2614.156,
+          -835.85
+        ]
+      ],
+      "street": "Southeast 1st Street",
+      "buildingId": "w467880487:0",
+      "osmId": "w467880487",
+      "cell": "10_-4.json",
+      "center": [
+        2627.113,
+        -824.828
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w467880487-0",
+      "name": "Cobalt Signal Electronics Store 020",
+      "category": "electronics",
+      "seed": 197763913,
+      "facadeSeed": 197763913,
+      "layoutSeed": 215170940,
+      "layoutIndex": 4,
+      "layoutVersion": 2,
+      "layoutTemplate": "electronics-perimeter",
+      "entrance": [
+        2628.089,
+        0.13,
+        -836.1685
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "demo station",
+        "hologram",
+        "wall screen",
+        "repair desk"
+      ],
+      "location": {
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "street": "Southeast 1st Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "oblique",
+    "pose": [
+      4,
+      -8
+    ]
+  },
+  {
+    "id": "w467880487:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2628.089,
+        -836.1685
+      ],
+      "u": [
+        -0.9997388263021539,
+        0.022853428276552644
+      ],
+      "inward": [
+        0.022853428276552644,
+        0.9997388263021539
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2642.022,
+          -836.487
+        ],
+        [
+          2614.156,
+          -835.85
+        ]
+      ],
+      "street": "Southeast 1st Street",
+      "buildingId": "w467880487:0",
+      "osmId": "w467880487",
+      "cell": "10_-4.json",
+      "center": [
+        2627.113,
+        -824.828
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w467880487-0",
+      "name": "Cobalt Signal Electronics Store 020",
+      "category": "electronics",
+      "seed": 197763913,
+      "facadeSeed": 197763913,
+      "layoutSeed": 215170940,
+      "layoutIndex": 4,
+      "layoutVersion": 2,
+      "layoutTemplate": "electronics-perimeter",
+      "entrance": [
+        2628.089,
+        0.13,
+        -836.1685
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "demo station",
+        "hologram",
+        "wall screen",
+        "repair desk"
+      ],
+      "location": {
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "street": "Southeast 1st Street"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "6",
+    "angle": "interior",
+    "pose": [
+      0,
+      3.5
+    ]
+  },
+  {
+    "id": "w300232869:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2800.0336318008685,
+        -698.6437338257238
+      ],
+      "u": [
+        -0.8798934405677918,
+        0.4751710568266694
+      ],
+      "inward": [
+        0.4751710568266694,
+        0.8798934405677918
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2815.8062636017376,
+          -707.1614676514475
+        ],
+        [
+          2784.261,
+          -690.126
+        ]
+      ],
+      "street": "Southeast 1st Avenue",
+      "buildingId": "w300232869:0",
+      "osmId": "w300232869",
+      "cell": "11_-3.json",
+      "center": [
+        2828.879,
+        -696.13
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w300232869-0",
+      "name": "Nova Arc Robotics Store 210",
+      "category": "robotics",
+      "seed": 2130570751,
+      "facadeSeed": 2130570751,
+      "layoutSeed": 2045211082,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "robotics-one-sided",
+      "entrance": [
+        2800.0336318008685,
+        0.13,
+        -698.6437338257238
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "robot display",
+        "parts shelf",
+        "repair desk",
+        "hologram"
+      ],
+      "location": {
+        "buildingId": "w300232869:0",
+        "cell": "11_-3.json",
+        "street": "Southeast 1st Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "33.0",
+    "angle": "front",
+    "pose": [
+      0,
+      -6
+    ]
+  },
+  {
+    "id": "w300232869:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2800.0336318008685,
+        -698.6437338257238
+      ],
+      "u": [
+        -0.8798934405677918,
+        0.4751710568266694
+      ],
+      "inward": [
+        0.4751710568266694,
+        0.8798934405677918
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2815.8062636017376,
+          -707.1614676514475
+        ],
+        [
+          2784.261,
+          -690.126
+        ]
+      ],
+      "street": "Southeast 1st Avenue",
+      "buildingId": "w300232869:0",
+      "osmId": "w300232869",
+      "cell": "11_-3.json",
+      "center": [
+        2828.879,
+        -696.13
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w300232869-0",
+      "name": "Nova Arc Robotics Store 210",
+      "category": "robotics",
+      "seed": 2130570751,
+      "facadeSeed": 2130570751,
+      "layoutSeed": 2045211082,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "robotics-one-sided",
+      "entrance": [
+        2800.0336318008685,
+        0.13,
+        -698.6437338257238
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "robot display",
+        "parts shelf",
+        "repair desk",
+        "hologram"
+      ],
+      "location": {
+        "buildingId": "w300232869:0",
+        "cell": "11_-3.json",
+        "street": "Southeast 1st Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "33.0",
+    "angle": "oblique",
+    "pose": [
+      4,
+      -8
+    ]
+  },
+  {
+    "id": "w300232869:0",
+    "area": "Downtown (provisional)",
+    "configuration": "preserved-business",
+    "sourceModel": "",
+    "hour": 22,
+    "spec": {
+      "origin": [
+        2800.0336318008685,
+        -698.6437338257238
+      ],
+      "u": [
+        -0.8798934405677918,
+        0.4751710568266694
+      ],
+      "inward": [
+        0.4751710568266694,
+        0.8798934405677918
+      ],
+      "width": 16,
+      "depth": 18,
+      "frontEdge": [
+        [
+          2815.8062636017376,
+          -707.1614676514475
+        ],
+        [
+          2784.261,
+          -690.126
+        ]
+      ],
+      "street": "Southeast 1st Avenue",
+      "buildingId": "w300232869:0",
+      "osmId": "w300232869",
+      "cell": "11_-3.json",
+      "center": [
+        2828.879,
+        -696.13
+      ],
+      "height": 3.4,
+      "neighborhood": "Downtown",
+      "neighborhoodStatus": "Provisional merchandising area; repository contains no administrative neighborhood polygons",
+      "commercialStatus": "Proposed mixed-use ground floor; OSM building=yes has no occupancy classification",
+      "id": "city-business-w300232869-0",
+      "name": "Nova Arc Robotics Store 210",
+      "category": "robotics",
+      "seed": 2130570751,
+      "facadeSeed": 2130570751,
+      "layoutSeed": 2045211082,
+      "layoutIndex": 1,
+      "layoutVersion": 2,
+      "layoutTemplate": "robotics-one-sided",
+      "entrance": [
+        2800.0336318008685,
+        0.13,
+        -698.6437338257238
+      ],
+      "doorType": "segmented",
+      "hours": {
+        "opens": 8,
+        "closes": 22,
+        "policy": "Informational; existing walk-in access remains unchanged"
+      },
+      "assetReferences": [
+        "robot display",
+        "parts shelf",
+        "repair desk",
+        "hologram"
+      ],
+      "location": {
+        "buildingId": "w300232869:0",
+        "cell": "11_-3.json",
+        "street": "Southeast 1st Avenue"
+      }
+    },
+    "candidates": [
+      [
+        0,
+        -6
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        -10,
+        -6
+      ],
+      [
+        16,
+        -6
+      ],
+      [
+        -16,
+        -6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -6,
+        -4
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        -10,
+        -4
+      ],
+      [
+        16,
+        -4
+      ],
+      [
+        -16,
+        -4
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        -3,
+        -8
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        -6,
+        -8
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        -16,
+        -8
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        6,
+        -3
+      ],
+      [
+        -6,
+        -3
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        -10,
+        -3
+      ],
+      [
+        16,
+        -3
+      ],
+      [
+        -16,
+        -3
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        3,
+        -12
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        10,
+        -12
+      ],
+      [
+        -10,
+        -12
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        -16,
+        -12
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        -3,
+        -18
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        -6,
+        -18
+      ],
+      [
+        10,
+        -18
+      ],
+      [
+        -10,
+        -18
+      ],
+      [
+        16,
+        -18
+      ],
+      [
+        -16,
+        -18
+      ],
+      [
+        0,
+        -25
+      ],
+      [
+        3,
+        -25
+      ],
+      [
+        -3,
+        -25
+      ],
+      [
+        6,
+        -25
+      ],
+      [
+        -6,
+        -25
+      ],
+      [
+        10,
+        -25
+      ],
+      [
+        -10,
+        -25
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        -16,
+        -25
+      ]
+    ],
+    "inventoryHeight": "33.0",
+    "angle": "interior",
+    "pose": [
+      0,
+      3.5
+    ]
+  }
+]
