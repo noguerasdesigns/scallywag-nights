@@ -4,8 +4,9 @@ Finds the city block south-west of SW 8th St x SW 15th Ave by polygonising the d
 then measures: projection round-trip error, planar (game) vs geodesic (WGS84 ellipsoid) lengths of every
 block-edge segment and of the block perimeter, footprint areas planar vs geodesic, data completeness of the
 buildings and streets on the block, and network connectivity of the four corner intersections.
-Writes geodata/block_report.json and geodata/block.geojson."""
-import json, math, os, glob, collections
+Read-only by default; --output-dir DIR optionally exports the diagnostic report outside game data."""
+import json, math, os, glob, collections, argparse
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--output-dir",help="Optional directory for diagnostic exports");args=parser.parse_args()
 from pyproj import Transformer, Geod
 from shapely.geometry import LineString, Polygon, Point, mapping
 from shapely.ops import polygonize, unary_union
@@ -79,8 +80,10 @@ rep = {'long_range_scale_check': far, 'block': {'probe_local': [probe.x, probe.y
        'corner_nodes': corners, 'corner_to_corner_shortest_path_m': reach,
        'not_verified': ['absolute positional accuracy of OSM itself (needs survey / imagery comparison: use the comparison mode with USGS imagery)',
                         'kerb lines and road widths (OSM has centrelines only; widths approximated)', 'building heights tagged in OSM are taken as-is (Miami-Dade import), not re-measured']}
-json.dump(rep, open(os.path.join(GD, 'block_report.json'), 'w'), indent=1, default=lambda o: dict(o) if isinstance(o, collections.Counter) else str(o))
+if args.output_dir:
+    os.makedirs(args.output_dir,exist_ok=True)
+    json.dump(rep, open(os.path.join(args.output_dir, 'block_report.json'), 'w'), indent=1, default=lambda o: dict(o) if isinstance(o, collections.Counter) else str(o))
 gj = {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {'kind': 'block'}, 'geometry': {'type': 'Polygon', 'coordinates': [[list(gps(x, z)[::-1]) for x, z in ring]]}}] +
       [{'type': 'Feature', 'properties': {'kind': 'building', 'id': b['id'], 'h': b['h'], 'h_src': b['h_src']}, 'geometry': {'type': 'Polygon', 'coordinates': [[list(gps(x, z)[::-1]) for x, z in b['pts'] + [b['pts'][0]]]]}} for b in inb]}
-json.dump(gj, open(os.path.join(GD, 'block.geojson'), 'w'))
+if args.output_dir:json.dump(gj, open(os.path.join(args.output_dir, 'block.geojson'), 'w'))
 print(json.dumps(rep, indent=1, default=lambda o: dict(o) if isinstance(o, collections.Counter) else str(o))[:3500])
