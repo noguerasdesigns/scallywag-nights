@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),cp=require('node:child_process');
 const marker='// Phase 3A: four existing business signs only;';
-function restorePriorStoreSource(s){const start=s.indexOf(marker);if(start>=0){const end=s.indexOf('// End Phase 3A sign layering.\n',start);assert(end>start);s=s.slice(0,start)+s.slice(end+'// End Phase 3A sign layering.\n'.length);s=s.replace('label.position.set(0,3.62,storeSignFrontZ(spec));','label.position.set(0,3.62,-.115);');}return s;}
+function restorePriorStoreSource(s){s=require('./navigation/pilot-preservation.cjs').withoutSinglePilot(s);const start=s.indexOf(marker);if(start>=0){const end=s.indexOf('// End Phase 3A sign layering.\n',start);assert(end>start);s=s.slice(0,start)+s.slice(end+'// End Phase 3A sign layering.\n'.length);s=s.replace('label.position.set(0,3.62,storeSignFrontZ(spec));','label.position.set(0,3.62,-.115);');}return s;}
 module.exports={restorePriorStoreSource};
 if(require.main===module){
  const source=fs.readFileSync('tools/walkin-stores.js','utf8'),html=fs.readFileSync('index.html','utf8'),baseline=cp.execFileSync('git',['show','ddf0e81:tools/walkin-stores.js'],{encoding:'utf8'}),oldHtml=cp.execFileSync('git',['show','ddf0e81:index.html'],{encoding:'utf8',maxBuffer:30e6});

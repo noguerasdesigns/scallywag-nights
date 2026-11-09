@@ -1,0 +1,7 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const source=fs.readFileSync('tools/npc-pilot-source-worker.js','utf8');
+async function run(mismatch=false,badNodes=false){
+ const raw={elements:[{type:'way',id:1060152486,tags:{highway:'footway',footway:'sidewalk'},nodes:[9740335714,11490984451],geometry:[{lat:25,lon:-80},{lat:26,lon:-80}]}]},buffer=Buffer.from(JSON.stringify(raw)),a={base:'http://127.0.0.1/',wayId:'w1060152486',nodeIds:badNodes?['bad','bad']:raw.elements[0].nodes.map(String),sourceTags:raw.elements[0].tags,sourceGPS:raw.elements[0].geometry,sourceHashes:{'geodata/cache/miami_osm_overpass.json':mismatch?'bad':crypto.createHash('sha256').update(buffer).digest('hex')}};
+ let result;const ctx=vm.createContext({self:{postMessage:d=>{result=d;}},URL,TextDecoder,crypto:crypto.webcrypto,fetch:async()=>({ok:true,arrayBuffer:async()=>buffer.buffer.slice(buffer.byteOffset,buffer.byteOffset+buffer.byteLength)})});vm.runInContext(source,ctx);await ctx.self.onmessage({data:a});return result;
+}
+(async()=>{assert.equal((await run()).ok,true);assert.match((await run(true)).error,/hash-mismatch/);assert.match((await run(false,true)).error,/node-geometry-mismatch/);console.log('PASS: source worker verifies current bytes, tags and node geometry; altered hash or node identity denied.');})().catch(e=>{console.error(e);process.exitCode=1});

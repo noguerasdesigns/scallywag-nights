@@ -1,0 +1,1 @@
+PASS: exact one-segment owner policy; current source hashes/node IDs/tags/fractions; no roads/water; no connector or other-slot admission.

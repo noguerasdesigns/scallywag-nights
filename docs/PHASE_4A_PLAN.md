@@ -1,6 +1,8 @@
 # Phase 4A proposed plan — controlled geographic pedestrian pilot
 
-**Implementation authorized conditionally; pre-activation admission HELD.** See [PHASE_4A_REPORT.md](PHASE_4A_REPORT.md). No NPC activation or runtime controller shipped. The original proposed scope below remains the acceptance plan. Baseline: `fe46cba`; authorities: ROADMAP, PHASE_3_CLOSEOUT and OPEN_DEPENDENCIES. This plan does not approve routes or resolve Phase 2B performance acceptance.
+Current owner scope supersedes the broader four-slot proposal: only the one reviewed jewelry-sidewalk segment is admitted conditionally. See [PHASE_4A_SINGLE_NPC_REPORT.md](PHASE_4A_SINGLE_NPC_REPORT.md). The other three slots remain held; do not activate them.
+
+**Historical four-slot proposal: initially HELD before activation.** See [PHASE_4A_REPORT.md](PHASE_4A_REPORT.md) for that inspection checkpoint. The later single-NPC owner decision and implementation above supersede this status for the exact jewelry segment only. The original broader proposal below remains unapproved for expansion. Baseline: `fe46cba`; authorities: ROADMAP, PHASE_3_CLOSEOUT and OPEN_DEPENDENCIES. This plan does not approve routes or resolve Phase 2B performance acceptance.
 
 ## Scope and explicit population
 

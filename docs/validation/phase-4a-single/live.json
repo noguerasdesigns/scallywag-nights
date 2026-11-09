@@ -1,0 +1,2513 @@
+{
+  "completed": true,
+  "mode": "on",
+  "sourceSHA256": "528a39f4ff939acf14e8ad7d4fc269844dc412b8f979386401964abe4615b96d",
+  "storageIsolated": true,
+  "persistentStorageUnchanged": true,
+  "elapsedMs": 59822.40000000596,
+  "rows": [
+    {
+      "label": "spawn-overlap-held",
+      "enabled": true,
+      "status": "held",
+      "reason": "spawn:player-clearance",
+      "actorCount": 0,
+      "castId": null,
+      "model": null,
+      "clip": null,
+      "position": null,
+      "creates": 0,
+      "cleans": 0,
+      "ticks": 0,
+      "sourceVerified": false,
+      "sourceBytes": 0,
+      "initMs": 0,
+      "validation": null,
+      "walker": null,
+      "logicP95": null,
+      "animationP95": null,
+      "cpuSamples": 0,
+      "cpuP50": null,
+      "cpuP95": null,
+      "cpuP99": null,
+      "owned": null,
+      "livePilotRoots": 0,
+      "heap": 1290811383,
+      "drawCalls": 1977,
+      "triangles": 299767,
+      "geometries": 3022,
+      "textures": 284,
+      "programs": 58,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "waiting-source-and-admission",
+      "enabled": true,
+      "status": "held",
+      "reason": "spawn:player-clearance",
+      "actorCount": 0,
+      "castId": null,
+      "model": null,
+      "clip": null,
+      "position": null,
+      "creates": 0,
+      "cleans": 0,
+      "ticks": 0,
+      "sourceVerified": false,
+      "sourceBytes": 0,
+      "initMs": 0,
+      "validation": null,
+      "walker": null,
+      "logicP95": null,
+      "animationP95": null,
+      "cpuSamples": 0,
+      "cpuP50": null,
+      "cpuP95": null,
+      "cpuP99": null,
+      "owned": null,
+      "livePilotRoots": 0,
+      "heap": 1282855098,
+      "drawCalls": 1777,
+      "triangles": 297858,
+      "geometries": 3026,
+      "textures": 284,
+      "programs": 75,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "waiting-source-and-admission",
+      "enabled": true,
+      "status": "held",
+      "reason": "spawn:player-clearance",
+      "actorCount": 0,
+      "castId": null,
+      "model": null,
+      "clip": null,
+      "position": null,
+      "creates": 0,
+      "cleans": 0,
+      "ticks": 0,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 0,
+      "validation": null,
+      "walker": null,
+      "logicP95": null,
+      "animationP95": null,
+      "cpuSamples": 0,
+      "cpuP50": null,
+      "cpuP95": null,
+      "cpuP99": null,
+      "owned": null,
+      "livePilotRoots": 0,
+      "heap": 1273720542,
+      "drawCalls": 2053,
+      "triangles": 363339,
+      "geometries": 3028,
+      "textures": 286,
+      "programs": 77,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "first-spawn",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2598.003154448029,
+        0.06,
+        448.28869194670676
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 0,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 10.000000000000092,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "idle",
+        "wait": 1,
+        "endpoints": [],
+        "transitions": [
+          "idle"
+        ]
+      },
+      "logicP95": 1.5,
+      "animationP95": 0.30000001192092896,
+      "cpuSamples": 1,
+      "cpuP50": 1.800000011920929,
+      "cpuP95": 1.800000011920929,
+      "cpuP99": 1.800000011920929,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1305351967,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3038,
+      "textures": 308,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2598.003154448029,
+        0.06,
+        448.28869194670676
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 3,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 10.000000000000092,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "idle",
+        "wait": 0.8499999999999999,
+        "endpoints": [],
+        "transitions": [
+          "idle"
+        ]
+      },
+      "logicP95": 1.5,
+      "animationP95": 0.30000001192092896,
+      "cpuSamples": 7,
+      "cpuP50": 1.2000000029802322,
+      "cpuP95": 1.800000011920929,
+      "cpuP99": 1.800000011920929,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1280678129,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3038,
+      "textures": 308,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2596.76188471744,
+        0.06,
+        448.33127663789503
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 56,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 11.24200000000009,
+        "speed": 1.25,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -3.191891195797325e-16,
+        "endpoints": [],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.2000000029802322,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 127,
+      "cpuP50": 1,
+      "cpuP95": 1.2999999970197678,
+      "cpuP99": 1.6000000089406967,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1289074297,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2593.576258899201,
+        0.06,
+        448.44056705912095
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 107,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 14.42950000000009,
+        "speed": 1.25,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -3.191891195797325e-16,
+        "endpoints": [],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.199999988079071,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 247,
+      "cpuP50": 1,
+      "cpuP95": 1.2999999970197678,
+      "cpuP99": 1.6000000089406967,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1310892297,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2590.3281698296246,
+        0.06,
+        448.55200042978265
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 159,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 17.67950000000009,
+        "speed": 1.25,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -3.191891195797325e-16,
+        "endpoints": [],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.199999988079071,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 367,
+      "cpuP50": 1,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5999999940395355,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1298662965,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2588.0090342339467,
+        0.06,
+        448.63156385643515
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 211,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 20.000000000000185,
+        "speed": 0,
+        "direction": -1,
+        "yaw": -1.5365024141964077,
+        "phase": "idle",
+        "wait": 1.5999999999999996,
+        "endpoints": [
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle"
+        ]
+      },
+      "logicP95": 1.199999988079071,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 487,
+      "cpuP50": 1,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.6000000089406967,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1316895917,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2588.0090342339467,
+        0.06,
+        448.63156385643515
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 262,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 20.000000000000185,
+        "speed": 0,
+        "direction": -1,
+        "yaw": 1.3134975858035927,
+        "phase": "turning",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5999999940395355,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1313857797,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2590.1247894832677,
+        0.06,
+        448.55897787314564
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 314,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 17.883000000000187,
+        "speed": 1.25,
+        "direction": -1,
+        "yaw": 1.6050902393933857,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1300015797,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2593.3104153015065,
+        0.06,
+        448.4496874519197
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 365,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 14.695500000000187,
+        "speed": 1.25,
+        "direction": -1,
+        "yaw": 1.6050902393933857,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5999999940395355,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1288652493,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2596.558504371083,
+        0.06,
+        448.338254081258
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 417,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 11.445500000000187,
+        "speed": 1.25,
+        "direction": -1,
+        "yaw": 1.6050902393933857,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1311016553,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2599.8065934406595,
+        0.06,
+        448.22682071059626
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 469,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 8.195500000000187,
+        "speed": 1.25,
+        "direction": -1,
+        "yaw": 1.6050902393933857,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.300000011920929,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1302365969,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2603.054682510236,
+        0.06,
+        448.11538733993456
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 521,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 4.945500000000187,
+        "speed": 1.25,
+        "direction": -1,
+        "yaw": 1.6050902393933857,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 1,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1291428057,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2606.302771579813,
+        0.06,
+        448.00395396927286
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 573,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 1.6955000000001874,
+        "speed": 1.25,
+        "direction": -1,
+        "yaw": 1.6050902393933857,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 1,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5999999940395355,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1311947357,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2607.9972746621106,
+        0.06,
+        447.9458200369784
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 627,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 0,
+        "speed": 0,
+        "direction": 1,
+        "yaw": 1.6050902393933857,
+        "phase": "idle",
+        "wait": 0.9999999999999991,
+        "endpoints": [
+          "B",
+          "A"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1323755265,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2607.907327580184,
+        0.06,
+        447.9489058841659
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 678,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 0.09000000000000001,
+        "speed": 0.3600000000000001,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1322754281,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2605.1319603967336,
+        0.06,
+        448.0441214134975
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 730,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 2.867000000000001,
+        "speed": 1.25,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5999999940395355,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1310333693,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2601.821408075819,
+        0.06,
+        448.15769773359506
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 783,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 6.179500000000001,
+        "speed": 1.25,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1299952517,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2598.448392503566,
+        0.06,
+        448.2734170031284
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 837,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 9.5545,
+        "speed": 1.25,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.199999988079071,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1301426629,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2595.1378401826514,
+        0.06,
+        448.3869933232259
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 890,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 12.867,
+        "speed": 1.25,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.199999988079071,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2999999970197678,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1305678545,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2591.764824610399,
+        0.06,
+        448.5027125927592
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 944,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 16.242,
+        "speed": 1.25,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.2000000029802322,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 1,
+      "cpuP95": 1.2999999970197678,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1302839688,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "walking",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2588.4733666338875,
+        0.06,
+        448.61563383625264
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 997,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 19.535394421925833,
+        "speed": 1.0719721096291561,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.2000000029802322,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 1,
+      "cpuP95": 1.2999999970197678,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1308148696,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "outbound-return-complete",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2588.0090342339467,
+        0.06,
+        448.63156385643515
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 1013,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 20.000000000000185,
+        "speed": 0,
+        "direction": -1,
+        "yaw": -1.5365024141964077,
+        "phase": "idle",
+        "wait": 1.9,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle"
+        ]
+      },
+      "logicP95": 1.2000000029802322,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 1,
+      "cpuP95": 1.2999999970197678,
+      "cpuP99": 1.5,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1300955196,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "warm-frame-times",
+      "p50": 16.69999999999709,
+      "p95": 33.40000000000873,
+      "p99": 33.89999999999418,
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "walk",
+      "position": [
+        2588.388810802082,
+        0.06,
+        448.6185347238655
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 1092,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 19.620000000000186,
+        "speed": 0.7600000000000005,
+        "direction": -1,
+        "yaw": 1.6050902393933857,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1318204976,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "missing-chunk-held",
+      "enabled": true,
+      "status": "held",
+      "reason": "streamed-geometry-unavailable",
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2588.388810802082,
+        0.06,
+        448.6185347238655
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 1092,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 19.620000000000186,
+        "speed": 0,
+        "direction": -1,
+        "yaw": 1.6050902393933857,
+        "phase": "held",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "held"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1318204976,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "hidden-on-missing-chunk",
+      "root": {
+        "visible": false,
+        "name": "GeographicSingleNpcPilot"
+      }
+    },
+    {
+      "label": "chunk-restored",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2588.388810802082,
+        0.06,
+        448.6185347238655
+      ],
+      "creates": 1,
+      "cleans": 0,
+      "ticks": 1093,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 19.620000000000186,
+        "speed": 0,
+        "direction": -1,
+        "yaw": 1.6050902393933857,
+        "phase": "idle",
+        "wait": 0.45,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "held",
+          "idle"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1318204976,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "cleanup-1",
+      "enabled": true,
+      "status": "outside-area",
+      "reason": null,
+      "actorCount": 0,
+      "castId": null,
+      "model": null,
+      "clip": null,
+      "position": null,
+      "creates": 1,
+      "cleans": 1,
+      "ticks": 1093,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 1138.5,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": null,
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": null,
+      "livePilotRoots": 0,
+      "heap": 1318204976,
+      "drawCalls": 2064,
+      "triangles": 401615,
+      "geometries": 3289,
+      "textures": 298,
+      "programs": 77,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "revisit-1",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2598.0031544480285,
+        0.06,
+        448.28869194670676
+      ],
+      "creates": 2,
+      "cleans": 1,
+      "ticks": 1093,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 285.70000000298023,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 10.000000000000092,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "idle",
+        "wait": 1,
+        "endpoints": [],
+        "transitions": [
+          "idle"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1321830514,
+      "drawCalls": 2051,
+      "triangles": 400343,
+      "geometries": 3299,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "cleanup-2",
+      "enabled": true,
+      "status": "outside-area",
+      "reason": null,
+      "actorCount": 0,
+      "castId": null,
+      "model": null,
+      "clip": null,
+      "position": null,
+      "creates": 2,
+      "cleans": 2,
+      "ticks": 1093,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 285.70000000298023,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": null,
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": null,
+      "livePilotRoots": 0,
+      "heap": 1321830514,
+      "drawCalls": 2051,
+      "triangles": 400343,
+      "geometries": 3299,
+      "textures": 298,
+      "programs": 77,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "revisit-2",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2598.0031544480285,
+        0.06,
+        448.28869194670676
+      ],
+      "creates": 3,
+      "cleans": 2,
+      "ticks": 1093,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 267.1000000089407,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 10.000000000000092,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "idle",
+        "wait": 1,
+        "endpoints": [],
+        "transitions": [
+          "idle"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1322380798,
+      "drawCalls": 2051,
+      "triangles": 400343,
+      "geometries": 3299,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "cleanup-3",
+      "enabled": true,
+      "status": "outside-area",
+      "reason": null,
+      "actorCount": 0,
+      "castId": null,
+      "model": null,
+      "clip": null,
+      "position": null,
+      "creates": 3,
+      "cleans": 3,
+      "ticks": 1093,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 267.1000000089407,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": null,
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": null,
+      "livePilotRoots": 0,
+      "heap": 1322380798,
+      "drawCalls": 2051,
+      "triangles": 400343,
+      "geometries": 3299,
+      "textures": 298,
+      "programs": 77,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "revisit-3",
+      "enabled": true,
+      "status": "active",
+      "reason": null,
+      "actorCount": 1,
+      "castId": "civ_m1",
+      "model": "civ_m1",
+      "clip": "idle",
+      "position": [
+        2598.0031544480285,
+        0.06,
+        448.28869194670676
+      ],
+      "creates": 4,
+      "cleans": 3,
+      "ticks": 1093,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 269.40000000596046,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": {
+        "distance": 10.000000000000092,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -1.5365024141964077,
+        "phase": "idle",
+        "wait": 1,
+        "endpoints": [],
+        "transitions": [
+          "idle"
+        ]
+      },
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "livePilotRoots": 1,
+      "heap": 1322916346,
+      "drawCalls": 2051,
+      "triangles": 400343,
+      "geometries": 3299,
+      "textures": 309,
+      "programs": 82,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "final-cleanup",
+      "enabled": true,
+      "status": "outside-area",
+      "reason": null,
+      "actorCount": 0,
+      "castId": null,
+      "model": null,
+      "clip": null,
+      "position": null,
+      "creates": 4,
+      "cleans": 4,
+      "ticks": 1093,
+      "sourceVerified": true,
+      "sourceBytes": 66579243,
+      "initMs": 269.40000000596046,
+      "validation": {
+        "samples": 135,
+        "maxSpacing": 0.14925373134328357,
+        "unsupported": 0,
+        "contacts": 0,
+        "spawn": {
+          "ok": true,
+          "y": 0.06,
+          "blocked": null
+        },
+        "sourceVerified": true
+      },
+      "walker": null,
+      "logicP95": 1.1000000089406967,
+      "animationP95": 0.20000000298023224,
+      "cpuSamples": 600,
+      "cpuP50": 0.9000000059604645,
+      "cpuP95": 1.2000000029802322,
+      "cpuP99": 1.4000000059604645,
+      "owned": null,
+      "livePilotRoots": 0,
+      "heap": 1322916346,
+      "drawCalls": 2051,
+      "triangles": 400343,
+      "geometries": 3299,
+      "textures": 298,
+      "programs": 77,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    },
+    {
+      "label": "motion-observations",
+      "maxCount": 1,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "samples": 387,
+      "positionsStayedOnSegment": true
+    }
+  ]
+}

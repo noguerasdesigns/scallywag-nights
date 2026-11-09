@@ -1,0 +1,26 @@
+{
+  "status": "one-segment opt-in pilot validated; broader Phase4A/4B held",
+  "productionSHA256": "528a39f4ff939acf14e8ad7d4fc269844dc412b8f979386401964abe4615b96d",
+  "runtimeOutsidePilotEquals": "fe46cba",
+  "routeAdmission": "config/pedestrian-admissions.json",
+  "liveMaximumActorCount": 1,
+  "persistentStorageUnchanged": true,
+  "defaultAndLegacyExcluded": true,
+  "endpoints": [
+    "B",
+    "A",
+    "B"
+  ],
+  "cleanupCycles": 4,
+  "protectedSourcePathsUnchanged": [
+    "geodata",
+    "models",
+    "cc",
+    "tools/creator",
+    "tools/brickell-world.js",
+    "tools/walkin-stores.js",
+    "tools/ground-floors.js",
+    "tools/police-world.js",
+    "tools/scallywag-shuttle.js"
+  ]
+}

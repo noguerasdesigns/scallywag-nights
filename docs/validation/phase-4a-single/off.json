@@ -1,0 +1,52 @@
+{
+  "completed": true,
+  "mode": "off",
+  "sourceSHA256": "528a39f4ff939acf14e8ad7d4fc269844dc412b8f979386401964abe4615b96d",
+  "storageIsolated": true,
+  "persistentStorageUnchanged": true,
+  "elapsedMs": 5979.600000008941,
+  "rows": [
+    {
+      "label": "disabled-frame-times",
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 50,
+      "enabled": false,
+      "status": "disabled",
+      "reason": null,
+      "actorCount": 0,
+      "castId": null,
+      "model": null,
+      "clip": null,
+      "position": null,
+      "creates": 0,
+      "cleans": 0,
+      "ticks": 0,
+      "sourceVerified": false,
+      "sourceBytes": 0,
+      "initMs": 0,
+      "validation": null,
+      "walker": null,
+      "logicP95": null,
+      "animationP95": null,
+      "cpuSamples": 0,
+      "cpuP50": null,
+      "cpuP95": null,
+      "cpuP99": null,
+      "owned": null,
+      "livePilotRoots": 0,
+      "heap": 1377347596,
+      "drawCalls": 2053,
+      "triangles": 363339,
+      "geometries": 3013,
+      "textures": 277,
+      "programs": 77,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pixelRatio": 1,
+      "effectScale": 1
+    }
+  ]
+}
