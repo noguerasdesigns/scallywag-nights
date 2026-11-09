@@ -1,0 +1,10 @@
+{
+  "runtimeCommit": "e7b30ce",
+  "protectedRuntime": "b41b96b1785dd104f27897e39741a778720ad5e8",
+  "indexSHA256": "c62c6acd32e44d45420c466d3a5fd363940781514203a1ea6fddebaa84e486a4",
+  "protectedSourceDataAssetsRegistryWorkerUnchanged": true,
+  "outsidePilotEquals": "fe46cba (test-single-npc.cjs)",
+  "NPCS_ENABLED": false,
+  "VEHICLES_ENABLED": false,
+  "cap": 1
+}

@@ -1,0 +1,436 @@
+{
+  "baseline": {
+    "sourceSHA256": "e0ed99c0a1933cf50e18fd474a74d430f319f7822f297a38bd65969090d3f4d7",
+    "interactions": [
+      {
+        "side": "front",
+        "minDistance": 1.275000247909652,
+        "blockedLastSecondXRange": 0.0
+      },
+      {
+        "side": "side",
+        "minDistance": 1.2803506969009606,
+        "blockedLastSecondXRange": 0.0
+      },
+      {
+        "side": "behind",
+        "minDistance": 1.2750028443576982,
+        "blockedLastSecondXRange": 0.0
+      }
+    ],
+    "warm": {
+      "p50": 17,
+      "p95": 34.10000000000582,
+      "p99": 34.30000000000291,
+      "cpuP50": 1.2999999970197678,
+      "cpuP95": 1.5999999940395355,
+      "cpuP99": 1.7999999970197678,
+      "logicP95": 1.5,
+      "animationP95": 0.20000000298023224,
+      "heap": 1294534721,
+      "geometries": 4350,
+      "textures": 310,
+      "programs": 82,
+      "drawCalls": 2095,
+      "triangles": 405071,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "scheduler": null
+    },
+    "finalCleanup": {
+      "creates": 4,
+      "cleans": 4,
+      "actorCount": 0,
+      "bodyCount": 0,
+      "livePilotRoots": 0,
+      "heap": 1311397907,
+      "geometries": 4354,
+      "textures": 299,
+      "programs": 77,
+      "scheduler": null
+    }
+  },
+  "current": {
+    "sourceSHA256": "c62c6acd32e44d45420c466d3a5fd363940781514203a1ea6fddebaa84e486a4",
+    "interactions": [
+      {
+        "side": "front",
+        "minDistance": 1.2750001285163741,
+        "blockedLastSecondXRange": 0.0
+      },
+      {
+        "side": "side",
+        "minDistance": 1.281704265941145,
+        "blockedLastSecondXRange": 0.0
+      },
+      {
+        "side": "behind",
+        "minDistance": 1.2750231946802408,
+        "blockedLastSecondXRange": 0.0
+      }
+    ],
+    "warm": {
+      "p50": 16.70000000001164,
+      "p95": 33.40000000000873,
+      "p99": 33.90000000000873,
+      "cpuP50": 1,
+      "cpuP95": 1.4000000059604645,
+      "cpuP99": 1.800000011920929,
+      "logicP95": 1.2999999970197678,
+      "animationP95": 0.20000000298023224,
+      "heap": 943415265,
+      "geometries": 4357,
+      "textures": 311,
+      "programs": 82,
+      "drawCalls": 2095,
+      "triangles": 405071,
+      "owned": {
+        "geometries": 31,
+        "materials": 18,
+        "skeletons": 11,
+        "textures": 0
+      },
+      "scheduler": {
+        "enabled": true,
+        "cap": 1,
+        "registered": 1,
+        "active": 1,
+        "reserved": 0,
+        "pendingJobs": 0,
+        "ended": false,
+        "running": true,
+        "simulationHz": 20,
+        "currentTier": "full-safety",
+        "futureTiers": {
+          "nearHz": 20,
+          "middleHz": 10,
+          "farHz": 10
+        },
+        "frames": 4016,
+        "prepares": 2,
+        "cancellations": 0,
+        "updates": 3352,
+        "admissionDispatchSamples": 2,
+        "admissionDispatchP95": 0.7000000029802322,
+        "cleanupSamples": 0,
+        "cleanupP95": null,
+        "overheadSamples": 600,
+        "overheadP50": 0,
+        "overheadP95": 0,
+        "overheadP99": 0.10000000894069672,
+        "slots": [
+          {
+            "id": "B1",
+            "phase": "active",
+            "reserved": false,
+            "cancelled": false
+          }
+        ]
+      }
+    },
+    "finalCleanup": {
+      "creates": 4,
+      "cleans": 4,
+      "actorCount": 0,
+      "bodyCount": 0,
+      "livePilotRoots": 0,
+      "heap": 945629727,
+      "geometries": 4357,
+      "textures": 300,
+      "programs": 77,
+      "scheduler": {
+        "enabled": true,
+        "cap": 1,
+        "registered": 1,
+        "active": 0,
+        "reserved": 0,
+        "pendingJobs": 0,
+        "ended": false,
+        "running": true,
+        "simulationHz": 20,
+        "currentTier": "full-safety",
+        "futureTiers": {
+          "nearHz": 20,
+          "middleHz": 10,
+          "farHz": 10
+        },
+        "frames": 4031,
+        "prepares": 5,
+        "cancellations": 0,
+        "updates": 3354,
+        "admissionDispatchSamples": 5,
+        "admissionDispatchP95": 0.7000000029802322,
+        "cleanupSamples": 4,
+        "cleanupP95": 4.299999997019768,
+        "overheadSamples": 600,
+        "overheadP50": 0,
+        "overheadP95": 0,
+        "overheadP99": 0.10000000894069672,
+        "slots": [
+          {
+            "id": "B1",
+            "phase": "outside-area",
+            "reserved": false,
+            "cancelled": false
+          }
+        ]
+      }
+    }
+  },
+  "current-gait.json": {
+    "conditions": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "DPR": 1,
+      "FX": 1,
+      "hour": 13,
+      "order": [
+        "current"
+      ]
+    },
+    "runtime": "current",
+    "p50": 16.700000000000728,
+    "p95": 33.400000000001455,
+    "p99": 34,
+    "cpuP50": 1.100000023841858,
+    "cpuP95": 1.5,
+    "cpuP99": 1.800000011920929,
+    "logicP95": 1.300000011920929,
+    "animationP95": 0.20000001788139343,
+    "heap": 1268503649,
+    "geometries": 3030,
+    "textures": 299,
+    "programs": 83,
+    "drawCalls": 2080,
+    "triangles": 404901,
+    "scheduler": {
+      "enabled": true,
+      "cap": 1,
+      "registered": 1,
+      "active": 1,
+      "reserved": 0,
+      "pendingJobs": 0,
+      "ended": false,
+      "running": true,
+      "simulationHz": 20,
+      "currentTier": "full-safety",
+      "futureTiers": {
+        "nearHz": 20,
+        "middleHz": 10,
+        "farHz": 10
+      },
+      "frames": 1033,
+      "prepares": 1,
+      "cancellations": 0,
+      "updates": 406,
+      "admissionDispatchSamples": 1,
+      "admissionDispatchP95": 0.7000000178813934,
+      "cleanupSamples": 0,
+      "cleanupP95": null,
+      "overheadSamples": 600,
+      "overheadP50": 0,
+      "overheadP95": 0.09999999403953552,
+      "overheadP99": 0.09999999403953552,
+      "slots": [
+        {
+          "id": "B1",
+          "phase": "active",
+          "reserved": false,
+          "cancelled": false
+        }
+      ]
+    }
+  },
+  "baseline-gait.json": {
+    "conditions": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "DPR": 1,
+      "FX": 1,
+      "hour": 13,
+      "order": [
+        "baseline"
+      ]
+    },
+    "runtime": "baseline",
+    "p50": 16.700000000000728,
+    "p95": 33.599999999998545,
+    "p99": 34.29999999999927,
+    "cpuP50": 1.199999988079071,
+    "cpuP95": 1.5,
+    "cpuP99": 1.9000000059604645,
+    "logicP95": 1.4000000059604645,
+    "animationP95": 0.20000001788139343,
+    "heap": 1164215213,
+    "geometries": 3030,
+    "textures": 299,
+    "programs": 63,
+    "drawCalls": 2080,
+    "triangles": 404901,
+    "scheduler": null
+  },
+  "default": {
+    "label": "disabled-frame-times",
+    "p50": 16.700000000000728,
+    "p95": 33.399999999999636,
+    "p99": 34.29999999999927,
+    "scheduler": {
+      "enabled": false,
+      "cap": 1,
+      "registered": 0,
+      "active": 0,
+      "reserved": 0,
+      "pendingJobs": 0,
+      "ended": false,
+      "running": false,
+      "simulationHz": 20,
+      "currentTier": "full-safety",
+      "futureTiers": {
+        "nearHz": 20,
+        "middleHz": 10,
+        "farHz": 10
+      },
+      "frames": 0,
+      "prepares": 0,
+      "cancellations": 0,
+      "updates": 0,
+      "admissionDispatchSamples": 0,
+      "admissionDispatchP95": null,
+      "cleanupSamples": 0,
+      "cleanupP95": null,
+      "overheadSamples": 0,
+      "overheadP50": null,
+      "overheadP95": null,
+      "overheadP99": null,
+      "slots": []
+    },
+    "enabled": false,
+    "status": "disabled",
+    "reason": null,
+    "actorCount": 0,
+    "castId": null,
+    "model": null,
+    "clip": null,
+    "position": null,
+    "visualPosition": null,
+    "awareness": null,
+    "bodyCount": 0,
+    "mixerTimeScale": null,
+    "cadenceSpeed": 0,
+    "strideScale": null,
+    "creates": 0,
+    "cleans": 0,
+    "ticks": 0,
+    "sourceVerified": false,
+    "sourceBytes": 0,
+    "initMs": 0,
+    "validation": null,
+    "walker": null,
+    "logicP95": null,
+    "animationP95": null,
+    "cpuSamples": 0,
+    "cpuP50": null,
+    "cpuP95": null,
+    "cpuP99": null,
+    "owned": null,
+    "livePilotRoots": 0,
+    "heap": 1290386272,
+    "drawCalls": 2069,
+    "triangles": 366625,
+    "geometries": 3020,
+    "textures": 277,
+    "programs": 77,
+    "viewport": [
+      1280,
+      720
+    ],
+    "pixelRatio": 1,
+    "effectScale": 1
+  },
+  "legacy": {
+    "label": "disabled-frame-times",
+    "p50": 16.699999999999818,
+    "p95": 216.69999999999982,
+    "p99": 466.5999999999999,
+    "scheduler": {
+      "enabled": false,
+      "cap": 1,
+      "registered": 0,
+      "active": 0,
+      "reserved": 0,
+      "pendingJobs": 0,
+      "ended": false,
+      "running": false,
+      "simulationHz": 20,
+      "currentTier": "full-safety",
+      "futureTiers": {
+        "nearHz": 20,
+        "middleHz": 10,
+        "farHz": 10
+      },
+      "frames": 0,
+      "prepares": 0,
+      "cancellations": 0,
+      "updates": 0,
+      "admissionDispatchSamples": 0,
+      "admissionDispatchP95": null,
+      "cleanupSamples": 0,
+      "cleanupP95": null,
+      "overheadSamples": 0,
+      "overheadP50": null,
+      "overheadP95": null,
+      "overheadP99": null,
+      "slots": []
+    },
+    "enabled": false,
+    "status": "disabled",
+    "reason": null,
+    "actorCount": 0,
+    "castId": null,
+    "model": null,
+    "clip": null,
+    "position": null,
+    "visualPosition": null,
+    "awareness": null,
+    "bodyCount": 0,
+    "mixerTimeScale": null,
+    "cadenceSpeed": 0,
+    "strideScale": null,
+    "creates": 0,
+    "cleans": 0,
+    "ticks": 0,
+    "sourceVerified": false,
+    "sourceBytes": 0,
+    "initMs": 0,
+    "validation": null,
+    "walker": null,
+    "logicP95": null,
+    "animationP95": null,
+    "cpuSamples": 0,
+    "cpuP50": null,
+    "cpuP95": null,
+    "cpuP99": null,
+    "owned": null,
+    "livePilotRoots": 0,
+    "heap": 932176360,
+    "drawCalls": 404,
+    "triangles": 3912064,
+    "geometries": 1623,
+    "textures": 390,
+    "programs": 54,
+    "viewport": [
+      1280,
+      720
+    ],
+    "pixelRatio": 1,
+    "effectScale": 1
+  }
+}

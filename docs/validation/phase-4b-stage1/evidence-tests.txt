@@ -1,0 +1,1 @@
+PASS: source-matched functional evidence, B,A,B, three awareness cases, streaming hold/resume, three cleanup cycles, cap, source hashes and save isolation. Available matched/disabled observations verified.

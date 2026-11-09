@@ -1,0 +1,106 @@
+{
+  "completed": true,
+  "conditions": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "DPR": 1,
+    "FX": 1,
+    "hour": 13,
+    "order": [
+      "current"
+    ]
+  },
+  "comparisons": [
+    {
+      "completed": true,
+      "runtime": "current",
+      "mode": "default",
+      "sourceSHA256": "c62c6acd32e44d45420c466d3a5fd363940781514203a1ea6fddebaa84e486a4",
+      "storageIsolated": true,
+      "persistentStorageUnchanged": true,
+      "elapsedMs": 5484.9000000059605,
+      "rows": [
+        {
+          "label": "disabled-frame-times",
+          "p50": 16.700000000000728,
+          "p95": 33.399999999999636,
+          "p99": 34.29999999999927,
+          "scheduler": {
+            "enabled": false,
+            "cap": 1,
+            "registered": 0,
+            "active": 0,
+            "reserved": 0,
+            "pendingJobs": 0,
+            "ended": false,
+            "running": false,
+            "simulationHz": 20,
+            "currentTier": "full-safety",
+            "futureTiers": {
+              "nearHz": 20,
+              "middleHz": 10,
+              "farHz": 10
+            },
+            "frames": 0,
+            "prepares": 0,
+            "cancellations": 0,
+            "updates": 0,
+            "admissionDispatchSamples": 0,
+            "admissionDispatchP95": null,
+            "cleanupSamples": 0,
+            "cleanupP95": null,
+            "overheadSamples": 0,
+            "overheadP50": null,
+            "overheadP95": null,
+            "overheadP99": null,
+            "slots": []
+          },
+          "enabled": false,
+          "status": "disabled",
+          "reason": null,
+          "actorCount": 0,
+          "castId": null,
+          "model": null,
+          "clip": null,
+          "position": null,
+          "visualPosition": null,
+          "awareness": null,
+          "bodyCount": 0,
+          "mixerTimeScale": null,
+          "cadenceSpeed": 0,
+          "strideScale": null,
+          "creates": 0,
+          "cleans": 0,
+          "ticks": 0,
+          "sourceVerified": false,
+          "sourceBytes": 0,
+          "initMs": 0,
+          "validation": null,
+          "walker": null,
+          "logicP95": null,
+          "animationP95": null,
+          "cpuSamples": 0,
+          "cpuP50": null,
+          "cpuP95": null,
+          "cpuP99": null,
+          "owned": null,
+          "livePilotRoots": 0,
+          "heap": 1290386272,
+          "drawCalls": 2069,
+          "triangles": 366625,
+          "geometries": 3020,
+          "textures": 277,
+          "programs": 77,
+          "viewport": [
+            1280,
+            720
+          ],
+          "pixelRatio": 1,
+          "effectScale": 1
+        }
+      ]
+    }
+  ]
+}
