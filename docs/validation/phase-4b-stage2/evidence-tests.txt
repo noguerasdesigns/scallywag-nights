@@ -1,0 +1,1 @@
+PASS: source-matched B1/D2 independent admissions, B,A,B, player yielding, visible bounds, three cleanup cycles and save isolation. Available repeated lifecycle and matched slot-count evidence verified; no live proximity claim.

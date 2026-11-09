@@ -1,0 +1,4 @@
+PASS: front/side/rear awareness; braking and stable waits; 0.8s clear latch; jitter hysteresis; smooth bounded out/back; unchanged admission; no player writes or proximity despawn.
+PASS: existing player collision blocks penetration from 16 directions; stationary boundary player is not displaced.
+PASS: cleanup removes only the owned NPC collision body; unrelated world collision stays intact.
+PASS: per-rig stride ratio measured from existing bones; unverifiable proportions held rather than guessed.

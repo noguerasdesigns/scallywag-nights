@@ -1,0 +1,18 @@
+{
+  "status": "D2 held and cleaned correctly; exposure validation corrected to actual passive-square profile, not a collision relaxation",
+  "sourceIndexSHA256": "d0408d4d7d5929689b3b115cd0e8d24e3e9243b6e0aabbe4cc7fdaf1cf8bbd54",
+  "initialCircleLimit": 0.615,
+  "observedRadius": 0.6195230014156171,
+  "observedMin": [
+    -0.5425828854540669,
+    -0.01070314628079648,
+    -0.1133534174024362
+  ],
+  "observedMax": [
+    0.5427401140527763,
+    1.6428795956120965,
+    0.3467408858427916
+  ],
+  "approvedPhysicalBuffer": 0.955,
+  "existingPassiveHalfWidth": 0.66
+}

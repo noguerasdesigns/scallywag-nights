@@ -1,0 +1,2 @@
+PASS: exact fractions, segment index, route length and spawn interpolation verified.
+PASS: source worker verifies current bytes, tags and node geometry; altered hash or node identity denied.

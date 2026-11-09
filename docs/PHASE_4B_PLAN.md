@@ -1,6 +1,6 @@
 # Phase 4B plan — bounded geographic pedestrian population
 
-**Population expansion remains PLANNING ONLY.** Separately authorized [Stage 1](PHASE_4B_STAGE_1_REPORT.md) implements shared infrastructure with CAP=1; this does not approve the additional routes, actors, tiers or budgets below. Baseline: `b41b96b`, protected by [PHASE_4A_CLOSEOUT.md](PHASE_4A_CLOSEOUT.md). Maximum proposed population is **four route slots total**, with hard caps **two Brickell / two Downtown**. Only B1 currently has owner-scoped access and functional acceptance. Reserved slots do not become actors merely because coordinates appear below.
+**Historical broader population plan; expansion beyond approved B1/D2 remains PLANNING ONLY.** [Stage 2](PHASE_4B_STAGE_2_REPORT.md) separately implements only those two exact records under a global cap of two. This does not approve B2/D1 or the broader tiers/budgets below. Separately authorized [Stage 1](PHASE_4B_STAGE_1_REPORT.md) implements shared infrastructure with CAP=1; this does not approve the additional routes, actors, tiers or budgets below. Baseline: `b41b96b`, protected by [PHASE_4A_CLOSEOUT.md](PHASE_4A_CLOSEOUT.md). Maximum proposed population is **four route slots total**, with hard caps **two Brickell / two Downtown**. Only B1 currently has owner-scoped access and functional acceptance. Reserved slots do not become actors merely because coordinates appear below.
 
 ## Proposed source-backed locations and holds
 

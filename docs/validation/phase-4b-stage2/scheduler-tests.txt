@@ -1,0 +1,3 @@
+PASS: global cap two, one driver, serialized token, bounded reservations, cancellation/timeout settlement, no stale actors, idempotent cleanup and bounded separate CPU accounting.
+PASS: accepted B1 motor, awareness, stride and exact admission record preserved; only separately approved D2 added.
+PASS: independent D2 source denial leaves B1 untouched; rapid leave/return invalidates registry generation before worker launch.

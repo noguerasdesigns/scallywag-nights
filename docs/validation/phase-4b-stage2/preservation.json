@@ -1,0 +1,18 @@
+{
+  "runtimeCommit": "3e7c7c4",
+  "protectedRuntime": "e7b30ce",
+  "sha256": {
+    "index.html": "42b40f7c1ac73c4958d5d50f3f863807b6d811741baa6aa8766565329b88d31f",
+    "tools/geographic-npc-pilot.js": "f1f894fadd4bcc50f090b6f2b9e4ec76dbccbeffa9b6d930ac35e320a31b8129",
+    "tools/npc-pilot-source-worker.js": "12c90bd4e4e4a1e10dc1d7faf847e049b517709d66e765ea720bfc63c61b30b6",
+    "config/pedestrian-admissions.json": "dde78feb7070d0d1e1a44d417df7ebb369e59ba815b65fcf326fd62c1847f2ae"
+  },
+  "geographyModelsCreatorArchitecturalSourceUnchanged": true,
+  "prePilotProductionEquals": "fe46cba (exact bundle normalization in test-single-npc.cjs)",
+  "B1RecordEquals": "e7b30ce config/pedestrian-admissions.json (entire parsed value)",
+  "maxNPCs": 2,
+  "maxPerRoute": 1,
+  "NPCS_ENABLED": false,
+  "VEHICLES_ENABLED": false,
+  "actualSimultaneousLiveCountInMatchedTwoSlotObservation": 1
+}
