@@ -43,9 +43,52 @@ function geographicPilotStrideScale(rig){
  const m=rig.glb.M,b=rig.bones,native=length(m.upLegL,m.legL,m.footL)+length(m.upLegR,m.legR,m.footR),driver=length(b.LeftUpLeg,b.LeftLeg,b.LeftFoot)+length(b.RightUpLeg,b.RightLeg,b.RightFoot),ratio=native/driver;
  if(!Number.isFinite(ratio)||ratio<.5||ratio>1.5)throw Error('civilian-stride-proportions-unverified');return ratio;
 }
+// Shared scheduling infrastructure; Stage 1 deliberately admits one slot only.
+// Future tier values are descriptive, not permission to throttle this accepted actor.
+function createGeographicPopulationScheduler({enabled,clock=()=>performance.now()}){
+ const CAP=1,slots=new Map(),history=[],admissionHistory=[],cleanupHistory=[],totals={frames:0,prepares:0,cancellations:0,updates:0},tiers=Object.freeze({nearHz:20,middleHz:10,farHz:10});
+ let ended=false,rafId=null,cancelFrame=null,last=0,running=false;
+ function sample(list,ms){list.push(ms);if(list.length>600)list.shift();}
+ function cancel(slot,message){
+  if(slot.lease&&!slot.lease.cancelled){slot.lease.cancelled=true;totals.cancellations++;}
+  // Keep the token until the old async chain settles. Cancellation invalidates its actor epoch now.
+  if(!slot.cleaned&&(slot.adapter.occupied()||slot.lease)){const begin=clock();try{slot.adapter.clean(message);}finally{sample(cleanupHistory,clock()-begin);}slot.cleaned=true;}
+  slot.phase=message;
+ }
+ function tick(dt,now){
+  if(!enabled||ended)return;const begin=clock();let actorMs=0,admissionMs=0,cleanupMs=0;
+  try{for(const slot of slots.values()){
+   const a=slot.adapter,hold=a.eligibility();
+   if(hold){const start=clock();cancel(slot,hold);cleanupMs+=clock()-start;continue;}
+   if(slot.lease?.cancelled){slot.phase='cancelling';continue;}
+   if(!a.hasActor()){
+    if(slot.lease||!a.canPrepare())continue;
+    const lease={cancelled:false};slot.lease=lease;slot.cleaned=false;slot.phase='admitting';totals.prepares++;
+    // Reserve before any asynchronous work. No second activation can use an unsettled lease.
+    let job;const dispatchStart=clock();try{job=a.prepare();}catch(error){a.fail(error);}finally{const ms=clock()-dispatchStart;admissionMs+=ms;sample(admissionHistory,ms);}
+    slot.job=Promise.resolve(job).catch(error=>{if(!lease.cancelled)a.fail(error);}).finally(()=>{
+     if(slot.lease===lease){slot.lease=null;slot.job=null;slot.phase=ended?'document-ended':a.hasActor()?'active':'held';}
+    });continue;
+   }
+   const start=clock();try{a.update(Math.min(.05,Math.max(0,dt)),now);}finally{actorMs+=clock()-start;}
+   totals.updates++;slot.phase=a.status();
+  }}finally{totals.frames++;sample(history,Math.max(0,clock()-begin-actorMs-admissionMs-cleanupMs));}
+ }
+ return {
+  register(id,adapter){if(!enabled)return false;if(ended||slots.has(id)||slots.size>=CAP)throw Error('population-stage1-slot-cap');slots.set(id,{id,adapter,phase:'dormant',lease:null,job:null,cleaned:false});return true;},
+  tick,
+  start({requestFrame,cancelRequest,isPlaying}){
+   if(!enabled||ended||running)return;running=true;cancelFrame=cancelRequest;
+   const frame=t=>{rafId=null;if(ended)return;const dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(isPlaying())tick(dt,t/1000);if(!ended)rafId=requestFrame(frame);};
+   rafId=requestFrame(frame);
+  },
+  stop(message='document-ended'){if(ended)return;ended=true;if(rafId!==null)cancelFrame?.(rafId);rafId=null;for(const slot of slots.values())cancel(slot,message);},
+  stats(){const sorted=history.slice().sort((a,b)=>a-b),quantile=p=>sorted[Math.floor(sorted.length*p)]??null;return {enabled,cap:CAP,registered:slots.size,active:[...slots.values()].filter(v=>v.adapter.hasActor()).length,reserved:[...slots.values()].filter(v=>v.lease).length,pendingJobs:[...slots.values()].filter(v=>v.job).length,ended,running:running&&!ended,simulationHz:20,currentTier:'full-safety',futureTiers:tiers,frames:totals.frames,prepares:totals.prepares,cancellations:totals.cancellations,updates:totals.updates,admissionDispatchSamples:admissionHistory.length,admissionDispatchP95:admissionHistory.slice().sort((a,b)=>a-b)[Math.floor(admissionHistory.length*.95)]??null,cleanupSamples:cleanupHistory.length,cleanupP95:cleanupHistory.slice().sort((a,b)=>a-b)[Math.floor(cleanupHistory.length*.95)]??null,overheadSamples:history.length,overheadP50:quantile(.5),overheadP95:quantile(.95),overheadP99:quantile(.99),slots:[...slots.values()].map(v=>({id:v.id,phase:v.phase,reserved:!!v.lease,cancelled:!!v.lease?.cancelled}))};}
+ };
+}
 const GEOGRAPHIC_NPC_PILOT=(()=>{
  const params=new URLSearchParams(location.search),enabled=params.get('layout')==='geographic'&&params.get('npcPilot')==='on';
- const s={enabled,status:enabled?'waiting-for-area':'disabled',reason:null,actor:null,admission:null,sourceVerified:false,pending:false,epoch:0,worker:null,walker:null,acc:0,last:0,retryAt:0,creates:0,cleans:0,ticks:0,cpu:[],logic:[],animation:[],validation:null,sourceBytes:0,initMs:0};
+ const s={enabled,status:enabled?'waiting-for-area':'disabled',reason:null,actor:null,admission:null,sourceVerified:false,pending:false,epoch:0,worker:null,walker:null,acc:0,retryAt:0,creates:0,cleans:0,ticks:0,cpu:[],logic:[],animation:[],validation:null,sourceBytes:0,initMs:0};
  const A=[2607.9972746621106,447.9458200369784],B=[2588.0090342339467,448.63156385643515],SPAWN=[2598.0031544480285,448.28869194670676],CELL='10_1.json';
  function reason(message){s.status='held';s.reason=message;}
  function inArea(){return BRICKELL_GEOGRAPHY.ready&&Math.hypot(P.x-SPAWN[0],P.z-SPAWN[1])<=80&&Math.abs(P.y-.06)<=8;}
@@ -87,7 +130,7 @@ const GEOGRAPHIC_NPC_PILOT=(()=>{
   if(s.pending||s.actor||s.fatal)return;s.pending=true;const epoch=s.epoch,started=performance.now();
   try{
    const occupied=dynamic(SPAWN,.06,true);if(occupied){reason('spawn:'+occupied);s.retryAt=performance.now()+1000;return;}
-   if(!s.admission){const response=await fetch('config/pedestrian-admissions.json',{cache:'no-cache'});if(!response.ok)throw Error('admission-unavailable');const a=await response.json();
+   if(!s.admission){const response=await fetch('config/pedestrian-admissions.json',{cache:'no-cache'});if(!response.ok)throw Error('admission-unavailable');const a=await response.json();if(epoch!==s.epoch||!inArea())return;
     if(a.policyVersion!=='PUBLIC_SIDEWALK_LOCAL_V1'||a.wayId!=='w1060152486'||a.nodeIds.join(',')!=='9740335714,11490984451'||JSON.stringify(a.routeWorldXZ)!==JSON.stringify([A,B])||JSON.stringify(a.spawnXZ)!==JSON.stringify(SPAWN)||a.maxNPCs!==1||a.castId!=='civ_m1'||a.layer!==0||a.crs!==BRICKELL_GEOGRAPHY.data.crs||a.sourceTags.highway!=='footway'||a.sourceTags.footway!=='sidewalk'||Object.keys(a.sourceTags).some(k=>/^(access(?::|$)|foot(?::|$)|oneway|tunnel|bridge|layer)/.test(k)))throw Error('admission-outside-approved-scope');s.admission=a;}
    if(!s.sourceVerified){const proof=await verifySources(s.admission);if(epoch!==s.epoch)return;s.sourceVerified=true;s.sourceBytes=proof.verifiedBytes;}
    if(epoch!==s.epoch||!inArea())return;
@@ -112,11 +155,8 @@ const GEOGRAPHIC_NPC_PILOT=(()=>{
   }catch(error){if(epoch===s.epoch){if(s.actor)clean('held');reason(error.message);s.fatal=true;}}
   finally{if(epoch===s.epoch)s.pending=false;}
  }
- function step(dt,now){
-  if(!enabled)return;const started=performance.now();
-  if(!inArea()){if(s.actor||s.pending)clean('outside-area');return;}
-  if(isDeletedCharacter('civ_m1')){if(s.actor)clean('civilian-deleted');return;}
-  if(!s.actor){if(performance.now()>=s.retryAt)prepare();return;}
+ function updateActor(dt,now){
+  const started=performance.now();
   const actor=s.actor,near=boxes();
   if(!ready()){s.walker.hold();actor.vx=actor.vz=0;reason('streamed-geometry-unavailable');actor.rig.root.visible=false;if(s.body)s.body.h=0;animateRig(actor.rig,actor,dt,now);return;}
   const current=[actor.x,actor.z],present=physical(current,near),overlap=dynamic(current,actor.y);
@@ -138,9 +178,17 @@ const GEOGRAPHIC_NPC_PILOT=(()=>{
   actor.rig.root.visible=true;animateRig(actor.rig,visual,dt,now);s.animation.push(performance.now()-animationStart);if(s.animation.length>600)s.animation.shift();const cpu=performance.now()-started;s.cpu.push(cpu);if(s.cpu.length>600)s.cpu.shift();
 
  }
- function stats(){const cpu=s.cpu.slice().sort((a,b)=>a-b),logic=s.logic.slice().sort((a,b)=>a-b),animation=s.animation.slice().sort((a,b)=>a-b);return {enabled:s.enabled,status:s.status,reason:s.reason,actorCount:s.actor?1:0,castId:s.actor?.char||null,model:s.actor?.rig.glb?.report?.name||s.actor?.rig.char||null,clip:s.actor?.rig.curName||null,position:s.actor?[s.actor.x,s.actor.y,s.actor.z]:null,visualPosition:s.visual?[s.visual.x,s.visual.y,s.visual.z]:null,awareness:s.awareness?{...s.awareness.state}:null,bodyCount:s.body?1:0,mixerTimeScale:s.actor?.rig.mixer.timeScale??null,cadenceSpeed:s.cadenceSpeed??0,strideScale:s.strideScale??null,creates:s.creates,cleans:s.cleans,ticks:s.ticks,sourceVerified:s.sourceVerified,sourceBytes:s.sourceBytes,initMs:s.initMs,validation:s.validation,walker:s.walker?JSON.parse(JSON.stringify(s.walker.state)):null,logicP95:logic[Math.floor(logic.length*.95)]??null,animationP95:animation[Math.floor(animation.length*.95)]??null,cpuSamples:cpu.length,cpuP50:cpu[Math.floor(cpu.length*.5)]??null,cpuP95:cpu[Math.floor(cpu.length*.95)]??null,cpuP99:cpu[Math.floor(cpu.length*.99)]??null,owned:s.actor?{geometries:s.actor.owned.geometries.size,materials:s.actor.owned.materials.size,skeletons:s.actor.owned.skeletons.size,textures:s.actor.owned.textures.size}:null};}
+ function stats(){const cpu=s.cpu.slice().sort((a,b)=>a-b),logic=s.logic.slice().sort((a,b)=>a-b),animation=s.animation.slice().sort((a,b)=>a-b);return {scheduler:scheduler.stats(),enabled:s.enabled,status:s.status,reason:s.reason,actorCount:s.actor?1:0,castId:s.actor?.char||null,model:s.actor?.rig.glb?.report?.name||s.actor?.rig.char||null,clip:s.actor?.rig.curName||null,position:s.actor?[s.actor.x,s.actor.y,s.actor.z]:null,visualPosition:s.visual?[s.visual.x,s.visual.y,s.visual.z]:null,awareness:s.awareness?{...s.awareness.state}:null,bodyCount:s.body?1:0,mixerTimeScale:s.actor?.rig.mixer.timeScale??null,cadenceSpeed:s.cadenceSpeed??0,strideScale:s.strideScale??null,creates:s.creates,cleans:s.cleans,ticks:s.ticks,sourceVerified:s.sourceVerified,sourceBytes:s.sourceBytes,initMs:s.initMs,validation:s.validation,walker:s.walker?JSON.parse(JSON.stringify(s.walker.state)):null,logicP95:logic[Math.floor(logic.length*.95)]??null,animationP95:animation[Math.floor(animation.length*.95)]??null,cpuSamples:cpu.length,cpuP50:cpu[Math.floor(cpu.length*.5)]??null,cpuP95:cpu[Math.floor(cpu.length*.95)]??null,cpuP99:cpu[Math.floor(cpu.length*.99)]??null,owned:s.actor?{geometries:s.actor.owned.geometries.size,materials:s.actor.owned.materials.size,skeletons:s.actor.owned.skeletons.size,textures:s.actor.owned.textures.size}:null};}
+ const scheduler=createGeographicPopulationScheduler({enabled});
+ scheduler.register('B1',{
+  eligibility:()=>!inArea()?'outside-area':isDeletedCharacter('civ_m1')?'civilian-deleted':null,
+  hasActor:()=>!!s.actor,occupied:()=>!!(s.actor||s.pending||s.body),
+  canPrepare:()=>!s.pending&&!s.fatal&&performance.now()>=s.retryAt,
+  prepare,clean,update:updateActor,status:()=>s.status,fail:error=>{reason(error.message);s.fatal=true;}
+ });
+ const step=(dt,now)=>scheduler.tick(dt,now);
  CC_GAME.npcPilotStats=stats;
- if(enabled){function frame(t){if(s.ended)return;const dt=s.last?Math.min(.05,(t-s.last)/1000):0;s.last=t;if(game.state==='playing')step(dt,t/1000);requestAnimationFrame(frame);}requestAnimationFrame(frame);addEventListener('pagehide',()=>{s.ended=true;clean('document-ended');},{once:true});}
+ if(enabled){scheduler.start({requestFrame:requestAnimationFrame,cancelRequest:cancelAnimationFrame,isPlaying:()=>game.state==='playing'});addEventListener('pagehide',()=>scheduler.stop(),{once:true});}
  return {stats,step};
 })();
 // End Phase 4A single-NPC pilot.
