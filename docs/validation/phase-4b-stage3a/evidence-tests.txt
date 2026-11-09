@@ -1,0 +1,1 @@
+PASS: independent exact source way/nodes/fractions; six complete standard/buffered sweeps; three spawn snapshots; no access/co-occupancy grant, encounter actors or controller; protected runtime/registry/models/geography unchanged.

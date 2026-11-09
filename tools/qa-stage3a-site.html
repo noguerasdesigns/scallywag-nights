@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Stage 3A detached site inspection</title>
+<style>body{background:#101923;color:#dce9e5;font:13px monospace}button,a{padding:10px;color:#dce9e5;background:#203743}pre{white-space:pre-wrap;max-height:220px;overflow:auto}iframe{width:1280px;height:720px;border:0}</style>
+<button id="run">Inspect proposed surface only</button><a id="download" hidden download="stage3a-site.json">Download evidence</a><pre id="result">Physical probes only. No encounter actors, controller, route grant or fixture implementation.</pre><iframe id="view"></iframe>
+<script>
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const isolated=`<script>for(const name of ['localStorage','sessionStorage']){const m=new Map();Object.defineProperty(window,name,{value:{getItem:k=>m.get(String(k))??null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size;}}});}window.__qaStorageIsolated=true;<\/script>`;
+run.onclick=async()=>{run.disabled=true;try{
+ const [source,probe,sweep,candidate]=await Promise.all([fetch('../index.html',{cache:'no-store'}).then(r=>r.text()),fetch('navigation/phase1c-probe.js').then(r=>r.text()),fetch('navigation/stage2-probe.js').then(r=>r.text()),fetch('../docs/validation/phase-4b-stage3a/candidate.json').then(r=>r.json())]);
+ const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+ const html=source.replace('window.streetDemo = {',probe+'\n'+sweep+'\nwindow.streetDemo = {').replaceAll('location.search',"'?layout=geographic&policeTest=1'").replace('<head>','<head><base href="'+new URL('../',location.href).href+'">'+isolated);view.srcdoc=html;
+ for(let i=0;i<600&&!view.contentWindow.__stage2Sweep;i++)await wait(100);const w=view.contentWindow;if(!w.__stage2Sweep||!w.__qaStorageIsolated)throw Error('isolated inspection did not initialize');if(w.streetDemo.game.state==='menu')view.contentDocument.querySelector('#playBtn').click();await w.__phase1cProbe.initialize();
+ const before=w.__phase1cProbe.actorSnapshot(),rows=[];
+ for(const spawn of candidate.spawnProposals){const route={...candidate.candidate,id:spawn.id,proposedSpawnXZ:spawn.worldXZ};for(const profile of ['standard','buffered']){const row=await w.__stage2Sweep(profile==='buffered'?{...route,qaRadius:.955,qaContactRadius:.955}:route);rows.push({spawn:spawn.id,profile,...row});result.textContent=JSON.stringify({stage:'detached inspection',completed:rows.length,rows});}}
+ const population=w.CC_GAME.populationPilotStats();if(population.scheduler.active||population.scheduler.registered||population.scheduler.running)throw Error('production pilot unexpectedly active');
+ const data={completed:true,sourceSHA256:hash,storageIsolated:true,persistentWritesForwarded:0,actorsUnchanged:before===w.__phase1cProbe.actorSnapshot(),scope:'detached support/headroom/collider/stream/spawn probes; no encounter controller or actors',population,rows};result.textContent=JSON.stringify(data);download.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));download.hidden=false;
+}catch(e){result.textContent='FAIL '+e.stack;}finally{run.disabled=false;}};
+</script>

@@ -1,0 +1,17 @@
+{
+  "protectedRuntime": "3e7c7c4",
+  "indexSHA256": "42b40f7c1ac73c4958d5d50f3f863807b6d811741baa6aa8766565329b88d31f",
+  "runtimeRegistryWorkerUnchanged": true,
+  "geographyModelsCreatorUnchanged": true,
+  "productionCap": 2,
+  "registeredPilotActorsDuringInspection": 0,
+  "encounterActorsCreated": 0,
+  "NPCS_ENABLED": false,
+  "VEHICLES_ENABLED": false,
+  "qaSHA256": {
+    "tools/qa-stage3a-site.html": "bb2771bb9a50c8dcf00b4c0ad6fcdcdcaa7fe053b65862e55f14efddcf095e12",
+    "tools/navigation/prepare_stage3a_encounter.py": "76de47bc480b0c1961e9e0df334a1e73c5f2093f4dfd34ede119ad019299878a",
+    "tools/navigation/stage2-probe.js": "1d5291358c2f8f69a4b7a8ce434232b12208161fbe43dad91661776b21f18858",
+    "tools/navigation/phase1c-probe.js": "4f2a2b13122d10520d8ba29aef6050a44845557352a42e0151401012194f3df1"
+  }
+}

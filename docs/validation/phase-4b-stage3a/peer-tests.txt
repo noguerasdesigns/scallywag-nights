@@ -1,0 +1,1 @@
+PASS: self-only body exclusion, visible peer collision, hidden peer exclusion, full buffered admission, missing support/stream/headroom denial; synthetic conservative yielding, stable waits and clear latch; no player/save writes.

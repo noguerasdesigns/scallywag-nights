@@ -1,0 +1,1 @@
+PASS: exact B1 record retained; D2 exact owner-approved segment/identity/GPS/fractions/model; all source hashes and buffered land/road/water envelopes; global cap2, one per route, no additional admissions.
