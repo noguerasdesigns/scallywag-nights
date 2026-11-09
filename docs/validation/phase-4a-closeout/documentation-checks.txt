@@ -1,0 +1,3 @@
+PASS: four proposed slots, two per area; only B1 currently admitted; failed electronics way excluded.
+PASS: protected runtime paths have no diff from b41b96b; documentation-only changes.
+PASS: git diff --check.

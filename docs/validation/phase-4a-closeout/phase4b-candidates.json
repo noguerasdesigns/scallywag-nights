@@ -1,0 +1,243 @@
+{
+  "status": "Phase4B planning only; no runtime import",
+  "maxTotalProposed": 4,
+  "areaCaps": {
+    "Brickell": 2,
+    "Downtown": 2
+  },
+  "currentRuntimeMax": 1,
+  "currentOwnerAdmittedSlots": [
+    "B1"
+  ],
+  "excludedWay": "w1077290135",
+  "records": [
+    {
+      "slotId": "B1",
+      "area": "Brickell",
+      "castProposal": "civ_m1",
+      "wayId": "w1060152486",
+      "sourceNodeIds": [
+        "9740335714",
+        "11490984451"
+      ],
+      "sourceWorldXZ": [
+        [
+          2620.7400737435064,
+          447.5086482036671
+        ],
+        [
+          2584.3646940452195,
+          448.75659155806795
+        ]
+      ],
+      "clipFractions": [
+        0.35031384378912933,
+        0.8998129993705904
+      ],
+      "routeWorldXZ": [
+        [
+          2607.9972746621106,
+          447.9458200369784
+        ],
+        [
+          2588.0090342339467,
+          448.63156385643515
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2598.0031544480285,
+        448.28869194670676
+      ],
+      "observedSupportY": 0.06,
+      "sourceTags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "sourceAccessClass": "public-assumption-only",
+      "admissionStatus": "owner-approved exact segment; runtime admission still required",
+      "physicalEvidence": "Phase4A accepted civ_m1 only",
+      "mapEnvelope": {
+        "bodyRadiusWithSkin": 0.615,
+        "landContainsCapsule": true,
+        "waterIntersectionSquareMetres": 0.0,
+        "renderedRoadIntersectionSquareMetres": 0.0,
+        "nearbyCrossingWays": [],
+        "note": "rendered road widths and land polygons are existing approximations; not a physical sweep"
+      },
+      "runtimeConfigurationChanged": false
+    },
+    {
+      "slotId": "B2",
+      "area": "Brickell",
+      "castProposal": "civ_f1",
+      "wayId": "w856865193",
+      "sourceNodeIds": [
+        "9740335273",
+        "7989064001"
+      ],
+      "sourceWorldXZ": [
+        [
+          2623.033564621359,
+          -26.85951838339497
+        ],
+        [
+          2622.15520615116,
+          -55.17584500256602
+        ]
+      ],
+      "clipFractions": [
+        0.07411351766887435,
+        0.7800802593820281
+      ],
+      "routeWorldXZ": [
+        [
+          2622.968466385358,
+          -28.95814095660252
+        ],
+        [
+          2622.348374518096,
+          -48.94852579722415
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2622.658420451727,
+        -38.953333376913335
+      ],
+      "observedSupportY": 0.06,
+      "sourceTags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "concrete"
+      },
+      "sourceAccessClass": "public-assumption-only",
+      "admissionStatus": "HELD: no owner interpretation; road-margin review required",
+      "physicalEvidence": "historical standard-body sample only; new rig/body/dynamic acceptance pending",
+      "mapEnvelope": {
+        "bodyRadiusWithSkin": 0.615,
+        "landContainsCapsule": true,
+        "waterIntersectionSquareMetres": 0.0,
+        "renderedRoadIntersectionSquareMetres": 0.09534413637018155,
+        "nearbyCrossingWays": [],
+        "note": "rendered road widths and land polygons are existing approximations; not a physical sweep"
+      },
+      "runtimeConfigurationChanged": false
+    },
+    {
+      "slotId": "D1",
+      "area": "Downtown",
+      "castProposal": "civ_f2",
+      "wayId": "w1060155524",
+      "sourceNodeIds": [
+        "9740372741",
+        "9740372740"
+      ],
+      "sourceWorldXZ": [
+        [
+          2781.5380212782966,
+          -711.9831286776458
+        ],
+        [
+          2783.1199149514846,
+          -678.6151631833617
+        ]
+      ],
+      "clipFractions": [
+        0.029935242910045193,
+        0.5625380415259221
+      ],
+      "routeWorldXZ": [
+        [
+          2781.5853756496613,
+          -710.9842505251604
+        ],
+        [
+          2782.427896647114,
+          -693.2123787187867
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2782.0066361483878,
+        -702.0983146219736
+      ],
+      "observedSupportY": 0.06,
+      "sourceTags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "level": "0"
+      },
+      "sourceAccessClass": "public-assumption-only",
+      "admissionStatus": "HELD: no owner interpretation; road-margin review required",
+      "physicalEvidence": "historical standard-body sample only; new rig/body/dynamic acceptance pending",
+      "mapEnvelope": {
+        "bodyRadiusWithSkin": 0.615,
+        "landContainsCapsule": true,
+        "waterIntersectionSquareMetres": 0.0,
+        "renderedRoadIntersectionSquareMetres": 13.328830710578954,
+        "nearbyCrossingWays": [],
+        "note": "rendered road widths and land polygons are existing approximations; not a physical sweep"
+      },
+      "runtimeConfigurationChanged": false
+    },
+    {
+      "slotId": "D2",
+      "area": "Downtown",
+      "castProposal": "civ_m2",
+      "wayId": "w1119021874",
+      "sourceNodeIds": [
+        "10234099499",
+        "10234099500"
+      ],
+      "sourceWorldXZ": [
+        [
+          2770.390685389839,
+          -677.8923898692799
+        ],
+        [
+          2769.1271215644806,
+          -724.1225070169241
+        ]
+      ],
+      "clipFractions": [
+        0.30011470160314596,
+        0.7325716151356806
+      ],
+      "routeWorldXZ": [
+        [
+          2770.011471309435,
+          -691.7667276821236
+        ],
+        [
+          2769.465034397469,
+          -711.7592614560414
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2769.738252853452,
+        -701.7629945690825
+      ],
+      "observedSupportY": null,
+      "sourceTags": {
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "sourceAccessClass": "public-assumption-only",
+      "admissionStatus": "PROPOSED ONLY: no owner interpretation, route or spawn approval",
+      "physicalEvidence": "NOT TESTED: source/map inspection only; not an electronics-route replacement or admission",
+      "mapEnvelope": {
+        "bodyEnvelopeRadiusMetres": 0.94,
+        "landContainsEnvelope": true,
+        "roadIntersectionSquareMetres": 0.0,
+        "waterIntersectionSquareMetres": 0.0
+      },
+      "runtimeConfigurationChanged": false
+    }
+  ],
+  "sourceSHA256": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "docs/validation/phase-4a-navigation/candidates.json": "a0e7fb7bd587f5598a19081d9cfdad44f23ab293aa1919cd5abea7b7ff0c9db2",
+    "config/pedestrian-admissions.json": "9f5482129df5e9bb0d736a6d71cdbe712f444b6c9d912626c636afe2159c5088"
+  }
+}

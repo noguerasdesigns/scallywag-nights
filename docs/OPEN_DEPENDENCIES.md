@@ -214,3 +214,18 @@ This narrows the access hold for that exact segment only, contingent on runtime 
 ## Single-pedestrian refinement evidence
 
 [PHASE_4A_PEDESTRIAN_REFINEMENT.md](PHASE_4A_PEDESTRIAN_REFINEMENT.md) records the same one-segment, default-off civilian with anticipatory braking, stable player-clearance waits, per-instance stride/cadence timing and one owned passive collision body. Front/side/rear normal-input tests keep separation and one actor identity; three cleanup/revisit cycles remove actor and body without duplication. The registry, source worker, route, source tags, geometry and assets are unchanged. No new access, other slot, connector or Phase 4B approval follows. Global performance and native foot-locking/IK acceptance are not implied by the bounded gait diagnostics.
+
+
+## Phase 4A conditional closeout and Phase 4B planning
+
+Owner accepts **SINGLE-PEDESTRIAN FOUNDATION COMPLETE — CONDITIONAL** at runtime `b41b96b`; see [PHASE_4A_CLOSEOUT.md](PHASE_4A_CLOSEOUT.md). This supersedes the earlier administrative pre-activation hold only for the exact admitted B1 segment, not the other technical findings. PUBLIC_SIDEWALK_LOCAL_V1 remains confined to w1060152486 / nodes 9740335714 → 11490984451 and one civilian. Original source hashes/tags, exact geometry, full physical admission, civ_m1 assets, awareness/passive collision, default-off activation and cleanup remain protected. NPCS_ENABLED=false and VEHICLES_ENABLED=false remain unchanged.
+
+### POP-01 — Bounded population architecture and multi-actor acceptance — PLANNING / HELD
+
+**Lead: Phase 4B. Consumer: Phase 12.** [PHASE_4B_PLAN.md](PHASE_4B_PLAN.md) proposes four slots maximum, Brickell two / Downtown two, one shared scheduler and explicit pending/active/held/hidden caps. It does not implement them. No linear CPU/memory scalability or four-actor acceptance follows from the single-pedestrian measurements. Private memory, worker peaks, shared-query costs, multi-rig cadence, NPC-to-NPC yielding, cancellation and matched frame-time tests need approval and evidence. Proposed budgets are unapproved; PERF-01–03 and the independent **PERF-2B strict 5% acceptance hold** remain open.
+
+### POP-02 — Additional local route admission — UNAPPROVED / HELD
+
+**Lead: Phase 4B. Consumers: NAV-01/02, INT-01, Phase 12.** Exact proposals and provenance are in the plan and its documentation-only candidate manifest. B2 boutique w856865193 retains its 0.095344 m² historical road-margin warning; D1 robotics w1060155524 retains 13.328831 m². Neither has new access or larger passive-body clearance acceptance. D2 w1119021874 / nodes 10234099499 → 10234099500 is an independent source-only Downtown candidate: absent access needs a separate owner decision, spawn Y is unknown and complete runtime physical/dynamic/streamed admission has not been performed. Offline land/road/water envelopes are not physical approval. Failed electronics w1077290135 remains excluded, with its contact/headroom failures unresolved. No automatic route substitution, connector or additional NPC is authorized.
+
+All earlier geographic/access/layer/vertical/water-datum/territory and navigation holds remain. Preserve 158 migration records and original provenance, stale migration-inventory assertion under MIG-05/QA-01, all browser saves, 580 no-fit holds, 388 business records, 3,589 fitted lobbies, four protected signs and existing interiors. C2-02 interior sunlight/shadowing remains unresolved; rejected blanket directional suppression stays rejected. C2-03/04 remain held. No closeout or planning record waives these dependencies or authorizes Phase 4B implementation.

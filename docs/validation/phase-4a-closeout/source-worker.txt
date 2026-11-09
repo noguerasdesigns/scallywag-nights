@@ -1,0 +1,1 @@
+PASS: source worker verifies current bytes, tags and node geometry; altered hash or node identity denied.
