@@ -1,0 +1,116 @@
+{
+  "id": "downtown-1119021874-5",
+  "osmWayId": "w1119021874",
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  },
+  "access": {
+    "category": "public-assumption-only",
+    "sourceKey": null,
+    "sourceValue": "implicit-default",
+    "conditional": {},
+    "policeExplicitSourceTag": false,
+    "authorization": "not-granted",
+    "currentPreparationEligible": true,
+    "runtimeEligible": false
+  },
+  "ownerPolicyApproval": false,
+  "runtimeEligible": false,
+  "sourceSegment": {
+    "index": 5,
+    "nodeIds": [
+      "10234099499",
+      "10234099500"
+    ],
+    "GPS": [
+      {
+        "lat": 25.7718334,
+        "lon": -80.1919068
+      },
+      {
+        "lat": 25.7722507,
+        "lon": -80.1919193
+      }
+    ],
+    "worldXZ": [
+      [
+        2770.390685389839,
+        -677.8923898692799
+      ],
+      [
+        2769.1271215644806,
+        -724.1225070169241
+      ]
+    ],
+    "clipFractions": [
+      0.28377154323373266,
+      0.7162284567662672
+    ]
+  },
+  "routeWorldXZ": [
+    [
+      2770.0321219331427,
+      -691.0111815561431
+    ],
+    [
+      2769.485685021177,
+      -711.0037153300609
+    ]
+  ],
+  "proposedSpawnXZ": [
+    2769.75890347716,
+    -701.007448443102
+  ],
+  "spawnY": null,
+  "oneWayLengthMetres": 20.000000000000053,
+  "sourceDirectionChecks": {
+    "True": {
+      "eligible": true,
+      "reason": "source-topology-only"
+    },
+    "False": {
+      "eligible": true,
+      "reason": "source-topology-only"
+    }
+  },
+  "mapEnvelope": {
+    "radius": 0.955,
+    "landContains": true,
+    "roadOverlapM2": 0.0,
+    "waterOverlapM2": 0.0,
+    "buildingOverlapM2": 0.0,
+    "nearCrossingWays": []
+  },
+  "status": "PROPOSED SEGMENT ONLY; separate owner access approval and Stage 2 implementation approval REQUIRED",
+  "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+  "ownerDecision": null,
+  "castProposal": "civ_m2",
+  "supportYObserved": 0.06,
+  "maxRouteNPCsProposed": 1,
+  "globalCapTwoApproval": false,
+  "connectorApproval": false,
+  "routeGPS": [
+    {
+      "lon": -80.19191034713555,
+      "lat": 25.771951817867524
+    },
+    {
+      "lon": -80.19191575284698,
+      "lat": 25.772132282137537
+    }
+  ],
+  "spawnGPS": {
+    "lon": -80.19191304998925,
+    "lat": 25.772042050003108
+  },
+  "sourceHashes": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "geodata/brickell/chunks/11_-3.json": "de70a618f20be91443a03a8010c2541a870f46ccf3c4b3257b1ea73013f13548",
+    "geodata/density/11_-3.json": "2024a75cec1cc94427f193f0d42b9c1c849b23f7c9c99d83a6d5cef328685e3a",
+    "models/chars/civ_m2.glb": "ce87009eea122b0e5cbdd066623e6737f483098b9be929a97a5dc2f9f2a22e37",
+    "index.html": "c62c6acd32e44d45420c466d3a5fd363940781514203a1ea6fddebaa84e486a4",
+    "config/pedestrian-admissions.json": "9f5482129df5e9bb0d736a6d71cdbe712f444b6c9d912626c636afe2159c5088"
+  }
+}

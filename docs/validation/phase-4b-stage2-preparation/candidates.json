@@ -1,0 +1,718 @@
+{
+  "status": "preparation-only-no-admission",
+  "searchBoundsXZ": [
+    2200,
+    -1900,
+    3300,
+    -300
+  ],
+  "searchBoundsMeaning": "QA search window, not territory or neighborhood ownership",
+  "reviewedSidewalkWays": 662,
+  "rejections": {
+    "map-envelope-or-crossing": 45,
+    "failed-electronics-or-held-robotics-way": 2,
+    "vertical-indoor-conditional-uncertainty": 44
+  },
+  "eligibleOfflineSegmentCount": 390,
+  "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "body": {
+    "radius": 0.6,
+    "height": 1.85,
+    "skin": 0.015,
+    "passiveHalfWidth": 0.66,
+    "conservativeBufferedRadius": 0.955
+  },
+  "sourceSHA256": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "index.html": "c62c6acd32e44d45420c466d3a5fd363940781514203a1ea6fddebaa84e486a4",
+    "config/pedestrian-admissions.json": "9f5482129df5e9bb0d736a6d71cdbe712f444b6c9d912626c636afe2159c5088",
+    "models/chars/civ_m2.glb": "ce87009eea122b0e5cbdd066623e6737f483098b9be929a97a5dc2f9f2a22e37"
+  },
+  "records": [
+    {
+      "id": "downtown-1119021874-5",
+      "osmWayId": "w1119021874",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "ownerPolicyApproval": false,
+      "runtimeEligible": false,
+      "sourceSegment": {
+        "index": 5,
+        "nodeIds": [
+          "10234099499",
+          "10234099500"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7718334,
+            "lon": -80.1919068
+          },
+          {
+            "lat": 25.7722507,
+            "lon": -80.1919193
+          }
+        ],
+        "worldXZ": [
+          [
+            2770.390685389839,
+            -677.8923898692799
+          ],
+          [
+            2769.1271215644806,
+            -724.1225070169241
+          ]
+        ],
+        "clipFractions": [
+          0.28377154323373266,
+          0.7162284567662672
+        ]
+      },
+      "routeWorldXZ": [
+        [
+          2770.0321219331427,
+          -691.0111815561431
+        ],
+        [
+          2769.485685021177,
+          -711.0037153300609
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2769.75890347716,
+        -701.007448443102
+      ],
+      "spawnY": null,
+      "oneWayLengthMetres": 20.000000000000053,
+      "sourceDirectionChecks": {
+        "True": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "False": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "mapEnvelope": {
+        "radius": 0.955,
+        "landContains": true,
+        "roadOverlapM2": 0.0,
+        "waterOverlapM2": 0.0,
+        "buildingOverlapM2": 0.0,
+        "nearCrossingWays": []
+      }
+    },
+    {
+      "id": "downtown-1119021874-14",
+      "osmWayId": "w1119021874",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "ownerPolicyApproval": false,
+      "runtimeEligible": false,
+      "sourceSegment": {
+        "index": 14,
+        "nodeIds": [
+          "11361217716",
+          "10234099508"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7725158,
+            "lon": -80.1919938
+          },
+          {
+            "lat": 25.7725054,
+            "lon": -80.1923829
+          }
+        ],
+        "worldXZ": [
+          [
+            2761.647892047998,
+            -753.489921015403
+          ],
+          [
+            2722.61760234251,
+            -752.3296650990195
+          ]
+        ],
+        "clipFractions": [
+          0.243901864165327,
+          0.756098135834673
+        ]
+      },
+      "routeWorldXZ": [
+        [
+          2752.128331629917,
+          -753.2069324344882
+        ],
+        [
+          2732.1371627605913,
+          -752.6126536799343
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2742.132747195254,
+        -752.9097930572112
+      ],
+      "spawnY": null,
+      "oneWayLengthMetres": 20.0000000000001,
+      "sourceDirectionChecks": {
+        "True": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "False": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "mapEnvelope": {
+        "radius": 0.955,
+        "landContains": true,
+        "roadOverlapM2": 0.0,
+        "waterOverlapM2": 0.0,
+        "buildingOverlapM2": 0.0,
+        "nearCrossingWays": []
+      }
+    },
+    {
+      "id": "downtown-1119021874-16",
+      "osmWayId": "w1119021874",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "ownerPolicyApproval": false,
+      "runtimeEligible": false,
+      "sourceSegment": {
+        "index": 16,
+        "nodeIds": [
+          "10234099512",
+          "10234099509"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7725036,
+            "lon": -80.1924621
+          },
+          {
+            "lat": 25.772497,
+            "lon": -80.1927495
+          }
+        ],
+        "worldXZ": [
+          [
+            2714.67310974226,
+            -752.1286189834922
+          ],
+          [
+            2685.8442308405397,
+            -751.3915518894673
+          ]
+        ],
+        "clipFractions": [
+          0.1532389176269211,
+          0.8467610823730789
+        ]
+      },
+      "routeWorldXZ": [
+        [
+          2710.2554035429625,
+          -752.0156716197854
+        ],
+        [
+          2690.261937039837,
+          -751.5044992531741
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2700.2586702913995,
+        -751.7600854364797
+      ],
+      "spawnY": null,
+      "oneWayLengthMetres": 19.999999999999755,
+      "sourceDirectionChecks": {
+        "True": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "False": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "mapEnvelope": {
+        "radius": 0.955,
+        "landContains": true,
+        "roadOverlapM2": 0.0,
+        "waterOverlapM2": 0.0,
+        "buildingOverlapM2": 0.0,
+        "nearCrossingWays": []
+      }
+    },
+    {
+      "id": "downtown-1119021874-17",
+      "osmWayId": "w1119021874",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "ownerPolicyApproval": false,
+      "runtimeEligible": false,
+      "sourceSegment": {
+        "index": 17,
+        "nodeIds": [
+          "10234099509",
+          "10234099510"
+        ],
+        "GPS": [
+          {
+            "lat": 25.772497,
+            "lon": -80.1927495
+          },
+          {
+            "lat": 25.772479,
+            "lon": -80.1933842
+          }
+        ],
+        "worldXZ": [
+          [
+            2685.8442308405397,
+            -751.3915518894673
+          ],
+          [
+            2622.1780129773206,
+            -749.3846473106305
+          ]
+        ],
+        "clipFractions": [
+          0.3430088080756699,
+          0.6569911919243301
+        ]
+      },
+      "routeWorldXZ": [
+        [
+          2664.006157336591,
+          -750.7031659419589
+        ],
+        [
+          2644.016086481269,
+          -750.0730332581389
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2654.01112190893,
+        -750.3880996000489
+      ],
+      "spawnY": null,
+      "oneWayLengthMetres": 20.000000000000153,
+      "sourceDirectionChecks": {
+        "True": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "False": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "mapEnvelope": {
+        "radius": 0.955,
+        "landContains": true,
+        "roadOverlapM2": 0.0,
+        "waterOverlapM2": 0.0,
+        "buildingOverlapM2": 0.0,
+        "nearCrossingWays": []
+      }
+    },
+    {
+      "id": "downtown-1060147818-25",
+      "osmWayId": "w1060147818",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "ownerPolicyApproval": false,
+      "runtimeEligible": false,
+      "sourceSegment": {
+        "index": 25,
+        "nodeIds": [
+          "9740300984",
+          "9740300989"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7726197,
+            "lon": -80.1917048
+          },
+          {
+            "lat": 25.7726443,
+            "lon": -80.1909658
+          }
+        ],
+        "worldXZ": [
+          [
+            2790.6349822111088,
+            -765.0065218444465
+          ],
+          [
+            2864.7632388558022,
+            -767.7476791439427
+          ]
+        ],
+        "clipFractions": [
+          0.36519081412227855,
+          0.6348091858777214
+        ]
+      },
+      "routeWorldXZ": [
+        [
+          2817.7059406046496,
+          -766.0075673102867
+        ],
+        [
+          2837.6922804622614,
+          -766.7466336781025
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2827.6991105334555,
+        -766.3771004941946
+      ],
+      "spawnY": null,
+      "oneWayLengthMetres": 19.999999999999872,
+      "sourceDirectionChecks": {
+        "True": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "False": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "mapEnvelope": {
+        "radius": 0.955,
+        "landContains": true,
+        "roadOverlapM2": 0.0,
+        "waterOverlapM2": 0.0,
+        "buildingOverlapM2": 0.0,
+        "nearCrossingWays": []
+      }
+    },
+    {
+      "id": "downtown-1060147818-18",
+      "osmWayId": "w1060147818",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "ownerPolicyApproval": false,
+      "runtimeEligible": false,
+      "sourceSegment": {
+        "index": 18,
+        "nodeIds": [
+          "9740300971",
+          "9740300972"
+        ],
+        "GPS": [
+          {
+            "lat": 25.773265,
+            "lon": -80.1918218
+          },
+          {
+            "lat": 25.7727089,
+            "lon": -80.1917991
+          }
+        ],
+        "worldXZ": [
+          [
+            2778.883721197697,
+            -836.4933084516452
+          ],
+          [
+            2781.173700994619,
+            -774.8865081755148
+          ]
+        ],
+        "clipFractions": [
+          0.3377922773249155,
+          0.6622077226750844
+        ]
+      },
+      "routeWorldXZ": [
+        [
+          2779.6572586883276,
+          -815.6830070876699
+        ],
+        [
+          2780.4001635039886,
+          -795.6968095394901
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2780.028711096158,
+        -805.68990831358
+      ],
+      "spawnY": null,
+      "oneWayLengthMetres": 20.000000000000014,
+      "sourceDirectionChecks": {
+        "True": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "False": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "mapEnvelope": {
+        "radius": 0.955,
+        "landContains": true,
+        "roadOverlapM2": 0.0,
+        "waterOverlapM2": 0.0,
+        "buildingOverlapM2": 0.0,
+        "nearCrossingWays": []
+      }
+    },
+    {
+      "id": "downtown-1060147818-26",
+      "osmWayId": "w1060147818",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "ownerPolicyApproval": false,
+      "runtimeEligible": false,
+      "sourceSegment": {
+        "index": 26,
+        "nodeIds": [
+          "9740300989",
+          "11105710869"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7726443,
+            "lon": -80.1909658
+          },
+          {
+            "lat": 25.7726568,
+            "lon": -80.1905529
+          }
+        ],
+        "worldXZ": [
+          [
+            2864.7632388558022,
+            -767.7476791439427
+          ],
+          [
+            2906.18078937404,
+            -769.141527040944
+          ]
+        ],
+        "clipFractions": [
+          0.2586930692175279,
+          0.7413069307824721
+        ]
+      },
+      "routeWorldXZ": [
+        [
+          2875.4776721188373,
+          -768.1082579344404
+        ],
+        [
+          2895.466356111005,
+          -768.7809482504463
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2885.472014114921,
+        -768.4446030924433
+      ],
+      "spawnY": null,
+      "oneWayLengthMetres": 19.99999999999984,
+      "sourceDirectionChecks": {
+        "True": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "False": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "mapEnvelope": {
+        "radius": 0.955,
+        "landContains": true,
+        "roadOverlapM2": 0.0,
+        "waterOverlapM2": 0.0,
+        "buildingOverlapM2": 0.0,
+        "nearCrossingWays": []
+      }
+    },
+    {
+      "id": "downtown-1060147818-13",
+      "osmWayId": "w1060147818",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "ownerPolicyApproval": false,
+      "runtimeEligible": false,
+      "sourceSegment": {
+        "index": 13,
+        "nodeIds": [
+          "12021376568",
+          "9740300967"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7733289,
+            "lon": -80.1910442
+          },
+          {
+            "lat": 25.7733054,
+            "lon": -80.19176
+          }
+        ],
+        "worldXZ": [
+          [
+            2856.8825698434616,
+            -843.589069144613
+          ],
+          [
+            2785.0818823053805,
+            -840.9703085283924
+          ]
+        ],
+        "clipFractions": [
+          0.36081811046761514,
+          0.6391818895323849
+        ]
+      },
+      "routeWorldXZ": [
+        [
+          2830.9755814356954,
+          -842.6441728873012
+        ],
+        [
+          2810.9888707131468,
+          -841.9152047857041
+        ]
+      ],
+      "proposedSpawnXZ": [
+        2820.9822260744213,
+        -842.2796888365026
+      ],
+      "spawnY": null,
+      "oneWayLengthMetres": 19.999999999999684,
+      "sourceDirectionChecks": {
+        "True": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "False": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "mapEnvelope": {
+        "radius": 0.955,
+        "landContains": true,
+        "roadOverlapM2": 0.0,
+        "waterOverlapM2": 0.0,
+        "buildingOverlapM2": 0.0,
+        "nearCrossingWays": []
+      }
+    }
+  ]
+}

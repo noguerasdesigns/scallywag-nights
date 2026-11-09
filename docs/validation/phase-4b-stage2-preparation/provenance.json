@@ -1,0 +1,12 @@
+{
+  "runtimeCheckpoint": "e7b30ce",
+  "runtimeUnchanged": true,
+  "sourceIndexSHA256": "c62c6acd32e44d45420c466d3a5fd363940781514203a1ea6fddebaa84e486a4",
+  "QAsha256": {
+    "tools/qa-stage2-preparation.html": "e5035428a22807bb86bf5e6a38a98853844f6713f91e5d44a1be2851073d7200",
+    "tools/navigation/stage2-probe.js": "1d5291358c2f8f69a4b7a8ce434232b12208161fbe43dad91661776b21f18858",
+    "tools/navigation/stage2-model-probe.js": "3c5478d549c601acadc3626e4c1504c910db3eeb840a47721ad58084605d82fb",
+    "tools/navigation/prepare_stage2_candidates.py": "2bf1cf3fe86cad170f93ff4b2311b957c891d5f6c3d5f108ef698831ee929949"
+  },
+  "existingBrickellAdmissionUnchanged": true
+}

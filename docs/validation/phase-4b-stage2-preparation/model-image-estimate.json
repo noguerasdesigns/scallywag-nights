@@ -1,0 +1,74 @@
+{
+  "scope": "source-image estimates only; not measured GPU allocation; RGBA8 assumed per distinct embedded image",
+  "images": [
+    {
+      "name": "civ_m2_garm_0top_normal",
+      "width": 512,
+      "height": 512,
+      "compressedBytes": 24468
+    },
+    {
+      "name": "civ_m2_garm_0top",
+      "width": 640,
+      "height": 640,
+      "compressedBytes": 7035
+    },
+    {
+      "name": "civ_m2_garm_1pants_normal",
+      "width": 512,
+      "height": 512,
+      "compressedBytes": 23963
+    },
+    {
+      "name": "civ_m2_garm_1pants",
+      "width": 640,
+      "height": 640,
+      "compressedBytes": 4482
+    },
+    {
+      "name": "civ_m2_skin-middleage_lightskinned_male_diffuse",
+      "width": 640,
+      "height": 640,
+      "compressedBytes": 30016
+    },
+    {
+      "name": "eyebrow002",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 26871
+    },
+    {
+      "name": "eyelashes02",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 43997
+    },
+    {
+      "name": "brown_eye",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 58128
+    },
+    {
+      "name": "shoes01_normal",
+      "width": 512,
+      "height": 512,
+      "compressedBytes": 35376
+    },
+    {
+      "name": "shoes01_diffuse",
+      "width": 640,
+      "height": 640,
+      "compressedBytes": 51732
+    },
+    {
+      "name": "civ_m2_hair-short04_diffuse",
+      "width": 640,
+      "height": 640,
+      "compressedBytes": 323440
+    }
+  ],
+  "totalPixels": 3031040,
+  "RGBA8BaseBytes": 12124160,
+  "RGBA8WithFullMipChainApproxBytes": 16165547
+}

@@ -1,0 +1,207 @@
+{
+  "status": "REJECTED CPU bounds diagnostic; normalized GPU attributes were not decoded; no asset defect inferred",
+  "sourceSHA256": "c62c6acd32e44d45420c466d3a5fd363940781514203a1ea6fddebaa84e486a4",
+  "model": {
+    "castId": "civ_m2",
+    "model": "models/chars/civ_m2.glb",
+    "scope": "detached bones-only driver fixture; existing retargeter, native scale, no scene/actor/collider/controller registration",
+    "report": {
+      "ok": true,
+      "file": "civ_m2",
+      "triangles": 36618,
+      "meshes": 10,
+      "skinned": 10,
+      "bones": 52,
+      "materials": [
+        {
+          "name": "0btn",
+          "type": "MeshStandardMaterial",
+          "maps": []
+        },
+        {
+          "name": "Human.eyebrow002",
+          "type": "MeshStandardMaterial",
+          "maps": [
+            "map"
+          ]
+        },
+        {
+          "name": "civ_m2_garm_0top",
+          "type": "MeshStandardMaterial",
+          "maps": [
+            "map",
+            "normalMap"
+          ]
+        },
+        {
+          "name": "Human.body",
+          "type": "MeshStandardMaterial",
+          "maps": [
+            "map"
+          ]
+        },
+        {
+          "name": "Human.eyelashes02",
+          "type": "MeshStandardMaterial",
+          "maps": [
+            "map"
+          ]
+        },
+        {
+          "name": "civ_m2_garm_1pants",
+          "type": "MeshStandardMaterial",
+          "maps": [
+            "map",
+            "normalMap"
+          ]
+        },
+        {
+          "name": "Human.shoes01",
+          "type": "MeshStandardMaterial",
+          "maps": [
+            "map",
+            "normalMap"
+          ]
+        },
+        {
+          "name": "Human.low-poly",
+          "type": "MeshPhysicalMaterial",
+          "maps": [
+            "map"
+          ]
+        },
+        {
+          "name": "Human.short04",
+          "type": "MeshStandardMaterial",
+          "maps": [
+            "map"
+          ]
+        }
+      ],
+      "textures": 11,
+      "convention": "Mixamo",
+      "mapped": [
+        "hips \u2192 mixamorigHips",
+        "spine0 \u2192 mixamorigSpine",
+        "spine1 \u2192 mixamorigSpine1",
+        "spine2 \u2192 mixamorigSpine2",
+        "neck \u2192 mixamorigNeck",
+        "head \u2192 mixamorigHead",
+        "shoulderL \u2192 mixamorigLeftShoulder",
+        "upperArmL \u2192 mixamorigLeftArm",
+        "foreArmL \u2192 mixamorigLeftForeArm",
+        "handL \u2192 mixamorigLeftHand",
+        "shoulderR \u2192 mixamorigRightShoulder",
+        "upperArmR \u2192 mixamorigRightArm",
+        "foreArmR \u2192 mixamorigRightForeArm",
+        "handR \u2192 mixamorigRightHand",
+        "upLegL \u2192 mixamorigLeftUpLeg",
+        "legL \u2192 mixamorigLeftLeg",
+        "footL \u2192 mixamorigLeftFoot",
+        "toeL \u2192 mixamorigLeftToeBase",
+        "upLegR \u2192 mixamorigRightUpLeg",
+        "legR \u2192 mixamorigRightLeg",
+        "footR \u2192 mixamorigRightFoot",
+        "toeR \u2192 mixamorigRightToeBase"
+      ],
+      "missing": [],
+      "warnings": [],
+      "height": 1.476,
+      "facing": "+Z",
+      "solid": 1,
+      "fingers": 30
+    },
+    "strideScale": 0.823395038675875,
+    "parseAndLightMs": 73.30000001192093,
+    "rows": [
+      {
+        "requested": "idle",
+        "clips": [
+          "idle"
+        ],
+        "finite": true,
+        "animationCpuP50": 0.09999999403953552,
+        "animationCpuP95": 0.10000002384185791,
+        "animationCpuP99": 0.20000001788139343,
+        "elapsedMs": 62.29999998211861,
+        "skinnedBounds": {
+          "min": [
+            -4567842.878963704,
+            -5325055.597787996,
+            -3205471.9364497866
+          ],
+          "max": [
+            4576857.106130328,
+            3691151.7856328855,
+            1561238.3437013351
+          ]
+        }
+      },
+      {
+        "requested": "walk",
+        "clips": [
+          "walk"
+        ],
+        "finite": true,
+        "animationCpuP50": 0,
+        "animationCpuP95": 0.19999998807907104,
+        "animationCpuP99": 0.20000001788139343,
+        "elapsedMs": 59.10000002384186,
+        "skinnedBounds": {
+          "min": [
+            -2982838.3762272606,
+            -5449407.111163514,
+            -3361762.4136526403
+          ],
+          "max": [
+            3459747.6813428714,
+            3718350.1045601857,
+            3254697.6773926094
+          ]
+        }
+      },
+      {
+        "requested": "idle",
+        "clips": [
+          "idle"
+        ],
+        "finite": true,
+        "animationCpuP50": 0,
+        "animationCpuP95": 0.10000002384185791,
+        "animationCpuP99": 0.20000001788139343,
+        "elapsedMs": 58.599999994039536,
+        "skinnedBounds": {
+          "min": [
+            -3476455.791418908,
+            -5341580.685227262,
+            -2656526.396203049
+          ],
+          "max": [
+            3308721.95625148,
+            3715509.060366576,
+            2736398.7712584436
+          ]
+        }
+      }
+    ],
+    "baseAndFixtureGeometries": 10,
+    "baseAndFixtureMaterials": 19,
+    "baseAndFixtureTextures": 11,
+    "baseAndFixtureSkeletons": 20,
+    "uniqueCPUBufferBytes": 787044,
+    "before": {
+      "rigs": 70,
+      "civs": 0,
+      "solids": 16179,
+      "scene": 2115
+    },
+    "after": {
+      "rigs": 70,
+      "civs": 0,
+      "solids": 16179,
+      "scene": 2115
+    },
+    "actorRegistriesUnchanged": true,
+    "attachedToScene": false
+  }
+}

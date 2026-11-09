@@ -1,0 +1,4 @@
+PASS: default-off, hard slot cap, one frame driver, bounded dt, reserved async cap, cancellation, idempotent teardown and separate bounded overhead accounting.
+PASS: accepted motion/awareness, source verification, complete static/dynamic guards, animation/cadence, cleanup and exact admission registry preserved.
+PASS: integrated scheduler source mismatch fails closed, creates no actor and releases the failed admission lease without retrying.
+PASS: rapid leave/re-enter during registry fetch holds one reservation, cancels stale admission before worker launch and creates no stale actor.

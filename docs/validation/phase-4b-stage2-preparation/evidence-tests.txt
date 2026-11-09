@@ -1,0 +1,1 @@
+PASS: exact raw way/node/tag/interpolation identity; independent 20m route; standard/buffered 135-point support/collision/headroom sweeps; readiness/spawn snapshots; detached clip compatibility; source hashes and protected runtime unchanged. No approval or activation.

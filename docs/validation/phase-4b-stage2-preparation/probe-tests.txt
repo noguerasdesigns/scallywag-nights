@@ -1,0 +1,1 @@
+PASS: complete endpoint-inclusive <=0.15m sweep; sixteen rim support samples; full passive-body buffer; wall/headroom/missing-floor/missing-chunk failures held; original solids restored; no approval.

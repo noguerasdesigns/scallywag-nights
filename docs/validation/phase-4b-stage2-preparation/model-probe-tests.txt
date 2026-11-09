@@ -1,0 +1,1 @@
+PASS: normalized GPU vertex/weight decoding; raw joint indices preserved; detached fixture has no scene/actor/collision registration or save access.
