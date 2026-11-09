@@ -1,0 +1,56 @@
+{
+  "status": "semantic-inspection-only",
+  "inventoryModified": false,
+  "migrationsApplied": false,
+  "sourceComparisons": [
+    {
+      "path": "index.html",
+      "inventoryBaseline": "5fb397f",
+      "inventorySHA256": "5b88b393edfa53cc69f9c13337d033f924172f3a4519d3bf9b967d2495ab05fd",
+      "protectedRuntime": "fe46cba",
+      "protectedSHA256": "9117d17c4089e0196a5fd4f1ef9a696b105f647c2914faab0a26dbed9109087a",
+      "byteIdentical": false
+    },
+    {
+      "path": "tools/brickell-world.js",
+      "inventoryBaseline": "5fb397f",
+      "inventorySHA256": "70425e75cc1a271e1a365a0a29d87dc190eabc54fbfee1805bbd11a7ec08575c",
+      "protectedRuntime": "fe46cba",
+      "protectedSHA256": "60ad754f6d6dd3e9f425d8d0d8f56d087239aa1fe9a6736e830407e42b9cef13",
+      "byteIdentical": false
+    }
+  ],
+  "extractedDataIdentical": true,
+  "extractedFamilies": {
+    "gangs": true,
+    "hatchNames": true,
+    "hatches": true,
+    "transit": true,
+    "extra": true,
+    "tower": true,
+    "pickups": true
+  },
+  "migrationFunctions": {
+    "geoTransform": {
+      "byteIdentical": true,
+      "baselineSHA256": "8dd01fa56c77ead6e0e6c7f4c7d5c544ddca6a57b34a470bec935f1a1aa102b4",
+      "protectedSHA256": "8dd01fa56c77ead6e0e6c7f4c7d5c544ddca6a57b34a470bec935f1a1aa102b4"
+    },
+    "migrateBrickellTower": {
+      "byteIdentical": true,
+      "baselineSHA256": "2ade4ee438e16ec65c4c6da2a1bbe0f933c85c4f97b95ad72fdd8babc98d3741",
+      "protectedSHA256": "2ade4ee438e16ec65c4c6da2a1bbe0f933c85c4f97b95ad72fdd8babc98d3741"
+    },
+    "migrateGeographicAnchors": {
+      "byteIdentical": true,
+      "baselineSHA256": "f86ca5c0c6fee8d37b4654925319c5576701886ecb1a7f40bf0ebb123c448bc7",
+      "protectedSHA256": "f86ca5c0c6fee8d37b4654925319c5576701886ecb1a7f40bf0ebb123c448bc7"
+    }
+  },
+  "interveningSourceCommits": [
+    "fe46cba Move four existing business signs ahead of their facade trim",
+    "ddf0e81 Refine four approved facade entries with isolated passive decorations",
+    "eafc584 Bound hidden geographic surface geometry with safe reload and data prefetch"
+  ],
+  "interpretation": "Whole-file hashes changed through surface-cache lifecycle, four passive facades and four sign depths. Extracted inventory literals and named coordinate-migration functions remain identical. This does not certify dynamic saves or approve destinations."
+}

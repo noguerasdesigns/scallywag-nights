@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/bob/Documents/Codex/2026-11-05/let/scallywag-nights/tools/navigation/test_preparation.py", line 51, in <module>
+    for p,h in locations['sourceHashes'].items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h,'migration inventory source drift'
+AssertionError: migration inventory source drift

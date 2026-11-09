@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Phase 4A local pedestrian validation</title>
+<style>body{background:#101923;color:#dce9e5;font:13px monospace}button,a{padding:10px;color:#dce9e5;background:#203743}pre{white-space:pre-wrap;max-height:220px;overflow:auto}iframe{width:1280px;height:720px;border:0}</style>
+<button id="run">Run four detached sidewalk sweeps</button><a id="download" hidden download="phase4a-physical.json">Download evidence</a><pre id="result">Validation only. No NPCs. Isolated storage. Routes remain unapproved.</pre><iframe id="view"></iframe>
+<script>
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const isolated=`<script>for(const name of ['localStorage','sessionStorage']){const m=new Map();Object.defineProperty(window,name,{value:{getItem:k=>m.get(String(k))??null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size;}}});}window.__qaStorageIsolated=true;<\/script>`;
+run.onclick=async()=>{run.disabled=true;try{
+ const [source,probe,extension,candidates]=await Promise.all([fetch('../index.html',{cache:'no-store'}).then(r=>r.text()),fetch('navigation/phase1c-probe.js').then(r=>r.text()),fetch('navigation/phase4a-probe.js').then(r=>r.text()),fetch('../docs/validation/phase-4a-navigation/candidates.json').then(r=>r.json())]);
+ const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+ let html=source.replace('window.streetDemo = {',probe+'\n'+extension+'\nwindow.streetDemo = {').replaceAll('location.search',"'?layout=geographic&policeTest=1'");html=html.replace('<head>','<head><base href="'+new URL('../',location.href).href+'">'+isolated);view.srcdoc=html;
+ for(let i=0;i<600&&!view.contentWindow.__phase4aSweep;i++)await wait(100);
+ const w=view.contentWindow;if(!w.__phase4aSweep||!w.__qaStorageIsolated)throw Error('Isolated probe did not initialize');
+ if(w.streetDemo.game.state==='menu')view.contentDocument.querySelector('#playBtn').click();await w.__phase1cProbe.initialize();
+ const actors=w.__phase1cProbe.actorSnapshot(),rows=[];
+ for(const route of candidates.records){result.textContent='Sweeping '+route.osmWayId;rows.push(await w.__phase4aSweep(route));result.textContent=JSON.stringify({stage:'physical',completed:rows.length,rows});}
+ const data={completed:true,sourceSHA256:hash,storageIsolated:w.__qaStorageIsolated,persistentWritesForwarded:0,actorsUnchanged:actors===w.__phase1cProbe.actorSnapshot(),scope:'detached exact-helper capsule/support probes; no NPC controller, route approval or save access',viewport:[1280,720],rows};
+ result.textContent=JSON.stringify(data);download.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));download.hidden=false;
+}catch(e){result.textContent='FAIL '+e.stack;}finally{run.disabled=false;}};
+</script>

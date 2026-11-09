@@ -1,0 +1,537 @@
+{
+  "version": 1,
+  "status": "offline-validation-only",
+  "runtimeEnabled": false,
+  "sourceSHA256": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/network.json": "cb5cdbf1a8f6b86b56c058536a346fb7a1d58ab993143eef0e434d1c422c37df",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "docs/validation/phase-4a/source-admission.json": "be70eb69af0f7d12e14f744fc1d951ac00cd86f4b72880eadf7576c48f828551"
+  },
+  "sampleSpacingMaximumMetres": 0.15,
+  "bodyRadius": 0.6,
+  "bodyHeight": 1.85,
+  "records": [
+    {
+      "id": "npc-pilot-brickell-jewelry",
+      "area": "Brickell",
+      "businessId": "w435566455:0",
+      "osmWayId": "w1060152486",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "runtimeEligible": false,
+      "ownerPolicyApproval": false,
+      "sourceSegment": {
+        "index": 23,
+        "nodeIds": [
+          "9740335714",
+          "11490984451"
+        ],
+        "worldXZ": [
+          [
+            2620.7400737435064,
+            447.5086482036671
+          ],
+          [
+            2584.3646940452195,
+            448.75659155806795
+          ]
+        ],
+        "clipFractions": [
+          0.35031384378912933,
+          0.8998129993705904
+        ]
+      },
+      "directionChecks": {
+        "forward": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "backward": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "layer": "0",
+      "level": null,
+      "routeWorldXZ": [
+        [
+          2607.9972746621106,
+          447.9458200369784
+        ],
+        [
+          2588.0090342339467,
+          448.63156385643515
+        ]
+      ],
+      "oneWayLengthMetres": 20.000000000000185,
+      "proposedSpawnXZ": [
+        2598.0031544480285,
+        448.28869194670676
+      ],
+      "spawnY": null,
+      "spawnKind": "interpolated midpoint on original OSM segment; no lateral offset",
+      "inspectionAnchorXZ": [
+        2598.1673255044507,
+        453.07399289146673
+      ],
+      "connector": {
+        "status": "HELD: no source-backed entrance-to-sidewalk connection registered",
+        "approvedPoints": null,
+        "anchorDistanceMetres": 4.788116254612817,
+        "inspectionAnchorOnRenderedRoad": true,
+        "inspectionAnchorOnRenderedSidewalk": false
+      },
+      "mapEnvelope": {
+        "bodyRadiusWithSkin": 0.615,
+        "landContainsCapsule": true,
+        "waterIntersectionSquareMetres": 0.0,
+        "renderedRoadIntersectionSquareMetres": 0.0,
+        "nearbyCrossingWays": [],
+        "note": "rendered road widths and land polygons are existing approximations; not a physical sweep"
+      },
+      "sourceNodeIds": [
+        "9740347326",
+        "9740347330",
+        "9740347331",
+        "9740347335",
+        "13037199832",
+        "13037199839",
+        "11490984455",
+        "9740347332",
+        "9740347333",
+        "9740347334",
+        "9740335701",
+        "9740335702",
+        "9740335703",
+        "9740335704",
+        "9740335705",
+        "9740335706",
+        "9740335707",
+        "9740335708",
+        "9740335709",
+        "9740335710",
+        "9740335711",
+        "9740335712",
+        "9740335713",
+        "9740335714",
+        "11490984451",
+        "9740347318",
+        "9740347319",
+        "9740335715",
+        "9740335716",
+        "9740347317",
+        "9740347320",
+        "9740347321",
+        "9740347322",
+        "9740347323",
+        "9740347324",
+        "9740347325",
+        "9740347326",
+        "9740347327"
+      ]
+    },
+    {
+      "id": "npc-pilot-brickell-boutique",
+      "area": "Brickell",
+      "businessId": "w300462441:0",
+      "osmWayId": "w856865193",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "concrete"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "runtimeEligible": false,
+      "ownerPolicyApproval": false,
+      "sourceSegment": {
+        "index": 14,
+        "nodeIds": [
+          "9740335273",
+          "7989064001"
+        ],
+        "worldXZ": [
+          [
+            2623.033564621359,
+            -26.85951838339497
+          ],
+          [
+            2622.15520615116,
+            -55.17584500256602
+          ]
+        ],
+        "clipFractions": [
+          0.07411351766887435,
+          0.7800802593820281
+        ]
+      },
+      "directionChecks": {
+        "forward": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "backward": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "layer": "0",
+      "level": null,
+      "routeWorldXZ": [
+        [
+          2622.968466385358,
+          -28.95814095660252
+        ],
+        [
+          2622.348374518096,
+          -48.94852579722415
+        ]
+      ],
+      "oneWayLengthMetres": 19.99999999999999,
+      "proposedSpawnXZ": [
+        2622.658420451727,
+        -38.953333376913335
+      ],
+      "spawnY": null,
+      "spawnKind": "interpolated midpoint on original OSM segment; no lateral offset",
+      "inspectionAnchorXZ": [
+        2610.644539049702,
+        -38.580668707821445
+      ],
+      "connector": {
+        "status": "HELD: no source-backed entrance-to-sidewalk connection registered",
+        "approvedPoints": null,
+        "anchorDistanceMetres": 12.019659949329425,
+        "inspectionAnchorOnRenderedRoad": false,
+        "inspectionAnchorOnRenderedSidewalk": false
+      },
+      "mapEnvelope": {
+        "bodyRadiusWithSkin": 0.615,
+        "landContainsCapsule": true,
+        "waterIntersectionSquareMetres": 0.0,
+        "renderedRoadIntersectionSquareMetres": 0.09534413637018155,
+        "nearbyCrossingWays": [],
+        "note": "rendered road widths and land polygons are existing approximations; not a physical sweep"
+      },
+      "sourceNodeIds": [
+        "9533171983",
+        "9740335253",
+        "9740335254",
+        "9740335255",
+        "9740335256",
+        "9740335262",
+        "9740335257",
+        "9740335258",
+        "9740335259",
+        "9740335260",
+        "9740335272",
+        "9740335271",
+        "9740335269",
+        "9740335270",
+        "9740335273",
+        "7989064001",
+        "7989064002",
+        "7989064003",
+        "7989064014",
+        "7989064004",
+        "7989064005",
+        "7989064006",
+        "7989049782",
+        "9533171963",
+        "7989138505",
+        "7989138513",
+        "8923673521",
+        "7989138512",
+        "8923673522",
+        "7989138506",
+        "7989138507",
+        "9533171987",
+        "9533171986",
+        "9533171985",
+        "9533171984",
+        "9533171983",
+        "9533171982"
+      ]
+    },
+    {
+      "id": "npc-pilot-downtown-electronics",
+      "area": "Downtown",
+      "businessId": "w467880487:0",
+      "osmWayId": "w1077290135",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "runtimeEligible": false,
+      "ownerPolicyApproval": false,
+      "sourceSegment": {
+        "index": 18,
+        "nodeIds": [
+          "11103124770",
+          "11105710866"
+        ],
+        "worldXZ": [
+          [
+            2615.8011490601416,
+            -836.4157148074993
+          ],
+          [
+            2661.351305672911,
+            -837.5104961022208
+          ]
+        ],
+        "clipFractions": [
+          0.050159016761592,
+          0.48910867912339573
+        ]
+      },
+      "directionChecks": {
+        "forward": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "backward": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "layer": "0",
+      "level": null,
+      "routeWorldXZ": [
+        [
+          2618.0859001291747,
+          -836.4706279608115
+        ],
+        [
+          2638.080125994877,
+          -836.9511818404895
+        ]
+      ],
+      "oneWayLengthMetres": 19.999999999999957,
+      "proposedSpawnXZ": [
+        2628.083013062026,
+        -836.7109049006506
+      ],
+      "spawnY": null,
+      "spawnKind": "interpolated midpoint on original OSM segment; no lateral offset",
+      "inspectionAnchorXZ": [
+        2627.951879430341,
+        -842.166932957813
+      ],
+      "connector": {
+        "status": "HELD: no source-backed entrance-to-sidewalk connection registered",
+        "approvedPoints": null,
+        "anchorDistanceMetres": 5.457603703998902,
+        "inspectionAnchorOnRenderedRoad": true,
+        "inspectionAnchorOnRenderedSidewalk": false
+      },
+      "mapEnvelope": {
+        "bodyRadiusWithSkin": 0.615,
+        "landContainsCapsule": true,
+        "waterIntersectionSquareMetres": 0.0,
+        "renderedRoadIntersectionSquareMetres": 0.0,
+        "nearbyCrossingWays": [],
+        "note": "rendered road widths and land polygons are existing approximations; not a physical sweep"
+      },
+      "sourceNodeIds": [
+        "10234099492",
+        "10234099493",
+        "10234099494",
+        "11361217724",
+        "11361217723",
+        "11361217722",
+        "10234099495",
+        "10234099503",
+        "10234099504",
+        "10234099507",
+        "11105710861",
+        "10234099505",
+        "10234099506",
+        "11103124769",
+        "11337024851",
+        "11337024852",
+        "11337024854",
+        "11337024853",
+        "11103124770",
+        "11105710866",
+        "9877780731",
+        "9877780732",
+        "9877780733",
+        "10234099489",
+        "10234099490",
+        "10234099491",
+        "10234099492"
+      ]
+    },
+    {
+      "id": "npc-pilot-downtown-robotics",
+      "area": "Downtown",
+      "businessId": "w300232869:0",
+      "osmWayId": "w1060155524",
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "level": "0"
+      },
+      "access": {
+        "category": "public-assumption-only",
+        "sourceKey": null,
+        "sourceValue": "implicit-default",
+        "conditional": {},
+        "policeExplicitSourceTag": false,
+        "authorization": "not-granted",
+        "currentPreparationEligible": true,
+        "runtimeEligible": false
+      },
+      "runtimeEligible": false,
+      "ownerPolicyApproval": false,
+      "sourceSegment": {
+        "index": 7,
+        "nodeIds": [
+          "9740372741",
+          "9740372740"
+        ],
+        "worldXZ": [
+          [
+            2781.5380212782966,
+            -711.9831286776458
+          ],
+          [
+            2783.1199149514846,
+            -678.6151631833617
+          ]
+        ],
+        "clipFractions": [
+          0.029935242910045193,
+          0.5625380415259221
+        ]
+      },
+      "directionChecks": {
+        "forward": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        },
+        "backward": {
+          "eligible": true,
+          "reason": "source-topology-only"
+        }
+      },
+      "layer": "0",
+      "level": "0",
+      "routeWorldXZ": [
+        [
+          2781.5853756496613,
+          -710.9842505251604
+        ],
+        [
+          2782.427896647114,
+          -693.2123787187867
+        ]
+      ],
+      "oneWayLengthMetres": 17.791831528353953,
+      "proposedSpawnXZ": [
+        2782.0066361483878,
+        -702.0983146219736
+      ],
+      "spawnY": null,
+      "spawnKind": "interpolated midpoint on original OSM segment; no lateral offset",
+      "inspectionAnchorXZ": [
+        2797.1826054599087,
+        -703.9230944691305
+      ],
+      "connector": {
+        "status": "HELD: no source-backed entrance-to-sidewalk connection registered",
+        "approvedPoints": null,
+        "anchorDistanceMetres": 15.24535549060846,
+        "inspectionAnchorOnRenderedRoad": false,
+        "inspectionAnchorOnRenderedSidewalk": false
+      },
+      "mapEnvelope": {
+        "bodyRadiusWithSkin": 0.615,
+        "landContainsCapsule": true,
+        "waterIntersectionSquareMetres": 0.0,
+        "renderedRoadIntersectionSquareMetres": 13.328830710578954,
+        "nearbyCrossingWays": [],
+        "note": "rendered road widths and land polygons are existing approximations; not a physical sweep"
+      },
+      "sourceNodeIds": [
+        "9740300980",
+        "9740372747",
+        "9740372746",
+        "9740372745",
+        "9740372744",
+        "9740372743",
+        "9740372742",
+        "9740372741",
+        "9740372740",
+        "9740372739",
+        "11420973307",
+        "9740372738",
+        "9740372737",
+        "9740372736",
+        "9740372735",
+        "9740372734",
+        "9740372733",
+        "9740372732",
+        "9740372731",
+        "9740372730",
+        "9740372729",
+        "9740372728",
+        "9740372727",
+        "9740372726",
+        "9740372717",
+        "9740372718",
+        "9740372719",
+        "9740372720",
+        "9740372721",
+        "9740372722",
+        "9740372723",
+        "9740372724",
+        "9740372755",
+        "9740372725",
+        "9740372754",
+        "9740372753",
+        "11105710872",
+        "9740372752",
+        "9740372751",
+        "9740372750",
+        "9740372749",
+        "9740372747"
+      ]
+    }
+  ]
+}

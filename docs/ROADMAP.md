@@ -48,7 +48,7 @@ Exit criteria: document intentional entry modes, verify door/window/camera/colli
 
 ### 4. NPCs and Population — PARTIAL
 
-Phase 4A implementation was authorized subject to route admission. [PHASE_4A_REPORT.md](PHASE_4A_REPORT.md) records a pre-activation hold: raw OSM local sidewalks exist but access admission and physical spawn/connector validation remain unestablished. No pilot actors/controller were enabled. The maximum remains four (two per area); [PHASE_4A_PLAN.md](PHASE_4A_PLAN.md) retains the staged constraints. This does not activate legacy/grid or citywide NPC systems.
+Phase 4A implementation was authorized subject to route admission. [PHASE_4A_REPORT.md](PHASE_4A_REPORT.md) records a pre-activation hold: raw OSM local sidewalks exist but access admission and physical spawn/connector validation remain unestablished. [Navigation-unblock evidence](PHASE_4A_NAVIGATION_UNBLOCK.md) now adds bounded raw-OSM segments and complete sampled sweeps: electronics is obstructed, boutique/robotics road margins need review, and access policy/connectors remain unapproved. No pilot actors/controller were enabled. The maximum remains four (two per area); [PHASE_4A_PLAN.md](PHASE_4A_PLAN.md) retains the staged constraints. This does not activate legacy/grid or citywide NPC systems.
 
 Present: cast and creator libraries, imported rig handling, patrol/civilian code, Skydeck staff/guests, placement/duplicate/delete controls and animation safeguards.
 

@@ -1,0 +1,344 @@
+{
+  "completed": true,
+  "sourceSHA256": "9117d17c4089e0196a5fd4f1ef9a696b105f647c2914faab0a26dbed9109087a",
+  "storageIsolated": true,
+  "persistentWritesForwarded": 0,
+  "actorsUnchanged": true,
+  "scope": "detached exact-helper capsule/support probes; no NPC controller, route approval or save access",
+  "viewport": [
+    1280,
+    720
+  ],
+  "rows": [
+    {
+      "id": "npc-pilot-brickell-jewelry",
+      "osmWayId": "w1060152486",
+      "runtimeEligible": false,
+      "chunks": [
+        {
+          "key": "10_1.json",
+          "loaded": true,
+          "surfacesReady": true,
+          "floorData": true,
+          "mappedColliderIndex": true,
+          "mappedGroup": true
+        }
+      ],
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "spacingMetres": 0.14925373134328496,
+      "centreSamples": 135,
+      "supportSamples": 1215,
+      "unsupported": 0,
+      "bodyContacts": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxSweepCorrection": 0,
+      "floorHeights": [
+        0.06
+      ],
+      "examples": [],
+      "turnarounds": [
+        {
+          "xz": [
+            2607.9972746621106,
+            447.9458200369784
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "bodyContact": false,
+          "lowHeadroom": false
+        },
+        {
+          "xz": [
+            2588.0090342339467,
+            448.63156385643515
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "bodyContact": false,
+          "lowHeadroom": false
+        }
+      ],
+      "spawn": {
+        "xz": [
+          2598.0031544480285,
+          448.28869194670676
+        ],
+        "feet": 0.06,
+        "supported": true,
+        "colliderOwners": [],
+        "approved": false
+      },
+      "nearbyColliderCount": 24,
+      "physicalStatus": "sampled-physical-pass-access-and-connectors-still-held",
+      "elapsedMs": 1847.300000011921
+    },
+    {
+      "id": "npc-pilot-brickell-boutique",
+      "osmWayId": "w856865193",
+      "runtimeEligible": false,
+      "chunks": [
+        {
+          "key": "10_-1.json",
+          "loaded": true,
+          "surfacesReady": true,
+          "floorData": true,
+          "mappedColliderIndex": true,
+          "mappedGroup": true
+        }
+      ],
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "spacingMetres": 0.1492537313432835,
+      "centreSamples": 135,
+      "supportSamples": 1215,
+      "unsupported": 0,
+      "bodyContacts": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxSweepCorrection": 0,
+      "floorHeights": [
+        0.06
+      ],
+      "examples": [],
+      "turnarounds": [
+        {
+          "xz": [
+            2622.968466385358,
+            -28.95814095660252
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "bodyContact": false,
+          "lowHeadroom": false
+        },
+        {
+          "xz": [
+            2622.348374518096,
+            -48.94852579722415
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "bodyContact": false,
+          "lowHeadroom": false
+        }
+      ],
+      "spawn": {
+        "xz": [
+          2622.658420451727,
+          -38.953333376913335
+        ],
+        "feet": 0.06,
+        "supported": true,
+        "colliderOwners": [],
+        "approved": false
+      },
+      "nearbyColliderCount": 0,
+      "physicalStatus": "sampled-physical-pass-access-and-connectors-still-held",
+      "elapsedMs": 190.20000000298023
+    },
+    {
+      "id": "npc-pilot-downtown-electronics",
+      "osmWayId": "w1077290135",
+      "runtimeEligible": false,
+      "chunks": [
+        {
+          "key": "10_-4.json",
+          "loaded": true,
+          "surfacesReady": true,
+          "floorData": true,
+          "mappedColliderIndex": true,
+          "mappedGroup": true
+        }
+      ],
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "spacingMetres": 0.1492537313432833,
+      "centreSamples": 135,
+      "supportSamples": 1215,
+      "unsupported": 0,
+      "bodyContacts": 120,
+      "lowHeadroom": 97,
+      "stepDiscontinuities": 0,
+      "maxSweepCorrection": 0.19004461297606667,
+      "floorHeights": [
+        0.06
+      ],
+      "examples": [
+        {
+          "xz": [
+            2618.0859001291747,
+            -836.4706279608115
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "colliderOwners": [
+            "mapped:10_-4.json"
+          ],
+          "correction": 0.19004461297606667
+        },
+        {
+          "xz": [
+            2618.2351107699633,
+            -836.4742141837942
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "colliderOwners": [
+            "mapped:10_-4.json"
+          ],
+          "correction": 0.19004461297606667
+        },
+        {
+          "xz": [
+            2618.3843214107524,
+            -836.4778004067769
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "colliderOwners": [
+            "mapped:10_-4.json"
+          ],
+          "correction": 0.18645838999339048
+        },
+        {
+          "xz": [
+            2618.533532051541,
+            -836.4813866297595
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "colliderOwners": [
+            "mapped:10_-4.json"
+          ],
+          "correction": 0.1828721670107143
+        },
+        {
+          "xz": [
+            2618.68274269233,
+            -836.4849728527422
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "colliderOwners": [
+            "mapped:10_-4.json"
+          ],
+          "correction": 0.1792859440280381
+        }
+      ],
+      "turnarounds": [
+        {
+          "xz": [
+            2618.0859001291747,
+            -836.4706279608115
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "bodyContact": true,
+          "lowHeadroom": false
+        },
+        {
+          "xz": [
+            2638.080125994877,
+            -836.9511818404895
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "bodyContact": true,
+          "lowHeadroom": false
+        }
+      ],
+      "spawn": {
+        "xz": [
+          2628.083013062026,
+          -836.7109049006506
+        ],
+        "feet": 0.06,
+        "supported": true,
+        "colliderOwners": [],
+        "approved": false
+      },
+      "nearbyColliderCount": 23,
+      "physicalStatus": "HELD-physical-findings",
+      "elapsedMs": 366
+    },
+    {
+      "id": "npc-pilot-downtown-robotics",
+      "osmWayId": "w1060155524",
+      "runtimeEligible": false,
+      "chunks": [
+        {
+          "key": "11_-3.json",
+          "loaded": true,
+          "surfacesReady": true,
+          "floorData": true,
+          "mappedColliderIndex": true,
+          "mappedGroup": true
+        }
+      ],
+      "bodyRadius": 0.6,
+      "bodyHeight": 1.85,
+      "spacingMetres": 0.14951118931389876,
+      "centreSamples": 120,
+      "supportSamples": 1080,
+      "unsupported": 0,
+      "bodyContacts": 0,
+      "lowHeadroom": 0,
+      "stepDiscontinuities": 0,
+      "maxSweepCorrection": 0,
+      "floorHeights": [
+        0.06
+      ],
+      "examples": [],
+      "turnarounds": [
+        {
+          "xz": [
+            2781.5853756496613,
+            -710.9842505251604
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "bodyContact": false,
+          "lowHeadroom": false
+        },
+        {
+          "xz": [
+            2782.427896647114,
+            -693.2123787187867
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "rimUnsupported": 0,
+          "bodyContact": false,
+          "lowHeadroom": false
+        }
+      ],
+      "spawn": {
+        "xz": [
+          2782.0066361483878,
+          -702.0983146219736
+        ],
+        "feet": 0.06,
+        "supported": true,
+        "colliderOwners": [],
+        "approved": false
+      },
+      "nearbyColliderCount": 1,
+      "physicalStatus": "sampled-physical-pass-access-and-connectors-still-held",
+      "elapsedMs": 85.5
+    }
+  ]
+}

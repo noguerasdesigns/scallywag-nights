@@ -1,0 +1,1 @@
+PASS: four local source-adjacent segments; node identities/fractions/access preserved; <=30m; no connectors granted or runtime activation.

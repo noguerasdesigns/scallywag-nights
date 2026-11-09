@@ -1,0 +1,27 @@
+[
+  {
+    "path": "index.html",
+    "unchangedFromFe46cba": true,
+    "SHA256": "9117d17c4089e0196a5fd4f1ef9a696b105f647c2914faab0a26dbed9109087a"
+  },
+  {
+    "path": "tools/brickell-world.js",
+    "unchangedFromFe46cba": true,
+    "SHA256": "60ad754f6d6dd3e9f425d8d0d8f56d087239aa1fe9a6736e830407e42b9cef13"
+  },
+  {
+    "path": "geodata/preparation/legacy-locations.json",
+    "unchangedFromFe46cba": true,
+    "SHA256": "fa119766b0de5b4cd67be8b3a50bf5434ef98c786d26a0bbebffa2defc7069df"
+  },
+  {
+    "path": "geodata/preparation/navigation-contract.json",
+    "unchangedFromFe46cba": true,
+    "SHA256": "f155927e1d2baacc368eed6e02ffe9dd0a49053a2d22005271c9dd6ff637c90c"
+  },
+  {
+    "path": "geodata/network.json",
+    "unchangedFromFe46cba": true,
+    "SHA256": "cb5cdbf1a8f6b86b56c058536a346fb7a1d58ab993143eef0e434d1c422c37df"
+  }
+]
