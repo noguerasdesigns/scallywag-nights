@@ -11,6 +11,8 @@ self.onmessage=async({data:a})=>{try{
    if(!way||JSON.stringify(way.tags)!==JSON.stringify(a.sourceTags))throw Error('way-tags-mismatch');
    const i=way.nodes.findIndex((n,i)=>String(n)===a.nodeIds[0]&&String(way.nodes[i+1])===a.nodeIds[1]);
    if(i<0||JSON.stringify(way.geometry.slice(i,i+2))!==JSON.stringify(a.sourceGPS))throw Error('source-node-geometry-mismatch');
+   if(a.segmentIndex!==undefined&&i!==a.segmentIndex)throw Error('source-segment-index-mismatch');
+   if(a.sourceWorldXZ&&a.clipFractions&&a.routeWorldXZ){for(let k=0;k<2;k++){const t=a.clipFractions[k];if(!(t>=0&&t<=1))throw Error('source-fraction-invalid');for(let axis=0;axis<2;axis++)if(Math.abs(a.sourceWorldXZ[0][axis]+(a.sourceWorldXZ[1][axis]-a.sourceWorldXZ[0][axis])*t-a.routeWorldXZ[k][axis])>1e-7)throw Error('source-interpolation-mismatch');}if(Math.hypot(a.routeWorldXZ[1][0]-a.routeWorldXZ[0][0],a.routeWorldXZ[1][1]-a.routeWorldXZ[0][1])>20.001)throw Error('source-route-too-long');for(let axis=0;axis<2;axis++)if(Math.abs((a.routeWorldXZ[0][axis]+a.routeWorldXZ[1][axis])/2-a.spawnXZ[axis])>1e-7)throw Error('source-spawn-mismatch');}
   }
  }
  self.postMessage({ok:true,verifiedBytes});
