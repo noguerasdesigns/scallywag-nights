@@ -1,0 +1,64 @@
+{
+  "sourceSHA256": "e0ed99c0a1933cf50e18fd474a74d430f319f7822f297a38bd65969090d3f4d7",
+  "interactions": [
+    {
+      "direction": "front",
+      "minimumSeparation": 1.2750015588809822,
+      "stationaryRangeLastSecond": 0.0,
+      "actorCount": 1,
+      "creates": 1
+    },
+    {
+      "direction": "side",
+      "minimumSeparation": 1.2841364725414877,
+      "stationaryRangeLastSecond": 0.0,
+      "actorCount": 1,
+      "creates": 1
+    },
+    {
+      "direction": "behind",
+      "minimumSeparation": 1.275015617713219,
+      "stationaryRangeLastSecond": 0.0,
+      "actorCount": 1,
+      "creates": 1
+    }
+  ],
+  "endpoints": [
+    "B",
+    "A",
+    "B"
+  ],
+  "creates": 4,
+  "cleans": 4,
+  "persistentStorageUnchanged": true,
+  "toeDiagnosticBefore": {
+    "samples": 185,
+    "medianAlongRouteToeVelocityMetresPerSecond": 0.3270947985493499,
+    "medianAbsoluteAlongRouteToeVelocity": 0.33079616550882196,
+    "strideScale": null,
+    "sourceSHA256": "0b86ca4df26b27d452bbb39458fbe0703f715b07b68045bc4fa4a907f477c7c3"
+  },
+  "toeDiagnosticAfter": {
+    "samples": 154,
+    "medianAlongRouteToeVelocityMetresPerSecond": 0.02766744499955686,
+    "medianAbsoluteAlongRouteToeVelocity": 0.12189543473727477,
+    "strideScale": 0.7493731317799953,
+    "sourceSHA256": "e0ed99c0a1933cf50e18fd474a74d430f319f7822f297a38bd65969090d3f4d7"
+  },
+  "performance": {
+    "p50": 16.69999999999709,
+    "p95": 33.59999999999127,
+    "p99": 34.20000000001164,
+    "cpuP50": 1,
+    "cpuP95": 1.4000000059604645,
+    "cpuP99": 1.9000000059604645,
+    "logicP95": 1.2999999970197678,
+    "animationP95": 0.20000000298023224,
+    "heap": 1286335776,
+    "geometries": 4353,
+    "textures": 311,
+    "programs": 83,
+    "pixelRatio": 1,
+    "effectScale": 1
+  }
+}

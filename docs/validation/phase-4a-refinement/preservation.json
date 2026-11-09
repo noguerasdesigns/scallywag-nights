@@ -1,0 +1,10 @@
+{
+  "baseline": "86ffea7",
+  "unchangedAdmissionAndWorker": [
+    "config/pedestrian-admissions.json",
+    "tools/npc-pilot-source-worker.js"
+  ],
+  "protectedAssetsAndGeographicSourceUnchanged": true,
+  "originalRuntimeOutsidePilotEquals": "fe46cba",
+  "sourceSHA256": "e0ed99c0a1933cf50e18fd474a74d430f319f7822f297a38bd65969090d3f4d7"
+}

@@ -1,24 +1,47 @@
 // Begin Phase 4A single-NPC pilot.
 // The only runtime addition: default-off, exact-source admission and one isolated civilian.
+function createGeographicPilotAwareness(route){
+ const [a,b]=route,L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L;
+ const state={blocked:false,clearFor:0,stops:0,resumes:0,range:null};
+ return {state,update(dt,walker,player){
+  const x=a[0]+ux*walker.distance,z=a[1]+uz*walker.distance,dx=player.x-x,dz=player.z-z,d=Math.hypot(dx,dz),along=(dx*ux+dz*uz)*walker.direction,cross=Math.abs(dx*uz-dz*ux),sameLevel=Math.abs(player.y-.06)<2.5;
+  const enter=sameLevel&&(d<1.95||(along>-.35&&along<2.9+walker.speed*.3&&cross<1.4));
+  const clear=!sameLevel||(d>2.6&&(along<-.65||along>3.5||cross>1.8));state.range=d;
+  if(enter){if(!state.blocked)state.stops++;state.blocked=true;state.clearFor=0;}
+  else if(state.blocked){state.clearFor=clear?state.clearFor+Math.min(.05,dt):0;if(state.clearFor>=.8){state.blocked=false;state.clearFor=0;state.resumes++;}}
+  return state.blocked;
+ }};
+}
 function createGeographicPilotWalker(route){
  const [a,b]=route,L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L;
- const w={distance:L/2,speed:0,direction:1,yaw:Math.atan2(ux,uz),phase:'idle',wait:1,endpoints:[],transitions:['idle']};
+ const w={distance:L/2,speed:0,direction:1,yaw:Math.atan2(ux,uz),yawVelocity:0,phase:'idle',wait:1,endpoints:[],transitions:['idle']};
  const point=d=>[a[0]+ux*d,a[1]+uz*d];
  function phase(v){if(w.phase!==v){w.phase=v;w.transitions.push(v);if(w.transitions.length>32)w.transitions.shift();}}
  return {state:w,length:L,point,
-  hold(){w.speed=0;phase('held');},
-  advance(dt,clear){
-   dt=Math.min(.05,Math.max(0,dt));if(w.phase==='held'){phase('idle');w.wait=.5;}
+  hold(){w.speed=0;w.yawVelocity=0;phase('held');},
+  advance(dt,clear,yielding=false){
+   dt=Math.min(.05,Math.max(0,dt));
+   if(yielding){if(w.speed<.001){w.speed=0;phase('waiting');return false;}phase('braking');}
+   else if(['held','waiting','braking'].includes(w.phase))phase(w.speed>.001?'walking':'turning');
    if(w.phase==='idle'){w.wait-=dt;if(w.wait<=0)phase('turning');return true;}
    const desired=Math.atan2(ux*w.direction,uz*w.direction),delta=Math.atan2(Math.sin(desired-w.yaw),Math.cos(desired-w.yaw));
-   if(w.phase==='turning'){w.yaw+=Math.sign(delta)*Math.min(Math.abs(delta),3*dt);if(Math.abs(delta)<.03)phase('walking');return true;}
-   const remaining=w.direction>0?L-w.distance:w.distance,target=Math.min(1.25,Math.sqrt(Math.max(0,2*1.1*remaining))),rate=target>w.speed?.8:1.1;
-   const speed=w.speed+Math.sign(target-w.speed)*Math.min(Math.abs(target-w.speed),rate*dt),next=Math.max(0,Math.min(L,w.distance+w.direction*Math.min(remaining,speed*dt)));
+   if(w.phase==='turning'){
+    const target=Math.sign(delta)*Math.min(2.2,Math.abs(delta)*3),change=Math.max(-6*dt,Math.min(6*dt,target-w.yawVelocity));w.yawVelocity+=change;
+    w.yaw+=Math.sign(delta)*Math.min(Math.abs(delta),Math.abs(w.yawVelocity)*dt);
+    if(Math.abs(delta)<.008){w.yaw=desired;w.yawVelocity=0;phase('walking');}return true;
+   }
+   const remaining=w.direction>0?L-w.distance:w.distance,target=yielding?0:Math.min(1.25,Math.sqrt(Math.max(0,2*1.1*remaining))),rate=target>w.speed?.8:(yielding?1.6:1.1);
+   const speed=w.speed+Math.sign(target-w.speed)*Math.min(Math.abs(target-w.speed),rate*dt),next=Math.max(0,Math.min(L,w.distance+w.direction*Math.min(remaining,(w.speed+speed)*.5*dt)));
    if(!clear(point(w.distance),point(next))){this.hold();return false;}
    w.speed=speed;w.distance=next;
    if(remaining<.003||Math.abs(next-(w.direction>0?L:0))<.003){w.distance=w.direction>0?L:0;w.endpoints.push(w.direction>0?'B':'A');if(w.endpoints.length>12)w.endpoints.shift();w.direction*=-1;w.speed=0;w.wait=2;phase('idle');}
    return true;
   }};
+}
+function geographicPilotStrideScale(rig){
+ const position=bone=>bone.getWorldPosition(new THREE.Vector3()),length=(a,b,c)=>position(a).distanceTo(position(b))+position(b).distanceTo(position(c));rig.root.updateMatrixWorld(true);
+ const m=rig.glb.M,b=rig.bones,native=length(m.upLegL,m.legL,m.footL)+length(m.upLegR,m.legR,m.footR),driver=length(b.LeftUpLeg,b.LeftLeg,b.LeftFoot)+length(b.RightUpLeg,b.RightLeg,b.RightFoot),ratio=native/driver;
+ if(!Number.isFinite(ratio)||ratio<.5||ratio>1.5)throw Error('civilian-stride-proportions-unverified');return ratio;
 }
 const GEOGRAPHIC_NPC_PILOT=(()=>{
  const params=new URLSearchParams(location.search),enabled=params.get('layout')==='geographic'&&params.get('npcPilot')==='on';
@@ -27,7 +50,7 @@ const GEOGRAPHIC_NPC_PILOT=(()=>{
  function reason(message){s.status='held';s.reason=message;}
  function inArea(){return BRICKELL_GEOGRAPHY.ready&&Math.hypot(P.x-SPAWN[0],P.z-SPAWN[1])<=80&&Math.abs(P.y-.06)<=8;}
  function ready(){return s.group?.userData.surfacesReady&&BRICKELL_GEOGRAPHY.floorData.has(CELL)&&BRICKELL_GEOGRAPHY.chunks.has(CELL)&&MAPPED_CITY.groups.has(CELL)&&MAPPED_CITY.colliders.has(CELL);}
- function boxes(full=false){const out=[],seen=new Set(),add=q=>{if(seen.has(q)||q.x1<2587||q.x0>2609||q.z1<446.8||q.z0>449.8)return;seen.add(q);out.push(q);};
+ function boxes(full=false){const out=[],seen=new Set(),add=q=>{if(q.geographicPilotBody||seen.has(q)||q.x1<2587||q.x0>2609||q.z1<446.8||q.z0>449.8)return;seen.add(q);out.push(q);};
   for(const q of solids)add(q);
   // Full admission scans once; steady-state reads only the local cells plus retained static references.
   if(full){s.staticBoxes=[];for(const list of MAPPED_CITY.colliders.values())for(const q of list){add(q);if(q.x1>=2587&&q.x0<=2609&&q.z1>=446.8&&q.z0<=449.8)s.staticBoxes.push(q);}for(const chunk of GEOGRAPHIC_INFILL.chunks.values())for(const q of chunk.colliders){add(q);if(q.x1>=2587&&q.x0<=2609&&q.z1>=446.8&&q.z0<=449.8)s.staticBoxes.push(q);}}
@@ -42,7 +65,7 @@ const GEOGRAPHIC_NPC_PILOT=(()=>{
   return {ok:true,y};
  }
  function dynamic(p,y,spawn=false){
-  if(Math.abs(P.y-y)<2.5&&Math.hypot(P.x-p[0],P.z-p[1])<(spawn?6:shieldRadius(P)+.75))return 'player-clearance';
+  if(Math.abs(P.y-y)<2.5&&Math.hypot(P.x-p[0],P.z-p[1])<(spawn?6:shieldRadius(P)+1.05))return 'player-clearance';
   const actors=new Set([...enemies,...CIVS,...COPS,...BOSSES.flatMap(b=>b.crew||[]),...Object.values(TW.cast||{}),...TW.ofs||[]]);
   for(const r of CAST_RIGS)if(r!==s.actor?.rig&&r.root.parent&&r.root.visible){const p0=r.root.getWorldPosition(new THREE.Vector3());actors.add({x:p0.x,y:p0.y,z:p0.z,scale:1});}
   for(const u of POLICE_WORLD.command?.units||[])actors.add({...u,scale:1,bodyRadius:u.bodyRadius||1});
@@ -55,7 +78,7 @@ const GEOGRAPHIC_NPC_PILOT=(()=>{
    const timer=setTimeout(()=>finish('source-validation-timeout'),60000);s.cancelSource=()=>finish('source-validation-cancelled');
    worker.onmessage=({data})=>finish(data.ok?null:data.error,data);worker.onerror=()=>finish('source-worker-failed');worker.postMessage({...admission,base:new URL('.',document.baseURI).href});});
  }
- function clean(message){s.epoch++;s.cancelSource?.();s.pending=false;s.acc=0;
+ function clean(message){if(s.body){const i=solids.indexOf(s.body);if(i>=0)solids.splice(i,1);s.body=null;}s.visual=null;s.renderDistance=null;s.awareness=null;s.epoch++;s.cancelSource?.();s.pending=false;s.acc=0;
   const actor=s.actor;if(actor){actor.rig.root.parent?.remove(actor.rig.root);actor.rig.mixer?.stopAllAction();actor.rig.mixer?.uncacheRoot(actor.rig.root);CAST_RIGS.delete(actor.rig);DELETED_RIGS.delete(actor.rig);
    for(const skeleton of actor.owned.skeletons){if(skeleton.dispose)skeleton.dispose();else skeleton.boneTexture?.dispose();}for(const geometry of actor.owned.geometries)geometry.dispose();for(const material of actor.owned.materials)material.dispose();for(const texture of actor.owned.textures)texture.dispose();s.actor=null;s.cleans++;}
   s.walker=null;s.staticBoxes=null;s.status=message;s.reason=null;
@@ -85,8 +108,8 @@ const GEOGRAPHIC_NPC_PILOT=(()=>{
    s.actor={rig:r,owned,x:SPAWN[0],y:final.y,z:SPAWN[1],vx:0,vz:0,vy:0,yaw:0,grounded:true,phase:0,airBlend:0,squat:0,ax:0,az:0,turnRate:0,leanF:0,leanR:0,state:'idle',hurt:0,flash:0,atk:null,blocking:false,scale:1,char:'civ_m1'};
    dressNpc(r);r.root.traverse(o=>{for(const m of [].concat(o.material||[]))owned.materials.add(m);if(o.skeleton)owned.skeletons.add(o.skeleton);});
    if(!r.glb?.report.ok){clean('held');s.fatal=true;s.reason='civilian-rig-attachment-failed';return;}
-   r.root.name='GeographicSingleNpcPilot';r.root.userData.geographicNpcPilot=true;r.root.visible=true;r.idleClip='idle';s.walker=createGeographicPilotWalker([A,B]);s.actor.yaw=s.walker.state.yaw;animateRig(r,s.actor,0,performance.now()/1000);s.previous={x:s.actor.x,z:s.actor.z,yaw:s.actor.yaw};s.creates++;s.status='active';s.reason=null;s.initMs=performance.now()-started;
-  }catch(error){if(epoch===s.epoch){reason(error.message);s.fatal=true;}}
+   s.strideScale=geographicPilotStrideScale(r);r.root.name='GeographicSingleNpcPilot';r.root.userData.geographicNpcPilot=true;r.root.visible=true;r.idleClip='idle';s.walker=createGeographicPilotWalker([A,B]);s.actor.yaw=s.walker.state.yaw;animateRig(r,s.actor,0,performance.now()/1000);s.previous={x:s.actor.x,z:s.actor.z,yaw:s.actor.yaw,distance:s.walker.state.distance};s.visual={...s.actor};s.awareness=createGeographicPilotAwareness([A,B]);s.body={x0:SPAWN[0]-.66,x1:SPAWN[0]+.66,z0:SPAWN[1]-.66,z1:SPAWN[1]+.66,y0:.06,h:1.91,geographicPilotBody:true};solids.push(s.body);s.creates++;s.status='active';s.reason=null;s.initMs=performance.now()-started;
+  }catch(error){if(epoch===s.epoch){if(s.actor)clean('held');reason(error.message);s.fatal=true;}}
   finally{if(epoch===s.epoch)s.pending=false;}
  }
  function step(dt,now){
@@ -95,17 +118,27 @@ const GEOGRAPHIC_NPC_PILOT=(()=>{
   if(isDeletedCharacter('civ_m1')){if(s.actor)clean('civilian-deleted');return;}
   if(!s.actor){if(performance.now()>=s.retryAt)prepare();return;}
   const actor=s.actor,near=boxes();
-  if(!ready()){s.walker.hold();actor.vx=actor.vz=0;reason('streamed-geometry-unavailable');actor.rig.root.visible=false;animateRig(actor.rig,actor,dt,now);return;}
+  if(!ready()){s.walker.hold();actor.vx=actor.vz=0;reason('streamed-geometry-unavailable');actor.rig.root.visible=false;if(s.body)s.body.h=0;animateRig(actor.rig,actor,dt,now);return;}
   const current=[actor.x,actor.z],present=physical(current,near),overlap=dynamic(current,actor.y);
-  if(!present.ok||overlap){s.walker.hold();actor.vx=actor.vz=0;animateRig(actor.rig,actor,dt,now);reason(present.reason||overlap);if(overlap&&Math.hypot(P.x-actor.x,P.z-actor.z)<shieldRadius(P)+.6){clean('yielded-to-player');s.retryAt=performance.now()+1000;}return;}
-  s.acc=Math.min(.1,s.acc+dt);let ticks=0;
-  while(s.acc>=.05&&ticks++<2){s.previous={x:actor.x,z:actor.z,yaw:s.walker.state.yaw};s.acc-=.05;s.ticks++;s.walker.advance(.05,(from,to)=>{const check=physical(to,near),blocked=check.ok?dynamic(to,check.y):check.reason;if(blocked){reason(blocked);return false;}return true;});}
+  const hardHold=!present.ok||!!overlap;
+  if(hardHold){s.walker.hold();actor.vx=actor.vz=0;reason(present.reason||overlap);s.acc=Math.min(.05,s.acc+dt);}
+  else s.acc=Math.min(.1,s.acc+dt);let ticks=0;
+  while(!hardHold&&s.acc>=.05&&ticks++<2){s.previous={x:actor.x,z:actor.z,yaw:s.walker.state.yaw,distance:s.walker.state.distance};s.acc-=.05;s.ticks++;const yielding=s.awareness.update(.05,s.walker.state,P);s.walker.advance(.05,(from,to)=>{const check=physical(to,near),blocked=check.ok?dynamic(to,check.y):check.reason;if(blocked){reason(blocked);return false;}return true;},yielding);}
   const p=s.walker.point(s.walker.state.distance),speed=s.walker.state.speed,dir=s.walker.state.direction,ux=(B[0]-A[0])/20,uz=(B[1]-A[1])/20;
   Object.assign(actor,{x:p[0],z:p[1],vx:ux*dir*speed,vz:uz*dir*speed,yaw:s.walker.state.yaw});
   if(s.walker.state.phase!=='held'){s.status='active';s.reason=null;}
-  s.logic.push(performance.now()-started);if(s.logic.length>600)s.logic.shift();const animationStart=performance.now();actor.rig.root.visible=true;animateRig(actor.rig,actor,dt,now);s.animation.push(performance.now()-animationStart);if(s.animation.length>600)s.animation.shift();const alpha=s.acc/.05,previous=s.previous||actor;actor.rig.root.position.x=previous.x+(actor.x-previous.x)*alpha;actor.rig.root.position.z=previous.z+(actor.z-previous.z)*alpha;actor.rig.root.rotation.y=previous.yaw+Math.atan2(Math.sin(actor.yaw-previous.yaw),Math.cos(actor.yaw-previous.yaw))*alpha;const cpu=performance.now()-started;s.cpu.push(cpu);if(s.cpu.length>600)s.cpu.shift();
+  if(!hardHold&&s.awareness.state.blocked){s.status='yielding';s.reason='player-approach';}
+  if(s.body){Object.assign(s.body,{x0:actor.x-.66,x1:actor.x+.66,z0:actor.z-.66,z1:actor.z+.66,h:actor.y+1.85});}
+  s.logic.push(performance.now()-started);if(s.logic.length>600)s.logic.shift();const animationStart=performance.now(),alpha=s.acc/.05,previous=s.previous||actor;
+  const renderedDistance=(previous.distance??s.walker.state.distance)+(s.walker.state.distance-(previous.distance??s.walker.state.distance))*alpha;
+  const renderSpeed=s.renderDistance===null||s.renderDistance===undefined?0:Math.min(1.25,Math.abs(renderedDistance-s.renderDistance)/Math.max(.001,dt));s.renderDistance=renderedDistance;
+  const visual=s.visual||actor;Object.assign(visual,{x:previous.x+(actor.x-previous.x)*alpha,z:previous.z+(actor.z-previous.z)*alpha,y:actor.y,yaw:previous.yaw+Math.atan2(Math.sin(actor.yaw-previous.yaw),Math.cos(actor.yaw-previous.yaw))*alpha,vx:ux*dir*(renderSpeed>.015?Math.max(.26,renderSpeed):0),vz:uz*dir*(renderSpeed>.015?Math.max(.26,renderSpeed):0)});
+  // Only this pilot's mixer compensates the existing walk clip's minimum time-scale clamp.
+  const ratio=renderSpeed/(MOCAP.clips.walk.meta.speed*s.strideScale),inputRatio=Math.hypot(visual.vx,visual.vz)/MOCAP.clips.walk.meta.speed;actor.rig.loco=renderSpeed>.015?'walk':'idle';actor.rig.mixer.timeScale=renderSpeed>.015?ratio/clamp(inputRatio,.6,1.55):1;s.cadenceSpeed=renderSpeed;
+  actor.rig.root.visible=true;animateRig(actor.rig,visual,dt,now);s.animation.push(performance.now()-animationStart);if(s.animation.length>600)s.animation.shift();const cpu=performance.now()-started;s.cpu.push(cpu);if(s.cpu.length>600)s.cpu.shift();
+
  }
- function stats(){const cpu=s.cpu.slice().sort((a,b)=>a-b),logic=s.logic.slice().sort((a,b)=>a-b),animation=s.animation.slice().sort((a,b)=>a-b);return {enabled:s.enabled,status:s.status,reason:s.reason,actorCount:s.actor?1:0,castId:s.actor?.char||null,model:s.actor?.rig.glb?.report?.name||s.actor?.rig.char||null,clip:s.actor?.rig.curName||null,position:s.actor?[s.actor.x,s.actor.y,s.actor.z]:null,creates:s.creates,cleans:s.cleans,ticks:s.ticks,sourceVerified:s.sourceVerified,sourceBytes:s.sourceBytes,initMs:s.initMs,validation:s.validation,walker:s.walker?JSON.parse(JSON.stringify(s.walker.state)):null,logicP95:logic[Math.floor(logic.length*.95)]??null,animationP95:animation[Math.floor(animation.length*.95)]??null,cpuSamples:cpu.length,cpuP50:cpu[Math.floor(cpu.length*.5)]??null,cpuP95:cpu[Math.floor(cpu.length*.95)]??null,cpuP99:cpu[Math.floor(cpu.length*.99)]??null,owned:s.actor?{geometries:s.actor.owned.geometries.size,materials:s.actor.owned.materials.size,skeletons:s.actor.owned.skeletons.size,textures:s.actor.owned.textures.size}:null};}
+ function stats(){const cpu=s.cpu.slice().sort((a,b)=>a-b),logic=s.logic.slice().sort((a,b)=>a-b),animation=s.animation.slice().sort((a,b)=>a-b);return {enabled:s.enabled,status:s.status,reason:s.reason,actorCount:s.actor?1:0,castId:s.actor?.char||null,model:s.actor?.rig.glb?.report?.name||s.actor?.rig.char||null,clip:s.actor?.rig.curName||null,position:s.actor?[s.actor.x,s.actor.y,s.actor.z]:null,visualPosition:s.visual?[s.visual.x,s.visual.y,s.visual.z]:null,awareness:s.awareness?{...s.awareness.state}:null,bodyCount:s.body?1:0,mixerTimeScale:s.actor?.rig.mixer.timeScale??null,cadenceSpeed:s.cadenceSpeed??0,strideScale:s.strideScale??null,creates:s.creates,cleans:s.cleans,ticks:s.ticks,sourceVerified:s.sourceVerified,sourceBytes:s.sourceBytes,initMs:s.initMs,validation:s.validation,walker:s.walker?JSON.parse(JSON.stringify(s.walker.state)):null,logicP95:logic[Math.floor(logic.length*.95)]??null,animationP95:animation[Math.floor(animation.length*.95)]??null,cpuSamples:cpu.length,cpuP50:cpu[Math.floor(cpu.length*.5)]??null,cpuP95:cpu[Math.floor(cpu.length*.95)]??null,cpuP99:cpu[Math.floor(cpu.length*.99)]??null,owned:s.actor?{geometries:s.actor.owned.geometries.size,materials:s.actor.owned.materials.size,skeletons:s.actor.owned.skeletons.size,textures:s.actor.owned.textures.size}:null};}
  CC_GAME.npcPilotStats=stats;
  if(enabled){function frame(t){if(s.ended)return;const dt=s.last?Math.min(.05,(t-s.last)/1000):0;s.last=t;if(game.state==='playing')step(dt,t/1000);requestAnimationFrame(frame);}requestAnimationFrame(frame);addEventListener('pagehide',()=>{s.ended=true;clean('document-ended');},{once:true});}
  return {stats,step};

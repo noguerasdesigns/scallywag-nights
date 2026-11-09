@@ -1,0 +1,3 @@
+PASS: exact runtime preservation outside pilot; one approved segment; default/legacy inert; bounded out/back/idle/turn motion; collision denial; no grid/save calls.
+PASS: r128-compatible cleanup; exclusive geometry/material/texture/skeleton disposal once; shared assets and actor registries preserved.
+PASS: player and actor occupancy deny spawning without creating an actor or substituting another location.
