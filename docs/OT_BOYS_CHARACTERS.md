@@ -1,6 +1,6 @@
 # OT Boys uploaded characters and skeletons
 
-Baseline before this work: `7b894ae`. Owner requested four uploaded OT Boys members, editable names, a physically validated Overtown home near Jackson Soul Food, and skeletons compatible with main-character movement.
+Implementation commit: `f250856`. Baseline before this work: `7b894ae`. Owner requested four uploaded OT Boys members, editable names, a physically validated Overtown home near Jackson Soul Food, and skeletons compatible with main-character movement.
 
 ## Implementation
 
@@ -27,8 +27,8 @@ Creator source and its embedded copy have the same OT-girl height baseline chang
 - All four residents were simultaneously visible, with four enabled bodies. Complete actual skinned bounds were checked before exposure. Three leave/return cycles produced exactly 0/4 actors, bodies and roots, with no duplicate residents or reported errors.
 - Standard and 0.955 m buffered physical sweeps each sampled 135 centres at intervals under 0.15 m: zero unsupported samples, body contacts, headroom violations, step discontinuities or wall correction. Chunk surfaces, floor data and collision indexes were ready. This is standing-placement evidence, not a route-access grant.
 - `gameplay.json` and `physical.json` hold the detailed results; `rigged-world.jpg` shows the actual game. Browser storage was replaced with document-local memory for QA; outer persistent storage remained unchanged.
-- Imported Play As, character editor, lighting, cast membership, deletion and placement tests pass. Single-pedestrian, scheduler, two-pedestrian, refinement and Stage 4A tests pass after exact OT normalization.
-- Run the 23 geographic checks using the existing geo Python environment. The map test additionally requires a clean committed asset/creator baseline; it intentionally rejects uncommitted asset changes. Final result is recorded in `validation/ot-boys/geographic-checks.log` after the implementation checkpoint.
+- All 13 focused character/protected-pedestrian checks pass (`character-regressions.log`). Imported Play As, character editor, lighting, cast membership, deletion and placement tests pass. Single-pedestrian, scheduler, two-pedestrian, refinement and Stage 4A tests pass after exact OT normalization.
+- Run the 23 geographic checks using the existing geo Python environment. The map test additionally requires a clean committed asset/creator baseline; it intentionally rejects uncommitted asset changes. Final result: **23/23 geographic checks passed**. Detailed output is recorded in `validation/ot-boys/geographic-checks.log` using the approved asset checkpoint `f250856`. The older `4dc3b90` water validator preservation assertion rejects any new model files; it is not a water geometry failure. The explicit current asset baseline avoids changing that validator. A separate Git comparison to `7b894ae` confirms no existing models, map/water rendering or geographic data changed—only the eight new source/rigged model files were added.
 
 ## Performance and limits
 
