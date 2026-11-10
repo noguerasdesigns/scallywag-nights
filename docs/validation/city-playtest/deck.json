@@ -1,0 +1,1239 @@
+{
+  "sourceSHA256": "38aeeed2c52fe6c401513afda89524ec378812aebea979b71ccbf8a7cbacdbcd",
+  "saveIsolated": true,
+  "outerStorageUnchanged": true,
+  "summary": {
+    "ready": true,
+    "groups": [
+      "Red Notice",
+      "Scallywags",
+      "OT Boys",
+      "Ocho Kings",
+      "The Dogs",
+      "The Dragons",
+      "The Outlanders"
+    ],
+    "deckActors": 30,
+    "poolGates": 16,
+    "deckStages": {
+      "leave": 1,
+      "poolApproach": 1,
+      "dance": 10,
+      "walk": 16,
+      "swim": 2
+    },
+    "patrols": [],
+    "confrontations": 0,
+    "police": {
+      "drone": 6,
+      "cyborg": 12,
+      "mech": 2,
+      "transport": 1
+    },
+    "error": null,
+    "admission": {
+      "hold": "altitude"
+    },
+    "loads": {},
+    "events": [],
+    "game": "paused",
+    "player": [
+      3122.912312810993,
+      110,
+      -527.9898726893667
+    ],
+    "errors": [],
+    "tested": 30,
+    "completeCycles": 24,
+    "elapsedMs": 3470.800000011921,
+    "modelStages": [
+      {
+        "id": "bully",
+        "stages": [
+          "dance",
+          "walk",
+          "poolApproach",
+          "enter",
+          "swim",
+          "leave"
+        ],
+        "distance": 137.727500000023,
+        "count": 12000,
+        "skin": 1,
+        "bones": 25,
+        "last": [
+          3126.0971868559027,
+          -533.4216349132312
+        ]
+      },
+      {
+        "id": "blondie",
+        "stages": [
+          "walk",
+          "dance",
+          "poolApproach"
+        ],
+        "distance": 195.97200000003303,
+        "count": 12000,
+        "skin": 1,
+        "bones": 25,
+        "last": [
+          3127.2879027977237,
+          -555.7092005906948
+        ]
+      },
+      {
+        "id": "coco",
+        "stages": [
+          "walk",
+          "dance",
+          "poolApproach",
+          "enter",
+          "swim",
+          "leave"
+        ],
+        "distance": 260.5570000000562,
+        "count": 12000,
+        "skin": 1,
+        "bones": 25,
+        "last": [
+          3134.5439491214142,
+          -561.9182084405867
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "spy",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 258.9185000000418,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3122.7253060019034,
+        -566.0973833682483
+      ]
+    },
+    {
+      "id": "scallywag",
+      "stages": [
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave",
+        "walk"
+      ],
+      "distance": 287.9070000000516,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3126.0971870616777,
+        -534.563510722711
+      ]
+    },
+    {
+      "id": "bully",
+      "stages": [
+        "dance",
+        "walk",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 137.727500000023,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3126.0971868559027,
+        -533.4216349132312
+      ]
+    },
+    {
+      "id": "proph",
+      "stages": [
+        "dance",
+        "walk",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 218.04850000003375,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3128.7031613951985,
+        -530.4134586843331
+      ]
+    },
+    {
+      "id": "alvin",
+      "stages": [
+        "dance",
+        "walk",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 256.4015000000157,
+      "count": 12000,
+      "skin": 12,
+      "bones": 52,
+      "last": [
+        3123.3107379699177,
+        -534.2412585356793
+      ]
+    },
+    {
+      "id": "kyle",
+      "stages": [
+        "dance",
+        "walk",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 206.03350000002342,
+      "count": 12000,
+      "skin": 13,
+      "bones": 52,
+      "last": [
+        3132.2053967315524,
+        -534.1953244486641
+      ]
+    },
+    {
+      "id": "ofmodel",
+      "stages": [
+        "walk",
+        "dance"
+      ],
+      "distance": 154.0560000000425,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3133.351746152822,
+        -534.2591490580945
+      ]
+    },
+    {
+      "id": "ofmodel2",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 353.72100000006185,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3120.247186856824,
+        -541.6433868916301
+      ]
+    },
+    {
+      "id": "ofmodel3",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach"
+      ],
+      "distance": 0,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3122.8519119617176,
+        -526.8072526219735
+      ]
+    },
+    {
+      "id": "blondie",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach"
+      ],
+      "distance": 195.97200000003303,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3127.2879027977237,
+        -555.7092005906948
+      ]
+    },
+    {
+      "id": "coco",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 260.5570000000562,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3134.5439491214142,
+        -561.9182084405867
+      ]
+    },
+    {
+      "id": "fi",
+      "stages": [
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave",
+        "walk"
+      ],
+      "distance": 110.44350000002171,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3128.4275222691945,
+        -555.7785728341292
+      ]
+    },
+    {
+      "id": "finley",
+      "stages": [
+        "dance",
+        "poolApproach",
+        "walk",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 325.90800000008653,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3124.773470599146,
+        -556.8271972748521
+      ]
+    },
+    {
+      "id": "thaiky",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 92.16200000002402,
+      "count": 12000,
+      "skin": 1,
+      "bones": 25,
+      "last": [
+        3122.8471725073423,
+        -529.2435396811738
+      ]
+    },
+    {
+      "id": "cc_ccmw4e7tmg2px",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 295.6895000000844,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3137.9188811616764,
+        -555.6969650483306
+      ]
+    },
+    {
+      "id": "cc_ccmw4e7tmg2px",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 288.528500000072,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3132.670088186456,
+        -555.7092257098361
+      ]
+    },
+    {
+      "id": "cc_ccmw4e7tmg2px",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 200.08850000007226,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3115.047191755254,
+        -560.1335286499185
+      ]
+    },
+    {
+      "id": "cc_ccmw4e7tmg2px",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 213.46950000003386,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3136.973238826615,
+        -556.3591623675185
+      ]
+    },
+    {
+      "id": "cc_ccmw4ebqce3c3",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 254.27400000003828,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3136.2103513199445,
+        -532.3091492938887
+      ]
+    },
+    {
+      "id": "cc_ccmw4ebqce3c3",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 231.6360000000919,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3128.8971764785874,
+        -533.6110686830269
+      ]
+    },
+    {
+      "id": "cc_ccmw4ebqce3c3",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 345.436500000053,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3122.1970999228597,
+        -548.8929819527433
+      ]
+    },
+    {
+      "id": "cc_ccmw4ebqce3c3",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 145.8325000000569,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3131.0666239684274,
+        -534.2591490580954
+      ]
+    },
+    {
+      "id": "cc_ccmw5e09gx2w",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 283.60800000004605,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3133.8340434004785,
+        -559.6086801582402
+      ]
+    },
+    {
+      "id": "cc_ccmw5e09gx2w",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 128.47000000000088,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3130.234564557576,
+        -555.7091500965089
+      ]
+    },
+    {
+      "id": "cc_ccmw5e09gx2w",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 246.38900000012725,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3120.8935090351697,
+        -558.1295196870232
+      ]
+    },
+    {
+      "id": "cc_ccmw5e09gx2w",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach"
+      ],
+      "distance": 99.45000000008586,
+      "count": 12000,
+      "skin": 6,
+      "bones": 52,
+      "last": [
+        3129.3472853348126,
+        -556.483115947924
+      ]
+    },
+    {
+      "id": "cc_ccmw5k4rc32hw",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "leave"
+      ],
+      "distance": 227.96700000007291,
+      "count": 12000,
+      "skin": 8,
+      "bones": 52,
+      "last": [
+        3129.878585310737,
+        -534.259142811031
+      ]
+    },
+    {
+      "id": "cc_ccmw5k4rc32hw",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 198.23350000007193,
+      "count": 12000,
+      "skin": 8,
+      "bones": 52,
+      "last": [
+        3130.6471868417143,
+        -533.1309794694284
+      ]
+    },
+    {
+      "id": "cc_ccmw5k4rc32hw",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach",
+        "enter",
+        "swim",
+        "leave"
+      ],
+      "distance": 241.07100000007313,
+      "count": 12000,
+      "skin": 8,
+      "bones": 52,
+      "last": [
+        3123.9673107057934,
+        -557.6429011795688
+      ]
+    },
+    {
+      "id": "cc_ccmw5k4rc32hw",
+      "stages": [
+        "walk",
+        "dance",
+        "poolApproach"
+      ],
+      "distance": 149.41200000009357,
+      "count": 12000,
+      "skin": 8,
+      "bones": 52,
+      "last": [
+        3118.9471468122065,
+        -559.1828939690176
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "time": 0,
+      "stages": {
+        "dance": 7,
+        "walk": 23
+      }
+    },
+    {
+      "time": 10,
+      "stages": {
+        "enter": 1,
+        "dance": 16,
+        "walk": 11,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 20,
+      "stages": {
+        "swim": 1,
+        "walk": 12,
+        "dance": 15,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 30,
+      "stages": {
+        "leave": 1,
+        "dance": 20,
+        "walk": 6,
+        "poolApproach": 2,
+        "swim": 1
+      }
+    },
+    {
+      "time": 40,
+      "stages": {
+        "walk": 12,
+        "dance": 14,
+        "swim": 2,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 50,
+      "stages": {
+        "walk": 10,
+        "dance": 17,
+        "swim": 2,
+        "poolApproach": 1
+      }
+    },
+    {
+      "time": 60,
+      "stages": {
+        "walk": 15,
+        "dance": 12,
+        "leave": 1,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 70,
+      "stages": {
+        "dance": 11,
+        "walk": 15,
+        "leave": 1,
+        "poolApproach": 2,
+        "swim": 1
+      }
+    },
+    {
+      "time": 80,
+      "stages": {
+        "walk": 10,
+        "dance": 14,
+        "swim": 3,
+        "poolApproach": 1,
+        "enter": 2
+      }
+    },
+    {
+      "time": 90,
+      "stages": {
+        "dance": 17,
+        "swim": 4,
+        "enter": 1,
+        "walk": 7,
+        "poolApproach": 1
+      }
+    },
+    {
+      "time": 100,
+      "stages": {
+        "walk": 19,
+        "swim": 4,
+        "dance": 5,
+        "leave": 1,
+        "poolApproach": 1
+      }
+    },
+    {
+      "time": 110,
+      "stages": {
+        "dance": 12,
+        "walk": 14,
+        "leave": 2,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 120,
+      "stages": {
+        "walk": 7,
+        "dance": 20,
+        "poolApproach": 2,
+        "swim": 1
+      }
+    },
+    {
+      "time": 130,
+      "stages": {
+        "dance": 12,
+        "walk": 15,
+        "poolApproach": 2,
+        "swim": 1
+      }
+    },
+    {
+      "time": 140,
+      "stages": {
+        "walk": 13,
+        "dance": 14,
+        "poolApproach": 2,
+        "leave": 1
+      }
+    },
+    {
+      "time": 150,
+      "stages": {
+        "walk": 11,
+        "dance": 17,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 160,
+      "stages": {
+        "dance": 11,
+        "walk": 16,
+        "swim": 1,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 170,
+      "stages": {
+        "walk": 14,
+        "enter": 1,
+        "dance": 11,
+        "poolApproach": 2,
+        "swim": 2
+      }
+    },
+    {
+      "time": 180,
+      "stages": {
+        "walk": 13,
+        "swim": 3,
+        "dance": 11,
+        "enter": 2,
+        "poolApproach": 1
+      }
+    },
+    {
+      "time": 190,
+      "stages": {
+        "dance": 11,
+        "swim": 3,
+        "walk": 13,
+        "poolApproach": 2,
+        "leave": 1
+      }
+    },
+    {
+      "time": 200,
+      "stages": {
+        "walk": 16,
+        "dance": 10,
+        "swim": 2,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 210,
+      "stages": {
+        "dance": 11,
+        "walk": 16,
+        "swim": 1,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 220,
+      "stages": {
+        "walk": 14,
+        "poolApproach": 2,
+        "dance": 13,
+        "swim": 1
+      }
+    },
+    {
+      "time": 230,
+      "stages": {
+        "walk": 12,
+        "dance": 14,
+        "swim": 2,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 240,
+      "stages": {
+        "dance": 12,
+        "walk": 13,
+        "swim": 1,
+        "poolApproach": 2,
+        "leave": 1,
+        "enter": 1
+      }
+    },
+    {
+      "time": 250,
+      "stages": {
+        "walk": 11,
+        "dance": 15,
+        "leave": 1,
+        "poolApproach": 2,
+        "swim": 1
+      }
+    },
+    {
+      "time": 260,
+      "stages": {
+        "walk": 11,
+        "poolApproach": 2,
+        "dance": 14,
+        "enter": 1,
+        "swim": 1,
+        "leave": 1
+      }
+    },
+    {
+      "time": 270,
+      "stages": {
+        "dance": 10,
+        "walk": 15,
+        "swim": 3,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 280,
+      "stages": {
+        "dance": 14,
+        "walk": 11,
+        "swim": 2,
+        "leave": 1,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 290,
+      "stages": {
+        "walk": 10,
+        "dance": 14,
+        "swim": 2,
+        "leave": 2,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 300,
+      "stages": {
+        "dance": 11,
+        "walk": 14,
+        "swim": 2,
+        "enter": 1,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 310,
+      "stages": {
+        "dance": 15,
+        "leave": 1,
+        "walk": 10,
+        "swim": 2,
+        "enter": 1,
+        "poolApproach": 1
+      }
+    },
+    {
+      "time": 320,
+      "stages": {
+        "walk": 13,
+        "poolApproach": 2,
+        "dance": 12,
+        "swim": 3
+      }
+    },
+    {
+      "time": 330,
+      "stages": {
+        "walk": 12,
+        "swim": 2,
+        "dance": 13,
+        "enter": 1,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 340,
+      "stages": {
+        "dance": 11,
+        "swim": 2,
+        "walk": 15,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 350,
+      "stages": {
+        "dance": 10,
+        "swim": 2,
+        "enter": 1,
+        "walk": 15,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 360,
+      "stages": {
+        "dance": 13,
+        "walk": 12,
+        "swim": 2,
+        "enter": 1,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 370,
+      "stages": {
+        "walk": 16,
+        "swim": 3,
+        "dance": 9,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 380,
+      "stages": {
+        "walk": 13,
+        "dance": 11,
+        "leave": 1,
+        "swim": 2,
+        "poolApproach": 2,
+        "enter": 1
+      }
+    },
+    {
+      "time": 390,
+      "stages": {
+        "walk": 16,
+        "dance": 9,
+        "poolApproach": 2,
+        "enter": 1,
+        "swim": 2
+      }
+    },
+    {
+      "time": 400,
+      "stages": {
+        "walk": 13,
+        "dance": 11,
+        "poolApproach": 2,
+        "swim": 4
+      }
+    },
+    {
+      "time": 410,
+      "stages": {
+        "dance": 8,
+        "walk": 16,
+        "poolApproach": 2,
+        "swim": 4
+      }
+    },
+    {
+      "time": 420,
+      "stages": {
+        "dance": 10,
+        "walk": 16,
+        "poolApproach": 2,
+        "swim": 2
+      }
+    },
+    {
+      "time": 430,
+      "stages": {
+        "dance": 17,
+        "walk": 9,
+        "enter": 2,
+        "poolApproach": 1,
+        "swim": 1
+      }
+    },
+    {
+      "time": 440,
+      "stages": {
+        "dance": 12,
+        "walk": 12,
+        "swim": 5,
+        "poolApproach": 1
+      }
+    },
+    {
+      "time": 450,
+      "stages": {
+        "dance": 8,
+        "walk": 16,
+        "swim": 4,
+        "enter": 1,
+        "poolApproach": 1
+      }
+    },
+    {
+      "time": 460,
+      "stages": {
+        "dance": 15,
+        "walk": 9,
+        "leave": 2,
+        "enter": 1,
+        "poolApproach": 1,
+        "swim": 2
+      }
+    },
+    {
+      "time": 470,
+      "stages": {
+        "walk": 17,
+        "leave": 1,
+        "swim": 5,
+        "dance": 7
+      }
+    },
+    {
+      "time": 480,
+      "stages": {
+        "walk": 13,
+        "leave": 2,
+        "dance": 11,
+        "swim": 4
+      }
+    },
+    {
+      "time": 490,
+      "stages": {
+        "walk": 12,
+        "leave": 2,
+        "swim": 1,
+        "dance": 12,
+        "poolApproach": 2,
+        "enter": 1
+      }
+    },
+    {
+      "time": 500,
+      "stages": {
+        "poolApproach": 2,
+        "walk": 16,
+        "leave": 1,
+        "dance": 9,
+        "swim": 1,
+        "enter": 1
+      }
+    },
+    {
+      "time": 510,
+      "stages": {
+        "swim": 3,
+        "walk": 11,
+        "leave": 1,
+        "dance": 13,
+        "enter": 1,
+        "poolApproach": 1
+      }
+    },
+    {
+      "time": 520,
+      "stages": {
+        "swim": 4,
+        "dance": 12,
+        "walk": 12,
+        "poolApproach": 1,
+        "enter": 1
+      }
+    },
+    {
+      "time": 530,
+      "stages": {
+        "walk": 16,
+        "dance": 9,
+        "swim": 3,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 540,
+      "stages": {
+        "walk": 17,
+        "dance": 8,
+        "swim": 2,
+        "poolApproach": 2,
+        "leave": 1
+      }
+    },
+    {
+      "time": 550,
+      "stages": {
+        "dance": 9,
+        "walk": 18,
+        "swim": 1,
+        "poolApproach": 2
+      }
+    },
+    {
+      "time": 560,
+      "stages": {
+        "walk": 14,
+        "dance": 12,
+        "poolApproach": 2,
+        "swim": 1,
+        "enter": 1
+      }
+    },
+    {
+      "time": 570,
+      "stages": {
+        "enter": 1,
+        "dance": 8,
+        "walk": 18,
+        "poolApproach": 1,
+        "swim": 2
+      }
+    },
+    {
+      "time": 580,
+      "stages": {
+        "swim": 2,
+        "walk": 18,
+        "poolApproach": 2,
+        "dance": 8
+      }
+    },
+    {
+      "time": 590,
+      "stages": {
+        "swim": 2,
+        "poolApproach": 2,
+        "walk": 15,
+        "dance": 10,
+        "enter": 1
+      }
+    }
+  ]
+}

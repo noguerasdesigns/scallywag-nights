@@ -1,0 +1,30 @@
+[
+  {
+    "id": "bully",
+    "original": "models/chars/bully.glb",
+    "runtime": "models/animated-skydeck/bully.glb",
+    "originalHash": "2cafb0c68f735e20b6bee1fd3f18dbc54faf9f713b828ab33ca35d688977e7c9",
+    "runtimeHash": "d0f50e65765fe4f70513f4c2285588488fc80066ee07807915fa9b6395875483",
+    "triangles": 64998,
+    "bones": 25
+  },
+  {
+    "id": "blondie",
+    "original": "models/source-upload/blondie.glb",
+    "runtime": "models/animated-skydeck/blondie.glb",
+    "originalHash": "8000c76f6d974491c2c37ba082694373054946e9f8e6d4671b75ab4998a656ea",
+    "runtimeHash": "2b8e4adb44d4a9e4beb41ac98d8d49275a35de310673768ba239f92612401a38",
+    "triangles": 729704,
+    "bones": 25
+  },
+  {
+    "id": "coco",
+    "original": "models/source-upload/coco.glb",
+    "runtime": "models/animated-skydeck/coco.glb",
+    "originalHash": "74b34550e1bb28e9dd0101ad91252e1dbe3c564abc2491e455f8159ea0d93248",
+    "runtimeHash": "466210555de4fc1316aed427cdec3bb8824111e8c0ef5b65f9b7bb8f86399eec",
+    "triangles": 736038,
+    "bones": 25
+  }
+]
+PASS: exact scope, source identity, direction, 50/50 branch, route holds, territory registration, three full-detail skins, and witnessed drone/cyborg/Mech dispatch.

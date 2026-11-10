@@ -1,0 +1,660 @@
+{
+  "sourceSHA256": "38aeeed2c52fe6c401513afda89524ec378812aebea979b71ccbf8a7cbacdbcd",
+  "saveIsolated": true,
+  "outerStorageUnchanged": true,
+  "summary": {
+    "incident": {
+      "id": "incident-9",
+      "suspectId": "patrol:dog1",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5013773427577,
+        "y": 1.31,
+        "z": -2279.053007261636
+      },
+      "time": 55.43019999999999,
+      "severity": 44
+    },
+    "dispatch": [
+      {
+        "id": "police:drone:0",
+        "kind": "drone",
+        "state": "enroute",
+        "origin": "portmiami-police",
+        "travelled": 827.5340666248585
+      },
+      {
+        "id": "police:drone:3",
+        "kind": "drone",
+        "state": "enroute",
+        "origin": "portmiami-police",
+        "travelled": 816.6172000000018
+      },
+      {
+        "id": "police:cyborg:4",
+        "kind": "cyborg",
+        "state": "enroute",
+        "origin": "portmiami-police",
+        "travelled": 44.801400000000015
+      },
+      {
+        "id": "police:cyborg:5",
+        "kind": "cyborg",
+        "state": "enroute",
+        "origin": "portmiami-police",
+        "travelled": 42.56196000000368
+      },
+      {
+        "id": "police:cyborg:6",
+        "kind": "cyborg",
+        "state": "enroute",
+        "origin": "portmiami-police",
+        "travelled": 40.321679999999496
+      },
+      {
+        "id": "police:cyborg:7",
+        "kind": "cyborg",
+        "state": "enroute",
+        "origin": "portmiami-police",
+        "travelled": 38.08223999999991
+      },
+      {
+        "id": "police:mech:1",
+        "kind": "mech",
+        "state": "enroute",
+        "origin": "portmiami-police",
+        "travelled": 57.602399999996294
+      }
+    ],
+    "metrics": {
+      "reports": 20,
+      "rejected": 348,
+      "dispatches": 21,
+      "rays": 2,
+      "cpuMs": 9.240732552456391
+    },
+    "staging": null
+  },
+  "initial": [
+    {
+      "id": "police:drone:0",
+      "kind": "drone",
+      "state": "enroute",
+      "travelled": 827.5340666248585,
+      "initialPatrol": "ot-boys"
+    },
+    {
+      "id": "police:drone:1",
+      "kind": "drone",
+      "state": "engaged",
+      "travelled": 789.056948517159,
+      "initialPatrol": "the-dragons"
+    },
+    {
+      "id": "police:drone:2",
+      "kind": "drone",
+      "state": "enroute",
+      "travelled": 654.2424000000035,
+      "initialPatrol": "the-dogs"
+    },
+    {
+      "id": "police:drone:3",
+      "kind": "drone",
+      "state": "enroute",
+      "travelled": 816.6172000000018,
+      "initialPatrol": "ocho-kings"
+    },
+    {
+      "id": "police:drone:4",
+      "kind": "drone",
+      "state": "enroute",
+      "travelled": 799.817199999976,
+      "initialPatrol": "scallywags"
+    },
+    {
+      "id": "police:drone:5",
+      "kind": "drone",
+      "state": "enroute",
+      "travelled": 825.9398000000176,
+      "initialPatrol": "police"
+    },
+    {
+      "id": "police:cyborg:0",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 53.760839999998666,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:1",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 51.521399999993825,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:2",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 49.281959999996474,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:3",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 47.041679999999516,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:4",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 44.801400000000015,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:5",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 42.56196000000368,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:6",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 40.321679999999496,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:7",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 38.08223999999991,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:8",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 35.84195999999446,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:9",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 33.60252000000111,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:10",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 31.362240000002167,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:cyborg:11",
+      "kind": "cyborg",
+      "state": "enroute",
+      "travelled": 29.12196000000091,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:mech:0",
+      "kind": "mech",
+      "state": "enroute",
+      "travelled": 60.802800000001206,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:mech:1",
+      "kind": "mech",
+      "state": "enroute",
+      "travelled": 57.602399999996294,
+      "initialPatrol": null
+    },
+    {
+      "id": "police:transport:0",
+      "kind": "transport",
+      "state": "enroute",
+      "travelled": 4.265599999999633,
+      "initialPatrol": null
+    }
+  ],
+  "incidents": [
+    {
+      "id": "incident-1",
+      "suspectId": "patrol:dog1",
+      "kind": "assault",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5013773427577,
+        "y": 1.31,
+        "z": -2279.053007261636
+      },
+      "time": 52.49710000000001,
+      "severity": 5
+    },
+    {
+      "id": "incident-2",
+      "suspectId": "patrol:dog2",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2897.996072780177,
+        "y": 1.29,
+        "z": -2280.0830104117053
+      },
+      "time": 53.030400000000014,
+      "severity": 44
+    },
+    {
+      "id": "incident-3",
+      "suspectId": "patrol:dog1",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5013773427577,
+        "y": 1.31,
+        "z": -2279.053007261636
+      },
+      "time": 53.297000000000004,
+      "severity": 44
+    },
+    {
+      "id": "incident-4",
+      "suspectId": "patrol:dog2",
+      "kind": "assault",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2897.996072780177,
+        "y": 1.29,
+        "z": -2280.0830104117053
+      },
+      "time": 53.297000000000004,
+      "severity": 5
+    },
+    {
+      "id": "incident-5",
+      "suspectId": "patrol:dragon3",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5070075693325,
+        "y": 1.31,
+        "z": -2280.701247174191
+      },
+      "time": 53.83030000000001,
+      "severity": 44
+    },
+    {
+      "id": "incident-6",
+      "suspectId": "patrol:dragon3",
+      "kind": "assault",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5070075693325,
+        "y": 1.31,
+        "z": -2280.701247174191
+      },
+      "time": 54.096999999999994,
+      "severity": 5
+    },
+    {
+      "id": "incident-7",
+      "suspectId": "patrol:dog1",
+      "kind": "assault",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5013773427577,
+        "y": 1.31,
+        "z": -2279.053007261636
+      },
+      "time": 55.1636,
+      "severity": 5
+    },
+    {
+      "id": "incident-8",
+      "suspectId": "patrol:dog2",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2897.996072780177,
+        "y": 1.29,
+        "z": -2280.0830104117053
+      },
+      "time": 55.1636,
+      "severity": 44
+    },
+    {
+      "id": "incident-9",
+      "suspectId": "patrol:dog1",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5013773427577,
+        "y": 1.31,
+        "z": -2279.053007261636
+      },
+      "time": 55.43019999999999,
+      "severity": 44
+    },
+    {
+      "id": "incident-10",
+      "suspectId": "patrol:dragon3",
+      "kind": "assault",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5070075693325,
+        "y": 1.31,
+        "z": -2280.701247174191
+      },
+      "time": 55.94599999999999,
+      "severity": 5
+    },
+    {
+      "id": "incident-11",
+      "suspectId": "patrol:dog2",
+      "kind": "assault",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2897.996072780177,
+        "y": 1.29,
+        "z": -2280.0830104117053
+      },
+      "time": 55.94599999999999,
+      "severity": 5
+    },
+    {
+      "id": "incident-12",
+      "suspectId": "patrol:dragon3",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5070075693325,
+        "y": 1.31,
+        "z": -2280.701247174191
+      },
+      "time": 55.94599999999999,
+      "severity": 44
+    },
+    {
+      "id": "incident-13",
+      "suspectId": "patrol:dog1",
+      "kind": "assault",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5013773427577,
+        "y": 1.31,
+        "z": -2279.053007261636
+      },
+      "time": 56.73009999999999,
+      "severity": 5
+    },
+    {
+      "id": "incident-14",
+      "suspectId": "patrol:dragon1",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.566,
+        "y": 1.31,
+        "z": -2297.7244
+      },
+      "time": 60.880899999999976,
+      "severity": 44
+    },
+    {
+      "id": "incident-15",
+      "suspectId": "patrol:dog1",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.501688835553,
+        "y": 1.31,
+        "z": -2279.1430067225915
+      },
+      "time": 60.880899999999976,
+      "severity": 44
+    },
+    {
+      "id": "incident-16",
+      "suspectId": "patrol:dragon1",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5529173025934,
+        "y": 1.31,
+        "z": -2293.9444226398746
+      },
+      "time": 62.97989999999997,
+      "severity": 44
+    },
+    {
+      "id": "incident-17",
+      "suspectId": "patrol:dog1",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.5147715329595,
+        "y": 1.31,
+        "z": -2282.922984082717
+      },
+      "time": 62.97989999999997,
+      "severity": 44
+    },
+    {
+      "id": "incident-18",
+      "suspectId": "patrol:dragon1",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.539834605187,
+        "y": 1.31,
+        "z": -2290.164445279749
+      },
+      "time": 65.0476,
+      "severity": 44
+    },
+    {
+      "id": "incident-19",
+      "suspectId": "patrol:dog1",
+      "kind": "gangConfrontation",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.527854230366,
+        "y": 1.31,
+        "z": -2286.7029614428425
+      },
+      "time": 65.0476,
+      "severity": 44
+    },
+    {
+      "id": "incident-20",
+      "suspectId": "patrol:dragon1",
+      "kind": "assault",
+      "source": "observer:police:drone:1",
+      "position": {
+        "x": 2899.536719677233,
+        "y": 1.31,
+        "z": -2289.2644506701954
+      },
+      "time": 65.8633,
+      "severity": 5
+    }
+  ],
+  "units": [
+    {
+      "id": "police:drone:0",
+      "kind": "drone",
+      "travelled": 939.5144666248576,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:drone:1",
+      "kind": "drone",
+      "travelled": 799.8899485171753,
+      "state": "engaged",
+      "blocked": null,
+      "arrivedAt": 58.03029999999999
+    },
+    {
+      "id": "police:drone:2",
+      "kind": "drone",
+      "travelled": 766.2228000000022,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:drone:3",
+      "kind": "drone",
+      "travelled": 928.5976000000018,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:drone:4",
+      "kind": "drone",
+      "travelled": 891.2833999999752,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:drone:5",
+      "kind": "drone",
+      "travelled": 937.9202000000149,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:0",
+      "kind": "cyborg",
+      "travelled": 120.95243999999998,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:1",
+      "kind": "cyborg",
+      "travelled": 118.71299999999565,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:2",
+      "kind": "cyborg",
+      "travelled": 114.23411999999743,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:3",
+      "kind": "cyborg",
+      "travelled": 111.99383999999584,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:4",
+      "kind": "cyborg",
+      "travelled": 109.75355999999967,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:5",
+      "kind": "cyborg",
+      "travelled": 107.51412000000659,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:6",
+      "kind": "cyborg",
+      "travelled": 105.2738400000008,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:7",
+      "kind": "cyborg",
+      "travelled": 103.03439999999723,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:8",
+      "kind": "cyborg",
+      "travelled": 100.7941199999947,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:9",
+      "kind": "cyborg",
+      "travelled": 98.55468000000069,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:10",
+      "kind": "cyborg",
+      "travelled": 96.31440000000347,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:cyborg:11",
+      "kind": "cyborg",
+      "travelled": 94.07412000000156,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:mech:0",
+      "kind": "mech",
+      "travelled": 156.79080000000204,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:mech:1",
+      "kind": "mech",
+      "travelled": 153.59039999999476,
+      "state": "enroute",
+      "blocked": null,
+      "arrivedAt": null
+    },
+    {
+      "id": "police:transport:0",
+      "kind": "transport",
+      "travelled": 4.265599999999633,
+      "state": "enroute",
+      "blocked": "Aerial obstacle hold",
+      "arrivedAt": null
+    }
+  ]
+}

@@ -1,0 +1,1460 @@
+{
+  "sourceSHA256": "38aeeed2c52fe6c401513afda89524ec378812aebea979b71ccbf8a7cbacdbcd",
+  "saveIsolated": true,
+  "outerStorageUnchanged": true,
+  "source": {
+    "id": 29807,
+    "other": 29806,
+    "a": "the-dogs",
+    "b": "the-dragons",
+    "edge": {
+      "to": 29806,
+      "key": "49236327:4",
+      "length": 37.252
+    },
+    "nodes": [
+      [
+        "7706462943",
+        2891.7015,
+        -2256.9317
+      ],
+      [
+        "6707451472",
+        2890.9913,
+        -2294.1774
+      ]
+    ]
+  },
+  "before": {
+    "ready": true,
+    "groups": [
+      "Red Notice",
+      "Scallywags",
+      "OT Boys",
+      "Ocho Kings",
+      "The Dogs",
+      "The Dragons",
+      "The Outlanders"
+    ],
+    "deckActors": 30,
+    "poolGates": 16,
+    "deckStages": {
+      "leave": 1,
+      "poolApproach": 1,
+      "dance": 10,
+      "walk": 16,
+      "swim": 2
+    },
+    "patrols": [
+      {
+        "id": "dog1",
+        "faction": "the-dogs",
+        "classId": "necro",
+        "zone": "the-dogs",
+        "position": [
+          2900.126,
+          0.06,
+          -2259.4041
+        ],
+        "visible": false,
+        "clip": "idle",
+        "body": true
+      },
+      {
+        "id": "dragon1",
+        "faction": "the-dragons",
+        "classId": "brawler",
+        "zone": "the-dragons",
+        "position": [
+          2899.566,
+          0.06,
+          -2297.7244
+        ],
+        "visible": true,
+        "clip": "idle",
+        "body": true
+      }
+    ],
+    "confrontations": 0,
+    "police": {
+      "drone": 6,
+      "cyborg": 12,
+      "mech": 2,
+      "transport": 1
+    },
+    "error": null,
+    "admission": {
+      "nearNodes": 113,
+      "roster": 19,
+      "checks": 4
+    },
+    "loads": {},
+    "events": [
+      {
+        "type": "spawn",
+        "id": "dog1",
+        "faction": "the-dogs",
+        "zone": "the-dogs",
+        "node": "9753176116",
+        "classId": "necro"
+      },
+      {
+        "type": "spawn",
+        "id": "dragon1",
+        "faction": "the-dragons",
+        "zone": "the-dragons",
+        "node": "9753176120",
+        "classId": "brawler"
+      }
+    ],
+    "game": "playing",
+    "player": [
+      2891.3464000000004,
+      6.100888652696966,
+      -2275.55455
+    ],
+    "errors": []
+  },
+  "movement": [
+    {
+      "ready": true,
+      "groups": [
+        "Red Notice",
+        "Scallywags",
+        "OT Boys",
+        "Ocho Kings",
+        "The Dogs",
+        "The Dragons",
+        "The Outlanders"
+      ],
+      "deckActors": 30,
+      "poolGates": 16,
+      "deckStages": {
+        "leave": 1,
+        "poolApproach": 1,
+        "dance": 10,
+        "walk": 16,
+        "swim": 2
+      },
+      "patrols": [
+        {
+          "id": "dog1",
+          "faction": "the-dogs",
+          "classId": "necro",
+          "zone": "the-dogs",
+          "position": [
+            2900.126,
+            0.06,
+            -2259.4041
+          ],
+          "visible": false,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "classId": "brawler",
+          "zone": "the-dragons",
+          "position": [
+            2899.566,
+            0.06,
+            -2297.7244
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        }
+      ],
+      "confrontations": 0,
+      "police": {
+        "drone": 6,
+        "cyborg": 12,
+        "mech": 2,
+        "transport": 1
+      },
+      "error": null,
+      "admission": {
+        "nearNodes": 113,
+        "roster": 19,
+        "checks": 4
+      },
+      "loads": {},
+      "events": [
+        {
+          "type": "spawn",
+          "id": "dog1",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "9753176116",
+          "classId": "necro"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "9753176120",
+          "classId": "brawler"
+        }
+      ],
+      "game": "playing",
+      "player": [
+        2891.3464000000004,
+        6.098933679233352,
+        -2275.55455
+      ],
+      "errors": []
+    },
+    {
+      "ready": true,
+      "groups": [
+        "Red Notice",
+        "Scallywags",
+        "OT Boys",
+        "Ocho Kings",
+        "The Dogs",
+        "The Dragons",
+        "The Outlanders"
+      ],
+      "deckActors": 30,
+      "poolGates": 16,
+      "deckStages": {
+        "leave": 1,
+        "poolApproach": 1,
+        "dance": 10,
+        "walk": 16,
+        "swim": 2
+      },
+      "patrols": [
+        {
+          "id": "dog1",
+          "faction": "the-dogs",
+          "classId": "necro",
+          "zone": "the-dogs",
+          "position": [
+            2900.126,
+            0.06,
+            -2259.4041
+          ],
+          "visible": false,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "classId": "brawler",
+          "zone": "the-dragons",
+          "position": [
+            2899.566,
+            0.06,
+            -2297.7244
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dog2",
+          "faction": "the-dogs",
+          "classId": "caster",
+          "zone": "the-dogs",
+          "position": [
+            2891.7015,
+            0.04,
+            -2256.9317
+          ],
+          "visible": false,
+          "clip": "idle",
+          "body": true
+        }
+      ],
+      "confrontations": 0,
+      "police": {
+        "drone": 6,
+        "cyborg": 12,
+        "mech": 2,
+        "transport": 1
+      },
+      "error": null,
+      "admission": {
+        "nearNodes": 113,
+        "roster": 17,
+        "checks": 5
+      },
+      "loads": {},
+      "events": [
+        {
+          "type": "spawn",
+          "id": "dog1",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "9753176116",
+          "classId": "necro"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "9753176120",
+          "classId": "brawler"
+        },
+        {
+          "type": "spawn",
+          "id": "dog2",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "7706462943",
+          "classId": "caster"
+        }
+      ],
+      "game": "playing",
+      "player": [
+        2891.3464000000004,
+        5.8675041379964,
+        -2275.55455
+      ],
+      "errors": []
+    },
+    {
+      "ready": true,
+      "groups": [
+        "Red Notice",
+        "Scallywags",
+        "OT Boys",
+        "Ocho Kings",
+        "The Dogs",
+        "The Dragons",
+        "The Outlanders"
+      ],
+      "deckActors": 30,
+      "poolGates": 16,
+      "deckStages": {
+        "leave": 1,
+        "poolApproach": 1,
+        "dance": 10,
+        "walk": 16,
+        "swim": 2
+      },
+      "patrols": [
+        {
+          "id": "dog1",
+          "faction": "the-dogs",
+          "classId": "necro",
+          "zone": "the-dogs",
+          "position": [
+            2900.114870509831,
+            0.06,
+            -2259.748920437979
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "classId": "brawler",
+          "zone": "the-dragons",
+          "position": [
+            2899.566,
+            0.06,
+            -2297.7244
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dog2",
+          "faction": "the-dogs",
+          "classId": "caster",
+          "zone": "the-dogs",
+          "position": [
+            2891.7015,
+            0.04,
+            -2256.9317
+          ],
+          "visible": false,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "classId": "shooter",
+          "zone": "the-dragons",
+          "position": [
+            2890.8898,
+            0.04,
+            -2299.5393
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        }
+      ],
+      "confrontations": 0,
+      "police": {
+        "drone": 6,
+        "cyborg": 12,
+        "mech": 2,
+        "transport": 1
+      },
+      "error": null,
+      "admission": {
+        "nearNodes": 113,
+        "roster": 16,
+        "checks": 74
+      },
+      "loads": {},
+      "events": [
+        {
+          "type": "spawn",
+          "id": "dog1",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "9753176116",
+          "classId": "necro"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "9753176120",
+          "classId": "brawler"
+        },
+        {
+          "type": "spawn",
+          "id": "dog2",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "7706462943",
+          "classId": "caster"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "99197312",
+          "classId": "shooter"
+        }
+      ],
+      "game": "playing",
+      "player": [
+        2891.3464000000004,
+        5.733260696657842,
+        -2275.55455
+      ],
+      "errors": []
+    },
+    {
+      "ready": true,
+      "groups": [
+        "Red Notice",
+        "Scallywags",
+        "OT Boys",
+        "Ocho Kings",
+        "The Dogs",
+        "The Dragons",
+        "The Outlanders"
+      ],
+      "deckActors": 30,
+      "poolGates": 16,
+      "deckStages": {
+        "leave": 1,
+        "poolApproach": 1,
+        "dance": 10,
+        "walk": 16,
+        "swim": 2
+      },
+      "patrols": [
+        {
+          "id": "dog1",
+          "faction": "the-dogs",
+          "classId": "necro",
+          "zone": "the-dogs",
+          "position": [
+            2900.0792561412886,
+            0.06,
+            -2260.852345839511
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "classId": "brawler",
+          "zone": "the-dragons",
+          "position": [
+            2899.566,
+            0.06,
+            -2297.7244
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dog2",
+          "faction": "the-dogs",
+          "classId": "caster",
+          "zone": "the-dogs",
+          "position": [
+            2891.688345489857,
+            0.04,
+            -2257.6215745964782
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "classId": "shooter",
+          "zone": "the-dragons",
+          "position": [
+            2890.8898,
+            0.04,
+            -2299.5393
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "classId": "shape-shifter",
+          "zone": "the-dragons",
+          "position": [
+            2899.5851,
+            0.06,
+            -2301.7791
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dog3",
+          "faction": "the-dogs",
+          "classId": "healer",
+          "zone": "the-dogs",
+          "position": [
+            2883.4798,
+            0.06,
+            -2244.5109
+          ],
+          "visible": false,
+          "clip": "idle",
+          "body": true
+        }
+      ],
+      "confrontations": 0,
+      "police": {
+        "drone": 6,
+        "cyborg": 12,
+        "mech": 2,
+        "transport": 1
+      },
+      "error": null,
+      "admission": {
+        "nearNodes": 113,
+        "roster": 14,
+        "checks": 3
+      },
+      "loads": {},
+      "events": [
+        {
+          "type": "spawn",
+          "id": "dog2",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "7706462943",
+          "classId": "caster"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "99197312",
+          "classId": "shooter"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "9753176114",
+          "classId": "shape-shifter"
+        },
+        {
+          "type": "spawn",
+          "id": "dog3",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "11682749242",
+          "classId": "healer"
+        }
+      ],
+      "game": "playing",
+      "player": [
+        2891.3464000000004,
+        5.937125198252567,
+        -2275.55455
+      ],
+      "errors": []
+    },
+    {
+      "ready": true,
+      "groups": [
+        "Red Notice",
+        "Scallywags",
+        "OT Boys",
+        "Ocho Kings",
+        "The Dogs",
+        "The Dragons",
+        "The Outlanders"
+      ],
+      "deckActors": 30,
+      "poolGates": 16,
+      "deckStages": {
+        "leave": 1,
+        "poolApproach": 1,
+        "dance": 10,
+        "walk": 16,
+        "swim": 2
+      },
+      "patrols": [
+        {
+          "id": "dog1",
+          "faction": "the-dogs",
+          "classId": "necro",
+          "zone": "the-dogs",
+          "position": [
+            2900.0458676707804,
+            0.06,
+            -2261.8868071534475
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "classId": "brawler",
+          "zone": "the-dragons",
+          "position": [
+            2899.566,
+            0.06,
+            -2297.7244
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dog2",
+          "faction": "the-dogs",
+          "classId": "caster",
+          "zone": "the-dogs",
+          "position": [
+            2891.6686137246425,
+            0.04,
+            -2258.6563864911955
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "classId": "shooter",
+          "zone": "the-dragons",
+          "position": [
+            2890.9008461169674,
+            0.04,
+            -2299.746005063557
+          ],
+          "visible": true,
+          "clip": "walk",
+          "intent": "home",
+          "body": true
+        },
+        {
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "classId": "shape-shifter",
+          "zone": "the-dragons",
+          "position": [
+            2899.5851,
+            0.06,
+            -2301.7791
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dog3",
+          "faction": "the-dogs",
+          "classId": "healer",
+          "zone": "the-dogs",
+          "position": [
+            2883.4798,
+            0.06,
+            -2244.5109
+          ],
+          "visible": false,
+          "clip": "idle",
+          "body": true
+        }
+      ],
+      "confrontations": 0,
+      "police": {
+        "drone": 6,
+        "cyborg": 12,
+        "mech": 2,
+        "transport": 1
+      },
+      "error": null,
+      "admission": {
+        "nearNodes": 113,
+        "roster": 12,
+        "checks": 0
+      },
+      "loads": {},
+      "events": [
+        {
+          "type": "spawn",
+          "id": "dog2",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "7706462943",
+          "classId": "caster"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "99197312",
+          "classId": "shooter"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "9753176114",
+          "classId": "shape-shifter"
+        },
+        {
+          "type": "spawn",
+          "id": "dog3",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "11682749242",
+          "classId": "healer"
+        }
+      ],
+      "game": "playing",
+      "player": [
+        2891.3464000000004,
+        6.114893691482245,
+        -2275.55455
+      ],
+      "errors": []
+    },
+    {
+      "ready": true,
+      "groups": [
+        "Red Notice",
+        "Scallywags",
+        "OT Boys",
+        "Ocho Kings",
+        "The Dogs",
+        "The Dragons",
+        "The Outlanders"
+      ],
+      "deckActors": 30,
+      "poolGates": 16,
+      "deckStages": {
+        "leave": 1,
+        "poolApproach": 1,
+        "dance": 10,
+        "walk": 16,
+        "swim": 2
+      },
+      "patrols": [
+        {
+          "id": "dog1",
+          "faction": "the-dogs",
+          "classId": "necro",
+          "zone": "the-dogs",
+          "position": [
+            2900.012479200272,
+            0.06,
+            -2262.921268467384
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "classId": "brawler",
+          "zone": "the-dragons",
+          "position": [
+            2899.563830692704,
+            0.06,
+            -2297.1034037889767
+          ],
+          "visible": true,
+          "clip": "walk",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dog2",
+          "faction": "the-dogs",
+          "classId": "caster",
+          "zone": "the-dogs",
+          "position": [
+            2891.648881959428,
+            0.04,
+            -2259.6911983859127
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "classId": "shooter",
+          "zone": "the-dragons",
+          "position": [
+            2890.9560767018047,
+            0.04,
+            -2300.7795303813414
+          ],
+          "visible": true,
+          "clip": "walk",
+          "intent": "home",
+          "body": true
+        },
+        {
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "classId": "shape-shifter",
+          "zone": "the-dragons",
+          "position": [
+            2899.5851,
+            0.06,
+            -2301.7791
+          ],
+          "visible": true,
+          "clip": "idle",
+          "body": true
+        },
+        {
+          "id": "dog3",
+          "faction": "the-dogs",
+          "classId": "healer",
+          "zone": "the-dogs",
+          "position": [
+            2883.4798,
+            0.06,
+            -2244.5109
+          ],
+          "visible": false,
+          "clip": "idle",
+          "body": true
+        }
+      ],
+      "confrontations": 0,
+      "police": {
+        "drone": 6,
+        "cyborg": 12,
+        "mech": 2,
+        "transport": 1
+      },
+      "error": null,
+      "admission": {
+        "nearNodes": 113,
+        "roster": 12,
+        "checks": 0
+      },
+      "loads": {},
+      "events": [
+        {
+          "type": "spawn",
+          "id": "dog2",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "7706462943",
+          "classId": "caster"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "99197312",
+          "classId": "shooter"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "9753176114",
+          "classId": "shape-shifter"
+        },
+        {
+          "type": "spawn",
+          "id": "dog3",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "11682749242",
+          "classId": "healer"
+        }
+      ],
+      "game": "playing",
+      "player": [
+        2891.3464000000004,
+        6.0122027083325875,
+        -2275.55455
+      ],
+      "errors": []
+    },
+    {
+      "ready": true,
+      "groups": [
+        "Red Notice",
+        "Scallywags",
+        "OT Boys",
+        "Ocho Kings",
+        "The Dogs",
+        "The Dragons",
+        "The Outlanders"
+      ],
+      "deckActors": 30,
+      "poolGates": 16,
+      "deckStages": {
+        "leave": 1,
+        "poolApproach": 1,
+        "dance": 10,
+        "walk": 16,
+        "swim": 2
+      },
+      "patrols": [
+        {
+          "id": "dog1",
+          "faction": "the-dogs",
+          "classId": "necro",
+          "zone": "the-dogs",
+          "position": [
+            2899.979090729764,
+            0.06,
+            -2263.9557297813203
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "classId": "brawler",
+          "zone": "the-dragons",
+          "position": [
+            2899.560215180544,
+            0.06,
+            -2296.068410103938
+          ],
+          "visible": true,
+          "clip": "walk",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dog2",
+          "faction": "the-dogs",
+          "classId": "caster",
+          "zone": "the-dogs",
+          "position": [
+            2891.6291501942133,
+            0.04,
+            -2260.72601028063
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "classId": "shooter",
+          "zone": "the-dragons",
+          "position": [
+            2891.011307286642,
+            0.04,
+            -2301.813055699126
+          ],
+          "visible": true,
+          "clip": "walk",
+          "intent": "home",
+          "body": true
+        },
+        {
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "classId": "shape-shifter",
+          "zone": "the-dragons",
+          "position": [
+            2899.5834748669704,
+            0.06,
+            -2301.4341038276407
+          ],
+          "visible": true,
+          "clip": "walk",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dog3",
+          "faction": "the-dogs",
+          "classId": "healer",
+          "zone": "the-dogs",
+          "position": [
+            2883.4798,
+            0.06,
+            -2244.5109
+          ],
+          "visible": false,
+          "clip": "idle",
+          "body": true
+        }
+      ],
+      "confrontations": 0,
+      "police": {
+        "drone": 6,
+        "cyborg": 12,
+        "mech": 2,
+        "transport": 1
+      },
+      "error": null,
+      "admission": {
+        "nearNodes": 113,
+        "roster": 12,
+        "checks": 0
+      },
+      "loads": {},
+      "events": [
+        {
+          "type": "spawn",
+          "id": "dog2",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "7706462943",
+          "classId": "caster"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "99197312",
+          "classId": "shooter"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "9753176114",
+          "classId": "shape-shifter"
+        },
+        {
+          "type": "spawn",
+          "id": "dog3",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "11682749242",
+          "classId": "healer"
+        }
+      ],
+      "game": "playing",
+      "player": [
+        2891.3464000000004,
+        5.7681283933933525,
+        -2275.55455
+      ],
+      "errors": []
+    },
+    {
+      "ready": true,
+      "groups": [
+        "Red Notice",
+        "Scallywags",
+        "OT Boys",
+        "Ocho Kings",
+        "The Dogs",
+        "The Dragons",
+        "The Outlanders"
+      ],
+      "deckActors": 30,
+      "poolGates": 16,
+      "deckStages": {
+        "leave": 1,
+        "poolApproach": 1,
+        "dance": 10,
+        "walk": 16,
+        "swim": 2
+      },
+      "patrols": [
+        {
+          "id": "dog1",
+          "faction": "the-dogs",
+          "classId": "necro",
+          "zone": "the-dogs",
+          "position": [
+            2899.9457022592555,
+            0.06,
+            -2264.9901910952567
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon1",
+          "faction": "the-dragons",
+          "classId": "brawler",
+          "zone": "the-dragons",
+          "position": [
+            2899.556599668386,
+            0.06,
+            -2295.033416418899
+          ],
+          "visible": true,
+          "clip": "walk",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dog2",
+          "faction": "the-dogs",
+          "classId": "caster",
+          "zone": "the-dogs",
+          "position": [
+            2891.6094184289987,
+            0.04,
+            -2261.760822175347
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "classId": "shooter",
+          "zone": "the-dragons",
+          "position": [
+            2891.0665378714793,
+            0.04,
+            -2302.8465810169105
+          ],
+          "visible": true,
+          "clip": "walk",
+          "intent": "home",
+          "body": true
+        },
+        {
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "classId": "shape-shifter",
+          "zone": "the-dragons",
+          "position": [
+            2899.578599467882,
+            0.06,
+            -2300.399115310562
+          ],
+          "visible": true,
+          "clip": "walk",
+          "intent": "cross",
+          "body": true
+        },
+        {
+          "id": "dog3",
+          "faction": "the-dogs",
+          "classId": "healer",
+          "zone": "the-dogs",
+          "position": [
+            2883.4613081944267,
+            0.06,
+            -2243.8901753806026
+          ],
+          "visible": false,
+          "clip": "idle",
+          "intent": "home",
+          "body": true
+        }
+      ],
+      "confrontations": 0,
+      "police": {
+        "drone": 6,
+        "cyborg": 12,
+        "mech": 2,
+        "transport": 1
+      },
+      "error": null,
+      "admission": {
+        "nearNodes": 113,
+        "roster": 12,
+        "checks": 0
+      },
+      "loads": {},
+      "events": [
+        {
+          "type": "spawn",
+          "id": "dog2",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "7706462943",
+          "classId": "caster"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon2",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "99197312",
+          "classId": "shooter"
+        },
+        {
+          "type": "spawn",
+          "id": "dragon3",
+          "faction": "the-dragons",
+          "zone": "the-dragons",
+          "node": "9753176114",
+          "classId": "shape-shifter"
+        },
+        {
+          "type": "spawn",
+          "id": "dog3",
+          "faction": "the-dogs",
+          "zone": "the-dogs",
+          "node": "11682749242",
+          "classId": "healer"
+        }
+      ],
+      "game": "playing",
+      "player": [
+        2891.3464000000004,
+        5.716831786086988,
+        -2275.55455
+      ],
+      "errors": []
+    }
+  ],
+  "summary": {
+    "ready": true,
+    "groups": [
+      "Red Notice",
+      "Scallywags",
+      "OT Boys",
+      "Ocho Kings",
+      "The Dogs",
+      "The Dragons",
+      "The Outlanders"
+    ],
+    "deckActors": 30,
+    "poolGates": 16,
+    "deckStages": {
+      "leave": 1,
+      "poolApproach": 1,
+      "dance": 10,
+      "walk": 16,
+      "swim": 2
+    },
+    "patrols": [
+      {
+        "id": "dog1",
+        "faction": "the-dogs",
+        "classId": "necro",
+        "zone": "the-dogs",
+        "position": [
+          2899.9123137887473,
+          0.06,
+          -2266.024652409193
+        ],
+        "visible": false,
+        "clip": "idle",
+        "intent": "cross",
+        "body": true
+      },
+      {
+        "id": "dragon1",
+        "faction": "the-dragons",
+        "classId": "brawler",
+        "zone": "the-dragons",
+        "position": [
+          2899.5529841562293,
+          0.06,
+          -2293.99842273386
+        ],
+        "visible": true,
+        "clip": "walk",
+        "intent": "cross",
+        "body": true
+      },
+      {
+        "id": "dog2",
+        "faction": "the-dogs",
+        "classId": "caster",
+        "zone": "the-dogs",
+        "position": [
+          2891.589686663784,
+          0.04,
+          -2262.7956340700644
+        ],
+        "visible": false,
+        "clip": "idle",
+        "intent": "cross",
+        "body": true
+      },
+      {
+        "id": "dragon2",
+        "faction": "the-dragons",
+        "classId": "shooter",
+        "zone": "the-dragons",
+        "position": [
+          2891.1217684563167,
+          0.04,
+          -2303.880106334695
+        ],
+        "visible": true,
+        "clip": "walk",
+        "intent": "home",
+        "body": true
+      },
+      {
+        "id": "dragon3",
+        "faction": "the-dragons",
+        "classId": "shape-shifter",
+        "zone": "the-dragons",
+        "position": [
+          2899.573724068795,
+          0.06,
+          -2299.3641267934836
+        ],
+        "visible": true,
+        "clip": "walk",
+        "intent": "cross",
+        "body": true
+      },
+      {
+        "id": "dog3",
+        "faction": "the-dogs",
+        "classId": "healer",
+        "zone": "the-dogs",
+        "position": [
+          2883.430488518471,
+          0.06,
+          -2242.8556343482733
+        ],
+        "visible": false,
+        "clip": "idle",
+        "intent": "home",
+        "body": true
+      }
+    ],
+    "confrontations": 0,
+    "police": {
+      "drone": 6,
+      "cyborg": 12,
+      "mech": 2,
+      "transport": 1
+    },
+    "error": null,
+    "admission": {
+      "nearNodes": 113,
+      "roster": 12,
+      "checks": 0
+    },
+    "loads": {},
+    "events": [
+      {
+        "type": "spawn",
+        "id": "dog2",
+        "faction": "the-dogs",
+        "zone": "the-dogs",
+        "node": "7706462943",
+        "classId": "caster"
+      },
+      {
+        "type": "spawn",
+        "id": "dragon2",
+        "faction": "the-dragons",
+        "zone": "the-dragons",
+        "node": "99197312",
+        "classId": "shooter"
+      },
+      {
+        "type": "spawn",
+        "id": "dragon3",
+        "faction": "the-dragons",
+        "zone": "the-dragons",
+        "node": "9753176114",
+        "classId": "shape-shifter"
+      },
+      {
+        "type": "spawn",
+        "id": "dog3",
+        "faction": "the-dogs",
+        "zone": "the-dogs",
+        "node": "11682749242",
+        "classId": "healer"
+      }
+    ],
+    "game": "playing",
+    "player": [
+      2891.3464000000004,
+      5.922871045648162,
+      -2275.55455
+    ],
+    "errors": []
+  },
+  "frameMs": {
+    "p50": 15.5,
+    "p95": 27.400000005960464,
+    "p99": 46.099999994039536
+  }
+}
