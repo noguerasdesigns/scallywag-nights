@@ -1,0 +1,1084 @@
+{
+  "before-zero": {
+    "constructionMs": [],
+    "warmMs": [],
+    "admissionMs": [],
+    "cleanupP95": [
+      null,
+      null,
+      null
+    ],
+    "heapBeforeMiB": [
+      1282.86,
+      1287.53,
+      1288.04
+    ],
+    "heapAfterMiB": [
+      1318.23,
+      1278.69,
+      1312.16
+    ],
+    "liveRender": {
+      "geometries": [
+        3697,
+        3761,
+        3762
+      ],
+      "textures": [
+        280,
+        384
+      ],
+      "programs": [
+        60,
+        64,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1979
+      ],
+      "fullFrameTriangles": [
+        356677
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3701,
+        3765,
+        3766
+      ],
+      "textures": [
+        280,
+        384
+      ],
+      "programs": [
+        60,
+        64,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1690,
+        1876
+      ],
+      "fullFrameTriangles": [
+        333860,
+        353467
+      ]
+    },
+    "private": [
+      [],
+      [],
+      []
+    ]
+  },
+  "before-b1": {
+    "constructionMs": [
+      2.1,
+      2.2,
+      2.1
+    ],
+    "warmMs": [
+      0,
+      0,
+      0
+    ],
+    "admissionMs": [
+      1248.1,
+      1306,
+      1412.8
+    ],
+    "cleanupP95": [
+      0.30000001192092896,
+      3.300000011920929,
+      3.5999999940395355
+    ],
+    "heapBeforeMiB": [
+      1240.32,
+      1269.4,
+      1242.08
+    ],
+    "heapAfterMiB": [
+      1274.4,
+      1256.16,
+      1264.09
+    ],
+    "liveRender": {
+      "geometries": [
+        3708,
+        3771
+      ],
+      "textures": [
+        302,
+        406
+      ],
+      "programs": [
+        65,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1990
+      ],
+      "fullFrameTriangles": [
+        394953
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3712,
+        3775
+      ],
+      "textures": [
+        291,
+        395
+      ],
+      "programs": [
+        60,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1662
+      ],
+      "fullFrameTriangles": [
+        332934
+      ]
+    },
+    "private": [
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        }
+      ],
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        }
+      ],
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        }
+      ]
+    ]
+  },
+  "before-b3": {
+    "constructionMs": [],
+    "warmMs": [],
+    "admissionMs": [],
+    "cleanupP95": [
+      null,
+      null,
+      null
+    ],
+    "heapBeforeMiB": [
+      1288.65,
+      1363.47,
+      1288.21
+    ],
+    "heapAfterMiB": [
+      1292.07,
+      1349.39,
+      1300.14
+    ],
+    "liveRender": {
+      "geometries": [
+        3103,
+        3696,
+        3698
+      ],
+      "textures": [
+        277,
+        280
+      ],
+      "programs": [
+        56,
+        58,
+        60
+      ],
+      "fullFrameDrawCalls": [
+        1979
+      ],
+      "fullFrameTriangles": [
+        356677
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3103,
+        3702
+      ],
+      "textures": [
+        277,
+        280
+      ],
+      "programs": [
+        56,
+        58,
+        60
+      ],
+      "fullFrameDrawCalls": [
+        1662,
+        1690,
+        1879
+      ],
+      "fullFrameTriangles": [
+        332934,
+        333860,
+        353467
+      ]
+    },
+    "private": [
+      [],
+      [],
+      []
+    ]
+  },
+  "before-pair": {
+    "constructionMs": [
+      2.6,
+      2.4,
+      2.1
+    ],
+    "warmMs": [
+      0,
+      0,
+      0
+    ],
+    "admissionMs": [
+      1375.4,
+      1398,
+      1340
+    ],
+    "cleanupP95": [
+      0.4000000059604645,
+      0.5,
+      2.2000000178813934
+    ],
+    "heapBeforeMiB": [
+      1316.71,
+      1705.92,
+      1282.84
+    ],
+    "heapAfterMiB": [
+      1310.4,
+      1735.28,
+      1272.77
+    ],
+    "liveRender": {
+      "geometries": [
+        3112,
+        3770,
+        3772
+      ],
+      "textures": [
+        299,
+        403,
+        411
+      ],
+      "programs": [
+        63,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1990
+      ],
+      "fullFrameTriangles": [
+        394953
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3116,
+        3770,
+        3776
+      ],
+      "textures": [
+        288,
+        392,
+        400
+      ],
+      "programs": [
+        58,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1662,
+        1693,
+        1904
+      ],
+      "fullFrameTriangles": [
+        332934,
+        333860,
+        354393
+      ]
+    },
+    "private": [
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        }
+      ],
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        }
+      ],
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        }
+      ]
+    ]
+  },
+  "before-d2": {
+    "constructionMs": [
+      1.7,
+      2.3,
+      1.8
+    ],
+    "warmMs": [
+      242.5,
+      234.1,
+      219
+    ],
+    "admissionMs": [
+      2424.7,
+      2441.6,
+      2219.6
+    ],
+    "cleanupP95": [
+      0.30000001192092896,
+      0.29999998211860657,
+      0.19999998807907104
+    ],
+    "heapBeforeMiB": [
+      1197.9,
+      1529.99,
+      1167.42
+    ],
+    "heapAfterMiB": [
+      1208.46,
+      1518.9,
+      1200.35
+    ],
+    "liveRender": {
+      "geometries": [
+        3473,
+        3477
+      ],
+      "textures": [
+        380,
+        388
+      ],
+      "programs": [
+        82,
+        83
+      ],
+      "fullFrameDrawCalls": [
+        1682
+      ],
+      "fullFrameTriangles": [
+        338280
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3473,
+        3476
+      ],
+      "textures": [
+        370,
+        378
+      ],
+      "programs": [
+        82,
+        83
+      ],
+      "fullFrameDrawCalls": [
+        1502,
+        1575,
+        1582
+      ],
+      "fullFrameTriangles": [
+        292132,
+        298848,
+        299184
+      ]
+    },
+    "private": [
+      [
+        {
+          "id": "D2",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ],
+      [
+        {
+          "id": "D2",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ],
+      [
+        {
+          "id": "D2",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ]
+    ]
+  },
+  "after-zero": {
+    "constructionMs": [],
+    "warmMs": [],
+    "admissionMs": [],
+    "cleanupP95": [
+      null,
+      null,
+      null
+    ],
+    "heapBeforeMiB": [
+      1270.82,
+      1249.42,
+      1262.16
+    ],
+    "heapAfterMiB": [
+      1265.93,
+      1246.68,
+      1298.26
+    ],
+    "liveRender": {
+      "geometries": [
+        3698,
+        3762
+      ],
+      "textures": [
+        280,
+        388
+      ],
+      "programs": [
+        60,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1979
+      ],
+      "fullFrameTriangles": [
+        356677
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3702,
+        3766
+      ],
+      "textures": [
+        280,
+        388
+      ],
+      "programs": [
+        60,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1662
+      ],
+      "fullFrameTriangles": [
+        332934
+      ]
+    },
+    "private": [
+      [],
+      [],
+      []
+    ]
+  },
+  "after-b1": {
+    "constructionMs": [
+      3,
+      2.6,
+      2
+    ],
+    "warmMs": [
+      0,
+      0,
+      0
+    ],
+    "admissionMs": [
+      1440.8,
+      1540.6,
+      1330.2
+    ],
+    "cleanupP95": [
+      0.30000001192092896,
+      0.4000000059604645,
+      2.800000011920929
+    ],
+    "heapBeforeMiB": [
+      1222.72,
+      1284.09,
+      1256.11
+    ],
+    "heapAfterMiB": [
+      1238.7,
+      1304.87,
+      1286.64
+    ],
+    "liveRender": {
+      "geometries": [
+        3709,
+        3770,
+        3772
+      ],
+      "textures": [
+        302,
+        407
+      ],
+      "programs": [
+        62,
+        63,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1990
+      ],
+      "fullFrameTriangles": [
+        394953
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3713,
+        3770,
+        3776
+      ],
+      "textures": [
+        291,
+        396
+      ],
+      "programs": [
+        57,
+        63,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1690,
+        1904,
+        1907
+      ],
+      "fullFrameTriangles": [
+        333860,
+        354393
+      ]
+    },
+    "private": [
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        }
+      ],
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        }
+      ],
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        }
+      ]
+    ]
+  },
+  "after-b3": {
+    "constructionMs": [
+      3.1,
+      2,
+      2.4
+    ],
+    "warmMs": [
+      311.7,
+      249.2,
+      325.8
+    ],
+    "admissionMs": [
+      2875.9,
+      1677.9,
+      1717.6
+    ],
+    "cleanupP95": [
+      0.5,
+      2.300000011920929,
+      0.29999998211860657
+    ],
+    "heapBeforeMiB": [
+      1122.83,
+      1359.69,
+      1309.92
+    ],
+    "heapAfterMiB": [
+      1145.14,
+      1354.08,
+      1316.93
+    ],
+    "liveRender": {
+      "geometries": [
+        3111,
+        3771
+      ],
+      "textures": [
+        298,
+        406,
+        409
+      ],
+      "programs": [
+        63,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1989
+      ],
+      "fullFrameTriangles": [
+        393295
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3115,
+        3775
+      ],
+      "textures": [
+        288,
+        396,
+        399
+      ],
+      "programs": [
+        58,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1690,
+        1876,
+        1904
+      ],
+      "fullFrameTriangles": [
+        333860,
+        353467,
+        354393
+      ]
+    },
+    "private": [
+      [
+        {
+          "id": "B3",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ],
+      [
+        {
+          "id": "B3",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ],
+      [
+        {
+          "id": "B3",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ]
+    ]
+  },
+  "after-pair": {
+    "constructionMs": [
+      2.1,
+      1.6,
+      2.3,
+      1.6,
+      2.2,
+      1.5
+    ],
+    "warmMs": [
+      0,
+      333.2,
+      0,
+      332.7,
+      0,
+      324.8
+    ],
+    "admissionMs": [
+      1321.6,
+      1918.7,
+      1561.1,
+      1800,
+      1359.2,
+      1723.4
+    ],
+    "cleanupP95": [
+      2.399999976158142,
+      0.29999998211860657,
+      2.0999999940395355
+    ],
+    "heapBeforeMiB": [
+      1266.45,
+      1325.91,
+      1271.75
+    ],
+    "heapAfterMiB": [
+      1269.39,
+      1308.73,
+      1289.9
+    ],
+    "liveRender": {
+      "geometries": [
+        3122,
+        3718,
+        3778
+      ],
+      "textures": [
+        320,
+        323,
+        428
+      ],
+      "programs": [
+        61,
+        63,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        2000
+      ],
+      "fullFrameTriangles": [
+        431571
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3126,
+        3722,
+        3784
+      ],
+      "textures": [
+        299,
+        302,
+        407
+      ],
+      "programs": [
+        56,
+        58,
+        67
+      ],
+      "fullFrameDrawCalls": [
+        1662,
+        1690
+      ],
+      "fullFrameTriangles": [
+        332934,
+        333860
+      ]
+    },
+    "private": [
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        },
+        {
+          "id": "B3",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ],
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        },
+        {
+          "id": "B3",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ],
+      [
+        {
+          "id": "B1",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 18,
+          "privateSkeletons": 11,
+          "uniqueSkeletonCPUBufferBytes": 45056,
+          "boneMatrixBytes": 45056,
+          "boneTextureCPUBytes": 45056,
+          "boneTextures": 11
+        },
+        {
+          "id": "B3",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ]
+    ]
+  },
+  "after-d2": {
+    "constructionMs": [
+      1.9,
+      1.9,
+      2.1
+    ],
+    "warmMs": [
+      281.2,
+      283.1,
+      296.4
+    ],
+    "admissionMs": [
+      2313.2,
+      5410.7,
+      2708.6
+    ],
+    "cleanupP95": [
+      2.2999999821186066,
+      0.4000000059604645,
+      0.19999998807907104
+    ],
+    "heapBeforeMiB": [
+      1193.41,
+      1796.96,
+      1213.05
+    ],
+    "heapAfterMiB": [
+      1192.45,
+      1703.5,
+      1218.8
+    ],
+    "liveRender": {
+      "geometries": [
+        3393,
+        3472,
+        3474
+      ],
+      "textures": [
+        297,
+        375,
+        384
+      ],
+      "programs": [
+        67,
+        80,
+        83
+      ],
+      "fullFrameDrawCalls": [
+        1682
+      ],
+      "fullFrameTriangles": [
+        338280
+      ]
+    },
+    "cleanRender": {
+      "geometries": [
+        3392,
+        3471,
+        3473
+      ],
+      "textures": [
+        287,
+        365,
+        374
+      ],
+      "programs": [
+        67,
+        75,
+        83
+      ],
+      "fullFrameDrawCalls": [
+        1502,
+        1582
+      ],
+      "fullFrameTriangles": [
+        292132,
+        299184
+      ]
+    },
+    "private": [
+      [
+        {
+          "id": "D2",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ],
+      [
+        {
+          "id": "D2",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ],
+      [
+        {
+          "id": "D2",
+          "visible": true,
+          "privateDriverBufferBytes": 54552,
+          "instanceMaterials": 17,
+          "privateSkeletons": 10,
+          "uniqueSkeletonCPUBufferBytes": 40960,
+          "boneMatrixBytes": 40960,
+          "boneTextureCPUBytes": 40960,
+          "boneTextures": 10
+        }
+      ]
+    ]
+  }
+}

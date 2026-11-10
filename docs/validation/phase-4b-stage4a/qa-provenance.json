@@ -1,0 +1,14 @@
+{
+  "implementation": "c35eec8",
+  "currentRuntimeMatchesMeasurements": true,
+  "toolsSHA256": {
+    "tools/population-stage4a/functional.html": "9fd4fe891004d7486d8a4b3ba750c4268f516fbea6880bfc4005b2e4ace437d9",
+    "tools/population-stage4a/performance.html": "2d418cc4ca715e35f3eb36e642faa723da32765cd015cd58acb8acb771c9d730",
+    "tools/population-stage4a/profiler.js": "671c3be46df64bde4190e176b8f441de40dd6ac5c47a9d8a9728c2141f0fa45b",
+    "tools/population-stage4a/probe.js": "e49f94085b2e9a3b60a919f35d98a652fed6f28be9621c5adcf6914ef3ef9bdf",
+    "tools/population-stage4a/build_profile.py": "c3b66d7488d3effc5246fd31f4a12e3b5479c2ae34bacb81e2d43e119c9bfc46",
+    "tools/population-stage4a/validate_evidence.py": "f4e13e804e2ac006fc33ec61b97d9e9a3afbfe9864684616f486800a15d15120",
+    "tools/population-stage4a/test.cjs": "40804b5f9aaf52b3a5930de79573cb8fd3a4a388d8e1ed77000d91e77c5f8670"
+  },
+  "notes": "Transfer ownership branch was added after the seven core functional cases, without changing their branches; common performance inputs are identical across all 30 documents."
+}

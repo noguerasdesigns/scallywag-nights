@@ -1,0 +1,74 @@
+[
+  {
+    "command": [
+      "node",
+      "tools/population-stage4a/test.cjs"
+    ],
+    "exitCode": 0,
+    "stdout": "PASS: byte-exact B1/D2 leaves and original runtime restoration; B3-only spec/circular profile; D3 decision-only; no experimental transplant; full body/support/headroom/static/dynamic peer gates.\nPASS: B3 independent proof denial leaves B1 identity untouched and creates no B3 rig/body.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools/navigation/test-population-scheduler.cjs"
+    ],
+    "exitCode": 0,
+    "stdout": "PASS: hard global cap three / Brickell two / Downtown one / one per route, one driver, serialized token, bounded reservations, cancellation/timeout settlement, no stale actors, idempotent cleanup and bounded separate CPU accounting.\nPASS: accepted B1 motor, awareness, stride and exact admission record preserved; existing D2 preserved; separately approved B3 is tested independently.\nPASS: independent D2 source denial leaves B1 untouched; rapid leave/return invalidates registry generation before worker launch.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools/navigation/test-single-npc.cjs"
+    ],
+    "exitCode": 0,
+    "stdout": "PASS: exact runtime preservation outside pilot; one approved segment; default/legacy inert; bounded out/back/idle/turn motion; collision denial; no grid/save calls.\nPASS: r128-compatible cleanup; exclusive geometry/material/texture/skeleton disposal once; shared assets and actor registries preserved.\nPASS: player and actor occupancy deny spawning without creating an actor or substituting another location.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools/navigation/test-two-pedestrians.cjs"
+    ],
+    "exitCode": 0,
+    "stdout": "PASS: self-only body exclusion, visible peer collision, hidden peer exclusion, full buffered admission, missing support/stream/headroom denial; synthetic conservative yielding, stable waits and clear latch; no player/save writes.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools/navigation/test-pedestrian-refinement.cjs"
+    ],
+    "exitCode": 0,
+    "stdout": "PASS: front/side/rear awareness; braking and stable waits; 0.8s clear latch; jitter hysteresis; smooth bounded out/back; unchanged admission; no player writes or proximity despawn.\nPASS: existing player collision blocks penetration from 16 directions; stationary boundary player is not displaced.\nPASS: cleanup removes only the owned NPC collision body; unrelated world collision stays intact.\nPASS: per-rig stride ratio measured from existing bones; unverifiable proportions held rather than guessed.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools/navigation/test-pilot-source-worker.cjs"
+    ],
+    "exitCode": 0,
+    "stdout": "PASS: exact fractions, segment index, route length and spawn interpolation verified.\nPASS: source worker verifies current bytes, tags and node geometry; altered hash or node identity denied.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "../work/geo-env/bin/python",
+      "tools/navigation/validate_two_admissions.py"
+    ],
+    "exitCode": 0,
+    "stdout": "PASS: exact B1 record retained; D2 exact owner-approved segment/identity/GPS/fractions/model; all source hashes and buffered land/road/water envelopes; approved global cap3, original two leaf records unchanged; B3 is validated separately; no D3 admission.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "../work/geo-env/bin/python",
+      "tools/population-stage4a/validate_sources.py"
+    ],
+    "exitCode": 0,
+    "stdout": "PASS: exact independently approved B3/D3 source nodes, tags, GPS, fractions, projection, model/cell hashes; B1/D2 unchanged; D3 decision-only; no world/asset/source-worker diff.\n",
+    "stderr": ""
+  }
+]

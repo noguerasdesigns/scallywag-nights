@@ -1,0 +1,24 @@
+{
+  "protectedProduction": "3e7c7c4",
+  "experimentalOptimization": "2b30117",
+  "current": {
+    "index.html": "dd24c1361f9b66a9e125d0e2ef2abfbabdba66857a2fd6fe57e07d1992f494b8",
+    "tools/geographic-npc-pilot.js": "26744c71a9a49652a0c997da8bd386b05462c9e39450964734bae61e2caca4b7",
+    "config/pedestrian-admissions.json": "cfec75857caa3b1683e4244f85aa4ecce2b627296932381d4f920e2a58728c87",
+    "config/pedestrian-owner-decisions.json": "d2af9d3ac149866f1b7ef9de65e8951c9a1d170d8a728597255bdf6edc1ab27b",
+    "tools/npc-pilot-source-worker.js": "12c90bd4e4e4a1e10dc1d7faf847e049b517709d66e765ea720bfc63c61b30b6",
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "models/chars/civ_m2.glb": "ce87009eea122b0e5cbdd066623e6737f483098b9be929a97a5dc2f9f2a22e37",
+    "geodata/brickell/chunks/10_1.json": "b5db9725414fd22c5d698ef8d0d1106c0235a61b67aa32054bd71e399db9edce",
+    "geodata/density/10_1.json": "ddeb33bef21d27cb94d7f9a5cf0202488e6d0c080ce36e73c90c1eed2aa977f6"
+  },
+  "B3AdmissionHash": "b0766bc87eca1770ae4049d1d630cd0b8c9dafa35366769756ab46e2ebb1cde0",
+  "B1D2LeafRecordsUnchanged": true,
+  "D3Registered": false,
+  "globalCap": 3,
+  "areaLimits": {
+    "Brickell": 2,
+    "Downtown": 1
+  }
+}

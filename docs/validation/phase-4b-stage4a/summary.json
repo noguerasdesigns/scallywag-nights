@@ -1,0 +1,462 @@
+[
+  {
+    "condition": "zero",
+    "variant": "before",
+    "actual": [
+      0,
+      0,
+      0
+    ],
+    "frame": [
+      {
+        "p50": 16.8,
+        "p95": 33.7,
+        "p99": 34.3,
+        "maximum": 50.1
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 34,
+        "maximum": 49.1
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.5,
+        "p99": 34.2,
+        "maximum": 50.1
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 0.011,
+      "broad": 0,
+      "physical": 0,
+      "support": 0.244,
+      "dynamic": 0,
+      "animation": 0.123,
+      "render": 9.755,
+      "raf": 20.357
+    },
+    "medianCollisionSupport": 0,
+    "medianGPU": 9.381,
+    "missedRefreshPercent": [
+      25.21,
+      11.92,
+      26.79
+    ]
+  },
+  {
+    "condition": "zero",
+    "variant": "after",
+    "actual": [
+      0,
+      0,
+      0
+    ],
+    "frame": [
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 33.8,
+        "maximum": 34.3
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 33.5,
+        "maximum": 50.1
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 33.6,
+        "maximum": 34.3
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 0.011,
+      "broad": 0,
+      "physical": 0,
+      "support": 0.242,
+      "dynamic": 0,
+      "animation": 0.116,
+      "render": 9.356,
+      "raf": 19.052
+    },
+    "medianCollisionSupport": 0,
+    "medianGPU": 9.117,
+    "missedRefreshPercent": [
+      17.15,
+      8.3,
+      20.16
+    ]
+  },
+  {
+    "condition": "b1",
+    "variant": "before",
+    "actual": [
+      1,
+      1,
+      1
+    ],
+    "frame": [
+      {
+        "p50": 16.8,
+        "p95": 33.7,
+        "p99": 34.3,
+        "maximum": 50.9
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 34.2,
+        "maximum": 34.3
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.7,
+        "p99": 34.3,
+        "maximum": 50
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 1.365,
+      "broad": 0.793,
+      "physical": 0.387,
+      "support": 0.599,
+      "dynamic": 0.037,
+      "animation": 0.215,
+      "render": 10.339,
+      "raf": 21.327
+    },
+    "medianCollisionSupport": 1.213,
+    "medianGPU": 9.629,
+    "missedRefreshPercent": [
+      34.53,
+      19.01,
+      31.0
+    ]
+  },
+  {
+    "condition": "b1",
+    "variant": "after",
+    "actual": [
+      1,
+      1,
+      1
+    ],
+    "frame": [
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 34.2,
+        "maximum": 66.7
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.6,
+        "p99": 34.2,
+        "maximum": 34.4
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.5,
+        "p99": 34,
+        "maximum": 50.7
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 1.288,
+      "broad": 0.724,
+      "physical": 0.378,
+      "support": 0.59,
+      "dynamic": 0.037,
+      "animation": 0.22,
+      "render": 10.024,
+      "raf": 20.936
+    },
+    "medianCollisionSupport": 1.148,
+    "medianGPU": 9.539,
+    "missedRefreshPercent": [
+      28.42,
+      28.63,
+      35.67
+    ]
+  },
+  {
+    "condition": "b3",
+    "variant": "before",
+    "actual": [
+      0,
+      0,
+      0
+    ],
+    "frame": [
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 34.2,
+        "maximum": 49.9
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.5,
+        "p99": 33.9,
+        "maximum": 34.4
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 33.7,
+        "maximum": 50.3
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 0.01,
+      "broad": 0,
+      "physical": 0,
+      "support": 0.234,
+      "dynamic": 0,
+      "animation": 0.117,
+      "render": 9.868,
+      "raf": 19.154
+    },
+    "medianCollisionSupport": 0,
+    "medianGPU": 9.316,
+    "missedRefreshPercent": [
+      17.65,
+      24.43,
+      15.13
+    ]
+  },
+  {
+    "condition": "b3",
+    "variant": "after",
+    "actual": [
+      1,
+      1,
+      1
+    ],
+    "frame": [
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 34.1,
+        "maximum": 50
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 34.3,
+        "maximum": 34.4
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 34.1,
+        "maximum": 50
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 1.175,
+      "broad": 0.635,
+      "physical": 0.352,
+      "support": 0.561,
+      "dynamic": 0.04,
+      "animation": 0.218,
+      "render": 10.092,
+      "raf": 19.843
+    },
+    "medianCollisionSupport": 1.034,
+    "medianGPU": 9.343,
+    "missedRefreshPercent": [
+      25.47,
+      22.11,
+      17.15
+    ]
+  },
+  {
+    "condition": "pair",
+    "variant": "before",
+    "actual": [
+      1,
+      1,
+      1
+    ],
+    "frame": [
+      {
+        "p50": 16.7,
+        "p95": 33.6,
+        "p99": 34.3,
+        "maximum": 67
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.6,
+        "p99": 34.2,
+        "maximum": 34.4
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.5,
+        "p99": 34.1,
+        "maximum": 34.2
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 1.372,
+      "broad": 0.772,
+      "physical": 0.376,
+      "support": 0.625,
+      "dynamic": 0.04,
+      "animation": 0.229,
+      "render": 10.615,
+      "raf": 20.871
+    },
+    "medianCollisionSupport": 1.21,
+    "medianGPU": 9.329,
+    "missedRefreshPercent": [
+      21.59,
+      32.96,
+      28.36
+    ]
+  },
+  {
+    "condition": "pair",
+    "variant": "after",
+    "actual": [
+      2,
+      2,
+      2
+    ],
+    "frame": [
+      {
+        "p50": 16.8,
+        "p95": 33.5,
+        "p99": 34.2,
+        "maximum": 34.4
+      },
+      {
+        "p50": 16.8,
+        "p95": 33.4,
+        "p99": 34,
+        "maximum": 49.1
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.5,
+        "p99": 34.3,
+        "maximum": 50
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 2.324,
+      "broad": 1.346,
+      "physical": 0.704,
+      "support": 0.896,
+      "dynamic": 0.052,
+      "animation": 0.283,
+      "render": 10.464,
+      "raf": 22.685
+    },
+    "medianCollisionSupport": 2.102,
+    "medianGPU": 9.624,
+    "missedRefreshPercent": [
+      37.76,
+      39.12,
+      39.44
+    ]
+  },
+  {
+    "condition": "d2",
+    "variant": "before",
+    "actual": [
+      1,
+      1,
+      1
+    ],
+    "frame": [
+      {
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 33.4,
+        "maximum": 33.9
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 33.8,
+        "maximum": 34.2
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 33.7,
+        "maximum": 50
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 0.964,
+      "broad": 0.548,
+      "physical": 0.223,
+      "support": 0.496,
+      "dynamic": 0.039,
+      "animation": 0.223,
+      "render": 9.089,
+      "raf": 18.679
+    },
+    "medianCollisionSupport": 0.813,
+    "medianGPU": 9.38,
+    "missedRefreshPercent": [
+      7.69,
+      18.77,
+      14.91
+    ]
+  },
+  {
+    "condition": "d2",
+    "variant": "after",
+    "actual": [
+      1,
+      1,
+      1
+    ],
+    "frame": [
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 33.9,
+        "maximum": 34.1
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 34.2,
+        "maximum": 50
+      },
+      {
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 34,
+        "maximum": 34.3
+      }
+    ],
+    "medianMeanCPU": {
+      "manager": 1.011,
+      "broad": 0.588,
+      "physical": 0.226,
+      "support": 0.483,
+      "dynamic": 0.039,
+      "animation": 0.231,
+      "render": 9.735,
+      "raf": 19.384
+    },
+    "medianCollisionSupport": 0.858,
+    "medianGPU": 9.651,
+    "missedRefreshPercent": [
+      15.36,
+      20.68,
+      19.48
+    ]
+  }
+]

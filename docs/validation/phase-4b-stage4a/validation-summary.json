@@ -1,0 +1,231 @@
+{
+  "pass_": true,
+  "functional": {
+    "pair": true,
+    "downtown": true,
+    "source-denied": true,
+    "cancel": true,
+    "timeout": true,
+    "off": true,
+    "legacy": true,
+    "transfer": true
+  },
+  "matchedFreshDocuments": 30,
+  "rawFrames": 14699,
+  "GPUFrames": 14699,
+  "maximumAccountingResidualMs": 0,
+  "settings": {
+    "Brickell": [
+      1,
+      1,
+      [
+        1280,
+        720
+      ],
+      70,
+      70,
+      64,
+      2596,
+      0.02,
+      485
+    ],
+    "Downtown": [
+      1,
+      1,
+      [
+        1280,
+        720
+      ],
+      53,
+      53,
+      50,
+      2782,
+      0.06,
+      -701
+    ]
+  },
+  "documents": [
+    {
+      "case": "before-zero-1",
+      "actual": 0,
+      "frames": 481,
+      "GPUFrames": 481
+    },
+    {
+      "case": "before-zero-2",
+      "actual": 0,
+      "frames": 538,
+      "GPUFrames": 538
+    },
+    {
+      "case": "before-zero-3",
+      "actual": 0,
+      "frames": 475,
+      "GPUFrames": 475
+    },
+    {
+      "case": "before-b1-1",
+      "actual": 1,
+      "frames": 447,
+      "GPUFrames": 447
+    },
+    {
+      "case": "before-b1-2",
+      "actual": 1,
+      "frames": 506,
+      "GPUFrames": 506
+    },
+    {
+      "case": "before-b1-3",
+      "actual": 1,
+      "frames": 459,
+      "GPUFrames": 459
+    },
+    {
+      "case": "before-b3-1",
+      "actual": 0,
+      "frames": 511,
+      "GPUFrames": 511
+    },
+    {
+      "case": "before-b3-2",
+      "actual": 0,
+      "frames": 484,
+      "GPUFrames": 484
+    },
+    {
+      "case": "before-b3-3",
+      "actual": 0,
+      "frames": 523,
+      "GPUFrames": 523
+    },
+    {
+      "case": "before-pair-1",
+      "actual": 1,
+      "frames": 492,
+      "GPUFrames": 492
+    },
+    {
+      "case": "before-pair-2",
+      "actual": 1,
+      "frames": 453,
+      "GPUFrames": 453
+    },
+    {
+      "case": "before-pair-3",
+      "actual": 1,
+      "frames": 470,
+      "GPUFrames": 470
+    },
+    {
+      "case": "before-d2-1",
+      "actual": 1,
+      "frames": 560,
+      "GPUFrames": 560
+    },
+    {
+      "case": "before-d2-2",
+      "actual": 1,
+      "frames": 507,
+      "GPUFrames": 507
+    },
+    {
+      "case": "before-d2-3",
+      "actual": 1,
+      "frames": 524,
+      "GPUFrames": 524
+    },
+    {
+      "case": "after-zero-1",
+      "actual": 0,
+      "frames": 514,
+      "GPUFrames": 514
+    },
+    {
+      "case": "after-zero-2",
+      "actual": 0,
+      "frames": 555,
+      "GPUFrames": 555
+    },
+    {
+      "case": "after-zero-3",
+      "actual": 0,
+      "frames": 502,
+      "GPUFrames": 502
+    },
+    {
+      "case": "after-b1-1",
+      "actual": 1,
+      "frames": 469,
+      "GPUFrames": 469
+    },
+    {
+      "case": "after-b1-2",
+      "actual": 1,
+      "frames": 469,
+      "GPUFrames": 469
+    },
+    {
+      "case": "after-b1-3",
+      "actual": 1,
+      "frames": 444,
+      "GPUFrames": 444
+    },
+    {
+      "case": "after-b3-1",
+      "actual": 1,
+      "frames": 480,
+      "GPUFrames": 480
+    },
+    {
+      "case": "after-b3-2",
+      "actual": 1,
+      "frames": 494,
+      "GPUFrames": 494
+    },
+    {
+      "case": "after-b3-3",
+      "actual": 1,
+      "frames": 514,
+      "GPUFrames": 514
+    },
+    {
+      "case": "after-pair-1",
+      "actual": 2,
+      "frames": 438,
+      "GPUFrames": 438
+    },
+    {
+      "case": "after-pair-2",
+      "actual": 2,
+      "frames": 433,
+      "GPUFrames": 433
+    },
+    {
+      "case": "after-pair-3",
+      "actual": 2,
+      "frames": 432,
+      "GPUFrames": 432
+    },
+    {
+      "case": "after-d2-1",
+      "actual": 1,
+      "frames": 522,
+      "GPUFrames": 522
+    },
+    {
+      "case": "after-d2-2",
+      "actual": 1,
+      "frames": 499,
+      "GPUFrames": 499
+    },
+    {
+      "case": "after-d2-3",
+      "actual": 1,
+      "frames": 504,
+      "GPUFrames": 504
+    }
+  ],
+  "onlyB3Activated": true,
+  "D3Registered": false
+}
