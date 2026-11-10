@@ -15,7 +15,8 @@ window.__createEncounter=async function(options={}){
   eligible:()=>active,
   support(id,...args){const t=performance.now();try{return CC_GAME.portGroundAt(...args);}finally{fixture.cost(id,'support',performance.now()-t);}},
   advance(id,walker,...args){const t=performance.now();try{return walker.advance(...args);}finally{fixture.cost(id,'motor',performance.now()-t);}},
-  peerBody(id,q){return [...routes].some(([peer,r])=>peer!==id&&r.state.body===q);},
+  peerBodies(id){const bodies=[];routes.forEach((r,peer)=>{if(peer!==id)bodies.push(r.state.body);});return bodies;},
+  peerBody(id,q,bodies){for(let i=0;i<bodies.length;i++)if(bodies[i]===q)return true;return false;},
   cost(id,name,ms){const a=(costs[id]??={})[name]??=((costs[id])[name]=[]);a.push(ms);if(a.length>600)a.shift();},
   async admit(spec){
    if(grant.experimentalMax!==2||grant.policyVersion!=='PUBLIC_SIDEWALK_LOCAL_V1'||grant.crs!==BRICKELL_GEOGRAPHY.data.crs||!grant.temporarySlots.includes(spec.id)||!grant.temporaryModels.includes(spec.cast))throw Error('experimental-scope-denied');

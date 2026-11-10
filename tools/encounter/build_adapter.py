@@ -14,7 +14,8 @@ def patch(a,b):
  s=s.replace(a,b);patches.append({'before':a,'after':b})
 patch('return s.group?.userData.surfacesReady&&', 'return !spec.fixture.surfaceFault&&s.group?.userData.surfacesReady&&')
 patch('function createGeographicPedestrian(spec,enabled,peers){','function createEncounterPedestrian(spec,enabled,peers){')
-patch('if(q===s.body||seen.has(q)||!intersects(q))return;', 'if(q===s.body||spec.fixture.peerBody(spec.id,q)||seen.has(q)||!intersects(q))return; /* dynamic peers checked separately, never treated as permanent walls */')
+patch('function boxes(full=false){const out=[]', 'function boxes(full=false){const peerBodies=spec.fixture.peerBodies(spec.id);const out=[]')
+patch('if(q===s.body||seen.has(q)||!intersects(q))return;', 'if(q===s.body||spec.fixture.peerBody(spec.id,q,peerBodies)||seen.has(q)||!intersects(q))return; /* dynamic peers checked separately, never treated as permanent walls */')
 patch("D2=spec.id==='D2'","D2=true /* both experimental profiles require circular buffer and invisible warm */")
 patch("function inArea(){return BRICKELL_GEOGRAPHY.ready&&Math.hypot(P.x-SPAWN[0],P.z-SPAWN[1])<=80&&Math.abs(P.y-.06)<=8;}","function inArea(){return BRICKELL_GEOGRAPHY.ready&&spec.fixture.eligible();} // QA activation; P is never repositioned")
 a=s[s.index('   if(!s.admission){'):s.index('   if(!s.sourceVerified)')]

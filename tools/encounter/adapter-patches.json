@@ -10,8 +10,12 @@
       "after": "function createEncounterPedestrian(spec,enabled,peers){"
     },
     {
+      "before": "function boxes(full=false){const out=[]",
+      "after": "function boxes(full=false){const peerBodies=spec.fixture.peerBodies(spec.id);const out=[]"
+    },
+    {
       "before": "if(q===s.body||seen.has(q)||!intersects(q))return;",
-      "after": "if(q===s.body||spec.fixture.peerBody(spec.id,q)||seen.has(q)||!intersects(q))return; /* dynamic peers checked separately, never treated as permanent walls */"
+      "after": "if(q===s.body||spec.fixture.peerBody(spec.id,q,peerBodies)||seen.has(q)||!intersects(q))return; /* dynamic peers checked separately, never treated as permanent walls */"
     },
     {
       "before": "D2=spec.id==='D2'",

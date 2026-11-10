@@ -1,0 +1,43 @@
+// Exact old/new predicate and real collector equivalence; no actors or saved state are created.
+const fs=require('fs'),cp=require('child_process'),vm=require('vm'),assert=require('assert/strict'),path=require('path');process.chdir(path.resolve(__dirname,'../..'));
+const old=p=>cp.execFileSync('git',['show','fee0d85:'+p],{maxBuffer:8e6}).toString();
+const before=old('tools/encounter/actor-adapter.js'),after=fs.readFileSync('tools/encounter/actor-adapter.js','utf8'),fixtureBefore=old('tools/encounter/fixture.js'),fixtureAfter=fs.readFileSync('tools/encounter/fixture.js','utf8');
+const newHeader='function boxes(full=false){const peerBodies=spec.fixture.peerBodies(spec.id);const out=[]';
+assert.equal(after.replace(newHeader,'function boxes(full=false){const out=[]').replace('spec.fixture.peerBody(spec.id,q,peerBodies)','spec.fixture.peerBody(spec.id,q)'),before,'actor differs only in per-collection snapshot/local lookup argument');
+const oldHelpers=fixtureBefore.slice(fixtureBefore.indexOf('  peerBody('),fixtureBefore.indexOf('  cost(')),newHelpers=fixtureAfter.slice(fixtureAfter.indexOf('  peerBodies('),fixtureAfter.indexOf('  cost('));assert.equal(fixtureAfter.replace(newHelpers,oldHelpers),fixtureBefore,'fixture differs only in identity helpers');
+for(const p of ['index.html','tools/geographic-npc-pilot.js','tools/npc-pilot-source-worker.js','config/pedestrian-admissions.json'])assert.equal(fs.readFileSync(p,'utf8'),cp.execFileSync('git',['show','3e7c7c4:'+p],{maxBuffer:8e6}).toString(),p);
+for(const p of ['policy.js','grant.json','grant-proof.js','qa.html'])assert.equal(fs.readFileSync('tools/encounter/'+p,'utf8'),old('tools/encounter/'+p));
+function helpers(source,routes){const c={routes};vm.createContext(c);vm.runInContext('this.fixture={'+source+'};',c);return c.fixture;}
+function box(n,x=2825,z=-766){return {name:n,x0:x-.3,x1:x+.3,z0:z-.3,z1:z+.3,y0:.06,h:1.91};}
+const self=box('self'),peer=box('peer'),other=box('unrelated'),hidden=box('hidden'),disabled={...box('disabled'),h:0},replacement=box('replacement');let snapshots=0,predicates=0,cases=0,collects=0;
+const routes=new Map([['E_A',{state:{body:self,actor:{}}}],['E_B',{state:{body:peer,actor:{}}}]]),base=helpers(oldHelpers,routes),opt=helpers(newHelpers,routes),snapshot=opt.peerBodies.bind(opt),predicate=opt.peerBody.bind(opt);
+opt.peerBodies=id=>{snapshots++;return snapshot(id);};opt.peerBody=(id,q,bodies)=>{predicates++;return predicate(id,q,bodies);};
+const candidates=[self,peer,other,hidden,disabled,replacement,null,undefined];
+const states=[['active',peer],['hidden',hidden],['disabled',disabled],['pending-null',null],['pending-undefined',undefined],['replaced',replacement],['cleaned-null',null],['generation-cancelled',undefined]];
+function collector(text,fixture,state,env){const body=text.slice(text.indexOf(' function boxes('),text.indexOf('\n function physical'));const c={...env,fixture,s:state,spec:{id:'E_A',fixture},SPAWN:[2825,-766],cx:11,cz:-4,Math,Set,intersects:q=>!(q.x1<2814||q.x0>2841||q.z1<-770||q.z0>-762)};vm.createContext(c);vm.runInContext(body+';this.collect=boxes;',c);return c.collect;}
+const door=box('dynamic-door'),streamed=box('streamed'),distant=box('outside',1000,1000),reservation={id:'E_B',x:2825,y:.06,z:-766,radius:.955},store={spec:{origin:[2825,-766]},colliders:[door,other],detailColliders:[streamed],nextDoorBoxes:[door]};
+const env={solids:[self,peer,other,hidden,disabled,replacement,door,distant,reservation],MAPPED_CITY:{colliders:new Map([['11_-4.json',[other,streamed,door,distant]]])},GEOGRAPHIC_INFILL:{chunks:new Map([['11,-4',{colliders:[streamed,other,door]}]])},WALKIN_STORES:{instances:new Map([['shop',store]])}};
+const sb={body:self},so={body:self},cb=collector(before,base,sb,env),co=collector(after,opt,so,env);
+for(const [name,body]of states){routes.get('E_B').state.body=body;routes.get('E_B').state.actor={hidden:name==='hidden'};
+ for(const id of ['E_A','E_B','unknown']){const bodies=opt.peerBodies(id);for(const q of candidates){assert.equal(opt.peerBody(id,q,bodies),base.peerBody(id,q),name+':'+id);cases++;}}
+ for(const full of [true,false,false]){const n=snapshots,b=cb(full),a=co(full);assert.equal(snapshots-n,1,'exactly one snapshot per synchronous collector');assert.deepEqual(Array.from(a),Array.from(b),name+':candidate order/identity');assert.ok(a.every((q,i)=>q===b[i]),'original collider object identities retained');assert.deepEqual(Array.from(so.staticBoxes),Array.from(sb.staticBoxes),name+':retained static references');collects++;}
+}
+// Doors move and chunks unload/reload between collections; snapshots never survive a collection.
+for(let i=0;i<30;i++){door.x0=door.x1=i%2?2825:900;routes.get('E_B').state.body=i%3?peer:replacement;if(i%2)env.MAPPED_CITY.colliders.delete('11_-4.json');else env.MAPPED_CITY.colliders.set('11_-4.json',[other,streamed,door]);assert.deepEqual(Array.from(co(true)),Array.from(cb(true)));collects++;}
+const first=opt.peerBodies('E_A');routes.get('E_B').state.body=replacement;const second=opt.peerBodies('E_A');assert.notEqual(first,second);assert.equal(second[0],replacement);assert.equal(first[0],peer);assert.equal(opt.peerBody('E_A',reservation,second),false,'reservation is not a body');
+// Actual dynamic clearance and swept behavior are byte-identical, and include current active peers/reservations.
+const dynamic=after.slice(after.indexOf(' function dynamic('),after.indexOf('\n async function verifySources'));
+assert.equal(dynamic,before.slice(before.indexOf(' function dynamic('),before.indexOf('\n async function verifySources')));
+const context={performance:{now:()=>0},P:{x:1000,y:100,z:1000},enemies:[],CIVS:[],COPS:[],BOSSES:[],TW:{cast:{},ofs:[]},CAST_RIGS:new Set(),POLICE_WORLD:{command:{units:[]}},s:{actor:null},spec:{id:'E_A',fixture:{cost(){}}},shieldRadius:()=>.6,peers:()=>[{id:'E_A',x:2825,y:.06,z:-766},{id:'E_B',x:2826,y:.06,z:-766},reservation],Math,Set,Object};vm.createContext(context);vm.runInContext(dynamic+';this.check=dynamic;',context);assert.equal(context.check([2825,-766],.06),'peer-clearance');context.peers=()=>[reservation];assert.equal(context.check([2825,-766],.06,true),'peer-clearance');context.peers=()=>[{id:'E_A',x:2825,y:.06,z:-766}];assert.equal(context.check([2825,-766],.06),null);
+// Pending/null self bodies and shared identities retain the full original short-circuit predicate.
+for(const own of [self,null,undefined])for(const [,body]of states){routes.get('E_A').state.body=own;routes.get('E_B').state.body=body;const bodies=opt.peerBodies('E_A');for(const q of candidates){assert.equal(q===own||opt.peerBody('E_A',q,bodies),q===own||base.peerBody('E_A',q));cases++;}}
+routes.get('E_A').state.body=self;routes.get('E_B').state.body=peer;
+for(let i=0;i<12;i++){if(i%2)routes.delete('E_B');else routes.set('E_B',{state:{body:i%3?peer:replacement,actor:{}}});const bodies=opt.peerBodies('E_A');for(const q of candidates){assert.equal(opt.peerBody('E_A',q,bodies),base.peerBody('E_A',q));cases++;}assert.deepEqual(Array.from(co(true)),Array.from(cb(true)));collects++;}
+routes.set('E_B',{state:{body:peer,actor:{}}});
+// Read counting only: supported body identities do not mutate during synchronous collection.
+let reads=0;const counted={state:{get body(){reads++;return peer;}}},readRoutes=new Map([['E_A',{state:{body:self}}],['E_B',counted]]),oldRead=helpers(oldHelpers,readRoutes),newRead=helpers(newHelpers,readRoutes),oldCollect=collector(before,oldRead,{body:self},env),newCollect=collector(after,newRead,{body:self},env);
+reads=0;oldCollect(true);const oldBodyReads=reads;reads=0;newCollect(true);const newBodyReads=reads;assert.ok(oldBodyReads>1);assert.equal(newBodyReads,1,'one peer-body identity read per collection');
+assert.ok(!newHelpers.includes('[...routes]')&&!newHelpers.includes('.some('));
+// Replacement scheduled as a microtask is observed by the next call; capture is synchronous/local.
+(async()=>{routes.get('E_B').state.body=peer;const prior=opt.peerBodies('E_A');await Promise.resolve().then(()=>{routes.get('E_B').state.body=replacement;});const next=opt.peerBodies('E_A');assert.equal(prior[0],peer);assert.equal(next[0],replacement);assert.notEqual(prior,next);
+ const proof={pass:true,predicateComparisons:cases,collectorComparisons:collects,snapshots,predicateCalls:predicates,states:states.map(s=>s[0]),dynamicPeersAndReservations:true,doorAndStreamTransitions:30,asyncRefresh:true,sourceOnlyApprovedChanges:true,oldBodyReads,newBodyReads};fs.writeFileSync('docs/validation/phase-4b-stage3d/equivalence.json',JSON.stringify(proof,null,2)+'\n');console.log('PASS',JSON.stringify(proof));})().catch(e=>{console.error(e);process.exitCode=1});

@@ -8,7 +8,7 @@ function createEncounterPedestrian(spec,enabled,peers){
  function reason(message){s.status='held';s.reason=message;}
  function inArea(){return BRICKELL_GEOGRAPHY.ready&&spec.fixture.eligible();} // QA activation; P is never repositioned
  function ready(){return !spec.fixture.surfaceFault&&s.group?.userData.surfacesReady&&BRICKELL_GEOGRAPHY.floorData.has(CELL)&&BRICKELL_GEOGRAPHY.chunks.has(CELL)&&MAPPED_CITY.groups.has(CELL)&&MAPPED_CITY.colliders.has(CELL);}
- function boxes(full=false){const out=[],seen=new Set(),add=q=>{if(q===s.body||spec.fixture.peerBody(spec.id,q)||seen.has(q)||!intersects(q))return; /* dynamic peers checked separately, never treated as permanent walls */seen.add(q);out.push(q);};
+ function boxes(full=false){const peerBodies=spec.fixture.peerBodies(spec.id);const out=[],seen=new Set(),add=q=>{if(q===s.body||spec.fixture.peerBody(spec.id,q,peerBodies)||seen.has(q)||!intersects(q))return; /* dynamic peers checked separately, never treated as permanent walls */seen.add(q);out.push(q);};
   for(const q of solids)add(q);
   // Full admission scans once; steady-state reads only the local cells plus retained static references.
   if(full){s.staticBoxes=[];for(const list of MAPPED_CITY.colliders.values())for(const q of list){add(q);if(intersects(q))s.staticBoxes.push(q);}for(const chunk of GEOGRAPHIC_INFILL.chunks.values())for(const q of chunk.colliders){add(q);if(intersects(q))s.staticBoxes.push(q);}}
