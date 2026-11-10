@@ -26,7 +26,7 @@ window.__cityPlaytestQA={
   frames.sort((a,b)=>a-b);this.street={source,before,movement,summary:this.summary(),frameMs:{p50:frames[180],p95:frames[342],p99:frames[356]}};return this.street;
  },
  async stageWitnessedEncounter(progress){
-  const s=CITY_PLAYTEST,g=s.graph,w=POLICE_WORLD;for(const e of [...s.actors.values()])playtestRelease(e,'QA witnessed-encounter staging');
+  const s=CITY_PLAYTEST,g=s.graph,w=POLICE_WORLD;s.epoch++;if(s.pending)await s.pending;for(const e of [...s.actors.values()])playtestRelease(e,'QA witnessed-encounter staging');
   let picked;
   const cameras=w.cameras.filter(cam=>['the-dogs','the-dragons'].includes(s.territoryAt(cam.x,cam.z)));
   for(const cam of cameras){const zone=s.territoryAt(cam.x,cam.z),other=zone==='the-dogs'?'the-dragons':'the-dogs',points=g.near(cam.x,cam.z,44).filter(p=>p.d>4&&g.zone[p.id]===zone).slice(0,32);
@@ -45,9 +45,10 @@ window.__cityPlaytestQA={
  async policeEvidence(progress){
   const s=CITY_PLAYTEST,c=POLICE_WORLD.command;if(!this.street)throw Error('Visit gang boundary first');
   const initial=c.units.map(u=>({id:u.id,kind:u.kind,state:u.state,travelled:u.travelled,initialPatrol:u.initialPatrol||null}));let staging=null;
-  if(!c.incidents.some(e=>e.kind==='gangConfrontation'))staging=await this.stageWitnessedEncounter(progress);
-  const start=c.time;await this.until(()=>{progress('Watching verified sightlines: '+s.confrontations+' confrontations, '+c.metrics.reports+' reports; '+Math.round(c.time-start)+' sim seconds');return c.incidents.some(e=>e.kind==='gangConfrontation');},'witnessed gang confrontation',75000);
-  const incident=c.incidents.find(e=>e.kind==='gangConfrontation');const dispatch=c.units.filter(u=>u.suspectId===incident.suspectId).map(u=>({id:u.id,kind:u.kind,state:u.state,origin:u.origin,travelled:u.travelled}));
+  const fullyDispatched=()=>c.incidents.slice().reverse().find(e=>e.kind==='gangConfrontation'&&['cyborg','mech','drone'].every(kind=>c.units.some(u=>u.kind===kind&&u.suspectId===e.suspectId)));
+  if(!fullyDispatched())staging=await this.stageWitnessedEncounter(progress);
+  const start=c.time;await this.until(()=>{progress('Watching verified sightlines: '+s.confrontations+' confrontations, '+c.metrics.reports+' reports; '+Math.round(c.time-start)+' sim seconds');return fullyDispatched();},'witnessed gang confrontation with all response types',75000);
+  const incident=fullyDispatched();const dispatch=c.units.filter(u=>u.suspectId===incident.suspectId).map(u=>({id:u.id,kind:u.kind,state:u.state,origin:u.origin,travelled:u.travelled}));
   if(!['cyborg','mech','drone'].every(kind=>dispatch.some(u=>u.kind===kind)))throw Error('missing response unit '+JSON.stringify(dispatch));
   const commandStart=c.time;await this.until(()=>c.time-commandStart>8,'dispatch movement',35000);
   return {summary:{incident,dispatch,metrics:c.metrics,staging},initial,incidents:c.incidents.slice(),units:c.units.map(u=>({id:u.id,kind:u.kind,travelled:u.travelled,state:u.state,blocked:u.blockedReason||null,arrivedAt:u.arrivedAt||null}))};

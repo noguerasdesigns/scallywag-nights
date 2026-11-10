@@ -61,9 +61,9 @@ function stepPlaytestDeck(e,dt){
  const occupied=()=>{const blocked=new Set();for(const [p]of d.actors)if(p!==e&&!p.hidden&&Math.abs(p.y-D)<1&&Math.hypot(p.x-e.x,p.z-e.z)<17){const ix=Math.round((p.x-g.x0)/g.step),iz=Math.round((p.z-g.z0)/g.step);for(let z=Math.max(0,iz-2);z<=Math.min(g.h-1,iz+2);z++)for(let x=Math.max(0,ix-2);x<=Math.min(g.w-1,ix+2);x++){const k=z*g.w+x,q=g.point(k);if(Math.hypot(p.x-q[0],p.z-q[1])<1.16)blocked.add(k);}}return blocked;};
  const routeTo=(k,blocks=occupied())=>{const start=g.nearest(e.x,e.z,3);s.route=playtestDeckPath(g,start,k,blocks)||playtestDeckPath(g,start,k);s.goalCell=k;return !!s.route;};
  const traverse=()=>{if(!s.route?.length)return false;if(playtestDeckMove(e,s.route[0],dt,1.18))s.route.shift();return !s.route.length;};
- if(s.yieldTo){const other=s.yieldTo;if(!d.actors.has(other)||Math.hypot(e.x-other.x,e.z-other.z)>2.2){s.yieldTo=null;s.yieldPoint=null;}
+ if(s.yieldTo){const other=s.yieldTo;s.yieldTime=(s.yieldTime||0)+dt;if(s.yieldTime>1.8||!d.actors.has(other)||Math.hypot(e.x-other.x,e.z-other.z)>2.2){s.yieldTo=null;s.yieldPoint=null;s.yieldTime=0;}
   else {if(!s.yieldPoint){const away=Math.atan2(e.z-other.z,e.x-other.x);for(const offset of [1.57,-1.57,.8,-.8,0]){const x=e.x+Math.cos(away+offset)*1.8,z=e.z+Math.sin(away+offset)*1.8,k=g.nearest(x,z,1.3,p=>Math.hypot(p[0]-other.x,p[1]-other.z)>1.65&&![...d.actors].some(([a])=>a!==e&&!a.hidden&&Math.abs(a.y-D)<1.6&&Math.hypot(a.x-p[0],a.z-p[1])<1.25));if(k>=0&&g.component[k]===s.component&&playtestDeckSegment([e.x,e.z],g.point(k))){s.yieldPoint=g.point(k);break;}}}
-   if(s.yieldPoint){e.y=D;s.route=null;if(playtestDeckMove(e,s.yieldPoint,dt,.9)){s.yieldTo=null;s.yieldPoint=null;}return true;}s.yieldTo=null;
+   if(s.yieldPoint){e.y=D;s.route=null;if(playtestDeckMove(e,s.yieldPoint,dt,.9)){s.yieldTo=null;s.yieldPoint=null;s.yieldTime=0;}return true;}s.yieldTo=null;s.yieldTime=0;
   }
  }
  if(s.stage==='walk'){
@@ -71,18 +71,26 @@ function stepPlaytestDeck(e,dt){
   if(s.time<=0&&!d.gates.some(gate=>{const p=g.point(gate.k);return Math.hypot(e.x-p[0],e.z-p[1])<1.35;})){s.stage='dance';s.time=7+s.index%5;s.route=null;}
  }else if(s.stage==='dance'){
   e.y=D;e.vx=e.vz=0;e.pose='dance';e.danceOff=s.index*.41;
-  if(s.time<=0){s.wantsPoolSince??=s.elapsed;const swimming=[...d.actors.values()].filter(v=>v.gate);const free=d.gates.filter(gate=>g.component[gate.k]===s.component&&!swimming.some(v=>v.gate===gate||v.gate.side===gate.side&&Math.abs(v.gate.inside[0]-gate.inside[0])<1.85)).sort((a,b)=>Math.hypot(e.x-a.inside[0],e.z-a.inside[1])-Math.hypot(e.x-b.inside[0],e.z-b.inside[1]));const blocks=occupied(),waiter=[...d.actors.values()].some(v=>v!==s&&v.stage==='dance'&&v.time<=0&&(v.swims||0)<(s.swims||0)),gate=!waiter&&swimming.length<6&&swimming.filter(v=>v.stage==='poolApproach').length<2&&free.find(gate=>routeTo(gate.k,blocks));if(gate){s.gate=gate;s.stage='poolApproach';s.time=Math.max(14,s.route.length*g.step/1.18+8);s.wantsPoolSince=null;}else{s.stage='walk';s.time=4+s.index%4;}}
+  if(s.time<=0){s.wantsPoolSince??=s.elapsed;const swimming=[...d.actors.values()].filter(v=>v.gate);const free=d.gates.filter(gate=>g.component[gate.k]===s.component&&!swimming.some(v=>v.gate===gate||v.exitReady===gate||v.gate.side===gate.side&&Math.abs(v.gate.inside[0]-gate.inside[0])<1.85)).sort((a,b)=>Math.hypot(e.x-a.inside[0],e.z-a.inside[1])-Math.hypot(e.x-b.inside[0],e.z-b.inside[1]));const blocks=occupied(),waiter=[...d.actors.values()].some(v=>v!==s&&v.stage==='dance'&&v.time<=0&&(v.swims||0)<(s.swims||0)),gate=!waiter&&swimming.length<6&&swimming.filter(v=>v.stage==='poolApproach').length<2&&free.find(gate=>routeTo(gate.k,blocks));if(gate){s.gate=gate;s.stage='poolApproach';s.time=Math.max(14,s.route.length*g.step/1.18+8);s.wantsPoolSince=null;}else{s.stage='walk';s.time=4+s.index%4;}}
  }else if(s.stage==='poolApproach'){
-  if(traverse()){s.stage='enter';s.time=12;}else if(s.time<=0){s.stage='walk';s.gate=null;s.route=null;s.time=7;}
+  if(traverse()){s.stage='enter';s.time=12;s.stageStart=s.elapsed;}else if(s.time<=0){s.stage='walk';s.gate=null;s.route=null;s.time=7;}
  }else if(s.stage==='enter'||s.stage==='leave'){
   const k=s.gate,enter=s.stage==='enter',point=enter?k.inside:g.point(k.k),arrived=playtestDeckMove(e,point,dt,.68,true),depth=clamp((k.z-e.z)*k.side/1.35,0,1);
   e.y=D-depth*1.3;e.swimming=depth>.35;e.pose=e.swimming?'swim':null;e.collisionFloor=D;
-  if(arrived){if(enter){s.stage='swim';s.swims=(s.swims||0)+1;s.time=9+s.index%6;s.goal=0;}else{s.stage='walk';s.gate=null;s.time=12+s.index%8;s.route=null;e.y=D;}}
+  if(arrived){if(enter){s.stage='swim';s.swims=(s.swims||0)+1;s.time=9+s.index%6;s.goal=0;s.exitReady=null;}else{s.stage='walk';s.gate=null;s.exitReady=null;s.time=12+s.index%8;s.route=null;e.y=D;}}
+  else if(s.elapsed-(s.stageStart||s.elapsed)>9){if(enter){s.stage='leave';s.stageStart=s.elapsed;}else if(depth>.45){s.stage='swim';s.time=0;s.exitReady=null;s.exitReview=0;}}
  }else if(s.stage==='swim'){
   const [, ,z0,z1]=TOWER.pool,mid=(z0+z1)/2;
   const target=[s.gate.inside[0],s.goal%2?s.gate.inside[1]:mid+s.gate.side*.8];
   e.y=D-1.3;e.pose='swim';e.swimming=true;e.collisionFloor=D;
-  if(s.time<=0){if(playtestDeckMove(e,s.gate.inside,dt,.67,true))s.stage='leave';}
+  if(s.time<=0){
+   if(!s.exitReady||s.elapsed>(s.exitReview||0)){
+    const busy=new Set([...d.actors].filter(([a,v])=>a!==e&&v.gate).flatMap(([,v])=>[v.gate,v.exitReady]).filter(Boolean));
+    const clearGate=gate=>{const p=g.point(gate.k);return !busy.has(gate)&&gate.side===s.gate.side&&g.component[gate.k]===s.component&&![...d.actors].some(([a])=>a!==e&&!a.hidden&&Math.hypot(a.x-p[0],a.z-p[1])<1.28)&&playtestDeckSegment([e.x,e.z],gate.inside,true);};
+    s.exitReady=d.gates.filter(clearGate).sort((a,b)=>Math.hypot(a.inside[0]-e.x,a.inside[1]-e.z)-Math.hypot(b.inside[0]-e.x,b.inside[1]-e.z))[0]||s.gate;s.exitReview=s.elapsed+3;
+   }
+   if(playtestDeckMove(e,s.exitReady.inside,dt,.67,true)){s.gate=s.exitReady;s.exitReady=null;s.stage='leave';s.stageStart=s.elapsed;}
+  }
   else if(playtestDeckMove(e,target,dt,.66,true))s.goal++;
  }
  if(Math.hypot(e.x-before[0],e.z-before[1])<.001&&['walk','poolApproach'].includes(s.stage)){s.stalled+=dt;if(s.stalled>2){if(s.stage==='poolApproach')routeTo(s.gate.k);else s.route=null;s.stalled=0;}} else s.stalled=0;
