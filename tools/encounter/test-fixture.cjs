@@ -10,6 +10,8 @@ const adapter=fs.readFileSync('tools/encounter/actor-adapter.js','utf8'),fixture
 const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('tools/encounter/policy.js','utf8'),ctx);
 // Repeated jitter cannot clear the latch in under .8 s; no rear-policy bypass of hard overlap.
 let latch={blocked:false,clearFor:0},a={id:'a',x:0,y:.06,z:0},w={direction:1,speed:1.25};
-for(let i=0;i<100;i++)assert.equal(ctx.encounterPeerDecision(a,w,[{id:'b',x:i%2?3.79:3.81,y:.06,z:0,direction:-1}],latch,.05,[1,0]),true);
+assert.equal(ctx.encounterPeerDecision(a,w,[{id:'b',x:3.815,y:.06,z:0,direction:-1}],latch,.05,[1,0]),true);
+for(let i=0;i<100;i++)assert.equal(ctx.encounterPeerDecision(a,w,[{id:'b',x:i%2?3.815:3.835,y:.06,z:0,direction:-1}],latch,.05,[1,0]),true);
 assert.equal(ctx.encounterPeerDecision(a,w,[{id:'b',x:-1.9,y:.06,z:0,direction:1}],latch,.05,[1,0]),true);
+const ui=fs.readFileSync('tools/encounter/qa.html','utf8');assert.ok(ui.includes("stopButton=document.getElementById('stop')"));assert.ok(ui.includes('stopButton.onclick=()=>{clearInterval(inspectionTimer)'));assert.ok(!ui.includes('stop.onclick='));
 console.log('PASS protected bytes, deterministic adapter, exact grant/seeds/source hashes, full guards, document cap and jitter');
