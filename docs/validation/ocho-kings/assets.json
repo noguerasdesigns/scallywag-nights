@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ochoking1",
+    "sourceName": "ocho1.glb",
+    "original": "models/source-upload/ochoking1.glb",
+    "runtime": "models/chars/ochoking1.glb",
+    "sha256": "596289aa977651656b98d98549279003aa52e3650ca0aa3e09ef2d27c83ed6e3",
+    "name": "Ocho King 1",
+    "sex": "m",
+    "heightCm": 178,
+    "runtimeSHA256": "aea1ddeea9cbfa60397f8d88d41f7ccfd2b1a22f839f9f881081e400cbec0267",
+    "triangles": 719505,
+    "weightedVertices": 374761,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "ochoking2",
+    "sourceName": "ocho king 2.glb",
+    "original": "models/source-upload/ochoking2.glb",
+    "runtime": "models/chars/ochoking2.glb",
+    "sha256": "1cfe8bb19f9f2c0f0854acca7a012754e85949ea8f8f1851fdd31ff721762135",
+    "name": "Ocho King 2",
+    "sex": "f",
+    "heightCm": 172,
+    "runtimeSHA256": "2116fb5db67e9fef1663fcbf563797521f57c4331fb75520ba3c5c0dac5b0bf1",
+    "triangles": 738307,
+    "weightedVertices": 393257,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "ochoking3",
+    "sourceName": "ocho king 3.glb",
+    "original": "models/source-upload/ochoking3.glb",
+    "runtime": "models/chars/ochoking3.glb",
+    "sha256": "acc6a0a6f5876756b67ae7332f00f04c62d6ceeb5fe9d93dd94fdf5a00f6a7d6",
+    "name": "Ocho King 3",
+    "sex": "f",
+    "heightCm": 172,
+    "runtimeSHA256": "5901a207ac866be525eb9333bd9733acad1cfd68bc302ecdbd49d50a24037c06",
+    "triangles": 745462,
+    "weightedVertices": 392438,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "ochoking4",
+    "sourceName": "ocho king 4.glb",
+    "original": "models/source-upload/ochoking4.glb",
+    "runtime": "models/chars/ochoking4.glb",
+    "sha256": "6e2c01b53415fe3c45b27f32c1cfd206d929d68dbb49eb4319f0de3459140f71",
+    "name": "Ocho King 4",
+    "sex": "m",
+    "heightCm": 178,
+    "runtimeSHA256": "045c0ee73fc1e6b7a4e2c2cc24fbeb1d0c9fb803844818054ad170b306c64cd2",
+    "triangles": 733306,
+    "weightedVertices": 383646,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  }
+]

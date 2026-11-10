@@ -1,0 +1,640 @@
+{
+  "status": "PREPARATION ONLY; no access grants or NPC activation",
+  "protectedRuntime": "3e7c7c4",
+  "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "excludedWays": [
+    "w1060147818",
+    "w1060152486",
+    "w1060155524",
+    "w1077290135",
+    "w1119021874",
+    "w856865193"
+  ],
+  "sourceSHA256": {
+    "index.html": "04afe6d5206fb029fe6d017231b71ddb55f0dae79b6f20acd16b4a775392bacd",
+    "tools/geographic-npc-pilot.js": "26744c71a9a49652a0c997da8bd386b05462c9e39450964734bae61e2caca4b7",
+    "config/pedestrian-admissions.json": "cfec75857caa3b1683e4244f85aa4ecce2b627296932381d4f920e2a58728c87",
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "models/chars/civ_m1.glb": "997ef53e592f49779ec6f8ffb1fecadb352d4d9a184a063180b002508d850557",
+    "models/chars/civ_m2.glb": "ce87009eea122b0e5cbdd066623e6737f483098b9be929a97a5dc2f9f2a22e37"
+  },
+  "areas": {
+    "OK": {
+      "searchBoundsXZ": [
+        650,
+        -180,
+        1050,
+        150
+      ],
+      "reviewedSidewalkWays": 59,
+      "rejections": {
+        "buffer-road-water-building-or-crossing": 24,
+        "multi-cell-candidate-held": 3
+      },
+      "offlinePassingSegments": 22,
+      "records": [
+        {
+          "id": "OK-w859935412-0",
+          "slotProposal": "OK",
+          "areaProposal": "Little Havana",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "ochoking1",
+          "osmWayId": "w859935412",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 0,
+            "nodeIds": [
+              "8015185426",
+              "8015185425"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7660348,
+                "lon": -80.2111689
+              },
+              {
+                "lat": 25.7662941,
+                "lon": -80.2111776
+              }
+            ],
+            "worldXZ": [
+              [
+                838.2438387787745,
+                -35.23385884978313
+              ],
+              [
+                837.3692772630217,
+                -63.96020428953497
+              ]
+            ],
+            "clipFractions": [
+              0.15204871333592512,
+              0.8479512866640748
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              838.1108628255712,
+              -39.60166271274072
+            ],
+            [
+              837.502253216225,
+              -59.592400426577385
+            ]
+          ],
+          "proposedSpawnXZ": [
+            837.8065580208981,
+            -49.59703156965905
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000007,
+          "cellKeys": [
+            "3_-1.json"
+          ],
+          "mapEnvelope": {
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 2.7167157699156848,
+            "buildingCentrelineClearance": 1.9717856604901849
+          },
+          "distanceToExistingSpawn": 34.77363247485253,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OK-w859922167-4",
+          "slotProposal": "OK",
+          "areaProposal": "Little Havana",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "ochoking1",
+          "osmWayId": "w859922167",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 4,
+            "nodeIds": [
+              "8015060546",
+              "8015060545"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7660218,
+                "lon": -80.2116926
+              },
+              {
+                "lat": 25.766029,
+                "lon": -80.2113479
+              }
+            ],
+            "worldXZ": [
+              [
+                785.7088541551708,
+                -33.790435193532836
+              ],
+              [
+                820.2874578482003,
+                -34.59018302305039
+              ]
+            ],
+            "clipFractions": [
+              0.21088114064617008,
+              0.7891188593538299
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              793.0008295439087,
+              -33.959086928050795
+            ],
+            [
+              812.9954824594624,
+              -34.421531288532435
+            ]
+          ],
+          "proposedSpawnXZ": [
+            802.9981560016856,
+            -34.190309108291615
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.00000000000006,
+          "cellKeys": [
+            "3_-1.json"
+          ],
+          "mapEnvelope": {
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 4.870505695000144,
+            "buildingCentrelineClearance": 2.0981273095282007
+          },
+          "distanceToExistingSpawn": 38.64878315208525,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OK-w859922177-10",
+          "slotProposal": "OK",
+          "areaProposal": "Little Havana",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "ochoking1",
+          "osmWayId": "w859922177",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 10,
+            "nodeIds": [
+              "8015060495",
+              "8015060494"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7658684,
+                "lon": -80.2111054
+              },
+              {
+                "lat": 25.7658714,
+                "lon": -80.2103593
+              }
+            ],
+            "worldXZ": [
+              [
+                844.6150315477063,
+                -16.7997368650532
+              ],
+              [
+                919.4602835401237,
+                -17.137082939015063
+              ]
+            ],
+            "clipFractions": [
+              0.36639234742424026,
+              0.6336076525757598
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              872.0377591187669,
+              -16.923337884986438
+            ],
+            [
+              892.0375559690631,
+              -17.013481919081826
+            ]
+          ],
+          "proposedSpawnXZ": [
+            882.037657543915,
+            -16.968409902034132
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000025,
+          "cellKeys": [
+            "3_-1.json"
+          ],
+          "mapEnvelope": {
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 3.9326261723431393,
+            "buildingCentrelineClearance": 1.859042933103755
+          },
+          "distanceToExistingSpawn": 45.62738458722862,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OK-w859922138-6",
+          "slotProposal": "OK",
+          "areaProposal": "Little Havana",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "ochoking1",
+          "osmWayId": "w859922138",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 6,
+            "nodeIds": [
+              "12030002745",
+              "12030002746"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7657596,
+                "lon": -80.2114908
+              },
+              {
+                "lat": 25.7650085,
+                "lon": -80.2114723
+              }
+            ],
+            "worldXZ": [
+              [
+                805.9542342838557,
+                -4.743979179902857
+              ],
+              [
+                807.8151533704021,
+                78.46607830766119
+              ]
+            ],
+            "clipFractions": [
+              0.37985226219149976,
+              0.6201477378085002
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              806.6611086086357,
+              26.86354939383309
+            ],
+            [
+              807.1082790456221,
+              46.85854973392524
+            ]
+          ],
+          "proposedSpawnXZ": [
+            806.8846938271289,
+            36.86104956387917
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.999999999999993,
+          "cellKeys": [
+            "3_0.json"
+          ],
+          "mapEnvelope": {
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 3.2711492064524346,
+            "buildingCentrelineClearance": 1.7208983360787296
+          },
+          "distanceToExistingSpawn": 59.57054722227505,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OK-w859922167-3",
+          "slotProposal": "OK",
+          "areaProposal": "Little Havana",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "ochoking1",
+          "osmWayId": "w859922167",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 3,
+            "nodeIds": [
+              "8015060547",
+              "8015060546"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7660133,
+                "lon": -80.2119966
+              },
+              {
+                "lat": 25.7660218,
+                "lon": -80.2116926
+              }
+            ],
+            "worldXZ": [
+              [
+                755.2130838589575,
+                -32.846990619540776
+              ],
+              [
+                785.7088541551708,
+                -33.790435193532836
+              ]
+            ],
+            "clipFractions": [
+              0.17224248226607766,
+              0.8277575177339223
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              760.4657510333934,
+              -33.00949185484563
+            ],
+            [
+              780.4561869807349,
+              -33.627933958227985
+            ]
+          ],
+          "proposedSpawnXZ": [
+            770.4609690070641,
+            -33.3187129065368
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.99999999999992,
+          "cellKeys": [
+            "3_-1.json"
+          ],
+          "mapEnvelope": {
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 3.604214378556348,
+            "buildingCentrelineClearance": 4.0255876515785
+          },
+          "distanceToExistingSpawn": 68.53406392891428,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OK-w859935412-1",
+          "slotProposal": "OK",
+          "areaProposal": "Little Havana",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "ochoking1",
+          "osmWayId": "w859935412",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 1,
+            "nodeIds": [
+              "8015185425",
+              "8015185424"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7662941,
+                "lon": -80.2111776
+              },
+              {
+                "lat": 25.7667219,
+                "lon": -80.2111905
+              }
+            ],
+            "worldXZ": [
+              [
+                837.3692772630217,
+                -63.96020428953497
+              ],
+              [
+                836.0722171046096,
+                -111.3537005562593
+              ]
+            ],
+            "clipFractions": [
+              0.28907955981513234,
+              0.7109204401848677
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              836.9943236833742,
+              -77.66069532841976
+            ],
+            [
+              836.4471706842571,
+              -97.6532095173745
+            ]
+          ],
+          "proposedSpawnXZ": [
+            836.7207471838157,
+            -87.65695242289713
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.99999999999999,
+          "cellKeys": [
+            "3_-1.json"
+          ],
+          "mapEnvelope": {
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 5.4607937783947,
+            "buildingCentrelineClearance": 4.820913272186424
+          },
+          "distanceToExistingSpawn": 72.80792112403347,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2175 @@
+{
+  "pass": true,
+  "rows": [
+    {
+      "id": "ochoking1",
+      "report": {
+        "ok": true,
+        "file": "ochoking1",
+        "triangles": 719505,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_1a424b0b-05b5-4ee8-bfd9-4c116b064fcd",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            837.5933484882089,
+            0.04671252275844474,
+            -50.00309252480243
+          ],
+          "max": [
+            838.0967727644419,
+            1.8241064672425868,
+            -49.22978477733679
+          ],
+          "signature": 85350254.25295569,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.20000001788139343
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            837.4077394608095,
+            0.045286588774710784,
+            -49.98539370300838
+          ],
+          "max": [
+            838.3539510964615,
+            1.857608979360812,
+            -49.23820627438517
+          ],
+          "signature": 85379205.6387974,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            837.4798613365238,
+            0.04521842115803944,
+            -49.96999000108815
+          ],
+          "max": [
+            838.3645997059834,
+            1.9262888070334938,
+            -49.22344178448072
+          ],
+          "signature": 85397424.12810607,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            837.4810515025289,
+            0.04001156658192513,
+            -50.007415853827695
+          ],
+          "max": [
+            838.2225873558264,
+            1.8363884916911095,
+            -49.207176493527484
+          ],
+          "signature": 85376896.88994372,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            837.543255907723,
+            0.03852590962922279,
+            -49.96888863798352
+          ],
+          "max": [
+            838.0818356337894,
+            1.8303692613922458,
+            -49.189204960742316
+          ],
+          "signature": 85363860.29705559,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        }
+      ],
+      "elapsedMs": 3146.2999999821186,
+      "highResolution": true
+    },
+    {
+      "id": "ochoking4",
+      "report": {
+        "ok": true,
+        "file": "ochoking4",
+        "triangles": 733306,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_6e1d0979-291f-445e-85c3-9b9bece72e24",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            837.562745925564,
+            0.03793835705234862,
+            -49.97022595356673
+          ],
+          "max": [
+            838.1034897880639,
+            1.8303360435095908,
+            -49.19795010310633
+          ],
+          "signature": 87358690.67470361,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            837.4027940275446,
+            0.036974501522214716,
+            -49.95525176187827
+          ],
+          "max": [
+            838.3781632485449,
+            1.8577692658712912,
+            -49.20869961927177
+          ],
+          "signature": 87377420.8572257,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            837.4435435457907,
+            0.04244678476872008,
+            -49.99309026022565
+          ],
+          "max": [
+            838.3844378592684,
+            1.9262397988745286,
+            -49.20127787018855
+          ],
+          "signature": 87397375.23840153,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            837.4365556402158,
+            0.03744628948623468,
+            -50.03278084885662
+          ],
+          "max": [
+            838.245000341661,
+            1.8364310286038625,
+            -49.199205525759815
+          ],
+          "signature": 87376393.84894212,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            837.5150537955237,
+            0.03807719963949476,
+            -49.97068568318967
+          ],
+          "max": [
+            838.1252577033213,
+            1.8283329266339239,
+            -49.18239729766931
+          ],
+          "signature": 87364292.7462964,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 1019.2000000178814,
+      "highResolution": true
+    },
+    {
+      "id": "ochoking2",
+      "report": {
+        "ok": true,
+        "file": "ochoking2",
+        "triangles": 738307,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_5e967079-c4d3-4557-839d-e5954a85f700",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.722,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            837.5784141531846,
+            0.04076453758023808,
+            -49.93688252088623
+          ],
+          "max": [
+            838.0782498909452,
+            1.7672148835709587,
+            -49.19919849320338
+          ],
+          "signature": 89584587.28078789,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            837.402610355594,
+            0.04041941599403598,
+            -49.92349548175754
+          ],
+          "max": [
+            838.3251705621012,
+            1.7983320681604864,
+            -49.20990887925815
+          ],
+          "signature": 89605612.88611525,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            837.483354472958,
+            0.04245461683642664,
+            -49.88782683306459
+          ],
+          "max": [
+            838.3566327379879,
+            1.8642292140019698,
+            -49.30338784511465
+          ],
+          "signature": 89623079.41588588,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            837.4729390469467,
+            0.03953505241485535,
+            -49.94648669479888
+          ],
+          "max": [
+            838.2040112696786,
+            1.7775193286897284,
+            -49.24510767015161
+          ],
+          "signature": 89601854.57249333,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            837.5319429076836,
+            0.0514435165903265,
+            -49.99312535443833
+          ],
+          "max": [
+            838.0738978263338,
+            1.774043714007438,
+            -49.24379067649766
+          ],
+          "signature": 89580796.65289547,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 981.6999999880791,
+      "highResolution": true
+    },
+    {
+      "id": "ochoking3",
+      "report": {
+        "ok": true,
+        "file": "ochoking3",
+        "triangles": 745462,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_6aadacd7-f148-4421-8311-c09f8543360b",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.722,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            837.575856239483,
+            0.05006478478977475,
+            -49.98660874568598
+          ],
+          "max": [
+            838.0732462813528,
+            1.775429191704485,
+            -49.245394749002415
+          ],
+          "signature": 89379476.6289228,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            837.4047790439906,
+            0.04753846979023335,
+            -49.96847920816173
+          ],
+          "max": [
+            838.3293286981304,
+            1.800129036768737,
+            -49.25438923120119
+          ],
+          "signature": 89407041.83706911,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            837.4954204985488,
+            0.04180840241186323,
+            -49.88512102706986
+          ],
+          "max": [
+            838.3564988725412,
+            1.8659202685577716,
+            -49.30351224033846
+          ],
+          "signature": 89425506.57398541,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            837.4872148042302,
+            0.038353959443736804,
+            -49.94816352105231
+          ],
+          "max": [
+            838.2038878826893,
+            1.7792566905407203,
+            -49.255899465668136
+          ],
+          "signature": 89404918.52271388,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            837.5519427840429,
+            0.039554585578056446,
+            -49.93865502185524
+          ],
+          "max": [
+            838.0749465566823,
+            1.7721315834016589,
+            -49.18638866851883
+          ],
+          "signature": 89394058.9364912,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        }
+      ],
+      "elapsedMs": 966.5,
+      "highResolution": true
+    }
+  ],
+  "actual": [
+    {
+      "id": "ochoking1",
+      "start": [
+        838.3,
+        -31.5
+      ],
+      "end": [
+        835.8983366177736,
+        -31.5
+      ],
+      "distance": 2.4016633822263884,
+      "clip": "run",
+      "model": "ochoking1"
+    },
+    {
+      "id": "ochoking4",
+      "start": [
+        838.3,
+        -31.5
+      ],
+      "end": [
+        835.4068591329925,
+        -31.5
+      ],
+      "distance": 2.893140867007446,
+      "clip": "run",
+      "model": "ochoking4"
+    },
+    {
+      "id": "ochoking2",
+      "start": [
+        838.3,
+        -31.5
+      ],
+      "end": [
+        834.8559702100227,
+        -31.5
+      ],
+      "distance": 3.4440297899772077,
+      "clip": "run",
+      "model": "ochoking2"
+    },
+    {
+      "id": "ochoking3",
+      "start": [
+        838.3,
+        -31.5
+      ],
+      "end": [
+        834.8610160262556,
+        -31.5
+      ],
+      "distance": 3.438983973744371,
+      "clip": "run",
+      "model": "ochoking3"
+    }
+  ],
+  "rename": {
+    "id": "ochoking1",
+    "name": "Ocho Rename QA",
+    "source": "ochoking1"
+  },
+  "live": {
+    "eligible": true,
+    "active": 4,
+    "pending": false,
+    "cap": 4,
+    "site": {
+      "neighborhood": "Little Havana",
+      "landmark": "Ocho Quick Mart",
+      "buildingId": "w435518187:0",
+      "cell": "3_-1.json",
+      "yaw": -1.5527108183322593,
+      "standingOnly": true,
+      "navigationGrant": false,
+      "ownerDecision": "Apply the OT Boys treatment to these four Ocho Kings characters, in their existing territory. Standing placements only; no new route grant.",
+      "sourceWay": "w859935412",
+      "sourceSegment": {
+        "index": 0,
+        "nodeIds": [
+          "8015185426",
+          "8015185425"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7660348,
+            "lon": -80.2111689
+          },
+          {
+            "lat": 25.7662941,
+            "lon": -80.2111776
+          }
+        ],
+        "worldXZ": [
+          [
+            838.2438387787745,
+            -35.23385884978313
+          ],
+          [
+            837.3692772630217,
+            -63.96020428953497
+          ]
+        ],
+        "clipFractions": [
+          0.15204871333592512,
+          0.8479512866640748
+        ]
+      },
+      "sourceSHA256": {
+        "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+        "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+      },
+      "physicalEvidence": "docs/validation/ocho-kings/physical.json",
+      "members": [
+        {
+          "id": "ochoking1",
+          "xz": [
+            838.0500018646366,
+            -41.60073648412438
+          ]
+        },
+        {
+          "id": "ochoking2",
+          "xz": [
+            837.8978494623,
+            -46.59842091258355
+          ]
+        },
+        {
+          "id": "ochoking3",
+          "xz": [
+            837.7152665794962,
+            -52.595642226734554
+          ]
+        },
+        {
+          "id": "ochoking4",
+          "xz": [
+            837.5631141771596,
+            -57.59332665519372
+          ]
+        }
+      ]
+    },
+    "errors": {},
+    "actors": [
+      {
+        "id": "ochoking2",
+        "name": "Ocho King 2",
+        "model": "ochoking2",
+        "visible": true,
+        "position": [
+          837.8978494623,
+          0.06,
+          -46.59842091258355
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 393257,
+          "min": [
+            837.7175446958177,
+            0.06067416361354461,
+            -46.92435996171718
+          ],
+          "max": [
+            838.0752713565321,
+            1.780674311203816,
+            -46.270194331859514
+          ]
+        }
+      },
+      {
+        "id": "ochoking3",
+        "name": "Ocho King 3",
+        "model": "ochoking3",
+        "visible": true,
+        "position": [
+          837.7152665794962,
+          0.06,
+          -52.595642226734554
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 392438,
+          "min": [
+            837.5396572276439,
+            0.06067416898667049,
+            -52.92082039233893
+          ],
+          "max": [
+            837.8895154575154,
+            1.7806742050673594,
+            -52.26840684135639
+          ]
+        }
+      },
+      {
+        "id": "ochoking4",
+        "name": "Ocho King 4",
+        "model": "ochoking4",
+        "visible": true,
+        "position": [
+          837.5631141771596,
+          0.06,
+          -57.59332665519372
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 383646,
+          "min": [
+            837.3728085134669,
+            0.060000070857824966,
+            -57.95558667757105
+          ],
+          "max": [
+            837.756936153895,
+            1.840000335620478,
+            -57.229781823656204
+          ]
+        }
+      },
+      {
+        "id": "ochoking1",
+        "name": "Ocho Rename QA",
+        "model": "ochoking1",
+        "visible": true,
+        "position": [
+          838.0500018646366,
+          0.06,
+          -41.60073648412438
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 374761,
+          "min": [
+            837.8616432627068,
+            0.06000007027906766,
+            -41.95276506111837
+          ],
+          "max": [
+            838.2381649186335,
+            1.8400003275499417,
+            -41.250753828582894
+          ]
+        }
+      }
+    ],
+    "world": {
+      "chunks": 43,
+      "floorTiles": 43,
+      "mappedChunks": 40,
+      "geometries": 3581,
+      "textures": 397,
+      "programs": 67,
+      "fullFrameDrawCalls": 1,
+      "fullFrameTriangles": 1,
+      "lastRenderCpuMs": 0,
+      "heapUsedBytes": 1607751927,
+      "heapLimitBytes": 4395630592,
+      "uniqueGeometryObjects": 11350,
+      "uniqueGeometryBufferBytes": 408906766,
+      "visibleGeometryBufferBytes": 242664060,
+      "floorGridCells": 5753,
+      "floorTriangleReferences": 168159,
+      "uniqueFloorTriangles": 68552,
+      "mappedColliderCells": 40,
+      "mappedColliderRecords": 62171,
+      "pixelRatio": 1,
+      "canvasPixels": [
+        1048,
+        720
+      ],
+      "effectScale": 0.95,
+      "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+    },
+    "flags": {
+      "NPCS_ENABLED": false,
+      "VEHICLES_ENABLED": false
+    },
+    "roots": 4,
+    "bodies": 4,
+    "groups": {
+      "red-notice": {
+        "id": "red-notice",
+        "name": "Red Notice",
+        "type": "gang",
+        "color": "#d83c4b",
+        "style": "stealth",
+        "turf": 5,
+        "deployed": false,
+        "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+        "covert": true
+      },
+      "ot-boys": {
+        "id": "ot-boys",
+        "name": "OT Boys",
+        "type": "gang",
+        "color": "#37a989",
+        "style": "original",
+        "turf": 5,
+        "deployed": true,
+        "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+        "geographicHome": "Overtown"
+      }
+    },
+    "names": {
+      "ochoking1": "Ocho Rename QA",
+      "ochoking2": "Ocho King 2",
+      "ochoking3": "Ocho King 3",
+      "ochoking4": "Ocho King 4"
+    }
+  },
+  "cycles": [
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Little Havana",
+        "landmark": "Ocho Quick Mart",
+        "buildingId": "w435518187:0",
+        "cell": "3_-1.json",
+        "yaw": -1.5527108183322593,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the OT Boys treatment to these four Ocho Kings characters, in their existing territory. Standing placements only; no new route grant.",
+        "sourceWay": "w859935412",
+        "sourceSegment": {
+          "index": 0,
+          "nodeIds": [
+            "8015185426",
+            "8015185425"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7660348,
+              "lon": -80.2111689
+            },
+            {
+              "lat": 25.7662941,
+              "lon": -80.2111776
+            }
+          ],
+          "worldXZ": [
+            [
+              838.2438387787745,
+              -35.23385884978313
+            ],
+            [
+              837.3692772630217,
+              -63.96020428953497
+            ]
+          ],
+          "clipFractions": [
+            0.15204871333592512,
+            0.8479512866640748
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ocho-kings/physical.json",
+        "members": [
+          {
+            "id": "ochoking1",
+            "xz": [
+              838.0500018646366,
+              -41.60073648412438
+            ]
+          },
+          {
+            "id": "ochoking2",
+            "xz": [
+              837.8978494623,
+              -46.59842091258355
+            ]
+          },
+          {
+            "id": "ochoking3",
+            "xz": [
+              837.7152665794962,
+              -52.595642226734554
+            ]
+          },
+          {
+            "id": "ochoking4",
+            "xz": [
+              837.5631141771596,
+              -57.59332665519372
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 43,
+        "floorTiles": 43,
+        "mappedChunks": 40,
+        "geometries": 3603,
+        "textures": 398,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1599261459,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11246,
+        "uniqueGeometryBufferBytes": 321307770,
+        "visibleGeometryBufferBytes": 155260096,
+        "floorGridCells": 5753,
+        "floorTriangleReferences": 168159,
+        "uniqueFloorTriangles": 68552,
+        "mappedColliderCells": 40,
+        "mappedColliderRecords": 62171,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "ochoking1": "Ocho Rename QA",
+        "ochoking2": "Ocho King 2",
+        "ochoking3": "Ocho King 3",
+        "ochoking4": "Ocho King 4"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Little Havana",
+        "landmark": "Ocho Quick Mart",
+        "buildingId": "w435518187:0",
+        "cell": "3_-1.json",
+        "yaw": -1.5527108183322593,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the OT Boys treatment to these four Ocho Kings characters, in their existing territory. Standing placements only; no new route grant.",
+        "sourceWay": "w859935412",
+        "sourceSegment": {
+          "index": 0,
+          "nodeIds": [
+            "8015185426",
+            "8015185425"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7660348,
+              "lon": -80.2111689
+            },
+            {
+              "lat": 25.7662941,
+              "lon": -80.2111776
+            }
+          ],
+          "worldXZ": [
+            [
+              838.2438387787745,
+              -35.23385884978313
+            ],
+            [
+              837.3692772630217,
+              -63.96020428953497
+            ]
+          ],
+          "clipFractions": [
+            0.15204871333592512,
+            0.8479512866640748
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ocho-kings/physical.json",
+        "members": [
+          {
+            "id": "ochoking1",
+            "xz": [
+              838.0500018646366,
+              -41.60073648412438
+            ]
+          },
+          {
+            "id": "ochoking2",
+            "xz": [
+              837.8978494623,
+              -46.59842091258355
+            ]
+          },
+          {
+            "id": "ochoking3",
+            "xz": [
+              837.7152665794962,
+              -52.595642226734554
+            ]
+          },
+          {
+            "id": "ochoking4",
+            "xz": [
+              837.5631141771596,
+              -57.59332665519372
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "ochoking1",
+          "name": "Ocho Rename QA",
+          "model": "ochoking1",
+          "visible": true,
+          "position": [
+            838.0500018646366,
+            0.06,
+            -41.60073648412438
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 374761,
+            "min": [
+              837.8616432627068,
+              0.06000007027906766,
+              -41.95276506111837
+            ],
+            "max": [
+              838.2381649186335,
+              1.8400003275499417,
+              -41.250753828582894
+            ]
+          }
+        },
+        {
+          "id": "ochoking2",
+          "name": "Ocho King 2",
+          "model": "ochoking2",
+          "visible": true,
+          "position": [
+            837.8978494623,
+            0.06,
+            -46.59842091258355
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 393257,
+            "min": [
+              837.7175446958177,
+              0.06067416361354461,
+              -46.92435996171718
+            ],
+            "max": [
+              838.0752713565321,
+              1.780674311203816,
+              -46.270194331859514
+            ]
+          }
+        },
+        {
+          "id": "ochoking3",
+          "name": "Ocho King 3",
+          "model": "ochoking3",
+          "visible": true,
+          "position": [
+            837.7152665794962,
+            0.06,
+            -52.595642226734554
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 392438,
+            "min": [
+              837.5396572276439,
+              0.06067416898667049,
+              -52.92082039233893
+            ],
+            "max": [
+              837.8895154575154,
+              1.7806742050673594,
+              -52.26840684135639
+            ]
+          }
+        },
+        {
+          "id": "ochoking4",
+          "name": "Ocho King 4",
+          "model": "ochoking4",
+          "visible": true,
+          "position": [
+            837.5631141771596,
+            0.06,
+            -57.59332665519372
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 383646,
+            "min": [
+              837.3728085134669,
+              0.060000070857824966,
+              -57.95558667757105
+            ],
+            "max": [
+              837.756936153895,
+              1.840000335620478,
+              -57.229781823656204
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 43,
+        "floorTiles": 43,
+        "mappedChunks": 40,
+        "geometries": 3603,
+        "textures": 402,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1627147270,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11373,
+        "uniqueGeometryBufferBytes": 408936610,
+        "visibleGeometryBufferBytes": 242670312,
+        "floorGridCells": 5753,
+        "floorTriangleReferences": 168159,
+        "uniqueFloorTriangles": 68552,
+        "mappedColliderCells": 40,
+        "mappedColliderRecords": 62171,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "ochoking1": "Ocho Rename QA",
+        "ochoking2": "Ocho King 2",
+        "ochoking3": "Ocho King 3",
+        "ochoking4": "Ocho King 4"
+      }
+    },
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Little Havana",
+        "landmark": "Ocho Quick Mart",
+        "buildingId": "w435518187:0",
+        "cell": "3_-1.json",
+        "yaw": -1.5527108183322593,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the OT Boys treatment to these four Ocho Kings characters, in their existing territory. Standing placements only; no new route grant.",
+        "sourceWay": "w859935412",
+        "sourceSegment": {
+          "index": 0,
+          "nodeIds": [
+            "8015185426",
+            "8015185425"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7660348,
+              "lon": -80.2111689
+            },
+            {
+              "lat": 25.7662941,
+              "lon": -80.2111776
+            }
+          ],
+          "worldXZ": [
+            [
+              838.2438387787745,
+              -35.23385884978313
+            ],
+            [
+              837.3692772630217,
+              -63.96020428953497
+            ]
+          ],
+          "clipFractions": [
+            0.15204871333592512,
+            0.8479512866640748
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ocho-kings/physical.json",
+        "members": [
+          {
+            "id": "ochoking1",
+            "xz": [
+              838.0500018646366,
+              -41.60073648412438
+            ]
+          },
+          {
+            "id": "ochoking2",
+            "xz": [
+              837.8978494623,
+              -46.59842091258355
+            ]
+          },
+          {
+            "id": "ochoking3",
+            "xz": [
+              837.7152665794962,
+              -52.595642226734554
+            ]
+          },
+          {
+            "id": "ochoking4",
+            "xz": [
+              837.5631141771596,
+              -57.59332665519372
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 43,
+        "floorTiles": 43,
+        "mappedChunks": 40,
+        "geometries": 3608,
+        "textures": 398,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1606808009,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11246,
+        "uniqueGeometryBufferBytes": 321307770,
+        "visibleGeometryBufferBytes": 155288896,
+        "floorGridCells": 5753,
+        "floorTriangleReferences": 168159,
+        "uniqueFloorTriangles": 68552,
+        "mappedColliderCells": 40,
+        "mappedColliderRecords": 62171,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "ochoking1": "Ocho Rename QA",
+        "ochoking2": "Ocho King 2",
+        "ochoking3": "Ocho King 3",
+        "ochoking4": "Ocho King 4"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Little Havana",
+        "landmark": "Ocho Quick Mart",
+        "buildingId": "w435518187:0",
+        "cell": "3_-1.json",
+        "yaw": -1.5527108183322593,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the OT Boys treatment to these four Ocho Kings characters, in their existing territory. Standing placements only; no new route grant.",
+        "sourceWay": "w859935412",
+        "sourceSegment": {
+          "index": 0,
+          "nodeIds": [
+            "8015185426",
+            "8015185425"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7660348,
+              "lon": -80.2111689
+            },
+            {
+              "lat": 25.7662941,
+              "lon": -80.2111776
+            }
+          ],
+          "worldXZ": [
+            [
+              838.2438387787745,
+              -35.23385884978313
+            ],
+            [
+              837.3692772630217,
+              -63.96020428953497
+            ]
+          ],
+          "clipFractions": [
+            0.15204871333592512,
+            0.8479512866640748
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ocho-kings/physical.json",
+        "members": [
+          {
+            "id": "ochoking1",
+            "xz": [
+              838.0500018646366,
+              -41.60073648412438
+            ]
+          },
+          {
+            "id": "ochoking2",
+            "xz": [
+              837.8978494623,
+              -46.59842091258355
+            ]
+          },
+          {
+            "id": "ochoking3",
+            "xz": [
+              837.7152665794962,
+              -52.595642226734554
+            ]
+          },
+          {
+            "id": "ochoking4",
+            "xz": [
+              837.5631141771596,
+              -57.59332665519372
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "ochoking1",
+          "name": "Ocho Rename QA",
+          "model": "ochoking1",
+          "visible": true,
+          "position": [
+            838.0500018646366,
+            0.06,
+            -41.60073648412438
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 374761,
+            "min": [
+              837.8616432627068,
+              0.06000007027906766,
+              -41.95276506111837
+            ],
+            "max": [
+              838.2381649186335,
+              1.8400003275499417,
+              -41.250753828582894
+            ]
+          }
+        },
+        {
+          "id": "ochoking2",
+          "name": "Ocho King 2",
+          "model": "ochoking2",
+          "visible": true,
+          "position": [
+            837.8978494623,
+            0.06,
+            -46.59842091258355
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 393257,
+            "min": [
+              837.7175446958177,
+              0.06067416361354461,
+              -46.92435996171718
+            ],
+            "max": [
+              838.0752713565321,
+              1.780674311203816,
+              -46.270194331859514
+            ]
+          }
+        },
+        {
+          "id": "ochoking3",
+          "name": "Ocho King 3",
+          "model": "ochoking3",
+          "visible": true,
+          "position": [
+            837.7152665794962,
+            0.06,
+            -52.595642226734554
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 392438,
+            "min": [
+              837.5396572276439,
+              0.06067416898667049,
+              -52.92082039233893
+            ],
+            "max": [
+              837.8895154575154,
+              1.7806742050673594,
+              -52.26840684135639
+            ]
+          }
+        },
+        {
+          "id": "ochoking4",
+          "name": "Ocho King 4",
+          "model": "ochoking4",
+          "visible": true,
+          "position": [
+            837.5631141771596,
+            0.06,
+            -57.59332665519372
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 383646,
+            "min": [
+              837.3728085134669,
+              0.060000070857824966,
+              -57.95558667757105
+            ],
+            "max": [
+              837.756936153895,
+              1.840000335620478,
+              -57.229781823656204
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 43,
+        "floorTiles": 43,
+        "mappedChunks": 40,
+        "geometries": 3608,
+        "textures": 402,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1609166376,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11373,
+        "uniqueGeometryBufferBytes": 408936610,
+        "visibleGeometryBufferBytes": 242670312,
+        "floorGridCells": 5753,
+        "floorTriangleReferences": 168159,
+        "uniqueFloorTriangles": 68552,
+        "mappedColliderCells": 40,
+        "mappedColliderRecords": 62171,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.8999999999999999,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "ochoking1": "Ocho Rename QA",
+        "ochoking2": "Ocho King 2",
+        "ochoking3": "Ocho King 3",
+        "ochoking4": "Ocho King 4"
+      }
+    },
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Little Havana",
+        "landmark": "Ocho Quick Mart",
+        "buildingId": "w435518187:0",
+        "cell": "3_-1.json",
+        "yaw": -1.5527108183322593,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the OT Boys treatment to these four Ocho Kings characters, in their existing territory. Standing placements only; no new route grant.",
+        "sourceWay": "w859935412",
+        "sourceSegment": {
+          "index": 0,
+          "nodeIds": [
+            "8015185426",
+            "8015185425"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7660348,
+              "lon": -80.2111689
+            },
+            {
+              "lat": 25.7662941,
+              "lon": -80.2111776
+            }
+          ],
+          "worldXZ": [
+            [
+              838.2438387787745,
+              -35.23385884978313
+            ],
+            [
+              837.3692772630217,
+              -63.96020428953497
+            ]
+          ],
+          "clipFractions": [
+            0.15204871333592512,
+            0.8479512866640748
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ocho-kings/physical.json",
+        "members": [
+          {
+            "id": "ochoking1",
+            "xz": [
+              838.0500018646366,
+              -41.60073648412438
+            ]
+          },
+          {
+            "id": "ochoking2",
+            "xz": [
+              837.8978494623,
+              -46.59842091258355
+            ]
+          },
+          {
+            "id": "ochoking3",
+            "xz": [
+              837.7152665794962,
+              -52.595642226734554
+            ]
+          },
+          {
+            "id": "ochoking4",
+            "xz": [
+              837.5631141771596,
+              -57.59332665519372
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 43,
+        "floorTiles": 43,
+        "mappedChunks": 40,
+        "geometries": 3608,
+        "textures": 398,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1628414480,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11246,
+        "uniqueGeometryBufferBytes": 321307770,
+        "visibleGeometryBufferBytes": 155260096,
+        "floorGridCells": 5753,
+        "floorTriangleReferences": 168159,
+        "uniqueFloorTriangles": 68552,
+        "mappedColliderCells": 40,
+        "mappedColliderRecords": 62171,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.8999999999999999,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "ochoking1": "Ocho Rename QA",
+        "ochoking2": "Ocho King 2",
+        "ochoking3": "Ocho King 3",
+        "ochoking4": "Ocho King 4"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Little Havana",
+        "landmark": "Ocho Quick Mart",
+        "buildingId": "w435518187:0",
+        "cell": "3_-1.json",
+        "yaw": -1.5527108183322593,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the OT Boys treatment to these four Ocho Kings characters, in their existing territory. Standing placements only; no new route grant.",
+        "sourceWay": "w859935412",
+        "sourceSegment": {
+          "index": 0,
+          "nodeIds": [
+            "8015185426",
+            "8015185425"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7660348,
+              "lon": -80.2111689
+            },
+            {
+              "lat": 25.7662941,
+              "lon": -80.2111776
+            }
+          ],
+          "worldXZ": [
+            [
+              838.2438387787745,
+              -35.23385884978313
+            ],
+            [
+              837.3692772630217,
+              -63.96020428953497
+            ]
+          ],
+          "clipFractions": [
+            0.15204871333592512,
+            0.8479512866640748
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ocho-kings/physical.json",
+        "members": [
+          {
+            "id": "ochoking1",
+            "xz": [
+              838.0500018646366,
+              -41.60073648412438
+            ]
+          },
+          {
+            "id": "ochoking2",
+            "xz": [
+              837.8978494623,
+              -46.59842091258355
+            ]
+          },
+          {
+            "id": "ochoking3",
+            "xz": [
+              837.7152665794962,
+              -52.595642226734554
+            ]
+          },
+          {
+            "id": "ochoking4",
+            "xz": [
+              837.5631141771596,
+              -57.59332665519372
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "ochoking1",
+          "name": "Ocho Rename QA",
+          "model": "ochoking1",
+          "visible": true,
+          "position": [
+            838.0500018646366,
+            0.06,
+            -41.60073648412438
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 374761,
+            "min": [
+              837.8616432627068,
+              0.06000007027906766,
+              -41.95276506111837
+            ],
+            "max": [
+              838.2381649186335,
+              1.8400003275499417,
+              -41.250753828582894
+            ]
+          }
+        },
+        {
+          "id": "ochoking2",
+          "name": "Ocho King 2",
+          "model": "ochoking2",
+          "visible": true,
+          "position": [
+            837.8978494623,
+            0.06,
+            -46.59842091258355
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 393257,
+            "min": [
+              837.7175446958177,
+              0.06067416361354461,
+              -46.92435996171718
+            ],
+            "max": [
+              838.0752713565321,
+              1.780674311203816,
+              -46.270194331859514
+            ]
+          }
+        },
+        {
+          "id": "ochoking3",
+          "name": "Ocho King 3",
+          "model": "ochoking3",
+          "visible": true,
+          "position": [
+            837.7152665794962,
+            0.06,
+            -52.595642226734554
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 392438,
+            "min": [
+              837.5396572276439,
+              0.06067416898667049,
+              -52.92082039233893
+            ],
+            "max": [
+              837.8895154575154,
+              1.7806742050673594,
+              -52.26840684135639
+            ]
+          }
+        },
+        {
+          "id": "ochoking4",
+          "name": "Ocho King 4",
+          "model": "ochoking4",
+          "visible": true,
+          "position": [
+            837.5631141771596,
+            0.06,
+            -57.59332665519372
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 383646,
+            "min": [
+              837.3728085134669,
+              0.060000070857824966,
+              -57.95558667757105
+            ],
+            "max": [
+              837.756936153895,
+              1.840000335620478,
+              -57.229781823656204
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 43,
+        "floorTiles": 43,
+        "mappedChunks": 40,
+        "geometries": 3608,
+        "textures": 402,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1615922338,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11373,
+        "uniqueGeometryBufferBytes": 408936610,
+        "visibleGeometryBufferBytes": 242670312,
+        "floorGridCells": 5753,
+        "floorTriangleReferences": 168159,
+        "uniqueFloorTriangles": 68552,
+        "mappedColliderCells": 40,
+        "mappedColliderRecords": 62171,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.8999999999999999,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "ochoking1": "Ocho Rename QA",
+        "ochoking2": "Ocho King 2",
+        "ochoking3": "Ocho King 3",
+        "ochoking4": "Ocho King 4"
+      }
+    }
+  ],
+  "performance": {
+    "frame": {
+      "p50": 20,
+      "p95": 21.400000005960464,
+      "p99": 22.400000005960464
+    },
+    "renderCPU": {
+      "p50": 7.0999999940395355,
+      "p95": 7.699999988079071,
+      "p99": 9.199999988079071
+    },
+    "populationCPU": {
+      "p50": 0.20000001788139343,
+      "p95": 0.30000001192092896,
+      "p99": 0.4000000059604645
+    },
+    "lastDraw": {
+      "frame": 16516,
+      "calls": 1275,
+      "triangles": 4219672,
+      "points": 240,
+      "lines": 8394
+    },
+    "resources": {
+      "chunks": 43,
+      "floorTiles": 43,
+      "mappedChunks": 40,
+      "geometries": 3608,
+      "textures": 402,
+      "programs": 67,
+      "fullFrameDrawCalls": 1275,
+      "fullFrameTriangles": 4219672,
+      "lastRenderCpuMs": 0,
+      "heapUsedBytes": 1623695151,
+      "heapLimitBytes": 4395630592,
+      "uniqueGeometryObjects": 11373,
+      "uniqueGeometryBufferBytes": 408936610,
+      "visibleGeometryBufferBytes": 242670312,
+      "floorGridCells": 5753,
+      "floorTriangleReferences": 168159,
+      "uniqueFloorTriangles": 68552,
+      "mappedColliderCells": 40,
+      "mappedColliderRecords": 62171,
+      "pixelRatio": 1,
+      "canvasPixels": [
+        1048,
+        720
+      ],
+      "effectScale": 0.8499999999999999,
+      "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+    }
+  },
+  "outerStorageUnchanged": true,
+  "saveIsolated": true
+}

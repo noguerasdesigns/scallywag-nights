@@ -1,0 +1,77 @@
+{
+  "neighborhood": "Little Havana",
+  "landmark": "Ocho Quick Mart",
+  "buildingId": "w435518187:0",
+  "cell": "3_-1.json",
+  "yaw": -1.5527108183322593,
+  "standingOnly": true,
+  "navigationGrant": false,
+  "ownerDecision": "Apply the OT Boys treatment to these four Ocho Kings characters, in their existing territory. Standing placements only; no new route grant.",
+  "sourceWay": "w859935412",
+  "sourceSegment": {
+    "index": 0,
+    "nodeIds": [
+      "8015185426",
+      "8015185425"
+    ],
+    "GPS": [
+      {
+        "lat": 25.7660348,
+        "lon": -80.2111689
+      },
+      {
+        "lat": 25.7662941,
+        "lon": -80.2111776
+      }
+    ],
+    "worldXZ": [
+      [
+        838.2438387787745,
+        -35.23385884978313
+      ],
+      [
+        837.3692772630217,
+        -63.96020428953497
+      ]
+    ],
+    "clipFractions": [
+      0.15204871333592512,
+      0.8479512866640748
+    ]
+  },
+  "sourceSHA256": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+  },
+  "physicalEvidence": "docs/validation/ocho-kings/physical.json",
+  "members": [
+    {
+      "id": "ochoking1",
+      "xz": [
+        838.0500018646366,
+        -41.60073648412438
+      ]
+    },
+    {
+      "id": "ochoking2",
+      "xz": [
+        837.8978494623,
+        -46.59842091258355
+      ]
+    },
+    {
+      "id": "ochoking3",
+      "xz": [
+        837.7152665794962,
+        -52.595642226734554
+      ]
+    },
+    {
+      "id": "ochoking4",
+      "xz": [
+        837.5631141771596,
+        -57.59332665519372
+      ]
+    }
+  ]
+}
