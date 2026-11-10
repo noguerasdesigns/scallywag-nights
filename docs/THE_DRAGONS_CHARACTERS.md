@@ -1,6 +1,6 @@
 # Four uploaded Dragons characters
 
-Pre-change checkpoint: `ad705fb`. Owner requested the same uploaded-character treatment as the OT Boys, Ocho Kings and Dogs.
+Implementation commit: `282e124`. Pre-change checkpoint: `ad705fb`. Owner requested the same uploaded-character treatment as the OT Boys, Ocho Kings and Dogs.
 
 ## Models, skeletons and character editor
 
@@ -56,7 +56,7 @@ Preservation tooling strips only exact reviewed Dragons patches before evaluatin
 
 All 16 character/protected-pedestrian checks pass: imported assets, Play As, editor, lighting, memberships, deletion, placement, all four crew asset/registration tests, and existing movement/scheduler tests. See `validation/the-dragons/character-regressions.log`.
 
-The final 23 geographic checks run after approved model/creator additions are committed, with that checkpoint explicitly supplied to the existing water asset-preservation validator. No geographic validator is weakened. Final output is recorded in `validation/the-dragons/geographic-checks.log`.
+The final 23 geographic checks run after approved model/creator additions are committed, with that checkpoint explicitly supplied to the existing water asset-preservation validator. No geographic validator is weakened. Final result: **23/23 geographic checks passed**, with approved asset checkpoint `282e124`. Full output is recorded in `validation/the-dragons/geographic-checks.log`. A separate Git comparison confirms all existing geographic data, previous crew implementations, civilian admissions and original models remain unchanged; only the eight new source/runtime model files were added under `models/`.
 
 ## Reproduction and rollback
 
