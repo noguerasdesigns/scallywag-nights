@@ -1,0 +1,27 @@
+{
+  "production": "3e7c7c4",
+  "experimental": "fee0d85",
+  "instrumentationCommit": "5b02b5c",
+  "optimizationImplemented": false,
+  "instrumentationSources": {
+    "tools/encounter-profile/actor.js": "aeb221abfedd8b4d0676ea91ea3e1e0ad112269006709e3bdf1e13fd7db4a265",
+    "tools/encounter-profile/analyze.py": "ce8b12177984d9ca56c2558ef978bea8e8caeac0653562236ac5c04efc7eb1ea",
+    "tools/encounter-profile/build.py": "645ad2491723ac89eebc549136ed05da4a819ad477d869a1d5b44a486c24236b",
+    "tools/encounter-profile/export.py": "864b02817f4ae0471c72ed4b71332f8944437f27751039d867f1923e94fea773",
+    "tools/encounter-profile/fixture.js": "c8f57f0b824e8a7fe9ecae49986bdbf8a5e4e935e514adff9dce92808bf4168a",
+    "tools/encounter-profile/instrumentation-patches.json": "2a47bd625d4c17f665625e3112f4c086abb16d119268d5435a3a02b8b8206079",
+    "tools/encounter-profile/profiler.js": "d8519daa9445bf3b97da40addd1a846841313264518d31681c518f27245b5421",
+    "tools/encounter-profile/qa.html": "3c05d777430dcbf67b95c00cfe63cefe8afe5d13ae613ce116eb087f83170abc",
+    "tools/encounter-profile/serve.py": "9f7178741087c79ad76ccbbbb792c8995b066456cc85d87f6f1753e149d952b9",
+    "tools/encounter-profile/test.cjs": "a51954f7722e302b7ba28c4ea79f755688f7d65fa2caa13539efcaeee139e66d",
+    "tools/encounter-profile/validate.py": "3b0a8ffc628bac0cb2bea1f634eb0e704978dea48e0090397fc0e09e3e8ff629"
+  },
+  "preservedSources": {
+    "index.html": "42b40f7c1ac73c4958d5d50f3f863807b6d811741baa6aa8766565329b88d31f",
+    "tools/encounter/actor-adapter.js": "c87f7b7ad742c7bb8e3b606fb16486dd07c024bb9a2a2d6187277e3191030ba6",
+    "tools/encounter/fixture.js": "b204921060cac47f00595d441166d5756384043ace62594df067c85d12939fda",
+    "tools/encounter/policy.js": "a187f67d73122af4fe3fe699acd9116796a6ba957f69d12554d8e1897265e106",
+    "tools/encounter/grant.json": "0fbd191b55135396671971cf47d9eae1e405a3eb349eaa8e0c14f1f4be8ae6d0",
+    "config/pedestrian-admissions.json": "dde78feb7070d0d1e1a44d417df7ebb369e59ba815b65fcf326fd62c1847f2ae"
+  }
+}

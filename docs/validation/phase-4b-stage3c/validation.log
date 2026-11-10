@@ -1,0 +1,2 @@
+PASS: accepted bytes unchanged; deterministic reversible instrumentation; no route/guard rewrite; nested inclusive/exclusive attribution; original query returns/call counts preserved.
+PASS: 12 detailed fresh documents + 3 lower-detail controls; 10093 complete frames, 10093 valid GPU samples; exact active counts, native walking, route/support admission, nested attribution, unchanged inputs/settings, cleanup and saves.

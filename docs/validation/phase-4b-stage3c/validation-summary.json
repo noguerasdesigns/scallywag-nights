@@ -1,0 +1,43 @@
+{
+  "detailedDocuments": 12,
+  "controls": 3,
+  "frames": 10093,
+  "GPUFrames": 10093,
+  "matchedConditions": [
+    1,
+    1,
+    [
+      1280,
+      720
+    ],
+    35,
+    32,
+    35,
+    [
+      2828,
+      8,
+      -753
+    ],
+    56,
+    13,
+    "rain",
+    [
+      3122.897186856834,
+      110,
+      -528.0591490580954
+    ]
+  ],
+  "inputHashes": {
+    "../../index.html": "42b40f7c1ac73c4958d5d50f3f863807b6d811741baa6aa8766565329b88d31f",
+    "../navigation/phase1c-probe.js": "4f2a2b13122d10520d8ba29aef6050a44845557352a42e0151401012194f3df1",
+    "actor.js": "aeb221abfedd8b4d0676ea91ea3e1e0ad112269006709e3bdf1e13fd7db4a265",
+    "../encounter/policy.js": "a187f67d73122af4fe3fe699acd9116796a6ba957f69d12554d8e1897265e106",
+    "fixture.js": "c8f57f0b824e8a7fe9ecae49986bdbf8a5e4e935e514adff9dce92808bf4168a",
+    "../encounter/grant-proof.js": "afbbdd1fe2f130b769cffab4777de127c3a54c0942c7f661a939925e292fe4a0",
+    "../navigation/pilot-resource-probe.js": "a51a860474021792b7b3e26731214cf5239964313f44947a024b5ab21e47d0c6",
+    "profiler.js": "d8519daa9445bf3b97da40addd1a846841313264518d31681c518f27245b5421"
+  },
+  "production": "3e7c7c4",
+  "acceptedFixture": "fee0d85",
+  "optimizationImplemented": false
+}
