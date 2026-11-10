@@ -1,0 +1,6986 @@
+{
+  "completed": true,
+  "sourceSHA256": "42b40f7c1ac73c4958d5d50f3f863807b6d811741baa6aa8766565329b88d31f",
+  "storageIsolated": true,
+  "persistentWritesForwarded": 0,
+  "outerStorageUnchanged": true,
+  "actorsUnchanged": true,
+  "scope": "detached standard/buffered physical probes only; no actor/model/controller registration",
+  "population": {
+    "scheduler": {
+      "enabled": false,
+      "cap": 2,
+      "registered": 0,
+      "admissionOwner": null,
+      "active": 0,
+      "reserved": 0,
+      "pendingJobs": 0,
+      "ended": false,
+      "running": false,
+      "simulationHz": 20,
+      "currentTier": "full-safety",
+      "futureTiers": {
+        "nearHz": 20,
+        "middleHz": 10,
+        "farHz": 10
+      },
+      "frames": 0,
+      "prepares": 0,
+      "cancellations": 0,
+      "updates": 0,
+      "admissionDispatchSamples": 0,
+      "admissionDispatchP95": null,
+      "cleanupSamples": 0,
+      "cleanupP95": null,
+      "overheadSamples": 0,
+      "overheadP50": null,
+      "overheadP95": null,
+      "overheadP99": null,
+      "slots": []
+    },
+    "routes": [
+      {
+        "id": "B1",
+        "visible": false,
+        "bounds": null,
+        "constructionMs": 0,
+        "warmMs": 0,
+        "cleanupMs": 0,
+        "enabled": false,
+        "status": "disabled",
+        "reason": null,
+        "actorCount": 0,
+        "castId": null,
+        "model": null,
+        "clip": null,
+        "position": null,
+        "visualPosition": null,
+        "awareness": null,
+        "bodyCount": 0,
+        "mixerTimeScale": null,
+        "cadenceSpeed": 0,
+        "strideScale": null,
+        "creates": 0,
+        "cleans": 0,
+        "ticks": 0,
+        "sourceVerified": false,
+        "sourceBytes": 0,
+        "initMs": 0,
+        "validation": null,
+        "walker": null,
+        "logicP95": null,
+        "animationP95": null,
+        "cpuSamples": 0,
+        "cpuP50": null,
+        "cpuP95": null,
+        "cpuP99": null,
+        "owned": null,
+        "scheduler": {
+          "enabled": false,
+          "cap": 2,
+          "registered": 0,
+          "admissionOwner": null,
+          "active": 0,
+          "reserved": 0,
+          "pendingJobs": 0,
+          "ended": false,
+          "running": false,
+          "simulationHz": 20,
+          "currentTier": "full-safety",
+          "futureTiers": {
+            "nearHz": 20,
+            "middleHz": 10,
+            "farHz": 10
+          },
+          "frames": 0,
+          "prepares": 0,
+          "cancellations": 0,
+          "updates": 0,
+          "admissionDispatchSamples": 0,
+          "admissionDispatchP95": null,
+          "cleanupSamples": 0,
+          "cleanupP95": null,
+          "overheadSamples": 0,
+          "overheadP50": null,
+          "overheadP95": null,
+          "overheadP99": null,
+          "slots": []
+        },
+        "populationCount": 0,
+        "totalBodyCount": 0
+      },
+      {
+        "id": "D2",
+        "visible": false,
+        "bounds": null,
+        "constructionMs": 0,
+        "warmMs": 0,
+        "cleanupMs": 0,
+        "enabled": false,
+        "status": "disabled",
+        "reason": null,
+        "actorCount": 0,
+        "castId": null,
+        "model": null,
+        "clip": null,
+        "position": null,
+        "visualPosition": null,
+        "awareness": null,
+        "bodyCount": 0,
+        "mixerTimeScale": null,
+        "cadenceSpeed": 0,
+        "strideScale": null,
+        "creates": 0,
+        "cleans": 0,
+        "ticks": 0,
+        "sourceVerified": false,
+        "sourceBytes": 0,
+        "initMs": 0,
+        "validation": null,
+        "walker": null,
+        "logicP95": null,
+        "animationP95": null,
+        "cpuSamples": 0,
+        "cpuP50": null,
+        "cpuP95": null,
+        "cpuP99": null,
+        "owned": null,
+        "scheduler": {
+          "enabled": false,
+          "cap": 2,
+          "registered": 0,
+          "admissionOwner": null,
+          "active": 0,
+          "reserved": 0,
+          "pendingJobs": 0,
+          "ended": false,
+          "running": false,
+          "simulationHz": 20,
+          "currentTier": "full-safety",
+          "futureTiers": {
+            "nearHz": 20,
+            "middleHz": 10,
+            "farHz": 10
+          },
+          "frames": 0,
+          "prepares": 0,
+          "cancellations": 0,
+          "updates": 0,
+          "admissionDispatchSamples": 0,
+          "admissionDispatchP95": null,
+          "cleanupSamples": 0,
+          "cleanupP95": null,
+          "overheadSamples": 0,
+          "overheadP50": null,
+          "overheadP95": null,
+          "overheadP99": null,
+          "slots": []
+        },
+        "populationCount": 0,
+        "totalBodyCount": 0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "slot": "B3",
+      "routeId": "B3-w1037135313-13",
+      "standard": {
+        "id": "B3-w1037135313-13",
+        "osmWayId": "w1037135313",
+        "runtimeEligible": false,
+        "chunks": [
+          {
+            "key": "10_1.json",
+            "loaded": true,
+            "surfacesReady": true,
+            "floorData": true,
+            "mappedColliderIndex": true,
+            "mappedGroup": true
+          }
+        ],
+        "bodyRadius": 0.6,
+        "contactRadius": 0.615,
+        "bodyHeight": 1.85,
+        "spacingMetres": 0.14925373134328507,
+        "centreSamples": 135,
+        "supportSamples": 2295,
+        "unsupported": 0,
+        "bodyContacts": 0,
+        "lowHeadroom": 0,
+        "stepDiscontinuities": 0,
+        "maxSweepCorrection": 0,
+        "floorHeights": [
+          0.06
+        ],
+        "examples": [],
+        "turnarounds": [
+          {
+            "xz": [
+              2601.672884924607,
+              465.5054323146596
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "bodyContact": false,
+            "lowHeadroom": false
+          },
+          {
+            "xz": [
+              2581.6897192736105,
+              466.32585328272756
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "bodyContact": false,
+            "lowHeadroom": false
+          }
+        ],
+        "spawn": {
+          "xz": [
+            2591.6813020991085,
+            465.91564279869357
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "colliderOwners": [],
+          "approved": false,
+          "player": {
+            "sameLevel": false,
+            "horizontalDistance": 1127.0209417156718,
+            "exclusionMetres": 6,
+            "clear": true
+          },
+          "nearbyActors": [],
+          "dynamicClear": true,
+          "note": "snapshot only; final live spawn admission must be repeated"
+        },
+        "nearbyColliderCount": 0,
+        "samples": [
+          {
+            "xz": [
+              2601.672884924607,
+              465.5054323146596
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2601.523756822734,
+              465.5115548591974
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2601.3746287208605,
+              465.5176774037352
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2601.2255006189876,
+              465.52379994827305
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2601.0763725171146,
+              465.52992249281084
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.9272444152416,
+              465.5360450373487
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.778116313368,
+              465.5421675818865
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.628988211495,
+              465.5482901264243
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.479860109622,
+              465.55441267096217
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.330732007749,
+              465.56053521549995
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.181603905876,
+              465.5666577600378
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.032475804003,
+              465.5727803045756
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.88334770213,
+              465.57890284911343
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.7342196002564,
+              465.5850253936512
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.5850914983835,
+              465.59114793818907
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.4359633965105,
+              465.5972704827269
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.286835294637,
+              465.6033930272647
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.137707192764,
+              465.60951557180255
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.988579090891,
+              465.61563811634034
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.8394509890177,
+              465.6217606608782
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.6903228871447,
+              465.62788320541597
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.5411947852717,
+              465.6340057499538
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.3920666833988,
+              465.6401282944916
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.2429385815253,
+              465.64625083902945
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.0938104796523,
+              465.6523733835673
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.9446823777794,
+              465.6584959281051
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.795554275906,
+              465.6646184726429
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.646426174033,
+              465.6707410171807
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.49729807216,
+              465.67686356171856
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.348169970287,
+              465.68298610625635
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.1990418684136,
+              465.6891086507942
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.0499137665406,
+              465.69523119533204
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.9007856646676,
+              465.70135373986983
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.751657562794,
+              465.7074762844077
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.6025294609212,
+              465.71359882894546
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.4534013590483,
+              465.7197213734833
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.3042732571753,
+              465.7258439180211
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.155145155302,
+              465.73196646255894
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.006017053429,
+              465.7380890070968
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.856888951556,
+              465.7442115516346
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.7077608496825,
+              465.7503340961724
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.5586327478095,
+              465.7564566407102
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.4095046459365,
+              465.76257918524806
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.260376544063,
+              465.76870172978585
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.11124844219,
+              465.7748242743237
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.962120340317,
+              465.78094681886154
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.812992238444,
+              465.7870693633993
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.6638641365707,
+              465.79319190793717
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.5147360346978,
+              465.79931445247496
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.365607932825,
+              465.8054369970128
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.2164798309514,
+              465.8115595415506
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.0673517290784,
+              465.81768208608844
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.9182236272054,
+              465.8238046306262
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.7690955253324,
+              465.8299271751641
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.619967423459,
+              465.8360497197019
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.470839321586,
+              465.8421722642397
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.321711219713,
+              465.84829480877755
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.1725831178396,
+              465.85441735331534
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.0234550159666,
+              465.8605398978532
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.8743269140937,
+              465.866662442391
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.7251988122207,
+              465.8727849869288
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.5760707103473,
+              465.87890753146667
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.4269426084743,
+              465.88503007600445
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.2778145066013,
+              465.8911526205423
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.128686404728,
+              465.8972751650801
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.979558302855,
+              465.90339770961793
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.830430200982,
+              465.9095202541557
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.6813020991085,
+              465.91564279869357
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.5321739972355,
+              465.9217653432314
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.3830458953626,
+              465.9278878877692
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.2339177934896,
+              465.93401043230705
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.084789691616,
+              465.94013297684484
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.935661589743,
+              465.9462555213827
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.78653348787,
+              465.95237806592047
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.6374053859968,
+              465.9585006104583
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.488277284124,
+              465.96462315499616
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.339149182251,
+              465.97074569953395
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.190021080378,
+              465.9768682440718
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.0408929785044,
+              465.9829907886096
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.8917648766314,
+              465.98911333314743
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.7426367747585,
+              465.9952358776852
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.593508672885,
+              466.00135842222306
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.444380571012,
+              466.0074809667609
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.295252469139,
+              466.0136035112987
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.146124367266,
+              466.01972605583654
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.9969962653927,
+              466.02584860037433
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.8478681635197,
+              466.0319711449122
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.6987400616467,
+              466.03809368944997
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.5496119597733,
+              466.0442162339878
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.4004838579003,
+              466.0503387785256
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.2513557560274,
+              466.05646132306344
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.1022276541544,
+              466.0625838676013
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.953099552281,
+              466.0687064121391
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.803971450408,
+              466.0748289566769
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.654843348535,
+              466.0809515012147
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.5057152466616,
+              466.08707404575256
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.3565871447886,
+              466.09319659029035
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.2074590429156,
+              466.0993191348282
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.058330941042,
+              466.10544167936604
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.909202839169,
+              466.1115642239038
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.7600747372962,
+              466.1176867684417
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.6109466354233,
+              466.12380931297946
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.46181853355,
+              466.1299318575173
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.312690431677,
+              466.1360544020551
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.163562329804,
+              466.14217694659294
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.0144342279305,
+              466.1482994911308
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.8653061260575,
+              466.1544220356686
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.7161780241845,
+              466.1605445802064
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.5670499223115,
+              466.1666671247442
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.417921820438,
+              466.17278966928205
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.268793718565,
+              466.17891221381984
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.119665616692,
+              466.1850347583577
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.9705375148187,
+              466.19115730289553
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.8214094129457,
+              466.1972798474333
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.6722813110728,
+              466.20340239197117
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.5231532092,
+              466.20952493650896
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.3740251073264,
+              466.2156474810468
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.2248970054534,
+              466.2217700255846
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.0757689035804,
+              466.22789257012244
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.926640801707,
+              466.2340151146602
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.777512699834,
+              466.24013765919807
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.628384597961,
+              466.2462602037359
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.4792564960876,
+              466.2523827482737
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.3301283942146,
+              466.25850529281155
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.1810002923417,
+              466.26462783734934
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.0318721904687,
+              466.2707503818872
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.8827440885952,
+              466.27687292642497
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.7336159867223,
+              466.2829954709628
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.5844878848493,
+              466.28911801550066
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.435359782976,
+              466.29524056003845
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.286231681103,
+              466.3013631045763
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.13710357923,
+              466.3074856491141
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2581.987975477357,
+              466.31360819365193
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2581.8388473754835,
+              466.3197307381897
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2581.6897192736105,
+              466.32585328272756
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          }
+        ],
+        "physicalStatus": "sampled-physical-pass-access-and-connectors-still-held",
+        "elapsedMs": 2088.0999999940395
+      },
+      "buffered": {
+        "id": "B3-w1037135313-13",
+        "osmWayId": "w1037135313",
+        "runtimeEligible": false,
+        "chunks": [
+          {
+            "key": "10_1.json",
+            "loaded": true,
+            "surfacesReady": true,
+            "floorData": true,
+            "mappedColliderIndex": true,
+            "mappedGroup": true
+          }
+        ],
+        "bodyRadius": 0.955,
+        "contactRadius": 0.955,
+        "bodyHeight": 1.85,
+        "spacingMetres": 0.14925373134328507,
+        "centreSamples": 135,
+        "supportSamples": 2295,
+        "unsupported": 0,
+        "bodyContacts": 0,
+        "lowHeadroom": 0,
+        "stepDiscontinuities": 0,
+        "maxSweepCorrection": 0,
+        "floorHeights": [
+          0.06
+        ],
+        "examples": [],
+        "turnarounds": [
+          {
+            "xz": [
+              2601.672884924607,
+              465.5054323146596
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "bodyContact": false,
+            "lowHeadroom": false
+          },
+          {
+            "xz": [
+              2581.6897192736105,
+              466.32585328272756
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "bodyContact": false,
+            "lowHeadroom": false
+          }
+        ],
+        "spawn": {
+          "xz": [
+            2591.6813020991085,
+            465.91564279869357
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "colliderOwners": [],
+          "approved": false,
+          "player": {
+            "sameLevel": false,
+            "horizontalDistance": 1127.0209417156718,
+            "exclusionMetres": 6,
+            "clear": true
+          },
+          "nearbyActors": [],
+          "dynamicClear": true,
+          "note": "snapshot only; final live spawn admission must be repeated"
+        },
+        "nearbyColliderCount": 0,
+        "samples": [
+          {
+            "xz": [
+              2601.672884924607,
+              465.5054323146596
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2601.523756822734,
+              465.5115548591974
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2601.3746287208605,
+              465.5176774037352
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2601.2255006189876,
+              465.52379994827305
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2601.0763725171146,
+              465.52992249281084
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.9272444152416,
+              465.5360450373487
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.778116313368,
+              465.5421675818865
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.628988211495,
+              465.5482901264243
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.479860109622,
+              465.55441267096217
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.330732007749,
+              465.56053521549995
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.181603905876,
+              465.5666577600378
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2600.032475804003,
+              465.5727803045756
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.88334770213,
+              465.57890284911343
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.7342196002564,
+              465.5850253936512
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.5850914983835,
+              465.59114793818907
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.4359633965105,
+              465.5972704827269
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.286835294637,
+              465.6033930272647
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2599.137707192764,
+              465.60951557180255
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.988579090891,
+              465.61563811634034
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.8394509890177,
+              465.6217606608782
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.6903228871447,
+              465.62788320541597
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.5411947852717,
+              465.6340057499538
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.3920666833988,
+              465.6401282944916
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.2429385815253,
+              465.64625083902945
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2598.0938104796523,
+              465.6523733835673
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.9446823777794,
+              465.6584959281051
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.795554275906,
+              465.6646184726429
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.646426174033,
+              465.6707410171807
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.49729807216,
+              465.67686356171856
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.348169970287,
+              465.68298610625635
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.1990418684136,
+              465.6891086507942
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2597.0499137665406,
+              465.69523119533204
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.9007856646676,
+              465.70135373986983
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.751657562794,
+              465.7074762844077
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.6025294609212,
+              465.71359882894546
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.4534013590483,
+              465.7197213734833
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.3042732571753,
+              465.7258439180211
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.155145155302,
+              465.73196646255894
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2596.006017053429,
+              465.7380890070968
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.856888951556,
+              465.7442115516346
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.7077608496825,
+              465.7503340961724
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.5586327478095,
+              465.7564566407102
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.4095046459365,
+              465.76257918524806
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.260376544063,
+              465.76870172978585
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2595.11124844219,
+              465.7748242743237
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.962120340317,
+              465.78094681886154
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.812992238444,
+              465.7870693633993
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.6638641365707,
+              465.79319190793717
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.5147360346978,
+              465.79931445247496
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.365607932825,
+              465.8054369970128
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.2164798309514,
+              465.8115595415506
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2594.0673517290784,
+              465.81768208608844
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.9182236272054,
+              465.8238046306262
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.7690955253324,
+              465.8299271751641
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.619967423459,
+              465.8360497197019
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.470839321586,
+              465.8421722642397
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.321711219713,
+              465.84829480877755
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.1725831178396,
+              465.85441735331534
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2593.0234550159666,
+              465.8605398978532
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.8743269140937,
+              465.866662442391
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.7251988122207,
+              465.8727849869288
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.5760707103473,
+              465.87890753146667
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.4269426084743,
+              465.88503007600445
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.2778145066013,
+              465.8911526205423
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2592.128686404728,
+              465.8972751650801
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.979558302855,
+              465.90339770961793
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.830430200982,
+              465.9095202541557
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.6813020991085,
+              465.91564279869357
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.5321739972355,
+              465.9217653432314
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.3830458953626,
+              465.9278878877692
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.2339177934896,
+              465.93401043230705
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2591.084789691616,
+              465.94013297684484
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.935661589743,
+              465.9462555213827
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.78653348787,
+              465.95237806592047
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.6374053859968,
+              465.9585006104583
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.488277284124,
+              465.96462315499616
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.339149182251,
+              465.97074569953395
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.190021080378,
+              465.9768682440718
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2590.0408929785044,
+              465.9829907886096
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.8917648766314,
+              465.98911333314743
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.7426367747585,
+              465.9952358776852
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.593508672885,
+              466.00135842222306
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.444380571012,
+              466.0074809667609
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.295252469139,
+              466.0136035112987
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2589.146124367266,
+              466.01972605583654
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.9969962653927,
+              466.02584860037433
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.8478681635197,
+              466.0319711449122
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.6987400616467,
+              466.03809368944997
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.5496119597733,
+              466.0442162339878
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.4004838579003,
+              466.0503387785256
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.2513557560274,
+              466.05646132306344
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2588.1022276541544,
+              466.0625838676013
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.953099552281,
+              466.0687064121391
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.803971450408,
+              466.0748289566769
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.654843348535,
+              466.0809515012147
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.5057152466616,
+              466.08707404575256
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.3565871447886,
+              466.09319659029035
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.2074590429156,
+              466.0993191348282
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2587.058330941042,
+              466.10544167936604
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.909202839169,
+              466.1115642239038
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.7600747372962,
+              466.1176867684417
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.6109466354233,
+              466.12380931297946
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.46181853355,
+              466.1299318575173
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.312690431677,
+              466.1360544020551
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.163562329804,
+              466.14217694659294
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2586.0144342279305,
+              466.1482994911308
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.8653061260575,
+              466.1544220356686
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.7161780241845,
+              466.1605445802064
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.5670499223115,
+              466.1666671247442
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.417921820438,
+              466.17278966928205
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.268793718565,
+              466.17891221381984
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2585.119665616692,
+              466.1850347583577
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.9705375148187,
+              466.19115730289553
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.8214094129457,
+              466.1972798474333
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.6722813110728,
+              466.20340239197117
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.5231532092,
+              466.20952493650896
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.3740251073264,
+              466.2156474810468
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.2248970054534,
+              466.2217700255846
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2584.0757689035804,
+              466.22789257012244
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.926640801707,
+              466.2340151146602
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.777512699834,
+              466.24013765919807
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.628384597961,
+              466.2462602037359
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.4792564960876,
+              466.2523827482737
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.3301283942146,
+              466.25850529281155
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.1810002923417,
+              466.26462783734934
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2583.0318721904687,
+              466.2707503818872
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.8827440885952,
+              466.27687292642497
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.7336159867223,
+              466.2829954709628
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.5844878848493,
+              466.28911801550066
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.435359782976,
+              466.29524056003845
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.286231681103,
+              466.3013631045763
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2582.13710357923,
+              466.3074856491141
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2581.987975477357,
+              466.31360819365193
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2581.8388473754835,
+              466.3197307381897
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2581.6897192736105,
+              466.32585328272756
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          }
+        ],
+        "physicalStatus": "sampled-physical-pass-access-and-connectors-still-held",
+        "elapsedMs": 132.5
+      }
+    },
+    {
+      "slot": "D3",
+      "routeId": "D3-w1077290116-10",
+      "standard": {
+        "id": "D3-w1077290116-10",
+        "osmWayId": "w1077290116",
+        "runtimeEligible": false,
+        "chunks": [
+          {
+            "key": "10_-4.json",
+            "loaded": true,
+            "surfacesReady": true,
+            "floorData": true,
+            "mappedColliderIndex": true,
+            "mappedGroup": true
+          }
+        ],
+        "bodyRadius": 0.6,
+        "contactRadius": 0.615,
+        "bodyHeight": 1.85,
+        "spacingMetres": 0.14925373134328357,
+        "centreSamples": 135,
+        "supportSamples": 2295,
+        "unsupported": 0,
+        "bodyContacts": 0,
+        "lowHeadroom": 0,
+        "stepDiscontinuities": 0,
+        "maxSweepCorrection": 0,
+        "floorHeights": [
+          0.06
+        ],
+        "examples": [],
+        "turnarounds": [
+          {
+            "xz": [
+              2723.319765932157,
+              -853.4777638899308
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "bodyContact": false,
+            "lowHeadroom": false
+          },
+          {
+            "xz": [
+              2703.3267365846577,
+              -852.9497700357769
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "bodyContact": false,
+            "lowHeadroom": false
+          }
+        ],
+        "spawn": {
+          "xz": [
+            2713.3232512584073,
+            -853.2137669628538
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "colliderOwners": [],
+          "approved": false,
+          "player": {
+            "sameLevel": false,
+            "horizontalDistance": 522.9496479264268,
+            "exclusionMetres": 6,
+            "clear": true
+          },
+          "nearbyActors": [],
+          "dynamicClear": true,
+          "note": "snapshot only; final live spawn admission must be repeated"
+        },
+        "nearbyColliderCount": 0,
+        "samples": [
+          {
+            "xz": [
+              2723.319765932157,
+              -853.4777638899308
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2723.170564220609,
+              -853.4738236372879
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2723.02136250906,
+              -853.4698833846448
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.8721607975117,
+              -853.4659431320019
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.7229590859633,
+              -853.462002879359
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.5737573744145,
+              -853.4580626267161
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.424555662866,
+              -853.4541223740731
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.275353951318,
+              -853.4501821214302
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.126152239769,
+              -853.4462418687873
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.9769505282206,
+              -853.4423016161443
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.8277488166723,
+              -853.4383613635014
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.6785471051235,
+              -853.4344211108585
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.529345393575,
+              -853.4304808582154
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.3801436820268,
+              -853.4265406055725
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.2309419704784,
+              -853.4226003529296
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.0817402589296,
+              -853.4186601002867
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.9325385473812,
+              -853.4147198476437
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.783336835833,
+              -853.4107795950008
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.634135124284,
+              -853.4068393423579
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.4849334127357,
+              -853.4028990897149
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.3357317011873,
+              -853.398958837072
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.1865299896385,
+              -853.3950185844291
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.03732827809,
+              -853.391078331786
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.888126566542,
+              -853.3871380791431
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.738924854993,
+              -853.3831978265002
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.5897231434446,
+              -853.3792575738573
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.4405214318963,
+              -853.3753173212143
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.2913197203475,
+              -853.3713770685714
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.142118008799,
+              -853.3674368159285
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.9929162972508,
+              -853.3634965632855
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.843714585702,
+              -853.3595563106426
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.6945128741536,
+              -853.3556160579997
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.5453111626052,
+              -853.3516758053566
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.3961094510564,
+              -853.3477355527137
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.246907739508,
+              -853.3437953000708
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.0977060279597,
+              -853.3398550474279
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.948504316411,
+              -853.3359147947849
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.7993026048625,
+              -853.331974542142
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.650100893314,
+              -853.3280342894991
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.5008991817654,
+              -853.3240940368561
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.351697470217,
+              -853.3201537842132
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.2024957586686,
+              -853.3162135315703
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.0532940471203,
+              -853.3122732789273
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.9040923355715,
+              -853.3083330262843
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.754890624023,
+              -853.3043927736414
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.6056889124748,
+              -853.3004525209985
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.456487200926,
+              -853.2965122683555
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.3072854893776,
+              -853.2925720157126
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.1580837778292,
+              -853.2886317630697
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.0088820662804,
+              -853.2846915104267
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.859680354732,
+              -853.2807512577838
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.7104786431837,
+              -853.2768110051409
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.561276931635,
+              -853.2728707524979
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.4120752200865,
+              -853.268930499855
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.262873508538,
+              -853.264990247212
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.1136717969894,
+              -853.2610499945691
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.964470085441,
+              -853.2571097419261
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.8152683738926,
+              -853.2531694892832
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.666066662344,
+              -853.2492292366403
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.5168649507955,
+              -853.2452889839973
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.367663239247,
+              -853.2413487313544
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.2184615276983,
+              -853.2374084787115
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.06925981615,
+              -853.2334682260685
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.9200581046016,
+              -853.2295279734255
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.770856393053,
+              -853.2255877207826
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.6216546815044,
+              -853.2216474681397
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.472452969956,
+              -853.2177072154967
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.3232512584073,
+              -853.2137669628538
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.174049546859,
+              -853.2098267102109
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.0248478353105,
+              -853.2058864575679
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.875646123762,
+              -853.201946204925
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.7264444122134,
+              -853.1980059522821
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.577242700665,
+              -853.1940656996392
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.4280409891167,
+              -853.1901254469961
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.278839277568,
+              -853.1861851943532
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.1296375660195,
+              -853.1822449417103
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.980435854471,
+              -853.1783046890673
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.8312341429223,
+              -853.1743644364244
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.682032431374,
+              -853.1704241837815
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.5328307198256,
+              -853.1664839311385
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.383629008277,
+              -853.1625436784956
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.2344272967284,
+              -853.1586034258527
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.08522558518,
+              -853.1546631732098
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.9360238736313,
+              -853.1507229205667
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.786822162083,
+              -853.1467826679238
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.6376204505345,
+              -853.1428424152809
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.4884187389857,
+              -853.1389021626379
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.3392170274374,
+              -853.134961909995
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.190015315889,
+              -853.1310216573521
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.04081360434,
+              -853.1270814047091
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.891611892792,
+              -853.1231411520662
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.7424101812435,
+              -853.1192008994233
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.5932084696947,
+              -853.1152606467804
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.4440067581463,
+              -853.1113203941374
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.294805046598,
+              -853.1073801414944
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.1456033350496,
+              -853.1034398888515
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.996401623501,
+              -853.0994996362085
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.8471999119524,
+              -853.0955593835656
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.697998200404,
+              -853.0916191309227
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.5487964888553,
+              -853.0876788782797
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.399594777307,
+              -853.0837386256368
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.2503930657585,
+              -853.0797983729939
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.1011913542097,
+              -853.075858120351
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.9519896426614,
+              -853.071917867708
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.802787931113,
+              -853.067977615065
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.653586219564,
+              -853.0640373624221
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.504384508016,
+              -853.0600971097791
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.3551827964675,
+              -853.0561568571362
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.2059810849187,
+              -853.0522166044933
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.0567793733703,
+              -853.0482763518503
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.907577661822,
+              -853.0443360992074
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.758375950273,
+              -853.0403958465645
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.609174238725,
+              -853.0364555939216
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.4599725271764,
+              -853.0325153412786
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.3107708156276,
+              -853.0285750886356
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.1615691040793,
+              -853.0246348359927
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.012367392531,
+              -853.0206945833497
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.863165680982,
+              -853.0167543307068
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.7139639694337,
+              -853.0128140780639
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.5647622578854,
+              -853.0088738254209
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.4155605463366,
+              -853.004933572778
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.266358834788,
+              -853.0009933201351
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.11715712324,
+              -852.9970530674922
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.9679554116915,
+              -852.9931128148492
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.8187537001427,
+              -852.9891725622062
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.6695519885943,
+              -852.9852323095633
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.520350277046,
+              -852.9812920569203
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.371148565497,
+              -852.9773518042774
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.221946853949,
+              -852.9734115516345
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.0727451424004,
+              -852.9694712989915
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.9235434308516,
+              -852.9655310463486
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.7743417193033,
+              -852.9615907937057
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.625140007755,
+              -852.9576505410628
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.475938296206,
+              -852.9537102884198
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.3267365846577,
+              -852.9497700357769
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          }
+        ],
+        "physicalStatus": "sampled-physical-pass-access-and-connectors-still-held",
+        "elapsedMs": 486
+      },
+      "buffered": {
+        "id": "D3-w1077290116-10",
+        "osmWayId": "w1077290116",
+        "runtimeEligible": false,
+        "chunks": [
+          {
+            "key": "10_-4.json",
+            "loaded": true,
+            "surfacesReady": true,
+            "floorData": true,
+            "mappedColliderIndex": true,
+            "mappedGroup": true
+          }
+        ],
+        "bodyRadius": 0.955,
+        "contactRadius": 0.955,
+        "bodyHeight": 1.85,
+        "spacingMetres": 0.14925373134328357,
+        "centreSamples": 135,
+        "supportSamples": 2295,
+        "unsupported": 0,
+        "bodyContacts": 0,
+        "lowHeadroom": 0,
+        "stepDiscontinuities": 0,
+        "maxSweepCorrection": 0,
+        "floorHeights": [
+          0.06
+        ],
+        "examples": [],
+        "turnarounds": [
+          {
+            "xz": [
+              2723.319765932157,
+              -853.4777638899308
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "bodyContact": false,
+            "lowHeadroom": false
+          },
+          {
+            "xz": [
+              2703.3267365846577,
+              -852.9497700357769
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "bodyContact": false,
+            "lowHeadroom": false
+          }
+        ],
+        "spawn": {
+          "xz": [
+            2713.3232512584073,
+            -853.2137669628538
+          ],
+          "feet": 0.06,
+          "supported": true,
+          "colliderOwners": [],
+          "approved": false,
+          "player": {
+            "sameLevel": false,
+            "horizontalDistance": 522.9496479264268,
+            "exclusionMetres": 6,
+            "clear": true
+          },
+          "nearbyActors": [],
+          "dynamicClear": true,
+          "note": "snapshot only; final live spawn admission must be repeated"
+        },
+        "nearbyColliderCount": 0,
+        "samples": [
+          {
+            "xz": [
+              2723.319765932157,
+              -853.4777638899308
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2723.170564220609,
+              -853.4738236372879
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2723.02136250906,
+              -853.4698833846448
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.8721607975117,
+              -853.4659431320019
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.7229590859633,
+              -853.462002879359
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.5737573744145,
+              -853.4580626267161
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.424555662866,
+              -853.4541223740731
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.275353951318,
+              -853.4501821214302
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2722.126152239769,
+              -853.4462418687873
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.9769505282206,
+              -853.4423016161443
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.8277488166723,
+              -853.4383613635014
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.6785471051235,
+              -853.4344211108585
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.529345393575,
+              -853.4304808582154
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.3801436820268,
+              -853.4265406055725
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.2309419704784,
+              -853.4226003529296
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2721.0817402589296,
+              -853.4186601002867
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.9325385473812,
+              -853.4147198476437
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.783336835833,
+              -853.4107795950008
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.634135124284,
+              -853.4068393423579
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.4849334127357,
+              -853.4028990897149
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.3357317011873,
+              -853.398958837072
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.1865299896385,
+              -853.3950185844291
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2720.03732827809,
+              -853.391078331786
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.888126566542,
+              -853.3871380791431
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.738924854993,
+              -853.3831978265002
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.5897231434446,
+              -853.3792575738573
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.4405214318963,
+              -853.3753173212143
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.2913197203475,
+              -853.3713770685714
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2719.142118008799,
+              -853.3674368159285
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.9929162972508,
+              -853.3634965632855
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.843714585702,
+              -853.3595563106426
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.6945128741536,
+              -853.3556160579997
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.5453111626052,
+              -853.3516758053566
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.3961094510564,
+              -853.3477355527137
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.246907739508,
+              -853.3437953000708
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2718.0977060279597,
+              -853.3398550474279
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.948504316411,
+              -853.3359147947849
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.7993026048625,
+              -853.331974542142
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.650100893314,
+              -853.3280342894991
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.5008991817654,
+              -853.3240940368561
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.351697470217,
+              -853.3201537842132
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.2024957586686,
+              -853.3162135315703
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2717.0532940471203,
+              -853.3122732789273
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.9040923355715,
+              -853.3083330262843
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.754890624023,
+              -853.3043927736414
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.6056889124748,
+              -853.3004525209985
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.456487200926,
+              -853.2965122683555
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.3072854893776,
+              -853.2925720157126
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.1580837778292,
+              -853.2886317630697
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2716.0088820662804,
+              -853.2846915104267
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.859680354732,
+              -853.2807512577838
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.7104786431837,
+              -853.2768110051409
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.561276931635,
+              -853.2728707524979
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.4120752200865,
+              -853.268930499855
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.262873508538,
+              -853.264990247212
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2715.1136717969894,
+              -853.2610499945691
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.964470085441,
+              -853.2571097419261
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.8152683738926,
+              -853.2531694892832
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.666066662344,
+              -853.2492292366403
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.5168649507955,
+              -853.2452889839973
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.367663239247,
+              -853.2413487313544
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.2184615276983,
+              -853.2374084787115
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2714.06925981615,
+              -853.2334682260685
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.9200581046016,
+              -853.2295279734255
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.770856393053,
+              -853.2255877207826
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.6216546815044,
+              -853.2216474681397
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.472452969956,
+              -853.2177072154967
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.3232512584073,
+              -853.2137669628538
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.174049546859,
+              -853.2098267102109
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2713.0248478353105,
+              -853.2058864575679
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.875646123762,
+              -853.201946204925
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.7264444122134,
+              -853.1980059522821
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.577242700665,
+              -853.1940656996392
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.4280409891167,
+              -853.1901254469961
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.278839277568,
+              -853.1861851943532
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2712.1296375660195,
+              -853.1822449417103
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.980435854471,
+              -853.1783046890673
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.8312341429223,
+              -853.1743644364244
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.682032431374,
+              -853.1704241837815
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.5328307198256,
+              -853.1664839311385
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.383629008277,
+              -853.1625436784956
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.2344272967284,
+              -853.1586034258527
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2711.08522558518,
+              -853.1546631732098
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.9360238736313,
+              -853.1507229205667
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.786822162083,
+              -853.1467826679238
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.6376204505345,
+              -853.1428424152809
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.4884187389857,
+              -853.1389021626379
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.3392170274374,
+              -853.134961909995
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.190015315889,
+              -853.1310216573521
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2710.04081360434,
+              -853.1270814047091
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.891611892792,
+              -853.1231411520662
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.7424101812435,
+              -853.1192008994233
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.5932084696947,
+              -853.1152606467804
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.4440067581463,
+              -853.1113203941374
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.294805046598,
+              -853.1073801414944
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2709.1456033350496,
+              -853.1034398888515
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.996401623501,
+              -853.0994996362085
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.8471999119524,
+              -853.0955593835656
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.697998200404,
+              -853.0916191309227
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.5487964888553,
+              -853.0876788782797
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.399594777307,
+              -853.0837386256368
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.2503930657585,
+              -853.0797983729939
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2708.1011913542097,
+              -853.075858120351
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.9519896426614,
+              -853.071917867708
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.802787931113,
+              -853.067977615065
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.653586219564,
+              -853.0640373624221
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.504384508016,
+              -853.0600971097791
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.3551827964675,
+              -853.0561568571362
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.2059810849187,
+              -853.0522166044933
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2707.0567793733703,
+              -853.0482763518503
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.907577661822,
+              -853.0443360992074
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.758375950273,
+              -853.0403958465645
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.609174238725,
+              -853.0364555939216
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.4599725271764,
+              -853.0325153412786
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.3107708156276,
+              -853.0285750886356
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.1615691040793,
+              -853.0246348359927
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2706.012367392531,
+              -853.0206945833497
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.863165680982,
+              -853.0167543307068
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.7139639694337,
+              -853.0128140780639
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.5647622578854,
+              -853.0088738254209
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.4155605463366,
+              -853.004933572778
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.266358834788,
+              -853.0009933201351
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2705.11715712324,
+              -852.9970530674922
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.9679554116915,
+              -852.9931128148492
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.8187537001427,
+              -852.9891725622062
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.6695519885943,
+              -852.9852323095633
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.520350277046,
+              -852.9812920569203
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.371148565497,
+              -852.9773518042774
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.221946853949,
+              -852.9734115516345
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2704.0727451424004,
+              -852.9694712989915
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.9235434308516,
+              -852.9655310463486
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.7743417193033,
+              -852.9615907937057
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.625140007755,
+              -852.9576505410628
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.475938296206,
+              -852.9537102884198
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          },
+          {
+            "xz": [
+              2703.3267365846577,
+              -852.9497700357769
+            ],
+            "feet": 0.06,
+            "supported": true,
+            "rimUnsupported": 0,
+            "contacts": 0,
+            "headroom": 0,
+            "correction": 0
+          }
+        ],
+        "physicalStatus": "sampled-physical-pass-access-and-connectors-still-held",
+        "elapsedMs": 91.59999999403954
+      }
+    }
+  ]
+}

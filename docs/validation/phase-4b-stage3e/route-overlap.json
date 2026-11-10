@@ -1,0 +1,62 @@
+[
+  {
+    "slots": [
+      "B1",
+      "D2"
+    ],
+    "spawnDistance": 1162.059230693285,
+    "minimumRouteDistance": 1150.4252879731653,
+    "bufferedRoutesOverlap": false,
+    "activationDisksOverlap": false
+  },
+  {
+    "slots": [
+      "B1",
+      "B3"
+    ],
+    "spawnDistance": 18.726324077616063,
+    "minimumRouteDistance": 17.332442042864876,
+    "bufferedRoutesOverlap": false,
+    "activationDisksOverlap": true
+  },
+  {
+    "slots": [
+      "B1",
+      "D3"
+    ],
+    "spawnDistance": 1306.6014600007102,
+    "minimumRouteDistance": 1304.3837788707679,
+    "bufferedRoutesOverlap": false,
+    "activationDisksOverlap": false
+  },
+  {
+    "slots": [
+      "D2",
+      "B3"
+    ],
+    "spawnDistance": 1180.43260416928,
+    "minimumRouteDistance": 1168.7067685460215,
+    "bufferedRoutesOverlap": false,
+    "activationDisksOverlap": false
+  },
+  {
+    "slots": [
+      "D2",
+      "D3"
+    ],
+    "spawnDistance": 162.33220949242371,
+    "minimumRouteDistance": 149.7669743246957,
+    "bufferedRoutesOverlap": false,
+    "activationDisksOverlap": false
+  },
+  {
+    "slots": [
+      "B3",
+      "D3"
+    ],
+    "spawnDistance": 1324.726071115505,
+    "minimumRouteDistance": 1322.3681885776948,
+    "bufferedRoutesOverlap": false,
+    "activationDisksOverlap": false
+  }
+]

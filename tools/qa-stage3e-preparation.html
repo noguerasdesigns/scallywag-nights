@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Stage 3E actor-free route preparation</title>
+<style>body{background:#101923;color:#dce9e5;font:13px monospace}button,a{padding:10px;color:#dce9e5;background:#203743}pre{white-space:pre-wrap;max-height:210px;overflow:auto}iframe{width:1280px;height:720px;border:0}</style>
+<button id="run">Inspect candidate sidewalks without actors</button><pre id="result">Preparation only: no route grants, NPC construction or production changes.</pre><iframe id="view"></iframe>
+<script>
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const isolated=`<script>for(const name of ['localStorage','sessionStorage']){const m=new Map();Object.defineProperty(window,name,{value:{getItem:k=>m.get(String(k))??null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size;}}});}window.__qaStorageIsolated=true;<\/script>`;
+function storageSnapshot(){return JSON.stringify(['localStorage','sessionStorage'].map(k=>Object.entries(window[k]).sort()));}
+run.onclick=async()=>{run.disabled=true;const outerStorage=storageSnapshot();try{
+ const [source,probe,sweep,proposals]=await Promise.all([fetch('../index.html',{cache:'no-store'}).then(r=>r.text()),fetch('navigation/phase1c-probe.js').then(r=>r.text()),fetch('navigation/stage2-probe.js').then(r=>r.text()),fetch('../docs/validation/phase-4b-stage3e/candidates.json').then(r=>r.json())]);
+ const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+ const html=source.replace('window.streetDemo = {',probe+'\n'+sweep+'\nwindow.streetDemo = {').replaceAll('location.search',"'?layout=geographic&policeTest=1'").replace('<head>','<head><base href="'+new URL('../',location.href).href+'">'+isolated);view.srcdoc=html;
+ for(let i=0;i<600&&!view.contentWindow.__stage2Sweep;i++)await wait(100);
+ const w=view.contentWindow;if(!w.__stage2Sweep||!w.__qaStorageIsolated)throw Error('isolated probe boot failed');
+ if(w.streetDemo.game.state==='menu')view.contentDocument.querySelector('#playBtn').click();await w.__phase1cProbe.initialize();
+ const before=w.__phase1cProbe.actorSnapshot(),rows=[];
+ for(const slot of ['B3','D3']){
+  const candidate=proposals.areas[slot].records[0];if(!candidate)throw Error('no candidate for '+slot);
+  const standard=await w.__stage2Sweep(candidate),buffered=await w.__stage2Sweep({...candidate,qaRadius:.955,qaContactRadius:.955});
+  rows.push({slot,routeId:candidate.id,standard,buffered});result.textContent=JSON.stringify({stage:'actor-free sweeps',rows});
+ }
+ const population=w.CC_GAME.populationPilotStats();if(population.scheduler.active||population.scheduler.registered||population.scheduler.running)throw Error('production pilot unexpectedly active');
+ const data={completed:true,sourceSHA256:hash,storageIsolated:true,persistentWritesForwarded:0,outerStorageUnchanged:outerStorage===storageSnapshot(),actorsUnchanged:before===w.__phase1cProbe.actorSnapshot(),scope:'detached standard/buffered physical probes only; no actor/model/controller registration',population,rows};
+ result.textContent=JSON.stringify(data);const r=await fetch('/__stage3e/physical',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error('evidence export failed '+r.status);
+}catch(e){result.textContent='FAIL '+e.stack;}finally{run.disabled=false;}};
+</script>

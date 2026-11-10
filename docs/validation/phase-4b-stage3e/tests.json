@@ -1,0 +1,62 @@
+[
+  {
+    "command": "node tools/navigation/test-stage3e-review.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: protected source bytes; no production per-candidate peer lookup; actual collectors prove a blind experimental transplant changes static candidate sets; no production edits.\n",
+    "stderr": ""
+  },
+  {
+    "command": "node tools/navigation/test-stage2-probe.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: complete endpoint-inclusive <=0.15m sweep; sixteen rim support samples; full passive-body buffer; wall/headroom/missing-floor/missing-chunk failures held; original solids restored; no approval.\n",
+    "stderr": ""
+  },
+  {
+    "command": "node tools/navigation/test-stage2-model-probe.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: normalized GPU vertex/weight decoding; raw joint indices preserved; detached fixture has no scene/actor/collision registration or save access.\n",
+    "stderr": ""
+  },
+  {
+    "command": "node tools/navigation/test-population-scheduler.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: global cap two, one driver, serialized token, bounded reservations, cancellation/timeout settlement, no stale actors, idempotent cleanup and bounded separate CPU accounting.\nPASS: accepted B1 motor, awareness, stride and exact admission record preserved; only separately approved D2 added.\nPASS: independent D2 source denial leaves B1 untouched; rapid leave/return invalidates registry generation before worker launch.\n",
+    "stderr": ""
+  },
+  {
+    "command": "node tools/navigation/test-two-pedestrians.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: self-only body exclusion, visible peer collision, hidden peer exclusion, full buffered admission, missing support/stream/headroom denial; synthetic conservative yielding, stable waits and clear latch; no player/save writes.\n",
+    "stderr": ""
+  },
+  {
+    "command": "node tools/navigation/test-pedestrian-refinement.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: front/side/rear awareness; braking and stable waits; 0.8s clear latch; jitter hysteresis; smooth bounded out/back; unchanged admission; no player writes or proximity despawn.\nPASS: existing player collision blocks penetration from 16 directions; stationary boundary player is not displaced.\nPASS: cleanup removes only the owned NPC collision body; unrelated world collision stays intact.\nPASS: per-rig stride ratio measured from existing bones; unverifiable proportions held rather than guessed.\n",
+    "stderr": ""
+  },
+  {
+    "command": "node tools/navigation/test-pilot-source-worker.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: exact fractions, segment index, route length and spawn interpolation verified.\nPASS: source worker verifies current bytes, tags and node geometry; altered hash or node identity denied.\n",
+    "stderr": ""
+  },
+  {
+    "command": "node tools/encounter-stage3d/equivalence.cjs",
+    "exitCode": 0,
+    "stdout": "PASS {\"pass\":true,\"predicateComparisons\":480,\"collectorComparisons\":66,\"snapshots\":130,\"predicateCalls\":1684,\"states\":[\"active\",\"hidden\",\"disabled\",\"pending-null\",\"pending-undefined\",\"replaced\",\"cleaned-null\",\"generation-cancelled\"],\"dynamicPeersAndReservations\":true,\"doorAndStreamTransitions\":30,\"asyncRefresh\":true,\"sourceOnlyApprovedChanges\":true,\"oldBodyReads\":15,\"newBodyReads\":1}\n",
+    "stderr": ""
+  },
+  {
+    "command": "../work/geo-env/bin/python tools/navigation/validate_two_admissions.py",
+    "exitCode": 0,
+    "stdout": "PASS: exact B1 record retained; D2 exact owner-approved segment/identity/GPS/fractions/model; all source hashes and buffered land/road/water envelopes; global cap2, one per route, no additional admissions.\n",
+    "stderr": ""
+  },
+  {
+    "command": "../work/geo-env/bin/python tools/navigation/validate_stage3e.py",
+    "exitCode": 0,
+    "stdout": "PASS: protected production/cap2 and experimental optimization unchanged; exact independent raw source/GPS/fractions/tags/hashes; four 135-centre/2295-support sweeps; full buffered road/water/building checks; ready chunks, endpoint/spawn snapshots, no route overlap; historical compatible model hashes; zero activation or grants.\n[\n  {\n    \"slots\": [\n      \"B1\",\n      \"D2\"\n    ],\n    \"spawnDistance\": 1162.059230693285,\n    \"minimumRouteDistance\": 1150.4252879731653,\n    \"bufferedRoutesOverlap\": false,\n    \"activationDisksOverlap\": false\n  },\n  {\n    \"slots\": [\n      \"B1\",\n      \"B3\"\n    ],\n    \"spawnDistance\": 18.726324077616063,\n    \"minimumRouteDistance\": 17.332442042864876,\n    \"bufferedRoutesOverlap\": false,\n    \"activationDisksOverlap\": true\n  },\n  {\n    \"slots\": [\n      \"B1\",\n      \"D3\"\n    ],\n    \"spawnDistance\": 1306.6014600007102,\n    \"minimumRouteDistance\": 1304.3837788707679,\n    \"bufferedRoutesOverlap\": false,\n    \"activationDisksOverlap\": false\n  },\n  {\n    \"slots\": [\n      \"D2\",\n      \"B3\"\n    ],\n    \"spawnDistance\": 1180.43260416928,\n    \"minimumRouteDistance\": 1168.7067685460215,\n    \"bufferedRoutesOverlap\": false,\n    \"activationDisksOverlap\": false\n  },\n  {\n    \"slots\": [\n      \"D2\",\n      \"D3\"\n    ],\n    \"spawnDistance\": 162.33220949242371,\n    \"minimumRouteDistance\": 149.7669743246957,\n    \"bufferedRoutesOverlap\": false,\n    \"activationDisksOverlap\": false\n  },\n  {\n    \"slots\": [\n      \"B3\",\n      \"D3\"\n    ],\n    \"spawnDistance\": 1324.726071115505,\n    \"minimumRouteDistance\": 1322.3681885776948,\n    \"bufferedRoutesOverlap\": false,\n    \"activationDisksOverlap\": false\n  }\n]\n",
+    "stderr": ""
+  }
+]

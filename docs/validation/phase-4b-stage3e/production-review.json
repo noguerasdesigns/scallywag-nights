@@ -1,0 +1,54 @@
+{
+  "pass": true,
+  "protectedProduction": "3e7c7c4",
+  "acceptedOptimization": "2b30117",
+  "productionRepeatedPeerIdentityLookup": false,
+  "minimumCandidate1ProductionChanges": 0,
+  "experimentalStaticExclusionIsBehaviorChange": true,
+  "evidence": [
+    {
+      "full": false,
+      "production": [
+        "active-peer",
+        "hidden-peer",
+        "disabled-peer",
+        "unrelated-body-tag",
+        "replaced-old-body",
+        "moving-door",
+        "wall"
+      ],
+      "experimental": [
+        "unrelated-body-tag",
+        "replaced-old-body",
+        "moving-door",
+        "wall"
+      ],
+      "blindTransplantEquivalent": false
+    },
+    {
+      "full": true,
+      "production": [
+        "active-peer",
+        "hidden-peer",
+        "disabled-peer",
+        "unrelated-body-tag",
+        "replaced-old-body",
+        "moving-door",
+        "wall"
+      ],
+      "experimental": [
+        "unrelated-body-tag",
+        "replaced-old-body",
+        "moving-door",
+        "wall"
+      ],
+      "blindTransplantEquivalent": false
+    }
+  ],
+  "sourceSHA256": {
+    "tools/geographic-npc-pilot.js": "f1f894fadd4bcc50f090b6f2b9e4ec76dbccbeffa9b6d930ac35e320a31b8129",
+    "tools/encounter/actor-adapter.js": "6defef5adbfcd46ddbd38d279f003f4fe012f2c0bccd49f1258f28ba01622e30",
+    "index.html": "42b40f7c1ac73c4958d5d50f3f863807b6d811741baa6aa8766565329b88d31f",
+    "config/pedestrian-admissions.json": "dde78feb7070d0d1e1a44d417df7ebb369e59ba815b65fcf326fd62c1847f2ae"
+  }
+}

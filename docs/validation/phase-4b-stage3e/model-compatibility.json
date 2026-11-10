@@ -1,0 +1,62 @@
+[
+  {
+    "castId": "civ_m1",
+    "model": "models/chars/civ_m1.glb",
+    "sha256": "997ef53e592f49779ec6f8ffb1fecadb352d4d9a184a063180b002508d850557",
+    "evidenceType": "historical source-matched live rig/gait evidence, no new model activation",
+    "sourceEvidence": "docs/validation/phase-4b-stage3d/performance/after-trace-2-1.json",
+    "bounds": {
+      "ok": true,
+      "radius": 0.5446428599125124,
+      "min": [
+        -0.4760231551480274,
+        -0.0076242210317733344,
+        -0.0945675815469258
+      ],
+      "max": [
+        0.4760657375778692,
+        1.5017453358771355,
+        0.3059854410034859
+      ],
+      "vertices": 20665
+    },
+    "strideScale": 0.7493731317799953,
+    "owned": {
+      "geometries": 31,
+      "materials": 18,
+      "skeletons": 11,
+      "textures": 0
+    },
+    "walkObserved": true
+  },
+  {
+    "castId": "civ_m2",
+    "model": "models/chars/civ_m2.glb",
+    "sha256": "ce87009eea122b0e5cbdd066623e6737f483098b9be929a97a5dc2f9f2a22e37",
+    "evidenceType": "historical source-matched live rig/gait evidence, no new model activation",
+    "sourceEvidence": "docs/validation/phase-4b-stage3d/performance/after-trace-2-1.json",
+    "bounds": {
+      "ok": true,
+      "radius": 0.6194833772622536,
+      "min": [
+        -0.5426820703160047,
+        -0.010703146280796508,
+        -0.11330173812575595
+      ],
+      "max": [
+        0.5426408784153409,
+        1.6428795956120965,
+        0.34675936745497893
+      ],
+      "vertices": 20167
+    },
+    "strideScale": 0.823395038675875,
+    "owned": {
+      "geometries": 31,
+      "materials": 17,
+      "skeletons": 10,
+      "textures": 0
+    },
+    "walkObserved": true
+  }
+]
