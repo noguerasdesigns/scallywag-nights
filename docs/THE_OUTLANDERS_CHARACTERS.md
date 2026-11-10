@@ -1,6 +1,6 @@
 # Four uploaded Outlanders — distributed waterfront presence
 
-Pre-change checkpoint: `6b07139`. Owner requested the same rigged/editable/playable treatment as the previous uploaded crews, then specified: “The Outlanders live in the shadows of all neighborhoods and the outskirts by the waters edges.”
+Implementation commit: `6ad4dbe`. Pre-change checkpoint: `6b07139`. Owner requested the same rigged/editable/playable treatment as the previous uploaded crews, then specified: “The Outlanders live in the shadows of all neighborhoods and the outskirts by the waters edges.”
 
 ## Assets and character editing
 
@@ -75,7 +75,7 @@ Heap estimates ranged roughly 1.37–1.70 GB during traversal, including the exi
 
 Every exact HTML change is recorded in `tools/characters/the-outlanders/runtime-patches.json`; reversing it reproduces `6b07139:index.html` byte for byte. Existing geography, coastlines, water elevation, roads, architecture, previous crew implementations, police, helicopter and civilian admissions are unchanged. `NPCS_ENABLED=false`, `VEHICLES_ENABLED=false`; the separate civilian pilot still has its three-slot cap, and D3 remains unregistered.
 
-Preservation tooling normalizes only exact reviewed Outlanders patches; unknown edits fail. The only Dragons test change is this exact-layer normalization. Final 23-check geographic output is recorded in `geographic-checks.log`, using the committed approved model/creator additions as the explicit asset checkpoint for the unchanged water preservation validator.
+Preservation tooling normalizes only exact reviewed Outlanders patches; unknown edits fail. The Dragons preservation test normalizes this exact HTML layer and the two approved Outlander female-height entries before applying its older baseline comparison; unknown differences still fail. Final 23-check geographic output is recorded in `geographic-checks.log`, using the committed approved model/creator additions as the explicit asset checkpoint for the unchanged water preservation validator. Final result: **23/23 passed** against `6ad4dbe`; the 17-check character suite also passed after the exact creator-baseline comparison was updated. A separate Git comparison confirms existing geography, previous crew implementations, civilian admissions and old model files are unchanged.
 
 Run `python3 tools/characters/the-outlanders/serve.py` and open loopback port 8011 at `/tools/characters/the-outlanders/qa.html` for reproduction. Normal gameplay stays on the user's usual localhost origin at `/?layout=geographic`; no save-origin change is required.
 
