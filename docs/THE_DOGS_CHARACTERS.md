@@ -1,6 +1,6 @@
 # Four uploaded Dogs characters
 
-Pre-change checkpoint: `51f4974`. Owner requested the same treatment as the OT Boys and Ocho Kings: full-resolution models, animation skeletons, editable names, Play As support and local placements in The Dogs' existing Downtown setting.
+Implementation commit: `9f7035c`. Pre-change checkpoint: `51f4974`. Owner requested the same treatment as the OT Boys and Ocho Kings: full-resolution models, animation skeletons, editable names, Play As support and local placements in The Dogs' existing Downtown setting.
 
 ## Assets and integration
 
@@ -54,7 +54,7 @@ Preservation tooling removes only exact reviewed Dogs patches before testing the
 
 All 15 character/protected-pedestrian checks passed, including imported assets, Play As, editor, lighting, memberships, deletion, placement, all three gang asset/registration tests, and existing movement/scheduler checks. See `validation/the-dogs/character-regressions.log`.
 
-The final 23 geographic checks run after the approved asset additions are committed, with that checkpoint explicitly supplied to the existing water preservation validator. This avoids its intentional rejection of newly added model files against an older asset baseline, without weakening any geographic check. Final output is recorded in `validation/the-dogs/geographic-checks.log`.
+The final 23 geographic checks run after the approved asset additions are committed, with that checkpoint explicitly supplied to the existing water preservation validator. This avoids its intentional rejection of newly added model files against an older asset baseline, without weakening any geographic check. Final result: **23/23 geographic checks passed**, with approved asset checkpoint `9f7035c`. Full output is recorded in `validation/the-dogs/geographic-checks.log`. A separate Git comparison confirms no existing models, geographic data, OT Boys/Ocho Kings resident implementations or civilian admissions changed—only the eight new source/runtime model files were added under `models/`.
 
 ## Reproduction and rollback
 
