@@ -1,0 +1,272 @@
+{
+  "caseId": "stream",
+  "pass": false,
+  "error": "Error: stream hold failed\n    at run.onclick (http://127.0.0.1:8002/tools/encounter/qa.html?case=stream&auto=1&batch=1:36:160)",
+  "stats": {
+    "scheduler": {
+      "enabled": true,
+      "cap": 2,
+      "registered": 2,
+      "admissionOwner": null,
+      "active": 2,
+      "reserved": 0,
+      "pendingJobs": 0,
+      "ended": false,
+      "running": true,
+      "simulationHz": 20,
+      "currentTier": "full-safety",
+      "futureTiers": {
+        "nearHz": 20,
+        "middleHz": 10,
+        "farHz": 10
+      },
+      "frames": 393,
+      "prepares": 2,
+      "cancellations": 0,
+      "updates": 619,
+      "admissionDispatchSamples": 2,
+      "admissionDispatchP95": 0.5,
+      "cleanupSamples": 0,
+      "cleanupP95": null,
+      "overheadSamples": 393,
+      "overheadP50": 0,
+      "overheadP95": 0.09999999403953552,
+      "overheadP99": 0.09999999403953552,
+      "slots": [
+        {
+          "id": "E_A",
+          "phase": "active",
+          "reserved": false,
+          "cancelled": false,
+          "reservation": null
+        },
+        {
+          "id": "E_B",
+          "phase": "active",
+          "reserved": false,
+          "cancelled": false,
+          "reservation": null
+        }
+      ]
+    },
+    "actors": [
+      {
+        "id": "E_A",
+        "visible": true,
+        "bounds": {
+          "ok": true,
+          "radius": 0.3447751621054216,
+          "min": [
+            -0.21774001045343994,
+            0.021118487824564915,
+            -0.23339827965537552
+          ],
+          "max": [
+            0.22796013048673558,
+            1.5459796321159038,
+            0.3325218893814963
+          ],
+          "vertices": 20665
+        },
+        "constructionMs": 1.9000000059604645,
+        "warmMs": 154.89999997615814,
+        "cleanupMs": 0,
+        "enabled": true,
+        "status": "active",
+        "reason": null,
+        "actorCount": 1,
+        "castId": "civ_m1",
+        "model": "civ_m1",
+        "clip": "walk",
+        "position": [
+          2823.6161511297937,
+          0.06,
+          -766.2261184735795
+        ],
+        "visualPosition": [
+          2823.6091559108436,
+          0.06,
+          -766.2258598003507
+        ],
+        "awareness": {
+          "blocked": false,
+          "clearFor": 0,
+          "stops": 0,
+          "resumes": 0,
+          "range": 382.4875260362269
+        },
+        "bodyCount": 1,
+        "mixerTimeScale": 0.08735589800823758,
+        "cadenceSpeed": 0.10000000000003914,
+        "strideScale": 0.7493731317799953,
+        "creates": 1,
+        "cleans": 0,
+        "ticks": 120,
+        "sourceVerified": true,
+        "sourceBytes": 70100155,
+        "initMs": 946.4000000059605,
+        "validation": {
+          "samples": 135,
+          "maxSpacing": 0.14925373134328357,
+          "unsupported": 0,
+          "contacts": 0,
+          "spawn": {
+            "ok": true,
+            "y": 0.06,
+            "blocked": null
+          },
+          "sourceVerified": true,
+          "bufferedSamples": 135
+        },
+        "walker": {
+          "distance": 5.914249999999936,
+          "speed": 0.16000000000000003,
+          "direction": 1,
+          "yaw": 1.6077580606113646,
+          "yawVelocity": 0,
+          "phase": "walking",
+          "wait": 0,
+          "endpoints": [],
+          "transitions": [
+            "idle",
+            "waiting",
+            "turning",
+            "walking",
+            "held",
+            "turning",
+            "walking"
+          ]
+        },
+        "logicP95": 5.0999999940395355,
+        "animationP95": 0.20000001788139343,
+        "cpuSamples": 323,
+        "cpuP50": 3.5,
+        "cpuP95": 5.199999988079071,
+        "cpuP99": 5.5,
+        "owned": {
+          "geometries": 31,
+          "materials": 18,
+          "skeletons": 11,
+          "textures": 0
+        }
+      },
+      {
+        "id": "E_B",
+        "visible": true,
+        "bounds": {
+          "ok": true,
+          "radius": 0.465114961131902,
+          "min": [
+            -0.23267003298656164,
+            0.028243987340946596,
+            -0.4580476834844376
+          ],
+          "max": [
+            0.3013368757443686,
+            1.683647438089641,
+            0.2678991716343262
+          ],
+          "vertices": 20167
+        },
+        "constructionMs": 1.5,
+        "warmMs": 159,
+        "cleanupMs": 0,
+        "enabled": true,
+        "status": "active",
+        "reason": null,
+        "actorCount": 1,
+        "castId": "civ_m2",
+        "model": "civ_m2",
+        "clip": "walk",
+        "position": [
+          2831.7266078440125,
+          0.06,
+          -766.5260316056391
+        ],
+        "visualPosition": [
+          2831.7282767033907,
+          0.06,
+          -766.5260933176808
+        ],
+        "awareness": {
+          "blocked": false,
+          "clearFor": 0,
+          "stops": 0,
+          "resumes": 0,
+          "range": 376.35613265092127
+        },
+        "bodyCount": 1,
+        "mixerTimeScale": 0.07950274144848964,
+        "cadenceSpeed": 0.09999999999993277,
+        "strideScale": 0.823395038675875,
+        "creates": 1,
+        "cleans": 0,
+        "ticks": 98,
+        "sourceVerified": true,
+        "sourceBytes": 70100155,
+        "initMs": 1049.5999999940395,
+        "validation": {
+          "samples": 135,
+          "maxSpacing": 0.14925373134328357,
+          "unsupported": 0,
+          "contacts": 0,
+          "spawn": {
+            "ok": true,
+            "y": 0.06,
+            "blocked": null
+          },
+          "sourceVerified": true,
+          "bufferedSamples": 135
+        },
+        "walker": {
+          "distance": 14.030249999999937,
+          "speed": 0.12000000000000002,
+          "direction": -1,
+          "yaw": -1.5338345929784287,
+          "yawVelocity": 0,
+          "phase": "walking",
+          "wait": 0,
+          "endpoints": [],
+          "transitions": [
+            "idle",
+            "waiting",
+            "turning",
+            "walking",
+            "held",
+            "turning",
+            "walking"
+          ]
+        },
+        "logicP95": 5,
+        "animationP95": 0.20000001788139343,
+        "cpuSamples": 264,
+        "cpuP50": 3.4000000059604645,
+        "cpuP95": 5.100000023841858,
+        "cpuP99": 5.5,
+        "owned": {
+          "geometries": 31,
+          "materials": 17,
+          "skeletons": 10,
+          "textures": 0
+        }
+      }
+    ],
+    "roots": 2,
+    "bodies": 2,
+    "events": [
+      {
+        "t": 19057.59999999404,
+        "type": "release"
+      },
+      {
+        "t": 22210.5,
+        "type": "surface-hold"
+      },
+      {
+        "t": 22730.09999999404,
+        "type": "destroy"
+      }
+    ]
+  },
+  "elapsedMs": 22753.79999998212
+}

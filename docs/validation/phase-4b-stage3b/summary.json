@@ -1,0 +1,213 @@
+{
+  "status": "scoped encounter evidence passes; performance acceptance remains held",
+  "functional": {
+    "headon": "PASS",
+    "following": "PASS",
+    "failed-retreat": "PASS",
+    "stream": "PASS",
+    "cancel": "PASS",
+    "source-denied": "PASS",
+    "cycles": "PASS"
+  },
+  "matchedConditions": [
+    1,
+    1,
+    [
+      1280,
+      720
+    ],
+    35,
+    32,
+    35
+  ],
+  "rows": [
+    {
+      "case": "perf-0-1",
+      "frames": {
+        "samples": 181,
+        "p50": 16.700000000000728,
+        "p95": 17.600000000000364,
+        "p99": 17.700000000000728,
+        "max": 17.700000000000728
+      },
+      "drawCalls": 2064,
+      "triangles": 330767,
+      "actorCPU95": {},
+      "actorAnimation95": {},
+      "schedulerRollingOverhead95": 0,
+      "heapBefore": 1074557180,
+      "heapAfter": 1086351525
+    },
+    {
+      "case": "perf-0-2",
+      "frames": {
+        "samples": 181,
+        "p50": 16.69999999999891,
+        "p95": 17.600000000000364,
+        "p99": 17.69999999999891,
+        "max": 17.69999999999891
+      },
+      "drawCalls": 2064,
+      "triangles": 330767,
+      "actorCPU95": {},
+      "actorAnimation95": {},
+      "schedulerRollingOverhead95": 0,
+      "heapBefore": 999996076,
+      "heapAfter": 985386251
+    },
+    {
+      "case": "perf-0-3",
+      "frames": {
+        "samples": 181,
+        "p50": 16.69999999999891,
+        "p95": 17.600000000000364,
+        "p99": 17.700000000000728,
+        "max": 17.700000000000728
+      },
+      "drawCalls": 2064,
+      "triangles": 330767,
+      "actorCPU95": {},
+      "actorAnimation95": {},
+      "schedulerRollingOverhead95": 0,
+      "heapBefore": 956378763,
+      "heapAfter": 943110446
+    },
+    {
+      "case": "perf-1-1",
+      "frames": {
+        "samples": 180,
+        "p50": 16.700000000000728,
+        "p95": 17.5,
+        "p99": 17.69999999999891,
+        "max": 17.700000000000728
+      },
+      "drawCalls": 2075.0,
+      "triangles": 369043.0,
+      "actorCPU95": {
+        "E_A": 4.100000023841858
+      },
+      "actorAnimation95": {
+        "E_A": 0.20000001788139343
+      },
+      "schedulerRollingOverhead95": 0,
+      "heapBefore": 1001927730,
+      "heapAfter": 976775353
+    },
+    {
+      "case": "perf-1-2",
+      "frames": {
+        "samples": 180,
+        "p50": 16.69999999999891,
+        "p95": 17.599999999998545,
+        "p99": 17.600000000002183,
+        "max": 17.69999999999891
+      },
+      "drawCalls": 2075.0,
+      "triangles": 369043.0,
+      "actorCPU95": {
+        "E_A": 4.4000000059604645
+      },
+      "actorAnimation95": {
+        "E_A": 0.20000001788139343
+      },
+      "schedulerRollingOverhead95": 0,
+      "heapBefore": 971964328,
+      "heapAfter": 986139851
+    },
+    {
+      "case": "perf-1-3",
+      "frames": {
+        "samples": 180,
+        "p50": 16.69999999999891,
+        "p95": 17.599999999998545,
+        "p99": 17.600000000000364,
+        "max": 17.600000000000364
+      },
+      "drawCalls": 2075.0,
+      "triangles": 369043.0,
+      "actorCPU95": {
+        "E_A": 4.299999982118607
+      },
+      "actorAnimation95": {
+        "E_A": 0.20000001788139343
+      },
+      "schedulerRollingOverhead95": 0,
+      "heapBefore": 1075660657,
+      "heapAfter": 1096199796
+    },
+    {
+      "case": "perf-2-1",
+      "frames": {
+        "samples": 169,
+        "p50": 16.69999999999891,
+        "p95": 32.900000000001455,
+        "p99": 34.29999999999927,
+        "max": 34.29999999999927
+      },
+      "drawCalls": 2085,
+      "triangles": 405661,
+      "actorCPU95": {
+        "E_A": 5.199999988079071,
+        "E_B": 5.199999988079071
+      },
+      "actorAnimation95": {
+        "E_A": 0.20000001788139343,
+        "E_B": 0.20000001788139343
+      },
+      "schedulerRollingOverhead95": 0,
+      "heapBefore": 1135525436,
+      "heapAfter": 1158107057
+    },
+    {
+      "case": "perf-2-2",
+      "frames": {
+        "samples": 170,
+        "p50": 16.700000000000728,
+        "p95": 32.70000000000073,
+        "p99": 33.400000000001455,
+        "max": 34.29999999999927
+      },
+      "drawCalls": 2085.0,
+      "triangles": 405661.0,
+      "actorCPU95": {
+        "E_A": 5.200000017881393,
+        "E_B": 5.200000017881393
+      },
+      "actorAnimation95": {
+        "E_A": 0.20000001788139343,
+        "E_B": 0.20000001788139343
+      },
+      "schedulerRollingOverhead95": 0,
+      "heapBefore": 1182578944,
+      "heapAfter": 1159142045
+    },
+    {
+      "case": "perf-2-3",
+      "frames": {
+        "samples": 160,
+        "p50": 16.700000000000728,
+        "p95": 33.400000000001455,
+        "p99": 33.600000000000364,
+        "max": 33.70000000000073
+      },
+      "drawCalls": 2085.0,
+      "triangles": 405661.0,
+      "actorCPU95": {
+        "E_A": 5.5,
+        "E_B": 5.399999976158142
+      },
+      "actorAnimation95": {
+        "E_A": 0.20000001788139343,
+        "E_B": 0.20000001788139343
+      },
+      "schedulerRollingOverhead95": 0,
+      "heapBefore": 998715005,
+      "heapAfter": 1000519032
+    }
+  ],
+  "geographicChecks": 23,
+  "protectedTests": 10,
+  "productionRuntime": "3e7c7c4",
+  "gpu": "not measured",
+  "gc": "not exposed"
+}

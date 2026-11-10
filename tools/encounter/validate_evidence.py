@@ -30,6 +30,9 @@ for name in ['headon','following','failed-retreat','stream','cancel','source-den
    assert sum((r[0]['position'][k]-r[1]['position'][k])**2 for k in [0,2])>=1.95**2
  if name=='cycles':assert len(a['cycles'])==3 and all(x['live']['roots']==2 and not x['clean']['roots'] and not x['clean']['bodies'] and x['privateAfter']==[] for x in a['cycles'])
  if name=='source-denied':assert all(not r['actorCount'] for r in a['stats']['actors']);assert any('source-hash-mismatch' in (r['reason'] or '') for r in a['stats']['actors'])
+manual=load('manual-teardown');assert manual['pass'] and manual['teardown']['scheduler']['ended'] and not manual['teardown']['roots'] and not manual['teardown']['bodies']
+assert all(a['owned'] is None and a['actorCount']==0 and a['bodyCount']==0 for a in manual['teardown']['actors'])
+cancel=load('cancel');assert cancel['documentCapDenied'] and cancel['cancellationBefore']['scheduler']['pendingJobs']==1 and cancel['stats']['scheduler']['pendingJobs']==0
 assert any(e['type']=='retreat-denied' for e in load('failed-retreat')['final']['events'])
 assert sum(e['type']=='retreat-admitted' for e in load('headon')['final']['events'])==2
 assert len([line for line in (D/'geographic.log').read_text().splitlines() if line.startswith('PASS ')])==23

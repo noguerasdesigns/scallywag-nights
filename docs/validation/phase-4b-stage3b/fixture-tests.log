@@ -1,0 +1,13 @@
+PASS protected bytes, deterministic adapter, exact grant/seeds/source hashes, full guards, document cap and jitter
+PASS: ahead/behind/opposing, hysteresis, swept/self/vertical guards
+PASS: global cap two, one driver, serialized token, bounded reservations, cancellation/timeout settlement, no stale actors, idempotent cleanup and bounded separate CPU accounting.
+PASS: accepted B1 motor, awareness, stride and exact admission record preserved; only separately approved D2 added.
+PASS: independent D2 source denial leaves B1 untouched; rapid leave/return invalidates registry generation before worker launch.
+PASS: self-only body exclusion, visible peer collision, hidden peer exclusion, full buffered admission, missing support/stream/headroom denial; synthetic conservative yielding, stable waits and clear latch; no player/save writes.
+PASS: front/side/rear awareness; braking and stable waits; 0.8s clear latch; jitter hysteresis; smooth bounded out/back; unchanged admission; no player writes or proximity despawn.
+PASS: existing player collision blocks penetration from 16 directions; stationary boundary player is not displaced.
+PASS: cleanup removes only the owned NPC collision body; unrelated world collision stays intact.
+PASS: per-rig stride ratio measured from existing bones; unverifiable proportions held rather than guessed.
+PASS: exact fractions, segment index, route length and spawn interpolation verified.
+PASS: source worker verifies current bytes, tags and node geometry; altered hash or node identity denied.
+PASS: seven encounter cases, nine fresh matched documents, every timed frame has exact requested live walking actor count; cleanup, source hashes, 23 geographic and 10 protected checks

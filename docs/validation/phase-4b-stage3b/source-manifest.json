@@ -1,0 +1,19 @@
+{
+  "protectedRuntime": "3e7c7c4",
+  "implementationCommit": "12a6457",
+  "toolbarFixCommit": "fee0d85",
+  "files": {
+    "tools/encounter/actor-adapter.js": "c87f7b7ad742c7bb8e3b606fb16486dd07c024bb9a2a2d6187277e3191030ba6",
+    "tools/encounter/adapter-patches.json": "138388ad31592087c0010a753074e690cc5b0e579bc4ffc3dcd10ade174c642c",
+    "tools/encounter/build_adapter.py": "ccf1c88678bd08094000de43d9d25a0a7eaabfd24624a65d491b32f0f61756d3",
+    "tools/encounter/fixture.js": "b204921060cac47f00595d441166d5756384043ace62594df067c85d12939fda",
+    "tools/encounter/grant-proof.js": "afbbdd1fe2f130b769cffab4777de127c3a54c0942c7f661a939925e292fe4a0",
+    "tools/encounter/grant.json": "0fbd191b55135396671971cf47d9eae1e405a3eb349eaa8e0c14f1f4be8ae6d0",
+    "tools/encounter/policy.js": "a187f67d73122af4fe3fe699acd9116796a6ba957f69d12554d8e1897265e106",
+    "tools/encounter/qa.html": "be8e920bb7a6c16a4fd78c8b1b5090d5ee12ffc9b2e2c494d29cce0acec395cf",
+    "tools/encounter/serve.py": "63d2723d0cef2adbc6a318c94ab63118d207ce514a40775ecef53bedd8161e87",
+    "tools/encounter/test-fixture.cjs": "027840614afc6716a8ad9dd7789b1a1fec3d8a49b91889e1daac544e59bc4506",
+    "tools/encounter/test-policy.cjs": "6e91460320fa7dc89d06f813eb221c9fab9c45feb7bdcf6ce2ce30464ae441dd",
+    "tools/encounter/validate_evidence.py": "be321379e02a9e32ba8619e620542e1b96c2324b9f7534697e7fe26415a7de7b"
+  }
+}

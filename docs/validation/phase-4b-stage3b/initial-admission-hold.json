@@ -1,0 +1,212 @@
+{
+  "caseId": "headon",
+  "pass": false,
+  "error": "Error: safety gate held {\"scheduler\":{\"enabled\":true,\"cap\":2,\"registered\":2,\"admissionOwner\":null,\"active\":1,\"reserved\":0,\"pendingJobs\":0,\"ended\":false,\"running\":true,\"simulationHz\":20,\"currentTier\":\"full-safety\",\"futureTiers\":{\"nearHz\":20,\"middleHz\":10,\"farHz\":10},\"frames\":86,\"prepares\":2,\"cancellations\":0,\"updates\":32,\"admissionDispatchSamples\":2,\"admissionDispatchP95\":0.19999998807907104,\"cleanupSamples\":0,\"cleanupP95\":null,\"overheadSamples\":86,\"overheadP50\":0,\"overheadP95\":0,\"overheadP99\":0.10000002384185791,\"slots\":[{\"id\":\"E_A\",\"phase\":\"active\",\"reserved\":false,\"cancelled\":false,\"reservation\":null},{\"id\":\"E_B\",\"phase\":\"held\",\"reserved\":false,\"cancelled\":false,\"reservation\":null}]},\"actors\":[{\"id\":\"E_A\",\"visible\":true,\"bounds\":{\"ok\":true,\"radius\":0.5446428599125124,\"min\":[-0.4760231551480274,-0.0076242210317733344,-0.0945675815469258],\"max\":[0.4760657375778692,1.5017453358771355,0.3059854410034859],\"vertices\":20665},\"constructionMs\":1.9000000059604645,\"warmMs\":157.90000000596046,\"cleanupMs\":0,\"enabled\":true,\"status\":\"active\",\"reason\":null,\"actorCount\":1,\"castId\":\"civ_m1\",\"model\":\"civ_m1\",\"clip\":\"idle\",\"position\":[2820.7038915832914,0.06,-766.1184272654591],\"visualPosition\":[2820.7038915832914,0.06,-766.1184272654591],\"awareness\":{\"blocked\":false,\"clearFor\":0,\"stops\":0,\"resumes\":0,\"range\":384.69859325047406},\"bodyCount\":1,\"mixerTimeScale\":1,\"cadenceSpeed\":0,\"strideScale\":0.7493731317799953,\"creates\":1,\"cleans\":0,\"ticks\":10,\"sourceVerified\":true,\"sourceBytes\":70100155,\"initMs\":935.0999999940395,\"validation\":{\"samples\":135,\"maxSpacing\":0.14925373134328357,\"unsupported\":0,\"contacts\":0,\"spawn\":{\"ok\":true,\"y\":0.06,\"blocked\":null},\"sourceVerified\":true,\"bufferedSamples\":135},\"walker\":{\"distance\":2.9999999999999356,\"speed\":0,\"direction\":1,\"yaw\":1.6077580606113646,\"yawVelocity\":0,\"phase\":\"waiting\",\"wait\":0,\"endpoints\":[],\"transitions\":[\"idle\",\"waiting\"]},\"logicP95\":1.5,\"animationP95\":0.29999998211860657,\"cpuSamples\":32,\"cpuP50\":1.0999999940395355,\"cpuP95\":1.7000000178813934,\"cpuP99\":1.7000000178813934,\"owned\":{\"geometries\":31,\"materials\":18,\"skeletons\":11,\"textures\":0}},{\"id\":\"E_B\",\"visible\":false,\"bounds\":null,\"constructionMs\":0,\"warmMs\":0,\"cleanupMs\":0,\"enabled\":true,\"status\":\"held\",\"reason\":\"route-validation:wall-or-furniture-contact\",\"actorCount\":0,\"castId\":null,\"model\":null,\"clip\":null,\"position\":null,\"visualPosition\":null,\"awareness\":null,\"bodyCount\":0,\"mixerTimeScale\":null,\"cadenceSpeed\":0,\"strideScale\":null,\"creates\":0,\"cleans\":0,\"ticks\":0,\"sourceVerified\":true,\"sourceBytes\":70100155,\"initMs\":0,\"validation\":{\"samples\":11,\"maxSpacing\":0.14925373134328357,\"unsupported\":0,\"contacts\":0,\"spawn\":null,\"sourceVerified\":true,\"bufferedSamples\":11,\"failure\":{\"i\":10,\"p\":[2819.1974585044713,-766.0627215168402],\"reason\":\"wall-or-furniture-contact\"}},\"walker\":null,\"logicP95\":null,\"animationP95\":null,\"cpuSamples\":0,\"cpuP50\":null,\"cpuP95\":null,\"cpuP99\":null,\"owned\":null}],\"roots\":1,\"bodies\":1,\"events\":[]}\n    at until (http://127.0.0.1:8002/tools/encounter/qa.html?case=headon:8:257)\n    at async run.onclick (http://127.0.0.1:8002/tools/encounter/qa.html?case=headon:23:2)",
+  "stats": {
+    "scheduler": {
+      "enabled": true,
+      "cap": 2,
+      "registered": 2,
+      "admissionOwner": null,
+      "active": 1,
+      "reserved": 0,
+      "pendingJobs": 0,
+      "ended": false,
+      "running": true,
+      "simulationHz": 20,
+      "currentTier": "full-safety",
+      "futureTiers": {
+        "nearHz": 20,
+        "middleHz": 10,
+        "farHz": 10
+      },
+      "frames": 86,
+      "prepares": 2,
+      "cancellations": 0,
+      "updates": 32,
+      "admissionDispatchSamples": 2,
+      "admissionDispatchP95": 0.19999998807907104,
+      "cleanupSamples": 0,
+      "cleanupP95": null,
+      "overheadSamples": 86,
+      "overheadP50": 0,
+      "overheadP95": 0,
+      "overheadP99": 0.10000002384185791,
+      "slots": [
+        {
+          "id": "E_A",
+          "phase": "active",
+          "reserved": false,
+          "cancelled": false,
+          "reservation": null
+        },
+        {
+          "id": "E_B",
+          "phase": "held",
+          "reserved": false,
+          "cancelled": false,
+          "reservation": null
+        }
+      ]
+    },
+    "actors": [
+      {
+        "id": "E_A",
+        "visible": true,
+        "bounds": {
+          "ok": true,
+          "radius": 0.5446428599125124,
+          "min": [
+            -0.4760231551480274,
+            -0.0076242210317733344,
+            -0.0945675815469258
+          ],
+          "max": [
+            0.4760657375778692,
+            1.5017453358771355,
+            0.3059854410034859
+          ],
+          "vertices": 20665
+        },
+        "constructionMs": 1.9000000059604645,
+        "warmMs": 157.90000000596046,
+        "cleanupMs": 0,
+        "enabled": true,
+        "status": "active",
+        "reason": null,
+        "actorCount": 1,
+        "castId": "civ_m1",
+        "model": "civ_m1",
+        "clip": "idle",
+        "position": [
+          2820.7038915832914,
+          0.06,
+          -766.1184272654591
+        ],
+        "visualPosition": [
+          2820.7038915832914,
+          0.06,
+          -766.1184272654591
+        ],
+        "awareness": {
+          "blocked": false,
+          "clearFor": 0,
+          "stops": 0,
+          "resumes": 0,
+          "range": 384.69859325047406
+        },
+        "bodyCount": 1,
+        "mixerTimeScale": 1,
+        "cadenceSpeed": 0,
+        "strideScale": 0.7493731317799953,
+        "creates": 1,
+        "cleans": 0,
+        "ticks": 10,
+        "sourceVerified": true,
+        "sourceBytes": 70100155,
+        "initMs": 935.0999999940395,
+        "validation": {
+          "samples": 135,
+          "maxSpacing": 0.14925373134328357,
+          "unsupported": 0,
+          "contacts": 0,
+          "spawn": {
+            "ok": true,
+            "y": 0.06,
+            "blocked": null
+          },
+          "sourceVerified": true,
+          "bufferedSamples": 135
+        },
+        "walker": {
+          "distance": 2.9999999999999356,
+          "speed": 0,
+          "direction": 1,
+          "yaw": 1.6077580606113646,
+          "yawVelocity": 0,
+          "phase": "waiting",
+          "wait": 0,
+          "endpoints": [],
+          "transitions": [
+            "idle",
+            "waiting"
+          ]
+        },
+        "logicP95": 1.5,
+        "animationP95": 0.29999998211860657,
+        "cpuSamples": 32,
+        "cpuP50": 1.0999999940395355,
+        "cpuP95": 1.7000000178813934,
+        "cpuP99": 1.7000000178813934,
+        "owned": {
+          "geometries": 31,
+          "materials": 18,
+          "skeletons": 11,
+          "textures": 0
+        }
+      },
+      {
+        "id": "E_B",
+        "visible": false,
+        "bounds": null,
+        "constructionMs": 0,
+        "warmMs": 0,
+        "cleanupMs": 0,
+        "enabled": true,
+        "status": "held",
+        "reason": "route-validation:wall-or-furniture-contact",
+        "actorCount": 0,
+        "castId": null,
+        "model": null,
+        "clip": null,
+        "position": null,
+        "visualPosition": null,
+        "awareness": null,
+        "bodyCount": 0,
+        "mixerTimeScale": null,
+        "cadenceSpeed": 0,
+        "strideScale": null,
+        "creates": 0,
+        "cleans": 0,
+        "ticks": 0,
+        "sourceVerified": true,
+        "sourceBytes": 70100155,
+        "initMs": 0,
+        "validation": {
+          "samples": 11,
+          "maxSpacing": 0.14925373134328357,
+          "unsupported": 0,
+          "contacts": 0,
+          "spawn": null,
+          "sourceVerified": true,
+          "bufferedSamples": 11,
+          "failure": {
+            "i": 10,
+            "p": [
+              2819.1974585044713,
+              -766.0627215168402
+            ],
+            "reason": "wall-or-furniture-contact"
+          }
+        },
+        "walker": null,
+        "logicP95": null,
+        "animationP95": null,
+        "cpuSamples": 0,
+        "cpuP50": null,
+        "cpuP95": null,
+        "cpuP99": null,
+        "owned": null
+      }
+    ],
+    "roots": 1,
+    "bodies": 1,
+    "events": [
+      {
+        "t": 18220.79999998212,
+        "type": "destroy"
+      }
+    ]
+  },
+  "elapsedMs": 18245.09999999404
+}
