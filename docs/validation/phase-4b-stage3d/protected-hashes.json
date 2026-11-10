@@ -1,0 +1,10 @@
+{
+  "index.html": "42b40f7c1ac73c4958d5d50f3f863807b6d811741baa6aa8766565329b88d31f",
+  "tools/geographic-npc-pilot.js": "f1f894fadd4bcc50f090b6f2b9e4ec76dbccbeffa9b6d930ac35e320a31b8129",
+  "tools/npc-pilot-source-worker.js": "12c90bd4e4e4a1e10dc1d7faf847e049b517709d66e765ea720bfc63c61b30b6",
+  "config/pedestrian-admissions.json": "dde78feb7070d0d1e1a44d417df7ebb369e59ba815b65fcf326fd62c1847f2ae",
+  "tools/encounter/policy.js": "a187f67d73122af4fe3fe699acd9116796a6ba957f69d12554d8e1897265e106",
+  "tools/encounter/grant.json": "0fbd191b55135396671971cf47d9eae1e405a3eb349eaa8e0c14f1f4be8ae6d0",
+  "tools/encounter/grant-proof.js": "afbbdd1fe2f130b769cffab4777de127c3a54c0942c7f661a939925e292fe4a0",
+  "tools/encounter/qa.html": "be8e920bb7a6c16a4fd78c8b1b5090d5ee12ffc9b2e2c494d29cce0acec395cf"
+}

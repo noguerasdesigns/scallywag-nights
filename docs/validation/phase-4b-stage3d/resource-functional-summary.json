@@ -1,0 +1,325 @@
+{
+  "before": {
+    "beforeHeapMiB": [
+      953.5,
+      971.3,
+      1116.6,
+      920.7,
+      939.5,
+      1082.2
+    ],
+    "afterHeapMiB": [
+      961.8,
+      965.1,
+      1111.6,
+      924.5,
+      944.6,
+      1103.3
+    ],
+    "renderRanges": {
+      "calls": [
+        2085,
+        2085
+      ],
+      "triangles": [
+        405661,
+        405661
+      ],
+      "geometry": [
+        2292,
+        2294
+      ],
+      "textures": [
+        220,
+        220
+      ],
+      "programs": [
+        46,
+        46
+      ]
+    },
+    "cleanGeometries": [
+      2298,
+      2298,
+      2292,
+      2293,
+      2294,
+      2290
+    ],
+    "constructionMs": [
+      1.6,
+      1.8,
+      1.6,
+      1.4,
+      1.5,
+      1.5,
+      1.6,
+      1.4,
+      1.4,
+      1.4,
+      2,
+      1.4
+    ],
+    "cleanupP95": [
+      1.8,
+      1.7,
+      1.4,
+      1.8,
+      1.4,
+      1.4
+    ],
+    "gcObserver": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "privateAfter": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "managerOverheadP95": [
+      0,
+      0.09999999403953552,
+      0.09999999403953552,
+      0.09999999403953552,
+      0,
+      0.09999999403953552
+    ]
+  },
+  "after": {
+    "beforeHeapMiB": [
+      934.6,
+      1082.3,
+      955.5,
+      1031.2,
+      697.5,
+      921.1
+    ],
+    "afterHeapMiB": [
+      926.5,
+      1093.8,
+      952.6,
+      1041.8,
+      707.6,
+      919.0
+    ],
+    "renderRanges": {
+      "calls": [
+        2085,
+        2085
+      ],
+      "triangles": [
+        405661,
+        405661
+      ],
+      "geometry": [
+        2293,
+        2294
+      ],
+      "textures": [
+        220,
+        220
+      ],
+      "programs": [
+        46,
+        46
+      ]
+    },
+    "cleanGeometries": [
+      2296,
+      2294,
+      2293,
+      2293,
+      2298,
+      2293
+    ],
+    "constructionMs": [
+      2.1,
+      1.5,
+      1.6,
+      1.3,
+      1.8,
+      1.3,
+      1.7,
+      1.4,
+      1.8,
+      1.3,
+      1.7,
+      1.5
+    ],
+    "cleanupP95": [
+      1.7,
+      1.7,
+      1.3,
+      1.4,
+      1.4,
+      1.9
+    ],
+    "gcObserver": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "privateAfter": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "managerOverheadP95": [
+      0,
+      0.09999999403953552,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "functional": {
+    "failed-retreat": {
+      "pass": true,
+      "samples": 81,
+      "minPeerDistance": 3.236500000000157,
+      "events": [
+        [
+          "release",
+          null
+        ],
+        [
+          "command",
+          null
+        ],
+        [
+          "retreat-request",
+          null
+        ],
+        [
+          "retreat-denied",
+          "swept-peer-clearance"
+        ],
+        [
+          "command",
+          null
+        ],
+        [
+          "destroy",
+          null
+        ]
+      ],
+      "cycles": 0
+    },
+    "stream": {
+      "pass": true,
+      "samples": 38,
+      "minPeerDistance": 5.28200000000038,
+      "events": [
+        [
+          "release",
+          null
+        ],
+        [
+          "injected-surface-hold",
+          null
+        ],
+        [
+          "injected-surface-recovery",
+          null
+        ],
+        [
+          "destroy",
+          null
+        ]
+      ],
+      "cycles": 0
+    },
+    "headon": {
+      "pass": true,
+      "samples": 167,
+      "minPeerDistance": 2.788500000000019,
+      "events": [
+        [
+          "release",
+          null
+        ],
+        [
+          "retreat-request",
+          null
+        ],
+        [
+          "retreat-request",
+          null
+        ],
+        [
+          "retreat-admitted",
+          null
+        ],
+        [
+          "retreat-admitted",
+          null
+        ],
+        [
+          "destroy",
+          null
+        ]
+      ],
+      "cycles": 0
+    },
+    "cycles": {
+      "pass": true,
+      "samples": 0,
+      "minPeerDistance": null,
+      "events": [],
+      "cycles": 3
+    },
+    "following": {
+      "pass": true,
+      "samples": 73,
+      "minPeerDistance": 3.2504999999996236,
+      "events": [
+        [
+          "release",
+          null
+        ],
+        [
+          "command",
+          null
+        ],
+        [
+          "command",
+          null
+        ],
+        [
+          "destroy",
+          null
+        ]
+      ],
+      "cycles": 0
+    },
+    "source-denied": {
+      "pass": true,
+      "samples": 0,
+      "minPeerDistance": null,
+      "events": [],
+      "cycles": 0
+    },
+    "cancel": {
+      "pass": true,
+      "samples": 0,
+      "minPeerDistance": null,
+      "events": [],
+      "cycles": 0
+    }
+  }
+}

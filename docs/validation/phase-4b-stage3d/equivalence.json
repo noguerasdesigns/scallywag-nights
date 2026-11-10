@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "predicateComparisons": 480,
+  "collectorComparisons": 66,
+  "snapshots": 130,
+  "predicateCalls": 1684,
+  "states": [
+    "active",
+    "hidden",
+    "disabled",
+    "pending-null",
+    "pending-undefined",
+    "replaced",
+    "cleaned-null",
+    "generation-cancelled"
+  ],
+  "dynamicPeersAndReservations": true,
+  "doorAndStreamTransitions": 30,
+  "asyncRefresh": true,
+  "sourceOnlyApprovedChanges": true,
+  "oldBodyReads": 15,
+  "newBodyReads": 1
+}

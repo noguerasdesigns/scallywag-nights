@@ -1,0 +1,38 @@
+[
+  {
+    "test": "tools/encounter/test-policy.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: ahead/behind/opposing, hysteresis, swept/self/vertical guards\n",
+    "stderr": ""
+  },
+  {
+    "test": "tools/encounter/test-fixture.cjs",
+    "exitCode": 0,
+    "stdout": "PASS protected bytes, deterministic adapter, exact grant/seeds/source hashes, full guards, document cap and jitter\n",
+    "stderr": ""
+  },
+  {
+    "test": "tools/navigation/test-pedestrian-refinement.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: front/side/rear awareness; braking and stable waits; 0.8s clear latch; jitter hysteresis; smooth bounded out/back; unchanged admission; no player writes or proximity despawn.\nPASS: existing player collision blocks penetration from 16 directions; stationary boundary player is not displaced.\nPASS: cleanup removes only the owned NPC collision body; unrelated world collision stays intact.\nPASS: per-rig stride ratio measured from existing bones; unverifiable proportions held rather than guessed.\n",
+    "stderr": ""
+  },
+  {
+    "test": "tools/navigation/test-two-pedestrians.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: self-only body exclusion, visible peer collision, hidden peer exclusion, full buffered admission, missing support/stream/headroom denial; synthetic conservative yielding, stable waits and clear latch; no player/save writes.\n",
+    "stderr": ""
+  },
+  {
+    "test": "tools/navigation/test-population-scheduler.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: global cap two, one driver, serialized token, bounded reservations, cancellation/timeout settlement, no stale actors, idempotent cleanup and bounded separate CPU accounting.\nPASS: accepted B1 motor, awareness, stride and exact admission record preserved; only separately approved D2 added.\nPASS: independent D2 source denial leaves B1 untouched; rapid leave/return invalidates registry generation before worker launch.\n",
+    "stderr": ""
+  },
+  {
+    "test": "tools/encounter-profile/test.cjs",
+    "exitCode": 0,
+    "stdout": "PASS: production and frozen Stage3C baseline unchanged; Stage3D delta independently proved equivalent; deterministic reversible instrumentation; no route/guard rewrite; nested inclusive/exclusive attribution; original query returns/call counts preserved.\n",
+    "stderr": ""
+  }
+]

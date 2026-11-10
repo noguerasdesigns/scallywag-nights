@@ -1,0 +1,62 @@
+[
+  {
+    "test": "test-walkin-stores",
+    "exitCode": 0,
+    "stdout": "PASS: 28 fitted stores, eight categories, five door styles, seeded variation, clear aisles, interior bounds, both-sided proximity, occupancy safety, hysteresis and delayed close; no teleport path.\n",
+    "stderr": ""
+  },
+  {
+    "test": "test-store-collision",
+    "exitCode": 0,
+    "stdout": "PASS: all registered rooms support swept entry/exit, solid furniture, rotated walls, real floors, ceilings, closed doors, and unobstructed camera rays.\n",
+    "stderr": ""
+  },
+  {
+    "test": "test-store-sign-layer",
+    "exitCode": 0,
+    "stdout": "PASS: exactly four existing store signs move 25mm ahead of their deepest trim; 384 other stores unchanged; original resources, dimensions, UVs, names, rooms, doors, fixtures and collision preserved byte-for-byte; URL rollback; no new geometry/material/light/collider.\n",
+    "stderr": ""
+  },
+  {
+    "test": "test-pilot-facades",
+    "exitCode": 0,
+    "stdout": "PASS: four exact IDs only; original runtime/material/room/door functions and assets preserved; decorations stay within existing frontage envelope outside the aperture; shared references unchanged; repeated install deduplicated; URL rollback and exclusive-resource teardown pass.\n",
+    "stderr": ""
+  },
+  {
+    "test": "test-geographic-surface-cache",
+    "exitCode": 0,
+    "stdout": "PASS: exclusive surface disposal, visible/player/camera/helicopter/loading pins, rollback, concurrent reload deduplication, persistent mapped/interior/material/data ownership and bounded data-only prefetch.\n",
+    "stderr": ""
+  },
+  {
+    "test": "test-police-command",
+    "exitCode": 0,
+    "stdout": "PASS: observer-only crimes, FOV, 3D occlusion, expiry, last-known search, six wanted levels, finite unique dispatch, no teleport, camera loss, decay, NPC records, persistence and ray budget.\nPASS: confirmed identification requires an observed actor, not merely an observed blast.\n",
+    "stderr": ""
+  },
+  {
+    "test": "test-police-world",
+    "exitCode": 0,
+    "stdout": "PASS: 160 deterministic road cameras; real Port-to-mainland graph routes; 6.1m drone altitude; speed-limited travel; stationary disabled units; reusable assets and isolated legacy AI hooks.\nPASS: storefront glass/collision damage and repair, permanent Overtown damage, swept body clearance and projectile camera destruction.\nPASS: in-place repair and bounded, reachable storefront looting.\n",
+    "stderr": ""
+  },
+  {
+    "test": "test-police-war-response",
+    "exitCode": 0,
+    "stdout": "Police response checks passed: two cyborgs and one Mech per war, no duplicate dispatch, ended-war guard, indestructibility and Scallywag protection.\n",
+    "stderr": ""
+  },
+  {
+    "test": "test-scallywag-shuttle",
+    "exitCode": 0,
+    "stdout": "PASS: access control, Go, all six neighborhood landings, automatic return, passenger attachment, airborne exit lock, exact landing and safe exit.\nPASS: low cruise and local roof clearance without a city-wide high-altitude floor.\n",
+    "stderr": ""
+  },
+  {
+    "test": "test-skydeck-navigation",
+    "exitCode": 0,
+    "stdout": "PASS: guest completes walk, tan, swim and return using actual tower walls, bar and floors.\n",
+    "stderr": ""
+  }
+]
