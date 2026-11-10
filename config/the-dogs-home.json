@@ -1,0 +1,77 @@
+{
+  "neighborhood": "Downtown",
+  "landmark": "Cobalt Signal Electronics Store 020",
+  "buildingId": "w467880487:0",
+  "cell": "10_-4.json",
+  "yaw": -3.1118772718181407,
+  "standingOnly": true,
+  "navigationGrant": false,
+  "ownerDecision": "Apply the same uploaded-cast treatment to these four Dogs characters, in their existing territory. Standing placement only; no new navigation grant.",
+  "sourceWay": "w1036291198",
+  "sourceSegment": {
+    "index": 7,
+    "nodeIds": [
+      "9547367379",
+      "9877780715"
+    ],
+    "GPS": [
+      {
+        "lat": 25.7732311,
+        "lon": -80.1940331
+      },
+      {
+        "lat": 25.7732451,
+        "lon": -80.1936392
+      }
+    ],
+    "worldXZ": [
+      [
+        2557.0708724945025,
+        -832.6929405509829
+      ],
+      [
+        2596.582344465819,
+        -834.2516268602682
+      ]
+    ],
+    "clipFractions": [
+      0.2471056513213819,
+      0.7528943486786182
+    ]
+  },
+  "sourceSHA256": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+  },
+  "physicalEvidence": "docs/validation/the-dogs/physical.json",
+  "members": [
+    {
+      "id": "dog1",
+      "xz": [
+        2568.832826104545,
+        -833.1569373384408
+      ]
+    },
+    {
+      "id": "dog2",
+      "xz": [
+        2573.828940089305,
+        -833.3540288179313
+      ]
+    },
+    {
+      "id": "dog3",
+      "xz": [
+        2579.8242768710165,
+        -833.5905385933198
+      ]
+    },
+    {
+      "id": "dog4",
+      "xz": [
+        2584.8203908557766,
+        -833.7876300728103
+      ]
+    }
+  ]
+}

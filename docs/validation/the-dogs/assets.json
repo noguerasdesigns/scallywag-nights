@@ -1,0 +1,62 @@
+[
+  {
+    "id": "dog1",
+    "sourceName": "dog 1.glb",
+    "original": "models/source-upload/dog1.glb",
+    "runtime": "models/chars/dog1.glb",
+    "sha256": "6a6c85652fdcb7f3b11be4d7f319cf98344559b76a3ae14de35baf71172b8eb8",
+    "name": "Dog 1",
+    "sex": "m",
+    "heightCm": 178,
+    "runtimeSHA256": "2316f8368a6c0a28320749805cca8684e287ba5c71f8212935348bff6a130caf",
+    "triangles": 718967,
+    "weightedVertices": 379589,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "dog2",
+    "sourceName": "dog 2.glb",
+    "original": "models/source-upload/dog2.glb",
+    "runtime": "models/chars/dog2.glb",
+    "sha256": "4eb8a3bfd79acc9a1bb1273dbda15a5ddf296c109b9a3efddf1e0c8c97c9e2da",
+    "name": "Dog 2",
+    "sex": "m",
+    "heightCm": 178,
+    "runtimeSHA256": "43273bd1a7e5d9071b428009d214fae59a28c3268c48918b125eedc6ebb6d93a",
+    "triangles": 712516,
+    "weightedVertices": 379961,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "dog3",
+    "sourceName": "dog 3.glb",
+    "original": "models/source-upload/dog3.glb",
+    "runtime": "models/chars/dog3.glb",
+    "sha256": "5d3b06a4ffabcb66b0cb02e6fab3fa23cfee19abfb6010668407978fbb9e7976",
+    "name": "Dog 3",
+    "sex": "m",
+    "heightCm": 178,
+    "runtimeSHA256": "5d0ed1ee35b0b7ad572e6bd1daa3dedb1ff464f11f70b24439f9b5c28a568fbf",
+    "triangles": 732614,
+    "weightedVertices": 385589,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "dog4",
+    "sourceName": "dog 4.glb",
+    "original": "models/source-upload/dog4.glb",
+    "runtime": "models/chars/dog4.glb",
+    "sha256": "d18271c8bdccbd13bea2ec238105fd4a21ad52b16ce60ce3bd29a538b97a1e25",
+    "name": "Dog 4",
+    "sex": "m",
+    "heightCm": 178,
+    "runtimeSHA256": "73ad2440b34a9e9c8d76ba5f61db93c011b33d726b2c1844d4dc228439e9c8d3",
+    "triangles": 715922,
+    "weightedVertices": 379568,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  }
+]

@@ -1,0 +1,2252 @@
+{
+  "pass": true,
+  "rows": [
+    {
+      "id": "dog1",
+      "report": {
+        "ok": true,
+        "file": "dog1",
+        "triangles": 718967,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_7bc15009-5ef1-4abd-a316-86b402bf2c66",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            2576.5063156877786,
+            0.047761838657146546,
+            -833.6845040888161
+          ],
+          "max": [
+            2577.2556461416607,
+            1.8232870681078779,
+            -833.2305367631382
+          ],
+          "signature": -570159882.5207026,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            2576.5136312765403,
+            0.04532835181284888,
+            -833.9087915320558
+          ],
+          "max": [
+            2577.235161912897,
+            1.8553822413370766,
+            -832.970177276307
+          ],
+          "signature": -570153733.2352997,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            2576.4862985268273,
+            0.048093124455534694,
+            -833.8209697930201
+          ],
+          "max": [
+            2577.156757508335,
+            1.924972120550116,
+            -832.9362948161931
+          ],
+          "signature": -570130062.4312929,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            2576.472776633048,
+            0.04062396822613586,
+            -833.7804195766031
+          ],
+          "max": [
+            2577.212157494457,
+            1.8346723764875557,
+            -833.1081161225143
+          ],
+          "signature": -570196788.3051883,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            2576.4357526736303,
+            0.03845356045359944,
+            -833.7316854000484
+          ],
+          "max": [
+            2577.197752576067,
+            1.8282755164239473,
+            -833.2318625722371
+          ],
+          "signature": -570177446.90874,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 1374.199999988079,
+      "highResolution": true
+    },
+    {
+      "id": "dog2",
+      "report": {
+        "ok": true,
+        "file": "dog2",
+        "triangles": 712516,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_a34d47c1-4f52-4f38-8852-399c56258cb0",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            2576.4480323313446,
+            0.04037816397038672,
+            -833.7102421448342
+          ],
+          "max": [
+            2577.151255399887,
+            1.8259538087176304,
+            -833.1959794797921
+          ],
+          "signature": -570701853.7759266,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            2576.458975137169,
+            0.04079135929585016,
+            -833.8970549287397
+          ],
+          "max": [
+            2577.1511775351337,
+            1.8567432649711064,
+            -832.9737408312665
+          ],
+          "signature": -570690505.4474335,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            2576.465465308457,
+            0.050403106061964895,
+            -833.8358495344139
+          ],
+          "max": [
+            2577.1836315791625,
+            1.9259907476836708,
+            -832.9348281760629
+          ],
+          "signature": -570668858.4908844,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            2576.4289416390025,
+            0.04081051138583913,
+            -833.8356273693996
+          ],
+          "max": [
+            2577.2601831799034,
+            1.8358421470146022,
+            -833.1033483279788
+          ],
+          "signature": -570732861.4181421,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            2576.4597263840205,
+            0.047645498706871035,
+            -833.8031129718617
+          ],
+          "max": [
+            2577.2392466477218,
+            1.8287561639415957,
+            -833.1949327367313
+          ],
+          "signature": -570706517.1197153,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 1155.1000000238419,
+      "highResolution": true
+    },
+    {
+      "id": "dog3",
+      "report": {
+        "ok": true,
+        "file": "dog3",
+        "triangles": 732614,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_c776e68b-042d-4c76-ba9c-d2114f21a65f",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            2576.515712833048,
+            0.051169416176502475,
+            -833.6397141145508
+          ],
+          "max": [
+            2577.2310790990487,
+            1.8242354476154485,
+            -833.1990384498032
+          ],
+          "signature": -579158995.9519264,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            2576.4893010952746,
+            0.04876437093284359,
+            -833.8761293298886
+          ],
+          "max": [
+            2577.2107695763925,
+            1.856929174805663,
+            -832.9476987683224
+          ],
+          "signature": -579153096.9379783,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            2576.4507604949,
+            0.055244377349759975,
+            -833.8107925613621
+          ],
+          "max": [
+            2577.189825995897,
+            1.9260071979154696,
+            -832.9314262273115
+          ],
+          "signature": -579130736.3957564,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            2576.4367432768863,
+            0.04442769014495794,
+            -833.7797891749019
+          ],
+          "max": [
+            2577.2506065849793,
+            1.8359333820131685,
+            -833.0804472628174
+          ],
+          "signature": -579197405.8301686,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            2576.404191678334,
+            0.0381082714372878,
+            -833.7313496941183
+          ],
+          "max": [
+            2577.1368846432897,
+            1.8285800828689194,
+            -833.2057656233183
+          ],
+          "signature": -579177817.9064788,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 1216.0999999940395,
+      "highResolution": true
+    },
+    {
+      "id": "dog4",
+      "report": {
+        "ok": true,
+        "file": "dog4",
+        "triangles": 715922,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_55ebadc9-3fb3-4cda-aedd-5558362e0b5a",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            2576.426070504998,
+            0.04040797666904235,
+            -833.6646876389622
+          ],
+          "max": [
+            2577.15124521328,
+            1.8277620186565033,
+            -833.2145113603707
+          ],
+          "signature": -570127404.4529877,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            2576.437590162805,
+            0.041821106962997394,
+            -833.8779293815393
+          ],
+          "max": [
+            2577.1704336110115,
+            1.857424179390576,
+            -832.953022734037
+          ],
+          "signature": -570115382.9141319,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            2576.432561027096,
+            0.061386565571927766,
+            -833.8696339907161
+          ],
+          "max": [
+            2577.2149575565104,
+            1.9264000749822385,
+            -832.9301656756342
+          ],
+          "signature": -570095081.9872979,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            2576.404973883353,
+            0.047076846074697684,
+            -833.8404463107474
+          ],
+          "max": [
+            2577.288970746669,
+            1.8363747497288787,
+            -833.0860483628528
+          ],
+          "signature": -570160414.4345442,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            2576.458931790131,
+            0.05352266007223582,
+            -833.7503036724246
+          ],
+          "max": [
+            2577.197493843221,
+            1.8320902163418618,
+            -833.2285466878648
+          ],
+          "signature": -570141365.5112405,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 1238.5999999940395,
+      "highResolution": true
+    }
+  ],
+  "actual": [
+    {
+      "id": "dog1",
+      "start": [
+        2576.826608,
+        -841.472284
+      ],
+      "end": [
+        2574.834561073422,
+        -841.472284
+      ],
+      "distance": 1.9920469265780412,
+      "clip": "run",
+      "model": "dog1"
+    },
+    {
+      "id": "dog2",
+      "start": [
+        2576.826608,
+        -841.472284
+      ],
+      "end": [
+        2573.9282178857893,
+        -841.472284
+      ],
+      "distance": 2.8983901142105424,
+      "clip": "run",
+      "model": "dog2"
+    },
+    {
+      "id": "dog3",
+      "start": [
+        2576.826608,
+        -841.472284
+      ],
+      "end": [
+        2573.649584587746,
+        -841.472284
+      ],
+      "distance": 3.177023412253675,
+      "clip": "run",
+      "model": "dog3"
+    },
+    {
+      "id": "dog4",
+      "start": [
+        2576.826608,
+        -841.472284
+      ],
+      "end": [
+        2573.2345830083227,
+        -841.472284
+      ],
+      "distance": 3.5920249916771354,
+      "clip": "run",
+      "model": "dog4"
+    }
+  ],
+  "rename": {
+    "id": "dog1",
+    "name": "Dogs Rename QA",
+    "source": "dog1"
+  },
+  "live": {
+    "eligible": true,
+    "active": 4,
+    "pending": false,
+    "cap": 4,
+    "site": {
+      "neighborhood": "Downtown",
+      "landmark": "Cobalt Signal Electronics Store 020",
+      "buildingId": "w467880487:0",
+      "cell": "10_-4.json",
+      "yaw": -3.1118772718181407,
+      "standingOnly": true,
+      "navigationGrant": false,
+      "ownerDecision": "Apply the same uploaded-cast treatment to these four Dogs characters, in their existing territory. Standing placement only; no new navigation grant.",
+      "sourceWay": "w1036291198",
+      "sourceSegment": {
+        "index": 7,
+        "nodeIds": [
+          "9547367379",
+          "9877780715"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7732311,
+            "lon": -80.1940331
+          },
+          {
+            "lat": 25.7732451,
+            "lon": -80.1936392
+          }
+        ],
+        "worldXZ": [
+          [
+            2557.0708724945025,
+            -832.6929405509829
+          ],
+          [
+            2596.582344465819,
+            -834.2516268602682
+          ]
+        ],
+        "clipFractions": [
+          0.2471056513213819,
+          0.7528943486786182
+        ]
+      },
+      "sourceSHA256": {
+        "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+        "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+      },
+      "physicalEvidence": "docs/validation/the-dogs/physical.json",
+      "members": [
+        {
+          "id": "dog1",
+          "xz": [
+            2568.832826104545,
+            -833.1569373384408
+          ]
+        },
+        {
+          "id": "dog2",
+          "xz": [
+            2573.828940089305,
+            -833.3540288179313
+          ]
+        },
+        {
+          "id": "dog3",
+          "xz": [
+            2579.8242768710165,
+            -833.5905385933198
+          ]
+        },
+        {
+          "id": "dog4",
+          "xz": [
+            2584.8203908557766,
+            -833.7876300728103
+          ]
+        }
+      ]
+    },
+    "errors": {},
+    "actors": [
+      {
+        "id": "dog2",
+        "name": "Dog 2",
+        "model": "dog2",
+        "visible": true,
+        "position": [
+          2573.828940089305,
+          0.06,
+          -833.3540288179313
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 379961,
+          "min": [
+            2573.470816941435,
+            0.06000008877442479,
+            -833.5948458042224
+          ],
+          "max": [
+            2574.1861108588755,
+            1.8400003281625006,
+            -833.1151420068337
+          ]
+        }
+      },
+      {
+        "id": "dog3",
+        "name": "Dog 3",
+        "model": "dog3",
+        "visible": true,
+        "position": [
+          2579.8242768710165,
+          0.06,
+          -833.5905385933198
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 385589,
+          "min": [
+            2579.486997588524,
+            0.060000088451639136,
+            -833.7933682968228
+          ],
+          "max": [
+            2580.1626377792936,
+            1.8400003279883679,
+            -833.3875957788439
+          ]
+        }
+      },
+      {
+        "id": "dog4",
+        "name": "Dog 4",
+        "model": "dog4",
+        "visible": true,
+        "position": [
+          2584.8203908557766,
+          0.06,
+          -833.7876300728103
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 379568,
+          "min": [
+            2584.471516789003,
+            0.060000092706507656,
+            -833.9798751436715
+          ],
+          "max": [
+            2585.1729119624506,
+            1.8400003923546953,
+            -833.5934871986013
+          ]
+        }
+      },
+      {
+        "id": "dog1",
+        "name": "Dogs Rename QA",
+        "model": "dog1",
+        "visible": true,
+        "position": [
+          2568.832826104545,
+          0.06,
+          -833.1569373384408
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 379589,
+          "min": [
+            2568.5036806005523,
+            0.060000091139542536,
+            -833.3644545321188
+          ],
+          "max": [
+            2569.158700770659,
+            1.8400002180805766,
+            -832.9534687883441
+          ]
+        }
+      }
+    ],
+    "world": {
+      "chunks": 56,
+      "floorTiles": 56,
+      "mappedChunks": 53,
+      "geometries": 3740,
+      "textures": 405,
+      "programs": 67,
+      "fullFrameDrawCalls": 1,
+      "fullFrameTriangles": 1,
+      "lastRenderCpuMs": 0,
+      "heapUsedBytes": 1556654762,
+      "heapLimitBytes": 4395630592,
+      "uniqueGeometryObjects": 12001,
+      "uniqueGeometryBufferBytes": 418175218,
+      "visibleGeometryBufferBytes": 185376870,
+      "floorGridCells": 6700,
+      "floorTriangleReferences": 183101,
+      "uniqueFloorTriangles": 74032,
+      "mappedColliderCells": 53,
+      "mappedColliderRecords": 69375,
+      "pixelRatio": 1,
+      "canvasPixels": [
+        1249,
+        720
+      ],
+      "effectScale": 0.95,
+      "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+    },
+    "flags": {
+      "NPCS_ENABLED": false,
+      "VEHICLES_ENABLED": false
+    },
+    "roots": 4,
+    "bodies": 4,
+    "groups": {
+      "red-notice": {
+        "id": "red-notice",
+        "name": "Red Notice",
+        "type": "gang",
+        "color": "#d83c4b",
+        "style": "stealth",
+        "turf": 5,
+        "deployed": false,
+        "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+        "covert": true
+      },
+      "ot-boys": {
+        "id": "ot-boys",
+        "name": "OT Boys",
+        "type": "gang",
+        "color": "#37a989",
+        "style": "original",
+        "turf": 5,
+        "deployed": true,
+        "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+        "geographicHome": "Overtown"
+      },
+      "the-dogs": {
+        "id": "the-dogs",
+        "name": "The Dogs",
+        "type": "gang",
+        "color": "#b7c9d3",
+        "style": "original",
+        "turf": 5,
+        "deployed": true,
+        "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+        "geographicHome": "Downtown"
+      }
+    },
+    "names": {
+      "dog1": "Dogs Rename QA",
+      "dog2": "Dog 2",
+      "dog3": "Dog 3",
+      "dog4": "Dog 4"
+    }
+  },
+  "cycles": [
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Downtown",
+        "landmark": "Cobalt Signal Electronics Store 020",
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "yaw": -3.1118772718181407,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dogs characters, in their existing territory. Standing placement only; no new navigation grant.",
+        "sourceWay": "w1036291198",
+        "sourceSegment": {
+          "index": 7,
+          "nodeIds": [
+            "9547367379",
+            "9877780715"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7732311,
+              "lon": -80.1940331
+            },
+            {
+              "lat": 25.7732451,
+              "lon": -80.1936392
+            }
+          ],
+          "worldXZ": [
+            [
+              2557.0708724945025,
+              -832.6929405509829
+            ],
+            [
+              2596.582344465819,
+              -834.2516268602682
+            ]
+          ],
+          "clipFractions": [
+            0.2471056513213819,
+            0.7528943486786182
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dogs/physical.json",
+        "members": [
+          {
+            "id": "dog1",
+            "xz": [
+              2568.832826104545,
+              -833.1569373384408
+            ]
+          },
+          {
+            "id": "dog2",
+            "xz": [
+              2573.828940089305,
+              -833.3540288179313
+            ]
+          },
+          {
+            "id": "dog3",
+            "xz": [
+              2579.8242768710165,
+              -833.5905385933198
+            ]
+          },
+          {
+            "id": "dog4",
+            "xz": [
+              2584.8203908557766,
+              -833.7876300728103
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 56,
+        "floorTiles": 56,
+        "mappedChunks": 53,
+        "geometries": 3740,
+        "textures": 401,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1560793799,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11874,
+        "uniqueGeometryBufferBytes": 332488170,
+        "visibleGeometryBufferBytes": 99923326,
+        "floorGridCells": 6700,
+        "floorTriangleReferences": 183101,
+        "uniqueFloorTriangles": 74032,
+        "mappedColliderCells": 53,
+        "mappedColliderRecords": 69375,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        }
+      },
+      "names": {
+        "dog1": "Dogs Rename QA",
+        "dog2": "Dog 2",
+        "dog3": "Dog 3",
+        "dog4": "Dog 4"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Downtown",
+        "landmark": "Cobalt Signal Electronics Store 020",
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "yaw": -3.1118772718181407,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dogs characters, in their existing territory. Standing placement only; no new navigation grant.",
+        "sourceWay": "w1036291198",
+        "sourceSegment": {
+          "index": 7,
+          "nodeIds": [
+            "9547367379",
+            "9877780715"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7732311,
+              "lon": -80.1940331
+            },
+            {
+              "lat": 25.7732451,
+              "lon": -80.1936392
+            }
+          ],
+          "worldXZ": [
+            [
+              2557.0708724945025,
+              -832.6929405509829
+            ],
+            [
+              2596.582344465819,
+              -834.2516268602682
+            ]
+          ],
+          "clipFractions": [
+            0.2471056513213819,
+            0.7528943486786182
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dogs/physical.json",
+        "members": [
+          {
+            "id": "dog1",
+            "xz": [
+              2568.832826104545,
+              -833.1569373384408
+            ]
+          },
+          {
+            "id": "dog2",
+            "xz": [
+              2573.828940089305,
+              -833.3540288179313
+            ]
+          },
+          {
+            "id": "dog3",
+            "xz": [
+              2579.8242768710165,
+              -833.5905385933198
+            ]
+          },
+          {
+            "id": "dog4",
+            "xz": [
+              2584.8203908557766,
+              -833.7876300728103
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "dog1",
+          "name": "Dogs Rename QA",
+          "model": "dog1",
+          "visible": true,
+          "position": [
+            2568.832826104545,
+            0.06,
+            -833.1569373384408
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379589,
+            "min": [
+              2568.5036806005523,
+              0.060000091139542536,
+              -833.3644545321188
+            ],
+            "max": [
+              2569.158700770659,
+              1.8400002180805766,
+              -832.9534687883441
+            ]
+          }
+        },
+        {
+          "id": "dog2",
+          "name": "Dog 2",
+          "model": "dog2",
+          "visible": true,
+          "position": [
+            2573.828940089305,
+            0.06,
+            -833.3540288179313
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379961,
+            "min": [
+              2573.470816941435,
+              0.06000008877442479,
+              -833.5948458042224
+            ],
+            "max": [
+              2574.1861108588755,
+              1.8400003281625006,
+              -833.1151420068337
+            ]
+          }
+        },
+        {
+          "id": "dog3",
+          "name": "Dog 3",
+          "model": "dog3",
+          "visible": true,
+          "position": [
+            2579.8242768710165,
+            0.06,
+            -833.5905385933198
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 385589,
+            "min": [
+              2579.486997588524,
+              0.060000088451639136,
+              -833.7933682968228
+            ],
+            "max": [
+              2580.1626377792936,
+              1.8400003279883679,
+              -833.3875957788439
+            ]
+          }
+        },
+        {
+          "id": "dog4",
+          "name": "Dog 4",
+          "model": "dog4",
+          "visible": true,
+          "position": [
+            2584.8203908557766,
+            0.06,
+            -833.7876300728103
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379568,
+            "min": [
+              2584.471516789003,
+              0.060000092706507656,
+              -833.9798751436715
+            ],
+            "max": [
+              2585.1729119624506,
+              1.8400003923546953,
+              -833.5934871986013
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 56,
+        "floorTiles": 56,
+        "mappedChunks": 53,
+        "geometries": 3740,
+        "textures": 405,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1543170695,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12001,
+        "uniqueGeometryBufferBytes": 418185138,
+        "visibleGeometryBufferBytes": 185376870,
+        "floorGridCells": 6700,
+        "floorTriangleReferences": 183101,
+        "uniqueFloorTriangles": 74032,
+        "mappedColliderCells": 53,
+        "mappedColliderRecords": 69375,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        }
+      },
+      "names": {
+        "dog1": "Dogs Rename QA",
+        "dog2": "Dog 2",
+        "dog3": "Dog 3",
+        "dog4": "Dog 4"
+      }
+    },
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Downtown",
+        "landmark": "Cobalt Signal Electronics Store 020",
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "yaw": -3.1118772718181407,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dogs characters, in their existing territory. Standing placement only; no new navigation grant.",
+        "sourceWay": "w1036291198",
+        "sourceSegment": {
+          "index": 7,
+          "nodeIds": [
+            "9547367379",
+            "9877780715"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7732311,
+              "lon": -80.1940331
+            },
+            {
+              "lat": 25.7732451,
+              "lon": -80.1936392
+            }
+          ],
+          "worldXZ": [
+            [
+              2557.0708724945025,
+              -832.6929405509829
+            ],
+            [
+              2596.582344465819,
+              -834.2516268602682
+            ]
+          ],
+          "clipFractions": [
+            0.2471056513213819,
+            0.7528943486786182
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dogs/physical.json",
+        "members": [
+          {
+            "id": "dog1",
+            "xz": [
+              2568.832826104545,
+              -833.1569373384408
+            ]
+          },
+          {
+            "id": "dog2",
+            "xz": [
+              2573.828940089305,
+              -833.3540288179313
+            ]
+          },
+          {
+            "id": "dog3",
+            "xz": [
+              2579.8242768710165,
+              -833.5905385933198
+            ]
+          },
+          {
+            "id": "dog4",
+            "xz": [
+              2584.8203908557766,
+              -833.7876300728103
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 56,
+        "floorTiles": 56,
+        "mappedChunks": 53,
+        "geometries": 3740,
+        "textures": 401,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1559118395,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11874,
+        "uniqueGeometryBufferBytes": 332488170,
+        "visibleGeometryBufferBytes": 99923326,
+        "floorGridCells": 6700,
+        "floorTriangleReferences": 183101,
+        "uniqueFloorTriangles": 74032,
+        "mappedColliderCells": 53,
+        "mappedColliderRecords": 69375,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        }
+      },
+      "names": {
+        "dog1": "Dogs Rename QA",
+        "dog2": "Dog 2",
+        "dog3": "Dog 3",
+        "dog4": "Dog 4"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Downtown",
+        "landmark": "Cobalt Signal Electronics Store 020",
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "yaw": -3.1118772718181407,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dogs characters, in their existing territory. Standing placement only; no new navigation grant.",
+        "sourceWay": "w1036291198",
+        "sourceSegment": {
+          "index": 7,
+          "nodeIds": [
+            "9547367379",
+            "9877780715"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7732311,
+              "lon": -80.1940331
+            },
+            {
+              "lat": 25.7732451,
+              "lon": -80.1936392
+            }
+          ],
+          "worldXZ": [
+            [
+              2557.0708724945025,
+              -832.6929405509829
+            ],
+            [
+              2596.582344465819,
+              -834.2516268602682
+            ]
+          ],
+          "clipFractions": [
+            0.2471056513213819,
+            0.7528943486786182
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dogs/physical.json",
+        "members": [
+          {
+            "id": "dog1",
+            "xz": [
+              2568.832826104545,
+              -833.1569373384408
+            ]
+          },
+          {
+            "id": "dog2",
+            "xz": [
+              2573.828940089305,
+              -833.3540288179313
+            ]
+          },
+          {
+            "id": "dog3",
+            "xz": [
+              2579.8242768710165,
+              -833.5905385933198
+            ]
+          },
+          {
+            "id": "dog4",
+            "xz": [
+              2584.8203908557766,
+              -833.7876300728103
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "dog1",
+          "name": "Dogs Rename QA",
+          "model": "dog1",
+          "visible": true,
+          "position": [
+            2568.832826104545,
+            0.06,
+            -833.1569373384408
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379589,
+            "min": [
+              2568.5036806005523,
+              0.060000091139542536,
+              -833.3644545321188
+            ],
+            "max": [
+              2569.158700770659,
+              1.8400002180805766,
+              -832.9534687883441
+            ]
+          }
+        },
+        {
+          "id": "dog2",
+          "name": "Dog 2",
+          "model": "dog2",
+          "visible": true,
+          "position": [
+            2573.828940089305,
+            0.06,
+            -833.3540288179313
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379961,
+            "min": [
+              2573.470816941435,
+              0.06000008877442479,
+              -833.5948458042224
+            ],
+            "max": [
+              2574.1861108588755,
+              1.8400003281625006,
+              -833.1151420068337
+            ]
+          }
+        },
+        {
+          "id": "dog3",
+          "name": "Dog 3",
+          "model": "dog3",
+          "visible": true,
+          "position": [
+            2579.8242768710165,
+            0.06,
+            -833.5905385933198
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 385589,
+            "min": [
+              2579.486997588524,
+              0.060000088451639136,
+              -833.7933682968228
+            ],
+            "max": [
+              2580.1626377792936,
+              1.8400003279883679,
+              -833.3875957788439
+            ]
+          }
+        },
+        {
+          "id": "dog4",
+          "name": "Dog 4",
+          "model": "dog4",
+          "visible": true,
+          "position": [
+            2584.8203908557766,
+            0.06,
+            -833.7876300728103
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379568,
+            "min": [
+              2584.471516789003,
+              0.060000092706507656,
+              -833.9798751436715
+            ],
+            "max": [
+              2585.1729119624506,
+              1.8400003923546953,
+              -833.5934871986013
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 56,
+        "floorTiles": 56,
+        "mappedChunks": 53,
+        "geometries": 3740,
+        "textures": 405,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1548639422,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12001,
+        "uniqueGeometryBufferBytes": 418185138,
+        "visibleGeometryBufferBytes": 185376870,
+        "floorGridCells": 6700,
+        "floorTriangleReferences": 183101,
+        "uniqueFloorTriangles": 74032,
+        "mappedColliderCells": 53,
+        "mappedColliderRecords": 69375,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 0.8999999999999999,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        }
+      },
+      "names": {
+        "dog1": "Dogs Rename QA",
+        "dog2": "Dog 2",
+        "dog3": "Dog 3",
+        "dog4": "Dog 4"
+      }
+    },
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Downtown",
+        "landmark": "Cobalt Signal Electronics Store 020",
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "yaw": -3.1118772718181407,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dogs characters, in their existing territory. Standing placement only; no new navigation grant.",
+        "sourceWay": "w1036291198",
+        "sourceSegment": {
+          "index": 7,
+          "nodeIds": [
+            "9547367379",
+            "9877780715"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7732311,
+              "lon": -80.1940331
+            },
+            {
+              "lat": 25.7732451,
+              "lon": -80.1936392
+            }
+          ],
+          "worldXZ": [
+            [
+              2557.0708724945025,
+              -832.6929405509829
+            ],
+            [
+              2596.582344465819,
+              -834.2516268602682
+            ]
+          ],
+          "clipFractions": [
+            0.2471056513213819,
+            0.7528943486786182
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dogs/physical.json",
+        "members": [
+          {
+            "id": "dog1",
+            "xz": [
+              2568.832826104545,
+              -833.1569373384408
+            ]
+          },
+          {
+            "id": "dog2",
+            "xz": [
+              2573.828940089305,
+              -833.3540288179313
+            ]
+          },
+          {
+            "id": "dog3",
+            "xz": [
+              2579.8242768710165,
+              -833.5905385933198
+            ]
+          },
+          {
+            "id": "dog4",
+            "xz": [
+              2584.8203908557766,
+              -833.7876300728103
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 56,
+        "floorTiles": 56,
+        "mappedChunks": 53,
+        "geometries": 3740,
+        "textures": 401,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1564748323,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11874,
+        "uniqueGeometryBufferBytes": 332488170,
+        "visibleGeometryBufferBytes": 99923326,
+        "floorGridCells": 6700,
+        "floorTriangleReferences": 183101,
+        "uniqueFloorTriangles": 74032,
+        "mappedColliderCells": 53,
+        "mappedColliderRecords": 69375,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 0.8999999999999999,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        }
+      },
+      "names": {
+        "dog1": "Dogs Rename QA",
+        "dog2": "Dog 2",
+        "dog3": "Dog 3",
+        "dog4": "Dog 4"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Downtown",
+        "landmark": "Cobalt Signal Electronics Store 020",
+        "buildingId": "w467880487:0",
+        "cell": "10_-4.json",
+        "yaw": -3.1118772718181407,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dogs characters, in their existing territory. Standing placement only; no new navigation grant.",
+        "sourceWay": "w1036291198",
+        "sourceSegment": {
+          "index": 7,
+          "nodeIds": [
+            "9547367379",
+            "9877780715"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7732311,
+              "lon": -80.1940331
+            },
+            {
+              "lat": 25.7732451,
+              "lon": -80.1936392
+            }
+          ],
+          "worldXZ": [
+            [
+              2557.0708724945025,
+              -832.6929405509829
+            ],
+            [
+              2596.582344465819,
+              -834.2516268602682
+            ]
+          ],
+          "clipFractions": [
+            0.2471056513213819,
+            0.7528943486786182
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dogs/physical.json",
+        "members": [
+          {
+            "id": "dog1",
+            "xz": [
+              2568.832826104545,
+              -833.1569373384408
+            ]
+          },
+          {
+            "id": "dog2",
+            "xz": [
+              2573.828940089305,
+              -833.3540288179313
+            ]
+          },
+          {
+            "id": "dog3",
+            "xz": [
+              2579.8242768710165,
+              -833.5905385933198
+            ]
+          },
+          {
+            "id": "dog4",
+            "xz": [
+              2584.8203908557766,
+              -833.7876300728103
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "dog1",
+          "name": "Dogs Rename QA",
+          "model": "dog1",
+          "visible": true,
+          "position": [
+            2568.832826104545,
+            0.06,
+            -833.1569373384408
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379589,
+            "min": [
+              2568.5036806005523,
+              0.060000091139542536,
+              -833.3644545321188
+            ],
+            "max": [
+              2569.158700770659,
+              1.8400002180805766,
+              -832.9534687883441
+            ]
+          }
+        },
+        {
+          "id": "dog2",
+          "name": "Dog 2",
+          "model": "dog2",
+          "visible": true,
+          "position": [
+            2573.828940089305,
+            0.06,
+            -833.3540288179313
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379961,
+            "min": [
+              2573.470816941435,
+              0.06000008877442479,
+              -833.5948458042224
+            ],
+            "max": [
+              2574.1861108588755,
+              1.8400003281625006,
+              -833.1151420068337
+            ]
+          }
+        },
+        {
+          "id": "dog3",
+          "name": "Dog 3",
+          "model": "dog3",
+          "visible": true,
+          "position": [
+            2579.8242768710165,
+            0.06,
+            -833.5905385933198
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 385589,
+            "min": [
+              2579.486997588524,
+              0.060000088451639136,
+              -833.7933682968228
+            ],
+            "max": [
+              2580.1626377792936,
+              1.8400003279883679,
+              -833.3875957788439
+            ]
+          }
+        },
+        {
+          "id": "dog4",
+          "name": "Dog 4",
+          "model": "dog4",
+          "visible": true,
+          "position": [
+            2584.8203908557766,
+            0.06,
+            -833.7876300728103
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379568,
+            "min": [
+              2584.471516789003,
+              0.060000092706507656,
+              -833.9798751436715
+            ],
+            "max": [
+              2585.1729119624506,
+              1.8400003923546953,
+              -833.5934871986013
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 56,
+        "floorTiles": 56,
+        "mappedChunks": 53,
+        "geometries": 3740,
+        "textures": 405,
+        "programs": 67,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1585786199,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12001,
+        "uniqueGeometryBufferBytes": 418185138,
+        "visibleGeometryBufferBytes": 185376870,
+        "floorGridCells": 6700,
+        "floorTriangleReferences": 183101,
+        "uniqueFloorTriangles": 74032,
+        "mappedColliderCells": 53,
+        "mappedColliderRecords": 69375,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 0.8999999999999999,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        }
+      },
+      "names": {
+        "dog1": "Dogs Rename QA",
+        "dog2": "Dog 2",
+        "dog3": "Dog 3",
+        "dog4": "Dog 4"
+      }
+    }
+  ],
+  "performance": {
+    "frame": {
+      "p50": 21.30000001192093,
+      "p95": 30.69999998807907,
+      "p99": 47.900000005960464
+    },
+    "renderCPU": {
+      "p50": 8.900000005960464,
+      "p95": 12.599999994039536,
+      "p99": 24
+    },
+    "populationCPU": {
+      "p50": 0.30000001192092896,
+      "p95": 0.4000000059604645,
+      "p99": 0.8999999761581421
+    },
+    "lastDraw": {
+      "frame": 17311,
+      "calls": 1554,
+      "triangles": 3810332,
+      "points": 240,
+      "lines": 7161
+    },
+    "resources": {
+      "chunks": 56,
+      "floorTiles": 56,
+      "mappedChunks": 53,
+      "geometries": 3740,
+      "textures": 405,
+      "programs": 67,
+      "fullFrameDrawCalls": 1554,
+      "fullFrameTriangles": 3810332,
+      "lastRenderCpuMs": 0,
+      "heapUsedBytes": 1581104903,
+      "heapLimitBytes": 4395630592,
+      "uniqueGeometryObjects": 12001,
+      "uniqueGeometryBufferBytes": 418185138,
+      "visibleGeometryBufferBytes": 185376870,
+      "floorGridCells": 6700,
+      "floorTriangleReferences": 183101,
+      "uniqueFloorTriangles": 74032,
+      "mappedColliderCells": 53,
+      "mappedColliderRecords": 69375,
+      "pixelRatio": 1,
+      "canvasPixels": [
+        1249,
+        720
+      ],
+      "effectScale": 0.8,
+      "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+    }
+  },
+  "outerStorageUnchanged": true,
+  "saveIsolated": true
+}
