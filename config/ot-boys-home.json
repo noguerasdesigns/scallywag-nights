@@ -1,0 +1,77 @@
+{
+  "neighborhood": "Overtown",
+  "landmark": "Jackson Soul Food",
+  "buildingId": "w435537451:0",
+  "cell": "7_-8.json",
+  "yaw": -3.122440766681681,
+  "standingOnly": true,
+  "navigationGrant": false,
+  "ownerDecision": "Four OT Boys uploaded characters at a validated Overtown spot near Jackson Soul Food. No autonomous travel.",
+  "sourceWay": "w1184781866",
+  "sourceSegment": {
+    "index": 10,
+    "nodeIds": [
+      "11005363772",
+      "11005363773"
+    ],
+    "GPS": [
+      {
+        "lat": 25.7835456,
+        "lon": -80.199836
+      },
+      {
+        "lat": 25.7835224,
+        "lon": -80.2006005
+      }
+    ],
+    "worldXZ": [
+      [
+        1974.8161085404136,
+        -1975.281029800496
+      ],
+      [
+        1898.1367606981037,
+        -1972.6995859627286
+      ]
+    ],
+    "clipFractions": [
+      0.3696606285136063,
+      0.6303393714863936
+    ]
+  },
+  "sourceSHA256": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+  },
+  "physicalEvidence": "docs/validation/ot-boys/physical.json",
+  "members": [
+    {
+      "id": "otboy1",
+      "xz": [
+        1944.4719050222611,
+        -1974.2594788954862
+      ]
+    },
+    {
+      "id": "otboy4",
+      "xz": [
+        1939.4747360203846,
+        -1974.091247011815
+      ]
+    },
+    {
+      "id": "otgirl2",
+      "xz": [
+        1933.4781332181326,
+        -1973.8893687514096
+      ]
+    },
+    {
+      "id": "otgirl3",
+      "xz": [
+        1928.480964216256,
+        -1973.7211368677386
+      ]
+    }
+  ]
+}

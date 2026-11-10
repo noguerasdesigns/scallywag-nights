@@ -1,0 +1,58 @@
+[
+  {
+    "id": "otboy1",
+    "sourceName": "ot boy 1.glb",
+    "original": "models/source-upload/otboy1.glb",
+    "sha256": "cbc5a7735ce586346528197f7786d338847c2eefb80a83d0bcff33b1e8bdbfcb",
+    "runtime": "models/chars/otboy1.glb",
+    "name": "OT Boy 1",
+    "sex": "m",
+    "runtimeSHA256": "3a70fe5dec3ffc4e649bd4d3a98d7f9195dcf64c88a0302324016ff89b08298e",
+    "triangles": 720412,
+    "weightedVertices": 378677,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "otboy4",
+    "sourceName": "ot boy 4.glb",
+    "original": "models/source-upload/otboy4.glb",
+    "sha256": "47f6035179f7991bf56453e414de7926a16e3113e2a581868070753e315bb650",
+    "runtime": "models/chars/otboy4.glb",
+    "name": "OT Boy 4",
+    "sex": "m",
+    "runtimeSHA256": "9d5f4655e4171f4f95daa382e6e521d4867a2bf7faf3c5c1d3cb71ca396240e4",
+    "triangles": 714199,
+    "weightedVertices": 374414,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "otgirl2",
+    "sourceName": "ot girl 2.glb",
+    "original": "models/source-upload/otgirl2.glb",
+    "sha256": "4b960e61f2ffbfb980f06274846f1f7b13b88fa25f980afc162e18ae93d58de9",
+    "runtime": "models/chars/otgirl2.glb",
+    "name": "OT Girl 2",
+    "sex": "f",
+    "runtimeSHA256": "ac73d68d89f059e62fd0c921357e1bcf33274e6688e9db1c3e3484ef1a5ca405",
+    "triangles": 745440,
+    "weightedVertices": 393572,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "otgirl3",
+    "sourceName": "ot girl 3.glb",
+    "original": "models/source-upload/otgirl3.glb",
+    "sha256": "ce18f21dc9acc842d9ee991871bebc0ad8d419114d79b97dccceeb8e4ea44fef",
+    "runtime": "models/chars/otgirl3.glb",
+    "name": "OT Girl 3",
+    "sex": "f",
+    "runtimeSHA256": "b5906cfc68ccb7b8d74a721979fa35fe59a855c3c81f5e37bd37610d66eecc4d",
+    "triangles": 714702,
+    "weightedVertices": 378887,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  }
+]

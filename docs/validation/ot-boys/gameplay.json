@@ -1,0 +1,2175 @@
+{
+  "pass": true,
+  "rows": [
+    {
+      "id": "otboy1",
+      "report": {
+        "ok": true,
+        "file": "otboy1",
+        "triangles": 720412,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_c069194f-8231-41fa-a657-84a97b090ad8",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            1935.5927525930342,
+            0.04475044051719284,
+            -1974.2508571660221
+          ],
+          "max": [
+            1936.3685122596237,
+            1.8304806148019996,
+            -1973.7244736334746
+          ],
+          "signature": -2076203689.4048755,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            1935.6044888486153,
+            0.04386164155704969,
+            -1974.3988951913416
+          ],
+          "max": [
+            1936.3532323988427,
+            1.859660072073392,
+            -1973.4524680524764
+          ],
+          "signature": -2076188273.6593661,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            1935.6332880120117,
+            0.0434099403229061,
+            -1974.3581862958595
+          ],
+          "max": [
+            1936.3613348027664,
+            1.928199308447851,
+            -1973.4380992459633
+          ],
+          "signature": -2076156449.8674219,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            1935.6022320626796,
+            0.04029218574942359,
+            -1974.3639122611166
+          ],
+          "max": [
+            1936.4420667906716,
+            1.8383649097904629,
+            -1973.5861670340619
+          ],
+          "signature": -2076227342.936403,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            1935.6436157717303,
+            0.05202904421967132,
+            -1974.2802739609103
+          ],
+          "max": [
+            1936.4169187402508,
+            1.8343938664207713,
+            -1973.7179303227554
+          ],
+          "signature": -2076206692.7420335,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 1135.199999988079,
+      "highResolution": true
+    },
+    {
+      "id": "otboy4",
+      "report": {
+        "ok": true,
+        "file": "otboy4",
+        "triangles": 714199,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_dd8bf48e-d27e-441a-9a53-a6903b50851f",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            1935.6015834354632,
+            0.04845555435659438,
+            -1974.2165941393514
+          ],
+          "max": [
+            1936.454817014755,
+            1.8325538613480306,
+            -1973.745314520808
+          ],
+          "signature": -2052863895.447954,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            1935.6105764053655,
+            0.04411495251002238,
+            -1974.422019638933
+          ],
+          "max": [
+            1936.4350361902461,
+            1.8571638933118515,
+            -1973.4779940954986
+          ],
+          "signature": -2052862810.4853852,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            1935.6231935294695,
+            0.026728352131027158,
+            -1974.3786791878788
+          ],
+          "max": [
+            1936.3736591981608,
+            1.9265004463905928,
+            -1973.448363481973
+          ],
+          "signature": -2052837542.942404,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            1935.613088684181,
+            0.031077560073746745,
+            -1974.3414475880181
+          ],
+          "max": [
+            1936.4128370620772,
+            1.8363042784231196,
+            -1973.6099445746077
+          ],
+          "signature": -2052905501.6090577,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.09999999403953552
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            1935.5028028361821,
+            0.025166233709346793,
+            -1974.2457072526622
+          ],
+          "max": [
+            1936.3757715273375,
+            1.8290294919697603,
+            -1973.7721669580562
+          ],
+          "signature": -2052895386.8416584,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 968.5,
+      "highResolution": true
+    },
+    {
+      "id": "otgirl2",
+      "report": {
+        "ok": true,
+        "file": "otgirl2",
+        "triangles": 745440,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_b25fbe5a-7eed-4d05-b033-cc1b65a102b2",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.722,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            1935.560664065656,
+            0.03677101112308686,
+            -1974.3041037983214
+          ],
+          "max": [
+            1936.3416922542815,
+            1.7655985319889447,
+            -1973.7668706944087
+          ],
+          "signature": -2157833930.2800174,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            1935.5748298761002,
+            0.037477612441201076,
+            -1974.4060291193916
+          ],
+          "max": [
+            1936.3294451458585,
+            1.7985360606231335,
+            -1973.4882179198153
+          ],
+          "signature": -2157810784.2192597,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            1935.6867122287686,
+            0.03753879032019541,
+            -1974.4336707972489
+          ],
+          "max": [
+            1936.3039904474765,
+            1.8643350490103647,
+            -1973.4587265481152
+          ],
+          "signature": -2157775297.2503214,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            1935.6654697160016,
+            0.03954627337706332,
+            -1974.4841795972313
+          ],
+          "max": [
+            1936.3730800846743,
+            1.777664118589351,
+            -1973.609585353272
+          ],
+          "signature": -2157852588.881083,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            1935.6692122863553,
+            0.052945413734933354,
+            -1974.3644816651797
+          ],
+          "max": [
+            1936.4494887727615,
+            1.76939749451156,
+            -1973.719736399241
+          ],
+          "signature": -2157824474.006512,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 1101.1000000238419,
+      "highResolution": true
+    },
+    {
+      "id": "otgirl3",
+      "report": {
+        "ok": true,
+        "file": "otgirl3",
+        "triangles": 714702,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_b613723c-9f5d-4477-9cc6-2513bbc305c8",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.722,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            1935.6396218904906,
+            0.05334723473059647,
+            -1974.2375632312976
+          ],
+          "max": [
+            1936.4020474576175,
+            1.7689966612618184,
+            -1973.7562658709896
+          ],
+          "signature": -2077368360.7616823,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            1935.6456779290565,
+            0.0472452236784796,
+            -1974.4619693528664
+          ],
+          "max": [
+            1936.381219065843,
+            1.8002557827439136,
+            -1973.51273632812
+          ],
+          "signature": -2077379191.3236835,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            1935.6935433055928,
+            0.01156664159999879,
+            -1974.3880394633923
+          ],
+          "max": [
+            1936.3349247617127,
+            1.863642946176249,
+            -1973.4811578607225
+          ],
+          "signature": -2077350664.3984296,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            1935.649994502681,
+            0.02581535941741943,
+            -1974.3838038271747
+          ],
+          "max": [
+            1936.4120042749985,
+            1.778022682726583,
+            -1973.6626018257175
+          ],
+          "signature": -2077429997.590545,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            1935.596444520659,
+            0.05166403616692583,
+            -1974.293233631388
+          ],
+          "max": [
+            1936.3719374195466,
+            1.779204204648868,
+            -1973.7603382262748
+          ],
+          "signature": -2077405791.157438,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 979.1999999880791,
+      "highResolution": true
+    }
+  ],
+  "actual": [
+    {
+      "id": "otboy1",
+      "start": [
+        1936,
+        -1982
+      ],
+      "end": [
+        1934.0666270670752,
+        -1982
+      ],
+      "distance": 1.93337293292484,
+      "clip": "run",
+      "model": "otboy1"
+    },
+    {
+      "id": "otboy4",
+      "start": [
+        1936,
+        -1982
+      ],
+      "end": [
+        1933.5908409822698,
+        -1982
+      ],
+      "distance": 2.4091590177301896,
+      "clip": "run",
+      "model": "otboy4"
+    },
+    {
+      "id": "otgirl2",
+      "start": [
+        1936,
+        -1982
+      ],
+      "end": [
+        1932.6884277695212,
+        -1982
+      ],
+      "distance": 3.3115722304787596,
+      "clip": "run",
+      "model": "otgirl2"
+    },
+    {
+      "id": "otgirl3",
+      "start": [
+        1936,
+        -1982
+      ],
+      "end": [
+        1932.551793878912,
+        -1982
+      ],
+      "distance": 3.4482061210881056,
+      "clip": "run",
+      "model": "otgirl3"
+    }
+  ],
+  "rename": {
+    "id": "otboy1",
+    "name": "OT Rename QA",
+    "source": "otboy1"
+  },
+  "live": {
+    "eligible": true,
+    "active": 4,
+    "pending": false,
+    "cap": 4,
+    "site": {
+      "neighborhood": "Overtown",
+      "landmark": "Jackson Soul Food",
+      "buildingId": "w435537451:0",
+      "cell": "7_-8.json",
+      "yaw": -3.122440766681681,
+      "standingOnly": true,
+      "navigationGrant": false,
+      "ownerDecision": "Four OT Boys uploaded characters at a validated Overtown spot near Jackson Soul Food. No autonomous travel.",
+      "sourceWay": "w1184781866",
+      "sourceSegment": {
+        "index": 10,
+        "nodeIds": [
+          "11005363772",
+          "11005363773"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7835456,
+            "lon": -80.199836
+          },
+          {
+            "lat": 25.7835224,
+            "lon": -80.2006005
+          }
+        ],
+        "worldXZ": [
+          [
+            1974.8161085404136,
+            -1975.281029800496
+          ],
+          [
+            1898.1367606981037,
+            -1972.6995859627286
+          ]
+        ],
+        "clipFractions": [
+          0.3696606285136063,
+          0.6303393714863936
+        ]
+      },
+      "sourceSHA256": {
+        "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+        "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+      },
+      "physicalEvidence": "docs/validation/ot-boys/physical.json",
+      "members": [
+        {
+          "id": "otboy1",
+          "xz": [
+            1944.4719050222611,
+            -1974.2594788954862
+          ]
+        },
+        {
+          "id": "otboy4",
+          "xz": [
+            1939.4747360203846,
+            -1974.091247011815
+          ]
+        },
+        {
+          "id": "otgirl2",
+          "xz": [
+            1933.4781332181326,
+            -1973.8893687514096
+          ]
+        },
+        {
+          "id": "otgirl3",
+          "xz": [
+            1928.480964216256,
+            -1973.7211368677386
+          ]
+        }
+      ]
+    },
+    "errors": {},
+    "actors": [
+      {
+        "id": "otboy4",
+        "name": "OT Boy 4",
+        "model": "otboy4",
+        "visible": true,
+        "position": [
+          1939.4747360203846,
+          0.06,
+          -1974.091247011815
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 374414,
+          "min": [
+            1939.0983439154268,
+            0.060000064452959294,
+            -1974.2702018181503
+          ],
+          "max": [
+            1939.8469518234324,
+            1.8400003279367256,
+            -1973.9117659425388
+          ]
+        }
+      },
+      {
+        "id": "otgirl2",
+        "name": "OT Girl 2",
+        "model": "otgirl2",
+        "visible": true,
+        "position": [
+          1933.4781332181326,
+          0.06,
+          -1973.8893687514096
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 393572,
+          "min": [
+            1933.1357462487888,
+            0.060674170444984354,
+            -1974.067506788596
+          ],
+          "max": [
+            1933.8174359623922,
+            1.7806742581355879,
+            -1973.7122896907804
+          ]
+        }
+      },
+      {
+        "id": "otgirl3",
+        "name": "OT Girl 3",
+        "model": "otgirl3",
+        "visible": true,
+        "position": [
+          1928.480964216256,
+          0.06,
+          -1973.7211368677386
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 378887,
+          "min": [
+            1928.1217644057083,
+            0.06067419731873013,
+            -1973.9422974219578
+          ],
+          "max": [
+            1928.8374185325195,
+            1.7806742581355879,
+            -1973.4951430908427
+          ]
+        }
+      },
+      {
+        "id": "otboy1",
+        "name": "OT Rename QA",
+        "model": "otboy1",
+        "visible": true,
+        "position": [
+          1944.4719050222611,
+          0.06,
+          -1974.2594788954862
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 378677,
+          "min": [
+            1944.1210369856497,
+            0.06000007243390702,
+            -1974.4467305459652
+          ],
+          "max": [
+            1944.822664915077,
+            1.8400002716860362,
+            -1974.0703766294082
+          ]
+        }
+      }
+    ],
+    "world": {
+      "chunks": 73,
+      "floorTiles": 73,
+      "mappedChunks": 70,
+      "geometries": 3584,
+      "textures": 410,
+      "programs": 67,
+      "fullFrameDrawCalls": 1,
+      "fullFrameTriangles": 1,
+      "lastRenderCpuMs": 0,
+      "heapUsedBytes": 1731010258,
+      "heapLimitBytes": 4395630592,
+      "uniqueGeometryObjects": 14459,
+      "uniqueGeometryBufferBytes": 445943490,
+      "visibleGeometryBufferBytes": 195716098,
+      "floorGridCells": 8320,
+      "floorTriangleReferences": 195797,
+      "uniqueFloorTriangles": 75297,
+      "mappedColliderCells": 70,
+      "mappedColliderRecords": 86112,
+      "pixelRatio": 1,
+      "canvasPixels": [
+        1048,
+        720
+      ],
+      "effectScale": 0.95,
+      "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+    },
+    "flags": {
+      "NPCS_ENABLED": false,
+      "VEHICLES_ENABLED": false
+    },
+    "roots": 4,
+    "bodies": 4,
+    "groups": {
+      "red-notice": {
+        "id": "red-notice",
+        "name": "Red Notice",
+        "type": "gang",
+        "color": "#d83c4b",
+        "style": "stealth",
+        "turf": 5,
+        "deployed": false,
+        "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+        "covert": true
+      },
+      "ot-boys": {
+        "id": "ot-boys",
+        "name": "OT Boys",
+        "type": "gang",
+        "color": "#37a989",
+        "style": "original",
+        "turf": 5,
+        "deployed": true,
+        "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+        "geographicHome": "Overtown"
+      }
+    },
+    "names": {
+      "otboy1": "OT Rename QA",
+      "otboy4": "OT Boy 4",
+      "otgirl2": "OT Girl 2",
+      "otgirl3": "OT Girl 3"
+    }
+  },
+  "cycles": [
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Overtown",
+        "landmark": "Jackson Soul Food",
+        "buildingId": "w435537451:0",
+        "cell": "7_-8.json",
+        "yaw": -3.122440766681681,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Four OT Boys uploaded characters at a validated Overtown spot near Jackson Soul Food. No autonomous travel.",
+        "sourceWay": "w1184781866",
+        "sourceSegment": {
+          "index": 10,
+          "nodeIds": [
+            "11005363772",
+            "11005363773"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7835456,
+              "lon": -80.199836
+            },
+            {
+              "lat": 25.7835224,
+              "lon": -80.2006005
+            }
+          ],
+          "worldXZ": [
+            [
+              1974.8161085404136,
+              -1975.281029800496
+            ],
+            [
+              1898.1367606981037,
+              -1972.6995859627286
+            ]
+          ],
+          "clipFractions": [
+            0.3696606285136063,
+            0.6303393714863936
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ot-boys/physical.json",
+        "members": [
+          {
+            "id": "otboy1",
+            "xz": [
+              1944.4719050222611,
+              -1974.2594788954862
+            ]
+          },
+          {
+            "id": "otboy4",
+            "xz": [
+              1939.4747360203846,
+              -1974.091247011815
+            ]
+          },
+          {
+            "id": "otgirl2",
+            "xz": [
+              1933.4781332181326,
+              -1973.8893687514096
+            ]
+          },
+          {
+            "id": "otgirl3",
+            "xz": [
+              1928.480964216256,
+              -1973.7211368677386
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 73,
+        "floorTiles": 73,
+        "mappedChunks": 70,
+        "geometries": 3584,
+        "textures": 406,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1734537238,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 14335,
+        "uniqueGeometryBufferBytes": 360005366,
+        "visibleGeometryBufferBytes": 109991242,
+        "floorGridCells": 8320,
+        "floorTriangleReferences": 195797,
+        "uniqueFloorTriangles": 75297,
+        "mappedColliderCells": 70,
+        "mappedColliderRecords": 86112,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "otboy1": "OT Rename QA",
+        "otboy4": "OT Boy 4",
+        "otgirl2": "OT Girl 2",
+        "otgirl3": "OT Girl 3"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Overtown",
+        "landmark": "Jackson Soul Food",
+        "buildingId": "w435537451:0",
+        "cell": "7_-8.json",
+        "yaw": -3.122440766681681,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Four OT Boys uploaded characters at a validated Overtown spot near Jackson Soul Food. No autonomous travel.",
+        "sourceWay": "w1184781866",
+        "sourceSegment": {
+          "index": 10,
+          "nodeIds": [
+            "11005363772",
+            "11005363773"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7835456,
+              "lon": -80.199836
+            },
+            {
+              "lat": 25.7835224,
+              "lon": -80.2006005
+            }
+          ],
+          "worldXZ": [
+            [
+              1974.8161085404136,
+              -1975.281029800496
+            ],
+            [
+              1898.1367606981037,
+              -1972.6995859627286
+            ]
+          ],
+          "clipFractions": [
+            0.3696606285136063,
+            0.6303393714863936
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ot-boys/physical.json",
+        "members": [
+          {
+            "id": "otboy1",
+            "xz": [
+              1944.4719050222611,
+              -1974.2594788954862
+            ]
+          },
+          {
+            "id": "otboy4",
+            "xz": [
+              1939.4747360203846,
+              -1974.091247011815
+            ]
+          },
+          {
+            "id": "otgirl2",
+            "xz": [
+              1933.4781332181326,
+              -1973.8893687514096
+            ]
+          },
+          {
+            "id": "otgirl3",
+            "xz": [
+              1928.480964216256,
+              -1973.7211368677386
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "otboy1",
+          "name": "OT Rename QA",
+          "model": "otboy1",
+          "visible": true,
+          "position": [
+            1944.4719050222611,
+            0.06,
+            -1974.2594788954862
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 378677,
+            "min": [
+              1944.1210369856497,
+              0.06000007243390702,
+              -1974.4467305459652
+            ],
+            "max": [
+              1944.822664915077,
+              1.8400002716860362,
+              -1974.0703766294082
+            ]
+          }
+        },
+        {
+          "id": "otboy4",
+          "name": "OT Boy 4",
+          "model": "otboy4",
+          "visible": true,
+          "position": [
+            1939.4747360203846,
+            0.06,
+            -1974.091247011815
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 374414,
+            "min": [
+              1939.0983439154268,
+              0.060000064452959294,
+              -1974.2702018181503
+            ],
+            "max": [
+              1939.8469518234324,
+              1.8400003279367256,
+              -1973.9117659425388
+            ]
+          }
+        },
+        {
+          "id": "otgirl2",
+          "name": "OT Girl 2",
+          "model": "otgirl2",
+          "visible": true,
+          "position": [
+            1933.4781332181326,
+            0.06,
+            -1973.8893687514096
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 393572,
+            "min": [
+              1933.1357462487888,
+              0.060674170444984354,
+              -1974.067506788596
+            ],
+            "max": [
+              1933.8174359623922,
+              1.7806742581355879,
+              -1973.7122896907804
+            ]
+          }
+        },
+        {
+          "id": "otgirl3",
+          "name": "OT Girl 3",
+          "model": "otgirl3",
+          "visible": true,
+          "position": [
+            1928.480964216256,
+            0.06,
+            -1973.7211368677386
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 378887,
+            "min": [
+              1928.1217644057083,
+              0.06067419731873013,
+              -1973.9422974219578
+            ],
+            "max": [
+              1928.8374185325195,
+              1.7806742581355879,
+              -1973.4951430908427
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 73,
+        "floorTiles": 73,
+        "mappedChunks": 70,
+        "geometries": 3584,
+        "textures": 410,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1735688754,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 14463,
+        "uniqueGeometryBufferBytes": 445953202,
+        "visibleGeometryBufferBytes": 195716238,
+        "floorGridCells": 8320,
+        "floorTriangleReferences": 195797,
+        "uniqueFloorTriangles": 75297,
+        "mappedColliderCells": 70,
+        "mappedColliderRecords": 86112,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "otboy1": "OT Rename QA",
+        "otboy4": "OT Boy 4",
+        "otgirl2": "OT Girl 2",
+        "otgirl3": "OT Girl 3"
+      }
+    },
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Overtown",
+        "landmark": "Jackson Soul Food",
+        "buildingId": "w435537451:0",
+        "cell": "7_-8.json",
+        "yaw": -3.122440766681681,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Four OT Boys uploaded characters at a validated Overtown spot near Jackson Soul Food. No autonomous travel.",
+        "sourceWay": "w1184781866",
+        "sourceSegment": {
+          "index": 10,
+          "nodeIds": [
+            "11005363772",
+            "11005363773"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7835456,
+              "lon": -80.199836
+            },
+            {
+              "lat": 25.7835224,
+              "lon": -80.2006005
+            }
+          ],
+          "worldXZ": [
+            [
+              1974.8161085404136,
+              -1975.281029800496
+            ],
+            [
+              1898.1367606981037,
+              -1972.6995859627286
+            ]
+          ],
+          "clipFractions": [
+            0.3696606285136063,
+            0.6303393714863936
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ot-boys/physical.json",
+        "members": [
+          {
+            "id": "otboy1",
+            "xz": [
+              1944.4719050222611,
+              -1974.2594788954862
+            ]
+          },
+          {
+            "id": "otboy4",
+            "xz": [
+              1939.4747360203846,
+              -1974.091247011815
+            ]
+          },
+          {
+            "id": "otgirl2",
+            "xz": [
+              1933.4781332181326,
+              -1973.8893687514096
+            ]
+          },
+          {
+            "id": "otgirl3",
+            "xz": [
+              1928.480964216256,
+              -1973.7211368677386
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 78,
+        "floorTiles": 78,
+        "mappedChunks": 71,
+        "geometries": 3588,
+        "textures": 406,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1745678727,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 14531,
+        "uniqueGeometryBufferBytes": 360835216,
+        "visibleGeometryBufferBytes": 109978522,
+        "floorGridCells": 8438,
+        "floorTriangleReferences": 196557,
+        "uniqueFloorTriangles": 75427,
+        "mappedColliderCells": 71,
+        "mappedColliderRecords": 86786,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "otboy1": "OT Rename QA",
+        "otboy4": "OT Boy 4",
+        "otgirl2": "OT Girl 2",
+        "otgirl3": "OT Girl 3"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Overtown",
+        "landmark": "Jackson Soul Food",
+        "buildingId": "w435537451:0",
+        "cell": "7_-8.json",
+        "yaw": -3.122440766681681,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Four OT Boys uploaded characters at a validated Overtown spot near Jackson Soul Food. No autonomous travel.",
+        "sourceWay": "w1184781866",
+        "sourceSegment": {
+          "index": 10,
+          "nodeIds": [
+            "11005363772",
+            "11005363773"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7835456,
+              "lon": -80.199836
+            },
+            {
+              "lat": 25.7835224,
+              "lon": -80.2006005
+            }
+          ],
+          "worldXZ": [
+            [
+              1974.8161085404136,
+              -1975.281029800496
+            ],
+            [
+              1898.1367606981037,
+              -1972.6995859627286
+            ]
+          ],
+          "clipFractions": [
+            0.3696606285136063,
+            0.6303393714863936
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ot-boys/physical.json",
+        "members": [
+          {
+            "id": "otboy1",
+            "xz": [
+              1944.4719050222611,
+              -1974.2594788954862
+            ]
+          },
+          {
+            "id": "otboy4",
+            "xz": [
+              1939.4747360203846,
+              -1974.091247011815
+            ]
+          },
+          {
+            "id": "otgirl2",
+            "xz": [
+              1933.4781332181326,
+              -1973.8893687514096
+            ]
+          },
+          {
+            "id": "otgirl3",
+            "xz": [
+              1928.480964216256,
+              -1973.7211368677386
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "otboy1",
+          "name": "OT Rename QA",
+          "model": "otboy1",
+          "visible": true,
+          "position": [
+            1944.4719050222611,
+            0.06,
+            -1974.2594788954862
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 378677,
+            "min": [
+              1944.1210369856497,
+              0.06000007243390702,
+              -1974.4467305459652
+            ],
+            "max": [
+              1944.822664915077,
+              1.8400002716860362,
+              -1974.0703766294082
+            ]
+          }
+        },
+        {
+          "id": "otboy4",
+          "name": "OT Boy 4",
+          "model": "otboy4",
+          "visible": true,
+          "position": [
+            1939.4747360203846,
+            0.06,
+            -1974.091247011815
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 374414,
+            "min": [
+              1939.0983439154268,
+              0.060000064452959294,
+              -1974.2702018181503
+            ],
+            "max": [
+              1939.8469518234324,
+              1.8400003279367256,
+              -1973.9117659425388
+            ]
+          }
+        },
+        {
+          "id": "otgirl2",
+          "name": "OT Girl 2",
+          "model": "otgirl2",
+          "visible": true,
+          "position": [
+            1933.4781332181326,
+            0.06,
+            -1973.8893687514096
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 393572,
+            "min": [
+              1933.1357462487888,
+              0.060674170444984354,
+              -1974.067506788596
+            ],
+            "max": [
+              1933.8174359623922,
+              1.7806742581355879,
+              -1973.7122896907804
+            ]
+          }
+        },
+        {
+          "id": "otgirl3",
+          "name": "OT Girl 3",
+          "model": "otgirl3",
+          "visible": true,
+          "position": [
+            1928.480964216256,
+            0.06,
+            -1973.7211368677386
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 378887,
+            "min": [
+              1928.1217644057083,
+              0.06067419731873013,
+              -1973.9422974219578
+            ],
+            "max": [
+              1928.8374185325195,
+              1.7806742581355879,
+              -1973.4951430908427
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 78,
+        "floorTiles": 78,
+        "mappedChunks": 75,
+        "geometries": 3591,
+        "textures": 410,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1751674596,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 15139,
+        "uniqueGeometryBufferBytes": 451482608,
+        "visibleGeometryBufferBytes": 201207736,
+        "floorGridCells": 8802,
+        "floorTriangleReferences": 200189,
+        "uniqueFloorTriangles": 76235,
+        "mappedColliderCells": 75,
+        "mappedColliderRecords": 90132,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.8999999999999999,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "otboy1": "OT Rename QA",
+        "otboy4": "OT Boy 4",
+        "otgirl2": "OT Girl 2",
+        "otgirl3": "OT Girl 3"
+      }
+    },
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Overtown",
+        "landmark": "Jackson Soul Food",
+        "buildingId": "w435537451:0",
+        "cell": "7_-8.json",
+        "yaw": -3.122440766681681,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Four OT Boys uploaded characters at a validated Overtown spot near Jackson Soul Food. No autonomous travel.",
+        "sourceWay": "w1184781866",
+        "sourceSegment": {
+          "index": 10,
+          "nodeIds": [
+            "11005363772",
+            "11005363773"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7835456,
+              "lon": -80.199836
+            },
+            {
+              "lat": 25.7835224,
+              "lon": -80.2006005
+            }
+          ],
+          "worldXZ": [
+            [
+              1974.8161085404136,
+              -1975.281029800496
+            ],
+            [
+              1898.1367606981037,
+              -1972.6995859627286
+            ]
+          ],
+          "clipFractions": [
+            0.3696606285136063,
+            0.6303393714863936
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ot-boys/physical.json",
+        "members": [
+          {
+            "id": "otboy1",
+            "xz": [
+              1944.4719050222611,
+              -1974.2594788954862
+            ]
+          },
+          {
+            "id": "otboy4",
+            "xz": [
+              1939.4747360203846,
+              -1974.091247011815
+            ]
+          },
+          {
+            "id": "otgirl2",
+            "xz": [
+              1933.4781332181326,
+              -1973.8893687514096
+            ]
+          },
+          {
+            "id": "otgirl3",
+            "xz": [
+              1928.480964216256,
+              -1973.7211368677386
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 78,
+        "floorTiles": 78,
+        "mappedChunks": 75,
+        "geometries": 3591,
+        "textures": 406,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1755257199,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 15011,
+        "uniqueGeometryBufferBytes": 365534772,
+        "visibleGeometryBufferBytes": 117336294,
+        "floorGridCells": 8802,
+        "floorTriangleReferences": 200189,
+        "uniqueFloorTriangles": 76235,
+        "mappedColliderCells": 75,
+        "mappedColliderRecords": 90132,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.8999999999999999,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "otboy1": "OT Rename QA",
+        "otboy4": "OT Boy 4",
+        "otgirl2": "OT Girl 2",
+        "otgirl3": "OT Girl 3"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Overtown",
+        "landmark": "Jackson Soul Food",
+        "buildingId": "w435537451:0",
+        "cell": "7_-8.json",
+        "yaw": -3.122440766681681,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Four OT Boys uploaded characters at a validated Overtown spot near Jackson Soul Food. No autonomous travel.",
+        "sourceWay": "w1184781866",
+        "sourceSegment": {
+          "index": 10,
+          "nodeIds": [
+            "11005363772",
+            "11005363773"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7835456,
+              "lon": -80.199836
+            },
+            {
+              "lat": 25.7835224,
+              "lon": -80.2006005
+            }
+          ],
+          "worldXZ": [
+            [
+              1974.8161085404136,
+              -1975.281029800496
+            ],
+            [
+              1898.1367606981037,
+              -1972.6995859627286
+            ]
+          ],
+          "clipFractions": [
+            0.3696606285136063,
+            0.6303393714863936
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/ot-boys/physical.json",
+        "members": [
+          {
+            "id": "otboy1",
+            "xz": [
+              1944.4719050222611,
+              -1974.2594788954862
+            ]
+          },
+          {
+            "id": "otboy4",
+            "xz": [
+              1939.4747360203846,
+              -1974.091247011815
+            ]
+          },
+          {
+            "id": "otgirl2",
+            "xz": [
+              1933.4781332181326,
+              -1973.8893687514096
+            ]
+          },
+          {
+            "id": "otgirl3",
+            "xz": [
+              1928.480964216256,
+              -1973.7211368677386
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "otboy1",
+          "name": "OT Rename QA",
+          "model": "otboy1",
+          "visible": true,
+          "position": [
+            1944.4719050222611,
+            0.06,
+            -1974.2594788954862
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 378677,
+            "min": [
+              1944.1210369856497,
+              0.06000007243390702,
+              -1974.4467305459652
+            ],
+            "max": [
+              1944.822664915077,
+              1.8400002716860362,
+              -1974.0703766294082
+            ]
+          }
+        },
+        {
+          "id": "otboy4",
+          "name": "OT Boy 4",
+          "model": "otboy4",
+          "visible": true,
+          "position": [
+            1939.4747360203846,
+            0.06,
+            -1974.091247011815
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 374414,
+            "min": [
+              1939.0983439154268,
+              0.060000064452959294,
+              -1974.2702018181503
+            ],
+            "max": [
+              1939.8469518234324,
+              1.8400003279367256,
+              -1973.9117659425388
+            ]
+          }
+        },
+        {
+          "id": "otgirl2",
+          "name": "OT Girl 2",
+          "model": "otgirl2",
+          "visible": true,
+          "position": [
+            1933.4781332181326,
+            0.06,
+            -1973.8893687514096
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 393572,
+            "min": [
+              1933.1357462487888,
+              0.060674170444984354,
+              -1974.067506788596
+            ],
+            "max": [
+              1933.8174359623922,
+              1.7806742581355879,
+              -1973.7122896907804
+            ]
+          }
+        },
+        {
+          "id": "otgirl3",
+          "name": "OT Girl 3",
+          "model": "otgirl3",
+          "visible": true,
+          "position": [
+            1928.480964216256,
+            0.06,
+            -1973.7211368677386
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 378887,
+            "min": [
+              1928.1217644057083,
+              0.06067419731873013,
+              -1973.9422974219578
+            ],
+            "max": [
+              1928.8374185325195,
+              1.7806742581355879,
+              -1973.4951430908427
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 78,
+        "floorTiles": 78,
+        "mappedChunks": 75,
+        "geometries": 3591,
+        "textures": 410,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1778519758,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 15139,
+        "uniqueGeometryBufferBytes": 451482608,
+        "visibleGeometryBufferBytes": 201207736,
+        "floorGridCells": 8802,
+        "floorTriangleReferences": 200189,
+        "uniqueFloorTriangles": 76235,
+        "mappedColliderCells": 75,
+        "mappedColliderRecords": 90132,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 0.8999999999999999,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        }
+      },
+      "names": {
+        "otboy1": "OT Rename QA",
+        "otboy4": "OT Boy 4",
+        "otgirl2": "OT Girl 2",
+        "otgirl3": "OT Girl 3"
+      }
+    }
+  ],
+  "performance": {
+    "frame": {
+      "p50": 19.900000005960464,
+      "p95": 25.19999998807907,
+      "p99": 35.30000001192093
+    },
+    "renderCPU": {
+      "p50": 8.799999982118607,
+      "p95": 11.800000011920929,
+      "p99": 13.699999988079071
+    },
+    "populationCPU": {
+      "p50": 0.29999998211860657,
+      "p95": 0.4000000059604645,
+      "p99": 0.800000011920929
+    },
+    "lastDraw": {
+      "frame": 17431,
+      "calls": 1000,
+      "triangles": 3860812,
+      "points": 240,
+      "lines": 5079
+    },
+    "resources": {
+      "chunks": 78,
+      "floorTiles": 78,
+      "mappedChunks": 75,
+      "geometries": 3591,
+      "textures": 410,
+      "programs": 77,
+      "fullFrameDrawCalls": 1000,
+      "fullFrameTriangles": 3860812,
+      "lastRenderCpuMs": 0,
+      "heapUsedBytes": 1768183920,
+      "heapLimitBytes": 4395630592,
+      "uniqueGeometryObjects": 15139,
+      "uniqueGeometryBufferBytes": 451482608,
+      "visibleGeometryBufferBytes": 201207736,
+      "floorGridCells": 8802,
+      "floorTriangleReferences": 200189,
+      "uniqueFloorTriangles": 76235,
+      "mappedColliderCells": 75,
+      "mappedColliderRecords": 90132,
+      "pixelRatio": 1,
+      "canvasPixels": [
+        1048,
+        720
+      ],
+      "effectScale": 0.8499999999999999,
+      "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+    }
+  },
+  "outerStorageUnchanged": true,
+  "saveIsolated": true
+}

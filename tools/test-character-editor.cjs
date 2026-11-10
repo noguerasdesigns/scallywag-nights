@@ -5,7 +5,7 @@ const ctx=vm.createContext({isDeletedCharacter:()=>false,THREE:{DoubleSide:2},CC
 vm.runInContext(hair,ctx);
 const mat={opacity:.2,transparent:true,depthWrite:false,depthTest:false};ctx.solidHairMaterial(mat);
 assert.equal(mat.opacity,1);assert.equal(mat.transparent,false);assert.equal(mat.depthWrite,true);assert.equal(mat.depthTest,true);assert.equal(mat.side,2);assert(mat.alphaTest>0&&mat.alphaTest<.5);
-ctx.CC_GAME={equipCharacterWeapon(){}};
+ctx.CC_GAME={equipCharacterWeapon(){},importedModelFor:()=>null};
 const bridge=source.slice(source.indexOf('CC_GAME.castRoster ='),source.indexOf('setTimeout(() => {',source.indexOf('CC_GAME.castRoster =')));
 vm.runInContext(bridge,ctx);
 (async()=>{

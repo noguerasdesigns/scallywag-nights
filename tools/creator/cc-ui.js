@@ -193,9 +193,9 @@
     return out;
   }
   function setLoad(s) { $('#ccLoad').textContent = s || ''; }
-  function heightBaseCm(recipe){return recipe.fromCast==='bully'?210:recipe.fromCast==='cyborg'?205:recipe.sex==='f'?165:178;}
+  function heightBaseCm(recipe){return ({otgirl2:172,otgirl3:172})[recipe.fromCast]||(recipe.fromCast==='bully'?210:recipe.fromCast==='cyborg'?205:recipe.sex==='f'?165:178);}
   function heightLabel(recipe) {
-    const cm=(recipe.height||1)*(recipe.fromCast==='bully'?210:recipe.fromCast==='cyborg'?205:recipe.sex==='f'?165:178);
+    const cm=(recipe.height||1)*heightBaseCm(recipe);
     const inches=Math.round(cm/2.54);
     return Math.floor(inches/12)+' ft '+(inches%12)+' in';
   }
