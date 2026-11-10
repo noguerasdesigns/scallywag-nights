@@ -1,0 +1,249 @@
+{
+  "nonTerritorial": true,
+  "standingOnly": true,
+  "navigationGrant": false,
+  "lore": "The Outlanders live in the shadows of all neighborhoods and at the outskirts by the waters edges.",
+  "ownerDecision": "User specified distributed, non-exclusive waterfront-edge presence. Four validated local standing points only; no autonomous travel or new territory boundaries.",
+  "sourceSHA256": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+  },
+  "physicalEvidence": "docs/validation/the-outlanders/physical.json",
+  "members": [
+    {
+      "id": "outlander1",
+      "area": "Brickell waterfront",
+      "cell": "12_2.json",
+      "xz": [
+        3076.2097684278087,
+        628.3490950203447
+      ],
+      "yaw": -0.9564716790087731,
+      "routeWorldXZ": [
+        [
+          3076.763520906932,
+          618.3644388824566
+        ],
+        [
+          3075.6560159486858,
+          638.3337511582328
+        ]
+      ],
+      "sourceWay": "w968277498",
+      "sourceSegment": {
+        "index": 3,
+        "nodeIds": [
+          "3599570899",
+          "3599570897"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7602582,
+            "lon": -80.1888478
+          },
+          {
+            "lat": 25.7598257,
+            "lon": -80.1888744
+          }
+        ],
+        "worldXZ": [
+          [
+            3077.5384554143143,
+            604.3916714867363
+          ],
+          [
+            3074.8810814413036,
+            652.3065185539531
+          ]
+        ],
+        "clipFractions": [
+          0.29161665435598366,
+          0.7083833456440163
+        ]
+      },
+      "tags": {
+        "highway": "footway",
+        "name": "Baywalk",
+        "surface": "concrete"
+      },
+      "waterDistanceMetres": 2.744070126300566,
+      "validationCandidateId": "OB-w968277498-3"
+    },
+    {
+      "id": "outlander2",
+      "area": "Downtown waterfront",
+      "cell": "13_-6.json",
+      "xz": [
+        3326.305766608083,
+        -1374.6118360117005
+      ],
+      "yaw": -2.232019213892592,
+      "routeWorldXZ": [
+        [
+          3325.9870024249253,
+          -1364.616917833169
+        ],
+        [
+          3326.6245307912413,
+          -1384.6067541902319
+        ]
+      ],
+      "sourceWay": "w170175387",
+      "sourceSegment": {
+        "index": 8,
+        "nodeIds": [
+          "4773128185",
+          "1813316261"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7780029,
+            "lon": -80.1863673
+          },
+          {
+            "lat": 25.7782395,
+            "lon": -80.1863589
+          }
+        ],
+        "worldXZ": [
+          [
+            3325.8877842161905,
+            -1361.5059099768332
+          ],
+          [
+            3326.723748999976,
+            -1387.7177620465677
+          ]
+        ],
+        "clipFractions": [
+          0.118687067516609,
+          0.881312932483391
+        ]
+      },
+      "tags": {
+        "highway": "footway"
+      },
+      "waterDistanceMetres": 11.963711096084532,
+      "validationCandidateId": "OD-w170175387-8"
+    },
+    {
+      "id": "outlander3",
+      "area": "Miami River western edge",
+      "cell": "7_-4.json",
+      "xz": [
+        1897.6387958918313,
+        -900.3542636965958
+      ],
+      "yaw": 2.1411987377551527,
+      "routeWorldXZ": [
+        [
+          1903.0605997973278,
+          -891.9516425335097
+        ],
+        [
+          1892.2169919863347,
+          -908.756884859682
+        ]
+      ],
+      "sourceWay": "w860141792",
+      "sourceSegment": {
+        "index": 24,
+        "nodeIds": [
+          "10930604745",
+          "10930604699"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7737474,
+            "lon": -80.200539
+          },
+          {
+            "lat": 25.7739383,
+            "lon": -80.200675
+          }
+        ],
+        "worldXZ": [
+          [
+            1904.461301506647,
+            -889.7808584123862
+          ],
+          [
+            1890.8162902770155,
+            -910.9276689808055
+          ]
+        ],
+        "clipFractions": [
+          0.10265302723075201,
+          0.8973469727692479
+        ]
+      },
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "concrete"
+      },
+      "waterDistanceMetres": 11.219755977146336,
+      "validationCandidateId": "OR-w860141792-24"
+    },
+    {
+      "id": "outlander4",
+      "area": "Northern bay edge",
+      "cell": "13_-9.json",
+      "xz": [
+        3406.633281473425,
+        -2217.9474549347524
+      ],
+      "yaw": -2.163586119632005,
+      "routeWorldXZ": [
+        [
+          3396.927750467693,
+          -2215.5385821907553
+        ],
+        [
+          3416.3388124791572,
+          -2220.3563276787495
+        ]
+      ],
+      "sourceWay": "w414284616",
+      "sourceSegment": {
+        "index": 3,
+        "nodeIds": [
+          "4154572193",
+          "4154572194"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7857066,
+            "lon": -80.1856795
+          },
+          {
+            "lat": 25.7857602,
+            "lon": -80.1854407
+          }
+        ],
+        "worldXZ": [
+          [
+            3394.658388586403,
+            -2214.9753359367505
+          ],
+          [
+            3418.6081743604473,
+            -2220.9195739327542
+          ]
+        ],
+        "clipFractions": [
+          0.09475499708851136,
+          0.9052450029114887
+        ]
+      },
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "waterDistanceMetres": 6.522706272881469,
+      "validationCandidateId": "ON-w414284616-3"
+    }
+  ]
+}

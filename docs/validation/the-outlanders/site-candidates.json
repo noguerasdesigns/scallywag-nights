@@ -1,0 +1,2544 @@
+{
+  "status": "PREPARATION ONLY; no access grants or NPC activation",
+  "protectedRuntime": "3e7c7c4",
+  "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "excludedWays": [
+    "w1036291198",
+    "w1060147818",
+    "w1060152486",
+    "w1060155524",
+    "w1077290116",
+    "w1077290135",
+    "w1119021874",
+    "w1184781866",
+    "w856865193",
+    "w859935412",
+    "w927824471"
+  ],
+  "sourceSHA256": {
+    "index.html": "9f865933c7f74112242774e6eff8f084994647ed2aa9cd763e5d181685f4b1c8",
+    "tools/geographic-npc-pilot.js": "26744c71a9a49652a0c997da8bd386b05462c9e39450964734bae61e2caca4b7",
+    "config/pedestrian-admissions.json": "cfec75857caa3b1683e4244f85aa4ecce2b627296932381d4f920e2a58728c87",
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "models/chars/civ_m1.glb": "997ef53e592f49779ec6f8ffb1fecadb352d4d9a184a063180b002508d850557",
+    "models/chars/civ_m2.glb": "ce87009eea122b0e5cbdd066623e6737f483098b9be929a97a5dc2f9f2a22e37"
+  },
+  "areas": {
+    "OB": {
+      "searchBoundsXZ": [
+        2850,
+        150,
+        3600,
+        1800
+      ],
+      "reviewedSidewalkWays": 41,
+      "rejections": {
+        "multi-cell-candidate-held": 1,
+        "not-waterfront": 28,
+        "access-direction": 1
+      },
+      "offlinePassingSegments": 9,
+      "records": [
+        {
+          "id": "OB-w968277498-3",
+          "slotProposal": "OB",
+          "areaProposal": "Brickell waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander1",
+          "osmWayId": "w968277498",
+          "tags": {
+            "highway": "footway",
+            "name": "Baywalk",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 3,
+            "nodeIds": [
+              "3599570899",
+              "3599570897"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7602582,
+                "lon": -80.1888478
+              },
+              {
+                "lat": 25.7598257,
+                "lon": -80.1888744
+              }
+            ],
+            "worldXZ": [
+              [
+                3077.5384554143143,
+                604.3916714867363
+              ],
+              [
+                3074.8810814413036,
+                652.3065185539531
+              ]
+            ],
+            "clipFractions": [
+              0.29161665435598366,
+              0.7083833456440163
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3076.763520906932,
+              618.3644388824566
+            ],
+            [
+              3075.6560159486858,
+              638.3337511582328
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3076.2097684278087,
+            628.3490950203447
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000092,
+          "cellKeys": [
+            "12_2.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 2.744070126300566,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 49.15848089083975,
+            "buildingCentrelineClearance": 8.1841905198387
+          },
+          "distanceToExistingSpawn": 314.9780808650582,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OB-w968277498-2",
+          "slotProposal": "OB",
+          "areaProposal": "Brickell waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander1",
+          "osmWayId": "w968277498",
+          "tags": {
+            "highway": "footway",
+            "name": "Baywalk",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 2,
+            "nodeIds": [
+              "3599570900",
+              "3599570899"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7604939,
+                "lon": -80.188836
+              },
+              {
+                "lat": 25.7602582,
+                "lon": -80.1888478
+              }
+            ],
+            "worldXZ": [
+              [
+                3078.7161536621406,
+                578.2795261936122
+              ],
+              [
+                3077.5384554143143,
+                604.3916714867363
+              ]
+            ],
+            "clipFractions": [
+              0.1174253540337536,
+              0.8825746459662464
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3078.5778620284445,
+              581.3457540992381
+            ],
+            [
+              3077.6767470480104,
+              601.3254435811104
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3078.1273045382277,
+            591.3355988401743
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000092,
+          "cellKeys": [
+            "12_2.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 2.547527942660825,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 42.648102509017114,
+            "buildingCentrelineClearance": 7.718552272705436
+          },
+          "distanceToExistingSpawn": 340.78551233707634,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OB-w821241892-0",
+          "slotProposal": "OB",
+          "areaProposal": "Brickell waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander1",
+          "osmWayId": "w821241892",
+          "tags": {
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 0,
+            "nodeIds": [
+              "7667905246",
+              "7667905249"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7605625,
+                "lon": -80.1888317
+              },
+              {
+                "lat": 25.7606471,
+                "lon": -80.1892895
+              }
+            ],
+            "worldXZ": [
+              [
+                3079.1457596910886,
+                570.679619639743
+              ],
+              [
+                3033.2172023894127,
+                561.3178767912704
+              ]
+            ],
+            "clipFractions": [
+              0.28665739295947895,
+              0.7133426070405211
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3065.9799991926,
+              567.9960068412428
+            ],
+            [
+              3046.382962887901,
+              564.0014895897706
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3056.1814810402507,
+            565.9987482155067
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000018,
+          "cellKeys": [
+            "12_2.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 15.716170435471884,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 10.261707821504512,
+            "buildingCentrelineClearance": 7.331406164031071
+          },
+          "distanceToExistingSpawn": 374.30493077554405,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OB-w387368671-0",
+          "slotProposal": "OB",
+          "areaProposal": "Brickell waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander1",
+          "osmWayId": "w387368671",
+          "tags": {
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 0,
+            "nodeIds": [
+              "3599570901",
+              "3906696644"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7607104,
+                "lon": -80.1888389
+              },
+              {
+                "lat": 25.7608331,
+                "lon": -80.1894443
+              }
+            ],
+            "worldXZ": [
+              [
+                3078.4196431907963,
+                554.294782788056
+              ],
+              [
+                3017.683005497315,
+                540.715540486088
+              ]
+            ],
+            "clipFractions": [
+              0.3393216101538541,
+              0.6606783898461458
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3057.810389493313,
+              549.6870524254829
+            ],
+            [
+              3038.2922591947986,
+              545.3232708486611
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3048.0513243440555,
+            547.505161637072
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.999999999999762,
+          "cellKeys": [
+            "12_2.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 24.677278164946664,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 9.72521479492035,
+            "buildingCentrelineClearance": 14.426746921719593
+          },
+          "distanceToExistingSpawn": 393.67659620683355,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OB-w354196356-104",
+          "slotProposal": "OB",
+          "areaProposal": "Brickell waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander1",
+          "osmWayId": "w354196356",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "name": "Baywalk",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 104,
+            "nodeIds": [
+              "12177738620",
+              "12177738619"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7616719,
+                "lon": -80.1892153
+              },
+              {
+                "lat": 25.7615775,
+                "lon": -80.188768
+              }
+            ],
+            "worldXZ": [
+              [
+                3040.6348240110287,
+                447.7843602274178
+              ],
+              [
+                3085.509896799066,
+                458.23201079633617
+              ]
+            ],
+            "clipFractions": [
+              0.2829635800794645,
+              0.7170364199205355
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3053.3328352634585,
+              450.74066483581817
+            ],
+            [
+              3072.8118855466364,
+              455.2757061879358
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3063.072360405047,
+            453.00818551187695
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.99999999999976,
+          "cellKeys": [
+            "12_1.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 17.470029494750882,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 4.191852726612128,
+            "buildingCentrelineClearance": 27.587205842401392
+          },
+          "distanceToExistingSpawn": 462.317214880225,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OB-w354196356-117",
+          "slotProposal": "OB",
+          "areaProposal": "Brickell waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander1",
+          "osmWayId": "w354196356",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "name": "Baywalk",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 117,
+            "nodeIds": [
+              "13388079498",
+              "13388092205"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7617672,
+                "lon": -80.1891168
+              },
+              {
+                "lat": 25.7618229,
+                "lon": -80.1893739
+              }
+            ],
+            "worldXZ": [
+              [
+                3050.5137978548596,
+                437.2243347247206
+              ],
+              [
+                3024.720424369572,
+                431.05956984398813
+              ]
+            ],
+            "clipFractions": [
+              0.12292396013181929,
+              0.8770760398681807
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3047.343174240889,
+              436.46653741229943
+            ],
+            [
+              3027.8910479835426,
+              431.8173671564093
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3037.6171111122158,
+            434.1419522843544
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.999999999999776,
+          "cellKeys": [
+            "12_1.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 44.62948343195269,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 1.5525435788939508,
+            "buildingCentrelineClearance": 14.690465244598913
+          },
+          "distanceToExistingSpawn": 491.7140390826436,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        }
+      ]
+    },
+    "OD": {
+      "searchBoundsXZ": [
+        2900,
+        -1950,
+        3700,
+        -400
+      ],
+      "reviewedSidewalkWays": 441,
+      "rejections": {
+        "buffer-road-water-building-or-crossing": 5,
+        "multi-cell-candidate-held": 4,
+        "not-waterfront": 202,
+        "existing-held-or-experimental-way": 2,
+        "vertical-indoor-conditional": 37,
+        "access-direction": 4
+      },
+      "offlinePassingSegments": 41,
+      "records": [
+        {
+          "id": "OD-w484563439-1",
+          "slotProposal": "OD",
+          "areaProposal": "Downtown waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander2",
+          "osmWayId": "w484563439",
+          "tags": {
+            "highway": "footway"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 1,
+            "nodeIds": [
+              "4773127713",
+              "4395340408"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7769549,
+                "lon": -80.1847208
+              },
+              {
+                "lat": 25.7775074,
+                "lon": -80.1862215
+              }
+            ],
+            "worldXZ": [
+              [
+                3491.07088199826,
+                -1245.4462384825363
+              ],
+              [
+                3340.526150754512,
+                -1306.6158244630815
+              ]
+            ],
+            "clipFractions": [
+              0.43846058802849003,
+              0.56153941197151
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3425.062950612535,
+              -1272.2666911210254
+            ],
+            [
+              3406.534082140237,
+              -1279.7953718245924
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3415.798516376386,
+            -1276.031031472809
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.999999999999723,
+          "cellKeys": [
+            "13_-6.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 33.16373439131535,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 27.913385712608292,
+            "buildingCentrelineClearance": 1.1147199535045664
+          },
+          "distanceToExistingSpawn": 52.679395419997675,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OD-w170175387-0",
+          "slotProposal": "OD",
+          "areaProposal": "Downtown waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander2",
+          "osmWayId": "w170175387",
+          "tags": {
+            "highway": "footway"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 0,
+            "nodeIds": [
+              "1813316253",
+              "4395340408"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7771932,
+                "lon": -80.1863682
+              },
+              {
+                "lat": 25.7775074,
+                "lon": -80.1862215
+              }
+            ],
+            "worldXZ": [
+              [
+                3325.8200842867514,
+                -1271.8035906568534
+              ],
+              [
+                3340.526150754512,
+                -1306.6158244630815
+              ]
+            ],
+            "clipFractions": [
+              0.235386763097119,
+              0.764613236902881
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3329.2816976704885,
+              -1279.9979296886816
+            ],
+            [
+              3337.064537370775,
+              -1298.4214854312534
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3333.1731175206314,
+            -1289.2097075599675
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000092,
+          "cellKeys": [
+            "13_-6.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 43.30926898343344,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 14.681233675490358,
+            "buildingCentrelineClearance": 2.767628617077473
+          },
+          "distanceToExistingSpawn": 53.79238273294271,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OD-w484563443-0",
+          "slotProposal": "OD",
+          "areaProposal": "Downtown waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander2",
+          "osmWayId": "w484563443",
+          "tags": {
+            "highway": "footway"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 0,
+            "nodeIds": [
+              "11148611296",
+              "8871893015"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7774108,
+                "lon": -80.1852237
+              },
+              {
+                "lat": 25.777588,
+                "lon": -80.1857168
+              }
+            ],
+            "worldXZ": [
+              [
+                3440.61383009394,
+                -1295.939709475984
+              ],
+              [
+                3391.1480782295966,
+                -1315.5579573008113
+              ]
+            ],
+            "clipFractions": [
+              0.3120797422682148,
+              0.6879202577317851
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3425.1765710010122,
+              -1302.0621672009102
+            ],
+            [
+              3406.5853373225245,
+              -1309.4354995758852
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3415.8809541617684,
+            -1305.7488333883975
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.999999999999748,
+          "cellKeys": [
+            "13_-6.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 5.5525243174092,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 55.42351959231022,
+            "buildingCentrelineClearance": 1.1836802848827013
+          },
+          "distanceToExistingSpawn": 72.20106909846696,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OD-w11113831-11",
+          "slotProposal": "OD",
+          "areaProposal": "Downtown waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander2",
+          "osmWayId": "w11113831",
+          "tags": {
+            "foot": "yes",
+            "highway": "footway"
+          },
+          "access": {
+            "category": "public-explicit",
+            "sourceKey": "foot",
+            "sourceValue": "yes",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 11,
+            "nodeIds": [
+              "3053303396",
+              "12787162648"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7765243,
+                "lon": -80.1852452
+              },
+              {
+                "lat": 25.7763996,
+                "lon": -80.1849411
+              }
+            ],
+            "worldXZ": [
+              [
+                3438.4828111277748,
+                -1197.7286015476304
+              ],
+              [
+                3468.9896112346196,
+                -1183.9217344339597
+              ]
+            ],
+            "clipFractions": [
+              0.20136537028673596,
+              0.798634629713264
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3444.625824227553,
+              -1194.9483766387864
+            ],
+            [
+              3462.8465981348413,
+              -1186.7019593428038
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3453.736211181197,
+            -1190.825167990795
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.999999999999957,
+          "cellKeys": [
+            "13_-5.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 41.54790786774713,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 27.127947282672828,
+            "buildingCentrelineClearance": 30.236406787635786
+          },
+          "distanceToExistingSpawn": 102.53493944163459,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OD-w1202584694-4",
+          "slotProposal": "OD",
+          "areaProposal": "Downtown waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander2",
+          "osmWayId": "w1202584694",
+          "tags": {
+            "highway": "footway"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 4,
+            "nodeIds": [
+              "4773128135",
+              "11148611295"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7772143,
+                "lon": -80.1846983
+              },
+              {
+                "lat": 25.7773669,
+                "lon": -80.1851073
+              }
+            ],
+            "worldXZ": [
+              [
+                3493.320171432182,
+                -1274.1843602937226
+              ],
+              [
+                3452.2906778847228,
+                -1291.0793101784127
+              ]
+            ],
+            "clipFractions": [
+              0.2746317519995169,
+              0.7253682480004832
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3482.0521697355907,
+              -1278.8242499804992
+            ],
+            [
+              3463.558679581314,
+              -1286.4394204916362
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3472.8054246584525,
+            -1282.6318352360677
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000313,
+          "cellKeys": [
+            "13_-6.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 5.446332673635392,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 57.277637586191226,
+            "buildingCentrelineClearance": 1.3090779246314421
+          },
+          "distanceToExistingSpawn": 107.86005752862648,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OD-w170175387-8",
+          "slotProposal": "OD",
+          "areaProposal": "Downtown waterfront",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander2",
+          "osmWayId": "w170175387",
+          "tags": {
+            "highway": "footway"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 8,
+            "nodeIds": [
+              "4773128185",
+              "1813316261"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7780029,
+                "lon": -80.1863673
+              },
+              {
+                "lat": 25.7782395,
+                "lon": -80.1863589
+              }
+            ],
+            "worldXZ": [
+              [
+                3325.8877842161905,
+                -1361.5059099768332
+              ],
+              [
+                3326.723748999976,
+                -1387.7177620465677
+              ]
+            ],
+            "clipFractions": [
+              0.118687067516609,
+              0.881312932483391
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3325.9870024249253,
+              -1364.616917833169
+            ],
+            [
+              3326.6245307912413,
+              -1384.6067541902319
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3326.305766608083,
+            -1374.6118360117005
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.0000000000002,
+          "cellKeys": [
+            "13_-6.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 11.963711096084532,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 71.40638496405175,
+            "buildingCentrelineClearance": 2.287518992185722
+          },
+          "distanceToExistingSpawn": 132.05035291855236,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        }
+      ]
+    },
+    "OR": {
+      "searchBoundsXZ": [
+        1200,
+        -1700,
+        2450,
+        -250
+      ],
+      "reviewedSidewalkWays": 728,
+      "rejections": {
+        "not-waterfront": 530,
+        "multi-cell-candidate-held": 7,
+        "buffer-road-water-building-or-crossing": 14,
+        "vertical-indoor-conditional": 40,
+        "access-direction": 1,
+        "existing-held-or-experimental-way": 1
+      },
+      "offlinePassingSegments": 76,
+      "records": [
+        {
+          "id": "OR-w860141792-24",
+          "slotProposal": "OR",
+          "areaProposal": "Miami River western edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander3",
+          "osmWayId": "w860141792",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 24,
+            "nodeIds": [
+              "10930604745",
+              "10930604699"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7737474,
+                "lon": -80.200539
+              },
+              {
+                "lat": 25.7739383,
+                "lon": -80.200675
+              }
+            ],
+            "worldXZ": [
+              [
+                1904.461301506647,
+                -889.7808584123862
+              ],
+              [
+                1890.8162902770155,
+                -910.9276689808055
+              ]
+            ],
+            "clipFractions": [
+              0.10265302723075201,
+              0.8973469727692479
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              1903.0605997973278,
+              -891.9516425335097
+            ],
+            [
+              1892.2169919863347,
+              -908.756884859682
+            ]
+          ],
+          "proposedSpawnXZ": [
+            1897.6387958918313,
+            -900.3542636965958
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000078,
+          "cellKeys": [
+            "7_-4.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 11.219755977146336,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 3.62054614103078,
+            "buildingCentrelineClearance": 5.956793082392703
+          },
+          "distanceToExistingSpawn": 112.56539636631176,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OR-w860141792-29",
+          "slotProposal": "OR",
+          "areaProposal": "Miami River western edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander3",
+          "osmWayId": "w860141792",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 29,
+            "nodeIds": [
+              "10930604658",
+              "10930604657"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7748253,
+                "lon": -80.2012117
+              },
+              {
+                "lat": 25.7750115,
+                "lon": -80.2013533
+              }
+            ],
+            "worldXZ": [
+              [
+                1836.96702953305,
+                -1009.1859733802976
+              ],
+              [
+                1822.7605983971703,
+                -1029.8120917065735
+              ]
+            ],
+            "clipFractions": [
+              0.10072106724063712,
+              0.8992789327593629
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              1835.5361426273635,
+              -1011.2634580311518
+            ],
+            [
+              1824.1914853028568,
+              -1027.7346070557194
+            ]
+          ],
+          "proposedSpawnXZ": [
+            1829.8638139651102,
+            -1019.4990325434355
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.99999999999991,
+          "cellKeys": [
+            "7_-5.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 13.217490749449786,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 2.760069323565301,
+            "buildingCentrelineClearance": 4.8132046732777285
+          },
+          "distanceToExistingSpawn": 121.70832126498006,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OR-w977553654-42",
+          "slotProposal": "OR",
+          "areaProposal": "Miami River western edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander3",
+          "osmWayId": "w977553654",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 42,
+            "nodeIds": [
+              "10930604397",
+              "10930604398"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7749529,
+                "lon": -80.201142
+              },
+              {
+                "lat": 25.7751979,
+                "lon": -80.2013526
+              }
+            ],
+            "worldXZ": [
+              [
+                1843.9565118932098,
+                -1023.3230565519958
+              ],
+              [
+                1822.8279657275575,
+                -1050.4623436162717
+              ]
+            ],
+            "clipFractions": [
+              0.20925273557680787,
+              0.7907472644231921
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              1839.5353058092862,
+              -1029.0020266118
+            ],
+            [
+              1827.2491718114811,
+              -1044.7833735564677
+            ]
+          ],
+          "proposedSpawnXZ": [
+            1833.3922388103838,
+            -1036.8927000841338
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.999999999999957,
+          "cellKeys": [
+            "7_-5.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 24.569217543161887,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 3.4143669703566215,
+            "buildingCentrelineClearance": 16.52158626081146
+          },
+          "distanceToExistingSpawn": 122.30470673343858,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OR-w860141792-23",
+          "slotProposal": "OR",
+          "areaProposal": "Miami River western edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander3",
+          "osmWayId": "w860141792",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 23,
+            "nodeIds": [
+              "10930604701",
+              "10930604745"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7732137,
+                "lon": -80.2001589
+              },
+              {
+                "lat": 25.7737474,
+                "lon": -80.200539
+              }
+            ],
+            "worldXZ": [
+              [
+                1942.5973353491286,
+                -830.6606995629222
+              ],
+              [
+                1904.461301506647,
+                -889.7808584123862
+              ]
+            ],
+            "clipFractions": [
+              0.3578597317558312,
+              0.6421402682441688
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              1928.9499845080268,
+              -851.8174237501536
+            ],
+            [
+              1918.1086523477488,
+              -868.6241342251549
+            ]
+          ],
+          "proposedSpawnXZ": [
+            1923.5293184278878,
+            -860.2207789876543
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.999999999999876,
+          "cellKeys": [
+            "7_-4.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 16.191228307152052,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 3.498082921293827,
+            "buildingCentrelineClearance": 1.871891495722845
+          },
+          "distanceToExistingSpawn": 142.26358497419625,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OR-w1119039217-21",
+          "slotProposal": "OR",
+          "areaProposal": "Miami River western edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander3",
+          "osmWayId": "w1119039217",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 21,
+            "nodeIds": [
+              "10930607568",
+              "10930604661"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7732255,
+                "lon": -80.2000115
+              },
+              {
+                "lat": 25.7736628,
+                "lon": -80.200314
+              }
+            ],
+            "worldXZ": [
+              [
+                1957.3827131555463,
+                -831.9701383114469
+              ],
+              [
+                1927.0321297847813,
+                -880.4117574852347
+              ]
+            ],
+            "clipFractions": [
+              0.32506540815803797,
+              0.674934591841962
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              1947.516788384294,
+              -847.7168330200105
+            ],
+            [
+              1936.8980545560337,
+              -864.6650627766711
+            ]
+          ],
+          "proposedSpawnXZ": [
+            1942.2074214701638,
+            -856.1909478983408
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.99999999999983,
+          "cellKeys": [
+            "7_-4.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 30.01507282583865,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 3.3160285117457033,
+            "buildingCentrelineClearance": 2.3001459296997493
+          },
+          "distanceToExistingSpawn": 144.02002550521019,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "OR-w977553654-44",
+          "slotProposal": "OR",
+          "areaProposal": "Miami River western edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander3",
+          "osmWayId": "w977553654",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "concrete"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 44,
+            "nodeIds": [
+              "10930604399",
+              "9045385684"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7753256,
+                "lon": -80.2014652
+              },
+              {
+                "lat": 25.7755107,
+                "lon": -80.2016284
+              }
+            ],
+            "worldXZ": [
+              [
+                1811.5314022223815,
+                -1064.6079794892871
+              ],
+              [
+                1795.1584505627136,
+                -1085.1119690282965
+              ]
+            ],
+            "clipFractions": [
+              0.11888847182570124,
+              0.8811115281742987
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              1809.5848470202875,
+              -1067.04566747191
+            ],
+            [
+              1797.1050057648076,
+              -1082.6742810456735
+            ]
+          ],
+          "proposedSpawnXZ": [
+            1803.3449263925477,
+            -1074.8599742587917
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000018,
+          "cellKeys": [
+            "7_-5.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 29.155206819125695,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 1.4644564445493078,
+            "buildingCentrelineClearance": 27.006145344173703
+          },
+          "distanceToExistingSpawn": 164.65638876409932,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        }
+      ]
+    },
+    "ON": {
+      "searchBoundsXZ": [
+        3100,
+        -2670,
+        3800,
+        -1900
+      ],
+      "reviewedSidewalkWays": 118,
+      "rejections": {
+        "multi-cell-candidate-held": 3,
+        "not-waterfront": 47,
+        "vertical-indoor-conditional": 22,
+        "existing-held-or-experimental-way": 1
+      },
+      "offlinePassingSegments": 23,
+      "records": [
+        {
+          "id": "ON-w414284618-2",
+          "slotProposal": "ON",
+          "areaProposal": "Northern bay edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander4",
+          "osmWayId": "w414284618",
+          "tags": {
+            "bicycle": "yes",
+            "foot": "yes",
+            "footway": "sidewalk",
+            "highway": "footway",
+            "smoothness": "good",
+            "surface": "concrete:plates",
+            "tracktype": "grade1",
+            "wheelchair": "yes"
+          },
+          "access": {
+            "category": "public-explicit",
+            "sourceKey": "foot",
+            "sourceValue": "yes",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 2,
+            "nodeIds": [
+              "4154572185",
+              "3717119300"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7861304,
+                "lon": -80.1854744
+              },
+              {
+                "lat": 25.7867591,
+                "lon": -80.1855316
+              }
+            ],
+            "worldXZ": [
+              [
+                3415.2175079581802,
+                -2261.9312086203427
+              ],
+              [
+                3409.462468016644,
+                -2331.5800944149037
+              ]
+            ],
+            "clipFractions": [
+              0.3569103340678235,
+              0.6430896659321765
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3413.1634747300727,
+              -2286.789615716731
+            ],
+            [
+              3411.5165012447515,
+              -2306.7216873185153
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3412.3399879874123,
+            -2296.755651517623
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000057,
+          "cellKeys": [
+            "13_-10.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 4.21578908989774,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 45.029608916043664,
+            "buildingCentrelineClearance": 27.63335677738858
+          },
+          "distanceToExistingSpawn": 103.52811829442041,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "ON-w367833251-16",
+          "slotProposal": "ON",
+          "areaProposal": "Northern bay edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander4",
+          "osmWayId": "w367833251",
+          "tags": {
+            "bicycle": "yes",
+            "foot": "yes",
+            "footway": "sidewalk",
+            "highway": "footway",
+            "smoothness": "good",
+            "surface": "concrete:plates",
+            "tracktype": "grade1",
+            "wheelchair": "yes"
+          },
+          "access": {
+            "category": "public-explicit",
+            "sourceKey": "foot",
+            "sourceValue": "yes",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 16,
+            "nodeIds": [
+              "4154572184",
+              "4773378002"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7860803,
+                "lon": -80.1855816
+              },
+              {
+                "lat": 25.786266,
+                "lon": -80.1856874
+              }
+            ],
+            "worldXZ": [
+              [
+                3404.466959119242,
+                -2256.3781179789726
+              ],
+              [
+                3393.85010775756,
+                -2276.9481134439807
+              ]
+            ],
+            "clipFractions": [
+              0.06800221045626986,
+              0.93199778954373
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3403.744989758562,
+              -2257.7769231396687
+            ],
+            [
+              3394.57207711824,
+              -2275.5493082832845
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3399.158533438401,
+            -2266.6631157114766
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.99999999999987,
+          "cellKeys": [
+            "13_-10.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 15.9918742430066,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 73.1973454149113,
+            "buildingCentrelineClearance": 6.032437159695949
+          },
+          "distanceToExistingSpawn": 134.9558870157554,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "ON-w414284616-3",
+          "slotProposal": "ON",
+          "areaProposal": "Northern bay edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander4",
+          "osmWayId": "w414284616",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "paved"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 3,
+            "nodeIds": [
+              "4154572193",
+              "4154572194"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7857066,
+                "lon": -80.1856795
+              },
+              {
+                "lat": 25.7857602,
+                "lon": -80.1854407
+              }
+            ],
+            "worldXZ": [
+              [
+                3394.658388586403,
+                -2214.9753359367505
+              ],
+              [
+                3418.6081743604473,
+                -2220.9195739327542
+              ]
+            ],
+            "clipFractions": [
+              0.09475499708851136,
+              0.9052450029114887
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3396.927750467693,
+              -2215.5385821907553
+            ],
+            [
+              3416.3388124791572,
+              -2220.3563276787495
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3406.633281473425,
+            -2217.9474549347524
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.000000000000036,
+          "cellKeys": [
+            "13_-9.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 6.522706272881469,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 117.36863772061636,
+            "buildingCentrelineClearance": 20.451911859712723
+          },
+          "distanceToExistingSpawn": 182.54259319102133,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "ON-w367833251-5",
+          "slotProposal": "ON",
+          "areaProposal": "Northern bay edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander4",
+          "osmWayId": "w367833251",
+          "tags": {
+            "bicycle": "yes",
+            "foot": "yes",
+            "footway": "sidewalk",
+            "highway": "footway",
+            "smoothness": "good",
+            "surface": "concrete:plates",
+            "tracktype": "grade1",
+            "wheelchair": "yes"
+          },
+          "access": {
+            "category": "public-explicit",
+            "sourceKey": "foot",
+            "sourceValue": "yes",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 5,
+            "nodeIds": [
+              "3717119278",
+              "4154572195"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7854604,
+                "lon": -80.1857046
+              },
+              {
+                "lat": 25.7856841,
+                "lon": -80.1857505
+              }
+            ],
+            "worldXZ": [
+              [
+                3392.1478955146945,
+                -2187.69948887705
+              ],
+              [
+                3387.5378221990873,
+                -2212.4808515040277
+              ]
+            ],
+            "clipFractions": [
+              0.10327726577089894,
+              0.8967227342291011
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3391.6717797476554,
+              -2190.2588402512415
+            ],
+            [
+              3388.0139379661264,
+              -2209.921500129836
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3389.842858856891,
+            -2200.0901701905386
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.99999999999992,
+          "cellKeys": [
+            "13_-9.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 10.34256444965854,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 114.16072558020836,
+            "buildingCentrelineClearance": 21.814836784186472
+          },
+          "distanceToExistingSpawn": 202.1716924210044,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "ON-w414284616-0",
+          "slotProposal": "ON",
+          "areaProposal": "Northern bay edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander4",
+          "osmWayId": "w414284616",
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "surface": "paved"
+          },
+          "access": {
+            "category": "public-assumption-only",
+            "sourceKey": null,
+            "sourceValue": "implicit-default",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 0,
+            "nodeIds": [
+              "3717119289",
+              "4154572192"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7855563,
+                "lon": -80.1861094
+              },
+              {
+                "lat": 25.7856714,
+                "lon": -80.1857908
+              }
+            ],
+            "worldXZ": [
+              [
+                3351.544214760751,
+                -2198.3133814783346
+              ],
+              [
+                3383.496145389403,
+                -2211.07284955809
+              ]
+            ],
+            "clipFractions": [
+              0.20934774830679262,
+              0.7906522516932074
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3358.233279491914,
+              -2200.984547390424
+            ],
+            [
+              3376.80708065824,
+              -2208.401683646001
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3367.520180075077,
+            -2204.6931155182124
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 20.00000000000036,
+          "cellKeys": [
+            "13_-9.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 33.770001542451915,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 100.87551338442749,
+            "buildingCentrelineClearance": 17.44423765950574
+          },
+          "distanceToExistingSpawn": 202.23479083811145,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        },
+        {
+          "id": "ON-w414284617-0",
+          "slotProposal": "ON",
+          "areaProposal": "Northern bay edge",
+          "areaMeaning": "search-area label, not a new neighborhood polygon or ownership grant",
+          "castProposal": "outlander4",
+          "osmWayId": "w414284617",
+          "tags": {
+            "bicycle": "yes",
+            "foot": "yes",
+            "footway": "sidewalk",
+            "highway": "footway",
+            "smoothness": "good",
+            "surface": "concrete:plates",
+            "tracktype": "grade1",
+            "wheelchair": "yes"
+          },
+          "access": {
+            "category": "public-explicit",
+            "sourceKey": "foot",
+            "sourceValue": "yes",
+            "conditional": {},
+            "policeExplicitSourceTag": false,
+            "authorization": "not-granted",
+            "currentPreparationEligible": true,
+            "runtimeEligible": false
+          },
+          "sourceDirectionChecks": {
+            "True": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            },
+            "False": {
+              "eligible": true,
+              "reason": "source-topology-only"
+            }
+          },
+          "sourceSegment": {
+            "index": 0,
+            "nodeIds": [
+              "3717119278",
+              "3717119291"
+            ],
+            "GPS": [
+              {
+                "lat": 25.7854604,
+                "lon": -80.1857046
+              },
+              {
+                "lat": 25.7855863,
+                "lon": -80.1854249
+              }
+            ],
+            "worldXZ": [
+              [
+                3392.1478955146945,
+                -2187.69948887705
+              ],
+              [
+                3420.1978804227097,
+                -2201.6545193943602
+              ]
+            ],
+            "clipFractions": [
+              0.18081314586947472,
+              0.8191868541305253
+            ]
+          },
+          "routeWorldXZ": [
+            [
+              3397.219701527504,
+              -2190.2227418455896
+            ],
+            [
+              3415.1260744099,
+              -2199.1312664258207
+            ]
+          ],
+          "proposedSpawnXZ": [
+            3406.172887968702,
+            -2194.677004135705
+          ],
+          "supportYObserved": null,
+          "oneWayLengthMetres": 19.99999999999955,
+          "cellKeys": [
+            "13_-9.json"
+          ],
+          "mapEnvelope": {
+            "waterDistanceMetres": 7.439028996055182,
+            "bufferRadius": 0.955,
+            "landContains": true,
+            "roadOverlapM2": 0.0,
+            "waterOverlapM2": 0.0,
+            "buildingOverlapM2": 0.0,
+            "nearCrossingWays": [],
+            "roadCentrelineClearance": 134.5199278450603,
+            "buildingCentrelineClearance": 42.97686169874371
+          },
+          "distanceToExistingSpawn": 205.78805032803874,
+          "policyTemplate": "PUBLIC_SIDEWALK_LOCAL_V1",
+          "ownerDecision": null,
+          "ownerAccessApproved": false,
+          "runtimeEligible": false,
+          "maxNPCsProposed": 1,
+          "connectorApproved": false
+        }
+      ]
+    }
+  }
+}
