@@ -1,6 +1,6 @@
 # Four uploaded Ocho Kings characters
 
-Pre-change checkpoint: `d1ed83b`. Owner requested the same treatment as the OT Boys: full-resolution uploaded characters, humanoid skeletons, editable names, Play As support and a validated local home in their territory.
+Implementation commit: `64aecf6`. Pre-change checkpoint: `d1ed83b`. Owner requested the same treatment as the OT Boys: full-resolution uploaded characters, humanoid skeletons, editable names, Play As support and a validated local home in their territory.
 
 ## Assets and integration
 
@@ -53,7 +53,7 @@ Preservation tooling removes only exact reviewed Ocho Kings patches before evalu
 
 All 14 character/protected-pedestrian checks pass, including original imported characters, Play As, editor, lighting, memberships, deletion, placement, both gang asset/registration tests and the existing movement/scheduler regressions. See `validation/ocho-kings/character-regressions.log`.
 
-The 23 geographic checks must run after committing the approved model/creator additions, with that asset checkpoint passed explicitly to the water preservation validator. That validator intentionally rejects new model files against an older asset baseline. No geographic validator is weakened. Final output is recorded in `validation/ocho-kings/geographic-checks.log`.
+The 23 geographic checks must run after committing the approved model/creator additions, with that asset checkpoint passed explicitly to the water preservation validator. That validator intentionally rejects new model files against an older asset baseline. No geographic validator is weakened. Final result: **23/23 geographic checks passed**, using the approved asset checkpoint `64aecf6`. Full output is recorded in `validation/ocho-kings/geographic-checks.log`. A separate Git comparison confirms that all geographic data, water rendering, original models, OT Boys resident code and existing pedestrian admissions remain unchanged.
 
 ## Reproduction and rollback
 
