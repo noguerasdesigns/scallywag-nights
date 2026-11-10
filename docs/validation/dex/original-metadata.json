@@ -1,0 +1,30 @@
+[
+  {
+    "file": "dex.glb",
+    "vertices": 378825,
+    "triangles": 732502,
+    "images": [
+      [
+        "dex_basecolor.jpg",
+        [
+          4096,
+          4096
+        ]
+      ],
+      [
+        "dex_normal.png",
+        [
+          4096,
+          4096
+        ]
+      ],
+      [
+        "dex_rm.jpg",
+        [
+          4096,
+          4096
+        ]
+      ]
+    ]
+  }
+]

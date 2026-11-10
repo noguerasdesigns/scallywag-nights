@@ -1,0 +1,98 @@
+tools/test-imported-characters.cjs
+models/the-artist.glb: 65000 triangles, 25 joints, one arm chain per side.
+models/chars/scallywag.glb: 65000 triangles, 25 joints, one arm chain per side.
+models/chars/ofmodel.glb: 62649 triangles, 25 joints, one arm chain per side.
+models/chars/bigbro.glb: 64998 triangles, 25 joints, one arm chain per side.
+models/chars/spy.glb: 64998 triangles, 25 joints, one arm chain per side.
+models/chars/fi.glb: 64999 triangles, 25 joints, one arm chain per side.
+models/chars/proph.glb: 65000 triangles, 25 joints, one arm chain per side.
+models/chars/finley.glb: 65000 triangles, 25 joints, one arm chain per side.
+
+tools/test-imported-play-as.cjs
+Imported Play As checks passed: stale generic overrides rejected, uploaded identity retained, custom aliases and renamed imported copies preserved.
+
+tools/test-character-editor.cjs
+Character editor checks passed: roster, NPC/interior updates, restored models/names, invalid IDs, opaque hair.
+
+tools/test-character-lighting.cjs
+Lighting checks passed: 84 character assets, 535 materials; environment fill applied, gold preserved.
+
+tools/test-cast-membership.cjs
+Cast membership checks passed: preset reset, explicit gang/organization assignment, live actors, indoor leader reuse, persistence, group removal, and police job preservation.
+
+tools/test-character-deletion.cjs
+Character deletion checks passed: live removal, persistent tombstones, respawn suppression, reference cleanup, and restoration.
+
+tools/test-character-placement.cjs
+PASS: precise camera glass collision, bar shelving, roof clearance, all 16 guest activity cycles and placement persistence hooks.
+
+tools/navigation/test-single-npc.cjs
+PASS: exact runtime preservation outside pilot; one approved segment; default/legacy inert; bounded out/back/idle/turn motion; collision denial; no grid/save calls.
+PASS: r128-compatible cleanup; exclusive geometry/material/texture/skeleton disposal once; shared assets and actor registries preserved.
+PASS: player and actor occupancy deny spawning without creating an actor or substituting another location.
+
+tools/navigation/test-population-scheduler.cjs
+PASS: hard global cap three / Brickell two / Downtown one / one per route, one driver, serialized token, bounded reservations, cancellation/timeout settlement, no stale actors, idempotent cleanup and bounded separate CPU accounting.
+PASS: accepted B1 motor, awareness, stride and exact admission record preserved; existing D2 preserved; separately approved B3 is tested independently.
+PASS: independent D2 source denial leaves B1 untouched; rapid leave/return invalidates registry generation before worker launch.
+
+tools/navigation/test-two-pedestrians.cjs
+PASS: self-only body exclusion, visible peer collision, hidden peer exclusion, full buffered admission, missing support/stream/headroom denial; synthetic conservative yielding, stable waits and clear latch; no player/save writes.
+
+tools/navigation/test-pedestrian-refinement.cjs
+PASS: front/side/rear awareness; braking and stable waits; 0.8s clear latch; jitter hysteresis; smooth bounded out/back; unchanged admission; no player writes or proximity despawn.
+PASS: existing player collision blocks penetration from 16 directions; stationary boundary player is not displaced.
+PASS: cleanup removes only the owned NPC collision body; unrelated world collision stays intact.
+PASS: per-rig stride ratio measured from existing bones; unverifiable proportions held rather than guessed.
+
+tools/population-stage4a/test.cjs
+PASS: byte-exact B1/D2 leaves and original runtime restoration; B3-only spec/circular profile; D3 decision-only; no experimental transplant; full body/support/headroom/static/dynamic peer gates.
+PASS: B3 independent proof denial leaves B1 identity untouched and creates no B3 rig/body.
+
+tools/characters/ot-boys/test.cjs
+otboy1 378677 weighted vertices, full resolution
+otboy4 374414 weighted vertices, full resolution
+otgirl2 393572 weighted vertices, full resolution
+otgirl3 378887 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded Overtown home
+PASS: additive roster registration, repeat-load assignment edits preserved, independent bounded residents
+
+tools/characters/ocho-kings/test.cjs
+ochoking1 374761 weighted vertices, full resolution
+ochoking2 393257 weighted vertices, full resolution
+ochoking3 392438 weighted vertices, full resolution
+ochoking4 383646 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded Little Havana home
+PASS: reuse existing Ocho Kings, additive assignments, subsequent edits preserved, four-resident geographic-only scope
+
+tools/characters/the-dogs/test.cjs
+dog1 379589 weighted vertices, full resolution
+dog2 379961 weighted vertices, full resolution
+dog3 385589 weighted vertices, full resolution
+dog4 379568 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded Downtown home
+PASS: additive/reused gang registration, stable edited assignments, ID collision safety and bounded geographic residents
+
+tools/characters/the-dragons/test.cjs
+dragon1 388204 weighted vertices, full resolution
+dragon2 379828 weighted vertices, full resolution
+dragon3 379839 weighted vertices, full resolution
+dragon4 394064 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded northern map edge home
+PASS: additive/reused gang registration, stable edited assignments, ID collision safety and bounded geographic residents
+
+tools/characters/the-outlanders/test.cjs
+outlander1 402105 weighted vertices, full resolution
+outlander2 401551 weighted vertices, full resolution
+outlander3 399197 weighted vertices, full resolution
+outlander4 396680 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded waterfront home
+PASS: additive/reused gang registration, stable edited assignments, ID collision safety and bounded geographic residents
+PASS: independent per-location streaming proof, range gate, replaced-surface hold and bounded reference cleanup
+
+tools/characters/dex/test.cjs
+dex 378834 weighted vertices, full resolution
+PASS: explicit source/node/hash/fraction identity, night scheduling, player-control exclusion, full support/headroom/peer/self collision gates.
+PASS: Rogue role is independent of combat class, forced crewless, saved/applied/spawned solo, and excluded from crew deployment.
+
+PASS 18/18

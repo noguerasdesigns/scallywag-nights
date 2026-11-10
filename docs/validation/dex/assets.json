@@ -1,0 +1,18 @@
+[
+  {
+    "id": "dex",
+    "sourceName": "dex.glb",
+    "original": "models/source-upload/dex.glb",
+    "runtime": "models/chars/dex.glb",
+    "sha256": "36d7213d0b99c600dbf2f5f43b692cd11ae689702eeda94ec5a208dedf86a7c0",
+    "name": "Dex",
+    "sex": "m",
+    "heightCm": 178,
+    "facingCorrectionDegrees": 0,
+    "runtimeSHA256": "211841151f1ad42795cabc7b4feecb72340621696e4f3e305c78a4d0256f9f9b",
+    "triangles": 732502,
+    "weightedVertices": 378834,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  }
+]

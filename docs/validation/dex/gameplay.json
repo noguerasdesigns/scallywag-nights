@@ -1,0 +1,3075 @@
+{
+  "pass": true,
+  "sourceSHA256": "d0d5bcedc464ac2a65a5c1f4596720ff45e49072b0a919cdedfebb54252c7314",
+  "model": {
+    "id": "dex",
+    "report": {
+      "ok": true,
+      "file": "dex",
+      "triangles": 732502,
+      "meshes": 1,
+      "skinned": 1,
+      "bones": 25,
+      "materials": [
+        {
+          "name": "tripo_material_2d8b9b36-3aa0-4d33-a2b9-476e760369ac",
+          "type": "MeshStandardMaterial",
+          "maps": [
+            "map",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ]
+        }
+      ],
+      "textures": 3,
+      "convention": "Mixamo",
+      "mapped": [
+        "hips \u2192 mixamorigHips",
+        "spine0 \u2192 mixamorigSpine",
+        "spine1 \u2192 mixamorigSpine1",
+        "spine2 \u2192 mixamorigSpine2",
+        "neck \u2192 mixamorigNeck",
+        "head \u2192 mixamorigHead",
+        "shoulderL \u2192 mixamorigLeftShoulder",
+        "upperArmL \u2192 mixamorigLeftArm",
+        "foreArmL \u2192 mixamorigLeftForeArm",
+        "handL \u2192 mixamorigLeftHand",
+        "shoulderR \u2192 mixamorigRightShoulder",
+        "upperArmR \u2192 mixamorigRightArm",
+        "foreArmR \u2192 mixamorigRightForeArm",
+        "handR \u2192 mixamorigRightHand",
+        "upLegL \u2192 mixamorigLeftUpLeg",
+        "legL \u2192 mixamorigLeftLeg",
+        "footL \u2192 mixamorigLeftFoot",
+        "toeL \u2192 mixamorigLeftToeBase",
+        "upLegR \u2192 mixamorigRightUpLeg",
+        "legR \u2192 mixamorigRightLeg",
+        "footR \u2192 mixamorigRightFoot",
+        "toeR \u2192 mixamorigRightToeBase"
+      ],
+      "missing": [],
+      "warnings": [],
+      "height": 1.78,
+      "facing": "+Z",
+      "fingers": 0
+    },
+    "rows": [
+      {
+        "requested": "idle",
+        "clip": "idle",
+        "min": [
+          3291.6975832770095,
+          0.061729637358653125,
+          -1302.492950738999
+        ],
+        "max": [
+          3292.184143395455,
+          1.8254756247621708,
+          -1301.915848091381
+        ],
+        "signature": -1017796920.0021794,
+        "animationCpuP50": 0,
+        "animationCpuP95": 0.10000002384185791
+      },
+      {
+        "requested": "walk",
+        "clip": "walk",
+        "min": [
+          3291.6975832770095,
+          0.061729637358653125,
+          -1302.492950738999
+        ],
+        "max": [
+          3292.184143395455,
+          1.8254756247621708,
+          -1301.915848091381
+        ],
+        "signature": -1017796920.0021794,
+        "animationCpuP50": 0,
+        "animationCpuP95": 0.09999999403953552
+      },
+      {
+        "requested": "run",
+        "clip": "run",
+        "min": [
+          3291.6975832770095,
+          0.061729637358653125,
+          -1302.492950738999
+        ],
+        "max": [
+          3292.184143395455,
+          1.8254756247621708,
+          -1301.915848091381
+        ],
+        "signature": -1017796920.0021794,
+        "animationCpuP50": 0,
+        "animationCpuP95": 0.09999999403953552
+      },
+      {
+        "requested": "jump",
+        "clip": "jump",
+        "min": [
+          3291.6975832770095,
+          0.061729637358653125,
+          -1302.492950738999
+        ],
+        "max": [
+          3292.184143395455,
+          1.8254756247621708,
+          -1301.915848091381
+        ],
+        "signature": -1017796920.0021794,
+        "animationCpuP50": 0,
+        "animationCpuP95": 0.09999999403953552
+      },
+      {
+        "requested": "idle",
+        "clip": "idle",
+        "min": [
+          3291.6975832770095,
+          0.061729637358653125,
+          -1302.492950738999
+        ],
+        "max": [
+          3292.184143395455,
+          1.8254756247621708,
+          -1301.915848091381
+        ],
+        "signature": -1017796920.0021794,
+        "animationCpuP50": 0,
+        "animationCpuP95": 0.10000002384185791
+      }
+    ],
+    "elapsedMs": 693.3000000119209,
+    "highResolution": true
+  },
+  "actual": {
+    "id": "dex",
+    "start": [
+      3298.862496593825,
+      -1309.4725976419736
+    ],
+    "end": [
+      3297.1190782789977,
+      -1307.6605682656564
+    ],
+    "distance": 2.5145492401447798,
+    "clip": "run",
+    "model": "dex"
+  },
+  "rename": {
+    "id": "dex",
+    "name": "Dex QA",
+    "source": "dex"
+  },
+  "rows": [
+    {
+      "label": "day-inert",
+      "night": false,
+      "active": 0,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "ready",
+      "reason": null,
+      "sourceVerified": false,
+      "validation": null,
+      "position": null,
+      "walker": null,
+      "admissions": 0,
+      "cleanups": 0,
+      "visited": [],
+      "steps": 0,
+      "updateCPUtotalMs": 0.29999998211860657,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 0,
+      "bodies": 0,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 5.938799573797595,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3184,
+        "textures": 275,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1294759230,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11317,
+        "uniqueGeometryBufferBytes": 303818788,
+        "visibleGeometryBufferBytes": 62323652,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "player-controls-Dex-no-NPC",
+      "night": true,
+      "active": 0,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "player-control",
+      "reason": null,
+      "sourceVerified": false,
+      "validation": null,
+      "position": null,
+      "walker": null,
+      "admissions": 0,
+      "cleanups": 0,
+      "visited": [],
+      "steps": 0,
+      "updateCPUtotalMs": 0.9000000655651093,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 0,
+      "bodies": 0,
+      "player": {
+        "x": 3296.7465361700324,
+        "y": 0.06,
+        "z": -1307.2733650112102
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3211,
+        "textures": 283,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1596013624,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 359404824,
+        "visibleGeometryBufferBytes": 120588360,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "first-live",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3291.929173169513,
+        0.06,
+        -1302.2664179124718
+      ],
+      "walker": {
+        "distance": 10.00000000000008,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -0.766103111796029,
+        "yawVelocity": 0,
+        "phase": "idle",
+        "wait": 0.95,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1,
+      "updateCPUtotalMs": 4.100000083446503,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 5.816453656440318,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3212,
+        "textures": 284,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1177740957,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 90813044,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "downtown-B-A-B",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3284.9958497452008,
+        0.06,
+        -1295.0602381829697
+      ],
+      "walker": {
+        "distance": 20.00000000000016,
+        "speed": 0,
+        "direction": -1,
+        "yaw": -0.766103111796029,
+        "yawVelocity": 0,
+        "phase": "idle",
+        "wait": 1.9,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1077,
+      "updateCPUtotalMs": 2787.1000006198883,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 5.720445291659636,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3212,
+        "textures": 284,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1204116370,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 90813044,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "blocked-front",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3285.4992090258056,
+        0.06,
+        -1295.5834068313316
+      ],
+      "walker": {
+        "distance": 19.274000000000157,
+        "speed": 0,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "waiting",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1225,
+      "updateCPUtotalMs": 3076.7000001370907,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3286.906827600721,
+        "y": 0.06,
+        "z": -1297.0464212936106
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1209678210,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 93550412,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "resumed-front",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3285.641857995267,
+        0.06,
+        -1295.731669655558
+      ],
+      "walker": {
+        "distance": 19.049000000000156,
+        "speed": 0.6000000000000003,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "walk",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1256,
+      "updateCPUtotalMs": 3139.600000321865,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 6.38142165626088,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1197775030,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 90813044,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "blocked-side",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3285.804968588818,
+        0.06,
+        -1295.9011993574024
+      ],
+      "walker": {
+        "distance": 18.833000000000155,
+        "speed": 0,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "waiting",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1286,
+      "updateCPUtotalMs": 3201.700000435114,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3287.0201835302237,
+        "y": 0.02,
+        "z": -1294.712311688705
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1197845562,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 93550412,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "resumed-side",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3285.9540114691413,
+        0.06,
+        -1296.0561077205757
+      ],
+      "walker": {
+        "distance": 18.608000000000153,
+        "speed": 0.6000000000000003,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "walk",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1317,
+      "updateCPUtotalMs": 3264.100000590086,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 6.393814158173416,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1221088534,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 90813044,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "blocked-behind",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3286.1107281518302,
+        0.06,
+        -1296.2189918834736
+      ],
+      "walker": {
+        "distance": 18.392000000000152,
+        "speed": 0,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "waiting",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1347,
+      "updateCPUtotalMs": 3323.4000006616116,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3284.923080355869,
+        "y": 0.06,
+        "z": -1294.9846050030008
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1219616506,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 93550412,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "resumed-behind",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3286.2469429971534,
+        0.06,
+        -1296.3605673729112
+      ],
+      "walker": {
+        "distance": 18.16700000000015,
+        "speed": 0.6000000000000003,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "walk",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1378,
+      "updateCPUtotalMs": 3383.100000679493,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 5.995599589001106,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1195084262,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 90813044,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "stream-hold",
+      "night": true,
+      "active": 1,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "streaming-hold",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3286.2469429971534,
+        0.06,
+        -1296.3605673729112
+      ],
+      "walker": {
+        "distance": 18.16700000000015,
+        "speed": 0,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "held",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "walk",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1378,
+      "updateCPUtotalMs": 3383.300000667572,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 6.043433546424276,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1211120334,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 62323652,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "stream-overlap-held",
+      "night": true,
+      "active": 1,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "clearance-hold",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3286.2469429971534,
+        0.06,
+        -1296.3605673729112
+      ],
+      "walker": {
+        "distance": 18.16700000000015,
+        "speed": 0,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "held",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "walk",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1378,
+      "updateCPUtotalMs": 3408.1000006496906,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3286.2469429971534,
+        "y": 0.06,
+        "z": -1296.3605673729112
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1210699786,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 65061020,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "stream-resume",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "OD-w96325601-1",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3286.280179962985,
+        0.06,
+        -1296.3951123572986
+      ],
+      "walker": {
+        "distance": 18.14200000000015,
+        "speed": 0.20000000000000004,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1384,
+      "updateCPUtotalMs": 3420.500000536442,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 6.061132745847482,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1211397542,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 90813044,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "visible-transfer-held",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "waiting-offscreen",
+      "reason": null,
+      "route": "OD-w96325601-1",
+      "desired": "ON-w367833251-5",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3286.5269716102734,
+        0.06,
+        -1296.6516163247702
+      ],
+      "walker": {
+        "distance": 17.76700000000015,
+        "speed": 0.8000000000000005,
+        "direction": -1,
+        "yaw": 2.3754895417937645,
+        "yawVelocity": 0,
+        "phase": "walking",
+        "wait": -1.2073675392798577e-15,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "braking",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "braking",
+          "held",
+          "waiting",
+          "turning",
+          "walking",
+          "held",
+          "turning",
+          "walking"
+        ]
+      },
+      "clip": "walk",
+      "admissions": 1,
+      "cleanups": 0,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1399,
+      "updateCPUtotalMs": 3456.700000435114,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 5.928686527107032,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3213,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1208741654,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11349,
+        "uniqueGeometryBufferBytes": 332362732,
+        "visibleGeometryBufferBytes": 90813044,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "offscreen-transfer-clean",
+      "night": true,
+      "active": 0,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "offscreen-transfer",
+      "reason": null,
+      "desired": "ON-w367833251-5",
+      "sourceVerified": false,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328476
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.302388064874253,
+        "min": [
+          -0.30025828902284957,
+          9.592119360607443e-08,
+          -0.1533816392538938
+        ],
+        "max": [
+          0.3003797092719651,
+          1.7800003363038224,
+          0.1533772541279177
+        ],
+        "vertices": 378834
+      },
+      "position": null,
+      "walker": null,
+      "admissions": 1,
+      "cleanups": 1,
+      "visited": [
+        "OD-w96325601-1"
+      ],
+      "steps": 1399,
+      "updateCPUtotalMs": 3457.100000411272,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 0,
+      "bodies": 0,
+      "player": {
+        "x": 3291.929173169513,
+        "y": 5.873220774235262,
+        "z": -1302.2664179124718
+      },
+      "world": {
+        "chunks": 60,
+        "floorTiles": 60,
+        "mappedChunks": 50,
+        "geometries": 3254,
+        "textures": 288,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1193650178,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11317,
+        "uniqueGeometryBufferBytes": 303818788,
+        "visibleGeometryBufferBytes": 62323652,
+        "floorGridCells": 6489,
+        "floorTriangleReferences": 177013,
+        "uniqueFloorTriangles": 70042,
+        "mappedColliderCells": 50,
+        "mappedColliderRecords": 67289,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "northern-live",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "ON-w367833251-5",
+      "desired": "ON-w367833251-5",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3389.842858856891,
+        0.06,
+        -2200.0901701905386
+      ],
+      "walker": {
+        "distance": 9.99999999999996,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -2.9576652957191674,
+        "yawVelocity": 0,
+        "phase": "idle",
+        "wait": 0.95,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 2,
+      "cleanups": 1,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5"
+      ],
+      "steps": 1400,
+      "updateCPUtotalMs": 3458.3000004589558,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.112979374623286,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3401,
+        "textures": 289,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1364794918,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12456,
+        "uniqueGeometryBufferBytes": 366636888,
+        "visibleGeometryBufferBytes": 83149622,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "northern-B-A-B",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "ON-w367833251-5",
+      "desired": "ON-w367833251-5",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3388.014626768733,
+        0.06,
+        -2209.917797484347
+      ],
+      "walker": {
+        "distance": 19.99999999999992,
+        "speed": 0,
+        "direction": -1,
+        "yaw": -2.9576652957191674,
+        "yawVelocity": 0,
+        "phase": "idle",
+        "wait": 2,
+        "endpoints": [
+          "B",
+          "A",
+          "B"
+        ],
+        "transitions": [
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning",
+          "walking",
+          "idle",
+          "turning"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 2,
+      "cleanups": 1,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5"
+      ],
+      "steps": 2474,
+      "updateCPUtotalMs": 6694.700000166893,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.370179421321837,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3402,
+        "textures": 293,
+        "programs": 57,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1268119692,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12456,
+        "uniqueGeometryBufferBytes": 366636888,
+        "visibleGeometryBufferBytes": 112428130,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "cycle-0-clean",
+      "night": false,
+      "active": 0,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "day/offscreen",
+      "reason": null,
+      "sourceVerified": false,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": null,
+      "walker": null,
+      "admissions": 2,
+      "cleanups": 2,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5"
+      ],
+      "steps": 2554,
+      "updateCPUtotalMs": 6871.600000292063,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 0,
+      "bodies": 0,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.375002270921489,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3890,
+        "textures": 292,
+        "programs": 57,
+        "fullFrameDrawCalls": 7321,
+        "fullFrameTriangles": 8173052,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1263732164,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12424,
+        "uniqueGeometryBufferBytes": 338092944,
+        "visibleGeometryBufferBytes": 83938738,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "cycle-0-live",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "ON-w367833251-5",
+      "desired": "ON-w367833251-5",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3389.842858856891,
+        0.06,
+        -2200.0901701905386
+      ],
+      "walker": {
+        "distance": 9.99999999999996,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -2.9576652957191674,
+        "yawVelocity": 0,
+        "phase": "idle",
+        "wait": 0.95,
+        "endpoints": [],
+        "transitions": [
+          "idle",
+          "waiting"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 3,
+      "cleanups": 2,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5",
+        "ON-w367833251-5"
+      ],
+      "steps": 2555,
+      "updateCPUtotalMs": 6872.700000286102,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.107531322615751,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3890,
+        "textures": 293,
+        "programs": 57,
+        "fullFrameDrawCalls": 21623,
+        "fullFrameTriangles": 44002256,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1266178512,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12456,
+        "uniqueGeometryBufferBytes": 366636888,
+        "visibleGeometryBufferBytes": 112428130,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "cycle-1-clean",
+      "night": false,
+      "active": 0,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "day/offscreen",
+      "reason": null,
+      "sourceVerified": false,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": null,
+      "walker": null,
+      "admissions": 3,
+      "cleanups": 3,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5",
+        "ON-w367833251-5"
+      ],
+      "steps": 2558,
+      "updateCPUtotalMs": 6878.60000026226,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 0,
+      "bodies": 0,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.032504826808649,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3890,
+        "textures": 292,
+        "programs": 57,
+        "fullFrameDrawCalls": 34770,
+        "fullFrameTriangles": 61650225,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1281703232,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12424,
+        "uniqueGeometryBufferBytes": 338092944,
+        "visibleGeometryBufferBytes": 83938738,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "cycle-1-live",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "ON-w367833251-5",
+      "desired": "ON-w367833251-5",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3389.842858856891,
+        0.06,
+        -2200.0901701905386
+      ],
+      "walker": {
+        "distance": 9.99999999999996,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -2.9576652957191674,
+        "yawVelocity": 0,
+        "phase": "idle",
+        "wait": 0.95,
+        "endpoints": [],
+        "transitions": [
+          "idle"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 4,
+      "cleanups": 3,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5"
+      ],
+      "steps": 2559,
+      "updateCPUtotalMs": 6879.700000286102,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.136006642657939,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3890,
+        "textures": 293,
+        "programs": 57,
+        "fullFrameDrawCalls": 48189,
+        "fullFrameTriangles": 95190613,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1276459248,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12456,
+        "uniqueGeometryBufferBytes": 366636888,
+        "visibleGeometryBufferBytes": 112428130,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "cycle-2-clean",
+      "night": false,
+      "active": 0,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "day/offscreen",
+      "reason": null,
+      "sourceVerified": false,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": null,
+      "walker": null,
+      "admissions": 4,
+      "cleanups": 4,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5"
+      ],
+      "steps": 2559,
+      "updateCPUtotalMs": 6879.800000280142,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 0,
+      "bodies": 0,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.200786966543539,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3890,
+        "textures": 292,
+        "programs": 57,
+        "fullFrameDrawCalls": 55197,
+        "fullFrameTriangles": 101868189,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1289268300,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12424,
+        "uniqueGeometryBufferBytes": 338092944,
+        "visibleGeometryBufferBytes": 83938738,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "cycle-2-live",
+      "night": true,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "ON-w367833251-5",
+      "desired": "ON-w367833251-5",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3389.842858856891,
+        0.06,
+        -2200.0901701905386
+      ],
+      "walker": {
+        "distance": 9.99999999999996,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -2.9576652957191674,
+        "yawVelocity": 0,
+        "phase": "idle",
+        "wait": 0.95,
+        "endpoints": [],
+        "transitions": [
+          "idle"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 5,
+      "cleanups": 4,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5"
+      ],
+      "steps": 2560,
+      "updateCPUtotalMs": 6881.300000309944,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.354186990506669,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3890,
+        "textures": 293,
+        "programs": 57,
+        "fullFrameDrawCalls": 68464,
+        "fullFrameTriangles": 135408273,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1280250760,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12456,
+        "uniqueGeometryBufferBytes": 366636888,
+        "visibleGeometryBufferBytes": 112428130,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "dawn-visible-idle",
+      "night": false,
+      "active": 1,
+      "visible": true,
+      "pending": false,
+      "cap": 1,
+      "status": "walking",
+      "reason": null,
+      "route": "ON-w367833251-5",
+      "sourceVerified": true,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": [
+        3389.842858856891,
+        0.06,
+        -2200.0901701905386
+      ],
+      "walker": {
+        "distance": 9.99999999999996,
+        "speed": 0,
+        "direction": 1,
+        "yaw": -2.9576652957191674,
+        "yawVelocity": 0,
+        "phase": "idle",
+        "wait": 0.95,
+        "endpoints": [],
+        "transitions": [
+          "idle"
+        ]
+      },
+      "clip": "idle",
+      "admissions": 5,
+      "cleanups": 4,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5"
+      ],
+      "steps": 2560,
+      "updateCPUtotalMs": 6881.300000309944,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 1,
+      "bodies": 1,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.354186990506669,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3890,
+        "textures": 293,
+        "programs": 57,
+        "fullFrameDrawCalls": 68464,
+        "fullFrameTriangles": 135408273,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1296899136,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12456,
+        "uniqueGeometryBufferBytes": 366636888,
+        "visibleGeometryBufferBytes": 112428130,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "day-offscreen-clean",
+      "night": false,
+      "active": 0,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "day/offscreen",
+      "reason": null,
+      "sourceVerified": false,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": null,
+      "walker": null,
+      "admissions": 5,
+      "cleanups": 5,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5"
+      ],
+      "steps": 2560,
+      "updateCPUtotalMs": 6881.400000303984,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 0,
+      "bodies": 0,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.327100172668471,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3890,
+        "textures": 292,
+        "programs": 57,
+        "fullFrameDrawCalls": 75472,
+        "fullFrameTriangles": 142085849,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1276763996,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12424,
+        "uniqueGeometryBufferBytes": 338092944,
+        "visibleGeometryBufferBytes": 83938738,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    },
+    {
+      "label": "source-denied",
+      "night": true,
+      "active": 0,
+      "visible": false,
+      "pending": false,
+      "cap": 1,
+      "status": "held",
+      "reason": "source-hash-mismatch:models/chars/dex.glb",
+      "route": "ON-w367833251-5",
+      "desired": "ON-w367833251-5",
+      "sourceVerified": false,
+      "validation": {
+        "samples": 135,
+        "spacing": 0.14925373134328299
+      },
+      "bounds": {
+        "ok": true,
+        "radius": 0.3024985294362606,
+        "min": [
+          -0.3002393700726316,
+          9.592119360607443e-08,
+          -0.15341333831042903
+        ],
+        "max": [
+          0.30049314983443765,
+          1.7800003363038224,
+          0.15324831235489
+        ],
+        "vertices": 378834
+      },
+      "position": null,
+      "walker": null,
+      "admissions": 5,
+      "cleanups": 5,
+      "visited": [
+        "OD-w96325601-1",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5",
+        "ON-w367833251-5"
+      ],
+      "steps": 2560,
+      "updateCPUtotalMs": 6881.700000345707,
+      "role": "solo",
+      "crew": null,
+      "missionMode": "solo",
+      "roots": 0,
+      "bodies": 0,
+      "player": {
+        "x": 3389.842858856891,
+        "y": 6.164814027351349,
+        "z": -2200.0901701905386
+      },
+      "world": {
+        "chunks": 75,
+        "floorTiles": 75,
+        "mappedChunks": 58,
+        "geometries": 3890,
+        "textures": 292,
+        "programs": 57,
+        "fullFrameDrawCalls": 84812,
+        "fullFrameTriangles": 164975029,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1293873468,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12424,
+        "uniqueGeometryBufferBytes": 338092944,
+        "visibleGeometryBufferBytes": 83938738,
+        "floorGridCells": 7073,
+        "floorTriangleReferences": 183645,
+        "uniqueFloorTriangles": 70872,
+        "mappedColliderCells": 58,
+        "mappedColliderRecords": 70368,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1048,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      }
+    }
+  ],
+  "performance": {
+    "active": 1,
+    "frame": {
+      "p50": 16.30000001192093,
+      "p95": 18.400000005960464,
+      "p99": 22
+    },
+    "renderCPU": {
+      "p50": 5.299999982118607,
+      "p95": 5.5999999940395355,
+      "p99": 7.5
+    },
+    "rogueCPU": {
+      "p50": 0.7000000178813934,
+      "p95": 0.9000000059604645,
+      "p99": 1.199999988079071
+    },
+    "draw": {
+      "frame": 114451,
+      "calls": 313,
+      "triangles": 1495476,
+      "points": 240,
+      "lines": 4400
+    },
+    "world": {
+      "chunks": 75,
+      "floorTiles": 75,
+      "mappedChunks": 58,
+      "geometries": 3402,
+      "textures": 293,
+      "programs": 57,
+      "fullFrameDrawCalls": 313,
+      "fullFrameTriangles": 1495476,
+      "lastRenderCpuMs": 0,
+      "heapUsedBytes": 1263677328,
+      "heapLimitBytes": 4395630592,
+      "uniqueGeometryObjects": 12456,
+      "uniqueGeometryBufferBytes": 366636888,
+      "visibleGeometryBufferBytes": 112428130,
+      "floorGridCells": 7073,
+      "floorTriangleReferences": 183645,
+      "uniqueFloorTriangles": 70872,
+      "mappedColliderCells": 58,
+      "mappedColliderRecords": 70368,
+      "pixelRatio": 1,
+      "canvasPixels": [
+        1048,
+        720
+      ],
+      "effectScale": 1,
+      "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+    }
+  },
+  "storageIsolated": true,
+  "outerStorageUnchanged": true
+}

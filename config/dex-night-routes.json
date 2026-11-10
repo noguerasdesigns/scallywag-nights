@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "castId": "dex",
+  "maxNPCs": 1,
+  "role": "rogue",
+  "missionMode": "solo",
+  "nightHours": {
+    "starts": 21,
+    "ends": 5
+  },
+  "transfer": "Offscreen only between independently admitted pockets; no claim of a continuous inter-neighborhood route.",
+  "routes": [
+    {
+      "id": "OD-w96325601-1",
+      "area": "Downtown waterfront",
+      "castId": "dex",
+      "cell": "13_-6.json",
+      "wayId": "w96325601",
+      "nodeIds": [
+        "1116411063",
+        "1116411064"
+      ],
+      "sourceTags": {
+        "foot": "yes",
+        "highway": "footway"
+      },
+      "sourceGPS": [
+        {
+          "lat": 25.777583,
+          "lon": -80.186584
+        },
+        {
+          "lat": 25.7773535,
+          "lon": -80.186828
+        }
+      ],
+      "segmentIndex": 1,
+      "sourceWorldXZ": [
+        [
+          3304.1632894276827,
+          -1314.981999631745
+        ],
+        [
+          3279.6950569113433,
+          -1289.5508361931982
+        ]
+      ],
+      "clipFractions": [
+        0.21663979326327953,
+        0.7833602067367205
+      ],
+      "routeWorldXZ": [
+        [
+          3298.862496593825,
+          -1309.4725976419736
+        ],
+        [
+          3284.9958497452008,
+          -1295.0602381829697
+        ]
+      ],
+      "spawnXZ": [
+        3291.929173169513,
+        -1302.2664179124718
+      ],
+      "sourceHashes": {
+        "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+        "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+        "models/chars/dex.glb": "211841151f1ad42795cabc7b4feecb72340621696e4f3e305c78a4d0256f9f9b"
+      },
+      "accessBasis": "Explicit OSM foot=yes/designated; no absent-tag inference. No crossings, bridges, tunnels or private access.",
+      "physicalEvidence": "docs/validation/dex/physical.json"
+    },
+    {
+      "id": "ON-w367833251-5",
+      "area": "Northern bay edge",
+      "castId": "dex",
+      "cell": "13_-9.json",
+      "wayId": "w367833251",
+      "nodeIds": [
+        "3717119278",
+        "4154572195"
+      ],
+      "sourceTags": {
+        "bicycle": "yes",
+        "foot": "yes",
+        "footway": "sidewalk",
+        "highway": "footway",
+        "smoothness": "good",
+        "surface": "concrete:plates",
+        "tracktype": "grade1",
+        "wheelchair": "yes"
+      },
+      "sourceGPS": [
+        {
+          "lat": 25.7854604,
+          "lon": -80.1857046
+        },
+        {
+          "lat": 25.7856841,
+          "lon": -80.1857505
+        }
+      ],
+      "segmentIndex": 5,
+      "sourceWorldXZ": [
+        [
+          3392.1478955146945,
+          -2187.69948887705
+        ],
+        [
+          3387.5378221990873,
+          -2212.4808515040277
+        ]
+      ],
+      "clipFractions": [
+        0.10327726577089894,
+        0.8967227342291011
+      ],
+      "routeWorldXZ": [
+        [
+          3391.6717797476554,
+          -2190.2588402512415
+        ],
+        [
+          3388.0139379661264,
+          -2209.921500129836
+        ]
+      ],
+      "spawnXZ": [
+        3389.842858856891,
+        -2200.0901701905386
+      ],
+      "sourceHashes": {
+        "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+        "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+        "models/chars/dex.glb": "211841151f1ad42795cabc7b4feecb72340621696e4f3e305c78a4d0256f9f9b"
+      },
+      "accessBasis": "Explicit OSM foot=yes/designated; no absent-tag inference. No crossings, bridges, tunnels or private access.",
+      "physicalEvidence": "docs/validation/dex/physical.json"
+    }
+  ]
+}
