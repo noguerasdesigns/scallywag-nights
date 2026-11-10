@@ -1,0 +1,78 @@
+{
+  "neighborhood": "Northern map edge \u2014 Dragons staging",
+  "neighborhoodStatus": "Supported northern edge of current coverage near NE 15th Street; not a new administrative/ownership boundary or full Edgewater expansion.",
+  "landmark": "Ember Vista Tattoo Parlor 239",
+  "buildingId": "w468023501:0",
+  "cell": "12_-11.json",
+  "yaw": 0.029238264027822165,
+  "standingOnly": true,
+  "navigationGrant": false,
+  "ownerDecision": "Apply the same uploaded-cast treatment to these four Dragons. Standing placement at the existing northern world edge only; no new navigation or territory grant.",
+  "sourceWay": "w927824471",
+  "sourceSegment": {
+    "index": 2,
+    "nodeIds": [
+      "8607624480",
+      "8607624481"
+    ],
+    "GPS": [
+      {
+        "lat": 25.7896439,
+        "lon": -80.1881198
+      },
+      {
+        "lat": 25.7896313,
+        "lon": -80.1888392
+      }
+    ],
+    "worldXZ": [
+      [
+        3149.795533886352,
+        -2651.107542989409
+      ],
+      [
+        3077.6433797966424,
+        -2649.6946454100876
+      ]
+    ],
+    "clipFractions": [
+      0.3614305648182901,
+      0.6385694351817099
+    ]
+  },
+  "sourceSHA256": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+  },
+  "physicalEvidence": "docs/validation/the-dragons/physical.json",
+  "members": [
+    {
+      "id": "dragon1",
+      "xz": [
+        3121.717923432981,
+        -2650.557721735377
+      ]
+    },
+    {
+      "id": "dragon2",
+      "xz": [
+        3116.7188818133036,
+        -2650.459829525609
+      ]
+    },
+    {
+      "id": "dragon3",
+      "xz": [
+        3110.720031869691,
+        -2650.3423588738874
+      ]
+    },
+    {
+      "id": "dragon4",
+      "xz": [
+        3105.7209902500135,
+        -2650.2444666641195
+      ]
+    }
+  ]
+}

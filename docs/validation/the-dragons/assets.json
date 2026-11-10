@@ -1,0 +1,62 @@
+[
+  {
+    "id": "dragon1",
+    "sourceName": "dragon 1.glb",
+    "original": "models/source-upload/dragon1.glb",
+    "runtime": "models/chars/dragon1.glb",
+    "sha256": "05cb7169fc532fc72ab1bf0eb3e75bac0a8902c1f553cc9ca6d14e8c85184f09",
+    "name": "Dragon 1",
+    "sex": "m",
+    "heightCm": 178,
+    "runtimeSHA256": "9a6e8140a394c5324c1a223b94c9e3f7b00971ee3600eccb9eaad2af7f5d5f3e",
+    "triangles": 741974,
+    "weightedVertices": 388204,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "dragon2",
+    "sourceName": "dragon 2.glb",
+    "original": "models/source-upload/dragon2.glb",
+    "runtime": "models/chars/dragon2.glb",
+    "sha256": "6267cfe307c3cf7d640e3c83bda7dcbfed8dbe7d27524246189af7323375788f",
+    "name": "Dragon 2",
+    "sex": "f",
+    "heightCm": 172,
+    "runtimeSHA256": "358a5b3c57cb6e8a9af12ab95f05b067df8372f59f461b7e6d822b18c11340bf",
+    "triangles": 717450,
+    "weightedVertices": 379828,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "dragon3",
+    "sourceName": "dragon 3.glb",
+    "original": "models/source-upload/dragon3.glb",
+    "runtime": "models/chars/dragon3.glb",
+    "sha256": "706713abf78569550b5204900c1171b196941ba647a63b70e09923eec7409194",
+    "name": "Dragon 3",
+    "sex": "m",
+    "heightCm": 178,
+    "runtimeSHA256": "f62b378ffb715f73acdd27ea8201b420df4b495940596067df59539011080c9a",
+    "triangles": 725710,
+    "weightedVertices": 379839,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  },
+  {
+    "id": "dragon4",
+    "sourceName": "dragon 4.glb",
+    "original": "models/source-upload/dragon4.glb",
+    "runtime": "models/chars/dragon4.glb",
+    "sha256": "7209a144e86d54c09b85b23d10965d674816c949bb44d4c30b64fce32ff69983",
+    "name": "Dragon 4",
+    "sex": "m",
+    "heightCm": 178,
+    "runtimeSHA256": "0c9ccf3e918055df959fba05b543c6f9a1ac5723969799640db92a38a21db907",
+    "triangles": 751414,
+    "weightedVertices": 394064,
+    "bones": 25,
+    "textureSizes": "3 × 4096 × 4096"
+  }
+]

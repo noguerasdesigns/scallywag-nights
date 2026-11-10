@@ -1,0 +1,2336 @@
+{
+  "pass": true,
+  "rows": [
+    {
+      "id": "dragon1",
+      "report": {
+        "ok": true,
+        "file": "dragon1",
+        "triangles": 741974,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_766f271f-72ca-41b2-baa2-a594d3563ab7",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            3113.3779766592793,
+            0.04570879430372912,
+            -2650.6212810311736
+          ],
+          "max": [
+            3114.1407142008975,
+            1.828913383026449,
+            -2650.125953762251
+          ],
+          "signature": -2765671604.0224166,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            3113.370805479134,
+            0.04263879631135124,
+            -2650.8134266426578
+          ],
+          "max": [
+            3114.120699726595,
+            1.8570504899166145,
+            -2649.870872956456
+          ],
+          "signature": -2765667523.6623387,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            3113.3350727963207,
+            0.04039603047544021,
+            -2650.747823096642
+          ],
+          "max": [
+            3114.09706762733,
+            1.9263173053751226,
+            -2649.8450588385786
+          ],
+          "signature": -2765642221.1315947,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            3113.3139183887038,
+            0.037319920725785896,
+            -2650.754025838173
+          ],
+          "max": [
+            3114.16521549556,
+            1.8361613519719229,
+            -2650.0026460181825
+          ],
+          "signature": -2765716970.9103575,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            3113.2234710081852,
+            0.019247724257720984,
+            -2650.6738105769127
+          ],
+          "max": [
+            3114.060230747528,
+            1.8289012238046607,
+            -2650.154790091141
+          ],
+          "signature": -2765704561.057538,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 999.2000000178814,
+      "highResolution": true
+    },
+    {
+      "id": "dragon2",
+      "report": {
+        "ok": true,
+        "file": "dragon2",
+        "triangles": 717450,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_45faa913-0766-4791-8baf-8917fca22cd2",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.722,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            3113.228302882195,
+            0.02100196255597339,
+            -2650.6181569939
+          ],
+          "max": [
+            3114.030633008031,
+            1.7643734761371297,
+            -2650.13827576517
+          ],
+          "signature": -2706087651.4047017,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            3113.2447838214543,
+            0.0234105782353424,
+            -2650.7965588964753
+          ],
+          "max": [
+            3114.019277640711,
+            1.8013061890213402,
+            -2649.868445581649
+          ],
+          "signature": -2706068090.8582993,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            3113.411924960447,
+            0.040385186659928254,
+            -2650.7738874172596
+          ],
+          "max": [
+            3114.022423544428,
+            1.8664020620868376,
+            -2649.85097181024
+          ],
+          "signature": -2706039434.503824,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            3113.356145964612,
+            0.03901677173444282,
+            -2650.7614792031895
+          ],
+          "max": [
+            3114.0987206946766,
+            1.780051204345709,
+            -2649.9953037493306
+          ],
+          "signature": -2706108751.252223,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            3113.2239835999367,
+            0.02099454337051509,
+            -2650.6731593888812
+          ],
+          "max": [
+            3114.040003071431,
+            1.7695648292749602,
+            -2650.138680172274
+          ],
+          "signature": -2706095964.3534236,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 925.5999999940395,
+      "highResolution": true
+    },
+    {
+      "id": "dragon3",
+      "report": {
+        "ok": true,
+        "file": "dragon3",
+        "triangles": 725710,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_d154eb70-0722-4d96-9a39-56b5fbb0fb02",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            3113.2044391288946,
+            0.015160449533847077,
+            -2650.6387849497073
+          ],
+          "max": [
+            3114.068769179983,
+            1.8246920869873724,
+            -2650.1550906563098
+          ],
+          "signature": -2706190333.756386,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            3113.2211548244527,
+            0.017689543791102658,
+            -2650.8232253943997
+          ],
+          "max": [
+            3114.0617215201733,
+            1.861065002636392,
+            -2649.8676995847577
+          ],
+          "signature": -2706171329.393758,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            3113.3661147656753,
+            0.03311510921560431,
+            -2650.7548054653594
+          ],
+          "max": [
+            3114.070174697404,
+            1.9279040913991992,
+            -2649.8405814106454
+          ],
+          "signature": -2706140621.8416076,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            3113.333081332781,
+            0.032337521580078986,
+            -2650.760335963265
+          ],
+          "max": [
+            3114.13421601987,
+            1.8388090628659035,
+            -2650.0001780205994
+          ],
+          "signature": -2706212026.172344,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            3113.343981611693,
+            0.04707524863261053,
+            -2650.6921621178944
+          ],
+          "max": [
+            3114.1465102898896,
+            1.8374507396410227,
+            -2650.134457030578
+          ],
+          "signature": -2706187338.7518473,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 962.7000000178814,
+      "highResolution": true
+    },
+    {
+      "id": "dragon4",
+      "report": {
+        "ok": true,
+        "file": "dragon4",
+        "triangles": 751414,
+        "meshes": 1,
+        "skinned": 1,
+        "bones": 25,
+        "materials": [
+          {
+            "name": "tripo_material_f9049685-945b-4dcf-a67b-685114cdd6bb",
+            "type": "MeshStandardMaterial",
+            "maps": [
+              "map",
+              "normalMap",
+              "roughnessMap",
+              "metalnessMap"
+            ]
+          }
+        ],
+        "textures": 3,
+        "convention": "Mixamo",
+        "mapped": [
+          "hips \u2192 mixamorigHips",
+          "spine0 \u2192 mixamorigSpine",
+          "spine1 \u2192 mixamorigSpine1",
+          "spine2 \u2192 mixamorigSpine2",
+          "neck \u2192 mixamorigNeck",
+          "head \u2192 mixamorigHead",
+          "shoulderL \u2192 mixamorigLeftShoulder",
+          "upperArmL \u2192 mixamorigLeftArm",
+          "foreArmL \u2192 mixamorigLeftForeArm",
+          "handL \u2192 mixamorigLeftHand",
+          "shoulderR \u2192 mixamorigRightShoulder",
+          "upperArmR \u2192 mixamorigRightArm",
+          "foreArmR \u2192 mixamorigRightForeArm",
+          "handR \u2192 mixamorigRightHand",
+          "upLegL \u2192 mixamorigLeftUpLeg",
+          "legL \u2192 mixamorigLeftLeg",
+          "footL \u2192 mixamorigLeftFoot",
+          "toeL \u2192 mixamorigLeftToeBase",
+          "upLegR \u2192 mixamorigRightUpLeg",
+          "legR \u2192 mixamorigRightLeg",
+          "footR \u2192 mixamorigRightFoot",
+          "toeR \u2192 mixamorigRightToeBase"
+        ],
+        "missing": [],
+        "warnings": [],
+        "height": 1.78,
+        "facing": "+Z",
+        "fingers": 0
+      },
+      "rows": [
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            3113.36234249842,
+            0.049136030811998146,
+            -2650.62848340667
+          ],
+          "max": [
+            3114.1210389923167,
+            1.8349547638157042,
+            -2650.122364300162
+          ],
+          "signature": -2807492291.2929597,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "walk",
+          "clip": "walk",
+          "min": [
+            3113.352246657589,
+            0.046159048746210254,
+            -2650.8023514179267
+          ],
+          "max": [
+            3114.10201741646,
+            1.8614568622094696,
+            -2649.863521370703
+          ],
+          "signature": -2807486852.4657354,
+          "animationCpuP50": 0.09999999403953552,
+          "animationCpuP95": 0.19999998807907104
+        },
+        {
+          "requested": "run",
+          "clip": "run",
+          "min": [
+            3113.336411024715,
+            0.0462932494146132,
+            -2650.728542232926
+          ],
+          "max": [
+            3114.094574998021,
+            1.9282056798479057,
+            -2649.8482351993043
+          ],
+          "signature": -2807461356.109468,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "jump",
+          "clip": "jump",
+          "min": [
+            3113.3036903321254,
+            0.03835080347719654,
+            -2650.71071008104
+          ],
+          "max": [
+            3114.161290550428,
+            1.8391551414192975,
+            -2649.9960725091923
+          ],
+          "signature": -2807527708.0683208,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        },
+        {
+          "requested": "idle",
+          "clip": "idle",
+          "min": [
+            3113.3388835791566,
+            0.04925065336625218,
+            -2650.634304087638
+          ],
+          "max": [
+            3114.122778160525,
+            1.8381633843705751,
+            -2650.1209976864916
+          ],
+          "signature": -2807504973.330052,
+          "animationCpuP50": 0,
+          "animationCpuP95": 0.10000002384185791
+        }
+      ],
+      "elapsedMs": 1043.5,
+      "highResolution": true
+    }
+  ],
+  "actual": [
+    {
+      "id": "dragon1",
+      "start": [
+        3113.8656274917857,
+        -2645.40323103796
+      ],
+      "end": [
+        3111.5993103884302,
+        -2645.40323103796
+      ],
+      "distance": 2.2663171033555045,
+      "clip": "run",
+      "model": "dragon1"
+    },
+    {
+      "id": "dragon2",
+      "start": [
+        3113.8656274917857,
+        -2645.40323103796
+      ],
+      "end": [
+        3110.908411688392,
+        -2645.40323103796
+      ],
+      "distance": 2.957215803393865,
+      "clip": "run",
+      "model": "dragon2"
+    },
+    {
+      "id": "dragon3",
+      "start": [
+        3113.8656274917857,
+        -2645.40323103796
+      ],
+      "end": [
+        3110.4286514309156,
+        -2645.40323103796
+      ],
+      "distance": 3.4369760608701654,
+      "clip": "run",
+      "model": "dragon3"
+    },
+    {
+      "id": "dragon4",
+      "start": [
+        3113.8656274917857,
+        -2645.40323103796
+      ],
+      "end": [
+        3110.4299900318956,
+        -2645.40323103796
+      ],
+      "distance": 3.435637459890131,
+      "clip": "run",
+      "model": "dragon4"
+    }
+  ],
+  "rename": {
+    "id": "dragon1",
+    "name": "Dragons Rename QA",
+    "source": "dragon1"
+  },
+  "live": {
+    "eligible": true,
+    "active": 4,
+    "pending": false,
+    "cap": 4,
+    "site": {
+      "neighborhood": "Northern map edge \u2014 Dragons staging",
+      "neighborhoodStatus": "Supported northern edge of current coverage near NE 15th Street; not a new administrative/ownership boundary or full Edgewater expansion.",
+      "landmark": "Ember Vista Tattoo Parlor 239",
+      "buildingId": "w468023501:0",
+      "cell": "12_-11.json",
+      "yaw": 0.029238264027822165,
+      "standingOnly": true,
+      "navigationGrant": false,
+      "ownerDecision": "Apply the same uploaded-cast treatment to these four Dragons. Standing placement at the existing northern world edge only; no new navigation or territory grant.",
+      "sourceWay": "w927824471",
+      "sourceSegment": {
+        "index": 2,
+        "nodeIds": [
+          "8607624480",
+          "8607624481"
+        ],
+        "GPS": [
+          {
+            "lat": 25.7896439,
+            "lon": -80.1881198
+          },
+          {
+            "lat": 25.7896313,
+            "lon": -80.1888392
+          }
+        ],
+        "worldXZ": [
+          [
+            3149.795533886352,
+            -2651.107542989409
+          ],
+          [
+            3077.6433797966424,
+            -2649.6946454100876
+          ]
+        ],
+        "clipFractions": [
+          0.3614305648182901,
+          0.6385694351817099
+        ]
+      },
+      "sourceSHA256": {
+        "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+        "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+      },
+      "physicalEvidence": "docs/validation/the-dragons/physical.json",
+      "members": [
+        {
+          "id": "dragon1",
+          "xz": [
+            3121.717923432981,
+            -2650.557721735377
+          ]
+        },
+        {
+          "id": "dragon2",
+          "xz": [
+            3116.7188818133036,
+            -2650.459829525609
+          ]
+        },
+        {
+          "id": "dragon3",
+          "xz": [
+            3110.720031869691,
+            -2650.3423588738874
+          ]
+        },
+        {
+          "id": "dragon4",
+          "xz": [
+            3105.7209902500135,
+            -2650.2444666641195
+          ]
+        }
+      ]
+    },
+    "errors": {},
+    "actors": [
+      {
+        "id": "dragon2",
+        "name": "Dragon 2",
+        "model": "dragon2",
+        "visible": true,
+        "position": [
+          3116.7188818133036,
+          0.06,
+          -2650.459829525609
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 379828,
+          "min": [
+            3116.3808363562785,
+            0.060674164163884055,
+            -2650.620839693534
+          ],
+          "max": [
+            3117.0599980375346,
+            1.7806743112038164,
+            -2650.295627555289
+          ]
+        }
+      },
+      {
+        "id": "dragon3",
+        "name": "Dragon 3",
+        "model": "dragon3",
+        "visible": true,
+        "position": [
+          3110.720031869691,
+          0.06,
+          -2650.3423588738874
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 379839,
+          "min": [
+            3110.3613410750836,
+            0.06000008493119625,
+            -2650.52604454143
+          ],
+          "max": [
+            3111.081740842699,
+            1.8400003118986543,
+            -2650.1589441480487
+          ]
+        }
+      },
+      {
+        "id": "dragon4",
+        "name": "Dragon 4",
+        "model": "dragon4",
+        "visible": true,
+        "position": [
+          3105.7209902500135,
+          0.06,
+          -2650.2444666641195
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 394064,
+          "min": [
+            3105.337435334961,
+            0.060000068877141814,
+            -2650.4507608582317
+          ],
+          "max": [
+            3106.1066531109714,
+            1.8400002105917834,
+            -2650.0388710812317
+          ]
+        }
+      },
+      {
+        "id": "dragon1",
+        "name": "Dragons Rename QA",
+        "model": "dragon1",
+        "visible": true,
+        "position": [
+          3121.717923432981,
+          0.06,
+          -2650.557721735377
+        ],
+        "body": true,
+        "skinned": 1,
+        "bones": 25,
+        "bounds": {
+          "vertices": 388204,
+          "min": [
+            3121.367463022436,
+            0.060000071275328505,
+            -2650.7377190906163
+          ],
+          "max": [
+            3122.070143271302,
+            1.840000327961211,
+            -2650.3799652894877
+          ]
+        }
+      }
+    ],
+    "world": {
+      "chunks": 58,
+      "floorTiles": 58,
+      "mappedChunks": 51,
+      "geometries": 2894,
+      "textures": 401,
+      "programs": 77,
+      "fullFrameDrawCalls": 1,
+      "fullFrameTriangles": 1,
+      "lastRenderCpuMs": 0,
+      "heapUsedBytes": 1534933299,
+      "heapLimitBytes": 4395630592,
+      "uniqueGeometryObjects": 12046,
+      "uniqueGeometryBufferBytes": 416474900,
+      "visibleGeometryBufferBytes": 164940356,
+      "floorGridCells": 6603,
+      "floorTriangleReferences": 176767,
+      "uniqueFloorTriangles": 69780,
+      "mappedColliderCells": 51,
+      "mappedColliderRecords": 67749,
+      "pixelRatio": 1,
+      "canvasPixels": [
+        1249,
+        720
+      ],
+      "effectScale": 1,
+      "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+    },
+    "flags": {
+      "NPCS_ENABLED": false,
+      "VEHICLES_ENABLED": false
+    },
+    "roots": 4,
+    "bodies": 4,
+    "groups": {
+      "red-notice": {
+        "id": "red-notice",
+        "name": "Red Notice",
+        "type": "gang",
+        "color": "#d83c4b",
+        "style": "stealth",
+        "turf": 5,
+        "deployed": false,
+        "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+        "covert": true
+      },
+      "ot-boys": {
+        "id": "ot-boys",
+        "name": "OT Boys",
+        "type": "gang",
+        "color": "#37a989",
+        "style": "original",
+        "turf": 5,
+        "deployed": true,
+        "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+        "geographicHome": "Overtown"
+      },
+      "the-dogs": {
+        "id": "the-dogs",
+        "name": "The Dogs",
+        "type": "gang",
+        "color": "#b7c9d3",
+        "style": "original",
+        "turf": 5,
+        "deployed": true,
+        "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+        "geographicHome": "Downtown"
+      },
+      "the-dragons": {
+        "id": "the-dragons",
+        "name": "The Dragons",
+        "type": "gang",
+        "color": "#d24735",
+        "style": "original",
+        "turf": 5,
+        "deployed": true,
+        "bio": "Northern map edge \u00b7 Ember Vista Tattoo Parlor. Four uploaded The Dragons characters.",
+        "geographicHome": "Northern map edge"
+      }
+    },
+    "names": {
+      "dragon1": "Dragons Rename QA",
+      "dragon2": "Dragon 2",
+      "dragon3": "Dragon 3",
+      "dragon4": "Dragon 4"
+    }
+  },
+  "cycles": [
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Northern map edge \u2014 Dragons staging",
+        "neighborhoodStatus": "Supported northern edge of current coverage near NE 15th Street; not a new administrative/ownership boundary or full Edgewater expansion.",
+        "landmark": "Ember Vista Tattoo Parlor 239",
+        "buildingId": "w468023501:0",
+        "cell": "12_-11.json",
+        "yaw": 0.029238264027822165,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dragons. Standing placement at the existing northern world edge only; no new navigation or territory grant.",
+        "sourceWay": "w927824471",
+        "sourceSegment": {
+          "index": 2,
+          "nodeIds": [
+            "8607624480",
+            "8607624481"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7896439,
+              "lon": -80.1881198
+            },
+            {
+              "lat": 25.7896313,
+              "lon": -80.1888392
+            }
+          ],
+          "worldXZ": [
+            [
+              3149.795533886352,
+              -2651.107542989409
+            ],
+            [
+              3077.6433797966424,
+              -2649.6946454100876
+            ]
+          ],
+          "clipFractions": [
+            0.3614305648182901,
+            0.6385694351817099
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dragons/physical.json",
+        "members": [
+          {
+            "id": "dragon1",
+            "xz": [
+              3121.717923432981,
+              -2650.557721735377
+            ]
+          },
+          {
+            "id": "dragon2",
+            "xz": [
+              3116.7188818133036,
+              -2650.459829525609
+            ]
+          },
+          {
+            "id": "dragon3",
+            "xz": [
+              3110.720031869691,
+              -2650.3423588738874
+            ]
+          },
+          {
+            "id": "dragon4",
+            "xz": [
+              3105.7209902500135,
+              -2650.2444666641195
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 58,
+        "floorTiles": 58,
+        "mappedChunks": 51,
+        "geometries": 2894,
+        "textures": 397,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1549353807,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11919,
+        "uniqueGeometryBufferBytes": 329930736,
+        "visibleGeometryBufferBytes": 78611188,
+        "floorGridCells": 6603,
+        "floorTriangleReferences": 176767,
+        "uniqueFloorTriangles": 69780,
+        "mappedColliderCells": 51,
+        "mappedColliderRecords": 67749,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        },
+        "the-dragons": {
+          "id": "the-dragons",
+          "name": "The Dragons",
+          "type": "gang",
+          "color": "#d24735",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Northern map edge \u00b7 Ember Vista Tattoo Parlor. Four uploaded The Dragons characters.",
+          "geographicHome": "Northern map edge"
+        }
+      },
+      "names": {
+        "dragon1": "Dragons Rename QA",
+        "dragon2": "Dragon 2",
+        "dragon3": "Dragon 3",
+        "dragon4": "Dragon 4"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Northern map edge \u2014 Dragons staging",
+        "neighborhoodStatus": "Supported northern edge of current coverage near NE 15th Street; not a new administrative/ownership boundary or full Edgewater expansion.",
+        "landmark": "Ember Vista Tattoo Parlor 239",
+        "buildingId": "w468023501:0",
+        "cell": "12_-11.json",
+        "yaw": 0.029238264027822165,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dragons. Standing placement at the existing northern world edge only; no new navigation or territory grant.",
+        "sourceWay": "w927824471",
+        "sourceSegment": {
+          "index": 2,
+          "nodeIds": [
+            "8607624480",
+            "8607624481"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7896439,
+              "lon": -80.1881198
+            },
+            {
+              "lat": 25.7896313,
+              "lon": -80.1888392
+            }
+          ],
+          "worldXZ": [
+            [
+              3149.795533886352,
+              -2651.107542989409
+            ],
+            [
+              3077.6433797966424,
+              -2649.6946454100876
+            ]
+          ],
+          "clipFractions": [
+            0.3614305648182901,
+            0.6385694351817099
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dragons/physical.json",
+        "members": [
+          {
+            "id": "dragon1",
+            "xz": [
+              3121.717923432981,
+              -2650.557721735377
+            ]
+          },
+          {
+            "id": "dragon2",
+            "xz": [
+              3116.7188818133036,
+              -2650.459829525609
+            ]
+          },
+          {
+            "id": "dragon3",
+            "xz": [
+              3110.720031869691,
+              -2650.3423588738874
+            ]
+          },
+          {
+            "id": "dragon4",
+            "xz": [
+              3105.7209902500135,
+              -2650.2444666641195
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "dragon1",
+          "name": "Dragons Rename QA",
+          "model": "dragon1",
+          "visible": true,
+          "position": [
+            3121.717923432981,
+            0.06,
+            -2650.557721735377
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 388204,
+            "min": [
+              3121.367463022436,
+              0.060000071275328505,
+              -2650.7377190906163
+            ],
+            "max": [
+              3122.070143271302,
+              1.840000327961211,
+              -2650.3799652894877
+            ]
+          }
+        },
+        {
+          "id": "dragon2",
+          "name": "Dragon 2",
+          "model": "dragon2",
+          "visible": true,
+          "position": [
+            3116.7188818133036,
+            0.06,
+            -2650.459829525609
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379828,
+            "min": [
+              3116.3808363562785,
+              0.060674164163884055,
+              -2650.620839693534
+            ],
+            "max": [
+              3117.0599980375346,
+              1.7806743112038164,
+              -2650.295627555289
+            ]
+          }
+        },
+        {
+          "id": "dragon3",
+          "name": "Dragon 3",
+          "model": "dragon3",
+          "visible": true,
+          "position": [
+            3110.720031869691,
+            0.06,
+            -2650.3423588738874
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379839,
+            "min": [
+              3110.3613410750836,
+              0.06000008493119625,
+              -2650.52604454143
+            ],
+            "max": [
+              3111.081740842699,
+              1.8400003118986543,
+              -2650.1589441480487
+            ]
+          }
+        },
+        {
+          "id": "dragon4",
+          "name": "Dragon 4",
+          "model": "dragon4",
+          "visible": true,
+          "position": [
+            3105.7209902500135,
+            0.06,
+            -2650.2444666641195
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 394064,
+            "min": [
+              3105.337435334961,
+              0.060000068877141814,
+              -2650.4507608582317
+            ],
+            "max": [
+              3106.1066531109714,
+              1.8400002105917834,
+              -2650.0388710812317
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 58,
+        "floorTiles": 58,
+        "mappedChunks": 51,
+        "geometries": 2894,
+        "textures": 401,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1522579353,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12047,
+        "uniqueGeometryBufferBytes": 416477984,
+        "visibleGeometryBufferBytes": 164940356,
+        "floorGridCells": 6603,
+        "floorTriangleReferences": 176767,
+        "uniqueFloorTriangles": 69780,
+        "mappedColliderCells": 51,
+        "mappedColliderRecords": 67749,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        },
+        "the-dragons": {
+          "id": "the-dragons",
+          "name": "The Dragons",
+          "type": "gang",
+          "color": "#d24735",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Northern map edge \u00b7 Ember Vista Tattoo Parlor. Four uploaded The Dragons characters.",
+          "geographicHome": "Northern map edge"
+        }
+      },
+      "names": {
+        "dragon1": "Dragons Rename QA",
+        "dragon2": "Dragon 2",
+        "dragon3": "Dragon 3",
+        "dragon4": "Dragon 4"
+      }
+    },
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Northern map edge \u2014 Dragons staging",
+        "neighborhoodStatus": "Supported northern edge of current coverage near NE 15th Street; not a new administrative/ownership boundary or full Edgewater expansion.",
+        "landmark": "Ember Vista Tattoo Parlor 239",
+        "buildingId": "w468023501:0",
+        "cell": "12_-11.json",
+        "yaw": 0.029238264027822165,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dragons. Standing placement at the existing northern world edge only; no new navigation or territory grant.",
+        "sourceWay": "w927824471",
+        "sourceSegment": {
+          "index": 2,
+          "nodeIds": [
+            "8607624480",
+            "8607624481"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7896439,
+              "lon": -80.1881198
+            },
+            {
+              "lat": 25.7896313,
+              "lon": -80.1888392
+            }
+          ],
+          "worldXZ": [
+            [
+              3149.795533886352,
+              -2651.107542989409
+            ],
+            [
+              3077.6433797966424,
+              -2649.6946454100876
+            ]
+          ],
+          "clipFractions": [
+            0.3614305648182901,
+            0.6385694351817099
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dragons/physical.json",
+        "members": [
+          {
+            "id": "dragon1",
+            "xz": [
+              3121.717923432981,
+              -2650.557721735377
+            ]
+          },
+          {
+            "id": "dragon2",
+            "xz": [
+              3116.7188818133036,
+              -2650.459829525609
+            ]
+          },
+          {
+            "id": "dragon3",
+            "xz": [
+              3110.720031869691,
+              -2650.3423588738874
+            ]
+          },
+          {
+            "id": "dragon4",
+            "xz": [
+              3105.7209902500135,
+              -2650.2444666641195
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 58,
+        "floorTiles": 58,
+        "mappedChunks": 51,
+        "geometries": 2894,
+        "textures": 397,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1529437885,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11920,
+        "uniqueGeometryBufferBytes": 329930876,
+        "visibleGeometryBufferBytes": 78611188,
+        "floorGridCells": 6603,
+        "floorTriangleReferences": 176767,
+        "uniqueFloorTriangles": 69780,
+        "mappedColliderCells": 51,
+        "mappedColliderRecords": 67749,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 1,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        },
+        "the-dragons": {
+          "id": "the-dragons",
+          "name": "The Dragons",
+          "type": "gang",
+          "color": "#d24735",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Northern map edge \u00b7 Ember Vista Tattoo Parlor. Four uploaded The Dragons characters.",
+          "geographicHome": "Northern map edge"
+        }
+      },
+      "names": {
+        "dragon1": "Dragons Rename QA",
+        "dragon2": "Dragon 2",
+        "dragon3": "Dragon 3",
+        "dragon4": "Dragon 4"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Northern map edge \u2014 Dragons staging",
+        "neighborhoodStatus": "Supported northern edge of current coverage near NE 15th Street; not a new administrative/ownership boundary or full Edgewater expansion.",
+        "landmark": "Ember Vista Tattoo Parlor 239",
+        "buildingId": "w468023501:0",
+        "cell": "12_-11.json",
+        "yaw": 0.029238264027822165,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dragons. Standing placement at the existing northern world edge only; no new navigation or territory grant.",
+        "sourceWay": "w927824471",
+        "sourceSegment": {
+          "index": 2,
+          "nodeIds": [
+            "8607624480",
+            "8607624481"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7896439,
+              "lon": -80.1881198
+            },
+            {
+              "lat": 25.7896313,
+              "lon": -80.1888392
+            }
+          ],
+          "worldXZ": [
+            [
+              3149.795533886352,
+              -2651.107542989409
+            ],
+            [
+              3077.6433797966424,
+              -2649.6946454100876
+            ]
+          ],
+          "clipFractions": [
+            0.3614305648182901,
+            0.6385694351817099
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dragons/physical.json",
+        "members": [
+          {
+            "id": "dragon1",
+            "xz": [
+              3121.717923432981,
+              -2650.557721735377
+            ]
+          },
+          {
+            "id": "dragon2",
+            "xz": [
+              3116.7188818133036,
+              -2650.459829525609
+            ]
+          },
+          {
+            "id": "dragon3",
+            "xz": [
+              3110.720031869691,
+              -2650.3423588738874
+            ]
+          },
+          {
+            "id": "dragon4",
+            "xz": [
+              3105.7209902500135,
+              -2650.2444666641195
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "dragon1",
+          "name": "Dragons Rename QA",
+          "model": "dragon1",
+          "visible": true,
+          "position": [
+            3121.717923432981,
+            0.06,
+            -2650.557721735377
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 388204,
+            "min": [
+              3121.367463022436,
+              0.060000071275328505,
+              -2650.7377190906163
+            ],
+            "max": [
+              3122.070143271302,
+              1.840000327961211,
+              -2650.3799652894877
+            ]
+          }
+        },
+        {
+          "id": "dragon2",
+          "name": "Dragon 2",
+          "model": "dragon2",
+          "visible": true,
+          "position": [
+            3116.7188818133036,
+            0.06,
+            -2650.459829525609
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379828,
+            "min": [
+              3116.3808363562785,
+              0.060674164163884055,
+              -2650.620839693534
+            ],
+            "max": [
+              3117.0599980375346,
+              1.7806743112038164,
+              -2650.295627555289
+            ]
+          }
+        },
+        {
+          "id": "dragon3",
+          "name": "Dragon 3",
+          "model": "dragon3",
+          "visible": true,
+          "position": [
+            3110.720031869691,
+            0.06,
+            -2650.3423588738874
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379839,
+            "min": [
+              3110.3613410750836,
+              0.06000008493119625,
+              -2650.52604454143
+            ],
+            "max": [
+              3111.081740842699,
+              1.8400003118986543,
+              -2650.1589441480487
+            ]
+          }
+        },
+        {
+          "id": "dragon4",
+          "name": "Dragon 4",
+          "model": "dragon4",
+          "visible": true,
+          "position": [
+            3105.7209902500135,
+            0.06,
+            -2650.2444666641195
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 394064,
+            "min": [
+              3105.337435334961,
+              0.060000068877141814,
+              -2650.4507608582317
+            ],
+            "max": [
+              3106.1066531109714,
+              1.8400002105917834,
+              -2650.0388710812317
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 58,
+        "floorTiles": 58,
+        "mappedChunks": 51,
+        "geometries": 2894,
+        "textures": 401,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1531039962,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12047,
+        "uniqueGeometryBufferBytes": 416477984,
+        "visibleGeometryBufferBytes": 164940356,
+        "floorGridCells": 6603,
+        "floorTriangleReferences": 176767,
+        "uniqueFloorTriangles": 69780,
+        "mappedColliderCells": 51,
+        "mappedColliderRecords": 67749,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        },
+        "the-dragons": {
+          "id": "the-dragons",
+          "name": "The Dragons",
+          "type": "gang",
+          "color": "#d24735",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Northern map edge \u00b7 Ember Vista Tattoo Parlor. Four uploaded The Dragons characters.",
+          "geographicHome": "Northern map edge"
+        }
+      },
+      "names": {
+        "dragon1": "Dragons Rename QA",
+        "dragon2": "Dragon 2",
+        "dragon3": "Dragon 3",
+        "dragon4": "Dragon 4"
+      }
+    },
+    {
+      "eligible": false,
+      "active": 0,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Northern map edge \u2014 Dragons staging",
+        "neighborhoodStatus": "Supported northern edge of current coverage near NE 15th Street; not a new administrative/ownership boundary or full Edgewater expansion.",
+        "landmark": "Ember Vista Tattoo Parlor 239",
+        "buildingId": "w468023501:0",
+        "cell": "12_-11.json",
+        "yaw": 0.029238264027822165,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dragons. Standing placement at the existing northern world edge only; no new navigation or territory grant.",
+        "sourceWay": "w927824471",
+        "sourceSegment": {
+          "index": 2,
+          "nodeIds": [
+            "8607624480",
+            "8607624481"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7896439,
+              "lon": -80.1881198
+            },
+            {
+              "lat": 25.7896313,
+              "lon": -80.1888392
+            }
+          ],
+          "worldXZ": [
+            [
+              3149.795533886352,
+              -2651.107542989409
+            ],
+            [
+              3077.6433797966424,
+              -2649.6946454100876
+            ]
+          ],
+          "clipFractions": [
+            0.3614305648182901,
+            0.6385694351817099
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dragons/physical.json",
+        "members": [
+          {
+            "id": "dragon1",
+            "xz": [
+              3121.717923432981,
+              -2650.557721735377
+            ]
+          },
+          {
+            "id": "dragon2",
+            "xz": [
+              3116.7188818133036,
+              -2650.459829525609
+            ]
+          },
+          {
+            "id": "dragon3",
+            "xz": [
+              3110.720031869691,
+              -2650.3423588738874
+            ]
+          },
+          {
+            "id": "dragon4",
+            "xz": [
+              3105.7209902500135,
+              -2650.2444666641195
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [],
+      "world": {
+        "chunks": 58,
+        "floorTiles": 58,
+        "mappedChunks": 51,
+        "geometries": 2894,
+        "textures": 397,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1543146510,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 11920,
+        "uniqueGeometryBufferBytes": 329930876,
+        "visibleGeometryBufferBytes": 78608308,
+        "floorGridCells": 6603,
+        "floorTriangleReferences": 176767,
+        "uniqueFloorTriangles": 69780,
+        "mappedColliderCells": 51,
+        "mappedColliderRecords": 67749,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 0,
+      "bodies": 0,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        },
+        "the-dragons": {
+          "id": "the-dragons",
+          "name": "The Dragons",
+          "type": "gang",
+          "color": "#d24735",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Northern map edge \u00b7 Ember Vista Tattoo Parlor. Four uploaded The Dragons characters.",
+          "geographicHome": "Northern map edge"
+        }
+      },
+      "names": {
+        "dragon1": "Dragons Rename QA",
+        "dragon2": "Dragon 2",
+        "dragon3": "Dragon 3",
+        "dragon4": "Dragon 4"
+      }
+    },
+    {
+      "eligible": true,
+      "active": 4,
+      "pending": false,
+      "cap": 4,
+      "site": {
+        "neighborhood": "Northern map edge \u2014 Dragons staging",
+        "neighborhoodStatus": "Supported northern edge of current coverage near NE 15th Street; not a new administrative/ownership boundary or full Edgewater expansion.",
+        "landmark": "Ember Vista Tattoo Parlor 239",
+        "buildingId": "w468023501:0",
+        "cell": "12_-11.json",
+        "yaw": 0.029238264027822165,
+        "standingOnly": true,
+        "navigationGrant": false,
+        "ownerDecision": "Apply the same uploaded-cast treatment to these four Dragons. Standing placement at the existing northern world edge only; no new navigation or territory grant.",
+        "sourceWay": "w927824471",
+        "sourceSegment": {
+          "index": 2,
+          "nodeIds": [
+            "8607624480",
+            "8607624481"
+          ],
+          "GPS": [
+            {
+              "lat": 25.7896439,
+              "lon": -80.1881198
+            },
+            {
+              "lat": 25.7896313,
+              "lon": -80.1888392
+            }
+          ],
+          "worldXZ": [
+            [
+              3149.795533886352,
+              -2651.107542989409
+            ],
+            [
+              3077.6433797966424,
+              -2649.6946454100876
+            ]
+          ],
+          "clipFractions": [
+            0.3614305648182901,
+            0.6385694351817099
+          ]
+        },
+        "sourceSHA256": {
+          "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+          "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c"
+        },
+        "physicalEvidence": "docs/validation/the-dragons/physical.json",
+        "members": [
+          {
+            "id": "dragon1",
+            "xz": [
+              3121.717923432981,
+              -2650.557721735377
+            ]
+          },
+          {
+            "id": "dragon2",
+            "xz": [
+              3116.7188818133036,
+              -2650.459829525609
+            ]
+          },
+          {
+            "id": "dragon3",
+            "xz": [
+              3110.720031869691,
+              -2650.3423588738874
+            ]
+          },
+          {
+            "id": "dragon4",
+            "xz": [
+              3105.7209902500135,
+              -2650.2444666641195
+            ]
+          }
+        ]
+      },
+      "errors": {},
+      "actors": [
+        {
+          "id": "dragon1",
+          "name": "Dragons Rename QA",
+          "model": "dragon1",
+          "visible": true,
+          "position": [
+            3121.717923432981,
+            0.06,
+            -2650.557721735377
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 388204,
+            "min": [
+              3121.367463022436,
+              0.060000071275328505,
+              -2650.7377190906163
+            ],
+            "max": [
+              3122.070143271302,
+              1.840000327961211,
+              -2650.3799652894877
+            ]
+          }
+        },
+        {
+          "id": "dragon2",
+          "name": "Dragon 2",
+          "model": "dragon2",
+          "visible": true,
+          "position": [
+            3116.7188818133036,
+            0.06,
+            -2650.459829525609
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379828,
+            "min": [
+              3116.3808363562785,
+              0.060674164163884055,
+              -2650.620839693534
+            ],
+            "max": [
+              3117.0599980375346,
+              1.7806743112038164,
+              -2650.295627555289
+            ]
+          }
+        },
+        {
+          "id": "dragon3",
+          "name": "Dragon 3",
+          "model": "dragon3",
+          "visible": true,
+          "position": [
+            3110.720031869691,
+            0.06,
+            -2650.3423588738874
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 379839,
+            "min": [
+              3110.3613410750836,
+              0.06000008493119625,
+              -2650.52604454143
+            ],
+            "max": [
+              3111.081740842699,
+              1.8400003118986543,
+              -2650.1589441480487
+            ]
+          }
+        },
+        {
+          "id": "dragon4",
+          "name": "Dragon 4",
+          "model": "dragon4",
+          "visible": true,
+          "position": [
+            3105.7209902500135,
+            0.06,
+            -2650.2444666641195
+          ],
+          "body": true,
+          "skinned": 1,
+          "bones": 25,
+          "bounds": {
+            "vertices": 394064,
+            "min": [
+              3105.337435334961,
+              0.060000068877141814,
+              -2650.4507608582317
+            ],
+            "max": [
+              3106.1066531109714,
+              1.8400002105917834,
+              -2650.0388710812317
+            ]
+          }
+        }
+      ],
+      "world": {
+        "chunks": 58,
+        "floorTiles": 58,
+        "mappedChunks": 51,
+        "geometries": 2894,
+        "textures": 401,
+        "programs": 77,
+        "fullFrameDrawCalls": 1,
+        "fullFrameTriangles": 1,
+        "lastRenderCpuMs": 0,
+        "heapUsedBytes": 1558215612,
+        "heapLimitBytes": 4395630592,
+        "uniqueGeometryObjects": 12047,
+        "uniqueGeometryBufferBytes": 416477984,
+        "visibleGeometryBufferBytes": 164940356,
+        "floorGridCells": 6603,
+        "floorTriangleReferences": 176767,
+        "uniqueFloorTriangles": 69780,
+        "mappedColliderCells": 51,
+        "mappedColliderRecords": 67749,
+        "pixelRatio": 1,
+        "canvasPixels": [
+          1249,
+          720
+        ],
+        "effectScale": 0.95,
+        "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+      },
+      "flags": {
+        "NPCS_ENABLED": false,
+        "VEHICLES_ENABLED": false
+      },
+      "roots": 4,
+      "bodies": 4,
+      "groups": {
+        "red-notice": {
+          "id": "red-notice",
+          "name": "Red Notice",
+          "type": "gang",
+          "color": "#d83c4b",
+          "style": "stealth",
+          "turf": 5,
+          "deployed": false,
+          "bio": "Ex-spies and special forces. Freelance contractors for hire.",
+          "covert": true
+        },
+        "ot-boys": {
+          "id": "ot-boys",
+          "name": "OT Boys",
+          "type": "gang",
+          "color": "#37a989",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Overtown \u00b7 Jackson Soul Food. Four uploaded OT Boys characters.",
+          "geographicHome": "Overtown"
+        },
+        "the-dogs": {
+          "id": "the-dogs",
+          "name": "The Dogs",
+          "type": "gang",
+          "color": "#b7c9d3",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Downtown \u00b7 Cobalt Signal Electronics. Four uploaded The Dogs characters.",
+          "geographicHome": "Downtown"
+        },
+        "the-dragons": {
+          "id": "the-dragons",
+          "name": "The Dragons",
+          "type": "gang",
+          "color": "#d24735",
+          "style": "original",
+          "turf": 5,
+          "deployed": true,
+          "bio": "Northern map edge \u00b7 Ember Vista Tattoo Parlor. Four uploaded The Dragons characters.",
+          "geographicHome": "Northern map edge"
+        }
+      },
+      "names": {
+        "dragon1": "Dragons Rename QA",
+        "dragon2": "Dragon 2",
+        "dragon3": "Dragon 3",
+        "dragon4": "Dragon 4"
+      }
+    }
+  ],
+  "performance": {
+    "frame": {
+      "p50": 16.69999998807907,
+      "p95": 17.69999998807907,
+      "p99": 19
+    },
+    "renderCPU": {
+      "p50": 5.5999999940395355,
+      "p95": 5.800000011920929,
+      "p99": 7.5
+    },
+    "populationCPU": {
+      "p50": 0.29999998211860657,
+      "p95": 0.4000000059604645,
+      "p99": 0.4000000059604645
+    },
+    "lastDraw": {
+      "frame": 17671,
+      "calls": 291,
+      "triangles": 3719085,
+      "points": 240,
+      "lines": 4312
+    },
+    "resources": {
+      "chunks": 58,
+      "floorTiles": 58,
+      "mappedChunks": 51,
+      "geometries": 2894,
+      "textures": 401,
+      "programs": 77,
+      "fullFrameDrawCalls": 291,
+      "fullFrameTriangles": 3719085,
+      "lastRenderCpuMs": 0,
+      "heapUsedBytes": 1553103523,
+      "heapLimitBytes": 4395630592,
+      "uniqueGeometryObjects": 12047,
+      "uniqueGeometryBufferBytes": 416477984,
+      "visibleGeometryBufferBytes": 164940356,
+      "floorGridCells": 6603,
+      "floorTriangleReferences": 176767,
+      "uniqueFloorTriangles": 69780,
+      "mappedColliderCells": 51,
+      "mappedColliderRecords": 67749,
+      "pixelRatio": 1,
+      "canvasPixels": [
+        1249,
+        720
+      ],
+      "effectScale": 1,
+      "heapMetric": "Chromium estimate; may include shared contexts and pending GC"
+    }
+  },
+  "outerStorageUnchanged": true,
+  "saveIsolated": true
+}
