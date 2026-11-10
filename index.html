@@ -1448,6 +1448,7 @@ const angDiff = (a, b) => {                              // shortest signed angl
 const $ = s => document.querySelector(s);
 const WEAPON = { target: null, mouseAim: false, mouseFire: false, touchAim: false, touchFire: false, range: 34, rate: 0.19, reload: 1.3 };
 const NPCS_ENABLED=false, VEHICLES_ENABLED=false;
+const CITY_PLAYTEST_REQUESTED=new URLSearchParams(location.search).get('cityPlaytest')==='on'&&geographicLayoutRequested();
 const game = { mode: 'roam', state: 'menu', inputOn: false, wave: 0, score: 0, best: 0, queue: [], spawnT: 0, maxAlive: 3, waveActive: false, nextWaveT: 0, clearT: 0, offer: [], newBest: false };
 try { game.best = parseInt(localStorage.getItem('artist-brawl-best') || '0', 10) || 0; } catch (e) { /* storage unavailable */ }
 
@@ -3299,7 +3300,7 @@ const THE_OUTLANDERS_ASSET_CACHE=new Map();
 function loadOutlandersAsset(id){if(!THE_OUTLANDERS_CAST[id])return Promise.reject(Error('Unknown Outlanders model'));if(!THE_OUTLANDERS_ASSET_CACHE.has(id))THE_OUTLANDERS_ASSET_CACHE.set(id,loadGLBCharacter(CHAR_SRC(id),id).catch(e=>{THE_OUTLANDERS_ASSET_CACHE.delete(id);throw e;}));return THE_OUTLANDERS_ASSET_CACHE.get(id);}
 CHAR_DB.dex={name:'Dex',real:'Rogue · Solo missions · Night wanderer',group:'No group',roleId:'rogue',card:'',sex:'m'};
 let dexAssetPromise=null;function loadDexAsset(){if(!dexAssetPromise)dexAssetPromise=loadGLBCharacter(CHAR_SRC('dex'),'dex').catch(e=>{dexAssetPromise=null;throw e;});return dexAssetPromise;}
-const CHAR_SRC = id => ['blondie','coco'].includes(id)?'models/source-upload/'+id+'.glb':id==='artist'?CHARACTER_ASSETS.artist.src:['ofmodel','ofmodel2','ofmodel3'].includes(id)?'models/chars/ofmodel.glb?v=two-arms-hi-v3':'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-hi-v3':id==='cyborg'?'?v=police-hi-v2':id==='scallywag'?'?v=scallywag-hi-v3':id==='bigbro'?'?v=big-bro-hi-v4':id==='spy'?'?v=weston-hi-v2':id==='fi'?'?v=fi-hi-v2':id==='proph'?'?v=proph-hi-v2':'');
+const CHAR_SRC = id => CITY_PLAYTEST_REQUESTED&&['bully','blondie','coco'].includes(id)?'models/animated-skydeck/'+id+'.glb':['blondie','coco'].includes(id)?'models/source-upload/'+id+'.glb':id==='artist'?CHARACTER_ASSETS.artist.src:['ofmodel','ofmodel2','ofmodel3'].includes(id)?'models/chars/ofmodel.glb?v=two-arms-hi-v3':'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-hi-v3':id==='cyborg'?'?v=police-hi-v2':id==='scallywag'?'?v=scallywag-hi-v3':id==='bigbro'?'?v=big-bro-hi-v4':id==='spy'?'?v=weston-hi-v2':id==='fi'?'?v=fi-hi-v2':id==='proph'?'?v=proph-hi-v2':'');
 const DELETED_CAST_STORE='scally_deleted_cast_v1';
 const DELETED_CAST=new Set((()=>{try{const value=JSON.parse(localStorage.getItem(DELETED_CAST_STORE)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}})());
 const DELETED_ACTORS=new Map(),DELETED_RIGS=new Map();
@@ -4081,7 +4082,7 @@ function stepEnemy(e, dt) {
   e.x = xBound(e, nx, nz); e.z = zBound(e, nz); e.y = groundAt(e.x, e.z, e.y);
 }
 function separate() {                              // character shields also respect walls after crowd pushes
-  const bodies = (P.car || P.inside || TR.ride ? [] : [P]).concat(enemies.filter(e => e.state !== 'ko' && !e.transitRide && !e.hidden && !(e.indoorT > 0)), CIVS.filter(e => !e.transitRide));
+  const bodies = (P.car || P.inside || TR.ride ? [] : [P]).concat(enemies.filter(e => !e.cityPatrol && !e.deckActivity && e.state !== 'ko' && !e.transitRide && !e.hidden && !(e.indoorT > 0)), CIVS.filter(e => !e.transitRide));
   const moved = new Map();
   for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
     const a = bodies[i], b = bodies[j];
@@ -4274,7 +4275,7 @@ function losClear(x0, z0, x1, z1) {
   const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 1.2);
   for (let i = 1; i < n; i++) {
     const x = lerp(x0, x1, i / n), z = lerp(z0, z1, i / n);
-    for (const b of solids) if (b.h > STEP && x > b.x0 - 0.5 && x < b.x1 + 0.5 && z > b.z0 - 0.5 && z < b.z1 + 0.5) return false;
+    for (const b of solids) if (!b.cityPatrol && b.h > STEP && x > b.x0 - 0.5 && x < b.x1 + 0.5 && z > b.z0 - 0.5 && z < b.z1 + 0.5) return false;
   }
   return true;
 }
@@ -4465,7 +4466,7 @@ function cycleTarget() {
   const c = candidates(); if (!c.length) { WEAPON.target = null; return; }
   WEAPON.target = c[(c.indexOf(WEAPON.target) + 1) % c.length]; SFX.click();
 }
-function inSolid(x, y, z) { for (const b of solids) if (y < b.h && y > (b.y0 ?? 0) && (!b.storeShape||storeContains(b,x,z)) && x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return true; return false; }
+function inSolid(x, y, z) { for (const b of solids) if (!b.cityPatrol && y < b.h && y > (b.y0 ?? 0) && (!b.storeShape||storeContains(b,x,z)) && x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return true; return false; }
 function startReload() { if (P.reloadT > 0 || P.mag >= P.magSize || P.reserve <= 0) return; P.reloadT = WEAPON.reload; SFX.reload(); }
 function tracer(a, b, col) {
   const t = tracers.find(q => q.life <= 0) || tracers[0], arr = t.l.geometry.attributes.position.array;
@@ -4706,6 +4707,9 @@ function makeTurfLabel(g) {
 
 function stepGangster(e, dt) {
   if(e.commandManaged)return;
+  if(e.cityPatrol)return;
+  if(cityPlaytestActive()&&e.skydeckTarget&&stepSkydeckDefender(e,dt))return;
+  if(stepPlaytestDeck(e,dt))return;
   if(characterPlacementStep(e))return;
   if(e.skydeckStaff)return stepSkydeckStaff(e,dt);
   if(stepMechFear(e,dt))return;
@@ -4897,7 +4901,7 @@ function addDecal(p, n, size = 0.11) {
   _dq.setFromUnitVectors(_dz, n); _dq.multiply(new THREE.Quaternion().setFromAxisAngle(_dz, Math.random() * 6.28));
   _dm.compose(_dp.copy(p).addScaledVector(n, 0.012), _dq, _ds.set(size, size, size)); decals.setMatrixAt(i, _dm); decals.instanceMatrix.needsUpdate = true;
 }
-function solidAt(x, y, z) { for (const b of solids) if (b.h > 0 && y < b.h && y > (b.y0 ?? 0) && (!b.storeShape||storeContains(b,x,z)) && x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return b; return null; }
+function solidAt(x, y, z) { for (const b of solids) if (!b.cityPatrol && b.h > 0 && y < b.h && y > (b.y0 ?? 0) && (!b.storeShape||storeContains(b,x,z)) && x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return b; return null; }
 function faceNormal(b, x, y, z) {
   const c = [[x - b.x0, -1, 0, 0], [b.x1 - x, 1, 0, 0], [z - b.z0, 0, 0, -1], [b.z1 - z, 0, 0, 1], [b.h - y, 0, 1, 0]].sort((a, c2) => a[0] - c2[0])[0];
   return new V3(c[1], c[2], c[3]);
@@ -6867,9 +6871,9 @@ function navDrawStreetNames(c,w,h,view,scale,point,data,reserve,mini){if(!data||
 function drawNavigationMap(c,w,h,view,mini=false){
  const scale=Math.min(w/380,h/340)*view.zoom,pr=mini?1:Math.min(devicePixelRatio||1,2),point=(x,z)=>[w/2+(x-view.x)*scale,h/2+(z-view.z)*scale];
  const port=activePortMap();
- const key=[port?'port':'city',w,h,pr,view.x.toFixed(2),view.z.toFixed(2),view.zoom.toFixed(3),mapTerritories,BUILDINGS.length,CC_GAME.geographicMapRevision?CC_GAME.geographicMapRevision():0].join('|');let cache=navStaticCaches.get(c);
+ const key=[port?'port':'city',w,h,pr,view.x.toFixed(2),view.z.toFixed(2),view.zoom.toFixed(3),mapTerritories,!!CITY_PLAYTEST.territories,BUILDINGS.length,CC_GAME.geographicMapRevision?CC_GAME.geographicMapRevision():0].join('|');let cache=navStaticCaches.get(c);
  if(!cache||cache.key!==key){const canvas=cache?cache.canvas:document.createElement('canvas');if(canvas.width!==Math.ceil(w*pr)||canvas.height!==Math.ceil(h*pr)){canvas.width=Math.ceil(w*pr);canvas.height=Math.ceil(h*pr);}const a=canvas.getContext('2d');a.setTransform(pr,0,0,pr,0,0);a.fillStyle=NAV.land;a.fillRect(0,0,w,h);const bay=point(EAST_X,0)[0];a.fillStyle=NAV.water;a.fillRect(bay,0,w,h);
-  if(mapTerritories)for(const g of GANGS){const [x0,x1,z0,z1]=g.zone,[x,y]=point(x0,z0);a.fillStyle=hexCss(g.color)+'1c';a.strokeStyle=hexCss(g.color)+'66';a.lineWidth=1;a.setLineDash([4,4]);a.fillRect(x,y,(x1-x0)*scale,(z1-z0)*scale);a.strokeRect(x,y,(x1-x0)*scale,(z1-z0)*scale);a.setLineDash([]);}
+  if(mapTerritories&&!drawPlaytestTerritories(a,point))for(const g of GANGS){const [x0,x1,z0,z1]=g.zone,[x,y]=point(x0,z0);a.fillStyle=hexCss(g.color)+'1c';a.strokeStyle=hexCss(g.color)+'66';a.lineWidth=1;a.setLineDash([4,4]);a.fillRect(x,y,(x1-x0)*scale,(z1-z0)*scale);a.strokeRect(x,y,(x1-x0)*scale,(z1-z0)*scale);a.setLineDash([]);}
   if(port){
     a.fillStyle=NAV.water;a.fillRect(0,0,w,h);const tiles=CC_GAME.geographicMapTiles?CC_GAME.geographicMapTiles(view,w,h,scale):null;for(const tile of tiles||[{land:port.land,roads:port.roadSurface}]){navGeoPath(a,tile.land,point);a.fillStyle=NAV.land;a.fill('evenodd');navGeoPath(a,tile.roads,point);a.fillStyle=NAV.road;a.fill('evenodd');}
     if(scale>.3){a.fillStyle=NAV.building;a.strokeStyle=NAV.outline;a.lineWidth=.7;for(const lot of port.buildingPlacements){const [x,y]=point(...lot.center);if(x<-100||y<-100||x>w+100||y>h+100)continue;navGeoPath(a,lot.footprint,point);a.fill('evenodd');a.stroke();}}
@@ -6883,7 +6887,7 @@ function drawNavigationMap(c,w,h,view,mini=false){
  const reserve=navLabelGrid(),crossStreet=navCrossStreets(port,view.x,view.z)||navCrossStreets(port,P.x,P.z),streetBanner={x:mini?6:Math.max(150,w-440),y:h-33,w:mini?w-12:Math.min(420,w-170),h:27};if(crossStreet)reserve(streetBanner);const points=cityMapPoints().sort((a,b)=>b.priority-a.priority),visible=[];
  for(const p of points){const [x,y]=point(p.x,p.z);if(x<12||y<12||x>w-12||y>h-12)continue;if(mini&&p.type==='business')continue;if(p.type==='business'&&scale<.8)continue;const icon={x:x-10,y:y-10,w:20,h:20};if(p.type!=='player'&&!reserve(icon))continue;if(p.type==='player')reserve(icon);navIcon(c,p.type,x,y,p.color,P.yaw);visible.push({...p,sx:x,sy:y});}
  if(!mini){c.font='600 11px sans-serif';for(const p of visible){if(p.type==='vehicle'||p.type==='business'&&scale<1.1)continue;const width=c.measureText(p.name).width+12;for(const [dx,dy]of [[14,-9],[14,12],[-width-14,-9],[-width-14,12],[-width/2,-24],[-width/2,30]]){const box={x:p.sx+dx,y:p.sy+dy-10,w:width,h:18};if(box.x<8||box.y<8||box.x+box.w>w-8||box.y+box.h>h-8||!reserve(box))continue;c.fillStyle='#101b24ed';c.fillRect(box.x,box.y,box.w,box.h);c.fillStyle=p.color;c.fillText(p.name,box.x+6,box.y+12);break;}}
-  if(mapTerritories&&scale<1.6){c.font='600 12px sans-serif';for(const g of GANGS){const [x0,x1,z0,z1]=g.zone,[x,y]=point((x0+x1)/2,(z0+z1)/2),name=g.name.toUpperCase(),width=c.measureText(name).width;const box={x:x-width/2,y:y-7,w:width,h:16};if(box.x>8&&box.y>8&&box.x+width<w-8&&box.y+16<h-8&&reserve(box)){c.fillStyle='#b4c3ce';c.fillText(name,box.x,box.y+12);}}}
+  if(mapTerritories&&scale<1.6&&!drawPlaytestTerritoryLabels(c,point,reserve,w,h)){c.font='600 12px sans-serif';for(const g of GANGS){const [x0,x1,z0,z1]=g.zone,[x,y]=point((x0+x1)/2,(z0+z1)/2),name=g.name.toUpperCase(),width=c.measureText(name).width;const box={x:x-width/2,y:y-7,w:width,h:16};if(box.x>8&&box.y>8&&box.x+width<w-8&&box.y+16<h-8&&reserve(box)){c.fillStyle='#b4c3ce';c.fillText(name,box.x,box.y+12);}}}
  }
  navDrawStreetNames(c,w,h,view,scale,point,port,reserve,mini);if(crossStreet){c.fillStyle='#0d1824ef';c.fillRect(streetBanner.x,streetBanner.y,streetBanner.w,streetBanner.h);let size=mini?10:12;c.font='600 '+size+'px sans-serif';while(size>7&&c.measureText(crossStreet).width>streetBanner.w-12)c.font='600 '+(--size)+'px sans-serif';c.fillStyle='#bce8de';c.fillText(crossStreet,streetBanner.x+6,streetBanner.y+18);}
  c.fillStyle='#a5bbc7';c.font='10px sans-serif';c.fillText('N ↑',12,20);if(!mini){const meters=scale>2?25:scale>1?50:100,px=meters*scale;c.strokeStyle='#a5bbc7';c.lineWidth=1;c.beginPath();c.moveTo(20,h-48);c.lineTo(20+px,h-48);c.stroke();c.fillText(meters+' m',20,h-55);}
@@ -7966,7 +7970,7 @@ function menuCamera(t) {                           // slow orbit around the plaz
 function hideDisabledPopulation(){
   if(!NPCS_ENABLED){
     const actors=enemies.concat(CIVS,COPS,BOSSES.flatMap(b=>b.crew),Object.values(INTERIORS).flatMap(room=>[room.keeper,...room.extras||[]]));
-    for(const e of actors)if(e){if(e.rig&&!e.skydeckResident&&!e.commandManaged&&!activePoliceWarActor(e))e.rig.root.visible=false;if(e.bar)e.bar.g.visible=false;}
+    for(const e of actors)if(e){if(e.rig&&!e.skydeckResident&&!e.commandManaged&&!e.cityPatrol&&!activePoliceWarActor(e))e.rig.root.visible=false;if(e.bar)e.bar.g.visible=false;}
   }
   if(!VEHICLES_ENABLED){for(const c of CARS)if(c.root)c.root.visible=false;for(const a of CYBER.avs)if(a.o)a.o.visible=false;for(const d of DRONES)if(d.g&&!d.commandManaged)d.g.visible=false;for(const ship of WARSHIPS)if(ship.g&&!ship.commandManaged)ship.g.visible=false;if(HELI.g)HELI.g.visible=false;for(const line of TR.lines)for(const train of line.trains)for(const car of train.cars)car.visible=false;if(TR.prompt)TR.prompt.hidden=true;}
 }
@@ -7977,6 +7981,7 @@ function frame(nowMs) {
   purgeDeletedCharacters();
   updateActorFrustum();
   document.body.classList.toggle('playing-hud', st === 'playing' || st === 'paused');
+  liveCameraButton.hidden=st!=='playing'||!!window.CC_OPEN;
   game.inputOn = (st === 'playing' || st === 'upgrade') && doorTransit <= 0;
   if (st !== 'playing' && st !== 'upgrade') { reticle.hidden = true; crosshair.hidden = true; }
   if (st === 'paused') { if (!window.CC_OPEN) hideDisabledPopulation();renderFrame(now); requestAnimationFrame(frame); return; }
@@ -7987,19 +7992,19 @@ function frame(nowMs) {
     hideDisabledPopulation();renderFrame(now); requestAnimationFrame(frame); return;
   }
   if(window.CC_GAME&&CC_GAME.refreshMemberships&&frameNo%30===0)CC_GAME.refreshMemberships();
-  if(NPCS_ENABLED){updateCharacterRespawns(dt);updateSkydeckDefense();}
+  if(NPCS_ENABLED)updateCharacterRespawns(dt);if(NPCS_ENABLED||cityPlaytestActive())updateSkydeckDefense();
   updateScallywagShuttle(dt);updateSkydeckStaff(dt);updateCharacterPlacements();updateWalkInStores(dt);updatePoliceCommand(dt,now);
   const sdt = freeze > 0 ? dt * 0.08 : dt;           // hit-stop slows the simulation, not the camera
   if (freeze > 0) freeze -= dt;
   if (!SCALLY_SHUTTLE.riding && !P.car && !HELI.on && !P.jailT && !TR.ride) { combatPlayer(sdt); updateWeapon(sdt); }
   const s = SCALLY_SHUTTLE.riding ? {inp:{x:0,z:0,mag:0},has:false,spd:0,speedT:0} : P.jailT ? jailedPlayer(sdt) : TR.ride ? rideStep(sdt) : HELI.on ? flyHeli(sdt) : P.car ? driveCar(sdt) : P.flying ? flyPlayer(sdt) : stepPlayer(sdt);
-  for (const e of enemies.slice())if(NPCS_ENABLED||e.skydeckResident||activePoliceWarActor(e))(e.gang ? stepGangster : stepEnemy)(e,sdt);
-  updateStreetLife(sdt, now);
+  for (const e of enemies.slice())if(!e.cityPatrol&&(NPCS_ENABLED||e.skydeckResident||activePoliceWarActor(e)))(e.gang ? stepGangster : stepEnemy)(e,sdt);
+  updateStreetLife(sdt, now);updateCityPlaytest(sdt,now);
   if(!SCALLY_SHUTTLE.riding)separate();
   updateGame(dt);
   if(!SCALLY_SHUTTLE.riding)updateDoors(dt, now);
   animateRig(rig, P, sdt, now); if(!SCALLY_SHUTTLE.riding){flyPose(sdt); updatePlayerModes(dt);}
-  for (const e of enemies) { if(!NPCS_ENABLED&&!e.skydeckResident&&!e.commandManaged&&!activePoliceWarActor(e))continue; if (e.gang) { gangVisual(e, sdt, now, P); continue; } animateRig(e.rig, e, sdt, now); updateBar(e); }
+  for (const e of enemies) { if(!NPCS_ENABLED&&!e.skydeckResident&&!e.commandManaged&&!e.cityPatrol&&!activePoliceWarActor(e))continue; if (e.gang) { gangVisual(e, sdt, now, P); continue; } animateRig(e.rig, e, sdt, now); updateBar(e); }
   updatePickups(now, dt);
   updateSparks(sdt);
   updateCity(now, dt); updateTransit(dt); updatePickupsArsenal(dt, now); updateNinjas(dt); updateBolts(dt);
@@ -9655,7 +9660,7 @@ function policeActorPoint(actor){if(!actor||actor===P&&P.jailT>0||actor.hidden||
 function policeActors(){return [P,...enemies,...CIVS,...COPS];}
 function policeResolveActor(id){if(id==='player')return P;for(const actor of policeActors())if(policeActorId(actor)===id)return actor;return null;}
 function policeReportCrime(kind,actor,target,position){if(!actor||actor.police||actor.commandManaged||typeof isRedNoticeActor==='function'&&isRedNoticeActor(actor))return false;const suspectPoint=policeActorPoint(actor),p=position||suspectPoint;if(!p||!suspectPoint)return false;return POLICE_WORLD.command.enqueue({kind,suspectPoint,suspectId:policeActorId(actor),targetId:policeActorId(target),vehicleId:actor.car?.policeVehicleId||null,x:p.x,y:p.y,z:p.z});}
-function policeLOS(a,b,pad=0){const index=POLICE_WORLD.obstacles;if(!index)return false;for(const box of index.segment(a,b,pad)){const t=policeRayBox(a,b,box,pad);if(t!==null&&t<.999)return false;}if(Math.hypot(a.x-P.x,a.z-P.z)<200||Math.hypot(b.x-P.x,b.z-P.z)<200){for(const box of POLICE_WORLD.dynamicObstacles?.segment(a,b,pad)||[]){if((box.h||0)<.4)continue;const t=box.storeShape?storeRayDistance(box,{x:a.x,y:a.y,z:a.z},{x:(b.x-a.x)/Math.max(.001,Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z)),y:(b.y-a.y)/Math.max(.001,Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z)),z:(b.z-a.z)/Math.max(.001,Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z))},Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z),pad):policeRayBox(a,b,box,pad);if(t!==null&&t>=0&&t<(box.storeShape?Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z)-.01:.999))return false;}}return true;}
+function policeLOS(a,b,pad=0){const index=POLICE_WORLD.obstacles;if(!index)return false;for(const box of index.segment(a,b,pad)){const t=policeRayBox(a,b,box,pad);if(t!==null&&t<.999)return false;}if(Math.hypot(a.x-P.x,a.z-P.z)<200||Math.hypot(b.x-P.x,b.z-P.z)<200){for(const box of POLICE_WORLD.dynamicObstacles?.segment(a,b,pad)||[]){if(box.cityPatrol||(box.h||0)<.4)continue;const t=box.storeShape?storeRayDistance(box,{x:a.x,y:a.y,z:a.z},{x:(b.x-a.x)/Math.max(.001,Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z)),y:(b.y-a.y)/Math.max(.001,Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z)),z:(b.z-a.z)/Math.max(.001,Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z))},Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z),pad):policeRayBox(a,b,box,pad);if(t!==null&&t>=0&&t<(box.storeShape?Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z)-.01:.999))return false;}}return true;}
 function policeGround(x,z,reference=8){const g=groundAt(x,z,reference);return Number.isFinite(g)?g:0;}
 function policeGraph(roads){const nodes=[],keys=new Map(),links=[];const get=(x,z,y)=>{const key=Math.round(x*2)+','+Math.round(z*2)+','+Math.round(y);let id=keys.get(key);if(id===undefined){id=nodes.length;keys.set(key,id);nodes.push({x,z,y});links.push([]);}return id;};for(const road of roads){if(road.tunnel||road.highway==='construction'||road.highway==='motorway'||road.highway==='motorway_link')continue;let previous=null;for(const p of road.pts){const id=get(p[0],p[1],road.deck||0);if(previous!==null&&id!==previous){const length=Math.hypot(nodes[id].x-nodes[previous].x,nodes[id].z-nodes[previous].z);links[previous].push([id,length]);links[id].push([previous,length]);}previous=id;}}const ends=new Map();nodes.forEach((n,i)=>{if(links[i].length>2)return;const key=Math.round(n.x*2)+','+Math.round(n.z*2);const peers=ends.get(key)||[];for(const j of peers)if(Math.abs(nodes[j].y-n.y)<=12){links[i].push([j,Math.max(.1,Math.abs(nodes[j].y-n.y))]);links[j].push([i,Math.max(.1,Math.abs(nodes[j].y-n.y))]);}peers.push(i);ends.set(key,peers);});return {nodes,links};}
 function policeRoute(start,end,avoidEdges){const graph=POLICE_WORLD.graph;if(!graph?.nodes.length)return null;const near=p=>{let best=Infinity,id=0;graph.nodes.forEach((n,i)=>{const d=Math.hypot(n.x-p.x,n.z-p.z);if(d<best){best=d;id=i;}});return id;};const source=near(start),target=near(end),dist=new Float64Array(graph.nodes.length).fill(Infinity),prev=new Int32Array(graph.nodes.length).fill(-1),heap=[];const push=(id,d)=>{let i=heap.length;heap.push([id,d]);while(i){const parent=(i-1)>>1;if(heap[parent][1]<=d)break;heap[i]=heap[parent];i=parent;}heap[i]=[id,d];};const pop=()=>{const first=heap[0],last=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let child=i*2+1;if(child+1<heap.length&&heap[child+1][1]<heap[child][1])child++;if(heap[child][1]>=last[1])break;heap[i]=heap[child];i=child;}heap[i]=last;}return first;};dist[source]=0;push(source,0);while(heap.length){const [id,d]=pop();if(d!==dist[id])continue;if(id===target)break;for(const [next,length]of graph.links[id])if(!avoidEdges?.has(id+':'+next)&&d+length<dist[next]){dist[next]=d+length;prev[next]=id;push(next,d+length);}}if(!Number.isFinite(dist[target]))return null;const route=[];for(let id=target;id!==-1;id=prev[id])route.unshift({...graph.nodes[id],nodeId:id});return route;}
@@ -9663,6 +9668,7 @@ function policeCameraCandidates(data){const candidates=[],spacing=new PoliceSpat
  // Stable spatial sampling covers the whole existing extent instead of exhausting one district.
  candidates.sort((a,b)=>{const hash=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;};return hash(a.id)-hash(b.id);});const out=[];for(const c of candidates){if(spacing.query(c.x,c.z,100).some(p=>Math.hypot(p.x-c.x,p.z-c.z)<POLICE_POLICY.cameraSpacing))continue;const pole=(data.streetProps||[]).find(p=>p.to&&Math.hypot(p.to[0]-c.x,p.to[1]-c.z)<7);if(pole){c.x=pole.to[0]+Math.sin(c.yaw)*.5;c.z=pole.to[1]+Math.cos(c.yaw)*.5;c.mount='existing street pole';}else{const hit=POLICE_WORLD.obstacles.query(c.x,c.z,1).some(b=>c.x>b.x0-.5&&c.x<b.x1+.5&&c.z>b.z0-.5&&c.z<b.z1+.5);if(hit)continue;}spacing.insert(c);out.push(c);if(out.length>=POLICE_POLICY.maxCameras)break;}return out;}
 async function initializePoliceWorld(){if(POLICE_WORLD.ready)return;if(POLICE_WORLD.initializing)return POLICE_WORLD.initializing;const data=BRICKELL_GEOGRAPHY.data;if(!geographicWorldActive()||!data)return;return POLICE_WORLD.initializing=(async()=>{const command=POLICE_WORLD.command;POLICE_WORLD.obstacles=new PoliceSpatialIndex(80);for(const box of data.flightObstacles||[])POLICE_WORLD.obstacles.insert(box,box);POLICE_WORLD.graph=policeGraph(data.roads);const port=PORT_POLICE_HQ.respawn||PORT_GEOGRAPHY.data?.spawn||[5736.21,-785.466];POLICE_WORLD.base={x:port[0],y:policeGround(...port),z:port[1]};POLICE_WORLD.cameras=policeCameraCandidates(data);for(const c of POLICE_WORLD.cameras)command.addSource(c);for(const [kind,count]of Object.entries(POLICE_POLICY.pool))for(let i=0;i<count;i++){const base={...POLICE_WORLD.base};command.addUnit({id:'police:'+kind+':'+i,kind,base,x:base.x,y:base.y+(kind==='drone'?6.1:kind==='transport'?42:0),z:base.z,hp:kind==='mech'?Infinity:kind==='drone'?70:kind==='transport'?1000:160,origin:'portmiami-police',slot:i,patrolIndex:i,route:null,routeIndex:0});}
+ seedPlaytestDronePatrols(command);
  try{const save=JSON.parse(localStorage.getItem(POLICE_WORLD.storageKey)||'null');if(command.restore(save)){POLICE_WORLD.pendingSave=save;for(const d of save.businessDamage||[])POLICE_WORLD.damage.set(d.id,d);for(const record of save.units||[]){const unit=command.units.find(u=>u.id===record.id);if(unit&&['x','y','z'].every(k=>Number.isFinite(record[k]))){Object.assign(unit,{x:record.x,y:record.y,z:record.z,state:['available','patrol','enroute','searching','returning','disabled','repairing','engaged','carried','dropping'].includes(record.state)?record.state:'returning',suspectId:command.suspects.has(record.suspectId)?record.suspectId:null,hp:unit.kind==='mech'?Infinity:Math.max(0,record.hp||0),disabledUntil:record.disabledUntil||0,cargoOf:record.cargoOf||null,pendingReturn:!!record.pendingReturn,restored:true});}}}}catch(error){console.warn('Police save ignored',error.message);}
  for(const record of POLICE_WORLD.pendingSave?.units||[]){const ship=command.units.find(u=>u.id===record.id&&u.kind==='transport');if(ship&&record.passengerIds?.length)ship.passengers=record.passengerIds.map(id=>command.units.find(u=>u.id===id)).filter(Boolean);}
  // Coverage notes are descriptive; no district polygon or faction boundary is invented.
@@ -9708,7 +9714,7 @@ function policeDebugRoutes(){if(POLICE_WORLD.debugRoutes){POLICE_WORLD.debugGeom
 function policeSaveState(){if(!POLICE_WORLD.ready)return;const c=POLICE_WORLD.command;try{localStorage.setItem(POLICE_WORLD.storageKey,JSON.stringify({...c.snapshot(),legacyDamage:DAMAGED.filter(b=>b.burnt&&b.door).map(b=>({x:b.door.x,z:b.door.z,repairAt:b.policeRepairAt||0})),businessDamage:[...WALKIN_STORES.instances.values()].filter(s=>s.businessDamage).map(s=>({id:s.spec.id,amount:s.businessDamage,repairAt:s.repairAt,lootCount:s.lootCount||0}))}));}catch{}}
 addEventListener('pagehide',policeSaveState);
 
-function policeScanTracks(){const world=POLICE_WORLD,c=world.command;if(!world.tracks)world.tracks=new Map();const actors=policeActors().filter(a=>!a.police&&(a===P||NPCS_ENABLED||a.skydeckResident));const entities=actors.map(a=>({id:policeActorId(a),point:policeActorPoint(a),armed:!!(a.armed||a.weapon&&a.weapon!=='fists'),vehicleId:a.car?.policeVehicleId||null}));if(VEHICLES_ENABLED)for(const car of CARS)if(car.pos&&!car.exploded)entities.push({id:car.policeVehicleId,point:{x:car.pos.x,y:car.pos.y+1,z:car.pos.z},vehicleId:car.policeVehicleId});for(let i=0;i<Math.min(12,entities.length)&&c.metrics.rays<POLICE_POLICY.maxRaysPerTick;i++){const entity=entities[(world.scanCursor++)%entities.length];if(!entity.point)continue;for(const source of c.nearSources(entity.point)){if(!policeInView(source,entity.point))continue;if(c.metrics.rays>=POLICE_POLICY.maxRaysPerTick)break;c.metrics.rays++;if(policeLOS(source,entity.point)){world.tracks.set(entity.id,{id:entity.id,lastKnown:{...entity.point},lastSeen:c.time,source:source.id,confidence:.85,armed:entity.armed,vehicleId:entity.vehicleId});break;}}}for(const [id,track]of world.tracks)if(c.time-track.lastSeen>20)world.tracks.delete(id);while(world.tracks.size>256)world.tracks.delete(world.tracks.keys().next().value);}
+function policeScanTracks(){const world=POLICE_WORLD,c=world.command;if(!world.tracks)world.tracks=new Map();const actors=policeActors().filter(a=>!a.police&&(a===P||NPCS_ENABLED||a.skydeckResident||a.cityPatrol));const entities=actors.map(a=>({id:policeActorId(a),point:policeActorPoint(a),armed:!!(a.armed||a.weapon&&a.weapon!=='fists'),vehicleId:a.car?.policeVehicleId||null}));if(VEHICLES_ENABLED)for(const car of CARS)if(car.pos&&!car.exploded)entities.push({id:car.policeVehicleId,point:{x:car.pos.x,y:car.pos.y+1,z:car.pos.z},vehicleId:car.policeVehicleId});for(let i=0;i<Math.min(12,entities.length)&&c.metrics.rays<POLICE_POLICY.maxRaysPerTick;i++){const entity=entities[(world.scanCursor++)%entities.length];if(!entity.point)continue;for(const source of c.nearSources(entity.point)){if(!policeInView(source,entity.point))continue;if(c.metrics.rays>=POLICE_POLICY.maxRaysPerTick)break;c.metrics.rays++;if(policeLOS(source,entity.point)){world.tracks.set(entity.id,{id:entity.id,lastKnown:{...entity.point},lastSeen:c.time,source:source.id,confidence:.85,armed:entity.armed,vehicleId:entity.vehicleId});break;}}}for(const [id,track]of world.tracks)if(c.time-track.lastSeen>20)world.tracks.delete(id);while(world.tracks.size>256)world.tracks.delete(world.tracks.keys().next().value);}
 
 function policeBodyClear(unit,a,b,pad,height){for(const box of POLICE_WORLD.obstacles.segment(a,b,pad))if(policeRayBox(a,b,{...box,y0:(box.y0||0)-height},pad)!==null)return false;for(const box of POLICE_WORLD.dynamicObstacles?.segment(a,b,pad)||[])if(!box.storeShape&&policeRayBox(a,b,{...box,y0:(box.y0||0)-height},pad)!==null)return false;return true;}
 
@@ -10522,6 +10528,7 @@ const OT_BOYS_RESIDENTS=(()=>{
   finally{if(r){r.root.parent?.remove(r.root);r.mixer.stopAllAction();r.mixer.uncacheRoot(r.root);CAST_RIGS.delete(r);if(owned){for(const sk of owned.skeletons)if(sk.dispose)sk.dispose();else sk.boneTexture?.dispose();for(const g of owned.geometries)g.dispose();for(const m of owned.materials)m.dispose();for(const t of owned.textures)t.dispose();}}}
  }
  function tick(dt,now){
+  if(cityPlaytestActive()&&CITY_PLAYTEST.graph){if(actors.size||eligible){eligible=false;releaseAll();}return;}
   if(!site){if(!siteJob)siteJob=fetch('config/ot-boys-home.json').then(r=>{if(!r.ok)throw Error('site-unavailable');return r.json();}).then(d=>site=d).catch(e=>errors.set('site',e.message));return;}
   if(now-lastReview>.2){lastReview=now;const near=ids.some(id=>{const p=position(id);return p&&Math.hypot(P.x-p[0],P.z-p[1])<75&&Math.abs(P.y-.06)<8;});const active=geographicWorldActive()&&!P.inside&&near&&groupEnabled();if(!active&&eligible)releaseAll();eligible=active;if(eligible&&BRICKELL_GEOGRAPHY.chunks.get(site.cell)!==homePromise){homeGroup=null;homePromise=BRICKELL_GEOGRAPHY.chunks.get(site.cell)||null;if(homePromise){const source=homePromise;source.then(g=>{if(homePromise===source)homeGroup=g;}).catch(()=>{});}}
    for(const id of [...actors.keys()])if(!safe(id)||CHARACTER_PLACEMENT.records['ot-home:'+id]?.deleted)release(id);
@@ -10586,6 +10593,7 @@ const OCHO_KINGS_RESIDENTS=(()=>{
   finally{if(r){r.root.parent?.remove(r.root);r.mixer.stopAllAction();r.mixer.uncacheRoot(r.root);CAST_RIGS.delete(r);if(owned){for(const sk of owned.skeletons)if(sk.dispose)sk.dispose();else sk.boneTexture?.dispose();for(const g of owned.geometries)g.dispose();for(const m of owned.materials)m.dispose();for(const t of owned.textures)t.dispose();}}}
  }
  function tick(dt,now){
+  if(cityPlaytestActive()&&CITY_PLAYTEST.graph){if(actors.size||eligible){eligible=false;releaseAll();}return;}
   if(!site){if(!siteJob)siteJob=fetch('config/ocho-kings-home.json').then(r=>{if(!r.ok)throw Error('site-unavailable');return r.json();}).then(d=>site=d).catch(e=>errors.set('site',e.message));return;}
   if(now-lastReview>.2){lastReview=now;const near=ids.some(id=>{const p=position(id);return p&&Math.hypot(P.x-p[0],P.z-p[1])<75&&Math.abs(P.y-.06)<8;});const active=geographicWorldActive()&&!P.inside&&near&&groupEnabled();if(!active&&eligible)releaseAll();eligible=active;if(eligible&&BRICKELL_GEOGRAPHY.chunks.get(site.cell)!==homePromise){homeGroup=null;homePromise=BRICKELL_GEOGRAPHY.chunks.get(site.cell)||null;if(homePromise){const source=homePromise;source.then(g=>{if(homePromise===source)homeGroup=g;}).catch(()=>{});}}
    for(const id of [...actors.keys()])if(!safe(id)||CHARACTER_PLACEMENT.records['ocho-home:'+id]?.deleted)release(id);
@@ -10655,6 +10663,7 @@ const THE_DOGS_RESIDENTS=(()=>{
   finally{if(r){r.root.parent?.remove(r.root);r.mixer.stopAllAction();r.mixer.uncacheRoot(r.root);CAST_RIGS.delete(r);if(owned){for(const sk of owned.skeletons)if(sk.dispose)sk.dispose();else sk.boneTexture?.dispose();for(const g of owned.geometries)g.dispose();for(const m of owned.materials)m.dispose();for(const t of owned.textures)t.dispose();}}}
  }
  function tick(dt,now){
+  if(cityPlaytestActive()&&CITY_PLAYTEST.graph){if(actors.size||eligible){eligible=false;releaseAll();}return;}
   if(!site){if(!siteJob)siteJob=fetch('config/the-dogs-home.json').then(r=>{if(!r.ok)throw Error('site-unavailable');return r.json();}).then(d=>site=d).catch(e=>errors.set('site',e.message));return;}
   if(now-lastReview>.2){lastReview=now;const near=ids.some(id=>{const p=position(id);return p&&Math.hypot(P.x-p[0],P.z-p[1])<75&&Math.abs(P.y-.06)<8;});const active=geographicWorldActive()&&!P.inside&&near&&groupEnabled();if(!active&&eligible)releaseAll();eligible=active;if(eligible&&BRICKELL_GEOGRAPHY.chunks.get(site.cell)!==homePromise){homeGroup=null;homePromise=BRICKELL_GEOGRAPHY.chunks.get(site.cell)||null;if(homePromise){const source=homePromise;source.then(g=>{if(homePromise===source)homeGroup=g;}).catch(()=>{});}}
    for(const id of [...actors.keys()])if(!safe(id)||CHARACTER_PLACEMENT.records['dogs-home:'+id]?.deleted)release(id);
@@ -10727,6 +10736,7 @@ const THE_DRAGONS_RESIDENTS=(()=>{
   finally{if(r){r.root.parent?.remove(r.root);r.mixer.stopAllAction();r.mixer.uncacheRoot(r.root);CAST_RIGS.delete(r);if(owned){for(const sk of owned.skeletons)if(sk.dispose)sk.dispose();else sk.boneTexture?.dispose();for(const g of owned.geometries)g.dispose();for(const m of owned.materials)m.dispose();for(const t of owned.textures)t.dispose();}}}
  }
  function tick(dt,now){
+  if(cityPlaytestActive()&&CITY_PLAYTEST.graph){if(actors.size||eligible){eligible=false;releaseAll();}return;}
   if(!site){if(!siteJob)siteJob=fetch('config/the-dragons-home.json').then(r=>{if(!r.ok)throw Error('site-unavailable');return r.json();}).then(d=>site=d).catch(e=>errors.set('site',e.message));return;}
   if(now-lastReview>.2){lastReview=now;const near=ids.some(id=>{const p=position(id);return p&&Math.hypot(P.x-p[0],P.z-p[1])<75&&Math.abs(P.y-.06)<8;});const active=geographicWorldActive()&&!P.inside&&near&&groupEnabled();if(!active&&eligible)releaseAll();eligible=active;if(eligible&&BRICKELL_GEOGRAPHY.chunks.get(site.cell)!==homePromise){homeGroup=null;homePromise=BRICKELL_GEOGRAPHY.chunks.get(site.cell)||null;if(homePromise){const source=homePromise;source.then(g=>{if(homePromise===source)homeGroup=g;}).catch(()=>{});}}
    for(const id of [...actors.keys()])if(!safe(id)||CHARACTER_PLACEMENT.records['dragons-home:'+id]?.deleted)release(id);
@@ -10802,6 +10812,7 @@ const THE_OUTLANDERS_RESIDENTS=(()=>{
   finally{if(r){r.root.parent?.remove(r.root);r.mixer.stopAllAction();r.mixer.uncacheRoot(r.root);CAST_RIGS.delete(r);if(owned){for(const sk of owned.skeletons)if(sk.dispose)sk.dispose();else sk.boneTexture?.dispose();for(const g of owned.geometries)g.dispose();for(const m of owned.materials)m.dispose();for(const t of owned.textures)t.dispose();}}}
  }
  function tick(dt,now){
+  if(cityPlaytestActive()&&CITY_PLAYTEST.graph){if(actors.size||eligible){eligible=false;releaseAll();}return;}
   if(!site){if(!siteJob)siteJob=fetch('config/the-outlanders-home.json').then(r=>{if(!r.ok)throw Error('site-unavailable');return r.json();}).then(d=>site=d).catch(e=>errors.set('site',e.message));return;}
   if(now-lastReview>.2){lastReview=now;const active=geographicWorldActive()&&!P.inside&&groupEnabled();if(!active&&eligible)releaseAll();eligible=active;
    for(const id of ids){if(!eligible||!within(id)){release(id);loaded.delete(id);continue;}const source=BRICKELL_GEOGRAPHY.chunks.get(cell(id));if(loaded.get(id)?.promise!==source){const entry={promise:source||null,group:null};loaded.set(id,entry);if(source)source.then(g=>{if(loaded.get(id)===entry)entry.group=g;}).catch(()=>{});}if(!safe(id)||CHARACTER_PLACEMENT.records['outlanders-home:'+id]?.deleted)release(id);}
@@ -10864,6 +10875,377 @@ const dexPlayCast=CC_GAME.playCast;CC_GAME.playCast=async function(id){if(id==='
 const dexRefreshCast=CC_GAME.refreshCast;CC_GAME.refreshCast=function(id){dexRefreshCast(id);if(id==='dex'){DEX_NIGHT_ROAMER.clean('edited');DEX_NIGHT_ROAMER.clearHolds();}};const dexDeleteCast=CC_GAME.deleteCast;CC_GAME.deleteCast=function(id){dexDeleteCast(id);if(id==='dex')DEX_NIGHT_ROAMER.clean('deleted');};addEventListener('pagehide',()=>DEX_NIGHT_ROAMER.clean('pagehide'),{once:true});
 // End Dex Rogue role and night roaming.
 
+// Begin geographic city playtest.
+// Source-node pedestrian planner; produces candidates, never grants physical clearance.
+function playtestPatrolIntent(random=Math.random){return random()<.5?'cross':'home';}
+function playtestTerritoryResolver(data){
+ const areas=data.territories.map(({id,geometry})=>{const ring=geometry.coordinates[0],xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1]);return {id,ring,minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)};});
+ return (x,z)=>{let result=null;for(const a of areas){if(x<a.minX||x>a.maxX||z<a.minZ||z>a.maxZ)continue;let inside=false;for(let i=0,j=a.ring.length-1;i<a.ring.length;j=i++){const [ax,az]=a.ring[i],[bx,bz]=a.ring[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)inside=!inside;}if(inside){if(result)return null;result=a.id;}}return result;};
+}
+function createPlaytestPatrolGraph(data,territoryAt){
+ const size=50,buckets=new Map(),nodes=data.nodes,adj=nodes.map(()=>[]),zone=nodes.map(p=>territoryAt(p[1],p[2]));
+ for(let i=0;i<nodes.length;i++){const p=nodes[i],key=Math.floor(p[1]/size)+','+Math.floor(p[2]/size);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(i);}
+ for(const [a,b,way,segment,length,bidirectional]of data.edges){const key=way+':'+segment;adj[a].push({to:b,key,length});if(bidirectional)adj[b].push({to:a,key,length});}
+ function near(x,z,r){const out=[];for(let a=Math.floor((x-r)/size);a<=Math.floor((x+r)/size);a++)for(let b=Math.floor((z-r)/size);b<=Math.floor((z+r)/size);b++)for(const id of buckets.get(a+','+b)||[]){const p=nodes[id],d=Math.hypot(p[1]-x,p[2]-z);if(d<=r&&adj[id].length)out.push({id,d});}return out.sort((a,b)=>a.d-b.d);}
+ function plan(start,home,intent,blocked,eligible,random=Math.random){
+  const seen=new Map([[start,{previous:null,length:0,edge:null}]]),q=[start],choices=[];
+  for(let cursor=0;cursor<q.length&&cursor<1800;cursor++){
+   const id=q[cursor],v=seen.get(id),isForeign=zone[id]&&zone[id]!==home&&zone[id]!=='police';
+   if((v.length>=.5&&intent==='cross'&&isForeign)||(v.length>=12&&intent==='home'&&zone[id]===home))choices.push(id);
+   if(v.length>270||intent==='cross'&&isForeign)continue;
+   for(const edge of adj[id]){const next=edge.to;if(seen.has(next)||blocked.has(edge.key)||!eligible(next)||zone[next]==='police'||intent==='home'&&zone[next]!==home)continue;seen.set(next,{previous:id,length:v.length+edge.length,edge});q.push(next);}
+  }
+  if(!choices.length)return null;const sample=choices[Math.min(choices.length-1,Math.floor(random()*choices.length))],path=[];
+  for(let id=sample;id!==start;){const s=seen.get(id);path.push({id,edge:s.edge.key});id=s.previous;}
+  return path.reverse();
+ }
+ return {nodes,adj,zone,near,plan};
+}
+
+// Skydeck activity shares the main character's mocap motor and existing swim/dance pose layers.
+const PLAYTEST_DECK={grid:null,waypoints:[],gates:[],actors:new Map(),counter:0,boxes:null};
+function playtestDeckGrid(){
+ const source=skydeckNavGrid(),d=PLAYTEST_DECK;if(d.grid?.source===source)return d.grid;
+ const D=TOWER.deck;d.boxes=solids.filter(b=>b.h>D+STEP&&(b.y0??0)<D+2.2&&b.x1>TOWER.center[0]-27&&b.x0<TOWER.center[0]+27&&b.z1>TOWER.center[1]-28&&b.z0<TOWER.center[1]+28);
+ const g=d.grid={...source,source,valid:source.valid.slice()},[x0,x1,z0,z1]=TOWER.pool;
+ const point=k=>[g.x0+k%g.w*g.step,g.z0+Math.floor(k/g.w)*g.step];g.point=point;
+ for(let k=0;k<g.valid.length;k++){const [x,z]=point(k);if(g.valid[k]&&!playtestDeckFree(x,z)||x>x0-.7&&x<x1+.7&&z>z0-.7&&z<z1+.7)g.valid[k]=0;}
+ g.nearest=(x,z,max=4.5,allow=()=>true)=>{let index=-1,best=max*max;const ix=Math.round((x-g.x0)/g.step),iz=Math.round((z-g.z0)/g.step),r=Math.ceil(max/g.step);for(let j=Math.max(0,iz-r);j<=Math.min(g.h-1,iz+r);j++)for(let i=Math.max(0,ix-r);i<=Math.min(g.w-1,ix+r);i++){const k=j*g.w+i;if(!g.valid[k])continue;const p=point(k),dist=(p[0]-x)**2+(p[1]-z)**2;if(dist<best&&allow(p)){index=k;best=dist;}}return index;};
+ d.waypoints=[];for(let i=0;i<8;i++){const [x,z]=staffPathPoint('waitress',i),k=g.nearest(x,z,4);if(k>=0&&!d.waypoints.includes(k))d.waypoints.push(k);}
+ // Preserve every connected walkable pocket with a verified pool entrance.
+ g.component=new Int32Array(g.valid.length).fill(-1);g.links=new Map();let part=0;
+ for(let seed=0;seed<g.valid.length;seed++){if(!g.valid[seed]||g.component[seed]>=0)continue;const queue=[seed];g.component[seed]=part;
+  for(let i=0;i<queue.length;i++){const k=queue[i],links=[];g.links.set(k,links);for(const n of [k-1,k+1,k-g.w,k+g.w])if(g.valid[n]&&Math.abs(k%g.w-n%g.w)+Math.abs(Math.floor(k/g.w)-Math.floor(n/g.w))===1&&playtestDeckSegment(g.point(k),g.point(n))){links.push(n);if(g.component[n]<0){g.component[n]=part;queue.push(n);}}}
+  part++;
+ }
+ d.gates=[];for(const side of [-1,1])for(let x=x0+1.5;x<x1-1.4;x+=2.1){const z=side<0?z0:z1,k=g.nearest(x,z+side*1.6,1.05);if(k<0)continue;const p=g.point(k),inside=[p[0],z-side*1.4];if(p[0]>x0+1&&p[0]<x1-1&&playtestDeckSegment(p,inside,true))d.gates.push({k,inside,side,z});}
+ const withGate=new Set(d.gates.map(gate=>g.component[gate.k]));
+ for(let k=0;k<g.valid.length;k++)if(g.valid[k]&&!withGate.has(g.component[k]))g.valid[k]=0;
+ d.waypoints=d.waypoints.filter(k=>g.valid[k]);for(const gate of d.gates)if(!d.waypoints.some(k=>g.component[k]===g.component[gate.k]))d.waypoints.push(gate.k);
+ return g;
+}
+function playtestDeckFree(x,z,pool=false,r=.66){
+ const D=TOWER.deck,[x0,x1,z0,z1]=TOWER.pool,inside=x>x0&&x<x1&&z>z0&&z<z1;
+ if(inside&&!pool)return false;
+ if(!inside&&![[0,0],[r,0],[-r,0],[0,r],[0,-r]].every(([dx,dz])=>TOWER.solids.some(b=>Math.abs(b.h-D)<.1&&x+dx>=b.x0&&x+dx<=b.x1&&z+dz>=b.z0&&z+dz<=b.z1))){
+  if(!pool||x<x0+r||x>x1-r||z<z0-r||z>z1+r)return false;
+ }
+ for(const b of PLAYTEST_DECK.boxes||solids){if(b.h<=D+STEP||(b.y0??0)>=D+2.2||x<b.x0-r||x>b.x1+r||z<b.z0-r||z>b.z1+r)continue;const dx=x-clamp(x,b.x0,b.x1),dz=z-clamp(z,b.z0,b.z1);if(dx*dx+dz*dz<r*r)return false;}
+ return true;
+}
+function playtestDeckSegment(a,b,pool=false){const n=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/.18));for(let i=0;i<=n;i++)if(!playtestDeckFree(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n,pool))return false;return true;}
+function playtestDeckPath(g,a,b,blocked=new Set()){
+ if(a<0||b<0)return null;const parents=new Int32Array(g.valid.length).fill(-2),q=[a];parents[a]=-1;
+ for(let i=0;i<q.length;i++){const p=q[i];if(p===b){const path=[];for(let k=b;k!==-1;k=parents[k])path.push(g.point(k));return path.reverse();}for(const k of g.links.get(p)||[]){if(!g.valid[k]||blocked.has(k)||parents[k]!==-2)continue;parents[k]=p;q.push(k);}}
+ return null;
+}
+function playtestDeckMove(e,target,dt,speed,pool=false){
+ const dx=target[0]-e.x,dz=target[1]-e.z,d=Math.hypot(dx,dz);if(d<.1){e.vx=e.vz=0;return true;}
+ const step=Math.min(d,dt*speed),x=e.x+dx/d*step,z=e.z+dz/d*step;
+ e.yaw+=angDiff(Math.atan2(dx,dz),e.yaw)*damp(7,dt);
+ if(!playtestDeckFree(x,z,pool)||(!P.inside&&Math.abs(P.y-e.y)<1.5&&Math.hypot(x-P.x,z-P.z)<1.24&&Math.hypot(x-P.x,z-P.z)<=Math.hypot(e.x-P.x,e.z-P.z)+.001)){e.vx=e.vz=0;return false;}
+ // Deterministic yielding keeps a stopped swimmer or dancer from being pushed through a wall.
+ for(const [peer,s]of PLAYTEST_DECK.actors){if(peer===e||peer.hidden||peer.state==='ko'||Math.abs(peer.y-e.y)>1.3)continue;const old=Math.hypot(peer.x-e.x,peer.z-e.z),next=Math.hypot(peer.x-x,peer.z-z);if(next<1.14&&next<old-.001){const active=e.deckActivity,priority=['poolApproach','enter','leave'].includes(active.stage);if(priority&&(['walk','dance'].includes(s.stage)||s.stage==='poolApproach'&&(active.stage!=='poolApproach'||active.index<s.index)))s.yieldTo=e;e.vx=e.vz=0;return false;}}
+ e.x=x;e.z=z;e.vx=dx/d*speed;e.vz=dz/d*speed;return false;
+}
+function stepPlaytestDeck(e,dt){
+ const d=PLAYTEST_DECK,D=TOWER.deck;
+ if(!cityPlaytestActive()||!skydeckCollisionReady||!e.skydeckResident||!e.rig.mocap||e.staffRole==='hacker'||e.inHeli||e.bullyTour||e.transitRide||e.state==='ko'||e.deletedCast||isDeletedCharacter(e.char))return false;
+ if(!e.deckActivity&&(!actorOnSkydeck(e)||Math.abs(e.y-D)>2))return false;
+ if(Math.hypot(P.x-TOWER.center[0],P.z-TOWER.center[1])>95||Math.abs(P.y-D)>30){e.vx=e.vz=0;return true;}
+ const record=CHARACTER_PLACEMENT.records[placementKey(e)];if(record?.deleted||CHARACTER_PLACEMENT.drag?.actor===e)return false;
+  // Don't animate the low-detail placeholder while an imported skin is still loading.
+ if(!e.rig.glb?.report.skinned)return false;
+ const g=playtestDeckGrid();let s=e.deckActivity;
+ if(!s||s.record!==record||s.grid!==g){if(record)characterPlacementStep(e);const start=g.nearest(e.x,e.z,record?4.5:11,p=>Math.hypot(P.x-p[0],P.z-p[1])>=1.35&&![...d.actors].some(([a])=>a!==e&&!a.hidden&&Math.abs(a.y-D)<1.6&&Math.hypot(a.x-p[0],a.z-p[1])<1.55));if(start<0)return false;const p=g.point(start),index=s?.index??d.counter++;if(!playtestDeckFree(...p)||Math.hypot(P.x-p[0],P.z-p[1])<1.35||[...d.actors].some(([a])=>a!==e&&!a.hidden&&Math.hypot(a.x-p[0],a.z-p[1])<1.55))return false;
+  e.x=p[0];e.z=p[1];e.y=D;if(e.char==='bully'){e.scale=1;e.rig.root.scale.setScalar(1);}e.sitting=false;e.pose=e.mhPose=e.customPose=null;e.guestRoute=null;s=e.deckActivity={index,record,grid:g,stage:'walk',component:g.component[start],elapsed:0,time:9+index%9,route:null,goal:0,stalled:0};d.actors.set(e,s);
+ }
+ e.follow=false;e.grounded=true;e.swimming=false;e.tanning=false;e.pose=null;e.mhPose=null;e.customPose=null;e.collisionFloor=undefined;e.rig.idleClip='idle';if(e.glass)e.glass.visible=false;
+ s.elapsed+=dt;s.time-=dt;const before=[e.x,e.z];
+ const occupied=()=>{const blocked=new Set();for(const [p]of d.actors)if(p!==e&&!p.hidden&&Math.abs(p.y-D)<1&&Math.hypot(p.x-e.x,p.z-e.z)<17){const ix=Math.round((p.x-g.x0)/g.step),iz=Math.round((p.z-g.z0)/g.step);for(let z=Math.max(0,iz-2);z<=Math.min(g.h-1,iz+2);z++)for(let x=Math.max(0,ix-2);x<=Math.min(g.w-1,ix+2);x++){const k=z*g.w+x,q=g.point(k);if(Math.hypot(p.x-q[0],p.z-q[1])<1.16)blocked.add(k);}}return blocked;};
+ const routeTo=(k,blocks=occupied())=>{const start=g.nearest(e.x,e.z,3);s.route=playtestDeckPath(g,start,k,blocks)||playtestDeckPath(g,start,k);s.goalCell=k;return !!s.route;};
+ const traverse=()=>{if(!s.route?.length)return false;if(playtestDeckMove(e,s.route[0],dt,1.18))s.route.shift();return !s.route.length;};
+ if(s.yieldTo){const other=s.yieldTo;if(!d.actors.has(other)||Math.hypot(e.x-other.x,e.z-other.z)>2.2){s.yieldTo=null;s.yieldPoint=null;}
+  else {if(!s.yieldPoint){const away=Math.atan2(e.z-other.z,e.x-other.x);for(const offset of [1.57,-1.57,.8,-.8,0]){const x=e.x+Math.cos(away+offset)*1.8,z=e.z+Math.sin(away+offset)*1.8,k=g.nearest(x,z,1.3,p=>Math.hypot(p[0]-other.x,p[1]-other.z)>1.65&&![...d.actors].some(([a])=>a!==e&&!a.hidden&&Math.abs(a.y-D)<1.6&&Math.hypot(a.x-p[0],a.z-p[1])<1.25));if(k>=0&&g.component[k]===s.component&&playtestDeckSegment([e.x,e.z],g.point(k))){s.yieldPoint=g.point(k);break;}}}
+   if(s.yieldPoint){e.y=D;s.route=null;if(playtestDeckMove(e,s.yieldPoint,dt,.9)){s.yieldTo=null;s.yieldPoint=null;}return true;}s.yieldTo=null;
+  }
+ }
+ if(s.stage==='walk'){
+  e.y=D;if(!s.route?.length&&s.elapsed>=(s.routeRetryAt||0)){s.routeRetryAt=s.elapsed+.4;const heading=(s.index*2.4+s.goal++*2.1),k=g.nearest(e.x+Math.cos(heading)*4,e.z+Math.sin(heading)*4,4,p=>Math.hypot(e.x-p[0],e.z-p[1])>1.8);if(k>=0&&g.component[k]===s.component)routeTo(k);}traverse();
+  if(s.time<=0&&!d.gates.some(gate=>{const p=g.point(gate.k);return Math.hypot(e.x-p[0],e.z-p[1])<1.35;})){s.stage='dance';s.time=7+s.index%5;s.route=null;}
+ }else if(s.stage==='dance'){
+  e.y=D;e.vx=e.vz=0;e.pose='dance';e.danceOff=s.index*.41;
+  if(s.time<=0){s.wantsPoolSince??=s.elapsed;const swimming=[...d.actors.values()].filter(v=>v.gate);const free=d.gates.filter(gate=>g.component[gate.k]===s.component&&!swimming.some(v=>v.gate===gate||v.gate.side===gate.side&&Math.abs(v.gate.inside[0]-gate.inside[0])<1.85)).sort((a,b)=>Math.hypot(e.x-a.inside[0],e.z-a.inside[1])-Math.hypot(e.x-b.inside[0],e.z-b.inside[1]));const blocks=occupied(),waiter=[...d.actors.values()].some(v=>v!==s&&v.stage==='dance'&&v.time<=0&&(v.swims||0)<(s.swims||0)),gate=!waiter&&swimming.length<6&&swimming.filter(v=>v.stage==='poolApproach').length<2&&free.find(gate=>routeTo(gate.k,blocks));if(gate){s.gate=gate;s.stage='poolApproach';s.time=Math.max(14,s.route.length*g.step/1.18+8);s.wantsPoolSince=null;}else{s.stage='walk';s.time=4+s.index%4;}}
+ }else if(s.stage==='poolApproach'){
+  if(traverse()){s.stage='enter';s.time=12;}else if(s.time<=0){s.stage='walk';s.gate=null;s.route=null;s.time=7;}
+ }else if(s.stage==='enter'||s.stage==='leave'){
+  const k=s.gate,enter=s.stage==='enter',point=enter?k.inside:g.point(k.k),arrived=playtestDeckMove(e,point,dt,.68,true),depth=clamp((k.z-e.z)*k.side/1.35,0,1);
+  e.y=D-depth*1.3;e.swimming=depth>.35;e.pose=e.swimming?'swim':null;e.collisionFloor=D;
+  if(arrived){if(enter){s.stage='swim';s.swims=(s.swims||0)+1;s.time=9+s.index%6;s.goal=0;}else{s.stage='walk';s.gate=null;s.time=12+s.index%8;s.route=null;e.y=D;}}
+ }else if(s.stage==='swim'){
+  const [, ,z0,z1]=TOWER.pool,mid=(z0+z1)/2;
+  const target=[s.gate.inside[0],s.goal%2?s.gate.inside[1]:mid+s.gate.side*.8];
+  e.y=D-1.3;e.pose='swim';e.swimming=true;e.collisionFloor=D;
+  if(s.time<=0){if(playtestDeckMove(e,s.gate.inside,dt,.67,true))s.stage='leave';}
+  else if(playtestDeckMove(e,target,dt,.66,true))s.goal++;
+ }
+ if(Math.hypot(e.x-before[0],e.z-before[1])<.001&&['walk','poolApproach'].includes(s.stage)){s.stalled+=dt;if(s.stalled>2){if(s.stage==='poolApproach')routeTo(s.gate.k);else s.route=null;s.stalled=0;}} else s.stalled=0;
+ return true;
+}
+
+// Opt-in geographic playtest. Legacy grid population and traffic remain disabled.
+const PLAYTEST_GANG_NAMES={'ot-boys':'OT Boys','the-dragons':'The Dragons','the-dogs':'The Dogs','ocho-kings':'Ocho Kings',scallywags:'Scallywags',police:'Police'};
+const PLAYTEST_GANG_COLORS={'ot-boys':'#31ba95','the-dragons':'#ed674e','the-dogs':'#cb81de','ocho-kings':'#e7a050',scallywags:'#d8cb69',police:'#62bfe8'};
+const CITY_PLAYTEST={cap:10,groupCap:3,graph:null,territories:null,territoryAt:()=>null,actors:new Map(),candidates:[],loads:new Map(),chunks:new Map(),pending:null,job:null,error:null,reviewAt:0,acc:0,epoch:0,spawned:0,cleaned:0,confrontations:0,intents:{home:0,cross:0,held:0},lastEvents:[],active:false};
+function cityPlaytestActive(){return CITY_PLAYTEST_REQUESTED&&geographicWorldActive()&&game.mode==='roam';}
+function playtestLog(type,details){const list=CITY_PLAYTEST.lastEvents;list.push({type,...details});if(list.length>30)list.shift();}
+const playtestNormal=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function playtestFaction(group){const n=playtestNormal(group?.name);return ({otboys:'ot-boys',dragons:'the-dragons',thedragons:'the-dragons',dogs:'the-dogs',thedogs:'the-dogs',ochokings:'ocho-kings',scallywags:'scallywags',scallywagindustries:'scallywags',police:'police',cyberpolice:'police',theoutlanders:'outlanders',outlanders:'outlanders',rednotice:'red-notice'})[n]||group?.id||null;}
+function playtestRivals(a,b){return !!a&&!!b&&a!==b&&!['police','red-notice','outlanders'].includes(a)&&!['police','red-notice','outlanders'].includes(b)&&!([a,b].includes('ocho-kings')&&[a,b].includes('scallywags'));}
+function playtestClass(id,recipe){
+ if(recipe&&Object.prototype.hasOwnProperty.call(recipe,'classId'))return recipe.classId||null;
+ if(CHAR_DB[id]?.classId)return CHAR_DB[id].classId;
+ let hash=2166136261;for(const c of id)hash=Math.imul(hash^c.charCodeAt(0),16777619);
+ return CC_GAME.characterClasses[(hash>>>0)%CC_GAME.characterClasses.length].id;
+}
+function playtestRoster(){
+ const rows=[],saved=CC.ui.saved(),deck=new Set(enemies.filter(e=>e.skydeckResident&&!e.deletedCast&&!e.hidden).map(e=>e.char));
+ let castSaved={};try{castSaved=JSON.parse(localStorage.getItem('scally_cc_cast_v1')||'{}')||{};}catch{}
+ const add=(id,group,recipe=null)=>{if(!group||group.type!=='gang'||isDeletedCharacter(id)||CC_GAME.isRogueCharacter(id,recipe))return;const faction=playtestFaction(group),classId=playtestClass(id,recipe);if(CHAR_DB[id])CHAR_DB[id].classId=classId;rows.push({id,group,faction,recipe,classId,deck:deck.has(id)||id==='bully'});};
+ for(const id of Object.keys(CHAR_DB))if(!id.startsWith('cc_'))add(id,castGroupInfo(CC_GAME.castGroup(id)),CC_GAME._castRecipes?.[id]||castSaved[id]);
+ for(const recipe of Object.values(saved))if(!recipe.fromCast&&recipe.group)add('cc_'+recipe.id,castGroupInfo(recipe.group),recipe);
+ return rows;
+}
+function playtestStart(){
+ const s=CITY_PLAYTEST;if(s.job)return;
+ s.job=Promise.all([geographicJSON('config/playtest-territories.json'),geographicJSON('config/playtest-pedestrian-network.json'),...['ot-boys','ocho-kings','the-dogs','the-dragons','the-outlanders'].map(id=>geographicJSON('config/'+id+'-home.json'))]).then(([territories,data,...homes])=>{
+  s.territories=territories;s.territoryAt=playtestTerritoryResolver(territories);s.graph=createPlaytestPatrolGraph(data,s.territoryAt);s.homes=new Map();for(const home of homes)for(const member of home.members||[])s.homes.set(member.id,member.xz);
+  navStaticCaches.clear?.();mapDirty=true;stTick=0;
+ }).catch(e=>{s.error=e.message;console.warn('[City playtest]',e);});
+}
+function playtestChunk(x,z){
+ const s=CITY_PLAYTEST,key=Math.floor(x/250)+'_'+Math.floor(z/250)+'.json',promise=BRICKELL_GEOGRAPHY.chunks.get(key);if(!promise){s.chunks.delete(key);return false;}
+ let rec=s.chunks.get(key);if(rec?.promise!==promise){rec={promise,group:null};s.chunks.set(key,rec);promise.then(g=>{if(s.chunks.get(key)===rec)rec.group=g;}).catch(()=>{});return false;}
+ return !!rec.group?.userData.surfacesReady&&BRICKELL_GEOGRAPHY.floorData.has(key)&&MAPPED_CITY.groups.has(key)&&MAPPED_CITY.colliders.has(key);
+}
+function playtestGround(x,z,r=.72){
+ if(!playtestChunk(x,z))return null;const y=CC_GAME.portGroundAt(x,z,.1);if(y===null||y<0||y>.12)return null;
+ for(let i=0;i<8;i++){const a=i*Math.PI/4,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;if(!playtestChunk(px,pz))return null;const h=CC_GAME.portGroundAt(px,pz,.1);if(h===null||h<0||Math.abs(h-y)>.08)return null;}
+ return y;
+}
+function playtestClear(x,z,actor=null,spawn=false){
+ const r=actor?.patrolRadius||.72,y=playtestGround(x,z,r);if(y===null)return null;
+ for(const b of solids){if(b===actor?.patrolBody||b.h<=y+STEP||(b.y0??0)>=y+1.95||x<b.x0-r||x>b.x1+r||z<b.z0-r||z>b.z1+r)continue;const dx=x-clamp(x,b.x0,b.x1),dz=z-clamp(z,b.z0,b.z1);if((b.storeShape?storeDistanceSquared(b,x,z):dx*dx+dz*dz)<r*r)return null;}
+ if(!P.inside&&Math.abs(P.y-y)<1.9&&Math.hypot(P.x-x,P.z-z)<(spawn?6:r+shieldRadius(P)+.13))return null;
+ for(const q of enemies){if(q===actor||q.hidden||q.deletedCast||q.state==='ko'||Math.abs(q.y-y)>1.9)continue;if(!q.cityPatrol&&!q.commandManaged&&!q.skydeckResident&&!activePoliceWarActor(q))continue;if(Math.hypot(q.x-x,q.z-z)<r+(q.patrolRadius||shieldRadius(q))+.12)return null;}
+ return y;
+}
+function playtestPassiveBody(e){const r=e.patrolRadius-.16,b=e.patrolBody;if(e.hidden||e.state==='ko'){b.h=0;return;}Object.assign(b,{x0:e.x-r,x1:e.x+r,z0:e.z-r,z1:e.z+r,y0:e.y,h:e.y+1.92});}
+function playtestRelease(e,reason){
+ if(!CITY_PLAYTEST.actors.delete(e.char))return;CITY_PLAYTEST.cleaned++;e.hidden=true;const body=solids.indexOf(e.patrolBody);if(body>=0)solids.splice(body,1);const at=enemies.indexOf(e);if(at>=0)enemies.splice(at,1);
+ if(CHARACTER_PLACEMENT.actors.get(e.placementKey)===e)CHARACTER_PLACEMENT.actors.delete(e.placementKey);
+ e.rig.root.parent?.remove(e.rig.root);e.rig.mixer.stopAllAction();e.rig.mixer.uncacheRoot(e.rig.root);CAST_RIGS.delete(e.rig);DELETED_RIGS.delete(e.rig);
+ e.rig.glb?.holder?.traverse(o=>{if(o.isSkinnedMesh)e.patrolOwned.skeletons.add(o.skeleton);});
+ e.bar?.g.parent?.remove(e.bar.g);for(const g of e.patrolOwned.geometries)g.dispose();for(const m of e.patrolOwned.materials)m.dispose();for(const t of e.patrolOwned.textures)t.dispose();for(const sk of e.patrolOwned.skeletons)sk.dispose?.();
+ playtestLog('cleanup',{id:e.char,reason});
+}
+async function playtestLoad(entry){
+ if(CHAR_MODELS[entry.id])return CHAR_MODELS[entry.id];
+ if(entry.id.startsWith('cc_')){const r=entry.recipe,b=r.preserveImported?await CC_GAME.buildImportedBody(r.importedModelId||r.fromCast,r):await CC.build(CC.ui.finalRecipe(r),{lite:false});CHAR_DB[entry.id]={name:r.name,sex:r.sex,real:entry.group.name,group:entry.group.name,classId:entry.classId};return CHAR_MODELS[entry.id]={scene:b.scene,animations:[]};}
+ return CHAR_MODELS[entry.id]=await loadGLBCharacter(CHAR_SRC(entry.id),entry.id);
+}
+async function playtestSpawn(entry,point){
+ const s=CITY_PLAYTEST,token=s.epoch,g=s.graph,node=g.nodes[point.id];let e=null;
+ try{
+  await playtestLoad(entry);if(token!==s.epoch||!cityPlaytestActive()||P.inside||PLAY_AS===entry.id||s.actors.size>=s.cap||s.actors.has(entry.id)||isDeletedCharacter(entry.id))return;
+  const [,x,z]=node,y=playtestClear(x,z,null,true);if(y===null||Math.hypot(x-P.x,z-P.z)>135)return;
+  const gi=entry.group.gi>=0?entry.group.gi:entry.faction==='scallywags'?SCALLY:-1,group=GANGS[gi]||{...GANGS[SCALLY],name:entry.group.name,color:parseInt(String(entry.group.color||'#a8bed0').replace('#',''),16)||0xa8bed0,route:[[x,z]],spots:[[x,z]]};
+  gangCast=entry.id;e=makeGangster(group,gi,x,z,0,'patrol','idle');e.rig.root.visible=false;e.hidden=true;
+  const owned={geometries:new Set(),materials:new Set(),textures:new Set(),skeletons:new Set()};e.patrolOwned=owned;
+  const base=e.rig.root;for(const root of [base,e.bar.g])root.traverse(o=>{if(o.geometry)owned.geometries.add(o.geometry);for(const m of [].concat(o.material||[])){owned.materials.add(m);for(const v of Object.values(m))if(v?.isTexture)owned.textures.add(v);}});
+  const body={h:0,x0:x,x1:x,z0:z,z1:z,y0:y,cityPatrol:true};
+  Object.assign(e,{cityPatrol:true,commandId:'patrol:'+entry.id,geographicPosition:true,groupId:entry.group.id,myGroup:entry.group.id,patrolFaction:entry.faction,patrolHome:point.zone,patrolNode:point.id,patrolSpawn:point.id,patrolRadius:.72,patrolBody:body,patrolWait:1+Math.random()*3,patrolBlocked:new Set(),patrolPlan:null,classId:entry.classId,y,homeY:y,scale:1,placementKey:'city-patrol:'+entry.id,wide:true});
+  e.rig.root.scale.setScalar(1);s.actors.set(entry.id,e);solids.push(body);CAST_RIGS.delete(e.rig);dressNpc(e.rig);
+  e.rig.root.traverse(o=>{if(o.isSkinnedMesh)owned.skeletons.add(o.skeleton);for(const m of [].concat(o.material||[]))owned.materials.add(m);});
+  if(!e.rig.glb?.report.skinned)throw Error('uploaded skin cannot be animated');
+  applyStats(e,entry.id);const weapon=entry.recipe?.weapon||(entry.classId==='shooter'?'pistol':'fists');armNpc(e,weapon);if(e.weaponObj)e.weaponObj.visible=false;
+  for(let i=0;i<12;i++)animateRig(e.rig,e,1/60,0);
+  if(playtestClear(x,z,e,true)===null){playtestRelease(e,'spawn occupied');return;}
+  e.hidden=false;playtestPassiveBody(e);s.spawned++;playtestLog('spawn',{id:e.char,faction:e.patrolFaction,zone:point.zone,node:node[0],classId:e.classId});
+ }catch(error){if(e)playtestRelease(e,error.message);s.loads.set(entry.id,error.message);playtestLog('model held',{id:entry.id,reason:error.message});console.warn('[City patrol]',entry.id,error);}
+}
+function playtestAdmit(){
+ const s=CITY_PLAYTEST;if(s.pending||s.actors.size>=s.cap||Math.abs(P.y)>8||P.inside||!SKYDECK_STAFF.ready||skydeckSpawnPromise){s.admission={hold:s.pending?'pending':s.actors.size>=s.cap?'population cap':P.inside?'interior':'altitude'};return;}
+ const choices=s.graph.near(P.x,P.z,125).filter(p=>p.d>11&&p.d<125&&s.graph.zone[p.id]!=='police');
+ const groups=new Map();for(const actor of s.actors.values())groups.set(actor.patrolFaction,(groups.get(actor.patrolFaction)||0)+1);
+ const roster=s.candidates.filter(e=>!e.deck&&PLAY_AS!==e.id&&!s.actors.has(e.id)&&!s.loads.has(e.id)&&(groups.get(e.faction)||0)<s.groupCap);
+ s.admission={nearNodes:choices.length,roster:roster.length,checks:0};
+ const ordered=roster.sort((a,b)=>(groups.get(a.faction)||0)-(groups.get(b.faction)||0)||a.id.localeCompare(b.id));
+ for(const entry of ordered){const owned=Object.hasOwn(PLAYTEST_GANG_NAMES,entry.faction)?entry.faction:null,home=s.homes.get(entry.id),r=home&&entry.faction==='outlanders'?110:Infinity;
+  const points=choices.filter(p=>{const [,x,z]=s.graph.nodes[p.id];return (owned?s.graph.zone[p.id]===owned:entry.faction==='outlanders'||!!s.graph.zone[p.id])&&(!home||Math.hypot(x-home[0],z-home[1])<r);});
+  if(!owned&&!home&&entry.faction!=='red-notice'&&entry.group.gi>=0){const point=GANGS[entry.group.gi]?.spots?.[0];if(!point||Math.hypot(P.x-point[0],P.z-point[1])>150)continue;}
+  for(const point of points.slice(0,40)){if(++s.admission.checks>220)return;const [,x,z]=s.graph.nodes[point.id];if(playtestClear(x,z,null,true)===null)continue;
+   const playerView=actorInView({x,y:.06,z});if(playerView&&point.d<22)continue;
+   s.pending=playtestSpawn(entry,{id:point.id,zone:s.graph.zone[point.id]}).finally(()=>{s.pending=null;});return;
+  }
+ }
+}
+function playtestWalk(e,x,z,dt,speed=1.38){
+ const dx=x-e.x,dz=z-e.z,d=Math.hypot(dx,dz);if(d<.08){e.vx=e.vz=0;return 'arrived';}const step=Math.min(d,dt*speed),nx=e.x+dx/d*step,nz=e.z+dz/d*step,y=playtestClear(nx,nz,e);
+ e.yaw+=angDiff(Math.atan2(dx,dz),e.yaw)*damp(8,dt);if(y===null){e.vx=e.vz=0;return 'blocked';}
+ e.x=nx;e.y=y;e.z=nz;e.vx=dx/d*speed;e.vz=dz/d*speed;return 'walking';
+}
+function playtestPlan(e){
+ const s=CITY_PLAYTEST,g=s.graph;if(e.patrolBlocked.size>32)e.patrolBlocked.clear();
+ const zone=g.zone[e.patrolNode],intent=zone!==e.patrolHome?'return':playtestPatrolIntent();
+ if(intent!=='return')s.intents[intent]++;
+ const choose=intent==='return'?'cross':intent,home=intent==='return'?zone:e.patrolHome;
+ const path=g.plan(e.patrolNode,home,choose,e.patrolBlocked,id=>{const p=g.nodes[id];return Math.hypot(p[1]-P.x,p[2]-P.z)<155&&playtestChunk(p[1],p[2])&&(intent!=='return'||g.zone[id]===zone||!g.zone[id]||g.zone[id]===e.patrolHome);});
+ if(!path){s.intents.held++;e.patrolWait=3+Math.random()*3;return;}
+ e.patrolPlan=path;e.patrolIntent=intent;e.patrolStall=0;
+}
+function playtestFight(e,target,dt){
+ const dp=Math.hypot(target.x-e.x,target.z-e.z);e.vx=e.vz=0;e.yaw+=angDiff(Math.atan2(target.x-e.x,target.z-e.z),e.yaw)*damp(9,dt);
+ const visible=dp<22&&Math.abs(target.y-e.y)<1.7&&playtestSight(e,target);
+ e.patrolHasSight=visible;if(!visible){e.patrolLost=(e.patrolLost||0)+dt;return e.patrolLost<4;}
+ e.patrolLost=0;if(e.weaponObj)e.weaponObj.visible=true;
+ if(e.patrolWarning>0){e.patrolWarning-=dt;return true;}
+ if(e.stun>0)return true;
+ const dx=(target.x-e.x)/(dp||1),dz=(target.z-e.z)/(dp||1);
+ if(e.weapon==='pistol'){e.aimAmt=(e.aimAmt||0)+(1-(e.aimAmt||0))*damp(8,dt);e.aimPoint=e.aimPoint||new V3();chest(target,e.aimPoint);e.npcAim=true;if(e.fireCool<=0)npcFire(e,target);}
+ else if(e.atk){e.atk.t+=dt;if(!e.atk.hit&&e.atk.t>=e.atk.hitAt){e.atk.hit=true;if(dp<e.atk.reach+.45)damageChar(target,e.atk.dmg,dx,dz,'melee',e);}if(e.atk.t>=e.atk.dur){e.atk=null;e.cool=.7;}}
+ else if(dp>1.7)playtestWalk(e,target.x,target.z,dt,1.8);
+ else if(e.cool<=0){const m=MELEE[e.weapon==='knife'?'knife':e.weapon==='baton'?'baton':'jab'];e.atk={...m,t:0,hitAt:m.hit,hit:false};}
+ return true;
+}
+function playtestSight(a,b){return POLICE_WORLD.ready?policeLOS({x:a.x,y:a.y+1.35,z:a.z},{x:b.x,y:b.y+1.25,z:b.z}):losClear(a.x,a.z,b.x,b.z);}
+function playtestTarget(e){
+ const s=CITY_PLAYTEST,here=s.territoryAt(e.x,e.z);
+ for(const target of [...s.actors.values(),P]){
+  if(target===e||target.hidden||target.state==='ko'||target.hp<=0||target.police||target.inside||isRedNoticeActor(target)||Math.abs(target.y-e.y)>1.6||Math.hypot(target.x-e.x,target.z-e.z)>19)continue;
+  const rival=target===P?playtestFaction(castGroupInfo(CC_GAME.castGroup(PLAY_AS))):target.patrolFaction;
+  if(!playtestRivals(e.patrolFaction,rival)||here!==e.patrolFaction&&here!==rival||s.territoryAt(target.x,target.z)!==here||!playtestSight(e,target))continue;
+  return target;
+ }
+ return null;
+}
+function playtestStepActor(e,dt){
+ const s=CITY_PLAYTEST;if(e.state==='ko'){e.vx=e.vz=0;e.downT=(e.downT||0)+dt;if(e.downT>12)playtestRelease(e,'return to turf');else playtestPassiveBody(e);return;}
+ if(!playtestChunk(e.x,e.z)||e.hidden&&playtestClear(e.x,e.z,e)===null){e.hidden=true;e.vx=e.vz=0;playtestPassiveBody(e);return;}e.hidden=false;
+ for(const k of ['flash','hurt','stun','cool','fireCool','recoil'])e[k]=Math.max(0,(e[k]||0)-dt);
+ e.mechCheck=(e.mechCheck||0)-dt;if(e.mechCheck<=0){e.mechCheck=.4;const threat=POLICE_WORLD.command.units.find(u=>u.kind==='mech'&&u.visual?.root.visible&&Math.hypot(u.x-e.x,u.z-e.z)<38&&Math.abs(u.y-e.y)<44&&policeLOS({x:u.x,y:u.y+3,z:u.z},{x:e.x,y:e.y+1.3,z:e.z}));if(threat)e.patrolFear=3;}
+ if(e.patrolFear>0){e.patrolFear-=dt;e.target=null;e.fight=null;e.aimAmt=0;e.atk=null;e.patrolPlan=null;e.patrolRecover=true;if(e.weaponObj)e.weaponObj.visible=false;const p=s.graph.nodes[e.patrolNode];playtestWalk(e,p[1],p[2],dt,2.1);playtestPassiveBody(e);return;}
+ e.patrolScan=(e.patrolScan||0)-dt;
+ if(e.patrolScan<=0){e.patrolScan=.4;if(!e.target||e.target.state==='ko'||e.target.hidden||e.target!==P&&!s.actors.has(e.target.char)){
+  e.target=playtestTarget(e);if(e.target){e.patrolWarning=1.3;e.patrolLost=0;e.fight={playerHunt:e.target===P,over:false,fighters:[e,e.target],pos:{x:e.x,z:e.z}};s.confrontations++;playtestLog('confrontation',{id:e.char,target:e.target===P?'player':e.target.char,zone:s.territoryAt(e.x,e.z)});if(Math.hypot(P.x-e.x,P.z-e.z)<35)showBanner('Rival confrontation',e.gang.name+' challenges a trespasser');}
+ }}
+ if(e.target&&e.target.state!=='ko'&&!e.target.hidden&&playtestFight(e,e.target,dt)){
+  if(e.patrolWarning<=0&&e.patrolHasSight){e.patrolReport=(e.patrolReport||0)-dt;if(e.patrolReport<=0){e.patrolReport=2.1;policeReportCrime('gangConfrontation',e,e.target);}}
+  playtestPassiveBody(e);return;
+ }
+ if(e.fight){e.fight=null;e.target=null;e.atk=null;e.aimAmt=0;e.patrolPlan=null;e.patrolRecover=true;e.npcAim=false;if(e.weaponObj)e.weaponObj.visible=false;}
+ if(e.stun>0){e.vx=e.vz=0;return;}
+ if(e.patrolWait>0){e.patrolWait-=dt;e.vx=e.vz=0;playtestPassiveBody(e);return;}
+ if(e.patrolRecover){const p=s.graph.nodes[e.patrolNode],move=playtestWalk(e,p[1],p[2],dt);if(move==='arrived')e.patrolRecover=false;playtestPassiveBody(e);return;}
+ if(!e.patrolPlan?.length)playtestPlan(e);
+ if(e.patrolPlan?.length){const next=e.patrolPlan[0],p=s.graph.nodes[next.id],move=playtestWalk(e,p[1],p[2],dt);
+  if(move==='arrived'){e.patrolNode=next.id;e.patrolPlan.shift();e.patrolStall=0;if(!e.patrolPlan.length)e.patrolWait=2+Math.random()*3;}
+  else if(move==='blocked'){e.patrolStall+=dt;if(e.patrolStall>3){e.patrolBlocked.add(next.edge);e.patrolPlan=null;e.patrolRecover=true;e.patrolWait=1.5;e.patrolStall=0;}}
+  else e.patrolStall=0;
+ }
+ playtestPassiveBody(e);
+}
+function updateCityPlaytest(dt,now){
+ const s=CITY_PLAYTEST;if(!cityPlaytestActive()){if(s.active){s.active=false;s.epoch++;for(const e of [...s.actors.values()])playtestRelease(e,'inactive');}return;}s.active=true;playtestStart();
+ for(const [e]of PLAYTEST_DECK.actors)if(e.deletedCast||e.hidden||!e.rig.root.parent)PLAYTEST_DECK.actors.delete(e);
+ if(!s.graph)return;
+ if(now>=s.reviewAt){s.reviewAt=now+.65;s.candidates=playtestRoster();const byId=new Map(s.candidates.map(e=>[e.id,e]));
+  for(const [key,rec]of s.chunks)if(BRICKELL_GEOGRAPHY.chunks.get(key)!==rec.promise)s.chunks.delete(key);
+  for(const e of [...s.actors.values()]){const entry=byId.get(e.char);if(!entry||entry.deck||e.char===PLAY_AS||Math.hypot(e.x-P.x,e.z-P.z)>165||Math.abs(P.y-e.y)>18||P.inside||entry.faction!==e.patrolFaction)playtestRelease(e,'outside patrol activation');else e.classId=entry.classId;}
+  playtestAdmit();
+ }
+ s.acc=Math.min(.15,s.acc+dt);while(s.acc>=.05){s.acc-=.05;for(const e of s.actors.values())playtestStepActor(e,.05);}
+}
+const updateTurfBeforePlaytest=updateTurf;
+updateTurf=function(){if(!cityPlaytestActive()||!CITY_PLAYTEST.territories||P.inside)return updateTurfBeforePlaytest();const id=CITY_PLAYTEST.territoryAt(P.x,P.z),key='playtest:'+(id||'neutral');if(turfNow===key)return;turfNow=key;const name=PLAYTEST_GANG_NAMES[id]||'Neutral ground';$('#turfName').textContent=name;$('#turfSw').style.background=PLAYTEST_GANG_COLORS[id]||'#9aa0b4';};
+function drawPlaytestTerritories(ctx,point){if(!cityPlaytestActive()||!CITY_PLAYTEST.territories)return false;for(const t of CITY_PLAYTEST.territories.territories){const color=PLAYTEST_GANG_COLORS[t.id];ctx.beginPath();t.geometry.coordinates[0].forEach(([x,z],i)=>{const p=point(x,z);if(i)ctx.lineTo(...p);else ctx.moveTo(...p);});ctx.closePath();ctx.fillStyle=color+'20';ctx.strokeStyle=color+'b0';ctx.lineWidth=1.1;ctx.fill();ctx.stroke();}return true;}
+function drawPlaytestTerritoryLabels(ctx,point,reserve,w,h){if(!cityPlaytestActive()||!CITY_PLAYTEST.territories)return false;ctx.font='600 12px sans-serif';for(const t of CITY_PLAYTEST.territories.territories){const ring=t.geometry.coordinates[0],centre=ring.reduce((p,q)=>[p[0]+q[0]/ring.length,p[1]+q[1]/ring.length],[0,0]),[x,y]=point(...centre),name=PLAYTEST_GANG_NAMES[t.id].toUpperCase(),width=ctx.measureText(name).width,box={x:x-width/2,y:y-7,w:width,h:16};if(box.x>8&&box.y>8&&box.x+width<w-8&&box.y+16<h-8&&reserve(box)){ctx.fillStyle=PLAYTEST_GANG_COLORS[t.id];ctx.fillText(name,box.x,box.y+12);}}return true;}
+CC_GAME.cityPlaytest={enabled:cityPlaytestActive,territoryAt:(x,z)=>CITY_PLAYTEST.territoryAt(x,z),stats:()=>({active:cityPlaytestActive(),error:CITY_PLAYTEST.error,admission:CITY_PLAYTEST.admission,loads:Object.fromEntries(CITY_PLAYTEST.loads),territories:CITY_PLAYTEST.territories?.territories.map(x=>x.id)||[],pending:!!CITY_PLAYTEST.pending,cap:CITY_PLAYTEST.cap,registeredGroups:[...new Set(CITY_PLAYTEST.candidates.map(e=>e.group.name))],actors:[...CITY_PLAYTEST.actors.values()].map(e=>({id:e.char,faction:e.patrolFaction,classId:e.classId,zone:CITY_PLAYTEST.territoryAt(e.x,e.z),position:[e.x,e.y,e.z],visible:e.rig.root.visible,clip:e.rig.curName,intent:e.patrolIntent,target:e.target?.char,body:e.patrolBody.h>0})),spawned:CITY_PLAYTEST.spawned,cleaned:CITY_PLAYTEST.cleaned,confrontations:CITY_PLAYTEST.confrontations,intents:{...CITY_PLAYTEST.intents},events:CITY_PLAYTEST.lastEvents.slice(),deck:[...PLAYTEST_DECK.actors].map(([e,s])=>({id:e.char,stage:s.stage,clip:e.rig.curName,skinned:e.rig.glb?.report.skinned,position:[e.x,e.y,e.z]})),poolGates:PLAYTEST_DECK.gates.length})};
+addEventListener('pagehide',()=>{CITY_PLAYTEST.epoch++;for(const e of [...CITY_PLAYTEST.actors.values()])playtestRelease(e,'pagehide');},{once:true});
+
+// Aerial units keep real obstacle clearance while patrolling across the bay.
+const playtestPoliceInitialize=initializePoliceWorld;
+initializePoliceWorld=function(){if(cityPlaytestActive()&&!CITY_PLAYTEST.graph){playtestStart();return CITY_PLAYTEST.job.then(()=>CITY_PLAYTEST.graph?playtestPoliceInitialize():null);}return playtestPoliceInitialize();};
+function seedPlaytestDronePatrols(command){
+ if(!cityPlaytestActive()||!CITY_PLAYTEST.territories)return;
+ const ids=CITY_PLAYTEST.territories.territories.map(t=>t.id),w=POLICE_WORLD;
+ for(const unit of command.units){if(unit.kind!=='drone')continue;const id=ids[unit.slot%ids.length],cameras=w.cameras.filter(c=>CITY_PLAYTEST.territoryAt(c.x,c.z)===id);unit.playtestCircuit=cameras.length?cameras:w.cameras;if(!unit.playtestCircuit.length)continue;
+  const start=unit.playtestCircuit.find(p=>policeBodyClear(unit,{x:p.x,y:22,z:p.z},{x:p.x,y:22,z:p.z},.8,1.2));if(!start)continue;
+  Object.assign(unit,{x:start.x,y:22,z:start.z,state:'patrol',patrolIndex:1,initialPatrol:id});
+ }
+}
+const playtestPoliceMove=policeMoveUnit;
+policeMoveUnit=function(unit,dt){
+ if(!cityPlaytestActive()||unit.kind==='cyborg'||unit.state==='disabled'||unit.state==='repairing'||unit.state==='carried')return playtestPoliceMove(unit,dt);
+ const w=POLICE_WORLD,c=w.command,goal=policeDestination(unit);if(!goal)return;
+ const dx=goal.x-unit.x,dz=goal.z-unit.z,d=Math.hypot(dx,dz),pad=unit.bodyRadius||(unit.kind==='drone'?.75:unit.kind==='mech'?4:8),height=unit.kind==='drone'?1.2:unit.kind==='mech'?12:16;
+ const look=Math.min(46,d),ahead={x:unit.x+dx/(d||1)*look,y:unit.y,z:unit.z+dz/(d||1)*look},here={x:unit.x,y:unit.y,z:unit.z};
+ let altitude=policeGround(unit.x,unit.z,2)+(unit.kind==='drone'?14:unit.kind==='mech'?18:43);
+ for(const b of w.obstacles.segment(here,ahead,pad))if(shuttleSegmentHits(here,ahead,{...b,x0:b.x0-pad,x1:b.x1+pad,z0:b.z0-pad,z1:b.z1+pad}))altitude=Math.max(altitude,b.h+pad+2);
+ const nextY=unit.y+clamp(altitude-unit.y,-8*dt,14*dt),speed=unit.kind==='drone'?POLICE_POLICY.droneSpeed:unit.kind==='mech'?POLICE_POLICY.mechSpeed:POLICE_POLICY.transportSpeed,step=unit.y>=altitude-1?Math.min(d,speed*dt):0;
+ let next={x:unit.x+dx/(d||1)*step,y:nextY,z:unit.z+dz/(d||1)*step};
+ if(!policeBodyClear(unit,here,next,pad,height)){next={...here,y:nextY};if(!policeBodyClear(unit,here,next,pad,height))next=here;}
+ const moved=Math.hypot(next.x-unit.x,next.z-unit.z);unit.travelled+=moved;unit.vx=(next.x-unit.x)/Math.max(.001,dt);unit.vz=(next.z-unit.z)/Math.max(.001,dt);Object.assign(unit,next);unit.currentGoal={...goal};unit.routeUnavailable=false;
+ if(d>.1)unit.yaw=Math.atan2(dx,dz);
+ if(d>4&&moved<.001&&Math.abs(next.y-here.y)<.001){unit.blockedReason='Aerial obstacle hold';return;}unit.blockedReason=null;
+ if(d<3&&Math.abs(unit.y-altitude)<3){
+  if(unit.state==='returning'){if(unit.kind==='transport'&&unit.passengers?.some(p=>p.state==='carried'))return policeTransportUnload(unit,dt);unit.state='available';unit.suspectId=null;unit.destination=null;unit.cargoOf=null;}
+  else if(unit.suspectId){unit.state=c.suspects.get(unit.suspectId)?.state==='tracking'?'engaged':'searching';unit.arrivedAt=unit.arrivedAt||c.time;if(unit.kind==='transport')policeTransportUnload(unit,dt);}
+  else if(unit.kind==='drone'){unit.state='patrol';if(unit.playtestInvestigate){unit.playtestInvestigate.arrivedAt??=c.time;if(c.time-unit.playtestInvestigate.arrivedAt>6)unit.playtestInvestigate=null;}else unit.patrolIndex++;}
+ }
+};
+const playtestPoliceDestination=policeDestination;
+policeDestination=function(unit){
+ if(!cityPlaytestActive()||unit.kind!=='drone'||unit.suspectId||unit.state==='returning'||unit.state==='repairing')return playtestPoliceDestination(unit);
+ const s=CITY_PLAYTEST,w=POLICE_WORLD;if(unit.playtestInvestigate&&unit.playtestInvestigate.until>w.command.time)return unit.playtestInvestigate.point;unit.playtestInvestigate=null;if(!s.territories)return playtestPoliceDestination(unit);
+ // Separate circuits cover the registered districts. Command dispatch can interrupt any circuit.
+ if(!unit.playtestCircuit){const ids=s.territories.territories.map(t=>t.id),id=ids[unit.slot%ids.length],cameras=w.cameras.filter(c=>s.territoryAt(c.x,c.z)===id);unit.playtestCircuit=cameras.length?cameras:w.cameras;}
+ const point=unit.playtestCircuit[(unit.patrolIndex*7+unit.slot)%unit.playtestCircuit.length];return point?{x:point.x,y:0,z:point.z}:playtestPoliceDestination(unit);
+};
+const playtestReportCrime=policeReportCrime;
+policeReportCrime=function(kind,actor,target,position){
+ const accepted=playtestReportCrime(kind,actor,target,position);
+ // Audible incidents can redirect a nearby drone to investigate. This creates no
+ // suspect record, force authorization, or wanted score until a real observer sees it.
+ if(accepted&&cityPlaytestActive()&&POLICE_WORLD.ready&&['gangConfrontation','gunfire','explosion'].includes(kind)){
+  const p=position||actor,c=POLICE_WORLD.command,available=c.units.filter(u=>u.kind==='drone'&&!u.suspectId&&['available','patrol'].includes(u.state)),distance=u=>Math.hypot(u.x-p.x,u.z-p.z);
+  if(!available.some(u=>u.playtestInvestigate&&u.playtestInvestigate.until>c.time&&Math.hypot(u.playtestInvestigate.point.x-p.x,u.playtestInvestigate.point.z-p.z)<60)){
+   const u=available.filter(u=>distance(u)<420&&!u.playtestInvestigate).sort((a,b)=>distance(a)-distance(b))[0];
+   if(u)u.playtestInvestigate={point:{x:Math.round(p.x/10)*10,y:0,z:Math.round(p.z/10)*10},until:c.time+42};
+  }
+ }
+ return accepted;
+};
+if(CITY_PLAYTEST_REQUESTED){
+ // Playtest reports and damage do not overwrite the normal world's police save.
+ POLICE_WORLD.storageKey='scally_police_command_city_playtest_v1';
+ POLICE_WORLD.command.policy={...POLICE_POLICY,severity:{...POLICE_POLICY.severity,gangConfrontation:44}};
+}
+const playtestHurtEnemy=hurtEnemy;
+hurtEnemy=function(target,move,fx,fz){if(!target?.cityPatrol)return playtestHurtEnemy(target,move,fx,fz);const result=damageChar(target,move.dmg||8,fx,fz,move.gun?'gun':'melee',P);if(target.state!=='ko'&&!isRedNoticeActor(P)){target.target=P;target.patrolWarning=0;target.fight={playerHunt:true,over:false,fighters:[target,P],pos:{x:target.x,z:target.z}};}return result;};
+
+// Expose the existing 1/3 camera switch while playing, without opening a menu.
+const liveCameraButton=document.createElement('button');
+liveCameraButton.type='button';liveCameraButton.id='liveCameraView';liveCameraButton.className='btn ghost';
+liveCameraButton.style.cssText='position:fixed;left:max(108px,calc(env(safe-area-inset-left,0px) + 108px));top:max(70px,calc(env(safe-area-inset-top,0px) + 70px));z-index:5;padding:7px 10px;font-size:13px;';
+liveCameraButton.title='1 = first person · 3 = third person';liveCameraButton.hidden=true;document.body.append(liveCameraButton);
+function syncLiveCameraButton(){liveCameraButton.textContent=cam.fp?'1st person':'3rd person';liveCameraButton.setAttribute('aria-label',cam.fp?'Switch to third person':'Switch to first person');liveCameraButton.setAttribute('aria-pressed',String(cam.fp));}
+const setViewModeBeforeLiveButton=setViewMode;setViewMode=function(fp){setViewModeBeforeLiveButton(fp);syncLiveCameraButton();};
+liveCameraButton.onclick=()=>setViewMode(!cam.fp);syncLiveCameraButton();
+const launchCityPlaytest=document.createElement('button');launchCityPlaytest.type='button';launchCityPlaytest.className='btn ghost';launchCityPlaytest.textContent=CITY_PLAYTEST_REQUESTED?'Exit city playtest':'City playtest';
+launchCityPlaytest.title='Geographic gangs, police response and Skydeck activities';document.getElementById('optionsViewBtn').parentNode.append(launchCityPlaytest);
+launchCityPlaytest.onclick=()=>{const url=new URL(location.href);if(CITY_PLAYTEST_REQUESTED)url.searchParams.delete('cityPlaytest');else{url.searchParams.set('layout','geographic');url.searchParams.set('cityPlaytest','on');}location.assign(url.href);};
+// End geographic city playtest.
 window.streetDemo = { stepPoliceJetpack, HOSPITAL, actorOnSkydeck, isSkydeckProtected, isSkydeckRival, updateSkydeckDefense, stepSkydeckDefender, respawnCharacter, updateCharacterRespawns, updateBullyTour, updateBullyEntourage, damageChar, npcFire, explode, ENV, setWeather, setHour, playAs, CIVS, WARSHIPS, deployWarship, drawStatusMap, updateScally, updateWanted, updatePoolPoses, poolParty, toggleIntel, makeWanted, arrestPlayer, TW, TOWER, HELI, MECHS, deployMech, JAIL, sendToJail, callMeeting, boardHeli, leaveHeli, summon, FOLLOW, HATCHES, travelTo, DAMAGED, markBurnt, placeTowerCast, togglePhone, openTunnels, LEADERS, startRiot, RIOT, UNKILLABLE, enterCar, exitCar, toggleFly, DRIVEBY, carNear, AVS: CYBER.avs, solidsRange: (a, b) => solids.slice(a, b).map(s => ({ x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, h: s.h })), ALLEYS, onRoad, BOSSES, goToWar, buildMocapRig, makeState: (x, z, yaw) => Object.assign({}, P, { x, z, yaw, vx: 0, vz: 0, ax: 0, az: 0, atk: null, state: 'ok', aimAmt: 0, armed: false, blocking: false, hurt: 0, flash: 0, postK: undefined }), animateRig, setPosture: v => { POSTURE_ON = v; }, simulate: (n, dt = 0.05) => { let now = performance.now() / 1000; for (let i = 0; i < n; i++) { now += dt; updateCharacterRespawns(dt);updateSkydeckDefense(); for (const e of enemies.slice()) (e.gang ? stepGangster : stepEnemy)(e, dt); updateStreetLife(dt, now); separate(); } }, startWar, WARS, CARS, COPS, DRONES, showIdCard, pickCharacter, CHAR_MODELS, setWarTimer: v => { warTimer = v; }, CFG, player: P, camera: cam, enemies, mocap: MOCAP, rig, game, WEAPON, fire, GANGS, turfAt, DOORS, BUILDINGS, useDoor, INTERIORS, startRun, koEnemy, chooseUpgrade, endRun, pickups };
 })();
 </script>
