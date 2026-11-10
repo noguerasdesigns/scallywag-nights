@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "meaning": "owner decisions only; not a spawn/admission registry; production does not import this file",
+  "decisions": {
+    "D3": {
+      "version": 1,
+      "policyVersion": "PUBLIC_SIDEWALK_LOCAL_V1",
+      "ownerDecision": "2026-11-09 Stage4A: independently approve exact D3 clip/model/midpoint/out-and-back access only; actor activation explicitly HELD",
+      "scope": "one future civ_m1 pedestrian on the exact clip; no whole-way access, connector, crossing, co-occupancy or other profile",
+      "wayId": "w1077290116",
+      "segmentIndex": 10,
+      "nodeIds": [
+        "9877780662",
+        "9877780663"
+      ],
+      "sourceTags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "sourceGPS": [
+        {
+          "lat": 25.7734265,
+          "lon": -80.1920349
+        },
+        {
+          "lat": 25.7734056,
+          "lon": -80.1929158
+        }
+      ],
+      "sourceWorldXZ": [
+        [
+          2757.5041133017994,
+          -854.3805348010179
+        ],
+        [
+          2669.1423892150156,
+          -852.0469991246897
+        ]
+      ],
+      "clipFractions": [
+        0.38686827042971983,
+        0.6131317295702802
+      ],
+      "routeWorldXZ": [
+        [
+          2723.319765932157,
+          -853.4777638899308
+        ],
+        [
+          2703.3267365846577,
+          -852.9497700357769
+        ]
+      ],
+      "spawnXZ": [
+        2713.3232512584073,
+        -853.2137669628538
+      ],
+      "supportYObserved": 0.06,
+      "castId": "civ_m1",
+      "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+      "sourceHashes": {
+        "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+        "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+        "models/chars/civ_m1.glb": "997ef53e592f49779ec6f8ffb1fecadb352d4d9a184a063180b002508d850557",
+        "geodata/brickell/chunks/10_-4.json": "977dd9dd4dff3a25bfcd3f52d1fd4c166e1bb546d99d17031690be1ef4fef639",
+        "geodata/density/10_-4.json": "a508f0754c35e6c972fe3e60bd82db7bb3c203fbd374f34822bfdf0898f81ef5"
+      },
+      "ownerAccessApproved": true,
+      "actorActivationApproved": false,
+      "runtimeEligible": false
+    }
+  }
+}

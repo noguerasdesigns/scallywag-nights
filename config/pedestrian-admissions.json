@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "globalMaxNPCs": 2,
+  "globalMaxNPCs": 3,
   "records": {
     "B1": {
       "version": 1,
@@ -137,6 +137,76 @@
         "models/chars/civ_m2.glb": "ce87009eea122b0e5cbdd066623e6737f483098b9be929a97a5dc2f9f2a22e37"
       },
       "segmentIndex": 5
+    },
+    "B3": {
+      "version": 1,
+      "policyVersion": "PUBLIC_SIDEWALK_LOCAL_V1",
+      "ownerDecision": "2026-11-09 Stage4A: exact B3 clip, civ_m2, midpoint and one out-and-back pedestrian approved; current admission required",
+      "scope": "one B3 pedestrian; no whole-way access, connector, crossing or other profile",
+      "wayId": "w1037135313",
+      "nodeIds": [
+        "9554238658",
+        "9554238636"
+      ],
+      "sourceTags": {
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "sourceGPS": [
+        {
+          "lat": 25.7615164,
+          "lon": -80.1934933
+        },
+        {
+          "lat": 25.7615018,
+          "lon": -80.1938879
+        }
+      ],
+      "sourceWorldXZ": [
+        [
+          2611.474084143086,
+          465.10303814491243
+        ],
+        [
+          2571.8885200551313,
+          466.7282474524747
+        ]
+      ],
+      "clipFractions": [
+        0.24759528995727179,
+        0.7524047100427282
+      ],
+      "routeWorldXZ": [
+        [
+          2601.672884924607,
+          465.5054323146596
+        ],
+        [
+          2581.6897192736105,
+          466.32585328272756
+        ]
+      ],
+      "spawnXZ": [
+        2591.6813020991085,
+        465.91564279869357
+      ],
+      "castId": "civ_m2",
+      "layer": 0,
+      "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+      "maxNPCs": 1,
+      "activationRadius": 80,
+      "activationVerticalDistance": 8,
+      "spawnPlayerClearance": 6,
+      "bodyProfile": "circular-buffer-v1",
+      "invisibleIdleWarmup": true,
+      "sourceHashes": {
+        "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+        "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+        "models/chars/civ_m2.glb": "ce87009eea122b0e5cbdd066623e6737f483098b9be929a97a5dc2f9f2a22e37",
+        "geodata/brickell/chunks/10_1.json": "b5db9725414fd22c5d698ef8d0d1106c0235a61b67aa32054bd71e399db9edce",
+        "geodata/density/10_1.json": "ddeb33bef21d27cb94d7f9a5cf0202488e6d0c080ce36e73c90c1eed2aa977f6"
+      },
+      "segmentIndex": 13
     }
   }
 }

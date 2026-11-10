@@ -1,0 +1,50 @@
+[
+  {
+    "before": "const CAP=2,slots=new Map()",
+    "after": "const CAP=3,AREA_LIMITS=Object.freeze({Brickell:2,Downtown:1}),slots=new Map()"
+  },
+  {
+    "before": "register(id,adapter){if(!enabled)return false;if(ended||slots.has(id)||slots.size>=CAP)throw Error('population-stage2-slot-cap');slots.set(id,{id,adapter,phase:'dormant',lease:null,job:null,cleaned:false});return true;}",
+    "after": "register(id,adapter,{area=null}={}){if(!enabled)return false;if(ended||slots.has(id)||slots.size>=CAP)throw Error('population-stage4a-slot-cap');if(area!==null&&(!Object.prototype.hasOwnProperty.call(AREA_LIMITS,area)||[...slots.values()].filter(v=>v.area===area).length>=AREA_LIMITS[area]))throw Error('population-stage4a-area-cap');slots.set(id,{id,area,adapter,phase:'dormant',lease:null,job:null,cleaned:false});return true;}"
+  },
+  {
+    "before": "return {enabled,cap:CAP,registered:slots.size,admissionOwner:",
+    "after": "return {enabled,cap:CAP,areaLimits:AREA_LIMITS,areas:Object.fromEntries(Object.keys(AREA_LIMITS).map(area=>[area,{registered:[...slots.values()].filter(v=>v.area===area).length,active:[...slots.values()].filter(v=>v.area===area&&v.adapter.hasActor()).length,reserved:[...slots.values()].filter(v=>v.area===area&&v.lease).length}])),registered:slots.size,admissionOwner:"
+  },
+  {
+    "before": "D2=spec.id==='D2',cx=",
+    "after": "D2=spec.id==='D2',CONSERVATIVE=D2||spec.bodyProfile==='circular-buffer-v1',WARM=D2||spec.invisibleIdleWarmup===true,cx="
+  },
+  {
+    "before": "if(buffered&&!D2)",
+    "after": "if(buffered&&!CONSERVATIVE)"
+  },
+  {
+    "before": "registry.globalMaxNPCs!==2",
+    "after": "registry.globalMaxNPCs!==3"
+  },
+  {
+    "before": "scheduler.register(spec.id,route.adapter);",
+    "after": "scheduler.register(spec.id,route.adapter,{area:spec.id==='D2'?'Downtown':'Brickell'});"
+  },
+  {
+    "before": "r.root.visible=!D2;r.idleClip",
+    "after": "r.root.visible=!WARM;r.idleClip"
+  },
+  {
+    "before": "if(D2){r.root.visible=false;",
+    "after": "if(WARM){r.root.visible=false;"
+  },
+  {
+    "before": "if(D2)s.exposurePending=true;",
+    "after": "if(WARM)s.exposurePending=true;"
+  },
+  {
+    "before": "if(D2&&s.exposurePending)",
+    "after": "if(WARM&&s.exposurePending)"
+  },
+  {
+    "before": " const specs=[{\"id\":\"B1\",\"route\":[[2607.9972746621106,447.9458200369784],[2588.0090342339467,448.63156385643515]],\"spawn\":[2598.0031544480285,448.28869194670676],\"cell\":\"10_1.json\",\"cast\":\"civ_m1\",\"admissionHash\":\"1b31d8a09bd27e1037b96a7a5895051ff9bdc5967c869078cd642358676ac7e2\",\"bounds\":[2587,446.8,2609,449.8]},{\"id\":\"D2\",\"route\":[[2770.0321219331427,-691.0111815561431],[2769.485685021177,-711.0037153300609]],\"spawn\":[2769.75890347716,-701.007448443102],\"cell\":\"11_-3.json\",\"cast\":\"civ_m2\",\"admissionHash\":\"e18bd42a5cd9bb75dd5ab85ddf1c599abdf9b38af76e3c205d43b2ed426102a8\",\"bounds\":[2766.485685021177,-714.0037153300609,2773.0321219331427,-688.0111815561431]}]",
+    "after": " const specs=[{\"id\":\"B1\",\"route\":[[2607.9972746621106,447.9458200369784],[2588.0090342339467,448.63156385643515]],\"spawn\":[2598.0031544480285,448.28869194670676],\"cell\":\"10_1.json\",\"cast\":\"civ_m1\",\"admissionHash\":\"1b31d8a09bd27e1037b96a7a5895051ff9bdc5967c869078cd642358676ac7e2\",\"bounds\":[2587,446.8,2609,449.8]},{\"id\":\"D2\",\"route\":[[2770.0321219331427,-691.0111815561431],[2769.485685021177,-711.0037153300609]],\"spawn\":[2769.75890347716,-701.007448443102],\"cell\":\"11_-3.json\",\"cast\":\"civ_m2\",\"admissionHash\":\"e18bd42a5cd9bb75dd5ab85ddf1c599abdf9b38af76e3c205d43b2ed426102a8\",\"bounds\":[2766.485685021177,-714.0037153300609,2773.0321219331427,-688.0111815561431]},{\"id\":\"B3\",\"route\":[[2601.672884924607,465.5054323146596],[2581.6897192736105,466.32585328272756]],\"spawn\":[2591.6813020991085,465.91564279869357],\"cell\":\"10_1.json\",\"cast\":\"civ_m2\",\"admissionHash\":\"b0766bc87eca1770ae4049d1d630cd0b8c9dafa35366769756ab46e2ebb1cde0\",\"bounds\":[2578.6897192736105,462.5054323146596,2604.672884924607,469.32585328272756],\"bodyProfile\":\"circular-buffer-v1\",\"invisibleIdleWarmup\":true}]"
+  }
+]
