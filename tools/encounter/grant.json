@@ -1,0 +1,121 @@
+{
+  "status": "OWNER APPROVED EXPERIMENT ONLY",
+  "wayId": "w1060147818",
+  "nodeIds": [
+    "9740300984",
+    "9740300989"
+  ],
+  "segmentIndex": 25,
+  "sourceTags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  },
+  "sourceGPS": [
+    {
+      "lat": 25.7726197,
+      "lon": -80.1917048
+    },
+    {
+      "lat": 25.7726443,
+      "lon": -80.1909658
+    }
+  ],
+  "sourceWorldXZ": [
+    [
+      2790.6349822111088,
+      -765.0065218444465
+    ],
+    [
+      2864.7632388558022,
+      -767.7476791439427
+    ]
+  ],
+  "clipFractions": [
+    0.36519081412227855,
+    0.6348091858777214
+  ],
+  "routeWorldXZ": [
+    [
+      2817.7059406046496,
+      -766.0075673102867
+    ],
+    [
+      2837.6922804622614,
+      -766.7466336781025
+    ]
+  ],
+  "routeGPS": [
+    {
+      "lon": -80.19143492402326,
+      "lat": 25.77262868412903
+    },
+    {
+      "lon": -80.19123567604653,
+      "lat": 25.772635316740978
+    }
+  ],
+  "spawnProposals": [
+    {
+      "id": "encounter-s3",
+      "worldXZ": [
+        2820.7038915832914,
+        -766.1184272654591
+      ],
+      "observedY": 0.06,
+      "sourceFraction": 0.40563356988559524,
+      "accessApproved": true,
+      "coOccupancyApproved": true
+    },
+    {
+      "id": "encounter-s9",
+      "worldXZ": [
+        2826.699793540575,
+        -766.3401471758038
+      ],
+      "observedY": 0.06,
+      "sourceFraction": 0.4865190814122286,
+      "accessApproved": true,
+      "coOccupancyApproved": true
+    },
+    {
+      "id": "encounter-s17",
+      "worldXZ": [
+        2834.6943294836196,
+        -766.6357737229301
+      ],
+      "observedY": 0.06,
+      "sourceFraction": 0.5943664301144065,
+      "accessApproved": true,
+      "coOccupancyApproved": true
+    }
+  ],
+  "ownerDecision": "Phase 4B Stage 3B: exact clip, three seeds and two temporary actors; no production route authorization",
+  "temporaryModels": [
+    "civ_m1",
+    "civ_m2"
+  ],
+  "temporarySlots": [
+    "E_A",
+    "E_B"
+  ],
+  "productionCapUnchanged": 2,
+  "fixtureImplemented": true,
+  "policyVersion": "PUBLIC_SIDEWALK_LOCAL_V1",
+  "experimentalMax": 2,
+  "crs": "+proj=tmerc +lat_0=25.765717 +lon_0=-80.219525 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "sourceHashes": {
+    "geodata/cache/miami_osm_overpass.json": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+    "geodata/brickell/runtime.json": "85571cd5d74014ff55f9cb534ca1bdcb532bdabacd1a4c3e9c9fab6641ea0b8c",
+    "geodata/brickell/chunks/11_-4.json": "f8e6b08630031ed184928a0152651d22a49d76b5c04aaaa8081a0927f7f0f116",
+    "geodata/density/11_-4.json": "373a1eb7516b7258cb0ec258d22c1f058c4e9e44be8976759777e200645f2ec4",
+    "models/chars/civ_m1.glb": "997ef53e592f49779ec6f8ffb1fecadb352d4d9a184a063180b002508d850557",
+    "models/chars/civ_m2.glb": "ce87009eea122b0e5cbdd066623e6737f483098b9be929a97a5dc2f9f2a22e37",
+    "index.html": "42b40f7c1ac73c4958d5d50f3f863807b6d811741baa6aa8766565329b88d31f",
+    "config/pedestrian-admissions.json": "dde78feb7070d0d1e1a44d417df7ebb369e59ba815b65fcf326fd62c1847f2ae"
+  },
+  "spawnXZ": [
+    2827.6991105334555,
+    -766.3771004941946
+  ]
+}

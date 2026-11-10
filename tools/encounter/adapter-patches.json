@@ -1,0 +1,75 @@
+{
+  "protectedFactorySHA256": "dd6114ecdffe863d9d30d38719008db1a5115bf6cd6f41ecc79a9211a46ebb0c",
+  "patches": [
+    {
+      "before": "return s.group?.userData.surfacesReady&&",
+      "after": "return !spec.fixture.surfaceFault&&s.group?.userData.surfacesReady&&"
+    },
+    {
+      "before": "function createGeographicPedestrian(spec,enabled,peers){",
+      "after": "function createEncounterPedestrian(spec,enabled,peers){"
+    },
+    {
+      "before": "if(q===s.body||seen.has(q)||!intersects(q))return;",
+      "after": "if(q===s.body||spec.fixture.peerBody(spec.id,q)||seen.has(q)||!intersects(q))return; /* dynamic peers checked separately, never treated as permanent walls */"
+    },
+    {
+      "before": "D2=spec.id==='D2'",
+      "after": "D2=true /* both experimental profiles require circular buffer and invisible warm */"
+    },
+    {
+      "before": "function inArea(){return BRICKELL_GEOGRAPHY.ready&&Math.hypot(P.x-SPAWN[0],P.z-SPAWN[1])<=80&&Math.abs(P.y-.06)<=8;}",
+      "after": "function inArea(){return BRICKELL_GEOGRAPHY.ready&&spec.fixture.eligible();} // QA activation; P is never repositioned"
+    },
+    {
+      "before": "   if(!s.admission){const registry=JSON.parse(new TextDecoder().decode(await fetchBytes('config/pedestrian-admissions.json')));if(epoch!==s.epoch||!inArea())return;\n    const a=registry.records?.[spec.id];if(registry.version!==2||registry.globalMaxNPCs!==2||!a)throw Error('admission-outside-approved-scope');\n    const bytes=new TextEncoder().encode(JSON.stringify(a)),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');\n    if(epoch!==s.epoch||!inArea())return;\n    if(hash!==spec.admissionHash||a.policyVersion!=='PUBLIC_SIDEWALK_LOCAL_V1'||a.maxNPCs!==1||a.castId!==CAST||a.crs!==BRICKELL_GEOGRAPHY.data.crs)throw Error('admission-outside-approved-scope');s.admission=a;}\n",
+      "after": "   if(!s.admission){s.admission=await spec.fixture.admit(spec);if(epoch!==s.epoch||!inArea())return;}\n"
+    },
+    {
+      "before": "s.walker=createGeographicPilotWalker([A,B]);",
+      "after": "s.walker=createGeographicPilotWalker([A,B]);spec.fixture.seed(s.walker,spec);"
+    },
+    {
+      "before": "geographicPilotPeerYield(spec.id,s.actor,s.walker.state,peers(),s.peerLatch||(s.peerLatch={blocked:false,clearFor:0}),.05)",
+      "after": "spec.fixture.yielding(spec,s,peers(),.05)"
+    },
+    {
+      "before": "const check=physical(to,near),blocked=check.ok?dynamic(to,check.y):check.reason;",
+      "after": "const check=spec.fixture.sweep(from,to,p=>physical(p,near,true)),blocked=check.ok?spec.fixture.sweptPeers(spec,from,to,actor.y,peers())||dynamic(to,check.y):check.reason;"
+    },
+    {
+      "before": "s.walker.advance(.05,(from,to)=>",
+      "after": "spec.fixture.beforeStep(spec,s,peers(),p=>physical(p,near,true));s.walker.advance(.05,(from,to)=>"
+    },
+    {
+      "before": "},yielding);}",
+      "after": "},yielding||spec.fixture.stopped(spec,s));}"
+    },
+    {
+      "before": "CC_GAME.portGroundAt(",
+      "after": "spec.fixture.support(spec.id,",
+      "count": 3,
+      "purpose": "support-query instrumentation only"
+    },
+    {
+      "before": "for(const q of nearby){if(q.h<=y+STEP",
+      "after": "const staticStart=performance.now();try{for(const q of nearby){if(q.h<=y+STEP"
+    },
+    {
+      "before": "return {ok:true,y};\n }\n function dynamic",
+      "after": "return {ok:true,y};}finally{spec.fixture.cost(spec.id,'static',performance.now()-staticStart); }\n }\n function dynamic"
+    },
+    {
+      "before": "s.walker.advance(.05,",
+      "after": "spec.fixture.advance(spec.id,s.walker,.05,"
+    },
+    {
+      "before": "function physical(p,nearby,buffered=false){",
+      "after": "function physical(p,nearby,buffered=false){const stamp=performance.now();try{"
+    },
+    {
+      "before": "function dynamic(p,y,spawn=false){",
+      "after": "function dynamic(p,y,spawn=false){const stamp=performance.now();try{"
+    }
+  ]
+}

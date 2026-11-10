@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const c={};vm.createContext(c);vm.runInContext(fs.readFileSync(__dirname+'/policy.js','utf8'),c);
+const a={id:'A',x:0,z:0,y:.06},w={direction:1,speed:1.25},p=(x,d=1)=>({id:'B',x,z:0,y:.06,direction:d});let l={blocked:false,clearFor:0};
+assert.equal(c.encounterPeerDecision(a,w,[p(-2.1)],l,.05,[1,0]),false,'rear peer must not freeze leader');
+assert.equal(c.encounterPeerDecision(a,w,[p(3,-1)],l,.05,[1,0]),true,'opposing');
+for(let i=0;i<15;i++)assert.equal(c.encounterPeerDecision(a,w,[],l,.05,[1,0]),true,'hysteresis');
+assert.equal(c.encounterPeerDecision(a,w,[],l,.05,[1,0]),false);
+assert.equal(c.encounterSweptPeer('A',[0,0],[4,0],.06,[p(2)]),'swept-peer-clearance');
+assert.equal(c.encounterSweptPeer('A',[0,0],[-4,0],.06,[p(2)]),null);
+assert.equal(c.encounterSweptPeer('A',[0,0],[4,0],.06,[{...p(2),id:'A'}]),null);
+assert.equal(c.encounterSweptPeer('A',[0,0],[4,0],.06,[{...p(2),y:10}]),null);
+console.log('PASS: ahead/behind/opposing, hysteresis, swept/self/vertical guards');
