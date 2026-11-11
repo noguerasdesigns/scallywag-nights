@@ -1,7 +1,10 @@
 // Normalize only the exact current bundle or explicitly accepted historical bundles.
 // Unknown pilot edits still fail; preservation comparisons never strip an arbitrary namespace.
 const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
-function withoutCityPlaytest(s){if(s.includes('// Begin geographic city playtest.')){const patches=JSON.parse(fs.readFileSync('tools/city-playtest/runtime-patches.json','utf8'));for(const p of patches.slice().reverse()){assert.equal(s.split(p.after).length-1,1,'exact reviewed city playtest edit only');s=s.replace(p.after,p.before);}}return s;}
+function withoutCityPlaytest(s){
+ const infill=fs.readFileSync('tools/city-infill/runtime.js','utf8');
+ if(s.includes('// Begin bounded city infill pilot.')){assert.equal(s.split(infill).length-1,1,'exact city infill bundle');s=s.replace(infill,'');}
+if(s.includes('// Begin geographic city playtest.')){const patches=JSON.parse(fs.readFileSync('tools/city-playtest/runtime-patches.json','utf8'));for(const p of patches.slice().reverse()){assert.equal(s.split(p.after).length-1,1,'exact reviewed city playtest edit only');s=s.replace(p.after,p.before);}}return s;}
 function withoutDex(s){s=withoutCityPlaytest(s);if(s.includes('// Begin Dex Rogue role and night roaming.')){const patches=JSON.parse(fs.readFileSync('tools/characters/dex/runtime-patches.json','utf8'));for(const p of patches.slice().reverse()){assert.equal(s.split(p.after).length-1,1,'exact reviewed Dex change only');s=s.replace(p.after,p.before);}}return s;}
 function withoutDexCreator(s){const patches=JSON.parse(fs.readFileSync('tools/characters/dex/creator-patches.json','utf8'));if(s.includes('data-character-role'))for(const p of patches.slice().reverse()){assert.equal(s.split(p.after).length-1,1,'exact reviewed role UI change only');s=s.replace(p.after,p.before);}return s;}
 function withoutOutlanders(s){s=withoutDex(s);if(s.includes('// Begin The Outlanders uploaded cast and local residents.')){const patches=JSON.parse(fs.readFileSync('tools/characters/the-outlanders/runtime-patches.json','utf8'));for(const p of patches.slice().reverse()){assert.equal(s.split(p.after).length-1,1,'exact reviewed Outlanders change only');s=s.replace(p.after,p.before);}}return s;}

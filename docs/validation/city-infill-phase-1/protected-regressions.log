@@ -1,0 +1,155 @@
+PASS tools/test-police-command.cjs
+PASS: observer-only crimes, FOV, 3D occlusion, expiry, last-known search, six wanted levels, finite unique dispatch, no teleport, camera loss, decay, NPC records, persistence and ray budget.
+PASS: confirmed identification requires an observed actor, not merely an observed blast.
+
+PASS tools/test-police-world.cjs
+PASS: 160 deterministic road cameras; real Port-to-mainland graph routes; 6.1m drone altitude; speed-limited travel; stationary disabled units; reusable assets and isolated legacy AI hooks.
+PASS: storefront glass/collision damage and repair, permanent Overtown damage, swept body clearance and projectile camera destruction.
+PASS: in-place repair and bounded, reachable storefront looting.
+
+PASS tools/test-police-war-response.cjs
+Police response checks passed: two cyborgs and one Mech per war, no duplicate dispatch, ended-war guard, indestructibility and Scallywag protection.
+
+PASS tools/test-police-jetpack.cjs
+Police robot checks passed: ground patrol, staggered takeoff, rooftop clearance, collision shields, cruise, safe landing, combat/deletion guards; 64999 triangles, 11.9 MB.
+
+PASS tools/test-port-police-hq.cjs
+Port HQ checks passed: police, allies, unit registry, existing-building facilities and home/respawn destination.
+
+PASS tools/test-skydeck-navigation.cjs
+PASS: guest completes walk, tan, swim and return using actual tower walls, bar and floors.
+
+PASS tools/test-skydeck-staff.cjs
+PASS: precise camera glass collision, bar shelving, roof clearance, all 16 guest activity cycles and placement persistence hooks.
+PASS: Blondie and Coco stand clear of bar shelves beside pool.
+
+PASS tools/test-skydeck-rules.cjs
+Skydeck checks passed: all defenders shoot, friendly immunity, lethal rival hits, turf/hospital respawns, empty rival loadouts, deletion safety, timed four-person tour and new seat on return.
+
+PASS tools/test-character-placement.cjs
+PASS: precise camera glass collision, bar shelving, roof clearance, all 16 guest activity cycles and placement persistence hooks.
+
+PASS tools/test-cast-membership.cjs
+Cast membership checks passed: preset reset, explicit gang/organization assignment, live actors, indoor leader reuse, persistence, group removal, and police job preservation.
+
+PASS tools/test-character-editor.cjs
+Character editor checks passed: roster, NPC/interior updates, restored models/names, invalid IDs, opaque hair.
+
+PASS tools/test-imported-characters.cjs
+models/the-artist.glb: 65000 triangles, 25 joints, one arm chain per side.
+models/chars/scallywag.glb: 65000 triangles, 25 joints, one arm chain per side.
+models/chars/ofmodel.glb: 62649 triangles, 25 joints, one arm chain per side.
+models/chars/bigbro.glb: 64998 triangles, 25 joints, one arm chain per side.
+models/chars/spy.glb: 64998 triangles, 25 joints, one arm chain per side.
+models/chars/fi.glb: 64999 triangles, 25 joints, one arm chain per side.
+models/chars/proph.glb: 65000 triangles, 25 joints, one arm chain per side.
+models/chars/finley.glb: 65000 triangles, 25 joints, one arm chain per side.
+
+PASS tools/test-imported-play-as.cjs
+Imported Play As checks passed: stale generic overrides rejected, uploaded identity retained, custom aliases and renamed imported copies preserved.
+
+PASS tools/test-character-lighting.cjs
+Lighting checks passed: 84 character assets, 535 materials; environment fill applied, gold preserved.
+
+PASS tools/navigation/test-single-npc.cjs
+PASS: exact runtime preservation outside pilot; one approved segment; default/legacy inert; bounded out/back/idle/turn motion; collision denial; no grid/save calls.
+PASS: r128-compatible cleanup; exclusive geometry/material/texture/skeleton disposal once; shared assets and actor registries preserved.
+PASS: player and actor occupancy deny spawning without creating an actor or substituting another location.
+
+PASS tools/navigation/test-population-scheduler.cjs
+PASS: hard global cap three / Brickell two / Downtown one / one per route, one driver, serialized token, bounded reservations, cancellation/timeout settlement, no stale actors, idempotent cleanup and bounded separate CPU accounting.
+PASS: accepted B1 motor, awareness, stride and exact admission record preserved; existing D2 preserved; separately approved B3 is tested independently.
+PASS: independent D2 source denial leaves B1 untouched; rapid leave/return invalidates registry generation before worker launch.
+
+PASS tools/navigation/test-two-pedestrians.cjs
+PASS: self-only body exclusion, visible peer collision, hidden peer exclusion, full buffered admission, missing support/stream/headroom denial; synthetic conservative yielding, stable waits and clear latch; no player/save writes.
+
+PASS tools/navigation/test-pedestrian-refinement.cjs
+PASS: front/side/rear awareness; braking and stable waits; 0.8s clear latch; jitter hysteresis; smooth bounded out/back; unchanged admission; no player writes or proximity despawn.
+PASS: existing player collision blocks penetration from 16 directions; stationary boundary player is not displaced.
+PASS: cleanup removes only the owned NPC collision body; unrelated world collision stays intact.
+PASS: per-rig stride ratio measured from existing bones; unverifiable proportions held rather than guessed.
+
+PASS tools/population-stage4a/test.cjs
+PASS: byte-exact B1/D2 leaves and original runtime restoration; B3-only spec/circular profile; D3 decision-only; no experimental transplant; full body/support/headroom/static/dynamic peer gates.
+PASS: B3 independent proof denial leaves B1 identity untouched and creates no B3 rig/body.
+
+PASS tools/characters/ot-boys/test.cjs
+otboy1 378677 weighted vertices, full resolution
+otboy4 374414 weighted vertices, full resolution
+otgirl2 393572 weighted vertices, full resolution
+otgirl3 378887 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded Overtown home
+PASS: additive roster registration, repeat-load assignment edits preserved, independent bounded residents
+
+PASS tools/characters/ocho-kings/test.cjs
+ochoking1 374761 weighted vertices, full resolution
+ochoking2 393257 weighted vertices, full resolution
+ochoking3 392438 weighted vertices, full resolution
+ochoking4 383646 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded Little Havana home
+PASS: reuse existing Ocho Kings, additive assignments, subsequent edits preserved, four-resident geographic-only scope
+
+PASS tools/characters/the-dogs/test.cjs
+dog1 379589 weighted vertices, full resolution
+dog2 379961 weighted vertices, full resolution
+dog3 385589 weighted vertices, full resolution
+dog4 379568 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded Downtown home
+PASS: additive/reused gang registration, stable edited assignments, ID collision safety and bounded geographic residents
+
+PASS tools/characters/the-dragons/test.cjs
+dragon1 388204 weighted vertices, full resolution
+dragon2 379828 weighted vertices, full resolution
+dragon3 379839 weighted vertices, full resolution
+dragon4 394064 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded northern map edge home
+PASS: additive/reused gang registration, stable edited assignments, ID collision safety and bounded geographic residents
+
+PASS tools/characters/the-outlanders/test.cjs
+outlander1 402105 weighted vertices, full resolution
+outlander2 401551 weighted vertices, full resolution
+outlander3 399197 weighted vertices, full resolution
+outlander4 396680 weighted vertices, full resolution
+PASS: exact runtime preservation, 4 full-resolution skins and bounded waterfront home
+PASS: additive/reused gang registration, stable edited assignments, ID collision safety and bounded geographic residents
+PASS: independent per-location streaming proof, range gate, replaced-surface hold and bounded reference cleanup
+
+PASS tools/characters/dex/test.cjs
+dex 378834 weighted vertices, full resolution
+PASS: explicit source/node/hash/fraction identity, night scheduling, player-control exclusion, full support/headroom/peer/self collision gates.
+PASS: Rogue role is independent of combat class, forced crewless, saved/applied/spawned solo, and excluded from crew deployment.
+
+PASS tools/city-playtest/test.cjs
+[
+  {
+    "id": "bully",
+    "original": "models/chars/bully.glb",
+    "runtime": "models/animated-skydeck/bully.glb",
+    "originalHash": "2cafb0c68f735e20b6bee1fd3f18dbc54faf9f713b828ab33ca35d688977e7c9",
+    "runtimeHash": "d0f50e65765fe4f70513f4c2285588488fc80066ee07807915fa9b6395875483",
+    "triangles": 64998,
+    "bones": 25
+  },
+  {
+    "id": "blondie",
+    "original": "models/source-upload/blondie.glb",
+    "runtime": "models/animated-skydeck/blondie.glb",
+    "originalHash": "8000c76f6d974491c2c37ba082694373054946e9f8e6d4671b75ab4998a656ea",
+    "runtimeHash": "2b8e4adb44d4a9e4beb41ac98d8d49275a35de310673768ba239f92612401a38",
+    "triangles": 729704,
+    "bones": 25
+  },
+  {
+    "id": "coco",
+    "original": "models/source-upload/coco.glb",
+    "runtime": "models/animated-skydeck/coco.glb",
+    "originalHash": "74b34550e1bb28e9dd0101ad91252e1dbe3c564abc2491e455f8159ea0d93248",
+    "runtimeHash": "466210555de4fc1316aed427cdec3bb8824111e8c0ef5b65f9b7bb8f86399eec",
+    "triangles": 736038,
+    "bones": 25
+  }
+]
+PASS: exact scope, source identity, direction, 50/50 branch, route holds, territory registration, three full-detail skins, and witnessed drone/cyborg/Mech dispatch.
+
+26/26 passed

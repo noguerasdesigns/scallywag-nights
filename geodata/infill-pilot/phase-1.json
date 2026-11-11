@@ -1,0 +1,1119 @@
+{
+  "source": "geodata/cache/miami_osm_overpass.json",
+  "sourceSHA256": "9447a5a538605f7ff77cea7b950a5f12ed654641d1baf0d36b192bba1ca6040c",
+  "buildings": [
+    {
+      "id": "infill-pilot:w1198168804",
+      "source": "w1198168804",
+      "district": "Brickell",
+      "design": "condominium",
+      "height": 68,
+      "style": 0,
+      "center": [
+        2317.0,
+        -151.0
+      ],
+      "cell": "9_-1.json",
+      "bounds": [
+        2305.52,
+        -162.0,
+        2328.48,
+        -140.0
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2328.48,
+              -162.0
+            ],
+            [
+              2328.48,
+              -140.0
+            ],
+            [
+              2305.52,
+              -140.0
+            ],
+            [
+              2305.52,
+              -162.0
+            ],
+            [
+              2328.48,
+              -162.0
+            ]
+          ]
+        ]
+      },
+      "parcel": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2298.008113855757,
+              -165.1023254681303
+            ],
+            [
+              2300.771897259971,
+              -77.90437302529507
+            ],
+            [
+              2346.6255899547123,
+              -79.26400172302792
+            ],
+            [
+              2344.5234996160734,
+              -166.90520011737584
+            ],
+            [
+              2298.008113855757,
+              -165.1023254681303
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "infill-pilot:w1363671585",
+      "source": "w1363671585",
+      "district": "Brickell",
+      "design": "hotel and retail podium",
+      "height": 44,
+      "style": 1,
+      "center": [
+        2645.0,
+        -393.0
+      ],
+      "cell": "10_-2.json",
+      "bounds": [
+        2631.0,
+        -402.02,
+        2659.0,
+        -383.98
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2659.0,
+              -402.02
+            ],
+            [
+              2659.0,
+              -383.98
+            ],
+            [
+              2631.0,
+              -383.98
+            ],
+            [
+              2631.0,
+              -402.02
+            ],
+            [
+              2659.0,
+              -402.02
+            ]
+          ]
+        ]
+      },
+      "parcel": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2724.805556725899,
+              -357.172870084867
+            ],
+            [
+              2723.7135352727596,
+              -399.12672737391216
+            ],
+            [
+              2727.57550049643,
+              -399.43772015511564
+            ],
+            [
+              2724.1619236973606,
+              -462.4512322729658
+            ],
+            [
+              2721.693015390237,
+              -468.4441647261344
+            ],
+            [
+              2677.4981049143894,
+              -455.9829630636777
+            ],
+            [
+              2627.129626911728,
+              -414.6280873478886
+            ],
+            [
+              2629.458059475422,
+              -358.22817169717524
+            ],
+            [
+              2703.939885171715,
+              -360.1819237831121
+            ],
+            [
+              2724.805556725899,
+              -357.172870084867
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "infill-pilot:w1363671534",
+      "source": "w1363671534",
+      "district": "Downtown",
+      "design": "mixed-use offices",
+      "height": 53,
+      "style": 2,
+      "center": [
+        2379.9999999999995,
+        -1064.0
+      ],
+      "cell": "9_-5.json",
+      "bounds": [
+        2367.2599999999998,
+        -1074.01,
+        2392.74,
+        -1053.99
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2392.74,
+              -1074.01
+            ],
+            [
+              2392.74,
+              -1053.99
+            ],
+            [
+              2367.2599999999998,
+              -1053.99
+            ],
+            [
+              2367.2599999999998,
+              -1074.01
+            ],
+            [
+              2392.74,
+              -1074.01
+            ]
+          ]
+        ]
+      },
+      "parcel": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2365.19153112129,
+              -1045.4632617726913
+            ],
+            [
+              2415.09431180127,
+              -1046.679838056489
+            ],
+            [
+              2423.7098693837056,
+              -1051.3676024440351
+            ],
+            [
+              2429.356124548781,
+              -1057.1183582357128
+            ],
+            [
+              2425.982293794116,
+              -1130.833794800395
+            ],
+            [
+              2422.2102389083966,
+              -1133.6470312839544
+            ],
+            [
+              2370.2915950986503,
+              -1132.563007491223
+            ],
+            [
+              2373.520936102006,
+              -1079.719344132458
+            ],
+            [
+              2363.571123540055,
+              -1075.973042482544
+            ],
+            [
+              2365.19153112129,
+              -1045.4632617726913
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "infill-pilot:w465518924",
+      "source": "w465518924",
+      "district": "Downtown",
+      "design": "retail and office mid-rise",
+      "height": 28,
+      "style": 3,
+      "center": [
+        2417.0,
+        -618.0
+      ],
+      "cell": "9_-3.json",
+      "bounds": [
+        2403.0,
+        -626.14,
+        2431.0,
+        -609.86
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2431.0,
+              -626.14
+            ],
+            [
+              2431.0,
+              -609.86
+            ],
+            [
+              2403.0,
+              -609.86
+            ],
+            [
+              2403.0,
+              -626.14
+            ],
+            [
+              2431.0,
+              -626.14
+            ]
+          ]
+        ]
+      },
+      "parcel": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2397.344981403281,
+              -631.4007590638731
+            ],
+            [
+              2401.210464785879,
+              -556.7880957251912
+            ],
+            [
+              2478.1986111924944,
+              -560.7351540944677
+            ],
+            [
+              2474.3326964489747,
+              -635.336717177079
+            ],
+            [
+              2397.344981403281,
+              -631.4007590638731
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "audit": [
+    {
+      "id": "w1068548881",
+      "district": "Other",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 5640.7,
+      "center": [
+        -2106.91,
+        -700.52
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1099376290",
+      "district": "Other",
+      "tags": {
+        "landuse": "greenfield"
+      },
+      "parcelM2": 1205.9,
+      "center": [
+        -382.48,
+        -2578.9
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1099376288",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 2840.0,
+      "center": [
+        -317.53,
+        -2626.73
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1372209962",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 7673.5,
+      "center": [
+        411.48,
+        -2550.71
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1390991222",
+      "district": "Other",
+      "tags": {
+        "construction": "apartments",
+        "landuse": "construction",
+        "layer": "-1"
+      },
+      "parcelM2": 4987.2,
+      "center": [
+        1775.51,
+        1856.23
+      ],
+      "status": "outside pilot extent",
+      "blockM2": 291824.3,
+      "existingBlockCoverage": 0.1347
+    },
+    {
+      "id": "w1099902854",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 3309.6,
+      "center": [
+        1605.62,
+        -120.01
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671581",
+      "district": "Other",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 2099.0,
+      "center": [
+        2093.73,
+        335.36
+      ],
+      "status": "outside pilot extent",
+      "blockM2": 15933.2,
+      "existingBlockCoverage": 0.2944
+    },
+    {
+      "id": "w812641422",
+      "district": "Brickell",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 11248.1,
+      "center": [
+        2522.55,
+        619.64
+      ],
+      "status": "active construction or unconfirmed open land",
+      "blockM2": 15186.6,
+      "existingBlockCoverage": 0.0
+    },
+    {
+      "id": "w1369689121",
+      "district": "Brickell",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 2500.7,
+      "center": [
+        2366.9,
+        321.62
+      ],
+      "status": "active construction or unconfirmed open land",
+      "blockM2": 57989.2,
+      "existingBlockCoverage": 0.1661
+    },
+    {
+      "id": "w812641423",
+      "district": "Brickell",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 1616.1,
+      "center": [
+        2251.09,
+        17.33
+      ],
+      "status": "active construction or unconfirmed open land",
+      "blockM2": 16337.1,
+      "existingBlockCoverage": 0.116
+    },
+    {
+      "id": "w1099902851",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 8670.4,
+      "center": [
+        1848.75,
+        -815.17
+      ],
+      "status": "outside pilot extent",
+      "blockM2": 1154.9,
+      "existingBlockCoverage": 0.0
+    },
+    {
+      "id": "w1198168804",
+      "district": "Brickell",
+      "tags": {
+        "landuse": "brownfield",
+        "note": "Proposed for development of a residential tower."
+      },
+      "parcelM2": 4041.3,
+      "center": [
+        2322.48,
+        -122.18
+      ],
+      "clearM2": 3652.7,
+      "exclusions": [
+        "city playtest route",
+        "existing architecture",
+        "existing collision envelope",
+        "paths",
+        "roadSurface",
+        "sidewalkSurface",
+        "source building footprint",
+        "source open space or infrastructure"
+      ],
+      "status": "pilot",
+      "blockM2": 15879.4,
+      "existingBlockCoverage": 0.1493
+    },
+    {
+      "id": "w1363671584",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 1761.1,
+      "center": [
+        2081.61,
+        16.35
+      ],
+      "status": "outside pilot extent",
+      "blockM2": 15119.7,
+      "existingBlockCoverage": 0.2326
+    },
+    {
+      "id": "w1388656229",
+      "district": "Brickell",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 4220.9,
+      "center": [
+        2355.61,
+        7.2
+      ],
+      "status": "active construction or unconfirmed open land",
+      "blockM2": 16337.1,
+      "existingBlockCoverage": 0.116
+    },
+    {
+      "id": "w465518925",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "brownfield",
+        "source": "Bing"
+      },
+      "parcelM2": 1555.7,
+      "center": [
+        2228.78,
+        -669.36
+      ],
+      "clearM2": 0.0,
+      "exclusions": [
+        "source open space or infrastructure"
+      ],
+      "status": "no safe footprint",
+      "blockM2": 6030.5,
+      "existingBlockCoverage": 0.0
+    },
+    {
+      "id": "w300753329",
+      "district": "Brickell",
+      "tags": {
+        "landuse": "brownfield",
+        "note": "Proposed Brickell Gateway tower site."
+      },
+      "parcelM2": 1451.7,
+      "center": [
+        2461.68,
+        -38.92
+      ],
+      "clearM2": 1308.6,
+      "exclusions": [
+        "city playtest route",
+        "roadSurface",
+        "roads",
+        "sidewalkSurface",
+        "source open space or infrastructure"
+      ],
+      "status": "eligible candidate",
+      "blockM2": 19169.1,
+      "existingBlockCoverage": 0.4161
+    },
+    {
+      "id": "w465518924",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "brownfield",
+        "source": "Bing"
+      },
+      "parcelM2": 5759.1,
+      "center": [
+        2437.77,
+        -596.07
+      ],
+      "clearM2": 5418.3,
+      "exclusions": [
+        "city playtest route",
+        "paths",
+        "roadSurface",
+        "roads",
+        "sidewalkSurface",
+        "source open space or infrastructure"
+      ],
+      "status": "pilot",
+      "blockM2": 7867.9,
+      "existingBlockCoverage": 0.0
+    },
+    {
+      "id": "w465518929",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "brownfield",
+        "source": "Bing"
+      },
+      "parcelM2": 4495.4,
+      "center": [
+        2549.02,
+        -606.61
+      ],
+      "clearM2": 3485.2,
+      "exclusions": [
+        "city playtest route",
+        "paths",
+        "roadSurface",
+        "roads",
+        "sidewalkSurface",
+        "source open space or infrastructure"
+      ],
+      "status": "eligible candidate",
+      "blockM2": 7302.5,
+      "existingBlockCoverage": 0.0
+    },
+    {
+      "id": "w1178752229",
+      "district": "Brickell",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 2943.1,
+      "center": [
+        2668.18,
+        -318.42
+      ],
+      "clearM2": 1985.6,
+      "exclusions": [
+        "city playtest route",
+        "paths",
+        "roadSurface",
+        "roads",
+        "sidewalkSurface",
+        "source open space or infrastructure"
+      ],
+      "status": "eligible candidate",
+      "blockM2": 6291.2,
+      "existingBlockCoverage": 0.0
+    },
+    {
+      "id": "w1198166780",
+      "district": "Brickell",
+      "tags": {
+        "check_date": "2023-08-14",
+        "construction": "residential",
+        "landuse": "construction",
+        "name": "One Brickell Riverfront"
+      },
+      "parcelM2": 6413.7,
+      "center": [
+        2428.76,
+        -266.75
+      ],
+      "status": "active construction or unconfirmed open land",
+      "blockM2": 78426.5,
+      "existingBlockCoverage": 0.1197
+    },
+    {
+      "id": "w1363671585",
+      "district": "Brickell",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 8706.2,
+      "center": [
+        2677.3,
+        -407.03
+      ],
+      "clearM2": 7343.6,
+      "exclusions": [
+        "city playtest route",
+        "existing architecture",
+        "existing collision envelope",
+        "paths",
+        "riverWater",
+        "roadSurface",
+        "roads",
+        "sidewalkSurface",
+        "source building footprint",
+        "source open space or infrastructure"
+      ],
+      "status": "pilot",
+      "blockM2": 78426.5,
+      "existingBlockCoverage": 0.1197
+    },
+    {
+      "id": "w1369959770",
+      "district": "Brickell",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 652.6,
+      "center": [
+        2736.36,
+        -21.64
+      ],
+      "status": "active construction or unconfirmed open land",
+      "blockM2": 12655.7,
+      "existingBlockCoverage": 0.4297
+    },
+    {
+      "id": "w1363671576",
+      "district": "Other",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 1853.6,
+      "center": [
+        1048.25,
+        -848.45
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671572",
+      "district": "Other",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 10025.8,
+      "center": [
+        813.5,
+        -2165.53
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671575",
+      "district": "Other",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 15717.0,
+      "center": [
+        1395.0,
+        -1589.11
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671534",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 5032.2,
+      "center": [
+        2399.56,
+        -1105.28
+      ],
+      "clearM2": 4875.9,
+      "exclusions": [
+        "city playtest route",
+        "paths",
+        "roadSurface",
+        "sidewalkSurface",
+        "source open space or infrastructure"
+      ],
+      "status": "pilot"
+    },
+    {
+      "id": "w1450991314",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 2332.2,
+      "center": [
+        2378.72,
+        -982.11
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w1363671555",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 5104.7,
+      "center": [
+        2281.18,
+        -2194.91
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363923601",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 18889.2,
+      "center": [
+        2456.47,
+        -2193.74
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w467892890",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 8909.9,
+      "center": [
+        2791.52,
+        -2063.92
+      ],
+      "clearM2": 7789.3,
+      "exclusions": [
+        "city playtest route",
+        "paths",
+        "roadSurface",
+        "roads",
+        "sidewalkSurface",
+        "source open space or infrastructure"
+      ],
+      "status": "eligible candidate"
+    },
+    {
+      "id": "w467892892",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "construction",
+        "name": "Worldcenter Construction"
+      },
+      "parcelM2": 13202.3,
+      "center": [
+        2645.3,
+        -1971.74
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w467892898",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "brownfield",
+        "source": "Bing"
+      },
+      "parcelM2": 17383.3,
+      "center": [
+        2480.92,
+        -1705.48
+      ],
+      "clearM2": 11666.2,
+      "exclusions": [
+        "city playtest route",
+        "paths",
+        "roadSurface",
+        "roads",
+        "shuttle leg",
+        "sidewalkSurface",
+        "source open space or infrastructure"
+      ],
+      "status": "eligible candidate"
+    },
+    {
+      "id": "w467892900",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "greenfield",
+        "source": "Bing"
+      },
+      "parcelM2": 5104.0,
+      "center": [
+        2421.83,
+        -2072.34
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w823175680",
+      "district": "Downtown",
+      "tags": {
+        "check_date": "2023-08-15",
+        "landuse": "construction"
+      },
+      "parcelM2": 6255.5,
+      "center": [
+        2847.25,
+        -1960.11
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w1179968250",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 2220.4,
+      "center": [
+        2689.65,
+        -2086.26
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w1198194481",
+      "district": "Downtown",
+      "tags": {
+        "check_date": "2023-08-15",
+        "landuse": "construction"
+      },
+      "parcelM2": 3682.6,
+      "center": [
+        2863.32,
+        -2070.17
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w1201845149",
+      "district": "Downtown",
+      "tags": {
+        "check_date": "2023-08-25",
+        "landuse": "construction",
+        "name": "E11EVEN Hotel & Residences Construction"
+      },
+      "parcelM2": 1873.0,
+      "center": [
+        2607.25,
+        -2083.29
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w1363671549",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 7236.1,
+      "center": [
+        2630.94,
+        -1747.33
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w1363671550",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 6149.0,
+      "center": [
+        2662.93,
+        -1546.53
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w1363671554",
+      "district": "Downtown",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 6209.4,
+      "center": [
+        2447.91,
+        -2072.88
+      ],
+      "status": "active construction or unconfirmed open land"
+    },
+    {
+      "id": "w1363923602",
+      "district": "Other",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 10831.4,
+      "center": [
+        1317.01,
+        -2268.37
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671545",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 2502.1,
+      "center": [
+        2038.81,
+        -2584.19
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671556",
+      "district": "Other",
+      "tags": {
+        "landuse": "brownfield"
+      },
+      "parcelM2": 3784.2,
+      "center": [
+        2280.43,
+        -2275.74
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671546",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 4648.8,
+      "center": [
+        2768.27,
+        -2463.75
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671571",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 12468.4,
+      "center": [
+        2807.23,
+        -2305.99
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671547",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 12540.3,
+      "center": [
+        2969.1,
+        -2305.31
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w468023481",
+      "district": "Other",
+      "tags": {
+        "landuse": "greenfield",
+        "source": "Bing"
+      },
+      "parcelM2": 19596.0,
+      "center": [
+        3365.87,
+        -2514.25
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w928934953",
+      "district": "Other",
+      "tags": {
+        "landuse": "greenfield"
+      },
+      "parcelM2": 1031.3,
+      "center": [
+        3285.51,
+        -2681.47
+      ],
+      "status": "outside pilot extent"
+    },
+    {
+      "id": "w1363671548",
+      "district": "Other",
+      "tags": {
+        "landuse": "construction"
+      },
+      "parcelM2": 4581.4,
+      "center": [
+        3112.29,
+        -2327.98
+      ],
+      "status": "outside pilot extent"
+    }
+  ]
+}

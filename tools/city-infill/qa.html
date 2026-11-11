@@ -1,0 +1,99 @@
+<!doctype html><meta charset="utf-8"><title>City infill pilot inspection</title>
+<style>body{margin:8px;background:#101820;color:#edf6ff;font:13px system-ui}button,select{margin-right:5px;padding:6px}iframe{display:block;width:100%;height:76vh;border:0}pre{max-height:110px;overflow:auto;white-space:pre-wrap}</style>
+<button id="start">Load geographic city</button>
+<select id="site" aria-label="Inspection site"><option value="0">Brickell condo</option><option value="1">Brickell hotel</option><option value="2">Downtown offices</option><option value="3">Downtown mid-rise</option><option value="4">PortMiami hold</option></select>
+<select id="angle" aria-label="Camera angle"><option value="aerial">Aerial</option><option value="street">Street</option></select>
+<select id="variant" aria-label="Pilot state"><option value="off">Before</option><option value="on">After</option></select>
+<button id="view">Show view</button><button id="measure">Measure matched frames</button><button id="cycle">Check unload and return</button>
+<pre id="result">Ready</pre><iframe id="game" title="Geographic city preview"></iframe>
+<script>
+const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
+const probe = `
+window.__infillQA = {
+ async prepare() {
+   game.state='paused';
+   const draw = renderFrame;
+   renderer.info.autoReset = false;
+   renderFrame = function(now) {
+     renderer.info.reset();
+     draw(now);
+   };
+   screen(null);
+   parent.document.getElementById('result').textContent='Streaming geographic baseline…';
+   await buildGeographicBrickell();
+   if(skydeckSpawnPromise) await skydeckSpawnPromise;
+   game.state='paused';
+   document.body.classList.remove('in-menu');
+   for(const id of ['menu','pause','loading']) {
+     const element=document.getElementById(id);
+     if(element)element.hidden=true;
+   }
+ },
+ async show(site, angle, enabled) {
+   const data = await geographicJSON('geodata/infill-pilot/phase-1.json');
+   const building = data.buildings[site];
+   const [x,z] = building?.center || [5740,-780];
+   INFILL_PILOT.enabled=enabled;
+   if(!enabled) for(const [key,cell] of INFILL_PILOT.cells)releaseInfillPilotCell(key,cell);
+   const [sx,sz] = [[2270,-168.1],[2599.7,-371.9],[2339,-1035.3],[2371.7,-639.1],[5766,-756]][site];
+   Object.assign(P,{x:sx,z:sz,y:0.06,inside:null});
+   setHour(15);
+   ENV.weather='clear';
+   updateEnv(0,0);
+   window.__camOverride=angle==='street' ?
+     [sx,2.2,sz,x,building ? building.height*.31 : 5,z,68] :
+     [x-54,234,z+35,x,building ? 17 : 0,z,43];
+   parent.document.getElementById('result').textContent='Streaming inspection cell…';
+   await streamBrickell(x,z);
+   updateGeographicInfill(x,z);
+   updateMappedBuildingCollisions();
+   rig.root.visible=false;
+   return CC_GAME.infillPilotStats();
+ },
+ async frames(count) {
+   const frames=[];
+   let last=await new Promise(requestAnimationFrame);
+   for(let i=0;i<count;i++) {
+     const time=await new Promise(requestAnimationFrame);
+     frames.push(time-last);
+     last=time;
+   }
+   frames.sort((a,b)=>a-b);
+   return {p50:frames[Math.floor(count*.5)],p95:frames[Math.floor(count*.95)],
+     p99:frames[Math.floor(count*.99)],calls:renderer.info.render.calls,
+     triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
+     textures:renderer.info.memory.textures,dpr:renderer.getPixelRatio(),effectScale:FX?.scale,
+     viewport:[innerWidth,innerHeight],pilot:CC_GAME.infillPilotStats()};
+ }
+};`;
+const isolated=`<script>for(const name of ['localStorage','sessionStorage']){const data=new Map();Object.defineProperty(window,name,{value:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>data.clear(),key:i=>[...data.keys()][i],get length(){return data.size;}}});}<\/script>`;
+let qa;
+async function run(fn){try{result.textContent='Working…';result.textContent=JSON.stringify(await fn());}catch(error){result.textContent='FAIL '+error.stack;}}
+start.onclick=()=>run(async()=>{
+ const source=await fetch('../../index.html',{cache:'no-store'}).then(r=>r.text());
+ game.srcdoc=source.replace('window.streetDemo = {',probe+'\nwindow.streetDemo = {')
+  .replaceAll('location.search',"'?layout=geographic&infillPilot=on&policeTest=1'")
+  .replace('<head>','<head><base href="'+new URL('../../',location.href).href+'">'+isolated);
+ for(let i=0;i<600&&!game.contentWindow.__infillQA;i++)await pause(100);
+ qa=game.contentWindow.__infillQA;
+ await qa.prepare();
+ return qa.show(+site.value,angle.value,variant.value==='on');
+});
+view.onclick=()=>run(()=>qa.show(+site.value,angle.value,variant.value==='on'));
+cycle.onclick=()=>run(async()=>{
+ const before=await qa.show(0,'aerial',true);
+ const distant=await qa.show(4,'aerial',true);
+ const returned=await qa.show(0,'aerial',true);
+ if(!before.shields||distant.shields||returned.shields!==before.shields||returned.releases<=before.releases)throw Error(JSON.stringify({before,distant,returned}));
+ return {before,distant,returned};
+});
+measure.onclick=()=>run(async()=>{
+ const runs=[];
+ for(let pair=0;pair<3;pair++)for(const on of pair%2?[true,false]:[false,true]){
+   await qa.show(+site.value,angle.value,on);
+   await qa.frames(45);
+   runs.push({pair,on,...await qa.frames(120)});
+ }
+ return {site:+site.value,angle:angle.value,runs};
+});
+</script>
