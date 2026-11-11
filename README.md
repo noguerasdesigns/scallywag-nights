@@ -46,6 +46,23 @@ Open `/?profile` for a small live frame-rate and draw-call readout during local 
 During play, the HUD displays the map, current character name, health, and a compact Menu button.
 The menu opens options and Character Creator. Press Escape to pause.
 
+## Model budgets
+Imported characters are held to 65,000 triangles with a 2048 px colour map and 1024 px
+normal and roughness maps. The gang casts, Dex, Thaiky and Bobby Beyond were previously
+shipped at about 730,000 triangles with three 4096 px maps each (35 to 44 MB per file);
+they are now 3 to 4 MB. The helicopter is 120,000 triangles. Blondie and Coco load from
+optimized copies in `models/chars/`; `models/source-upload/` keeps the untouched originals.
+
+## Architecture realism pass
+`tools/architecture-realism.js` (inlined between `ARCH:BEGIN` and `ARCH:END`) rebuilds the
+facade and storefront materials at load: colour, lit-interior, roughness/metalness and normal
+maps drawn procedurally, with reflective glass, mullions, sills, window units and rain streaks.
+Each window decides in the shader whether it is lit and in what light, so floors no longer
+repeat. Flat concrete, panel and roof materials gain world-space stains and uneven wetness.
+The legacy city also gets blade signs, podium billboards and blinking rooftop beacons in
+four draw calls. Geometry, UVs and collisions are unchanged. `/?quality=high` doubles the
+facade texture resolution. Run `node tools/test-architecture-realism.cjs`.
+
 ## Character collision shields
 Characters use swept collision shields against buildings and solid props, including fast
 flight and knockback. Crowd separation rechecks walls, and overhead surfaces block
