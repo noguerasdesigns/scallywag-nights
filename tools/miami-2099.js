@@ -6,7 +6,8 @@
 // the old palm and shrub meshes are hidden (not edited) and everything new is extra geometry in a few merged meshes.
 const M2099 = (function () {
   const mode = new URLSearchParams(location.search).get('city');
-  const on = mode === '2099' || mode === '2099all', everywhere = mode === '2099all';
+  const on = mode !== 'off', everywhere = mode !== '2099';             // on by default; ?city=off restores the old planting and bare roofs, ?city=2099 keeps the building kit to the benchmark block
+  if (on && typeof ARCH !== 'undefined' && ARCH.identity) ARCH.identity.value = 1;
   const time = ARCH.time, HQ = HIGH_QUALITY;
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const hash2 = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -444,5 +445,24 @@ const M2099 = (function () {
     }
     kitEnd(root); neon(root); for (const r of CYBER.roots) neon(r);
   }
-  return { on, everywhere, legacy, tower, geographic, stats, SPECIES, pieces };
+  // Night air over the mapped city: a lit haze the far towers sink into, a sky that glows at the horizon and enough
+  // bounce light to read the ground. The clock and weather code is untouched; this only restyles its clear-night result.
+  let airSky = null;
+  function air() {
+    const want = on && !P.inside && typeof geographicWorldActive === 'function' && geographicWorldActive() && scene.fog && scene.fog.isFogExp2;
+    if (airSky) airSky.visible = !!want; if (!want) return;
+    if (!airSky) {                                                           // a dome, so the glow stays on the horizon whichever way you look
+      const geo = new THREE.SphereGeometry(560, 32, 20), pos = geo.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
+      const stops = [[-1, 0x2c2236], [-0.02, 0x2c2236], [0.03, 0x6a3f4c], [0.1, 0x47305a], [0.28, 0x1c1a40], [0.6, 0x0a0d24], [1, 0x03050c]];
+      for (let i = 0; i < pos.count; i++) {
+        const y = pos.getY(i) / 560; let k = 0; while (k < stops.length - 2 && stops[k + 1][0] < y) k++;
+        const t = Math.min(1, Math.max(0, (y - stops[k][0]) / (stops[k + 1][0] - stops[k][0]))); c.setHex(stops[k][1]).lerp(new THREE.Color(stops[k + 1][1]), t); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      airSky = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); airSky.renderOrder = -10; airSky.frustumCulled = false; scene.add(airSky);
+    }
+    airSky.position.copy(camera.position); scene.background = null; renderer.setClearColor(0x2c2236, 1);
+    scene.fog.color.setHex(0x2c2236); scene.fog.density = 0.0036; hemi.intensity = Math.max(hemi.intensity, 1.55);
+  }
+  return { on, everywhere, legacy, tower, geographic, stats, SPECIES, pieces, air };
 })();

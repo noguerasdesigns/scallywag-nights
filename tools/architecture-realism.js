@@ -2,7 +2,7 @@
 // Source of the block inlined in index.html between ARCH:BEGIN and ARCH:END. Building geometry, UVs,
 // collisions and the source model files are untouched; only materials are upgraded and signage is added.
 const ARCH = (function () {
-  const time = { value: 0 };
+  const time = { value: 0 }, identity = { value: 0 };                  // identity 1: each building takes its own night lighting scheme (set by the Miami 2099 pass)
   const SIZE = HIGH_QUALITY ? 2048 : 1024;
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -193,9 +193,9 @@ const ARCH = (function () {
   if (WAR_ON) fetch('config/playtest-territories.json').then(r => r.json()).then(d => { const t = (d.territories || []).find(t => t.id === 'ot-boys'); if (t) warZone(t.geometry.coordinates[0]); }).catch(() => {});
   function litWindows(material, grid, lit) {
     material.onBeforeCompile = shader => {
-      shader.uniforms.uArchTime = time; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) }; warUniforms(shader);
+      shader.uniforms.uArchTime = time; shader.uniforms.uArchId = identity; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) }; warUniforms(shader);
       shader.vertexShader = 'attribute float aBld; varying float vBld; varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vBld = aBld; vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      shader.fragmentShader = WAR_GLSL + `uniform float uArchTime; uniform vec3 uArchGrid; varying vec3 vArchWorld; varying float vBld; float archWar, archWarHole;
+      shader.fragmentShader = WAR_GLSL + `uniform float uArchTime, uArchId; uniform vec3 uArchGrid; varying vec3 vArchWorld; varying float vBld; float archWar, archWarHole;
         float archHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
         float archNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(archHash(i), archHash(i + vec2(1.0, 0.0)), f.x), mix(archHash(i + vec2(0.0, 1.0)), archHash(i + vec2(1.0, 1.0)), f.x), f.y); }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         { vec3 archFn = normalize(cross(dFdx(vArchWorld), dFdy(vArchWorld))); vec2 archAlong = abs(archFn.x) > abs(archFn.z) ? vArchWorld.zy : vArchWorld.xy;
@@ -237,7 +237,26 @@ const ARCH = (function () {
           vec3 archTint = a3 < 0.62 ? vec3(1.0, 0.76, 0.48) : a3 < 0.87 ? vec3(0.8, 0.92, 1.1) : a3 < 0.95 ? vec3(0.35, 0.6, 1.25) * (0.75 + 0.25 * sin(uArchTime * (5.0 + a2 * 9.0) + a1 * 40.0)) : a3 < 0.975 ? vec3(1.1, 0.3, 0.8) : vec3(0.25, 1.0, 0.95);
           float b4 = fract(vBld * 13.7), b5 = fract(vBld * 71.1);
           if (vBld > 0.0) { if (b5 > 0.78) archTint = vec3(0.85, 0.95, 1.1); else archTint *= mix(vec3(1.12, 0.9, 0.7), vec3(0.9, 1.0, 1.15), b4); }      // offices burn one cool white; homes lean warm or cool by building
-          float archOn = step(clamp(uArchGrid.z + (vBld > 0.0 ? (b4 - 0.5) * 0.5 : 0.0), 0.05, 0.95), a1) * mix(0.4, 1.2, a2), archShade = 1.0;
+          float archThr = clamp(uArchGrid.z + (vBld > 0.0 ? (b4 - 0.5) * 0.5 : 0.0), 0.05, 0.95), archPr = a1, archAcc = 0.0, archWash = 0.0; vec3 archAccent = vec3(0.0), archMeanTint = vec3(0.95, 0.8, 0.6);
+          vec2 archFw = fwidth(archG); float archLod = smoothstep(0.45, 1.3, max(archFw.x, archFw.y));                                     // 0 near; 1 once a window is under a pixel
+          if (uArchId > 0.5 && vBld > 0.0) {                                 // one lighting scheme per building: lamp colour, occupancy, how the lit rooms group, and an accent
+            float i1 = fract(vBld * 23.9), i2 = fract(vBld * 149.3), i3 = fract(vBld * 311.1), i4 = fract(vBld * 517.7), i5 = fract(vBld * 733.3), bid = floor(vBld * 997.0);
+            vec3 pal = i1 < 0.22 ? vec3(1.0, 0.72, 0.42) : i1 < 0.4 ? vec3(0.86, 0.95, 1.1) : i1 < 0.52 ? vec3(1.0, 0.86, 0.62) : i1 < 0.64 ? vec3(0.5, 0.95, 1.0) : i1 < 0.74 ? vec3(1.05, 0.55, 0.75) : i1 < 0.84 ? vec3(0.68, 0.78, 1.15) : i1 < 0.93 ? vec3(1.0, 0.6, 0.3) : vec3(0.78, 1.0, 0.82);
+            archTint = a3 < 0.9 ? pal * mix(vec3(1.0), archTint, 0.22) : archTint; archMeanTint = pal;
+            archThr = 1.0 - mix(0.16, 0.8, i2);
+            float rowR = archHash(vec2(archCell.y * 1.37 + 3.0, bid)), colR = archHash(vec2(archCell.x * 1.91 + 31.0, bid)), suiteR = archHash(floor(archCell / vec2(3.0, 2.0)) + bid);
+            archPr = i3 < 0.24 ? mix(a1, rowR, 0.85) : i3 < 0.44 ? mix(a1, colR, 0.8) : i3 < 0.6 ? mix(a1, suiteR, 0.75) : a1;            // whole floors, stacked rooms, suites, or scattered
+            archAccent = i5 < 0.2 ? vec3(0.1, 0.9, 1.0) : i5 < 0.38 ? vec3(1.0, 0.15, 0.6) : i5 < 0.54 ? vec3(1.0, 0.62, 0.14) : i5 < 0.68 ? vec3(0.55, 0.3, 1.0) : i5 < 0.84 ? vec3(1.0, 0.95, 0.85) : vec3(0.3, 1.0, 0.5);
+            float bandN = 4.0 + floor(i4 * 37.0 - floor(i4 * 37.0 / 4.0) * 4.0) * 2.0, finN = 3.0 + floor(fract(i4 * 91.0) * 3.0);
+            if (i4 < 0.3) { float w = 0.1; archAcc = step(mod(archCell.y + floor(i5 * 9.0), bandN), 0.5) * (1.0 - smoothstep(w, w + archFw.y + 0.01, archP.y)) * min(1.0, w / max(archFw.y, 1e-4) + 0.25); }             // a light band on every few floors
+            else if (i4 < 0.5) { float w = 0.07; archAcc = step(mod(archCell.x + floor(i5 * 7.0), finN), 0.5) * (1.0 - smoothstep(w, w + archFw.x + 0.01, archP.x)) * min(1.0, w / max(archFw.x, 1e-4) + 0.25); }        // vertical light fins
+            else if (i4 < 0.7) archWash = 1.0;                                                                                                // floodlit cladding
+          }
+          if (uArchId > 0.5 && fract(a1 * 91.3) < 0.22) {                    // a fifth of the rooms switch on and off through the night, each on its own slow clock
+            float tk = floor(uArchTime / (7.0 + a2 * 26.0) + a1 * 9.0); archPr = fract(sin(dot(archCell + vec2(tk * 0.37, tk * 1.13), vec2(127.1, 311.7))) * 43758.5453);
+          }
+          float archOnFar = (1.0 - archThr) * 0.8 * mix(0.55, 1.45, mix(archHash(floor(archCell / 4.0) + 5.0), step(archThr, archPr), 0.5));     // far away the lit rooms average out instead of sparkling
+          float archOn = step(archThr, archPr) * mix(0.4, 1.2, a2), archShade = 1.0;
           float archFire = archWar * step(fract(a1 * 511.7), 0.05);                                                                        // the power is out; a few rooms burn
           archOn *= mix(1.0, step(0.94, fract(a1 * 17.3)), archWar);
           // Interior mapping: each lit window opens onto a room with real depth. The view ray is traced to the
@@ -268,6 +287,8 @@ const ARCH = (function () {
           float archFrame = smoothstep(0.0, 0.03, min(min(archP.x, 1.0 - archP.x), min(archP.y, 1.0 - archP.y))) * (1.0 - 0.75 * (1.0 - smoothstep(0.004, 0.012, abs(archP.x - 0.5))));
           archShade *= mix(0.72, 1.0, smoothstep(0.0, 0.5, archP.x + (a4 - 0.5)));                                                        // light falls off across the room from its lamp
           totalEmissiveRadiance = emissive * archOn * archTint * archShade * archFrame * archGlass * mix(0.6, 1.0, archPane) * 1.5;
+          totalEmissiveRadiance = mix(totalEmissiveRadiance, emissive * archOnFar * archMeanTint * 0.5 * archGlass * mix(0.6, 1.0, archPane) * 1.5, archLod);
+          totalEmissiveRadiance += (archAccent * archAcc * 1.25 + diffuseColor.rgb * mix(vec3(1.0), archAccent, 0.35) * (0.11 + 0.3 * archWash) * (1.0 - archGlass)) * step(0.5, uArchId) * (1.0 - archWar);
           totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(1.0, 0.36, 0.07) * (0.35 + 0.9 * archNoise(vec2(uArchTime * 5.0 + a1 * 30.0, archP.y * 3.0 - uArchTime * 2.0))) * archGlass * smoothstep(0.0, 0.7, archP.y), archFire) * (1.0 - archWarHole);
           totalEmissiveRadiance += vec3(0.02, 0.03, 0.05) * (1.0 - archWar) * archGlass * archFrame * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0) * (1.0 - 0.6 * step(uArchGrid.z, a1)); }   // dark panes still catch the night sky
         #endif`);
@@ -631,5 +652,5 @@ const ARCH = (function () {
     time.value = t % 3600;
     if (dressing) { dressing.visible = !!(CYBER.city && CYBER.city.visible); if (beaconMaterial) { const p = Math.pow(Math.max(0, Math.sin(t * 2.1)), 6); beaconMaterial.color.setRGB(0.25 + 2.4 * p, 0.03 + 0.2 * p, 0.02 + 0.12 * p); } }
   }
-  return { upgrade, finish, style, ground, warZone, WAR, dress, update, time, FACADES, WEATHERED, TILE };
+  return { upgrade, finish, style, ground, warZone, WAR, dress, update, time, identity, FACADES, WEATHERED, TILE };
 })();

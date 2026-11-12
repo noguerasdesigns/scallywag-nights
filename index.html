@@ -1027,7 +1027,7 @@ body.playing-hud #transitPrompt:not([hidden]) { display:block !important; cursor
       return;
     }
     let rows = [];
-    if (listTab === 'cast' || listTab === 'deleted') rows = Object.values(presets).filter(p => !!(window.CC_GAME && CC_GAME.isCastDeleted(p.id)) === (listTab === 'deleted')).map(p => ({ r: p, sub: listTab === 'deleted' ? 'Deleted · restore to use' : (window.CC_GAME&&CC_GAME.castGroup?(loadGroups()[CC_GAME.castGroup(p.id)]||{}).name||'No group':p.groupLabel||p.group||'Cast') }));
+    if (listTab === 'cast' || listTab === 'deleted') rows = Object.values(presets).filter(p => !(window.CC_GAME && CC_GAME.isCastErased && CC_GAME.isCastErased(p.id))).filter(p => !!(window.CC_GAME && CC_GAME.isCastDeleted(p.id)) === (listTab === 'deleted')).map(p => ({ r: p, sub: listTab === 'deleted' ? 'Deleted · restore to use' : (window.CC_GAME&&CC_GAME.castGroup?(loadGroups()[CC_GAME.castGroup(p.id)]||{}).name||'No group':p.groupLabel||p.group||'Cast') }));
     else rows = Object.values(mine).sort((a, b) => (b.saved || 0) - (a.saved || 0)).map(p => ({ r: p, sub: (p.sex === 'f' ? 'Woman' : 'Man') + (p.saved ? ' · saved' : '') }));
     rows = rows.filter(x => !qq || (x.r.name + ' ' + x.sub).toLowerCase().includes(qq));
     list.innerHTML = rows.length ? rows.map(x => `<div class="ccwho${cur && cur.id === x.r.id ? ' on' : ''}" data-id="${esc(x.r.id)}"><div class="ccav">${esc((x.r.name || '?')[0])}</div><div>${esc(x.r.name)}<small>${esc(x.sub)}</small></div></div>`).join('')
@@ -1447,7 +1447,7 @@ const angDiff = (a, b) => {                              // shortest signed angl
 const $ = s => document.querySelector(s);
 const WEAPON = { target: null, mouseAim: false, mouseFire: false, touchAim: false, touchFire: false, range: 34, rate: 0.19, reload: 1.3 };
 const NPCS_ENABLED=false, VEHICLES_ENABLED=false;
-const CITY_PLAYTEST_REQUESTED=new URLSearchParams(location.search).get('cityPlaytest')==='on'&&geographicLayoutRequested();
+const CITY_PLAYTEST_REQUESTED=new URLSearchParams(location.search).get('cityPlaytest')!=='off'&&geographicLayoutRequested();   // gangs, police and Skydeck life are on by default; ?cityPlaytest=off turns them off
 const game = { mode: 'roam', state: 'menu', inputOn: false, wave: 0, score: 0, best: 0, queue: [], spawnT: 0, maxAlive: 3, waveActive: false, nextWaveT: 0, clearT: 0, offer: [], newBest: false };
 try { game.best = parseInt(localStorage.getItem('artist-brawl-best') || '0', 10) || 0; } catch (e) { /* storage unavailable */ }
 
@@ -1658,7 +1658,7 @@ function makeGear(r, thick, mat, ringCol) {         // spins around its local Z 
 /* Every building gets a number (creation order, stable across loads), a door under its first sign,
    a brass number plate beside the door and a floating number above the roof (toggle with N). */
 const BUILDINGS = [], DOORS = [];
-const NUMBER_SPRITES = new THREE.Group(); scene.add(NUMBER_SPRITES);
+const NUMBER_SPRITES = new THREE.Group(); NUMBER_SPRITES.visible = false; scene.add(NUMBER_SPRITES);   // hidden; N shows them for level editing
 const doorWoodMat = new THREE.MeshLambertMaterial({ color: 0x2a1c14 }), doorVoidMat = new THREE.MeshBasicMaterial({ color: 0x07080c });
 function textCanvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return new THREE.CanvasTexture(c); }
 function numberSprite(n) {
@@ -2325,7 +2325,7 @@ function updateAVs(dt, t) {
 // Source of the block inlined in index.html between ARCH:BEGIN and ARCH:END. Building geometry, UVs,
 // collisions and the source model files are untouched; only materials are upgraded and signage is added.
 const ARCH = (function () {
-  const time = { value: 0 };
+  const time = { value: 0 }, identity = { value: 0 };                  // identity 1: each building takes its own night lighting scheme (set by the Miami 2099 pass)
   const SIZE = HIGH_QUALITY ? 2048 : 1024;
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -2516,9 +2516,9 @@ const ARCH = (function () {
   if (WAR_ON) fetch('config/playtest-territories.json').then(r => r.json()).then(d => { const t = (d.territories || []).find(t => t.id === 'ot-boys'); if (t) warZone(t.geometry.coordinates[0]); }).catch(() => {});
   function litWindows(material, grid, lit) {
     material.onBeforeCompile = shader => {
-      shader.uniforms.uArchTime = time; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) }; warUniforms(shader);
+      shader.uniforms.uArchTime = time; shader.uniforms.uArchId = identity; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) }; warUniforms(shader);
       shader.vertexShader = 'attribute float aBld; varying float vBld; varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vBld = aBld; vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      shader.fragmentShader = WAR_GLSL + `uniform float uArchTime; uniform vec3 uArchGrid; varying vec3 vArchWorld; varying float vBld; float archWar, archWarHole;
+      shader.fragmentShader = WAR_GLSL + `uniform float uArchTime, uArchId; uniform vec3 uArchGrid; varying vec3 vArchWorld; varying float vBld; float archWar, archWarHole;
         float archHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
         float archNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(archHash(i), archHash(i + vec2(1.0, 0.0)), f.x), mix(archHash(i + vec2(0.0, 1.0)), archHash(i + vec2(1.0, 1.0)), f.x), f.y); }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         { vec3 archFn = normalize(cross(dFdx(vArchWorld), dFdy(vArchWorld))); vec2 archAlong = abs(archFn.x) > abs(archFn.z) ? vArchWorld.zy : vArchWorld.xy;
@@ -2560,7 +2560,26 @@ const ARCH = (function () {
           vec3 archTint = a3 < 0.62 ? vec3(1.0, 0.76, 0.48) : a3 < 0.87 ? vec3(0.8, 0.92, 1.1) : a3 < 0.95 ? vec3(0.35, 0.6, 1.25) * (0.75 + 0.25 * sin(uArchTime * (5.0 + a2 * 9.0) + a1 * 40.0)) : a3 < 0.975 ? vec3(1.1, 0.3, 0.8) : vec3(0.25, 1.0, 0.95);
           float b4 = fract(vBld * 13.7), b5 = fract(vBld * 71.1);
           if (vBld > 0.0) { if (b5 > 0.78) archTint = vec3(0.85, 0.95, 1.1); else archTint *= mix(vec3(1.12, 0.9, 0.7), vec3(0.9, 1.0, 1.15), b4); }      // offices burn one cool white; homes lean warm or cool by building
-          float archOn = step(clamp(uArchGrid.z + (vBld > 0.0 ? (b4 - 0.5) * 0.5 : 0.0), 0.05, 0.95), a1) * mix(0.4, 1.2, a2), archShade = 1.0;
+          float archThr = clamp(uArchGrid.z + (vBld > 0.0 ? (b4 - 0.5) * 0.5 : 0.0), 0.05, 0.95), archPr = a1, archAcc = 0.0, archWash = 0.0; vec3 archAccent = vec3(0.0), archMeanTint = vec3(0.95, 0.8, 0.6);
+          vec2 archFw = fwidth(archG); float archLod = smoothstep(0.45, 1.3, max(archFw.x, archFw.y));                                     // 0 near; 1 once a window is under a pixel
+          if (uArchId > 0.5 && vBld > 0.0) {                                 // one lighting scheme per building: lamp colour, occupancy, how the lit rooms group, and an accent
+            float i1 = fract(vBld * 23.9), i2 = fract(vBld * 149.3), i3 = fract(vBld * 311.1), i4 = fract(vBld * 517.7), i5 = fract(vBld * 733.3), bid = floor(vBld * 997.0);
+            vec3 pal = i1 < 0.22 ? vec3(1.0, 0.72, 0.42) : i1 < 0.4 ? vec3(0.86, 0.95, 1.1) : i1 < 0.52 ? vec3(1.0, 0.86, 0.62) : i1 < 0.64 ? vec3(0.5, 0.95, 1.0) : i1 < 0.74 ? vec3(1.05, 0.55, 0.75) : i1 < 0.84 ? vec3(0.68, 0.78, 1.15) : i1 < 0.93 ? vec3(1.0, 0.6, 0.3) : vec3(0.78, 1.0, 0.82);
+            archTint = a3 < 0.9 ? pal * mix(vec3(1.0), archTint, 0.22) : archTint; archMeanTint = pal;
+            archThr = 1.0 - mix(0.16, 0.8, i2);
+            float rowR = archHash(vec2(archCell.y * 1.37 + 3.0, bid)), colR = archHash(vec2(archCell.x * 1.91 + 31.0, bid)), suiteR = archHash(floor(archCell / vec2(3.0, 2.0)) + bid);
+            archPr = i3 < 0.24 ? mix(a1, rowR, 0.85) : i3 < 0.44 ? mix(a1, colR, 0.8) : i3 < 0.6 ? mix(a1, suiteR, 0.75) : a1;            // whole floors, stacked rooms, suites, or scattered
+            archAccent = i5 < 0.2 ? vec3(0.1, 0.9, 1.0) : i5 < 0.38 ? vec3(1.0, 0.15, 0.6) : i5 < 0.54 ? vec3(1.0, 0.62, 0.14) : i5 < 0.68 ? vec3(0.55, 0.3, 1.0) : i5 < 0.84 ? vec3(1.0, 0.95, 0.85) : vec3(0.3, 1.0, 0.5);
+            float bandN = 4.0 + floor(i4 * 37.0 - floor(i4 * 37.0 / 4.0) * 4.0) * 2.0, finN = 3.0 + floor(fract(i4 * 91.0) * 3.0);
+            if (i4 < 0.3) { float w = 0.1; archAcc = step(mod(archCell.y + floor(i5 * 9.0), bandN), 0.5) * (1.0 - smoothstep(w, w + archFw.y + 0.01, archP.y)) * min(1.0, w / max(archFw.y, 1e-4) + 0.25); }             // a light band on every few floors
+            else if (i4 < 0.5) { float w = 0.07; archAcc = step(mod(archCell.x + floor(i5 * 7.0), finN), 0.5) * (1.0 - smoothstep(w, w + archFw.x + 0.01, archP.x)) * min(1.0, w / max(archFw.x, 1e-4) + 0.25); }        // vertical light fins
+            else if (i4 < 0.7) archWash = 1.0;                                                                                                // floodlit cladding
+          }
+          if (uArchId > 0.5 && fract(a1 * 91.3) < 0.22) {                    // a fifth of the rooms switch on and off through the night, each on its own slow clock
+            float tk = floor(uArchTime / (7.0 + a2 * 26.0) + a1 * 9.0); archPr = fract(sin(dot(archCell + vec2(tk * 0.37, tk * 1.13), vec2(127.1, 311.7))) * 43758.5453);
+          }
+          float archOnFar = (1.0 - archThr) * 0.8 * mix(0.55, 1.45, mix(archHash(floor(archCell / 4.0) + 5.0), step(archThr, archPr), 0.5));     // far away the lit rooms average out instead of sparkling
+          float archOn = step(archThr, archPr) * mix(0.4, 1.2, a2), archShade = 1.0;
           float archFire = archWar * step(fract(a1 * 511.7), 0.05);                                                                        // the power is out; a few rooms burn
           archOn *= mix(1.0, step(0.94, fract(a1 * 17.3)), archWar);
           // Interior mapping: each lit window opens onto a room with real depth. The view ray is traced to the
@@ -2591,6 +2610,8 @@ const ARCH = (function () {
           float archFrame = smoothstep(0.0, 0.03, min(min(archP.x, 1.0 - archP.x), min(archP.y, 1.0 - archP.y))) * (1.0 - 0.75 * (1.0 - smoothstep(0.004, 0.012, abs(archP.x - 0.5))));
           archShade *= mix(0.72, 1.0, smoothstep(0.0, 0.5, archP.x + (a4 - 0.5)));                                                        // light falls off across the room from its lamp
           totalEmissiveRadiance = emissive * archOn * archTint * archShade * archFrame * archGlass * mix(0.6, 1.0, archPane) * 1.5;
+          totalEmissiveRadiance = mix(totalEmissiveRadiance, emissive * archOnFar * archMeanTint * 0.5 * archGlass * mix(0.6, 1.0, archPane) * 1.5, archLod);
+          totalEmissiveRadiance += (archAccent * archAcc * 1.25 + diffuseColor.rgb * mix(vec3(1.0), archAccent, 0.35) * (0.11 + 0.3 * archWash) * (1.0 - archGlass)) * step(0.5, uArchId) * (1.0 - archWar);
           totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(1.0, 0.36, 0.07) * (0.35 + 0.9 * archNoise(vec2(uArchTime * 5.0 + a1 * 30.0, archP.y * 3.0 - uArchTime * 2.0))) * archGlass * smoothstep(0.0, 0.7, archP.y), archFire) * (1.0 - archWarHole);
           totalEmissiveRadiance += vec3(0.02, 0.03, 0.05) * (1.0 - archWar) * archGlass * archFrame * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0) * (1.0 - 0.6 * step(uArchGrid.z, a1)); }   // dark panes still catch the night sky
         #endif`);
@@ -2954,7 +2975,7 @@ const ARCH = (function () {
     time.value = t % 3600;
     if (dressing) { dressing.visible = !!(CYBER.city && CYBER.city.visible); if (beaconMaterial) { const p = Math.pow(Math.max(0, Math.sin(t * 2.1)), 6); beaconMaterial.color.setRGB(0.25 + 2.4 * p, 0.03 + 0.2 * p, 0.02 + 0.12 * p); } }
   }
-  return { upgrade, finish, style, ground, warZone, WAR, dress, update, time, FACADES, WEATHERED, TILE };
+  return { upgrade, finish, style, ground, warZone, WAR, dress, update, time, identity, FACADES, WEATHERED, TILE };
 })();
 // ARCH:END
 // M2099:BEGIN (source: tools/miami-2099.js)
@@ -2966,7 +2987,8 @@ const ARCH = (function () {
 // the old palm and shrub meshes are hidden (not edited) and everything new is extra geometry in a few merged meshes.
 const M2099 = (function () {
   const mode = new URLSearchParams(location.search).get('city');
-  const on = mode === '2099' || mode === '2099all', everywhere = mode === '2099all';
+  const on = mode !== 'off', everywhere = mode !== '2099';             // on by default; ?city=off restores the old planting and bare roofs, ?city=2099 keeps the building kit to the benchmark block
+  if (on && typeof ARCH !== 'undefined' && ARCH.identity) ARCH.identity.value = 1;
   const time = ARCH.time, HQ = HIGH_QUALITY;
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const hash2 = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -3404,9 +3426,383 @@ const M2099 = (function () {
     }
     kitEnd(root); neon(root); for (const r of CYBER.roots) neon(r);
   }
-  return { on, everywhere, legacy, tower, geographic, stats, SPECIES, pieces };
+  // Night air over the mapped city: a lit haze the far towers sink into, a sky that glows at the horizon and enough
+  // bounce light to read the ground. The clock and weather code is untouched; this only restyles its clear-night result.
+  let airSky = null;
+  function air() {
+    const want = on && !P.inside && typeof geographicWorldActive === 'function' && geographicWorldActive() && scene.fog && scene.fog.isFogExp2;
+    if (airSky) airSky.visible = !!want; if (!want) return;
+    if (!airSky) {                                                           // a dome, so the glow stays on the horizon whichever way you look
+      const geo = new THREE.SphereGeometry(560, 32, 20), pos = geo.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
+      const stops = [[-1, 0x2c2236], [-0.02, 0x2c2236], [0.03, 0x6a3f4c], [0.1, 0x47305a], [0.28, 0x1c1a40], [0.6, 0x0a0d24], [1, 0x03050c]];
+      for (let i = 0; i < pos.count; i++) {
+        const y = pos.getY(i) / 560; let k = 0; while (k < stops.length - 2 && stops[k + 1][0] < y) k++;
+        const t = Math.min(1, Math.max(0, (y - stops[k][0]) / (stops[k + 1][0] - stops[k][0]))); c.setHex(stops[k][1]).lerp(new THREE.Color(stops[k + 1][1]), t); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      airSky = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); airSky.renderOrder = -10; airSky.frustumCulled = false; scene.add(airSky);
+    }
+    airSky.position.copy(camera.position); scene.background = null; renderer.setClearColor(0x2c2236, 1);
+    scene.fog.color.setHex(0x2c2236); scene.fog.density = 0.0036; hemi.intensity = Math.max(hemi.intensity, 1.55);
+  }
+  return { on, everywhere, legacy, tower, geographic, stats, SPECIES, pieces, air };
 })();
 // M2099:END
+// GEOTRAFFIC:BEGIN (source: tools/geo-traffic.js)
+// Geographic traffic: hover cars that follow the mapped Miami road network, signals at the main junctions and street lighting.
+// Source of the block inlined in index.html between GEOTRAFFIC:BEGIN and GEOTRAFFIC:END.
+//   /?traffic=off   turns the whole module off
+// Everything here is extra instanced geometry over the existing map. Road, sidewalk, footprint and collider data are read, never edited.
+// The old grid traffic (CARS, VEHICLES_ENABLED) is untouched and stays off.
+const GEOTRAFFIC = (function () {
+  const Q = new URLSearchParams(location.search), on = Q.get('traffic') !== 'off';
+  const SPEED = { motorway: 24, trunk: 19, primary: 15, secondary: 13.5, tertiary: 12, residential: 9, unclassified: 9, motorway_link: 14, trunk_link: 13, primary_link: 12, secondary_link: 11, tertiary_link: 10 };
+  const MAIN = { motorway: 1, trunk: 1, primary: 1, secondary: 1, tertiary: 1 };
+  const N_CARS = HIGH_QUALITY ? 340 : 240, RANGE = 400, CELL = 250;   // the fleet is simulated around you wherever you are on the map, so every district has traffic
+  const G = 13, Y = 2.5, CLEAR = 1.5, HALF = G + Y + CLEAR, CYCLE = HALF * 2;
+  const S = { ready: false, building: false, edges: [], nodes: new Map(), cells: new Map(), cars: [], signals: [], heads: 0, lamps: 0, last: 0, error: null };
+  const rnd = (() => { let s = 20991; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
+  const key = p => Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2);
+  const wrap = a => { a = (a + Math.PI) % (Math.PI * 2); if (a < 0) a += Math.PI * 2; return a - Math.PI; };
+
+  // ---- road graph -------------------------------------------------------------------------------------------------
+  function offsetLine(pts, d) {                                           // shift a polyline to its right-hand side by d metres
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; let dx = b[0] - a[0], dz = b[1] - a[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+      out.push([pts[i][0] - dz * d, pts[i][1] + dx * d]);
+    }
+    return out;
+  }
+  function makeEdge(road, pts, a, b, lane) {
+    const line = lane ? offsetLine(pts, lane) : pts.map(p => [p[0], p[1]]), cum = [0];
+    for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+    const n = line.length, len = cum[n - 1]; if (len < 0.5) return null;
+    const e = { road, a, b, line, cum, len, y: +road.deck || 0, speed: SPEED[road.highway], width: road.width || 6.6, main: !!MAIN[road.highway],
+      h0: Math.atan2(line[1][0] - line[0][0], line[1][1] - line[0][1]), h1: Math.atan2(line[n - 1][0] - line[n - 2][0], line[n - 1][1] - line[n - 2][1]), cars: [], signal: null, phase: 0, stop: len };
+    S.edges.push(e); S.nodes.get(a).out.push(e); S.nodes.get(b).in.push(e);
+    const mid = line[n >> 1], ck = Math.floor(mid[0] / CELL) + ',' + Math.floor(mid[1] / CELL); if (!S.cells.has(ck)) S.cells.set(ck, []); S.cells.get(ck).push(e);
+    return e;
+  }
+  function buildGraph(data) {
+    const roads = data.roads.filter(r => SPEED[r.highway] && !r.tunnel && !(r.layer < 0) && r.pts && r.pts.length > 1), uses = new Map();   // bridges and flyovers included: hover cars ride at deck height
+    for (const r of roads) r.pts.forEach((p, i) => { const k = key(p); uses.set(k, (uses.get(k) || 0) + (i === 0 || i === r.pts.length - 1 ? 2 : 1)); });
+    const node = p => { const k = key(p); if (!S.nodes.has(k)) S.nodes.set(k, { k, x: p[0], z: p[1], in: [], out: [], lockBy: null, lockT: 0, signal: false, rad: 5 }); return k; };
+    for (const r of roads) {
+      let start = 0;
+      for (let i = 1; i < r.pts.length; i++) {
+        if (i < r.pts.length - 1 && uses.get(key(r.pts[i])) < 2) continue;
+        const seg = r.pts.slice(start, i + 1), a = node(seg[0]), b = node(seg[seg.length - 1]); start = i; if (a === b) continue;
+        const two = !r.oneway, lane = two ? Math.min(3.4, (r.width || 6.6) / 4) : 0;
+        makeEdge(r, seg, a, b, lane); if (two) makeEdge(r, seg.slice().reverse(), b, a, lane);
+      }
+    }
+    for (const n of S.nodes.values()) {                                    // signals where three or more arms meet on a main street
+      n.rad = Math.max(5, ...n.in.map(e => e.width / 2 + 3.5));
+      const arms = new Set([...n.in, ...n.out].map(e => e.road.id + (e.a === n.k ? '>' : '<'))).size;
+      if (n.in.length >= 3 && arms >= 3 && n.in.some(e => e.main) && n.in.every(e => !e.y)) {
+        n.signal = true; n.offset = rnd() * CYCLE; const ref = n.in.slice().sort((p, q) => q.width - p.width)[0].h1;
+        for (const e of n.in) { const d = Math.abs(wrap(e.h1 - ref)); e.phase = d < Math.PI / 4 || d > Math.PI * 3 / 4 ? 0 : 1; e.signal = n; e.stop = Math.max(Math.min(2, e.len * 0.5), e.len - n.rad); }
+        S.signals.push(n);
+      } else for (const e of n.in) e.stop = Math.max(Math.min(1, e.len * 0.5), e.len - n.rad * 0.7);
+    }
+    return roads;
+  }
+  const lightAt = (n, phase, t) => { const u = ((t + n.offset) % CYCLE + CYCLE) % CYCLE - phase * HALF, v = u < 0 ? u + CYCLE : u; return v < G ? 0 : v < G + Y ? 1 : 2; };   // 0 green, 1 amber, 2 red
+
+  // ---- instanced kit ----------------------------------------------------------------------------------------------
+  const M = new THREE.Matrix4(), M2 = new THREE.Matrix4(), V = new THREE.Vector3(), Qt = new THREE.Quaternion(), Sc = new THREE.Vector3(1, 1, 1), E = new THREE.Euler(), C = new THREE.Color();
+  function inst(geo, mat, count, order) { const m = new THREE.InstancedMesh(geo, mat, count); m.frustumCulled = false; m.castShadow = false; m.receiveShadow = false; m.matrixAutoUpdate = false; if (order) m.renderOrder = order; S.group.add(m); return m; }
+  function glowTex(inner, outer) { return textCanvas(64, 64, x => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, inner); g.addColorStop(0.35, outer); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }); }
+  const additive = (map, opacity) => new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity, fog: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  function place(mesh, i, x, y, z, yaw, sx = 1, sy = 1, sz = 1) { E.set(0, yaw, 0); Qt.setFromEuler(E); V.set(x, y, z); Sc.set(sx, sy, sz); M.compose(V, Qt, Sc); mesh.setMatrixAt(i, M); }
+
+  function buildLighting(roads, data) {                                    // lamp columns and their pools of light along every mapped street
+    const spots = [];
+    for (const r of roads) {
+      if (/_link$|motorway/.test(r.highway) || r.deck || r.bridge) continue;
+      const step = MAIN[r.highway] ? 48 : 62, side0 = rnd() < 0.5 ? 1 : -1; let carry = Math.min(step, r.pts.length > 1 ? 4 : 0) + step * rnd() * 0.5, k = 0;
+      for (let i = 1; i < r.pts.length; i++) {
+        const a = r.pts[i - 1], b = r.pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.01) continue; const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
+        while (carry < l) {
+          const side = (k++ % 2 ? 1 : -1) * side0, off = (r.width || 6.6) / 2 + 1.1, x = a[0] + dx * carry - dz * off * side, z = a[1] + dz * carry + dx * off * side;
+          spots.push([x, z, Math.atan2(-dz * -side, dx * -side), MAIN[r.highway] ? 1 : 0, off]);
+          carry += step;
+        }
+        carry -= l;
+      }
+    }
+    const n = spots.length; S.lamps = n; if (!n) return;
+    const poleGeo = new THREE.BoxGeometry(0.16, 8.2, 0.16); poleGeo.translate(0, 4.1, 0);
+    const armGeo = new THREE.BoxGeometry(0.1, 0.1, 2.4); armGeo.translate(0, 8.15, 1.1);
+    const headGeo = new THREE.BoxGeometry(0.42, 0.07, 1.1); headGeo.translate(0, 8.07, 1.9);
+    const dark = new THREE.MeshStandardMaterial({ color: 0x1a1c20, metalness: 0.7, roughness: 0.5 });
+    const poles = inst(poleGeo, dark, n), arms = inst(armGeo, dark, n), heads = inst(headGeo, new THREE.MeshBasicMaterial({ color: 0xffffff }), n);
+    const pools = inst(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), additive(glowTex('rgba(255,255,255,0.8)', 'rgba(255,255,255,0.4)'), 0.7), n, 2);
+    spots.forEach((p, i) => {
+      const cool = (Math.sin(p[0] * 0.013) + Math.sin(p[1] * 0.017) > 0.9) || rnd() < 0.08;   // some districts have been refitted with cold LED columns
+      place(poles, i, p[0], 0, p[1], p[2]); place(arms, i, p[0], 0, p[1], p[2]); place(heads, i, p[0], 0, p[1], p[2]);
+      const px = p[0] + Math.sin(p[2]) * (p[4] * 0.45 + 1.0), pz = p[1] + Math.cos(p[2]) * (p[4] * 0.45 + 1.0), r = p[3] ? 30 : 25;
+      place(pools, i, px, 0.31, pz, 0, r, 1, r);
+      if (cool) { heads.setColorAt(i, C.setRGB(1.5, 2.3, 2.6)); pools.setColorAt(i, C.setRGB(0.55, 0.95, 1.15)); } else { heads.setColorAt(i, C.setRGB(2.6, 1.7, 0.9)); pools.setColorAt(i, C.setRGB(1.25, 0.8, 0.4)); }
+    });
+    for (const m of [poles, arms, heads, pools]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+  }
+
+  const LIGHT = [[0.1, 2.6, 1.6], [2.8, 1.5, 0.1], [2.8, 0.12, 0.2]], BAR = [[0.05, 0.9, 0.55], [1.0, 0.5, 0.04], [1.0, 0.05, 0.1]];
+  function buildSignals() {                                                // a light gate over each approach and a light barrier on its stop line
+    const heads = []; for (const n of S.signals) for (const e of n.in) heads.push(e);
+    S.heads = heads.length; if (!heads.length) return;
+    const archGeo = new THREE.TorusGeometry(1, 0.04, 6, 28, Math.PI), footGeo = new THREE.BoxGeometry(0.12, 1.3, 0.34); footGeo.translate(1, 0.65, 0);
+    const feet = new THREE.BufferGeometry().copy(footGeo), other = footGeo.clone().translate(-2, 0, 0);
+    for (const k of ['position', 'normal', 'uv']) { const A = feet.attributes[k], B = other.attributes[k], out = new Float32Array(A.array.length * 2); out.set(A.array); out.set(B.array, A.array.length); feet.setAttribute(k, new THREE.BufferAttribute(out, A.itemSize)); }
+    feet.setIndex([...footGeo.index.array, ...Array.from(footGeo.index.array, v => v + footGeo.attributes.position.count)]);
+    S.feet = inst(feet, new THREE.MeshStandardMaterial({ color: 0x14161a, metalness: 0.8, roughness: 0.4 }), heads.length);
+    S.arch = inst(archGeo, new THREE.MeshBasicMaterial({ color: 0xffffff }), heads.length);
+    S.bar = inst(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), heads.length, 3);
+    heads.forEach((e, i) => {
+      e.head = i; e.state = -1; const [x, z, h] = pointAt(e, e.stop), one = !!e.road.oneway, laneOff = one ? 0 : Math.min(3.4, e.width / 4), shift = one ? 0 : e.width / 4 - laneOff, rad = (one ? e.width / 2 : e.width / 4) - 0.1;
+      const cx = x - Math.cos(h) * shift, cz = z + Math.sin(h) * shift;      // centre of this approach; (-cos h, sin h) is the driver's right
+      place(S.feet, i, cx, 0, cz, h + Math.PI, rad, 1, 1); place(S.arch, i, cx, 0.05, cz, h + Math.PI, rad, 3.7, 1); place(S.bar, i, cx, 0.32, cz, h, rad * 2 - 0.2, 1, 0.6);
+    });
+    for (const m of [S.feet, S.arch, S.bar]) m.instanceMatrix.needsUpdate = true;
+  }
+  function updateSignals(t) {
+    if (!S.heads) return; let dirty = false;
+    for (const n of S.signals) for (const e of n.in) { const st = lightAt(n, e.phase, t); if (st === e.state) continue; e.state = st; dirty = true; C.setRGB(...LIGHT[st]); S.arch.setColorAt(e.head, C); S.bar.setColorAt(e.head, C.setRGB(...BAR[st])); }
+    if (dirty) for (const m of [S.arch, S.bar]) m.instanceColor.needsUpdate = true;
+  }
+
+  // ---- hover cars ---------------------------------------------------------------------------------------------------
+  const PAINT = [[0x1c2230, 0x00f0ff], [0x2a0f16, 0xfcee0a], [0xd8d8de, 0xff2bd6], [0x0d0d10, 0xff3355], [0x0f3a46, 0x7dffe0], [0x4a1560, 0xff7bf0], [0xc9a227, 0xfff1a8], [0x2b2f36, 0xff8a2a], [0x7a1218, 0xffd0a0], [0xe8ecef, 0x38b6ff]];
+  function buildCars() {
+    const tpl = CAR_KIT.gltf.scene.getObjectByName('av_body'); if (!tpl) throw Error('av_body missing from the car kit');
+    const K = carKitMaterials(); tpl.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(tpl.parent ? tpl.parent.matrixWorld : new THREE.Matrix4()).invert();
+    S.parts = [];
+    const paint = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.6, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.06, envMap: K.glass.envMap, envMapIntensity: 1.2 }); CAR_KIT.envMats.push(paint);
+    const glow = new THREE.MeshBasicMaterial({ color: 0xffffff }), tail = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff1a14).multiplyScalar(2) });
+    tpl.traverse(o => {
+      if (!o.isMesh) return; const n = o.material.name, kind = n === 'CAR_PAINT' ? 'paint' : n === 'AV_THRUST' ? 'glow' : 'plain';
+      const mesh = inst(o.geometry, kind === 'paint' ? paint : kind === 'glow' ? glow : n === 'CAR_TAIL' ? tail : K[CAR_MAP[n]] || K.trim, N_CARS);
+      S.parts.push({ mesh, kind, local: new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld) });
+    });
+    const box = new THREE.Box3().setFromObject(tpl); S.carLen = Math.max(3.6, box.max.z - box.min.z); S.carHalf = Math.max(0.8, (box.max.x - box.min.x) / 2); S.zF = box.max.z; S.zR = box.min.z;
+    S.beam = inst(new THREE.PlaneGeometry(6, 13).rotateX(-Math.PI / 2).translate(0, 0, S.zF + 5.6), additive(textCanvas(64, 128, x => { x.scale(1, 2); const g = x.createRadialGradient(32, 56, 1, 32, 34, 30); g.addColorStop(0, 'rgba(255,248,225,0.9)'); g.addColorStop(0.4, 'rgba(255,245,215,0.3)'); g.addColorStop(1, 'rgba(255,240,210,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 128); }), 0.7), N_CARS, 3);
+    S.tail = inst(new THREE.PlaneGeometry(3.2, 2.4).rotateX(-Math.PI / 2).translate(0, 0, S.zR - 0.9), additive(TAILGLOW_TEX, 0.75), N_CARS, 3);
+    S.under = inst(new THREE.PlaneGeometry(3.4, S.carLen + 1.4).rotateX(-Math.PI / 2), additive(glowTex('rgba(255,255,255,0.8)', 'rgba(255,255,255,0.3)'), 0.55), N_CARS, 3);
+    for (let i = 0; i < N_CARS; i++) {
+      const [p, g] = PAINT[Math.floor(rnd() * PAINT.length)], c = { i, e: null, s: 0, v: 0, seg: 1, next: null, x: 0, y: 0.7, z: 0, yaw: 0, roll: 0, temper: 0.82 + rnd() * 0.36, ph: rnd() * 6.28, size: 0.94 + rnd() * 0.14, live: false, wait: 0 };
+      S.cars.push(c);
+      for (const part of S.parts) if (part.kind === 'paint') part.mesh.setColorAt(i, C.setHex(p)); else if (part.kind === 'glow') part.mesh.setColorAt(i, C.setHex(g).multiplyScalar(2.2));
+      S.under.setColorAt(i, C.setHex(g).multiplyScalar(0.7));
+    }
+    for (const part of S.parts) if (part.mesh.instanceColor) part.mesh.instanceColor.needsUpdate = true; S.under.instanceColor.needsUpdate = true;
+  }
+  function pointAt(e, s, hint) {
+    const cum = e.cum; let i = hint && hint < cum.length ? hint : 1; while (i < cum.length - 1 && cum[i] < s) i++; while (i > 1 && cum[i - 1] > s) i--;
+    const a = e.line[i - 1], b = e.line[i], t = Math.min(1, Math.max(0, (s - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1])));
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[0] - a[0], b[1] - a[1]), i];
+  }
+  function port(e) {                                                       // the port is police ground: civilian traffic stays out
+    if (e.port === undefined && CC_GAME.cityPlaytest && CITY_PLAYTEST.territories) { const m = e.line[e.line.length >> 1]; e.port = CITY_PLAYTEST.territoryAt(m[0], m[1]) === 'police' || CITY_PLAYTEST.territoryAt(e.line[e.line.length - 1][0], e.line[e.line.length - 1][1]) === 'police'; }
+    return !!e.port;
+  }
+  function drop(c) { if (c.e) { const k = c.e.cars.indexOf(c); if (k >= 0) c.e.cars.splice(k, 1); } c.e = null; c.next = null; c.live = false; }
+  function spawn(c, fx, fz, hidden) {
+    drop(c);
+    for (let tries = 0; tries < 14; tries++) {
+      const cx = Math.floor((fx + (rnd() * 2 - 1) * RANGE) / CELL), cz = Math.floor((fz + (rnd() * 2 - 1) * RANGE) / CELL), list = S.cells.get(cx + ',' + cz); if (!list) continue;
+      const e = list[Math.floor(rnd() * list.length)]; if (e.len < 14 || port(e)) continue; const s = 2 + rnd() * (e.len - 8), [x, z, h, seg] = pointAt(e, s), d = Math.hypot(x - fx, z - fz);
+      if (d > RANGE || (hidden && d < 130) || e.cars.some(o => Math.abs(o.s - s) < 11)) continue;
+      Object.assign(c, { e, s, seg, v: e.speed * 0.7, x, z, gy: e.y, yaw: h, roll: 0, live: true, next: null, wait: 0 }); e.cars.push(c); return true;
+    }
+    return false;
+  }
+  function choose(c) {
+    const e = c.e, n = S.nodes.get(e.b); let outs = n.out.filter(o => !(o.b === e.a && o.road === e.road) && !port(o)); if (!outs.length) outs = n.out.filter(o => !port(o)); if (!outs.length) return null;
+    let total = 0; const w = outs.map(o => { const k = 0.12 + Math.pow(Math.max(0, Math.cos(wrap(o.h0 - e.h1))), 2) * (o.main ? 1.4 : 0.8) + (o.main ? 0.15 : 0); total += k; return k; });
+    let r = rnd() * total; for (let i = 0; i < outs.length; i++) { r -= w[i]; if (r <= 0) return outs[i]; } return outs[outs.length - 1];
+  }
+  function stepCars(dt, t, fx, fz) {
+    const onFoot = !P.car && !P.inside && P.y < 2.6 && !(typeof HELI !== 'undefined' && HELI.on); let respawns = 0;
+    for (const c of S.cars) {
+      if (!c.live) { if (respawns++ < 4) spawn(c, fx, fz, S.warm); continue; }
+      const e = c.e, node = S.nodes.get(e.b); if (!c.next) c.next = choose(c);
+      let gap = 1e3;
+      for (const o of e.cars) if (o !== c && o.s > c.s) gap = Math.min(gap, o.s - c.s - S.carLen - 1.5);
+      if (c.next) for (const o of c.next.cars) gap = Math.min(gap, e.len - c.s + o.s - S.carLen - 1.5);
+      const toStop = e.stop - c.s;
+      if (toStop > -1.5) {
+        if (e.signal) { const st = lightAt(e.signal, e.phase, t); if (st === 2 || (st === 1 && toStop > c.v * 1.1)) gap = Math.min(gap, toStop); }
+        else if (node.in.length > 2 && node.lockBy !== c && node.lockT > t) gap = Math.min(gap, toStop);
+        else if (node.in.length > 2 && toStop < 9) { node.lockBy = c; node.lockT = t + 3.2; }
+      }
+      if (!c.next) gap = Math.min(gap, e.len - c.s - 1);
+      if (onFoot) { const dx = P.x - c.x, dz = P.z - c.z, f = dx * Math.sin(c.yaw) + dz * Math.cos(c.yaw), l = dx * Math.cos(c.yaw) - dz * Math.sin(c.yaw); if (f > 0 && f < 14 && Math.abs(l) < 2.2) gap = Math.min(gap, f - S.zF - 1.4); }
+      const curve = c.next && toStop < 16 ? Math.abs(wrap(c.next.h0 - e.h1)) : 0, vmax = e.speed * c.temper * (curve > 0.5 ? 0.55 : 1);
+      const want = gap <= 0.2 ? 0 : Math.min(vmax, Math.sqrt(2 * 5.5 * Math.max(0, gap)));
+      c.v += Math.max(-9 * dt, Math.min(2.8 * dt, want - c.v)); if (c.v < 0.02) c.v = 0;
+      c.wait = c.v < 0.3 ? c.wait + dt : 0; if (c.wait > 40) { drop(c); continue; }   // never sit in a jam forever
+      c.s += c.v * dt;
+      if (c.s >= e.len) {
+        if (!c.next) { drop(c); continue; }
+        const k = e.cars.indexOf(c); if (k >= 0) e.cars.splice(k, 1); c.s -= e.len; c.e = c.next; c.next = null; c.seg = 1; c.e.cars.push(c); if (c.s > c.e.len) c.s = c.e.len * 0.5;
+      }
+      const [x, z, h, seg] = pointAt(c.e, c.s, c.seg); c.seg = seg;
+      const k = 1 - Math.exp(-9 * dt), turn = wrap(h - c.yaw) * (1 - Math.exp(-5 * dt)); c.x += (x - c.x) * k; c.z += (z - c.z) * k; c.yaw += turn; c.gy = (c.gy || 0) + (c.e.y - (c.gy || 0)) * (1 - Math.exp(-0.9 * dt));
+      c.roll += (Math.max(-0.22, Math.min(0.22, -turn / Math.max(dt, 1e-3) * 0.09)) - c.roll) * (1 - Math.exp(-6 * dt));
+      if (Math.hypot(c.x - fx, c.z - fz) > RANGE + 110) drop(c);
+      else if (onFoot && !P.flying) { const dx = P.x - c.x, dz = P.z - c.z, d = Math.hypot(dx, dz); if (d < 1.7 && d > 0.01) { P.x += dx / d * (1.7 - d); P.z += dz / d * (1.7 - d); } }   // you cannot walk through one
+    }
+  }
+  function drawCars(t) {
+    for (const c of S.cars) {
+      const i = c.i;
+      if (!c.live) { M.makeScale(0, 0, 0); for (const part of S.parts) part.mesh.setMatrixAt(i, M); S.beam.setMatrixAt(i, M); S.tail.setMatrixAt(i, M); S.under.setMatrixAt(i, M); continue; }
+      const gy = c.gy || 0, y = gy + 0.62 + Math.sin(t * 1.7 + c.ph) * 0.05; E.set(-Math.min(0.05, c.v * 0.002), c.yaw, c.roll, 'YXZ'); Qt.setFromEuler(E); V.set(c.x, y, c.z); Sc.setScalar(c.size); M2.compose(V, Qt, Sc);
+      for (const part of S.parts) { M.multiplyMatrices(M2, part.local); part.mesh.setMatrixAt(i, M); }
+      E.set(0, c.yaw, 0); Qt.setFromEuler(E); V.set(c.x, gy + 0.33, c.z); Sc.set(1, 1, 1); M.compose(V, Qt, Sc); S.beam.setMatrixAt(i, M); S.tail.setMatrixAt(i, M); S.under.setMatrixAt(i, M);
+    }
+    for (const part of S.parts) part.mesh.instanceMatrix.needsUpdate = true; S.beam.instanceMatrix.needsUpdate = true; S.tail.instanceMatrix.needsUpdate = true; S.under.instanceMatrix.needsUpdate = true;
+  }
+
+  // ---- lifecycle ------------------------------------------------------------------------------------------------------
+  function start(root, data) {
+    if (!on || S.building || S.ready) return; S.building = true;
+    try {
+      S.group = new THREE.Group(); S.group.name = 'GeographicTraffic'; root.add(S.group);
+      const roads = buildGraph(data); buildLighting(roads, data); buildSignals(); S.graph = true;
+    } catch (error) { S.error = String(error && error.stack || error); console.warn('[traffic] ' + S.error); }
+  }
+  function frame(now) {
+    if (!on || !S.graph || S.error) return;
+    const active = typeof geographicWorldActive === 'function' && geographicWorldActive(); S.group.visible = active; if (!active) return;
+    const t = performance.now() / 1000, dt = Math.min(0.05, S.last ? t - S.last : 0.016); S.last = t;
+    if (scene.fog && scene.fog.isFogExp2 && !P.inside) { if (scene.fog.density !== S.fogSet) S.fogBase = scene.fog.density; S.fogSet = scene.fog.density = S.fogBase * (1 - 0.3 * Math.min(1, Math.max(0, (camera.position.y - 25) / 110))); }   // the haze thins as you climb, so the street grid reads from the air
+    updateSignals(t);
+    if (!S.ready) {
+      if (!CAR_KIT.gltf) { if (!S.kitAsked) { S.kitAsked = true; loadCarKit(); } return; }
+      try { buildCars(); S.ready = true; for (const c of S.cars) spawn(c, P.x, P.z, false); S.warm = true; } catch (error) { S.error = String(error && error.stack || error); console.warn('[traffic] ' + S.error); return; }
+    }
+    if (game.state === 'playing' || game.state === 'menu') stepCars(dt, t, P.x, P.z);
+    drawCars(t);
+  }
+  const stats = () => ({ on, ready: S.ready, error: S.error, edges: S.edges.length, nodes: S.nodes.size, signals: S.signals.length, signalHeads: S.heads, lamps: S.lamps, cars: S.cars.filter(c => c.live).length, moving: S.cars.filter(c => c.live && c.v > 0.5).length });
+  return { on, start, frame, stats, S };
+})();
+// GEOTRAFFIC:END
+// GEOPEDS:BEGIN (source: tools/geo-peds.js)
+// Geographic pedestrians: the existing cast walking the mapped sidewalks around the player.
+// Source of the block inlined in index.html between GEOPEDS:BEGIN and GEOPEDS:END.
+//   /?peds=off   turns the module off
+// Ambient only: they walk, pause, give way to the player and are recycled out of sight. They are not in the combat, gang or
+// police lists, so the gang, police and Skydeck systems are unaffected. Sidewalk data is read, never edited.
+const GEOPEDS = (function () {
+  const on = new URLSearchParams(location.search).get('peds') !== 'off';
+  // Who walks where: each gang's own members on their turf, everyone else anywhere. Only characters that are still in the cast.
+  const ANYWHERE = ['bob', 'blondie', 'coco', 'bobbybeyond', 'thaiky', 'fi', 'finley', 'spy', 'bigmama', 'ingrid', 'joshua', 'bigbro', 'twerker'];
+  const TURF = { 'ot-boys': ['otboy1', 'otboy4', 'otgirl2', 'otgirl3'], 'ocho-kings': ['ochoking1', 'ochoking2', 'ochoking3', 'ochoking4'], 'the-dogs': ['dog1', 'dog2', 'dog3', 'dog4'], 'the-dragons': ['dragon1', 'dragon2', 'dragon3', 'dragon4'] };
+  const ROAMERS = ['outlander1', 'outlander2', 'outlander3', 'outlander4'];   // no turf of their own; they keep out of Scallywag and police ground
+  const NEAR = 26, FAR = 115, CELL = 100;
+  const S = { ready: false, paths: [], ends: new Map(), cells: new Map(), peds: [], loading: 0, last: 0, error: null };
+  let seed = 7331; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const key = p => Math.round(p[0]) + ',' + Math.round(p[1]);
+  function start(data) {
+    if (!on || S.ready) return;
+    try {
+      for (const r of data.paths || []) {
+        if (!r.pts || r.pts.length < 2 || r.deck || r.layer || r.bridge || r.tunnel) continue;
+        const cum = [0]; for (let i = 1; i < r.pts.length; i++) cum.push(cum[i - 1] + Math.hypot(r.pts[i][0] - r.pts[i - 1][0], r.pts[i][1] - r.pts[i - 1][1]));
+        const p = { pts: r.pts, cum, len: cum[cum.length - 1] }; if (p.len < 6) continue; S.paths.push(p);
+        for (const end of [0, 1]) { const k = key(r.pts[end ? r.pts.length - 1 : 0]); if (!S.ends.has(k)) S.ends.set(k, []); S.ends.get(k).push([p, end]); }
+        const seen = new Set(); for (const q of r.pts) { const ck = Math.floor(q[0] / CELL) + ',' + Math.floor(q[1] / CELL); if (seen.has(ck)) continue; seen.add(ck); if (!S.cells.has(ck)) S.cells.set(ck, []); S.cells.get(ck).push(p); }
+      }
+      const ok = id => CHAR_DB[id] && !isDeletedCharacter(id), cast = [];
+      for (const id of ANYWHERE.filter(ok)) cast.push([id, null], [id, null]);                    // two of each, so quiet districts are not empty
+      for (const [turf, ids] of Object.entries(TURF)) for (const id of ids.filter(ok)) cast.push([id, turf], [id, turf]);
+      for (const id of ROAMERS.filter(ok)) cast.push([id, 'roam']);
+      if (!cast.length || !S.paths.length) return;
+      for (let i = 0; i < cast.length; i++) {
+        const [id, turf] = cast[i], rig = buildRig('thug', 0x666670, { cast: id }); rig.root.visible = false;
+        S.peds.push({ ambient: true, rig, char: rig.char, turf, x: 0, y: 0, z: 0, vx: 0, vz: 0, vy: 0, yaw: 0, grounded: true, phase: rnd() * 6, airBlend: 0, squat: 0, ax: 0, az: 0, turnRate: 0, leanF: 0, leanR: 0, hp: 60, maxHp: 60, state: 'idle', koT: 0, stun: 0, cool: 0, flash: 0, hurt: 0, atk: null, guardAmt: 0, blocking: false, scale: 1,
+          lodSlot: i % 3, lodAcc: 0, speed: 1.15 + rnd() * 0.45, path: null, s: 0, dir: 1, seg: 1, pause: 0, live: false, dressed: false, side: (rnd() - 0.5) * 1.1 });
+      }
+      S.ready = true;
+    } catch (error) { S.error = String(error && error.stack || error); console.warn('[peds] ' + S.error); }
+  }
+  function dress(e) {                                                      // one model download at a time, shared by every ped that wears it
+    if (e.dressed || e.asked || S.loading > 1) return; e.asked = true; S.loading++;
+    const id = e.char, ready = CHAR_MODELS[id] ? Promise.resolve(CHAR_MODELS[id]) : loadGLBCharacter(CHAR_SRC(id), id);
+    ready.then(g => { CHAR_MODELS[id] = g; dressNpc(e.rig); e.dressed = true; }).catch(error => { e.failed = true; console.warn('[peds] ' + id + ' ' + error.message); }).finally(() => { S.loading--; });
+  }
+  function at(p, s, hint) {
+    let i = hint && hint < p.cum.length ? hint : 1; while (i < p.cum.length - 1 && p.cum[i] < s) i++; while (i > 1 && p.cum[i - 1] > s) i--;
+    const a = p.pts[i - 1], b = p.pts[i], t = Math.min(1, Math.max(0, (s - p.cum[i - 1]) / Math.max(1e-6, p.cum[i] - p.cum[i - 1])));
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[0] - a[0], b[1] - a[1]), i];
+  }
+  function spawn(e, warm) {
+    for (let tries = 0; tries < 10; tries++) {
+      const list = S.cells.get(Math.floor((P.x + (rnd() * 2 - 1) * FAR) / CELL) + ',' + Math.floor((P.z + (rnd() * 2 - 1) * FAR) / CELL)); if (!list) continue;
+      const p = list[Math.floor(rnd() * list.length)], s = rnd() * p.len, [x, z, h, seg] = at(p, s), d = Math.hypot(x - P.x, z - P.z);
+      if (d > FAR || d < (warm ? 5 : NEAR) || S.peds.some(o => o.live && Math.abs(o.x - x) < 1.5 && Math.abs(o.z - z) < 1.5)) continue;
+      const floor = CC_GAME.portGroundAt ? CC_GAME.portGroundAt(x, z, 1.5) : 0; if (floor === null || floor > 1.5) continue;
+      if (CC_GAME.cityPlaytest && CC_GAME.cityPlaytest.territoryAt) { const here = CC_GAME.cityPlaytest.territoryAt(x, z); if (here === 'police' || (e.turf && (e.turf === 'roam' ? here === 'scallywags' : here !== e.turf))) continue; }   // the port belongs to the police: nobody else walks there
+      if (!warm && actorInView({ x, y: floor, z, scale: 1 }) && d < 70) continue;   // never pop in on screen close by
+      const dir = rnd() < 0.5 ? 1 : -1; Object.assign(e, { path: p, s, seg, dir, x, z, y: floor, yaw: dir > 0 ? h : h + Math.PI, vx: 0, vz: 0, pause: 0, live: true }); return true;
+    }
+    return false;
+  }
+  function step(e, dt) {
+    const p = e.path;
+    if (e.pause > 0) { e.pause -= dt; e.vx *= Math.exp(-8 * dt); e.vz *= Math.exp(-8 * dt); return; }
+    const dx = P.x - e.x, dz = P.z - e.z, f = dx * Math.sin(e.yaw) + dz * Math.cos(e.yaw), l = dx * Math.cos(e.yaw) - dz * Math.sin(e.yaw);
+    const blocked = Math.abs(P.y - e.y) < 2 && f > -0.2 && f < 1.5 && Math.abs(l) < 0.8;   // gives way instead of walking through you
+    const v = blocked ? 0 : e.speed; e.s += e.dir * v * dt;
+    if (e.s <= 0 || e.s >= p.len) {
+      const end = e.s <= 0 ? 0 : 1, opts = (S.ends.get(key(p.pts[end ? p.pts.length - 1 : 0])) || []).filter(o => o[0] !== p);
+      if (opts.length && rnd() < 0.85) { const [np, nend] = opts[Math.floor(rnd() * opts.length)]; e.path = np; e.dir = nend ? -1 : 1; e.s = nend ? np.len : 0; e.seg = 1; }
+      else { e.dir *= -1; e.s = Math.max(0, Math.min(p.len, e.s)); e.pause = 1.5 + rnd() * 4; }
+    } else if (rnd() < dt * 0.012) e.pause = 2 + rnd() * 5;                 // stops to look at something
+    const [x, z, h, seg] = at(e.path, e.s, e.seg); e.seg = seg; const face = e.dir > 0 ? h : h + Math.PI;
+    const tx = x + Math.cos(face) * e.side, tz = z - Math.sin(face) * e.side, k = 1 - Math.exp(-6 * dt), nx = e.x + (tx - e.x) * k, nz = e.z + (tz - e.z) * k;
+    e.vx += ((nx - e.x) / Math.max(dt, 1e-3) - e.vx) * (1 - Math.exp(-7 * dt)); e.vz += ((nz - e.z) / Math.max(dt, 1e-3) - e.vz) * (1 - Math.exp(-7 * dt)); e.x = nx; e.z = nz;
+    e.yaw += angDiff(face, e.yaw) * (1 - Math.exp(-6 * dt));
+  }
+  function frame(now) {
+    if (!on || !S.ready || S.error) return;
+    const active = typeof geographicWorldActive === 'function' && geographicWorldActive() && !P.inside && (game.state === 'playing' || game.state === 'menu');
+    const t = performance.now() / 1000, dt = Math.min(0.05, S.last ? t - S.last : 0.016); S.last = t;
+    let budget = 3;
+    for (const e of S.peds) {
+      if (!active) { e.rig.root.visible = false; continue; }
+      if (!e.live) { e.rig.root.visible = false; if (budget-- > 0) spawn(e, !S.warm); continue; }
+      const d = Math.hypot(e.x - P.x, e.z - P.z); if (d > FAR + 30 || ((frameNo + e.lodSlot * 7) % 45 === 0 && CC_GAME.cityPlaytest && CC_GAME.cityPlaytest.territoryAt(e.x, e.z) === 'police')) { e.live = false; e.rig.root.visible = false; continue; }
+      step(e, dt); if (!e.dressed) { if (!e.failed) dress(e); e.rig.root.visible = false; continue; }
+      const vis = d < (HIGH_QUALITY ? 95 : 80) && actorInView(e); e.rig.root.visible = vis; e.lodAcc += dt; if (!vis) continue;
+      if (d > 34 && (frameNo + e.lodSlot) % 3) { e.rig.root.position.set(e.x, e.y, e.z); continue; }
+      animateRig(e.rig, e, Math.min(e.lodAcc, 0.15), now || t); e.lodAcc = 0;
+    }
+    if (active) S.warm = true;
+  }
+  const stats = () => ({ on, ready: S.ready, error: S.error, paths: S.paths.length, peds: S.peds.length, live: S.peds.filter(e => e.live).length, dressed: S.peds.filter(e => e.dressed).length, shown: S.peds.filter(e => e.rig.root.visible).length });
+  return { on, start, frame, stats };
+})();
+// GEOPEDS:END
+// Skydeck music: drop your own track at models/sfx/skydeck.mp3 and it loops on the Skydeck, fading with distance. No file, no music.
+const SKYDECK_MUSIC = (function () {
+  let el = null, state = 0, vol = 0;
+  function frame() {
+    if (state < 0 || typeof TOWER === 'undefined' || !TOWER.center || game.state !== 'playing') { if (el && !el.paused) el.pause(); return; }
+    if (state === 0) { state = 1; fetch('models/sfx/skydeck.mp3', { method: 'HEAD' }).then(r => { if (!r.ok) { state = -1; return; } el = new Audio('models/sfx/skydeck.mp3'); el.loop = true; el.volume = 0; state = 2; }).catch(() => { state = -1; }); }
+    if (state !== 2) return;
+    let muted = false; try { muted = localStorage.getItem('artist-brawl-muted') === '1'; } catch (e) { }
+    const d = Math.hypot(P.x - TOWER.center[0], P.z - TOWER.center[1]), deck = Array.isArray(TOWER.deck) ? TOWER.deck[1] : (TOWER.deck && TOWER.deck.y) || 110;
+    const want = muted || P.inside ? 0 : Math.max(0, 1 - d / 150) * (Math.abs(P.y - deck) < 30 ? 0.8 : 0.2);
+    vol += (want - vol) * 0.04; el.volume = Math.max(0, Math.min(1, vol));
+    if (vol > 0.01 && el.paused) el.play().catch(() => { }); else if (vol <= 0.01 && !el.paused) el.pause();
+  }
+  return { frame };
+})();
 
 // load the Blender kit
 function loadCyberCity() {
@@ -3448,10 +3844,11 @@ const FX = (function () {
   composer.addPass(new THREE.RenderPass(scene, camera));
   const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(sz.x / 2, sz.y / 2), 0.85, 0.5, 0.82); composer.addPass(bloom);
   const grade = new THREE.ShaderPass({
-    uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(sz.x, sz.y) }, uHit: { value: 0 }, uInside: { value: 0 } },
+    uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(sz.x, sz.y) }, uHit: { value: 0 }, uInside: { value: 0 }, uToon: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uHit, uInside; uniform vec2 uRes; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uHit, uInside, uToon; uniform vec2 uRes; varying vec2 vUv;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+      float toonL(vec2 o){ vec3 s = texture2D(tDiffuse, vUv + o / uRes).rgb; s = s / (1.0 + s); return dot(s, vec3(0.3, 0.55, 0.15)) + 0.35 * (max(s.r, max(s.g, s.b)) - min(s.r, min(s.g, s.b))); }
       void main(){
         vec2 d = vUv - 0.5; float r2 = dot(d, d);
         vec2 off = d * (0.0003 + uHit * 0.014) * (0.4 + r2 * 3.0);
@@ -3460,8 +3857,16 @@ const FX = (function () {
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
         c = mix(c, c * vec3(0.86, 0.95, 1.06), smoothstep(0.4, 0.0, l) * 0.5 * (1.0 - uInside));   // cold shadows
         c = mix(c, c * vec3(1.14, 0.98, 0.78), smoothstep(0.45, 1.0, l) * 0.35);              // sodium highlights
-        c = mix(vec3(l), c, 0.68); c = (c - 0.5) * 1.12 + 0.48;                              // grimy: desaturated, contrasty
-        c *= 1.0 - r2 * 1.35;
+        if (uToon > 0.5) {                                                                   // anime layer (F9): flat cel bands, lifted colour, ink lines
+          float w = 1.3, a = toonL(vec2(-w, -w)), b = toonL(vec2(0.0, -w)), e = toonL(vec2(w, -w)), f = toonL(vec2(-w, 0.0)), g = toonL(vec2(w, 0.0)), h = toonL(vec2(-w, w)), i = toonL(vec2(0.0, w)), j = toonL(vec2(w, w));
+          float ink = length(vec2((e + 2.0 * g + j) - (a + 2.0 * f + h), (h + 2.0 * i + j) - (a + 2.0 * b + e)));
+          vec3 t = c * 1.35 + 0.035; float m = max(t.r, max(t.g, t.b)), q = pow(floor(pow(clamp(m, 0.0, 1.0), 0.55) * 5.0 + 0.6) / 5.0, 1.0 / 0.55);
+          t = t / max(m, 1e-3) * q; float tl = dot(t, vec3(0.2126, 0.7152, 0.0722)); t = mix(vec3(tl), t, 1.4);
+          t = mix(t, t * vec3(0.8, 0.86, 1.15) + vec3(0.01, 0.012, 0.03), smoothstep(0.3, 0.0, tl));                // night shadows go indigo, not black
+          c = t * (1.0 - 0.9 * smoothstep(0.1, 0.26, ink)); c *= 1.0 - r2 * 0.6;
+        } else {
+        c = mix(vec3(l), c, 0.78); c = (c - 0.5) * 1.1 + 0.495;                              // grimy: desaturated, contrasty
+        c *= 1.0 - r2 * 1.1; }
         c += (hash(vUv * uRes + fract(uTime) * 91.0) - 0.5) * 0.008;
 
         c = mix(c, vec3(1.0, 0.12, 0.25) * (l + 0.2) + c * 0.55, uHit * 0.5);
@@ -3469,6 +3874,7 @@ const FX = (function () {
       }`
   });
   composer.addPass(grade);
+  { const q = new URLSearchParams(location.search).get('style'); let saved = null; try { saved = localStorage.getItem('sn-anime'); } catch (err) { } if (q === 'anime' || (q !== 'real' && saved === '1')) grade.uniforms.uToon.value = 1; }
   return { composer, bloom, grade, scale: 1, setSize(w, h) { composer.setSize(w, h); bloom.setSize(w / 2, h / 2); grade.uniforms.uRes.value.set(w, h); } };
 })();
 // Zero-intensity and distant lights still inflate Three.js forward-lighting shaders.
@@ -3508,6 +3914,7 @@ const lightSlots = HIGH_QUALITY ? [] : Array.from({ length: 3 }, () => {
 });
 function renderFrame(now) {
   purgeDeletedCharacters();
+  M2099.air(); GEOTRAFFIC.frame(now); SKYDECK_MUSIC.frame(); GEOPEDS.frame(now);
   budgetLights(now || 0);
   const ov = window.__camOverride; if (ov) { camera.position.set(ov[0], ov[1], ov[2]); camera.lookAt(ov[3], ov[4], ov[5]); if (ov[6]) { camera.fov = ov[6]; camera.updateProjectionMatrix(); } }
   if (!FX || !CYBER.on) { renderer.render(scene, camera); return; }
@@ -3594,6 +4001,7 @@ function groundAt(x, z, feet) {
     if (b.h <= feet + STEP && (!b.storeShape||storeContains(b,x,z,.15)) && x > b.x0 - 0.15 && x < b.x1 + 0.15 && z > b.z0 - 0.15 && z < b.z1 + 0.15) g = Math.max(g, b.h);
   }
   if(window.CC_GAME&&CC_GAME.portGroundAt){const floor=CC_GAME.portGroundAt(x,z,feet);if(floor!==null&&floor<=feet+STEP)g=Math.max(g,floor);}
+  if(feet>2.5&&typeof mappedRoofAt==='function'&&geographicWorldActive())g=Math.max(g,mappedRoofAt(x,z,feet));
   const roof = window.__TR && trainRoofAt(x,z,feet);
   return roof ? Math.max(g,roof.y) : g;
 }
@@ -4610,6 +5018,8 @@ let dexAssetPromise=null;function loadDexAsset(){if(!dexAssetPromise)dexAssetPro
 const CHAR_SRC = id => CITY_PLAYTEST_REQUESTED&&['bully','blondie','coco'].includes(id)?'models/animated-skydeck/'+id+'.glb':['blondie','coco'].includes(id)?'models/chars/'+id+'.glb':id==='artist'?CHARACTER_ASSETS.artist.src:['ofmodel','ofmodel2','ofmodel3'].includes(id)?'models/chars/ofmodel.glb?v=two-arms-hi-v3':'models/chars/' + id + '.glb' + (id==='bully'?'?v=bully-hi-v3':id==='cyborg'?'?v=police-hi-v2':id==='scallywag'?'?v=scallywag-hi-v3':id==='bigbro'?'?v=big-bro-hi-v4':id==='spy'?'?v=weston-hi-v2':id==='fi'?'?v=fi-hi-v2':id==='proph'?'?v=proph-hi-v2':'');
 const DELETED_CAST_STORE='scally_deleted_cast_v1';
 const DELETED_CAST=new Set((()=>{try{const value=JSON.parse(localStorage.getItem(DELETED_CAST_STORE)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}})());
+// Erased for good by the owner: never spawned, never listed, not restorable from the menu. Their model files are still on disk.
+const ERASED_CAST=new Set(["alvin", "crew", "rioter", "dea", "cubanazo", "fugitivo", "patron", "santero", "trapero", "fbi", "gee", "goneviral", "ice", "kyle", "bruja", "chancletera", "enfermera", "exotica", "jinetera", "civ_f1", "civ_f2", "civ_m1", "civ_m2", "civ_m3", "civ_m4", "neighbor", "ofmodel", "ofmodel2", "ofmodel3", "omar", "sugarmama", "bondsman", "bookie", "bouncer", "clubowner", "developer", "divorcee", "dj", "doctor", "exile", "grifter", "hitman", "podcaster", "sidechick", "surgeon", "surgeryqueen", "uzer"]);for(const id of ERASED_CAST)DELETED_CAST.add(id);
 const DELETED_ACTORS=new Map(),DELETED_RIGS=new Map();
 function isDeletedCharacter(id) { return DELETED_CAST.has(id) || typeof id==='string'&&id.startsWith('cc:')&&DELETED_CAST.has('cc_'+id.slice(3)); }
 function purgeDeletedCharacters(){
@@ -5525,6 +5935,7 @@ const SFX = (function () {                          // all sound is synthesized 
     over() { tone(260, 50, 1.0, 'sawtooth', 0.28); noise(0.5, 0.25, 500); },
     setLevel(n) { level = n; },
     startMusic() {
+      return;                                                             // the synth soundtrack is off; effects and city ambience stay. Your own Skydeck track: models/sfx/skydeck.mp3
       if (!ctx || musicTimer) return; step = 0; nextT = ctx.currentTime + 0.1;
       musicTimer = setInterval(() => {
         const sec = 60 / (96 + Math.min(32, level * 3)) / 4;
@@ -5757,19 +6168,22 @@ let flashT = 0;
 const gA = new THREE.Vector3(), gB = new THREE.Vector3(), gC = new THREE.Vector3(), MUZZLE = new THREE.Vector3(-0.19, 0.035, 0);
 
 function chestOf(e, out) { return out.set(e.x, e.y + 1.25 * e.scale, e.z); }
+// Lock-on picks whoever is nearest the crosshair in 3D, prefers anyone attacking you, and never locks your own crew.
+function lockFriendly(e) { return !e.police && Number.isInteger(P.gi) && P.gi >= 0 && e.gi === P.gi && e.target !== P && e.skydeckTarget !== P; }
 function candidates() {
-  const fy = cam.yaw + Math.PI, list = [];                // camera's forward heading
+  camera.getWorldDirection(gA); const o = camera.position, list = [];
   for (const e of enemies) {
-    if (e.state === 'ko') continue;
-    const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz);
-    if (d > WEAPON.range) continue;
-    const ang = Math.abs(angDiff(Math.atan2(dx, dz), fy));
-    if (ang > 1.15 || !losClear(P.x, P.z, e.x, e.z)) continue;
-    list.push({ e, score: ang * 12 + d * 0.35 });
+    if (e.state === 'ko' || e.hidden || e.deletedCast || e.transitRide || e.inHeli || lockFriendly(e)) continue;
+    const dx = e.x - P.x, dz = e.z - P.z, dy = (e.y || 0) - P.y, d = Math.hypot(dx, dz);
+    if (d > WEAPON.range || Math.abs(dy) > 16) continue;
+    const cx = e.x - o.x, cy = (e.y || 0) + 1.25 * e.scale - o.y, cz = e.z - o.z, cl = Math.hypot(cx, cy, cz) || 1, ang = Math.acos(clamp((cx * gA.x + cy * gA.y + cz * gA.z) / cl, -1, 1));
+    if (ang > 0.95 || !losClear(P.x, P.z, e.x, e.z)) continue;
+    const threat = e.target === P || e.skydeckTarget === P;
+    list.push({ e, score: ang * 16 + d * 0.28 - (threat ? 5 : 0) + (e.gang || e.police ? 0 : 3) - (e === WEAPON.target ? 1.5 : 0) });
   }
   return list.sort((a, b) => a.score - b.score).map(o => o.e);
 }
-function validTarget(e) { return !!e && !e.transitRide && e.state !== 'ko' && enemies.includes(e) && Math.hypot(e.x - P.x, e.z - P.z) < WEAPON.range + 4 && losClear(P.x, P.z, e.x, e.z); }
+function validTarget(e) { return !!e && !e.transitRide && e.state !== 'ko' && !e.hidden && !e.deletedCast && enemies.includes(e) && Math.hypot(e.x - P.x, e.z - P.z) < WEAPON.range + 4; }
 function cycleTarget() {
   const c = candidates(); if (!c.length) { WEAPON.target = null; return; }
   WEAPON.target = c[(c.indexOf(WEAPON.target) + 1) % c.length]; SFX.click();
@@ -5792,7 +6206,7 @@ function fire() {
   const end = gC, T = WEAPON.target; let hitE = null;
   if (T) {                                              // locked: aim assist, accuracy falls off with range and your speed
     chestOf(T, end);
-    const d = Math.hypot(T.x - P.x, T.z - P.z), p = clamp(1.08 - d / 40 - Math.hypot(P.vx, P.vz) * 0.04, 0.45, 0.97);
+    const d = Math.hypot(T.x - P.x, T.z - P.z), p = clamp(1.06 - d / 70 - Math.hypot(P.vx, P.vz) * 0.02, 0.62, 0.98);
     if (Math.random() < p) hitE = T;
     else { end.x += (Math.random() - 0.5) * 1.6; end.y += (Math.random() - 0.2) * 0.8; end.z += (Math.random() - 0.5) * 1.6; }
   } else {                                              // free aim: ray from the camera through the crosshair
@@ -5827,7 +6241,8 @@ function updateWeapon(dt) {
   const wantAim = game.inputOn && P.state === 'ok' && (WEAPON.mouseAim || !!keys.KeyE || WEAPON.touchAim || (FPS && P.armed));
   if (wantAim && !P.aiming && !FPS) WEAPON.target = candidates()[0] || null;                 // lock on when aiming starts
   P.aiming = wantAim;
-  if (WEAPON.target && !validTarget(WEAPON.target)) WEAPON.target = P.aiming && !FPS ? candidates()[0] || null : null;   // target down or lost: take the next one
+  if (WEAPON.target && validTarget(WEAPON.target)) { WEAPON.lost = losClear(P.x, P.z, WEAPON.target.x, WEAPON.target.z) ? 0 : (WEAPON.lost || 0) + dt; }   // the lock survives a moment behind cover instead of jumping to someone else
+  if (WEAPON.target && (!validTarget(WEAPON.target) || WEAPON.lost > 0.7)) { WEAPON.lost = 0; WEAPON.target = P.aiming && !FPS ? candidates()[0] || null : null; }   // target down or lost: take the next one
   if (!P.aiming && P.aimHold <= 0) WEAPON.target = null;
   if (WEAPON.target) chestOf(WEAPON.target, P.aimPoint);
   else { camera.getWorldDirection(gA); P.aimPoint.copy(camera.position).addScaledVector(gA, 30); }
@@ -5842,7 +6257,7 @@ function updateWeapon(dt) {
 }
 addEventListener('keydown', e => {
   if (!game.inputOn) return;
-  if (e.code === 'Tab') { e.preventDefault(); if (P.aiming) cycleTarget(); return; }
+  if (e.code === 'Tab') { e.preventDefault(); if (P.armed || P.aiming) { cycleTarget(); P.aimHold = Math.max(P.aimHold, 2.5); } return; }   // Tab switches target whenever the gun is out
   if (e.repeat) return;
   if (e.code === 'KeyQ') { P.armed = !P.armed; SFX.click(); }
   else if (e.code === 'KeyR' && P.armed) startReload();
@@ -8218,7 +8633,7 @@ const stP = (x, z) => [8 + (x - ST_X0) / (ST_X1 - ST_X0) * 246, 5 + (z - ST_Z0) 
 let stTick = 0, stListTxt = '';
 function drawStatusMap(now) {
   const tune = document.getElementById('tune'); statusEl.style.visibility = tune && tune.open && !tune.closest('#options') ? 'hidden' : '';
-  if (now - stTick < 0.15) return; stTick = now;
+  if (now - stTick < 0.05) return; stTick = now;
   drawNavigationMap(stCx,262,200,{x:P.x,z:P.z,zoom:1.5},true);
   // list
   const dirTo = (x, z) => { const dx = x - P.x, dz = z - P.z, d = Math.hypot(dx, dz); return d < 20 ? 'here' : Math.round(d) + 'm ' + DIRS[Math.round(((Math.atan2(dx, -dz) + 6.283) % 6.283) / 0.785) % 8]; };
@@ -8285,7 +8700,7 @@ function drawNavigationMap(c,w,h,view,mini=false){
   cache={key,canvas};navStaticCaches.set(c,cache);
  }c.clearRect(0,0,w,h);c.drawImage(cache.canvas,0,0,w,h);
  const reserve=navLabelGrid(),crossStreet=navCrossStreets(port,view.x,view.z)||navCrossStreets(port,P.x,P.z),streetBanner={x:mini?6:Math.max(150,w-440),y:h-33,w:mini?w-12:Math.min(420,w-170),h:27};if(crossStreet)reserve(streetBanner);const points=cityMapPoints().sort((a,b)=>b.priority-a.priority),visible=[];
- for(const p of points){const [x,y]=point(p.x,p.z);if(x<12||y<12||x>w-12||y>h-12)continue;if(mini&&p.type==='business')continue;if(p.type==='business'&&scale<.8)continue;const icon={x:x-10,y:y-10,w:20,h:20};if(p.type!=='player'&&!reserve(icon))continue;if(p.type==='player')reserve(icon);navIcon(c,p.type,x,y,p.color,P.yaw);visible.push({...p,sx:x,sy:y});}
+ for(const p of points){const [x,y]=point(p.x,p.z);if(x<12||y<12||x>w-12||y>h-12)continue;if(mini&&p.type==='business')continue;if(p.type==='business'&&scale<.8)continue;const icon={x:x-10,y:y-10,w:20,h:20};if(p.type!=='player'&&!reserve(icon))continue;if(p.type==='player')reserve(icon);navIcon(c,p.type,x,y,p.color,cam.fp?cam.yaw+Math.PI:P.yaw);visible.push({...p,sx:x,sy:y});}
  if(!mini){c.font='600 11px sans-serif';for(const p of visible){if(p.type==='vehicle'||p.type==='business'&&scale<1.1)continue;const width=c.measureText(p.name).width+12;for(const [dx,dy]of [[14,-9],[14,12],[-width-14,-9],[-width-14,12],[-width/2,-24],[-width/2,30]]){const box={x:p.sx+dx,y:p.sy+dy-10,w:width,h:18};if(box.x<8||box.y<8||box.x+box.w>w-8||box.y+box.h>h-8||!reserve(box))continue;c.fillStyle='#101b24ed';c.fillRect(box.x,box.y,box.w,box.h);c.fillStyle=p.color;c.fillText(p.name,box.x+6,box.y+12);break;}}
   if(mapTerritories&&scale<1.6&&!drawPlaytestTerritoryLabels(c,point,reserve,w,h)){c.font='600 12px sans-serif';for(const g of GANGS){const [x0,x1,z0,z1]=g.zone,[x,y]=point((x0+x1)/2,(z0+z1)/2),name=g.name.toUpperCase(),width=c.measureText(name).width;const box={x:x-width/2,y:y-7,w:width,h:16};if(box.x>8&&box.y>8&&box.x+width<w-8&&box.y+16<h-8&&reserve(box)){c.fillStyle='#b4c3ce';c.fillText(name,box.x,box.y+12);}}}
  }
@@ -8532,7 +8947,7 @@ async function playAs(id) {
   if(report&&report.ok===false)throw new Error((report.warnings||[]).join(' ')||'Model could not be equipped');
   CHAR_MODELS[id]=g;PLAY_AS=id;rig.root.visible=true;
   const nm=CHAR_DB[id]?.name||id;$('#playerName').textContent=nm;
-  if(window.CC_GAME&&CC_GAME.castGroup){const group=castGroupInfo(CC_GAME.castGroup(id));P.gi=group?group.gi:-1;}
+  if(window.CC_GAME&&CC_GAME.castGroup){const group=castGroupInfo(CC_GAME.castGroup(id));P.gi=group?group.gi:CHAR_DB[id]&&CHAR_DB[id].group==='Scallywags'?SCALLY:-1;}
   showBanner('Now playing as',nm);
   const credit=document.querySelector('.hud .credit, .credit');if(credit&&credit.firstChild)credit.firstChild.textContent='Character: '+nm+' ';
   if(window.CC_GAME?.spawnOnSkydeck)await CC_GAME.spawnOnSkydeck();return report;
@@ -9308,6 +9723,7 @@ addEventListener('keydown', e => {
   if (e.repeat) return;
   if (e.code === 'KeyG' && game.inputOn && !TR.ride && !nearKiosk()) useDoor();
   else if (e.code === 'KeyN' && (game.state === 'playing' || game.state === 'menu')) NUMBER_SPRITES.visible = !NUMBER_SPRITES.visible;
+  else if (e.code === 'F9' && FX) { const on = FX.grade.uniforms.uToon.value < 0.5; FX.grade.uniforms.uToon.value = on ? 1 : 0; try { localStorage.setItem('sn-anime', on ? '1' : '0'); } catch (err) { } showBanner(on ? 'Anime layer on' : 'Anime layer off', 'F9 switches it'); e.preventDefault(); }
 });
 
 /* ============================================================
@@ -10073,7 +10489,7 @@ fire = function () {
     const end = gC; let hitE = null, headHit = false;
     if (T) {
       chestOf(T, end);
-      const d = Math.hypot(T.x - P.x, T.z - P.z), p = clamp(1.08 - d / (G.range * 1.1) - Math.hypot(P.vx, P.vz) * 0.04 - G.spread * 2, 0.35, 0.97);
+      const d = Math.hypot(T.x - P.x, T.z - P.z), p = clamp(1.06 - d / (G.range * 1.9) - Math.hypot(P.vx, P.vz) * 0.02 - G.spread * 2, 0.55, 0.98);
       if (Math.random() < p) hitE = T; else { end.x += (Math.random() - 0.5) * 1.6; end.y += (Math.random() - 0.2) * 0.8; end.z += (Math.random() - 0.5) * 1.6; }
     } else {
       camera.updateMatrixWorld(); camera.getWorldDirection(_gd); _gr.setFromMatrixColumn(camera.matrixWorld, 0); _gu.setFromMatrixColumn(camera.matrixWorld, 1);
@@ -10759,13 +11175,14 @@ CC_GAME.equipCharacterWeapon=function(actor,kind){
   withProps(()=>{if(holder.parent&&PROP_TPL[kind])holder.add(PROP_TPL[kind].clone(true));});
 };
 CC_GAME.playCast = async id => {const saved=CC_GAME._castRecipes&&CC_GAME._castRecipes[id]||{};const source=CC_GAME.importedModelFor(saved,id);if(source){const built=await CC_GAME.buildImportedBody(source,saved);CHAR_MODELS[id]={scene:built.scene,animations:[]};}await playAs(id);const recipe=CC_GAME._castRecipes&&CC_GAME._castRecipes[id];if(recipe){CC_GAME.equipCharacterWeapon(P,recipe.weapon);CC_GAME.applyCharacterClass(P,recipe.classId);}};
-CC_GAME.isCastDeleted = isDeletedCharacter;
+CC_GAME.isCastDeleted = isDeletedCharacter;CC_GAME.isCastErased=id=>ERASED_CAST.has(id);
 CC_GAME.deleteCast = function(id){
   if(!CHAR_DB[id])throw new Error('Unknown character');
-  const next=new Set(DELETED_CAST);next.add(id);localStorage.setItem(DELETED_CAST_STORE,JSON.stringify([...next]));DELETED_CAST.add(id);purgeDeletedCharacters();
+  const next=new Set(DELETED_CAST);next.add(id);localStorage.setItem(DELETED_CAST_STORE,JSON.stringify([...next].filter(id=>!ERASED_CAST.has(id))));DELETED_CAST.add(id);purgeDeletedCharacters();
 };
 CC_GAME.restoreDeletedCast = function(id){
-  const next=new Set(DELETED_CAST);next.delete(id);localStorage.setItem(DELETED_CAST_STORE,JSON.stringify([...next]));DELETED_CAST.delete(id);
+  if(ERASED_CAST.has(id))throw new Error('This character was erased');
+  const next=new Set(DELETED_CAST);next.delete(id);localStorage.setItem(DELETED_CAST_STORE,JSON.stringify([...next].filter(id=>!ERASED_CAST.has(id))));DELETED_CAST.delete(id);
   for(const [npcRig,parent]of DELETED_RIGS)if(npcRig.char===id){parent.add(npcRig.root);npcRig.root.visible=true;DELETED_RIGS.delete(npcRig);}
   for(const [actor,record]of DELETED_ACTORS)if(actor.char===id||actor.rig&&actor.rig.char===id){
     Object.assign(actor,{state:record.state,hp:record.hp,hidden:record.hidden,jailed:record.jailed,follow:record.follow,deletedCast:false});
@@ -10776,7 +11193,7 @@ CC_GAME.restoreDeletedCast = function(id){
 };
 CC_GAME.castRoster = function (options = {}) {
   const female = new Set(['sugarmama','exotica','jinetera','sidechick','surgeryqueen','dj','bigmama','bruja','divorcee','ingrid','chancletera','neighbor','enfermera','twerker','ofmodel','ofmodel2','ofmodel3','blondie','coco','otgirl2','otgirl3','ochoking2','ochoking3','dragon2','outlander3','outlander4']);
-  return Object.entries(CHAR_DB).filter(([id])=>options.includeDeleted||!isDeletedCharacter(id)).map(([id, value]) => ({id, name:value.name, group:CC_GAME.castGroup?(castGroupInfo(CC_GAME.castGroup(id))?.name||'No group'):value.group || 'City NPC', classId:value.classId, roleId:value.roleId||null, sex:female.has(id)?'f':'m'})).sort((a,b)=>a.name.localeCompare(b.name));
+  return Object.entries(CHAR_DB).filter(([id])=>!ERASED_CAST.has(id)&&(options.includeDeleted||!isDeletedCharacter(id))).map(([id, value]) => ({id, name:value.name, group:CC_GAME.castGroup?(castGroupInfo(CC_GAME.castGroup(id))?.name||'No group'):value.group || 'City NPC', classId:value.classId, roleId:value.roleId||null, sex:female.has(id)?'f':'m'})).sort((a,b)=>a.name.localeCompare(b.name));
 };
 CC_GAME.refreshCast = function (id) {
   if(isDeletedCharacter(id))return;
@@ -11076,10 +11493,11 @@ function castGroupInfo(groupId){
   return {...g,gi:g.type==='gang'&&live?live.gi:-1};
 }
 CC_GAME.castGroup=id=>CAST_AFFILIATIONS[id]||null;
+const SCALLYWAG_BORN=new Set(Object.keys(CHAR_DB).filter(id=>CHAR_DB[id].group==='Scallywags'));   // played with no saved group, these are Scallywags, so the Skydeck never treats them as intruders
 CC_GAME.castGroupMembers=id=>Object.keys(CHAR_DB).filter(charId=>CC_GAME.castGroup(charId)===id&&!isDeletedCharacter(charId)).map(charId=>({id:charId,name:CHAR_DB[charId].name,fromCast:charId,group:id}));
 CC_GAME.syncCastActor=function(actor,id=actor.char){
   if(!actor||!id||!BUILTIN_CAST_IDS.has(id)&&!Object.prototype.hasOwnProperty.call(CAST_AFFILIATIONS,id))return;
-  const groupId=CC_GAME.castGroup(id),group=castGroupInfo(groupId),gi=group?group.gi:-1,key=id+'|'+(groupId||'')+'|'+gi+'|'+(group&&group.name||'');
+  const groupId=CC_GAME.castGroup(id)||(actor===P&&SCALLYWAG_BORN.has(id)&&!Object.prototype.hasOwnProperty.call(CAST_AFFILIATIONS,id)?'default:'+SCALLY:null),group=castGroupInfo(groupId),gi=group?group.gi:-1,key=id+'|'+(groupId||'')+'|'+gi+'|'+(group&&group.name||'');
   if(CAST_GROUP_CACHE.get(actor)===key)return;
   CAST_GROUP_CACHE.set(actor,key);
   if(actor.atHQ)leaveHQ(actor);
@@ -11469,6 +11887,38 @@ const policeOldRespawn=respawnCharacter;respawnCharacter=function(actor){if(acto
 const AREA_TRAVEL={brickell:null,port:null,busy:false};
 const areaTravelButton=document.createElement('button');areaTravelButton.id='areaTravelButton';areaTravelButton.textContent='Travel to PortMiami';document.body.appendChild(areaTravelButton);
 const travelStyle=document.createElement('style');travelStyle.textContent='#areaTravelButton{position:fixed;left:20px;top:154px;z-index:5;padding:8px 11px;border:1px solid #506878;border-radius:4px;background:#101d29e8;color:#dceef5;cursor:pointer}body.in-menu #areaTravelButton{display:none}#areaTravelButton:disabled{opacity:.6;cursor:wait}';document.head.appendChild(travelStyle);
+// Neighbourhood teleport: a button under the travel button lists every district; the spot is the sidewalk nearest the district's centre.
+const TELEPORT=(function(){
+ const PLACES=[['Skydeck','deck'],['Brickell','scallywags'],['Downtown','the-dogs'],['Overtown','ot-boys'],['Edgewater','the-dragons'],['Little Havana','ocho-kings'],['Port of Miami','port']];
+ const style=document.createElement('style');style.textContent='#teleportBox{position:fixed;left:20px;top:194px;z-index:5;font:inherit}#teleportBox button{display:block;padding:8px 11px;border:1px solid #506878;border-radius:4px;background:#101d29e8;color:#dceef5;cursor:pointer;margin-bottom:4px;min-width:150px;text-align:left}#teleportBox button:hover{border-color:#00f0ff}#teleportBox .list{display:none}#teleportBox.open .list{display:block}body.in-menu #teleportBox{display:none}';document.head.appendChild(style);
+ const box=document.createElement('div');box.id='teleportBox';box.innerHTML='<button type="button" data-tp="toggle">Teleport \u25BE</button><div class="list">'+PLACES.map(p=>'<button type="button" data-tp="'+p[1]+'">'+p[0]+'</button>').join('')+'</div>';document.body.appendChild(box);
+ let busy=false;
+ function landing(id){
+  const t=CITY_PLAYTEST.territories&&CITY_PLAYTEST.territories.territories.find(t=>t.id===id);if(!t)return null;
+  const ring=t.geometry.coordinates[0],cx=ring.reduce((s,p)=>s+p[0],0)/ring.length,cz=ring.reduce((s,p)=>s+p[1],0)/ring.length;let best=null;
+  for(const r of BRICKELL_GEOGRAPHY.data.paths||[]){if(r.deck||r.layer)continue;for(const p of r.pts){const d=(p[0]-cx)**2+(p[1]-cz)**2;if((!best||d<best.d)&&CITY_PLAYTEST.territoryAt(p[0],p[1])===id)best={d,x:p[0],z:p[1]};}}
+  return best||{x:cx,z:cz};
+ }
+ async function go(id){
+  if(busy||game.state!=='playing')return;const name=PLACES.find(p=>p[1]===id)[0];
+  if(!geographicWorldActive()||!BRICKELL_GEOGRAPHY.ready){showBanner('Teleport','The city map is still loading');return;}
+  if(P.inside){showBanner('Teleport','Step outside first');return;}
+  busy=true;box.classList.remove('open');
+  try{
+   if(P.car)exitCar();if(typeof HELI!=='undefined'&&HELI.on){HELI.landed=true;leaveHeli();}P.flying=false;
+   if(id==='deck'){await CC_GAME.spawnOnSkydeck();showBanner('Skydeck','Teleported');return;}
+   if(id==='port'){if(!PORT_GEOGRAPHY.active)areaTravelButton.click();return;}
+   const q=landing(id);if(!q){showBanner('Teleport','That district is not mapped yet');return;}
+   showBanner(name,'Teleporting\u2026');await streamBrickell(q.x,q.z);updateGeographicInfill(q.x,q.z);
+   Object.assign(P,{x:q.x,z:q.z,vx:0,vz:0,vy:0,grounded:true});P.y=groundAt(q.x,q.z,1.5);rig.root.position.set(P.x,P.y,P.z);cam.focus.set(P.x,P.y+1.4,P.z);
+   streamBrickell().catch(console.warn);showBanner(name,'Teleported');
+  }catch(error){console.warn('[teleport]',error);showBanner('Teleport failed',String(error&&error.message||error));}
+  finally{busy=false;}
+ }
+ box.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.dataset.tp==='toggle')box.classList.toggle('open');else go(b.dataset.tp);b.blur();});
+ return {go,places:PLACES};
+})();
+CC_GAME.teleportTo=TELEPORT.go;
 function areaTravelSnapshot(){return {x:P.x,y:P.y,z:P.z,yaw:P.yaw};}
 async function travelBetweenCityAndPort(){
  if(SCALLY_SHUTTLE.riding||AREA_TRAVEL.busy||game.state!=='playing'||window.CC_OPEN||cityMap.open||inventoryDialog.open)return;
@@ -11547,7 +11997,7 @@ function pilotFacadeStats(){let boxes=0,drawObjects=0,ownedBufferBytes=0,attache
 // Geographic placement adapter. Source meshes, materials, character systems and rendering remain intact.
 const BRICKELL_GEOGRAPHY={active:false,ready:false,root:null,data:null,floorGrid:new Map(),floorData:new Map(),chunks:new Map(),promise:null};
 window.__BRICKELL_GEOGRAPHY=BRICKELL_GEOGRAPHY;
-function geographicLayoutRequested(){const query=new URLSearchParams(location.search);return query.get('layout')==='geographic'||query.get('layout')!=='legacy'&&query.get('area')==='brickell';}
+function geographicLayoutRequested(){return new URLSearchParams(location.search).get('layout')!=='legacy';}   // the full Miami map is the default city; ?layout=legacy opens the old Calle Ocho grid
 function geographicWorldActive(){return !!window.__BRICKELL_GEOGRAPHY?.active;}
 function geographicBounds(){return BRICKELL_GEOGRAPHY.data.bounds;}
 function geoTransform(x,z,old,placement){const c=Math.cos(placement.yaw),s=Math.sin(placement.yaw),dx=x-old.cx,dz=z-old.cz;return [placement.x+c*dx+s*dz,placement.z-s*dx+c*dz];}
@@ -11664,7 +12114,7 @@ async function buildGeographicBrickell(){if(BRICKELL_GEOGRAPHY.ready)return BRIC
   const sp=NUMBER_SPRITES.children[b.n-1];if(sp){sp.position.x=q.x;sp.position.z=q.z;}for(const p of b.chs||[]){const v=geoTransform(p[0],p[2],old,q);p[0]=v[0];p[2]=v[1];}Object.assign(b,{cx:q.x,cz:q.z,geographicYaw:q.yaw,geographicFootprint:q.footprint});
  }
  const hospital=HOSPITAL.building;HOSPITAL.x=hospital.door.x+hospital.door.nx*3.5;HOSPITAL.z=hospital.door.z+hospital.door.nz*3.5;
- installGeographicInfill(root,d,templates);migrateGeographicAnchors(records);installGeographicStreet(root,street);migrateBrickellTower(d.tower);CYBER.city.visible=false;CYBER.street.visible=false;ground.visible=false;scene.add(root);BRICKELL_GEOGRAPHY.active=true;BRICKELL_GEOGRAPHY.ready=true;M2099.geographic(root,d);mapView={x:P.x>500?P.x:d.spawn[0],z:P.x>500?P.z:d.spawn[1],zoom:1};mapTarget={...mapView};mapDirty=true;
+ installGeographicInfill(root,d,templates);migrateGeographicAnchors(records);installGeographicStreet(root,street);GEOTRAFFIC.start(root,d);GEOPEDS.start(d);migrateBrickellTower(d.tower);CYBER.city.visible=false;CYBER.street.visible=false;ground.visible=false;scene.add(root);BRICKELL_GEOGRAPHY.active=true;BRICKELL_GEOGRAPHY.ready=true;M2099.geographic(root,d);mapView={x:P.x>500?P.x:d.spawn[0],z:P.x>500?P.z:d.spawn[1],zoom:1};mapTarget={...mapView};mapDirty=true;
  if(new URLSearchParams(location.search).get('area')==='port'||PORT_GEOGRAPHY.root)await buildPortMiami();d.headquarters=PORT_GEOGRAPHY.data?.headquarters;await streamBrickell(P.x>500?P.x:d.tower.x,P.x>500?P.z:d.tower.z);return BRICKELL_GEOGRAPHY;
  })().catch(e=>{BRICKELL_GEOGRAPHY.promise=null;throw e;});}
 function migrateGeographicAnchors(records){
@@ -11698,15 +12148,19 @@ CC_GAME.onGeographicStart=()=>{if(!geographicLayoutRequested())return;const port
 // Generated architecture occupies only approved OSM building footprints, streamed with floor cells.
 const MAPPED_CITY={materials:null,colliders:new Map(),active:new Set(),cell:null,groups:new Map(),revision:0,buildings:0,work:Promise.resolve()};
 function mappedCityMaterials(){if(MAPPED_CITY.materials)return MAPPED_CITY.materials;const source=new Map();CYBER.city.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))source.set(m.userData?.cyber||m.name,m);});const fallback=source.get('PANEL')||ground.material;const facades=['FAC_stucco','FAC_aqua','FAC_office','FAC_glass'].map(n=>source.get(n)||fallback),roof=source.get('ROOF')||fallback,neon=['NEON_ff2bd6','NEON_39ff88','NEON_00e5ff','NEON_ffe7c2','NEON_9d4dff'].map(n=>{const m=source.get(n);return new THREE.LineBasicMaterial({color:m?.emissive||m?.color||0x70e1d1});});return MAPPED_CITY.materials={facades,roof,neon};}
-async function loadMappedBuildings(cell,parent){const data=BRICKELL_GEOGRAPHY.data,entry=data.generatedBuildingIndex?.find(q=>q.file===cell.file);if(!entry)return;await initWalkInStores();await initGroundFloors();const content=await geographicJSON('geodata/density/'+entry.file);return queueMappedCityGeometry(async()=>{const m=mappedCityMaterials(),batches=new Map(),lines=Array.from({length:5},()=>[]),colliders=[];function append(key,material,geometry,start,count){let b=batches.get(key);if(!b){b={material,position:[],normal:[],uv:[]};batches.set(key,b);}for(const name of ['position','normal','uv']){const a=geometry.attributes[name],facade=name==='uv'&&key.startsWith('facade');for(let i=start;i<start+count;i++)for(let k=0;k<a.itemSize;k++){const v=a.array[i*a.itemSize+k];b[name].push(facade?k?1+(v-1)/12:v/12:v);}}}   // facade tiles are 12 m square (four 3 m floors), not one metre
- let sliceStarted=performance.now();for(const q of content.buildings){const base=GROUND_FLOORS.byBuilding.get(q.id),storefront=WALKIN_STORES.byBuilding.get(q.id)||base?.lobby;const rings=q.footprint.coordinates,origin=q.center,shape=new THREE.Shape(rings[0].map(p=>new THREE.Vector2(p[0]-origin[0],-(p[1]-origin[1]))));for(const ring of rings.slice(1))shape.holes.push(new THREE.Path(ring.map(p=>new THREE.Vector2(p[0]-origin[0],-(p[1]-origin[1])))));let geometry=new THREE.ExtrudeGeometry(shape,{depth:q.height,bevelEnabled:false,steps:1,curveSegments:1});geometry.rotateX(-Math.PI/2);geometry.translate(origin[0],.07,origin[1]);if(base)geometry=groundFloorGeometry(geometry,base.height+.07,2);geometry=walkInFacadeGeometry(geometry,storefront);for(const group of geometry.groups)append(group.materialIndex===2?'base'+base.variant:group.materialIndex?'facade'+q.style:'roof',group.materialIndex===2?groundFloorMaterials().base[base.variant]:group.materialIndex?m.facades[q.style]:m.roof,geometry,group.start,group.count);
+async function loadMappedBuildings(cell,parent){const data=BRICKELL_GEOGRAPHY.data,entry=data.generatedBuildingIndex?.find(q=>q.file===cell.file);if(!entry)return;await initWalkInStores();await initGroundFloors();const content=await geographicJSON('geodata/density/'+entry.file);return queueMappedCityGeometry(async()=>{const m=mappedCityMaterials(),batches=new Map(),lines=Array.from({length:5},()=>[]),colliders=[];function append(key,material,geometry,start,count){let b=batches.get(key);if(!b){b={material,position:[],normal:[],uv:[],bld:[]};batches.set(key,b);}for(let i=0;i<count;i++)b.bld.push(MAPPED_ROOFS.seed||0);for(const name of ['position','normal','uv']){const a=geometry.attributes[name],facade=name==='uv'&&key.startsWith('facade');for(let i=start;i<start+count;i++)for(let k=0;k<a.itemSize;k++){const v=a.array[i*a.itemSize+k];b[name].push(facade?k?1+(v-1)/12:v/12:v);}}}   // facade tiles are 12 m square (four 3 m floors), not one metre
+ let sliceStarted=performance.now();for(const q of content.buildings){mappedRoofAdd(q);{const v=Math.sin(q.center[0]*.0129898+q.center[1]*.0782331+1.7)*43758.5453;MAPPED_ROOFS.seed=.02+.97*(v-Math.floor(v));}const base=GROUND_FLOORS.byBuilding.get(q.id),storefront=WALKIN_STORES.byBuilding.get(q.id)||base?.lobby;const rings=q.footprint.coordinates,origin=q.center,shape=new THREE.Shape(rings[0].map(p=>new THREE.Vector2(p[0]-origin[0],-(p[1]-origin[1]))));for(const ring of rings.slice(1))shape.holes.push(new THREE.Path(ring.map(p=>new THREE.Vector2(p[0]-origin[0],-(p[1]-origin[1])))));let geometry=new THREE.ExtrudeGeometry(shape,{depth:q.height,bevelEnabled:false,steps:1,curveSegments:1});geometry.rotateX(-Math.PI/2);geometry.translate(origin[0],.07,origin[1]);if(base)geometry=groundFloorGeometry(geometry,base.height+.07,2);geometry=walkInFacadeGeometry(geometry,storefront);for(const group of geometry.groups)append(group.materialIndex===2?'base'+base.variant:group.materialIndex?'facade'+q.style:'roof',group.materialIndex===2?groundFloorMaterials().base[base.variant]:group.materialIndex?m.facades[q.style]:m.roof,geometry,group.start,group.count);
   if(base)groundFloorDetails(q,base,append);const levels=[q.height,...(q.height>14?[base?.height||4.2,q.height*.5]:[base?.height||3])];for(const ring of rings)for(let i=1;i<ring.length;i++){const a=ring[i-1],b=ring[i];for(const y of levels)lines[q.accent].push(a[0],y+.08,a[1],b[0],y+.08,b[1]);const length=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(length/2)),cuts=Array.from({length:n+1},(_,i)=>i/n);if(storefront){const pa=storeLocal(storefront,...a),pb=storeLocal(storefront,...b);if(Math.abs(pa[1])<.05&&Math.abs(pb[1])<.05)for(const edge of [-storefront.width/2,storefront.width/2]){const t=(edge-pa[0])/(pb[0]-pa[0]);if(t>0&&t<1)cuts.push(t);}}cuts.sort((a,b)=>a-b);for(let j=0;j<cuts.length-1;j++){const x0=a[0]+(b[0]-a[0])*cuts[j],z0=a[1]+(b[1]-a[1])*cuts[j],x1=a[0]+(b[0]-a[0])*cuts[j+1],z1=a[1]+(b[1]-a[1])*cuts[j+1];colliders.push({x0:Math.min(x0,x1)-.06,x1:Math.max(x0,x1)+.06,z0:Math.min(z0,z1)-.06,z1:Math.max(z0,z1)+.06,y0:walkInWallBase(storefront,[x0,z0],[x1,z1]),h:q.height+.07,mappedBuilding:true});}}
   const probe=new THREE.Mesh(geometry,m.roof);indexPortFloors(probe,BRICKELL_GEOGRAPHY.floorGrid,false);geometry.dispose();if(storefront?.architecturalLobby)queueArchitecturalLobby(storefront,parent);else installWalkInStore(storefront,parent);MAPPED_CITY.buildings++;if(performance.now()-sliceStarted>6){await new Promise(requestAnimationFrame);sliceStarted=performance.now();}
  }
- for(const b of batches.values()){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(b.position,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(b.normal,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));geometry.computeBoundingSphere();const mesh=new THREE.Mesh(geometry,b.material);mesh.name='Mapped cyberpunk buildings';mesh.receiveShadow=true;parent.add(mesh);}for(let i=0;i<lines.length;i++)if(lines[i].length){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(lines[i],3));const accents=new THREE.LineSegments(geometry,m.neon[i]);accents.userData.mappedAccents=true;parent.add(accents);}MAPPED_CITY.groups.set(cell.file,parent);MAPPED_CITY.colliders.set(cell.file,colliders);MAPPED_CITY.revision++;MAPPED_CITY.cell=null;updateMappedBuildingCollisions();});}
+ for(const b of batches.values()){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(b.position,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(b.normal,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));geometry.setAttribute('aBld',new THREE.Float32BufferAttribute(b.bld,1));geometry.computeBoundingSphere();const mesh=new THREE.Mesh(geometry,b.material);mesh.name='Mapped cyberpunk buildings';mesh.receiveShadow=true;parent.add(mesh);}for(let i=0;i<lines.length;i++)if(lines[i].length){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(lines[i],3));const accents=new THREE.LineSegments(geometry,m.neon[i]);accents.userData.mappedAccents=true;parent.add(accents);}MAPPED_CITY.groups.set(cell.file,parent);MAPPED_CITY.colliders.set(cell.file,colliders);MAPPED_CITY.revision++;MAPPED_CITY.cell=null;updateMappedBuildingCollisions();});}
+// Roofs of the mapped buildings: their walls were already solid, but nothing stopped you dropping in from above.
+const MAPPED_ROOFS={grid:new Map(),seen:new Set()};
+function mappedRoofAdd(q){if(MAPPED_ROOFS.seen.has(q.id))return;MAPPED_ROOFS.seen.add(q.id);const rings=q.footprint.coordinates;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of rings[0]){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<z0)z0=p[1];if(p[1]>z1)z1=p[1];}const roof={x0,x1,z0,z1,h:q.height+.07,rings};for(let x=Math.floor(x0/50);x<=Math.floor(x1/50);x++)for(let z=Math.floor(z0/50);z<=Math.floor(z1/50);z++){const k=x+','+z;if(!MAPPED_ROOFS.grid.has(k))MAPPED_ROOFS.grid.set(k,[]);MAPPED_ROOFS.grid.get(k).push(roof);}}
+function mappedRoofAt(x,z,feet){const list=MAPPED_ROOFS.grid.get(Math.floor(x/50)+','+Math.floor(z/50));if(!list)return 0;let g=0;for(const r of list){if(r.h<=g||r.h>feet+STEP||x<r.x0||x>r.x1||z<r.z0||z>r.z1)continue;let inside=false;for(const ring of r.rings)for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside;}if(inside)g=r.h;}return g;}
 function updateMappedBuildingCollisions(){if(!geographicWorldActive())return;const ix=Math.floor(P.x/250),iz=Math.floor(P.z/250),cx=Math.floor(P.x/50)*50+25,cz=Math.floor(P.z/50)*50+25,key=cx+','+cz;for(const [file,group]of MAPPED_CITY.groups){const [x,z]=file.replace('.json','').split('_').map(Number);for(const child of group.children)if(child.userData.mappedAccents)child.visible=Math.hypot(x*250+125-P.x,z*250+125-P.z)<400;}if(MAPPED_CITY.cell===key)return;MAPPED_CITY.cell=key;const desired=new Set();for(const [file,boxes]of MAPPED_CITY.colliders){const [x,z]=file.replace('.json','').split('_').map(Number);if(Math.abs(x-ix)<=1&&Math.abs(z-iz)<=1)for(const b of boxes)if(b.x1>cx-185&&b.x0<cx+185&&b.z1>cz-185&&b.z0<cz+185)desired.add(b);}let write=0;for(const box of solids)if(!box.mappedBuilding||desired.has(box))solids[write++]=box;solids.length=write;for(const box of desired)if(!MAPPED_CITY.active.has(box))solids.push(box);MAPPED_CITY.active=desired;}
 setInterval(updateMappedBuildingCollisions,400);
-CC_GAME.mappedCityStats=()=>({loadedBuildings:MAPPED_CITY.buildings,loadedChunks:MAPPED_CITY.colliders.size,activeWalls:MAPPED_CITY.active.size});
+CC_GAME.trafficStats=GEOTRAFFIC.stats;CC_GAME.pedStats=GEOPEDS.stats;CC_GAME.mappedCityStats=()=>({loadedBuildings:MAPPED_CITY.buildings,loadedChunks:MAPPED_CITY.colliders.size,activeWalls:MAPPED_CITY.active.size});
 
 function queueMappedCityGeometry(work){const task=MAPPED_CITY.work.then(work);MAPPED_CITY.work=task.catch(()=>{});return task;}
 
@@ -12968,7 +13422,7 @@ const setViewModeBeforeLiveButton=setViewMode;setViewMode=function(fp){setViewMo
 liveCameraButton.onclick=()=>setViewMode(!cam.fp);syncLiveCameraButton();
 const launchCityPlaytest=document.createElement('button');launchCityPlaytest.type='button';launchCityPlaytest.className='btn ghost';launchCityPlaytest.textContent=CITY_PLAYTEST_REQUESTED?'Exit city playtest':'City playtest';
 launchCityPlaytest.title='Geographic gangs, police response and Skydeck activities';document.getElementById('optionsViewBtn').parentNode.append(launchCityPlaytest);
-launchCityPlaytest.onclick=()=>{const url=new URL(location.href);if(CITY_PLAYTEST_REQUESTED)url.searchParams.delete('cityPlaytest');else{url.searchParams.set('layout','geographic');url.searchParams.set('cityPlaytest','on');}location.assign(url.href);};
+launchCityPlaytest.onclick=()=>{const url=new URL(location.href);if(CITY_PLAYTEST_REQUESTED)url.searchParams.set('cityPlaytest','off');else{url.searchParams.delete('layout');url.searchParams.delete('cityPlaytest');}location.assign(url.href);};
 // End geographic city playtest.
 // Begin bounded city infill pilot.
 const INFILL_PILOT = {
