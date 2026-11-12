@@ -1,5 +1,5 @@
-/* Police patrol: one drone holds station over every block, and a 30 ft police mech drops in on any confrontation or
-   gunfire. Drones share one geometry and material (models/units/police-drone.glb) and carry no real lights, so 25 of
+/* Police patrol: one drone holds station over every block, and a 30 ft police mech flies in and hovers over any confrontation
+   or gunfire. Drones share one geometry and material (models/units/police-drone.glb) and carry no real lights, so 25 of
    them cost very little. Anything that should bring the police calls PATROL.report(x, z, kind, y). */
 const PATROL = (() => {
   const DRONE_SRC = 'models/units/police-drone.glb', COUNT = 25, SPAN = 1.7, MECH_HOLD = 22, DRONE_HOLD = 18;
@@ -78,7 +78,7 @@ const PATROL = (() => {
     }
     if (response) {
       const m = response.mech; if (!MECHS.includes(m)) response = null; else { if (t > response.until) response.war.over = true;
-        const v = m.importedVisual; if (v) { if (v.userData.baseY == null) v.userData.baseY = v.position.y; v.rotation.z = Math.sin(m.ph) * 0.035; v.position.y = v.userData.baseY + Math.abs(Math.sin(m.ph)) * 0.12; } }   // weight shifts with each stride
+        const v = m.importedVisual; if (v) { if (v.userData.baseY == null) v.userData.baseY = v.position.y; v.rotation.z = Math.sin(t * 0.9) * 0.04; v.rotation.x = 0.07 + Math.sin(t * 0.6) * 0.03; } }   // it hangs on its thrusters, leaning into the hover
     }
   }
   return { tick, report, dress, drones, load, get incident() { return incident; }, get response() { return response; } };

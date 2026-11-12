@@ -6022,8 +6022,8 @@ function stepPoliceJetpack(e,dt){
 }
 
 // ==== POLICE PATROL BEGIN (tools/police-patrol.js)
-/* Police patrol: one drone holds station over every block, and a 30 ft police mech drops in on any confrontation or
-   gunfire. Drones share one geometry and material (models/units/police-drone.glb) and carry no real lights, so 25 of
+/* Police patrol: one drone holds station over every block, and a 30 ft police mech flies in and hovers over any confrontation
+   or gunfire. Drones share one geometry and material (models/units/police-drone.glb) and carry no real lights, so 25 of
    them cost very little. Anything that should bring the police calls PATROL.report(x, z, kind, y). */
 const PATROL = (() => {
   const DRONE_SRC = 'models/units/police-drone.glb', COUNT = 25, SPAN = 1.7, MECH_HOLD = 22, DRONE_HOLD = 18;
@@ -6102,7 +6102,7 @@ const PATROL = (() => {
     }
     if (response) {
       const m = response.mech; if (!MECHS.includes(m)) response = null; else { if (t > response.until) response.war.over = true;
-        const v = m.importedVisual; if (v) { if (v.userData.baseY == null) v.userData.baseY = v.position.y; v.rotation.z = Math.sin(m.ph) * 0.035; v.position.y = v.userData.baseY + Math.abs(Math.sin(m.ph)) * 0.12; } }   // weight shifts with each stride
+        const v = m.importedVisual; if (v) { if (v.userData.baseY == null) v.userData.baseY = v.position.y; v.rotation.z = Math.sin(t * 0.9) * 0.04; v.rotation.x = 0.07 + Math.sin(t * 0.6) * 0.03; } }   // it hangs on its thrusters, leaning into the hover
     }
   }
   return { tick, report, dress, drones, load, get incident() { return incident; }, get response() { return response; } };
@@ -7594,8 +7594,9 @@ function updateMechs(dt, now) {
   for (let i = MECHS.length - 1; i >= 0; i--) {
     const M = MECHS[i], p = M.parts;if(M.commandManaged)continue; M.t += dt;
     if (M.state === 'drop') {                                   // falls out of the sky on thrusters, lands with a quake
-      const landing=groundAt(M.x,M.z,M.y+.5);M.y = Math.max(landing, M.y - dt * 32); if (Math.random() < 0.6) burst(M.x, M.y + 1, M.z, 0, 0, 0x3a7bff, 2); if (Math.random() < 0.6) puff(new V3(M.x, M.y + 2, M.z), true);
-      if (M.y <= landing+.01) { M.state = 'fight'; explode(new V3(M.x, 0.2, M.z), 1.2, M); cam.shake = Math.max(cam.shake, 0.4); addDecal(new V3(M.x, 0.02, M.z), new V3(0, 1, 0), 4); }
+      const landing=groundAt(M.x,M.z,M.y+.5)+(M.patrol?7:0);M.y = Math.max(landing, M.y - dt * 32); if (Math.random() < 0.6) burst(M.x, M.y + 1, M.z, 0, 0, 0x3a7bff, 2); if (Math.random() < 0.6) puff(new V3(M.x, M.y + 2, M.z), true);
+      if (M.y <= landing+.01 && M.patrol) M.state = 'fight';                       // a patrol mech brakes into a hover instead of landing
+      else if (M.y <= landing+.01) { M.state = 'fight'; explode(new V3(M.x, 0.2, M.z), 1.2, M); cam.shake = Math.max(cam.shake, 0.4); addDecal(new V3(M.x, 0.02, M.z), new V3(0, 1, 0), 4); }
     } else if (M.state === 'fight') {
       const W = M.war, targets = W && !W.over ? W.fighters.filter(f => !f.police && !isScallywagMechAlly(f) && f.state !== 'ko' && !(f.indoorT > 0)) : [];
       for (const e of enemies) if (e.gang && !e.police && !isScallywagMechAlly(e) && e.gi <= 4 && e.state !== 'ko' && !(e.indoorT > 0) && !targets.includes(e) && Math.hypot(e.x - M.x, e.z - M.z) < 55) targets.push(e);   // any gang member in range
@@ -7605,9 +7606,9 @@ function updateMechs(dt, now) {
       if (goal) {
         const gx = goal.x - M.x, gz = goal.z - M.z, d = Math.hypot(gx, gz), want = Math.atan2(gx, gz);
         M.yaw += angDiff(want, M.yaw) * damp(1.6, dt);
-        if (d > 22 && flight.advance) { const sp = flight.speed; M.x += Math.sin(M.yaw) * sp * dt; M.z += Math.cos(M.yaw) * sp * dt; moving = true; }
+        if (d > (M.patrol ? 6 : 22) && flight.advance) { const sp = flight.speed; M.x += Math.sin(M.yaw) * sp * dt; M.z += Math.cos(M.yaw) * sp * dt; moving = true; }
         // crush anything in the way
-        for (const c of CARS) if (!c.exploded && c.pos && Math.hypot(c.pos.x - M.x, c.pos.z - M.z) < 5.5) damageCar(c, new V3(c.pos.x, 0.8, c.pos.z), 0.35, false);
+        if (!M.patrol) for (const c of CARS) if (!c.exploded && c.pos && Math.hypot(c.pos.x - M.x, c.pos.z - M.z) < 5.5) damageCar(c, new V3(c.pos.x, 0.8, c.pos.z), 0.35, false);
       }
       M.fireT -= dt;
       if (T && M.fireT <= 0 && bd < 65) {                       // alternating arm cannons, every hit explodes
@@ -7622,7 +7623,7 @@ function updateMechs(dt, now) {
       p.thighL.rotation.x = s * 0.45; p.thighR.rotation.x = -s * 0.45; p.shinL.rotation.x = Math.max(0, -s) * 0.7; p.shinR.rotation.x = Math.max(0, s) * 0.7;
       p.footL.rotation.x = -p.thighL.rotation.x - p.shinL.rotation.x * 0.5; p.footR.rotation.x = -p.thighR.rotation.x - p.shinR.rotation.x * 0.5;
       p.pelvis.position.y = 5.0 - (1 - lift) * 0.25; p.torso.rotation.y = T ? angDiff(Math.atan2(T.x - M.x, T.z - M.z), M.yaw) * 0.6 : 0;
-      if (moving && Math.abs(s) > 0.98 && !M.stepped) { M.stepped = true; if (Math.hypot(M.x - P.x, M.z - P.z) < 70) { cam.shake = Math.max(cam.shake, 0.22); SFX.boom(0.35); } puff(new V3(M.x, 0.2, M.z), true); }
+      if (!M.patrol && moving && Math.abs(s) > 0.98 && !M.stepped) { M.stepped = true; if (Math.hypot(M.x - P.x, M.z - P.z) < 70) { cam.shake = Math.max(cam.shake, 0.22); SFX.boom(0.35); } puff(new V3(M.x, 0.2, M.z), true); }
       if (Math.abs(s) < 0.5) M.stepped = false;
       if (M.t > M.life || (W && W.over)) { M.state = 'leave'; }
     } else if (M.state === 'leave') {                           // thrusters fire and it lifts out
@@ -10835,7 +10836,7 @@ function updateInventoryAmmo(){const show=P.armed&&GUNS[P.gunId]&&game.state==='
 setInterval(updateInventoryAmmo,100);
 
 function cyborgRunMultiplier(actor){if(actor===P)return PLAY_AS==='cyborg'||rig.staticCharacter?.holder.children[0]?.userData.importedBaseId==='cyborg'?2:1;return actor&&actor.char==='cyborg'?2:1;}
-function updateMechFlight(mech,goal,distance,dt){const floor=groundAt(mech.x,mech.z,mech.y+.5);let altitude=floor+14;const gx=goal?mech.x+(goal.x-mech.x)*Math.min(1,35/Math.max(1,distance)):mech.x,gz=goal?mech.z+(goal.z-mech.z)*Math.min(1,35/Math.max(1,distance)):mech.z;for(const b of solids)if(b.x1>=Math.min(mech.x,gx)-5&&b.x0<=Math.max(mech.x,gx)+5&&b.z1>=Math.min(mech.z,gz)-5&&b.z0<=Math.max(mech.z,gz)+5)altitude=Math.max(altitude,b.h+4);const fly=!!goal&&(distance>45||altitude>floor+14.1&&distance>25);const target=fly?altitude:floor;mech.y+=(target-mech.y)*damp(2.8,dt);if(!fly&&Math.abs(mech.y-floor)<.08)mech.y=floor;mech.flying=fly||mech.y>floor+.3;mech.flightState=fly?(mech.y<altitude-.5?'takeoff':'cruise'):mech.flying?'landing':'ground';return {speed:mech.flying?14:4.4,advance:!fly||mech.y>=altitude-.5};}
+function updateMechFlight(mech,goal,distance,dt){if(mech.patrol){const base=Math.max(0,groundAt(mech.x,mech.z,mech.y+.5)),target=base+7+Math.sin(mech.t*1.3)*.45;mech.y+=(target-mech.y)*damp(2.2,dt);mech.flying=true;mech.flightState='cruise';if(Math.random()<.55)burst(mech.x,mech.y+.4,mech.z,0,0,0x3a7bff,2);if(Math.random()<.12)puff(new V3(mech.x,mech.y+.2,mech.z),true);return {speed:9,advance:true};}const floor=groundAt(mech.x,mech.z,mech.y+.5);let altitude=floor+14;const gx=goal?mech.x+(goal.x-mech.x)*Math.min(1,35/Math.max(1,distance)):mech.x,gz=goal?mech.z+(goal.z-mech.z)*Math.min(1,35/Math.max(1,distance)):mech.z;for(const b of solids)if(b.x1>=Math.min(mech.x,gx)-5&&b.x0<=Math.max(mech.x,gx)+5&&b.z1>=Math.min(mech.z,gz)-5&&b.z0<=Math.max(mech.z,gz)+5)altitude=Math.max(altitude,b.h+4);const fly=!!goal&&(distance>45||altitude>floor+14.1&&distance>25);const target=fly?altitude:floor;mech.y+=(target-mech.y)*damp(2.8,dt);if(!fly&&Math.abs(mech.y-floor)<.08)mech.y=floor;mech.flying=fly||mech.y>floor+.3;mech.flightState=fly?(mech.y<altitude-.5?'takeoff':'cruise'):mech.flying?'landing':'ground';return {speed:mech.flying?14:4.4,advance:!fly||mech.y>=altitude-.5};}
 function mechLineOfSight(actor,mech){const start=[actor.x,(actor.y||0)+1.5,actor.z],end=[mech.x,mech.y+10,mech.z],delta=end.map((v,i)=>v-start[i]);for(const b of solids){if(b.h<Math.min(start[1],end[1])||b.x1<Math.min(start[0],end[0])||b.x0>Math.max(start[0],end[0])||b.z1<Math.min(start[2],end[2])||b.z0>Math.max(start[2],end[2]))continue;let low=.02,high=.97;const min=[b.x0,b.y0||0,b.z0],max=[b.x1,b.h,b.z1];for(let i=0;i<3&&low<=high;i++){if(Math.abs(delta[i])<1e-8){if(start[i]<min[i]||start[i]>max[i]){low=1;high=0;}}else{const a=(min[i]-start[i])/delta[i],c=(max[i]-start[i])/delta[i];low=Math.max(low,Math.min(a,c));high=Math.min(high,Math.max(a,c));}}if(low<=high)return false;}return true;}
 function stepMechFear(actor,dt){
  if(actor===P||actor.police||actor.deletedCast||actor.state==='ko'||actor.jailed||actor.indoorT>0)return false;
