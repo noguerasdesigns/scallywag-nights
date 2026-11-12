@@ -120,16 +120,20 @@ const ARCH = (function () {
   }
   // Six different shops share one strip; the storefront UVs repeat it every six bays.
   function storefronts() {
-    const W = 4096, H = 512, L = layers(W, H), R = rng(71), bw = W / 6;
-    const shops = [['NOODLE BAR', '#27e8ff', '#ffd9a0'], ['FARMACIA 24H', '#3dff8e', '#e8fff4'], ['CAFECITO', '#ffb347', '#ffe2b8'], ['PAWN + LOANS', '#ff3a6e', '#ffe9c9'], ['SYNTH ARCADE', '#b76bff', '#c9b8ff'], ['TATTOO', '#ff4fd8', '#ffd0ea']];
+    const ROWS = 5, CH = 512, W = 4096, H = CH * ROWS, L = layers(W, H), R = rng(71), bw = W / 6;   // 24 different shops; the shader picks one per bay
+    const shops = [['NOODLE BAR', '#27e8ff', '#ffd9a0', 'OPEN'], ['FARMACIA 24H', '#3dff8e', '#e8fff4', 'ABIERTO'], ['CAFECITO', '#ffb347', '#ffe2b8', '24H'], ['PAWN + LOANS', '#ff3a6e', '#ffe9c9', 'CASH'], ['SYNTH ARCADE', '#b76bff', '#c9b8ff', 'PLAY'], ['TATTOO', '#ff4fd8', '#ffd0ea', 'INK'],
+      ['BODEGA', '#ffe14a', '#fff1c4', 'FRESH'], ['BARBER', '#ff5a4a', '#f4f7ff', 'CUTS'], ['LAUNDROMAT', '#6ad1ff', '#e6f6ff', 'WASH'], ['RAMEN-YA', '#ff7a2e', '#ffd9a8', 'HOT'], ['VINYL', '#c8ff4a', '#f1e3c0', 'LP'], ['CIGARS', '#e0a04a', '#ffd9a0', 'HUMO'],
+      ['BOTANICA', '#7dffb0', '#e9ffd8', 'VELAS'], ['PHONE FIX', '#4a9bff', '#eaf2ff', 'FIX'], ['TAQUERIA', '#ff4a8a', '#ffe0b0', 'TACOS'], ['LIQUOR', '#ff3030', '#ffe9c9', 'COLD'], ['CHROME CLINIC', '#4affea', '#dcfffb', 'MODS'], ['NAILS', '#ff8ad8', '#ffe6f6', 'GEL'],
+      ['PIZZA', '#ff6a3a', '#ffe2b8', 'SLICE'], ['BOOKS', '#e8d7a0', '#ffe9c9', 'READ'], ['HOTEL', '#ff2bd6', '#ffd0ea', 'ROOMS'], ['DINER', '#4ae0ff', '#fff1c4', 'EAT'], ['KARAOKE', '#b04aff', '#e2c8ff', 'SING'], ['CYBER CAFE', '#39ff88', '#d8ffe6', 'NET']];
+    const FASCIA = ['#101216', '#1c1210', '#0e1a1c', '#1a1022', '#22201a', '#0d1420'];
     rect(L, 0, 0, W, H, { c: '#6b6862', r: 0.82, m: 0, z: 0.55 });
     blotch(L.col, W, H, R, 120, 'rgba(15,14,13,', 'rgba(200,195,185,');
-    shops.forEach(([name, neon, warm], i) => {
-      const x = i * bw, gx = x + bw * 0.035, gw = bw * 0.93, gy = H * 0.27, gh = H * 0.69;
-      rect(L, x + bw * 0.02, H * 0.09, bw * 0.96, H * 0.155, { c: '#101216', e: '#07080a', r: 0.35, m: 0.6, z: 0.75 });            // fascia
-      for (const c of [L.col, L.emi]) { c.font = '700 ' + Math.round(H * 0.105) + 'px "Arial Narrow", "Helvetica Neue", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = neon; c.shadowColor = neon; c.shadowBlur = c === L.emi ? 14 : 0; c.fillText(name, x + bw / 2, H * 0.172, bw * 0.86); c.shadowBlur = 0; }
-      rect(L, x + bw * 0.02, H * 0.235, bw * 0.96, H * 0.012, { c: neon, e: neon, r: 0.4, z: 0.8 });                                // LED strip under the sign
-      rect(L, gx - bw * 0.012, gy - H * 0.012, gw + bw * 0.024, gh + H * 0.024, { c: '#1b1d20', z: 0.62, ...METAL });
+    shops.forEach(([name, neon, warm, word], i) => {
+      const x = (i % 6) * bw, oy = Math.floor(i / 6) * CH, kind = i % 4, shut = i === 8 || i === 17, gx = x + bw * 0.035, gw = bw * 0.93, gy = oy + CH * 0.27, gh = CH * 0.69;
+      rect(L, x + bw * 0.02, oy + CH * 0.09, bw * 0.96, CH * 0.155, { c: FASCIA[(i * 5 + 1) % 6], e: '#07080a', r: 0.35, m: 0.6, z: 0.75 });            // fascia
+      for (const c of [L.col, L.emi]) { c.font = '700 ' + Math.round(CH * 0.105) + 'px "Arial Narrow", "Helvetica Neue", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = neon; c.shadowColor = neon; c.shadowBlur = c === L.emi ? 14 : 0; c.fillText(name, x + bw / 2, oy + CH * 0.172, bw * 0.86); c.shadowBlur = 0; }
+      rect(L, x + bw * 0.02, oy + CH * 0.235, bw * 0.96, CH * 0.012, { c: neon, e: neon, r: 0.4, z: 0.8 });                                // LED strip under the sign
+      rect(L, gx - bw * 0.012, gy - CH * 0.012, gw + bw * 0.024, gh + CH * 0.024, { c: '#1b1d20', z: 0.62, ...METAL });
       rect(L, gx, gy, gw, gh, { c: '#3b4650', r: 0.06, m: 0.85, z: 0.36 });
       const E = L.emi, room = E.createLinearGradient(0, gy, 0, gy + gh); room.addColorStop(0, warm); room.addColorStop(0.1, 'rgba(112,98,84,1)'); room.addColorStop(0.6, 'rgba(58,51,44,1)'); room.addColorStop(1, '#1c1815');
       E.fillStyle = room; E.fillRect(gx, gy, gw, gh);
@@ -143,22 +147,55 @@ const ARCH = (function () {
       for (const o of [[dx, gy, gw * 0.014, gh], [dx + dw, gy, gw * 0.014, gh], [dx + dw / 2, gy, gw * 0.008, gh]]) rect(L, o[0], o[1], o[2], o[3], { c: '#1b1d20', e: '#000', z: 0.62, ...METAL });
       rect(L, dx + dw * 0.4, gy + gh * 0.5, dw * 0.04, gh * 0.14, { c: '#b9bdc2', e: '#000', r: 0.25, m: 1, z: 0.7 });
       for (const o of [gx + gw * 0.22, gx + gw * 0.44]) rect(L, o, gy, gw * 0.01, gh, { c: '#1b1d20', e: '#000', z: 0.62, ...METAL });
-      const word = ['OPEN', 'ABIERTO', '24H', 'CASH', 'PLAY', 'INK'][i];                                                             // neon in the window
-      E.font = '700 ' + Math.round(H * 0.07) + 'px Arial, sans-serif'; E.textAlign = 'center'; E.textBaseline = 'middle'; E.strokeStyle = neon; E.lineWidth = 3; E.shadowColor = neon; E.shadowBlur = 16; E.strokeText(word, gx + gw * 0.33, gy + gh * 0.55); E.shadowBlur = 0;
+      E.font = '700 ' + Math.round(CH * 0.07) + 'px Arial, sans-serif'; E.textAlign = 'center'; E.textBaseline = 'middle'; E.strokeStyle = neon; E.lineWidth = 3; E.shadowColor = neon; E.shadowBlur = 16; E.strokeText(word, gx + gw * 0.33, gy + gh * 0.55); E.shadowBlur = 0;
       for (let p = 0; p < 2; p++) { const px = gx + gw * (0.03 + R() * 0.12 + p * 0.45), py = gy + gh * (0.6 + R() * 0.15), pw = gw * 0.09, ph = gh * 0.2, hue = R() * 360 | 0; rect(L, px, py, pw, ph, { c: 'hsl(' + hue + ',45%,38%)', e: 'hsl(' + hue + ',40%,9%)', r: 0.6, m: 0, z: 0.4 }); }   // posters
-      if (i === 3) { const sh = gh * 0.42; rect(L, gx, gy, gw * 0.64, sh, { c: '#5a5f64', e: '#000', r: 0.45, m: 0.8, z: 0.58 }); for (let s = 0; s < 12; s++) rect(L, gx, gy + sh * s / 12, gw * 0.64, sh * 0.02, { c: '#2c2f33', z: 0.5 }); }   // half-lowered shutter
-      rect(L, x, H * 0.965, bw, H * 0.035, { c: '#2a2b2d', e: '#000', r: 0.6, m: 0.2, z: 0.7 });
-      streak(L, x + bw * R() * 0.9, H * 0.245, bw * 0.03, H * 0.1, 0.35);
+      if (kind === 1 && !shut) for (let t = 0; t < 3; t++) { E.fillStyle = 'rgba(24,20,17,0.95)'; E.beginPath(); E.ellipse(gx + gw * (0.12 + t * 0.19), gy + gh * 0.74, gw * 0.06, gh * 0.03, 0, 0, 7); E.fill(); E.fillRect(gx + gw * (0.115 + t * 0.19), gy + gh * 0.74, gw * 0.01, gh * 0.2); }   // cafe tables instead of a counter
+      if (kind === 2 && !shut) for (let t = 0; t < 3; t++) { E.fillStyle = 'hsl(' + (R() * 360 | 0) + ',35%,55%)'; E.fillRect(gx + gw * (0.07 + t * 0.19), gy + gh * 0.36, gw * 0.07, gh * 0.34); E.beginPath(); E.ellipse(gx + gw * (0.105 + t * 0.19), gy + gh * 0.31, gw * 0.022, gh * 0.045, 0, 0, 7); E.fill(); }   // window display
+      if (i % 6 === 3 || shut) { const sh = gh * (shut ? 1 : 0.42); rect(L, gx, gy, gw * (shut ? 1 : 0.64), sh, { c: '#5a5f64', e: '#000', r: 0.45, m: 0.8, z: 0.58 }); for (let s = 0; s < 12; s++) rect(L, gx, gy + sh * s / 12, gw * (shut ? 1 : 0.64), sh * 0.02, { c: '#2c2f33', z: 0.5 }); }   // half-lowered shutter
+      rect(L, x, oy + CH * 0.965, bw, CH * 0.035, { c: '#2a2b2d', e: '#000', r: 0.6, m: 0.2, z: 0.7 });
+      streak(L, x + bw * R() * 0.9, oy + CH * 0.245, bw * 0.03, CH * 0.1, 0.35);
     });
-    const orm = texture(L.orm.canvas, 0.5);
-    return { map: texture(L.col.canvas, 0.5), emissiveMap: texture(L.emi.canvas, 0.5), roughnessMap: orm, metalnessMap: orm, normalMap: texture(normalFromHeight(L, 3.2), 0.5) };
+    // Row five is plain ground floor: most bays of a building are wall, glazing, a shutter or an entrance, not a shop.
+    for (let k = 0; k < 6; k++) {
+      const x = k * bw, oy = 4 * CH, tone = ['#5d5a55', '#4a4c50', '#57534d', '#3f4246', '#605c56', '#4c4a47'][k];
+      rect(L, x, oy, bw, CH, { c: tone, e: '#000', r: 0.8, m: 0, z: 0.55 });
+      rect(L, x, oy + CH * 0.2, bw, CH * 0.02, { c: '#2a2b2d', r: 0.5, m: 0.3, z: 0.7 });                                              // string course in line with the shop fascias
+      if (k === 0 || k === 4) { for (let j = 1; j < 3; j++) rect(L, x + bw * j / 3, oy + CH * 0.22, bw * 0.006, CH * 0.74, { c: '#26272a', z: 0.4 }); for (let j = 1; j < 3; j++) rect(L, x, oy + CH * (0.22 + j * 0.25), bw, CH * 0.008, { c: '#26272a', z: 0.4 }); }   // stone panels
+      if (k === 1) { rect(L, x + bw * 0.06, oy + CH * 0.27, bw * 0.88, CH * 0.66, { c: '#161b20', e: '#06080a', r: 0.07, m: 0.85, z: 0.36 }); for (let j = 0; j <= 4; j++) rect(L, x + bw * (0.06 + j * 0.22) - bw * 0.006, oy + CH * 0.27, bw * 0.012, CH * 0.66, { c: '#1b1d20', e: '#000', z: 0.62, ...METAL }); }   // dark office glazing
+      if (k === 2) { rect(L, x + bw * 0.12, oy + CH * 0.3, bw * 0.76, CH * 0.665, { c: '#55595e', e: '#000', r: 0.45, m: 0.8, z: 0.5 }); for (let j = 0; j < 22; j++) rect(L, x + bw * 0.12, oy + CH * (0.3 + j * 0.0302), bw * 0.76, CH * 0.006, { c: '#2c2f33', z: 0.42 }); }   // roller shutter
+      if (k === 3) { rect(L, x + bw * 0.36, oy + CH * 0.36, bw * 0.28, CH * 0.605, { c: '#141518', e: '#000', r: 0.4, m: 0.6, z: 0.3 }); rect(L, x + bw * 0.39, oy + CH * 0.4, bw * 0.22, CH * 0.565, { c: '#2b2f35', e: '#050607', r: 0.3, m: 0.7, z: 0.4 });
+        rect(L, x + bw * 0.42, oy + CH * 0.31, bw * 0.16, CH * 0.025, { c: '#ffe2b0', e: '#ffd9a0', r: 0.4, z: 0.7 }); rect(L, x + bw * 0.67, oy + CH * 0.58, bw * 0.025, CH * 0.07, { c: '#9aa0a6', e: '#0a2a14', r: 0.3, m: 0.9, z: 0.65 }); }   // residents' entrance with a lamp and an intercom
+      if (k === 4) { rect(L, x + bw * 0.62, oy + CH * 0.5, bw * 0.24, CH * 0.2, { c: '#3a3d41', e: '#000', r: 0.5, m: 0.7, z: 0.45 }); for (let j = 0; j < 9; j++) rect(L, x + bw * 0.62, oy + CH * (0.5 + j * 0.022), bw * 0.24, CH * 0.007, { c: '#17181a', z: 0.35 }); }   // louvre
+      if (k === 5) { rect(L, x + bw * 0.1, oy + CH * 0.3, bw * 0.8, CH * 0.3, { c: '#1a2026', e: '#07090b', r: 0.1, m: 0.8, z: 0.4 }); rect(L, x + bw * 0.495, oy + CH * 0.3, bw * 0.01, CH * 0.3, { c: '#1b1d20', e: '#000', z: 0.62, ...METAL }); }   // high clerestory window
+      rect(L, x, oy + CH * 0.965, bw, CH * 0.035, { c: '#2a2b2d', e: '#000', r: 0.6, m: 0.2, z: 0.7 }); streak(L, x + bw * R() * 0.9, oy + CH * 0.22, bw * 0.03, CH * 0.14, 0.35);
+    }
+    const orm = texture(L.orm.canvas);
+    return { map: texture(L.col.canvas), emissiveMap: texture(L.emi.canvas), roughnessMap: orm, metalnessMap: orm, normalMap: texture(normalFromHeight(L, 3.2)) };
   }
   // Every window decides for itself whether anyone is home, and in what light. No two floors repeat.
+  /* ---- war zones: a territory polygon becomes a soft mask that every world-space shader reads. Inside it facades are
+     shelled, sooted and mostly dark with a few rooms on fire, concrete is pocked and the streets are cratered.
+     Overtown (the OT Boys' territory in config/playtest-territories.json) is the first; ARCH.warZone(polygon) adds more. ---- */
+  const WAR_ON = typeof geographicLayoutRequested === 'function' && geographicLayoutRequested();
+  const warCanvas = document.createElement('canvas'); warCanvas.width = warCanvas.height = 256;
+  const warTex = new THREE.CanvasTexture(warCanvas); warTex.minFilter = warTex.magFilter = THREE.LinearFilter; warTex.generateMipmaps = false;
+  const WAR = { map: { value: warTex }, box: { value: new THREE.Vector4(0, 0, 0, 0) }, zones: [] };
+  function warZone(polygon) {                                             // polygon: [[x, z], ...] in world metres
+    WAR.zones.push(polygon); let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const z of WAR.zones) for (const [x, y] of z) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, y); z1 = Math.max(z1, y); }
+    const pad = 60; x0 -= pad; z0 -= pad; x1 += pad; z1 += pad; const c = warCanvas.getContext('2d'), sx = 256 / (x1 - x0), sz = 256 / (z1 - z0);
+    c.filter = 'none'; c.fillStyle = '#000'; c.fillRect(0, 0, 256, 256); c.filter = 'blur(' + Math.max(2, 25 * sx) + 'px)'; c.fillStyle = '#fff';
+    for (const z of WAR.zones) { c.beginPath(); z.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo']((x - x0) * sx, (y - z0) * sz)); c.closePath(); c.fill(); }
+    warTex.flipY = false; warTex.needsUpdate = true; WAR.box.value.set(x0, z0, 1 / (x1 - x0), 1 / (z1 - z0));
+  }
+  const WAR_GLSL = WAR_ON ? `uniform sampler2D uWarMap; uniform vec4 uWarBox;
+        float warAt(vec2 xz) { vec2 u = (xz - uWarBox.xy) * uWarBox.zw; return (u.x < 0.0 || u.x > 1.0 || u.y < 0.0 || u.y > 1.0) ? 0.0 : texture2D(uWarMap, u).r; }\n` : 'float warAt(vec2 xz) { return 0.0; }\n';
+  const warUniforms = shader => { if (WAR_ON) { shader.uniforms.uWarMap = WAR.map; shader.uniforms.uWarBox = WAR.box; } };
+  if (WAR_ON) fetch('config/playtest-territories.json').then(r => r.json()).then(d => { const t = (d.territories || []).find(t => t.id === 'ot-boys'); if (t) warZone(t.geometry.coordinates[0]); }).catch(() => {});
   function litWindows(material, grid, lit) {
     material.onBeforeCompile = shader => {
-      shader.uniforms.uArchTime = time; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) };
+      shader.uniforms.uArchTime = time; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) }; warUniforms(shader);
       shader.vertexShader = 'attribute float aBld; varying float vBld; varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vBld = aBld; vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      shader.fragmentShader = `uniform float uArchTime; uniform vec3 uArchGrid; varying vec3 vArchWorld; varying float vBld;
+      shader.fragmentShader = WAR_GLSL + `uniform float uArchTime; uniform vec3 uArchGrid; varying vec3 vArchWorld; varying float vBld; float archWar, archWarHole;
         float archHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
         float archNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(archHash(i), archHash(i + vec2(1.0, 0.0)), f.x), mix(archHash(i + vec2(0.0, 1.0)), archHash(i + vec2(1.0, 1.0)), f.x), f.y); }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         { vec3 archFn = normalize(cross(dFdx(vArchWorld), dFdy(vArchWorld))); vec2 archAlong = abs(archFn.x) > abs(archFn.z) ? vArchWorld.zy : vArchWorld.xy;
@@ -179,6 +216,20 @@ const ARCH = (function () {
             diffuseColor.rgb *= mix(archWallTint * mix(0.92, archClad, archNear), archGlassTint, archGlassHere);
           }
           #endif
+          archWar = warAt(vArchWorld.xz); archWarHole = 0.0;
+          if (archWar > 0.01) {                                               // shelled, burnt and boarded up
+            float wSoot = smoothstep(0.3, 0.8, archNoise(archAlong * vec2(0.35, 0.12) + 3.0)), wPock = step(0.8, archHash(floor(archAlong / 0.35))) * (1.0 - smoothstep(0.04, 0.11, length(fract(archAlong / 0.35) - 0.5)));
+            archWarHole = archWar * smoothstep(0.6, 0.68, archNoise(archAlong * 0.13 + 17.0) * 0.72 + archNoise(archAlong * 0.9) * 0.28);
+            float wEdge = archWar * smoothstep(0.52, 0.6, archNoise(archAlong * 0.13 + 17.0) * 0.72 + archNoise(archAlong * 0.9) * 0.28) - archWarHole;
+            #ifdef USE_EMISSIVEMAP
+              vec2 wCell = floor(vUv * uArchGrid.xy); float wc = fract(sin(dot(wCell, vec2(127.1, 311.7))) * 43758.5453);
+              float wBoard = archWar * step(fract(wc * 311.3), 0.4) * smoothstep(0.02, 0.18, dot(texture2D(emissiveMap, vUv).rgb, vec3(0.3333)));
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.26, 0.18, 0.1) * (0.6 + 0.6 * archNoise(archAlong * vec2(3.0, 40.0))), wBoard);   // plywood over the openings
+            #endif
+            diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.3, 0.28, 0.27), archWar * (0.45 + 0.55 * wSoot)); diffuseColor.rgb *= 1.0 - archWar * 0.75 * wPock;
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.2, 0.12, 0.09) * (0.5 + archHash(floor(archAlong / vec2(0.24, 0.08)))), max(wEdge, 0.0));   // brick laid bare round each breach
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.015, 0.013, 0.012), archWarHole);
+          }
         }`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         #ifdef USE_EMISSIVEMAP
         { vec2 archG = vUv * uArchGrid.xy, archCell = floor(archG), archP = fract(archG);
@@ -187,6 +238,8 @@ const ARCH = (function () {
           float b4 = fract(vBld * 13.7), b5 = fract(vBld * 71.1);
           if (vBld > 0.0) { if (b5 > 0.78) archTint = vec3(0.85, 0.95, 1.1); else archTint *= mix(vec3(1.12, 0.9, 0.7), vec3(0.9, 1.0, 1.15), b4); }      // offices burn one cool white; homes lean warm or cool by building
           float archOn = step(clamp(uArchGrid.z + (vBld > 0.0 ? (b4 - 0.5) * 0.5 : 0.0), 0.05, 0.95), a1) * mix(0.4, 1.2, a2), archShade = 1.0;
+          float archFire = archWar * step(fract(a1 * 511.7), 0.05);                                                                        // the power is out; a few rooms burn
+          archOn *= mix(1.0, step(0.94, fract(a1 * 17.3)), archWar);
           // Interior mapping: each lit window opens onto a room with real depth. The view ray is traced to the
           // room's side walls, floor, ceiling or back wall, so the interior shifts correctly as the camera moves.
           vec3 archD1 = dFdx(vViewPosition), archD2 = dFdy(vViewPosition); vec2 archU1 = dFdx(archG), archU2 = dFdy(archG);
@@ -215,7 +268,8 @@ const ARCH = (function () {
           float archFrame = smoothstep(0.0, 0.03, min(min(archP.x, 1.0 - archP.x), min(archP.y, 1.0 - archP.y))) * (1.0 - 0.75 * (1.0 - smoothstep(0.004, 0.012, abs(archP.x - 0.5))));
           archShade *= mix(0.72, 1.0, smoothstep(0.0, 0.5, archP.x + (a4 - 0.5)));                                                        // light falls off across the room from its lamp
           totalEmissiveRadiance = emissive * archOn * archTint * archShade * archFrame * archGlass * mix(0.6, 1.0, archPane) * 1.5;
-          totalEmissiveRadiance += vec3(0.02, 0.03, 0.05) * archGlass * archFrame * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0) * (1.0 - 0.6 * step(uArchGrid.z, a1)); }   // dark panes still catch the night sky
+          totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(1.0, 0.36, 0.07) * (0.35 + 0.9 * archNoise(vec2(uArchTime * 5.0 + a1 * 30.0, archP.y * 3.0 - uArchTime * 2.0))) * archGlass * smoothstep(0.0, 0.7, archP.y), archFire) * (1.0 - archWarHole);
+          totalEmissiveRadiance += vec3(0.02, 0.03, 0.05) * (1.0 - archWar) * archGlass * archFrame * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0) * (1.0 - 0.6 * step(uArchGrid.z, a1)); }   // dark panes still catch the night sky
         #endif`);
     };
     material.customProgramCacheKey = () => 'arch-lit-windows';
@@ -223,9 +277,9 @@ const ARCH = (function () {
   // Flat-coloured concrete, panels and roofs get world-space stains, rain streaks and uneven wetness.
   function weather(material, amount) {
     material.onBeforeCompile = shader => {
-      shader.uniforms.uArchWear = { value: amount };
+      shader.uniforms.uArchWear = { value: amount }; warUniforms(shader);
       shader.vertexShader = 'varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      shader.fragmentShader = `varying vec3 vArchWorld; uniform float uArchWear;
+      shader.fragmentShader = WAR_GLSL + `varying vec3 vArchWorld; uniform float uArchWear;
         float archHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
         float archNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(archHash(i), archHash(i + vec2(1.0, 0.0)), f.x), mix(archHash(i + vec2(0.0, 1.0)), archHash(i + vec2(1.0, 1.0)), f.x), f.y); }
         float archStain, archStreak;\n` + shader.fragmentShader
@@ -235,7 +289,10 @@ const ARCH = (function () {
             archStain = mix(archNoise(vArchWorld.xz * 0.45), archNoise(archAlong * vec2(0.5, 0.35)), archWall) * 0.65 + archNoise(vArchWorld.xz * 2.3 + vArchWorld.y * 1.7) * 0.35;
             archStreak = archWall * smoothstep(0.55, 0.95, archNoise(vec2(archAlong.x * 2.6, archAlong.y * 0.16)));
             vec2 archJoint = abs(fract(archAlong * vec2(0.4167, 0.3125)) - 0.5); float archSeam = archWall * smoothstep(0.487, 0.497, max(archJoint.x, archJoint.y));   // formwork joints, 2.4 m by 3.2 m
-            diffuseColor.rgb *= (1.0 - uArchWear * 0.5) + uArchWear * 0.62 * archStain; diffuseColor.rgb *= (1.0 - uArchWear * 0.45 * archStreak) * (1.0 - 0.3 * archSeam); }`)
+            diffuseColor.rgb *= (1.0 - uArchWear * 0.5) + uArchWear * 0.62 * archStain; diffuseColor.rgb *= (1.0 - uArchWear * 0.45 * archStreak) * (1.0 - 0.3 * archSeam);
+            float archWar = warAt(vArchWorld.xz); if (archWar > 0.01) { vec2 wq = abs(archN.y) > 0.6 ? vArchWorld.xz : archAlong; float wPock = step(0.8, archHash(floor(wq / 0.35))) * (1.0 - smoothstep(0.04, 0.11, length(fract(wq / 0.35) - 0.5)));
+              diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.3, 0.28, 0.27), archWar * (0.4 + 0.6 * archStain)) * (1.0 - archWar * 0.75 * wPock);
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.015), archWar * smoothstep(0.62, 0.7, archNoise(wq * 0.13 + 17.0) * 0.72 + archNoise(wq * 0.9) * 0.28)); } }`)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + (archStain - 0.55) * 0.5 * uArchWear - archStreak * 0.3 * uArchWear, 0.06, 1.0);');
     };
     material.customProgramCacheKey = () => 'arch-weather';
@@ -253,9 +310,9 @@ const ARCH = (function () {
     if (kind === 5) material.roughness = 0.16;
     material.onBeforeCompile = shader => {
       const grid = typeof geographicLayoutRequested === 'function' && geographicLayoutRequested() ? 0 : 1;
-      shader.uniforms.uGnd = { value: new THREE.Vector3(PITCH, BLOCK / 2, grid) };
+      shader.uniforms.uGnd = { value: new THREE.Vector3(PITCH, BLOCK / 2, grid) }; warUniforms(shader);
       shader.vertexShader = 'varying vec3 vGW;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vGW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      shader.fragmentShader = `#define GND_KIND ${kind}
+      shader.fragmentShader = WAR_GLSL + `#define GND_KIND ${kind}
         varying vec3 vGW; uniform vec3 uGnd; float gRough; vec2 gSlope;
         float gH(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
         float gN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -334,6 +391,11 @@ const ARCH = (function () {
             c = mix(c * (0.8 + 0.4 * gAgg), vec3(0.05, 0.05, 0.055), gWear * 0.55); c *= 1.0 - 0.7 * gCrackAt(gp) * gNear;
             gRough = gWear * 0.35 + (gAgg - 0.5) * 0.2;
           #endif
+          float gWar = warAt(vGW.xz); if (gWar > 0.01) {                                                                              // craters, scorch and rubble
+            vec2 gk = gp / 13.0, gkc = floor(gk); float gkh = gH(gkc + 31.0), gkr = 1.0 + 2.2 * gH(gkc + 37.0), gkd = length((fract(gk) - 0.25 - 0.5 * vec2(gH(gkc + 41.0), gH(gkc + 43.0))) * 13.0) / gkr;
+            float gCrater = step(0.45, gkh) * (1.0 - smoothstep(0.75, 1.0, gkd)), gScorch = step(0.45, gkh) * (1.0 - smoothstep(0.8, 2.6, gkd)), gRubble = step(0.9, gN(gp * 7.0)) * gNear;
+            c = mix(c, c * 0.45, gWar * (0.35 + 0.4 * gMacro)); c = mix(c, vec3(0.012), gWar * gScorch * 0.85); c = mix(c, vec3(0.09, 0.075, 0.06) * (0.5 + gN(gp * 9.0)), gWar * gCrater * 0.9);
+            c = mix(c, vec3(0.3, 0.29, 0.27) * (0.5 + 0.8 * gH(floor(gp * 14.0))), gWar * gRubble * 0.8); gRough += gWar * 0.15; }
           float ge = 0.012, gh0 = gHeight(gp, gBand); gSlope = vec2(gHeight(gp + vec2(ge, 0.0), gBand) - gh0, gHeight(gp + vec2(0.0, ge), gBand) - gh0) / ge * gNear * gFlat;
           diffuseColor.rgb = c; }`)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + gRough, 0.05, 1.0);')
@@ -379,7 +441,7 @@ const ARCH = (function () {
         float gN3(vec3 p) { return (gN(p.xy + p.z * 1.7) + gN(p.yz * 1.1 + p.x * 2.3) + gN(p.zx * 0.9 + p.y * 1.3)) / 3.0; }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         { vec3 p = vLeafObj; float tree = gN(floor(p.xz / 6.0) + 0.5), big = gN3(p * 0.7), fine = gN3(p * 9.0), near = 1.0 - smoothstep(10.0, 34.0, length(vViewPosition)); vec3 c = diffuseColor.rgb;
           #if LEAF_KIND == 0
-            float rib = mix(0.5, abs(fract(gN3(p * 2.0) * 9.0 + (p.x + p.z) * 3.0) - 0.5) * 2.0, near);                                     // leaflets either side of the midrib
+            float rib = mix(0.5, gN3(p * 7.0), near);                                                                                        // light and shade between leaflets
             c = mix(c * 1.5, vec3(0.2, 0.3, 0.05), 0.5 * big) * (0.6 + 0.8 * tree) * (0.6 + 0.6 * rib); c = mix(c, vec3(0.3, 0.22, 0.06), smoothstep(0.72, 0.95, gN3(p * 1.3 + 9.0)) * 0.7);   // a few dry, browning fronds
           #elif LEAF_KIND == 1
             float leaf = mix(0.5, gN3(p * 22.0), near), depth = smoothstep(0.0, 0.9, p.y - uLeaf.x);
@@ -412,6 +474,31 @@ const ARCH = (function () {
   function finish(material, amount = 0.7) { if (!material || !material.isMeshStandardMaterial || upgraded.has(material)) return material; upgraded.add(material); weather(material, amount); material.needsUpdate = true; return material; }
   function style(material, key, tile) { if (material && material.isMeshStandardMaterial && !upgraded.has(material) && STYLE_KEYS.includes(key)) { jobs.push([material, key, tile || null, 'FAC_']); pump(); } return material; }
   const sets = {}, upgraded = new Set(), ours = new Set();
+  // Every shop bay draws a different storefront from the sheet, chosen from the bay, the side of the block and the building.
+  function shopVariety(material) {
+    material.onBeforeCompile = shader => {
+      shader.vertexShader = 'attribute float aBld; varying float vBld; varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vBld = aBld; vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      let f = shader.fragmentShader; for (const chunk of ['map_fragment', 'emissivemap_fragment', 'roughnessmap_fragment', 'metalnessmap_fragment', 'normal_fragment_maps']) f = f.replace('#include <' + chunk + '>', THREE.ShaderChunk[chunk].replace(/texture2D\(\s*(\w+)\s*,\s*vUv\s*\)/g, 'shopTex($1)'));
+      shader.fragmentShader = `varying float vBld; varying vec3 vArchWorld; vec2 shopUv, shopDx, shopDy;
+        vec4 shopTex(sampler2D s) {
+          #if __VERSION__ >= 300
+            return textureGrad(s, shopUv, shopDx, shopDy);
+          #else
+            return texture2D(s, shopUv);
+          #endif
+        }\n` + f.replace('void main() {', `void main() {
+        #ifdef USE_UV
+        { float sx = vUv.x * 3.0; vec3 fn = normalize(cross(dFdx(vArchWorld), dFdy(vArchWorld))); float side = abs(fn.x) > abs(fn.z) ? sign(fn.x) : sign(fn.z) * 2.0;
+          float bld = floor(vBld * 997.0), bay = floor(sx), rnd = fract(sin(dot(vec2(bay * 7.13 + side * 3.7, bld + 0.5), vec2(41.3, 289.1))) * 43758.5453), bh = fract(sin(bld * 12.9898 + 4.1) * 43758.5453);
+          float front = floor(bh * 4.0), sideIx = side == 1.0 ? 0.0 : side == 2.0 ? 1.0 : side == -1.0 ? 2.0 : 3.0;                       // one shop side per building, sometimes the opposite side too
+          float open = (sideIx == front || (fract(bh * 7.3) < 0.35 && sideIx == mod(front + 2.0, 4.0))) ? 1.0 : 0.0;
+          open *= step(mod(bay + floor(bh * 97.0), 8.0), 0.5);                                                                              // and one bay in eight along it
+          float pick = open > 0.5 ? floor(rnd * 24.0) : 24.0 + floor(rnd * 6.0);
+          shopUv = vec2((mod(pick, 6.0) + fract(sx)) / 6.0, (floor(pick / 6.0) + clamp(fract(vUv.y), 0.004, 0.996)) / 5.0); shopDx = dFdx(vUv) * vec2(0.5, 0.2); shopDy = dFdy(vUv) * vec2(0.5, 0.2); }
+        #endif`);
+    };
+    material.customProgramCacheKey = () => 'arch-shops';
+  }
   // Tag every vertex with the building it belongs to, so one shared facade material can still give each building its own look.
   function tagBuildings(geo) {
     if (geo.attributes.aBld || !geo.attributes.position) return; const pos = geo.attributes.position, n = pos.count, parent = new Int32Array(n).map((_, i) => i), seen = new Map();
@@ -435,7 +522,7 @@ const ARCH = (function () {
       const set = tiled(key, base, tile);
       for (const k of ['map', 'emissiveMap', 'roughnessMap', 'metalnessMap', 'normalMap']) { const old = m[k]; m[k] = set[k]; if (old && !ours.has(old)) old.dispose(); }
       m.roughness = 1; m.metalness = 1; m.normalScale.set(1, 1); m.color.setRGB(1, 1, 1); m.emissive.setRGB(1, 1, 1);
-      if (key === 'shop') m.emissiveIntensity = 1.0; else { m.emissiveIntensity = name.startsWith('SKY_') ? 1.5 : 1.1; litWindows(m, set.grid, set.lit); }
+      if (key === 'shop') { m.emissiveIntensity = 1.0; shopVariety(m); } else { m.emissiveIntensity = name.startsWith('SKY_') ? 1.5 : 1.1; litWindows(m, set.grid, set.lit); }
       if (CYBER.probeEnv) { m.envMap = CYBER.probeEnv; m.envMapIntensity = 0.55; }
       upgraded.add(m); m.needsUpdate = true; setTimeout(next, 0);
     };
@@ -443,7 +530,7 @@ const ARCH = (function () {
   }
   function upgrade(root) {
     const materials = new Map(); root.traverse(o => { if (o.isMesh && o.material.userData && o.material.userData.cyber === 'PUDDLE') o.visible = false; });   // clear, dry night
-    root.traverse(o => { if (o.isMesh && /^(FAC_|SKY_)/.test((o.material.userData && o.material.userData.cyber) || '')) tagBuildings(o.geometry); });
+    root.traverse(o => { if (o.isMesh && /^(FAC_|SKY_|SHOP$)/.test((o.material.userData && o.material.userData.cyber) || '')) tagBuildings(o.geometry); });
     root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.userData && m.userData.cyber && !upgraded.has(m)) materials.set(m, m.userData.cyber); });
     for (const [m, name] of materials) {
       if (m.isMeshBasicMaterial && name.startsWith('NEON_')) { upgraded.add(m); m.color.multiplyScalar(name === 'NEON_ffe7c2' || name === 'NEON_dff6ff' || name === 'NEON_ffffff' ? 0.36 : 0.82); continue; }   // white soffit bands were brighter than any real fitting
@@ -544,5 +631,5 @@ const ARCH = (function () {
     time.value = t % 3600;
     if (dressing) { dressing.visible = !!(CYBER.city && CYBER.city.visible); if (beaconMaterial) { const p = Math.pow(Math.max(0, Math.sin(t * 2.1)), 6); beaconMaterial.color.setRGB(0.25 + 2.4 * p, 0.03 + 0.2 * p, 0.02 + 0.12 * p); } }
   }
-  return { upgrade, finish, style, ground, dress, update, time, FACADES, WEATHERED, TILE };
+  return { upgrade, finish, style, ground, warZone, WAR, dress, update, time, FACADES, WEATHERED, TILE };
 })();

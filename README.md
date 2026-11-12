@@ -212,3 +212,9 @@ All of this lives in `tools/architecture-realism.js` (the ARCH block) unless not
 3. The game opens at http://localhost:8000/. Close the launcher window to stop it.
 
 The first load fetches three.js from a CDN, so you need to be online. Use Chrome or Edge with hardware acceleration on.
+
+## Storefronts, Overtown and the police patrol
+
+- **Storefronts** (`storefronts()`, `shopVariety()`): the sheet holds 24 different shops and a row of plain ground floor (stone, dark glazing, a shutter, a residents' entrance). Each building opens shops on one side, sometimes the opposite side too, one bay in eight; every other bay is plain. Change the `8.0` in `shopVariety` for more or fewer.
+- **Overtown** (`warZone()`, map layout only): the OT Boys polygon in `config/playtest-territories.json` becomes a mask. Inside it facades are shelled, sooted and boarded, the power is out apart from a few burning rooms, concrete is pocked and the streets are cratered. `ARCH.warZone([[x, z], ...])` marks another area. The grid city has no Overtown.
+- **Police patrol** (`tools/police-patrol.js`, the PATROL block): one drone (`models/units/police-drone.glb`, 9,000 triangles, shared by all 25) holds station over every block. `PATROL.report(x, z, kind, y)` is called on player gunfire, any hit in a fight, explosions and gang wars: the two nearest drones put a searchlight on the spot and a police mech (`models/units/police-mech.glb`, now about 30 ft tall) drops in and stays until 22 seconds after the last report.
