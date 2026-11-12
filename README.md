@@ -242,3 +242,13 @@ The first load fetches three.js from a CDN, so you need to be online. Use Chrome
 ## Jump animation
 
 The jump is your Mixamo clip, `models/anim/Jumping.fbx`, converted for the game's 25-bone rig by `tools/fbx-to-mocap.js` (run with `tools/convert-jump.cjs`, which writes the result into `#mocap-data` in `index.html`). The converter aims each bone along the source bone's direction, because the two skeletons rest differently, and keeps only what the game needs: five frames of push-off, the airborne part stretched to the game's 0.62 s of air time, and six frames of landing. The run-up crouch is dropped because the game leaves the ground the moment you press jump. The previous jump is kept in the data as `jumpCmu`. The same converter will take other Mixamo clips with small changes to the frame selection.
+
+## Proph's rig
+
+Proph arrived with a template skeleton dropped in at round-number positions: the arm bones ran along the outer skin and the leg bones sat 5 to 7 cm in front of the legs, so shoulders and arms broke when they moved. `tools/rerig-character.py` (Blender's Python module, `pip install bpy`) gives him an inner skeleton fitted to his body and new skin weights:
+
+- Horizontal slices of the mesh find the centre line of each arm and leg; standard body proportions set the height of each joint. Every joint moved, by 2 to 12 cm.
+- Weights are recomputed with bone-heat weighting on a welded copy of the mesh and copied back by position, because the mesh is split along UV seams and would otherwise tear.
+- Bone names and hierarchy are unchanged, so the game needs no changes. Run it as `python3 tools/rerig-character.py -- in.glb out.glb` on a plain (not meshopt-compressed) GLB. It expects a model standing with its arms hanging clear of the body.
+
+The jump conversion now aligns only the limbs to the Mixamo clip; aligning the spine and collar bones as well rounded the back and dropped the shoulders.

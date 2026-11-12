@@ -8,8 +8,10 @@ async function fbxToMocapJump(url, D) {
   const src = {}; obj.traverse(o => { if (o.isBone || /mixamorig/i.test(o.name)) src[o.name.replace(/^mixamorig:?/i, '')] = o; });
   const MAP = { Hips: 'Hips', LeftUpLeg: 'LeftUpLeg', LeftLeg: 'LeftLeg', LeftFoot: 'LeftFoot', LeftToeBase: 'LeftToeBase', RightUpLeg: 'RightUpLeg', RightLeg: 'RightLeg', RightFoot: 'RightFoot', RightToeBase: 'RightToeBase',
     LowerBack: 'Spine', Spine: 'Spine1', Spine1: 'Spine2', Neck: 'Neck', Head: 'Head', LeftShoulder: 'LeftShoulder', LeftArm: 'LeftArm', LeftForeArm: 'LeftForeArm', LeftHand: 'LeftHand', RightShoulder: 'RightShoulder', RightArm: 'RightArm', RightForeArm: 'RightForeArm', RightHand: 'RightHand' };
-  const AIM = { LeftUpLeg: 'LeftLeg', LeftLeg: 'LeftFoot', LeftFoot: 'LeftToeBase', RightUpLeg: 'RightLeg', RightLeg: 'RightFoot', RightFoot: 'RightToeBase', LowerBack: 'Spine', Spine: 'Spine1', Spine1: 'Neck', Neck: 'Head',
-    LeftShoulder: 'LeftArm', LeftArm: 'LeftForeArm', LeftForeArm: 'LeftHand', RightShoulder: 'RightArm', RightArm: 'RightForeArm', RightForeArm: 'RightHand' };
+  // Limbs only. The spine, neck and collar bones keep their own rest directions and take just the rotation away from rest:
+  // the two skeletons are built differently there, and forcing one to point like the other rounds the back and drops the shoulders.
+  const AIM = { LeftUpLeg: 'LeftLeg', LeftLeg: 'LeftFoot', LeftFoot: 'LeftToeBase', RightUpLeg: 'RightLeg', RightLeg: 'RightFoot', RightFoot: 'RightToeBase',
+    LeftArm: 'LeftForeArm', LeftForeArm: 'LeftHand', RightArm: 'RightForeArm', RightForeArm: 'RightHand' };
   const SAME = { LeftToeBase: 'LeftFoot', RightToeBase: 'RightFoot', LeftHand: 'LeftForeArm', RightHand: 'RightForeArm' };
   const B = D.bones, ix = {}; B.forEach((b, i) => ix[b.n] = i);
   const wq = n => src[MAP[n]].getWorldQuaternion(new THREE.Quaternion()), wp = n => src[n].getWorldPosition(new THREE.Vector3());
@@ -30,8 +32,9 @@ async function fbxToMocapJump(url, D) {
   const q = [], y = [], W = new Array(B.length), prev = new Array(B.length), d = new THREE.Quaternion();
   for (let f = 0; f < frames; f++) {
     pose(Math.max(0, times[f]));
+    const hd = wq('Hips').multiply(restQ.Hips), hf = new THREE.Vector3(0, 0, 1).applyQuaternion(hd), face = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.atan2(hf.x, hf.z));   // the clip is authored turned to one side; the game owns the heading
     for (let b = 0; b < B.length; b++) { const n = B[b].n, parent = B[b].p >= 0 ? W[B[b].p] : null;
-      if (MAP[n]) { d.copy(wq(n)).multiply(restQ[n]); W[b] = C[n] ? d.clone().multiply(C[n]) : d.clone(); } else W[b] = parent ? parent.clone() : new THREE.Quaternion();
+      if (MAP[n]) { d.copy(face).multiply(wq(n)).multiply(restQ[n]); W[b] = C[n] ? d.clone().multiply(C[n]) : d.clone(); } else W[b] = parent ? parent.clone() : new THREE.Quaternion();
       const local = parent ? parent.clone().invert().multiply(W[b]) : W[b].clone(); if (prev[b] && prev[b].dot(local) < 0) local.set(-local.x, -local.y, -local.z, -local.w); prev[b] = local;
       q.push(+local.x.toFixed(5), +local.y.toFixed(5), +local.z.toFixed(5), +local.w.toFixed(5)); }
     const fy = footY() - ground, onGround = 1 - Math.min(1, fy / (restHip * 0.1)), rel = (wp('Hips').y - footY() - restHip) * (D.hipsH / restHip);
