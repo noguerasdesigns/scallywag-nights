@@ -73,12 +73,13 @@ at whoever is near, talkers take turns, and dancers string five moves together o
 `tools/fps-feel.js` (inlined between `FPS FEEL BEGIN` and `FPS FEEL END`): a crosshair that opens with
 movement and sustained fire, a target readout, hit, headshot and kill markers, double damage to the
 head, ejected brass, weapon sway, and arm IK that puts the player's own hands on the grip and
-handguard. The crosshair and lock-on ring now show during play.
+handguard. `tools/gun-models.js` rebuilds the M4 and the service pistol from bevelled side profiles
+(rail, magazine, stock, sights, serrations), merged to one mesh per material. The crosshair and lock-on ring now show during play.
 
 ## Night and main character
 The city is always a clear night with stars; rain, storm, snow, fog and haze are removed, and the
-clock loops from 21:00 to 05:00. The player starts as Proph (`MAIN_CHARACTER` in `index.html`); the
-Artist remains available from Play As. Run `node tools/test-character-motion.cjs`.
+clock loops from 21:00 to 05:00. The player starts as Proph (`MAIN_CHARACTER` in `index.html`). The
+Artist takes Proph's old place as a Skydeck regular and crew member, and stays available from Play As. Run `node tools/test-character-motion.cjs`.
 
 ## Character collision shields
 Characters use swept collision shields against buildings and solid props, including fast

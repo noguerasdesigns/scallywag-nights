@@ -98,7 +98,7 @@ const FPSX = (function () {
   }
   // Hands on the weapon: two-bone reach for each arm of the player's own body, solved against the gun after the
   // camera has moved, so the wrists sit on the grip and the handguard instead of beside a floating gun.
-  const WRIST = { long: [[0, -0.09, 0.118], [-0.005, -0.075, -0.1]], short: [[0, -0.09, 0.118], [-0.005, -0.08, -0.06]], pistol: [[0, -0.075, 0.09], [-0.045, -0.09, 0.075]], knife: [[0, -0.012, 0.1], null] };
+  const WRIST = { m4: [[0.004, -0.15, 0.16], [-0.006, -0.085, -0.12]], long: [[0, -0.09, 0.118], [-0.005, -0.075, -0.1]], short: [[0, -0.09, 0.118], [-0.005, -0.08, -0.06]], pistol: [[0.003, -0.125, 0.11], [-0.04, -0.125, 0.085]], knife: [[0, -0.012, 0.1], null] };
   const _a = new THREE.Vector3(), _e = new THREE.Vector3(), _w = new THREE.Vector3(), _t = new THREE.Vector3(), _p = new THREE.Vector3(), _q = new THREE.Vector3(), _w2 = new THREE.Vector3();
   const _twist = new THREE.Quaternion(), goals = [new THREE.Vector3(), new THREE.Vector3()], aims = [new THREE.Vector3(), new THREE.Vector3()];
   function reach(side, target, pole) {
@@ -117,7 +117,7 @@ const FPSX = (function () {
   }
   function grip(g, id) {
     if (!rig || !rig.mocap || !rig.root.visible || P.state !== 'ok') return;
-    const spots = WRIST[id === 'knife' ? 'knife' : id === 'pistol' ? 'pistol' : id === 'uzi' || id === 'aa12' ? 'short' : 'long'];
+    const spots = WRIST[id === 'knife' ? 'knife' : id === 'pistol' ? 'pistol' : id === 'm4' ? 'm4' : id === 'uzi' || id === 'aa12' ? 'short' : 'long'];
     g.updateWorldMatrix(true, false); rig.root.updateMatrixWorld(true);
     _right.setFromMatrixColumn(camera.matrixWorld, 0); _up.setFromMatrixColumn(camera.matrixWorld, 1);
     if (spots[1]) { _twist.setFromAxisAngle(_up.set(0, 1, 0), -0.42 * (1 - P.ads * 0.4)); rig.bones.Spine1.quaternion.premultiply(_twist); rig.root.updateMatrixWorld(true); _up.setFromMatrixColumn(camera.matrixWorld, 1); }   // square the off shoulder up to the weapon
