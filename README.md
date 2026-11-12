@@ -233,6 +233,7 @@ The full Miami map, city life and the 2099 city pass load by default at `/`.
 | `?city=off` | no 2099 planting, building kit, atmosphere or district street trees |
 | `?traffic=off` | no hover traffic, signal gates, street lamps or road paint |
 | `?peds=off` | no ambient pedestrians |
+| `?uzer=off` | no Uzer cab |
 | `?porthq=off` | the port without the police headquarters build-out |
 | `?cityPlaytest=off` | no gang, police and Skydeck life |
 | `?style=anime` | start with the anime layer on (F9 toggles it in game) |
@@ -243,3 +244,5 @@ Sources: `tools/geo-traffic.js`, `tools/geo-peds.js`, `tools/miami-2099.js`, `to
 Optional Skydeck music: put your own track at `models/sfx/skydeck.mp3`.
 
 The Port of Miami is the police headquarters (`tools/port-hq.js`): a command tower, precinct houses, mech works with assembly bays, warehouses, container yards, quay cranes, watchtowers and floodlights, placed on open port land clear of the mapped roads and footprints. All of it is solid. Only police cruisers drive there.
+
+Uzer (`tools/uzer.js`) is a hover cab called from the phone (B) or the "Uzer taxi" button. It drives the real streets to you, your character walks to the rear door and gets in, and you ride in the back seat to any neighbourhood. Fare is $4 plus $3 per km, charged when you sit down; T gets you out early. New players start with $60.

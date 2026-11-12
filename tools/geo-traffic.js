@@ -27,7 +27,7 @@ const GEOTRAFFIC = (function () {
   const MAIN = { motorway: 1, trunk: 1, primary: 1, secondary: 1, tertiary: 1 };
   const N_CARS = HIGH_QUALITY ? 340 : 240, RANGE = 400, CELL = 250;   // the fleet is simulated around you wherever you are on the map, so every district has traffic
   const G = 13, Y = 2.5, CLEAR = 1.5, HALF = G + Y + CLEAR, CYCLE = HALF * 2;
-  const S = { ready: false, building: false, edges: [], nodes: new Map(), cells: new Map(), cars: [], signals: [], heads: 0, lamps: 0, last: 0, error: null };
+  const S = { extra: [], ready: false, building: false, edges: [], nodes: new Map(), cells: new Map(), cars: [], signals: [], heads: 0, lamps: 0, last: 0, error: null };
   const rnd = (() => { let s = 20991; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
   const key = p => Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2);
   const wrap = a => { a = (a + Math.PI) % (Math.PI * 2); if (a < 0) a += Math.PI * 2; return a - Math.PI; };
@@ -215,14 +215,15 @@ const GEOTRAFFIC = (function () {
     return false;
   }
   function choose(c) {
+    if (c.extra && !c.free) return c.route && c.route.length ? c.route.shift() : null;   // a routed car (the Uzer cab) follows its list of streets
     const e = c.e, n = S.nodes.get(e.b); const ok = o => c.police || !port(o); let outs = n.out.filter(o => !(o.b === e.a && o.road === e.road) && ok(o)); if (!outs.length) outs = n.out.filter(ok); if (!outs.length) return null;
     let total = 0; const w = outs.map(o => { const k = 0.12 + Math.pow(Math.max(0, Math.cos(wrap(o.h0 - e.h1))), 2) * (o.main ? 1.4 : 0.8) + (o.main ? 0.15 : 0); total += k; return k; });
     let r = rnd() * total; for (let i = 0; i < outs.length; i++) { r -= w[i]; if (r <= 0) return outs[i]; } return outs[outs.length - 1];
   }
   function stepCars(dt, t, fx, fz) {
-    const onFoot = !P.car && !P.inside && P.y < 2.6 && !(typeof HELI !== 'undefined' && HELI.on); let respawns = 0;
-    for (const c of S.cars) {
-      if (!c.live) { if (respawns++ < 4) spawn(c, fx, fz, S.warm); continue; }
+    const onFoot = !P.car && !P.inside && P.y < 2.6 && !(typeof HELI !== 'undefined' && HELI.on) && !(typeof UZER !== 'undefined' && /riding|enter|exit/.test(UZER.S.phase)); let respawns = 0;
+    for (const c of S.extra.length ? S.cars.concat(S.extra) : S.cars) {
+      if (!c.live) { if (!c.extra && respawns++ < 4) spawn(c, fx, fz, S.warm); continue; }
       const e = c.e, node = S.nodes.get(e.b); if (!c.next) c.next = choose(c);
       let gap = 1e3;
       for (const o of e.cars) if (o !== c && o.s > c.s && (e.lpd < 2 || o.lane === c.lane)) gap = Math.min(gap, o.s - c.s - S.carLen - 1.5);   // follow only the car ahead in your own lane
@@ -230,24 +231,30 @@ const GEOTRAFFIC = (function () {
       const toStop = e.stop - c.s;
       if (toStop > -1.5) {
         if (e.signal) { const st = lightAt(e.signal, e.phase, t); if (st === 2 || (st === 1 && toStop > c.v * 1.1)) gap = Math.min(gap, toStop); }
+        else if (c.extra) { if (toStop < 9) { node.lockBy = c; node.lockT = t + 2.5; } }                              // a cab on a fare does not wait its turn at side streets
         else if (node.in.length > 2 && node.lockBy !== c && node.lockT > t) gap = Math.min(gap, toStop);
-        else if (node.in.length > 2 && toStop < 9) { node.lockBy = c; node.lockT = t + 3.2; }
+        else if (node.in.length > 2 && toStop < 9 && node.lockBy !== c) {                                 // take the junction only when the way out is clear, and only once: no car can hold it shut
+          if (c.next && c.next.cars.some(o => o.s < S.carLen + 4 && (c.next.lpd < 2 || o.lane === c.lane))) gap = Math.min(gap, toStop); else { node.lockBy = c; node.lockT = t + 3.2; }
+        }
       }
       if (!c.next) gap = Math.min(gap, e.len - c.s - 1);
-      if (onFoot) { const dx = P.x - c.x, dz = P.z - c.z, f = dx * Math.sin(c.yaw) + dz * Math.cos(c.yaw), l = dx * Math.cos(c.yaw) - dz * Math.sin(c.yaw); if (f > 0 && f < 14 && Math.abs(l) < 2.2) gap = Math.min(gap, f - S.zF - 1.4); }
-      const curve = c.next && toStop < 16 ? Math.abs(wrap(c.next.h0 - e.h1)) : 0, vmax = e.speed * c.temper * (curve > 0.5 ? 0.55 : 1);
+      if (c.stopAt && c.stopAt.e === e) { const ds = c.stopAt.s - c.s; gap = Math.min(gap, ds); c.arrived = ds < 1.6 && c.v < 0.4; } else if (c.extra) c.arrived = false;
+      if (onFoot && !c.noYield) { const dx = P.x - c.x, dz = P.z - c.z, f = dx * Math.sin(c.yaw) + dz * Math.cos(c.yaw), l = dx * Math.cos(c.yaw) - dz * Math.sin(c.yaw); if (f > 0 && f < 14 && Math.abs(l) < 2.2) gap = Math.min(gap, f - S.zF - 1.4); }
+      const curve = c.next && toStop < 16 ? Math.abs(wrap(c.next.h0 - e.h1)) : 0, vmax = e.speed * c.temper * (c.fast || 1) * (curve > 0.5 ? 0.55 : 1);
       const want = gap <= 0.2 ? 0 : Math.min(vmax, Math.sqrt(2 * 5.5 * Math.max(0, gap)));
       c.v += Math.max(-9 * dt, Math.min(2.8 * dt, want - c.v)); if (c.v < 0.02) c.v = 0;
-      c.wait = c.v < 0.3 ? c.wait + dt : 0; if (c.wait > 40) { drop(c); continue; }   // never sit in a jam forever
+      c.wait = c.v < 0.3 ? c.wait + dt : 0; if (c.wait > 40 && !c.extra) { drop(c); continue; }   // never sit in a jam forever
       c.s += c.v * dt;
       if (c.s >= e.len) {
-        if (!c.next) { drop(c); continue; }
-        const k = e.cars.indexOf(c); if (k >= 0) e.cars.splice(k, 1); c.s -= e.len; c.e = c.next; c.next = null; c.seg = 1; c.e.cars.push(c); if (c.s > c.e.len) c.s = c.e.len * 0.5;
+        if (!c.next && c.extra) { c.s = e.len - 0.01; c.v = 0; }
+        else if (!c.next) { drop(c); continue; }
+        else { const k = e.cars.indexOf(c); if (k >= 0) e.cars.splice(k, 1); c.s -= e.len; c.e = c.next; c.next = null; c.seg = 1; c.e.cars.push(c); if (c.s > c.e.len) c.s = c.e.len * 0.5; }
       }
       let [x, z, h, seg] = pointAt(c.e, c.s, c.seg); c.seg = seg;
       if (c.e.lpd > 1) { const shift = (c.lane ? 0.5 : -0.5) * c.e.laneW; x -= Math.cos(h) * shift; z += Math.sin(h) * shift; }   // two lanes each way on the wide streets
       const k = 1 - Math.exp(-9 * dt), turn = wrap(h - c.yaw) * (1 - Math.exp(-5 * dt)); c.x += (x - c.x) * k; c.z += (z - c.z) * k; c.yaw += turn; c.gy = (c.gy || 0) + (c.e.y - (c.gy || 0)) * (1 - Math.exp(-0.9 * dt));
       c.roll += (Math.max(-0.22, Math.min(0.22, -turn / Math.max(dt, 1e-3) * 0.09)) - c.roll) * (1 - Math.exp(-6 * dt));
+      if (c.extra) continue;
       if (Math.hypot(c.x - fx, c.z - fz) > RANGE + 110) drop(c);
       else if (onFoot && !P.flying) { const dx = P.x - c.x, dz = P.z - c.z, d = Math.hypot(dx, dz); if (d < 1.7 && d > 0.01) { P.x += dx / d * (1.7 - d); P.z += dz / d * (1.7 - d); } }   // you cannot walk through one
     }
@@ -285,6 +292,33 @@ const GEOTRAFFIC = (function () {
     if (game.state === 'playing' || game.state === 'menu') stepCars(dt, t, P.x, P.z);
     drawCars(t);
   }
+  // ---- helpers for routed cars -------------------------------------------------------------------------------------------
+  function nearestEdge(x, z, max, kerb) {                                 // the closest stretch of ordinary street; with kerb, prefer the direction whose right side faces the point
+    const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL), reach = Math.ceil(max / CELL); let best = null;
+    for (let i = cx - reach; i <= cx + reach; i++) for (let j = cz - reach; j <= cz + reach; j++) for (const e of S.cells.get(i + ',' + j) || []) {
+      if (e.y || /motorway|trunk|_link/.test(e.road.highway) || e.len < 8) continue;
+      for (let k = 1; k < e.line.length; k++) {
+        const a = e.line[k - 1], b = e.line[k], dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz || 1, u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l2)), px = a[0] + dx * u, pz = a[1] + dz * u, d = Math.hypot(x - px, z - pz);
+        const right = (x - px) * -dz + (z - pz) * dx >= 0, score = d + (kerb && !right ? 7 : 0); if (d < max && (!best || score < best.score)) best = { e, s: Math.max(3, Math.min(e.len - 3, e.cum[k - 1] + Math.sqrt(l2) * u)), d, score, x: px, z: pz };
+      }
+    }
+    return best;
+  }
+  function spread(from) {                                                 // shortest travel time from one junction to every other
+    const dist = new Map([[from, 0]]), via = new Map(), heap = [[0, from]];
+    while (heap.length) {
+      let m = 0; for (let i = 1; i < heap.length; i++) if (heap[i][0] < heap[m][0]) m = i; const [d, k] = heap.splice(m, 1)[0]; if (d > (dist.get(k) ?? 1e18)) continue;
+      for (const e of S.nodes.get(k).out) { const nd = d + e.len / e.speed; if (nd < (dist.get(e.b) ?? 1e18)) { dist.set(e.b, nd); via.set(e.b, e); heap.push([nd, e.b]); } }
+    }
+    return { dist, via, path(to) { const out = []; let k = to; while (k !== from) { const e = via.get(k); if (!e) return null; out.unshift(e); k = e.a; } return out; } };
+  }
+  function approach(target, metres) {                                     // a run of streets that ends on the target street, for a car driving in from out of sight
+    const out = []; let e = target, total = 0;
+    while (total < metres) { const ins = S.nodes.get(e.a).in.filter(i => !(i.a === e.b && i.road === e.road) && !i.y); if (!ins.length) break; e = ins[Math.floor(rnd() * ins.length)]; if (out.includes(e)) break; out.unshift(e); total += e.len; }
+    return out;
+  }
+  function addExtra(c) { if (!S.extra.includes(c)) S.extra.push(c); c.extra = true; c.live = true; if (c.e && !c.e.cars.includes(c)) c.e.cars.push(c); }
+  function removeExtra(c) { const k = S.extra.indexOf(c); if (k >= 0) S.extra.splice(k, 1); if (c.e) { const j = c.e.cars.indexOf(c); if (j >= 0) c.e.cars.splice(j, 1); } c.live = false; }
   const stats = () => ({ on, ready: S.ready, error: S.error, edges: S.edges.length, nodes: S.nodes.size, signals: S.signals.length, signalHeads: S.heads, lamps: S.lamps, paint: S.paint || 0, cars: S.cars.filter(c => c.live).length, moving: S.cars.filter(c => c.live && c.v > 0.5).length });
-  return { on, start, frame, stats, S };
+  return { on, start, frame, stats, S, nearestEdge, spread, approach, addExtra, removeExtra, pointAt };
 })();
