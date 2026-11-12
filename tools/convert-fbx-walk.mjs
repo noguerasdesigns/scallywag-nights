@@ -14,8 +14,10 @@ const src = {}; obj.traverse(o => { if (o.isBone) src[o.name.replace(/^mixamorig
 const MAP = { Hips: 'Hips', LeftUpLeg: 'LeftUpLeg', LeftLeg: 'LeftLeg', LeftFoot: 'LeftFoot', LeftToeBase: 'LeftToeBase', RightUpLeg: 'RightUpLeg', RightLeg: 'RightLeg', RightFoot: 'RightFoot', RightToeBase: 'RightToeBase',
   LowerBack: 'Spine', Spine: 'Spine1', Spine1: 'Spine2', Neck: 'Neck', Head: 'Head', LeftShoulder: 'LeftShoulder', LeftArm: 'LeftArm', LeftForeArm: 'LeftForeArm', LeftHand: 'LeftHand', RightShoulder: 'RightShoulder', RightArm: 'RightArm', RightForeArm: 'RightForeArm', RightHand: 'RightHand' };
 // the bone each one points at, in both skeletons: [target child, source child]
+// Limbs only. The spine, neck and collar bones keep their own rest directions and take just the rotation away from rest:
+// the two skeletons are built differently there, and forcing one to point like the other rounds the back and drops the shoulders.
 const AIM = { LeftUpLeg: ['LeftLeg', 'LeftLeg'], LeftLeg: ['LeftFoot', 'LeftFoot'], LeftFoot: ['LeftToeBase', 'LeftToeBase'], RightUpLeg: ['RightLeg', 'RightLeg'], RightLeg: ['RightFoot', 'RightFoot'], RightFoot: ['RightToeBase', 'RightToeBase'],
-  LowerBack: ['Spine', 'Spine1'], Spine: ['Spine1', 'Spine2'], Spine1: ['Neck1', 'Neck'], Neck: ['Neck1', 'Head'], LeftShoulder: ['LeftArm', 'LeftArm'], LeftArm: ['LeftForeArm', 'LeftForeArm'], LeftForeArm: ['LeftHand', 'LeftHand'], RightShoulder: ['RightArm', 'RightArm'], RightArm: ['RightForeArm', 'RightForeArm'], RightForeArm: ['RightHand', 'RightHand'] };
+  LeftArm: ['LeftForeArm', 'LeftForeArm'], LeftForeArm: ['LeftHand', 'LeftHand'], RightArm: ['RightForeArm', 'RightForeArm'], RightForeArm: ['RightHand', 'RightHand'] };
 const INHERIT = { LeftToeBase: 'LeftFoot', RightToeBase: 'RightFoot', LeftHand: 'LeftForeArm', RightHand: 'RightForeArm' };
 const index = Object.fromEntries(B.map((b, i) => [b.n, i])), V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
 // rest pose of the source: the FBX's own default (T) pose
