@@ -31,12 +31,12 @@ const UZER = (function () {
     add(new THREE.BoxGeometry(W, 0.07, 0.1), dark, 0, eye + 0.36, cz + 1.5, cabin);                                               // windscreen header
     add(new THREE.BoxGeometry(W, 0.05, 3.4), dark, 0, eye - 1.02, cz + 0.6, cabin); add(new THREE.BoxGeometry(W, 0.5, 0.1), dark, 0, eye - 0.75, cz - 0.45, cabin);   // floor and the seat behind you; everything above the door cards is glass, roof included
     for (const x of [-1, 1]) { const p = add(new THREE.BoxGeometry(0.07, 0.95, 0.07), dark, x * (W / 2 - 0.03), eye - 0.08, cz + 1.45, cabin); p.rotation.x = -0.35; add(new THREE.BoxGeometry(0.07, 0.9, 0.08), dark, x * (W / 2 - 0.03), eye - 0.06, cz + 0.42, cabin); add(new THREE.BoxGeometry(0.09, 0.42, 2.3), dark, x * (W / 2 - 0.02), eye - 0.62, cz + 0.5, cabin); add(new THREE.BoxGeometry(0.07, 0.06, 2.3), dark, x * (W / 2 - 0.03), eye + 0.36, cz + 0.4, cabin); }   // pillars, door cards, roof rails
-    for (const x of [-0.4, 0.4]) { add(new THREE.BoxGeometry(0.44, 0.6, 0.12), seat, x, eye - 0.52, cz + 0.85, cabin); add(new THREE.BoxGeometry(0.24, 0.17, 0.1), seat, x, eye - 0.12, cz + 0.85, cabin); }   // front seat backs and head rests
-    add(new THREE.SphereGeometry(0.115, 12, 10), new THREE.MeshLambertMaterial({ color: 0x4a372c }), 0.4, eye - 0.02, cz + 0.98, cabin); add(new THREE.BoxGeometry(0.46, 0.2, 0.2), new THREE.MeshLambertMaterial({ color: 0x20242c }), 0.4, eye - 0.25, cz + 0.98, cabin);   // the driver, on the left
-    S.meterTex = textCanvas(256, 128, () => { }); S.meter = add(new THREE.PlaneGeometry(0.4, 0.2), new THREE.MeshBasicMaterial({ map: S.meterTex }), 0, eye - 0.3, cz + 1.33, cabin); S.meter.rotation.y = Math.PI; S.meter.rotation.x = 0.25;
+    add(new THREE.BoxGeometry(0.5, 0.3, 0.9), seat, 0, eye - 0.78, cz + 1.0, cabin);                                               // driverless: no front seats, just a low console under the screen
+    S.meterTex = textCanvas(256, 128, () => { }); S.meter = add(new THREE.PlaneGeometry(0.56, 0.28), new THREE.MeshBasicMaterial({ map: S.meterTex }), 0, eye - 0.42, cz + 1.3, cabin); S.meter.rotation.y = Math.PI; S.meter.rotation.x = 0.3;
     // lights on the road
     const pool = (w, l, z, col, op) => { const m = add(new THREE.PlaneGeometry(w, l).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: textCanvas(64, 64, x => { const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); }), color: col, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending }), 0, -0.3, z, g); m.renderOrder = 3; return m; };
     pool(5, 12, D.zF + 5.5, new THREE.Color(1, 0.95, 0.85), 0.6); pool(3.4, D.len + 1.6, 0, new THREE.Color(1, 0.8, 0.1), 0.5);
+    S.beacon = add(new THREE.CylinderGeometry(0.16, 0.16, 26, 8, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.25, 0.15), transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }), 0, D.top + 13.4, 0, ext); S.beacon.renderOrder = 4;
     cabin.visible = false; g.visible = false; BRICKELL_GEOGRAPHY.root.add(g); S.group = g; S.ext = ext; S.cabin = cabin;
   }
   function meter(lines) { const c = S.meterTex.image, x = c.getContext('2d'); x.fillStyle = '#05070a'; x.fillRect(0, 0, 256, 128); x.fillStyle = '#ffd400'; x.font = '900 34px Arial'; x.textAlign = 'left'; x.fillText('UZER', 12, 38); x.fillStyle = '#e8f2ff'; x.font = '700 22px Arial'; lines.forEach((l, i) => x.fillText(l, 12, 72 + i * 28)); S.meterTex.needsUpdate = true; }
@@ -74,12 +74,12 @@ const UZER = (function () {
     GEOTRAFFIC.addExtra(S.cab); S.trip = trip; S.fare = trip.fare; S.dest = trip; S.phase = 'arriving'; S.t = 0; S.paid = false; S.door = S.doorWant = 0; S.group.visible = true;
     meter(['To ' + trip.name, 'Fare $' + trip.fare]); showBanner('Uzer · ' + trip.name + ' · $' + trip.fare, 'Your driver is on the way. Wait by the kerb.');
   }
-  function cancel(why) { if (S.cab) { S.cab.free = true; S.cab.stopAt = null; S.cab.noYield = false; S.leaving = S.cab; S.leaveT = 0; } S.cab = null; S.phase = 'idle'; S.control = false; S.doorWant = 0; rig.root.visible = true; hud(''); if (why) showBanner('Uzer', why); }
+  function cancel(why) { if (S.cab) { S.cab.free = true; S.cab.stopAt = null; S.cab.noYield = false; S.leaving = S.cab; S.leaveT = 0; } S.cab = null; S.phase = 'idle'; S.control = false; S.doorWant = 0; rig.root.visible = true; hud(''); if (S.fov != null) { camera.fov = S.fov; camera.updateProjectionMatrix(); S.fov = null; } if (why) showBanner('Uzer', why); }
   function hud(text) { if (!S.hud) { S.hud = document.createElement('div'); S.hud.id = 'uzerHud'; S.hud.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:6;padding:9px 16px;border:1px solid #ffd40088;border-radius:6px;background:#0b0d12e6;color:#ffe680;font:600 14px Rajdhani,Arial,sans-serif;letter-spacing:.05em;pointer-events:none'; document.body.appendChild(S.hud); } S.hud.hidden = !text; S.hud.textContent = text; }
   function frame() {
     if (!on) return; const now = performance.now() / 1000, dt = Math.min(0.05, S.last ? now - S.last : 0.016); S.last = now;
     if (S.leaving) { const c = S.leaving; S.leaveT += dt; place(c); if (S.leaveT > 30 || (S.leaveT > 6 && Math.hypot(c.x - P.x, c.z - P.z) > 150)) { GEOTRAFFIC.removeExtra(c); S.leaving = null; if (!S.cab) S.group.visible = false; } }
-    const c = S.cab; if (S.ext) { const pov = S.phase === 'riding' || S.phase === 'exit'; S.ext.visible = !pov; S.cabin.visible = pov; } if (!c) return; if (game.state !== 'playing') return; S.t += dt; place(c);
+    const c = S.cab; if (S.ext) { const pov = S.phase === 'riding' || S.phase === 'exit'; S.ext.visible = !pov; S.cabin.visible = pov; S.beacon.visible = S.phase === 'arriving' || S.phase === 'waiting'; } if (!c) return; if (game.state !== 'playing') return; S.t += dt; place(c);
     S.door += Math.max(-dt / 0.5, Math.min(dt / 0.5, S.doorWant - S.door)); for (const d of S.doors) d.pivot.rotation.z = d.side < 0 ? -S.door * 1.35 : 0;   // the kerb-side rear door lifts (the car's right is its local -x)
     if (S.phase === 'arriving') {
       hud('UZER · driver ' + Math.max(0, Math.round(Math.hypot(c.x - P.x, c.z - P.z))) + ' m away · to ' + S.dest.name + ' · $' + S.fare);
@@ -117,12 +117,17 @@ const UZER = (function () {
       if (S.t > 0.6) { const [ox, oz] = doorPoint(c, true); P.x = ox; P.z = oz; P.y = groundAt(ox, oz, 1.5); P.vx = P.vz = P.vy = 0; P.yaw = Math.atan2(ox - c.x, oz - c.z); P.grounded = true; rig.root.position.set(P.x, P.y, P.z); cam.yaw = P.yaw + Math.PI; cam.focus.set(P.x, P.y + 1.4, P.z); S.out = false; const there = S.arrivedThere, name = S.dest.name; cancel(''); showBanner(there ? name : 'Uzer', there ? 'You have arrived. Thanks for riding Uzer.' : 'Dropped off early'); }
     }
   }
-  function place(c) { S.group.position.set(c.x, (c.gy || 0) + 0.62 + Math.sin(performance.now() / 600) * 0.03, c.z); S.group.rotation.set(0, c.yaw, c.roll || 0, 'YXZ'); }
-  function rideCamera(dt) {                                               // back seat, kerb side; the mouse or arrow keys look around
-    const c = S.cab; if (!c) return; if (keys.ArrowLeft) cam.yaw += 2 * dt; if (keys.ArrowRight) cam.yaw -= 2 * dt; if (keys.ArrowUp) cam.pitch -= dt; if (keys.ArrowDown) cam.pitch += dt;
+  function place(c) {
+    const pov = c === S.cab && (S.phase === 'riding' || S.phase === 'exit'); S.group.position.set(c.x, (c.gy || 0) + 0.62 + (pov ? 0 : Math.sin(performance.now() / 600) * 0.03), c.z); S.group.rotation.set(0, c.yaw, pov ? 0 : c.roll || 0, 'YXZ');
+    if (pov) seat(c);
+  }
+  function rideCamera(dt) {                                               // main loop: only the look controls. The camera itself is placed with the cab, in frame()
+    if (keys.ArrowLeft) cam.yaw += 2 * dt; if (keys.ArrowRight) cam.yaw -= 2 * dt; if (keys.ArrowUp) cam.pitch -= dt; if (keys.ArrowDown) cam.pitch += dt;
     S.look = Math.max(-2.4, Math.min(2.4, S.look + angDiff(cam.yaw, S.lastYaw))); S.lastYaw = cam.yaw; cam.pitch = clamp(cam.pitch, -0.5, 0.6);
+  }
+  function seat(c) {                                                      // back seat, kerb side, looking where the mouse or arrow keys point
     const r = right(c), f = fwd(c), x = c.x + r[0] * 0.3 + f[0] * S.seatZ, z = c.z + r[1] * 0.3 + f[1] * S.seatZ, y = S.group.position.y + S.eye, a = c.yaw + S.look, p = -(cam.pitch - 0.12);
-    camera.position.set(x, y, z); camera.lookAt(x + Math.sin(a) * Math.cos(p) * 10, y + Math.sin(p) * 10, z + Math.cos(a) * Math.cos(p) * 10);
+    if (S.fov == null) S.fov = camera.fov; camera.position.set(x, y, z); camera.lookAt(x + Math.sin(a) * Math.cos(p) * 10, y + Math.sin(p) * 10, z + Math.cos(a) * Math.cos(p) * 10);
     if (camera.fov !== 68) { camera.fov = 68; camera.updateProjectionMatrix(); }
   }
   addEventListener('keydown', e => { if (e.code === 'KeyT' && S.phase === 'riding' && game.state === 'playing' && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); S.out = true; } }, true);

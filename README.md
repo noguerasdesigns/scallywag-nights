@@ -246,3 +246,5 @@ Optional Skydeck music: put your own track at `models/sfx/skydeck.mp3`.
 The Port of Miami is the police headquarters (`tools/port-hq.js`): a command tower, precinct houses, mech works with assembly bays, warehouses, container yards, quay cranes, watchtowers and floodlights, placed on open port land clear of the mapped roads and footprints. All of it is solid. Only police cruisers drive there.
 
 Uzer (`tools/uzer.js`) is a hover cab called from the phone (B) or the "Uzer taxi" button. It drives the real streets to you, your character walks to the rear door and gets in, and you ride in the back seat to any neighbourhood. Fare is $4 plus $3 per km, charged when you sit down; T gets you out early. New players start with $60.
+
+The walk cycle is a Mixamo clip converted onto the game's mocap skeleton by `tools/convert-fbx-walk.mjs` (`node tools/convert-fbx-walk.mjs Walking.fbx`, needs `npm i three@0.128`). The previous CMU walk is kept in the data as `walkCMU`.

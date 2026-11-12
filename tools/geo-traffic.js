@@ -242,7 +242,7 @@ const GEOTRAFFIC = (function () {
       if (onFoot && !c.noYield) { const dx = P.x - c.x, dz = P.z - c.z, f = dx * Math.sin(c.yaw) + dz * Math.cos(c.yaw), l = dx * Math.cos(c.yaw) - dz * Math.sin(c.yaw); if (f > 0 && f < 14 && Math.abs(l) < 2.2) gap = Math.min(gap, f - S.zF - 1.4); }
       const curve = c.next && toStop < 16 ? Math.abs(wrap(c.next.h0 - e.h1)) : 0, vmax = e.speed * c.temper * (c.fast || 1) * (curve > 0.5 ? 0.55 : 1);
       const want = gap <= 0.2 ? 0 : Math.min(vmax, Math.sqrt(2 * 5.5 * Math.max(0, gap)));
-      c.v += Math.max(-9 * dt, Math.min(2.8 * dt, want - c.v)); if (c.v < 0.02) c.v = 0;
+      c.v += c.extra ? Math.max(-(gap < 4 ? 9 : 4.5) * dt, Math.min(2.2 * dt, want - c.v)) : Math.max(-9 * dt, Math.min(2.8 * dt, want - c.v)); if (c.v < 0.02) c.v = 0;   // a cab with a passenger brakes and pulls away gently
       c.wait = c.v < 0.3 ? c.wait + dt : 0; if (c.wait > 40 && !c.extra) { drop(c); continue; }   // never sit in a jam forever
       c.s += c.v * dt;
       if (c.s >= e.len) {
@@ -252,7 +252,7 @@ const GEOTRAFFIC = (function () {
       }
       let [x, z, h, seg] = pointAt(c.e, c.s, c.seg); c.seg = seg;
       if (c.e.lpd > 1) { const shift = (c.lane ? 0.5 : -0.5) * c.e.laneW; x -= Math.cos(h) * shift; z += Math.sin(h) * shift; }   // two lanes each way on the wide streets
-      const k = 1 - Math.exp(-9 * dt), turn = wrap(h - c.yaw) * (1 - Math.exp(-5 * dt)); c.x += (x - c.x) * k; c.z += (z - c.z) * k; c.yaw += turn; c.gy = (c.gy || 0) + (c.e.y - (c.gy || 0)) * (1 - Math.exp(-0.9 * dt));
+      const k = 1 - Math.exp(-(c.extra ? 6 : 9) * dt), turn = wrap(h - c.yaw) * (1 - Math.exp(-(c.extra ? 3 : 5) * dt)); c.x += (x - c.x) * k; c.z += (z - c.z) * k; c.yaw += turn; c.gy = (c.gy || 0) + (c.e.y - (c.gy || 0)) * (1 - Math.exp(-0.9 * dt));
       c.roll += (Math.max(-0.22, Math.min(0.22, -turn / Math.max(dt, 1e-3) * 0.09)) - c.roll) * (1 - Math.exp(-6 * dt));
       if (c.extra) continue;
       if (Math.hypot(c.x - fx, c.z - fz) > RANGE + 110) drop(c);
