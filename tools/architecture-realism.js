@@ -388,7 +388,7 @@ const ARCH = (function () {
             gRough = gVein * 0.08 + gSlabLine * 0.3;
           #else
             float gWear = smoothstep(0.35, 0.85, gN(gp * 1.1) * 0.7 + gN(gp * 3.7) * 0.3);                                      // paint scuffed back to the road
-            c = mix(c * (0.8 + 0.4 * gAgg), vec3(0.05, 0.05, 0.055), gWear * 0.55); c *= 1.0 - 0.7 * gCrackAt(gp) * gNear;
+            c = mix(c * (0.8 + 0.4 * gAgg), vec3(0.05, 0.05, 0.055), gWear * 0.4); c *= 1.0 - 0.7 * gCrackAt(gp) * gNear;
             gRough = gWear * 0.35 + (gAgg - 0.5) * 0.2;
           #endif
           float gWar = warAt(vGW.xz); if (gWar > 0.01) {                                                                              // craters, scorch and rubble
@@ -476,7 +476,7 @@ const ARCH = (function () {
     return out;
   }
   function finish(material, amount = 0.7) { if (!material || !material.isMeshStandardMaterial || upgraded.has(material)) return material; upgraded.add(material); weather(material, amount); material.needsUpdate = true; return material; }
-  function style(material, key, tile) { if (material && material.isMeshStandardMaterial && !upgraded.has(material) && STYLE_KEYS.includes(key)) { jobs.push([material, key, tile || null, 'FAC_']); pump(); } return material; }
+  function style(material, key, tile, far) { if (material && material.isMeshStandardMaterial && !upgraded.has(material) && STYLE_KEYS.includes(key)) { jobs.push([material, key, tile || null, far ? 'FAR_' : 'FAC_']); pump(); } return material; }
   const sets = {}, upgraded = new Set(), ours = new Set();
   // Every shop bay draws a different storefront from the sheet, chosen from the bay, the side of the block and the building.
   function shopVariety(material) {
@@ -579,7 +579,7 @@ const ARCH = (function () {
       const set = tiled(key, base, tile);
       for (const k of ['map', 'emissiveMap', 'roughnessMap', 'metalnessMap', 'normalMap']) { const old = m[k]; m[k] = set[k]; if (old && !ours.has(old)) old.dispose(); }
       m.roughness = 1; m.metalness = 1; m.normalScale.set(1, 1); m.color.setRGB(1, 1, 1); m.emissive.setRGB(1, 1, 1);
-      if (key === 'shop') { m.emissiveIntensity = 1.0; shopVariety(m); } else { m.emissiveIntensity = name.startsWith('SKY_') ? 1.5 : 1.1; litWindows(m, set.grid, set.lit); }
+      if (key === 'shop') { m.emissiveIntensity = 1.0; shopVariety(m); } else { m.emissiveIntensity = name.startsWith('SKY_') ? 1.5 : name === 'FAR_' ? 0.5 : 1.1; litWindows(m, set.grid, set.lit); }
       if (CYBER.probeEnv) { m.envMap = CYBER.probeEnv; m.envMapIntensity = 0.55; }
       upgraded.add(m); m.needsUpdate = true; setTimeout(next, 0);
     };
@@ -618,7 +618,7 @@ const ARCH = (function () {
   function mesh(out, material) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(out.position, 3)); if (out.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(out.uv, 2)); g.computeBoundingSphere(); const m = new THREE.Mesh(g, material); m.matrixAutoUpdate = false; return m; }
   /* ---- city pass: the things a real street has and the light a real city gives off. Street furniture is instanced
      (one draw call per kind) and collides; lamp heads glow and throw wider pools; the sky carries the city's glow. ---- */
-  let skyGlow = null, lampHalos = null;
+  let skyGlow = null, lampHalos = null, parked = [], parkedCount = 0, parkedTick = 0;
   function furnish() {
     const R = rng(311), parts = (...g) => mergeGeos(g), at = (g, x, y, z) => { g.translate(x, y, z); return g; }, std = (o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.7, metalness: 0.2 }, o)); if (CYBER.probeEnv) { m.envMap = CYBER.probeEnv; m.envMapIntensity = 0.4; } return m; };
     const cyl = (r0, r1, h, n = 12) => new THREE.CylinderGeometry(r0, r1, h, n), box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
@@ -654,12 +654,56 @@ const ARCH = (function () {
     for (const k in kinds) { const L = list[k]; if (!L.length) continue; const mesh = new THREE.InstancedMesh(kinds[k][0], kinds[k][1], L.length); mesh.name = 'Street furniture ' + k; mesh.castShadow = false; mesh.receiveShadow = true;
       L.forEach(([x, z, yaw, col, sc], n) => { o.position.set(x, 0.12, z); o.rotation.set(0, yaw, 0); o.scale.setScalar(sc); o.updateMatrix(); mesh.setMatrixAt(n, o.matrix); mesh.setColorAt(n, c.setHex(col)); });
       mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true; mesh.frustumCulled = false; dressing.add(mesh); }
+    // Parked cars along the kerb: the game's own car bodies baked to one vertex-coloured mesh per model, instanced per
+    // block so a whole street of them is a handful of draw calls. They are scenery with collision, not traffic.
+    let carData = null; try { carData = (typeof CAR_DATA !== 'undefined' && CAR_DATA) || JSON.parse(document.getElementById('car-data').textContent); } catch (e) {}
+    if (carData && carData.specs) {
+      const LOOK = [[1, 1, 1, 0.3, 0.45, 1], [0.043, 0.063, 0.094, 0.06, 0.9, 0], [0.078, 0.078, 0.078, 0.92, 0, 0], [0.72, 0.74, 0.77, 0.25, 1, 0], [0.082, 0.086, 0.1, 0.5, 0.3, 0], [1, 1, 1, 0.3, 0.45, 1], [0.5, 0.42, 0.2, 0.5, 0, 0], [0.082, 0.086, 0.1, 0.5, 0.3, 0], [0.082, 0.086, 0.1, 0.5, 0.3, 0]];
+      const bake = kind => { const spec = carData.specs[kind], pos = [], nor = [], col = [], car = [], v = new THREE.Vector3();
+        const add = (g, ox, oy, oz, flip) => { const P0 = g.attributes.position, N0 = g.attributes.normal, I = g.index; for (const gr of g.groups) { const L = LOOK[gr.materialIndex] || LOOK[4]; for (let i = gr.start; i < gr.start + gr.count; i++) { const k = I.getX(i); v.fromBufferAttribute(P0, k); pos.push((flip ? -v.x : v.x) + ox, v.y + oy, (flip ? -v.z : v.z) + oz); v.fromBufferAttribute(N0, k); nor.push(flip ? -v.x : v.x, v.y, flip ? -v.z : v.z); col.push(L[0], L[1], L[2]); car.push(L[5], L[3], L[4]); } } };
+        add(carGeo(spec.body), 0, 0, 0, false); const wheel = carGeo(spec.wheel); for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(wheel, sx * spec.wheelX, spec.wheelR, sz * spec.wheelZ, sx < 0);
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aCar', new THREE.Float32BufferAttribute(car, 3));
+        g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), BLOCK / 2 + 8); return { g, spec }; };
+      const carMat = std({ vertexColors: true, roughness: 0.4, metalness: 0.5 }); carMat.envMapIntensity = 1.1;
+      carMat.onBeforeCompile = shader => {
+        shader.vertexShader = 'attribute vec3 aCar; attribute vec3 aTint; varying vec2 vCar;\n' + shader.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, aTint, aCar.x); vCar = aCar.yz;');
+        shader.fragmentShader = 'varying vec2 vCar;\n' + shader.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = min(1.0, vCar.x + 0.06);').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor = vCar.y * 0.7;');
+      };
+      carMat.customProgramCacheKey = () => 'arch-parked';
+      const baked = { sedan: bake('sedan'), suv: bake('suv'), taxi: bake('taxi') }, PAINT = [0x2a2d36, 0xe8e8ea, 0xa01c22, 0x1f4a8a, 0x7a808a, 0x3f6a3a, 0xc8c2b6, 0x7a3a7a, 0x9aa0a8, 0x4a4e58, 0xd9d5cb, 0xb8862a, 0xe8e8ea, 0x9aa0a8];
+      parked = []; let count = 0; const shade = [];
+      for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const lots = { sedan: [], suv: [], taxi: [] }, cx = i * PITCH, cz = j * PITCH;
+        for (let sd = 0; sd < 4; sd++) { const nx = [1, 0, -1, 0][sd], nz = [0, 1, 0, -1][sd], fx = -nz, fz = nx, e = BLOCK / 2 + 1.2;
+          for (const slot of [-9.6, -3.4, 2.8, 9]) { if (R() > 0.42) continue; const kind = R() < 0.6 ? 'sedan' : R() < 0.75 ? 'suv' : R() < 0.5 ? 'taxi' : 'sedan', sp = baked[kind].spec, t = slot + (R() - 0.5) * 0.8, off = e + (R() - 0.5) * 0.24;
+            const lx = nx * off + fx * t, lz = nz * off + fz * t, wx = cx + lx, wz = cz + lz; if (busy(wx, wz, 1.2)) continue;
+            const yaw = Math.atan2(fx, fz) + (R() - 0.5) * 0.05; lots[kind].push([lx, lz, yaw, kind === 'taxi' ? 0xf2c21a : PAINT[R() * PAINT.length | 0]]); shade.push([wx, wz, yaw, sp]);
+            const hw = Math.abs(fx) > 0.5 ? sp.len / 2 : sp.half, hd = Math.abs(fx) > 0.5 ? sp.half : sp.len / 2; solids.push({ x0: wx - hw, x1: wx + hw, z0: wz - hd, z1: wz + hd, h: 1.35, furniture: 'car' }); count++; } }
+        for (const kind in lots) { const L = lots[kind]; if (!L.length) continue; const geo = baked[kind].g.clone(); geo.boundingSphere = baked[kind].g.boundingSphere; const tint = new Float32Array(L.length * 3), mesh = new THREE.InstancedMesh(geo, carMat, L.length);
+          L.forEach(([x, z, yaw, hex], n) => { o.position.set(x, 0.02, z); o.rotation.set(0, yaw, 0); o.scale.setScalar(1); o.updateMatrix(); mesh.setMatrixAt(n, o.matrix); c.setHex(hex); tint[n * 3] = c.r; tint[n * 3 + 1] = c.g; tint[n * 3 + 2] = c.b; });
+          geo.setAttribute('aTint', new THREE.InstancedBufferAttribute(tint, 3)); mesh.position.set(cx, 0, cz); mesh.name = 'Parked cars'; mesh.castShadow = false; mesh.receiveShadow = true; mesh.instanceMatrix.needsUpdate = true; dressing.add(mesh); parked.push(mesh); } }
+      if (shade.length) {                                                 // the dark under a car is what sits it on the road
+        const st = textCanvas(64, 128, (x, w, h) => { x.clearRect(0, 0, w, h); const g = x.createRadialGradient(32, 64, 4, 32, 64, 62); g.addColorStop(0, 'rgba(0,0,0,0.92)'); g.addColorStop(0.62, 'rgba(0,0,0,0.8)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.save(); x.translate(32, 64); x.scale(0.52, 1); x.translate(-32, -64); x.fillRect(-40, 0, 144, 128); x.restore(); });
+        const pg = new THREE.PlaneGeometry(1, 1); pg.rotateX(-Math.PI / 2); const sm = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), shade.length);
+        shade.forEach(([x, z, yaw, sp], n) => { o.position.set(x, 0.215, z); o.rotation.set(0, yaw, 0); o.scale.set(sp.half * 2 + 0.9, 1, sp.len + 1.0); o.updateMatrix(); sm.setMatrixAt(n, o.matrix); }); sm.instanceMatrix.needsUpdate = true; sm.frustumCulled = false; sm.renderOrder = 3; sm.name = 'Parked car shadows'; dressing.add(sm);
+      }
+      parkedCount = count;
+    }
+    // The city does not stop at the last block: a far skyline of lit towers rings the map, beyond where you can walk.
+    for (const [styleKey, seed] of [['office', 5], ['condo', 9], ['aqua', 13]]) {
+      const Q = rng(seed), pos = [], uv = [], idx = [];
+      for (let n = 0; n < 24; n++) { const a = (n + Q()) / 24 * 6.2832 + seed, r = 300 + Q() * 230, w = 22 + Q() * 30, d = 22 + Q() * 30, hgt = (45 + Q() * 120) * (Q() < 0.22 ? 1.7 : 1), x = Math.cos(a) * r, z = Math.sin(a) * r, yaw = Q() * 1.57, ca = Math.cos(yaw), sa = Math.sin(yaw);
+        const corners = [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]].map(([lx, lz]) => [x + lx * ca - lz * sa, z + lx * sa + lz * ca]); let run = 0;
+        for (let k = 0; k < 4; k++) { const A = corners[k], B = corners[(k + 1) % 4], len = k % 2 ? d : w, b = pos.length / 3; pos.push(A[0], 0, A[1], B[0], 0, B[1], B[0], hgt, B[1], A[0], hgt, A[1]); uv.push(run / 12, 0, (run + len) / 12, 0, (run + len) / 12, hgt / 12, run / 12, hgt / 12); idx.push(b, b + 2, b + 1, b, b + 3, b + 2); run += len; }
+        const b = pos.length / 3; pos.push(corners[0][0], hgt, corners[0][1], corners[1][0], hgt, corners[1][1], corners[2][0], hgt, corners[2][1], corners[3][0], hgt, corners[3][1]); uv.push(0, 0, 0, 0, 0, 0, 0, 0); idx.push(b, b + 2, b + 1, b, b + 3, b + 2); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); tagBuildings(g);
+      const m = new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.DoubleSide }); m.fog = false; m.userData.cyber = 'SKY_far_' + styleKey; const mesh = new THREE.Mesh(g, m); mesh.name = 'Far skyline'; mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = false; dressing.add(mesh); style(m, styleKey, null, true);
+    }
     // lamp heads glow, and each throws a wider, warmer pool
     const lamps = STREET_DATA.lamps, pos = new Float32Array(lamps.length * 3); lamps.forEach((l, n) => { pos[n * 3] = l[0]; pos[n * 3 + 1] = l[1] - 0.25; pos[n * 3 + 2] = l[2]; });
     const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const halo = textCanvas(64, 64, (x, w) => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,236,200,1)'); g.addColorStop(0.18, 'rgba(255,190,110,0.55)'); g.addColorStop(0.5, 'rgba(255,150,60,0.12)'); g.addColorStop(1, 'rgba(255,140,50,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
     lampHalos = new THREE.Points(hg, new THREE.PointsMaterial({ map: halo, size: 2.6, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffc890, fog: true })); lampHalos.frustumCulled = false; dressing.add(lampHalos);
-    if (typeof lampPools !== 'undefined' && lampPools.mesh) { lamps.forEach(([x, y, z], n) => { o.position.set(x, 0.2, z); o.rotation.set(0, 0, 0); o.scale.setScalar(15); o.updateMatrix(); lampPools.mesh.setMatrixAt(n, o.matrix); }); lampPools.mesh.instanceMatrix.needsUpdate = true; lampPools.mesh.material.color.setHex(0xffb060); }
+    if (typeof lampPools !== 'undefined' && lampPools.mesh) { lamps.forEach(([x, y, z], n) => { o.position.set(x, 0.2, z); o.rotation.set(0, 0, 0); o.scale.setScalar(15); o.updateMatrix(); lampPools.mesh.setMatrixAt(n, o.matrix); }); lampPools.mesh.instanceMatrix.needsUpdate = true; lampPools.mesh.material.color.setRGB(2.1, 1.35, 0.7); }   // sodium light, bright enough to read on the road
     // the glow a city this size puts into the sky, strongest at the horizon
     skyGlow = new THREE.Mesh(new THREE.CylinderGeometry(520, 520, 420, 48, 1, true), new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, depthTest: true, fog: false, blending: THREE.AdditiveBlending,
       vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -738,8 +782,9 @@ const ARCH = (function () {
   }
   function update(t) {
     time.value = t % 3600;
+    if (parked.length && (parkedTick++ % 20) === 0) for (const m of parked) m.visible = Math.hypot(m.position.x - camera.position.x, m.position.z - camera.position.z) < 190;   // far blocks drop their cars
     if (skyGlow) { skyGlow.position.set(camera.position.x, 0, camera.position.z); skyGlow.visible = !(typeof P !== 'undefined' && P.inside); }
     if (dressing) { dressing.visible = !!(CYBER.city && CYBER.city.visible); if (beaconMaterial) { const p = Math.pow(Math.max(0, Math.sin(t * 2.1)), 6); beaconMaterial.color.setRGB(0.25 + 2.4 * p, 0.03 + 0.2 * p, 0.02 + 0.12 * p); } }
   }
-  return { upgrade, finish, style, ground, warZone, WAR, dress, update, time, FACADES, WEATHERED, TILE };
+  return { upgrade, finish, style, ground, warZone, WAR, get parkedCars() { return parkedCount; }, dress, update, time, FACADES, WEATHERED, TILE };
 })();

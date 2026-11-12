@@ -7,7 +7,7 @@ for(const hook of ['ARCH.upgrade(g.scene)','ARCH.dress()','ARCH.update(t)'])asse
 for(const style of ['stucco','aqua','office','condo'])assert(source.includes(style+': { cols:'),style+' facade defined');
 // Every building recipe goes through the shared finish.
 for(const hook of ['TW.root = g.scene; g.scene.updateMatrixWorld(true); ARCH.upgrade(g.scene);','TW.extra = g; ARCH.upgrade(g.scene);','ARCH.finish(m,.55)','ARCH.finish(m.clone(),.75)','reliefFor(o.map)','TEXS.ceiling(P_.ceil)'])assert(html.includes(hook),hook+' recipe hook');
-assert(source.includes("/^(FAC_|SKY_)/.test(name)"),'unknown facade names are styled');assert(source.includes('return { upgrade, finish, style, ground, warZone, WAR, dress, update, time, FACADES, WEATHERED, TILE };'),'recipe helpers are public');
+assert(source.includes("/^(FAC_|SKY_)/.test(name)"),'unknown facade names are styled');assert(source.includes('return { upgrade, finish, style, ground, warZone, WAR, get parkedCars() { return parkedCount; }, dress, update, time, FACADES, WEATHERED, TILE };'),'recipe helpers are public');
 for(const hook of ['characterFinish(m.clone())','characterBounds(o); o.frustumCulled = true',"customProgramCacheKey = () => 'char-finish'",'tagBuildings(o.geometry)',"cyber === 'PUDDLE') o.visible = false"])assert(html.includes(hook),hook+' hook');
 for(const k of ['function shopVariety(material)','CYBER CAFE','const ROWS = 5','one bay in eight','function warZone(polygon)',"t.id === 'ot-boys'",'ASPHALT: 0','TW_DECK: 3','FROND: 0','function pool(material)'])assert(source.includes(k),k+' covered');
 // Police patrol: inlined source, incident hooks, a 30 ft mech and light drone and mech models.
