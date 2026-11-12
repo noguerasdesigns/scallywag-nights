@@ -14,4 +14,9 @@ assert(html.includes("castNpc(cid,x,TOWER.deck,z")&&html.includes("const npcCast
 // Foot sliding: stride speed is measured, the stride lengthens before the step quickens, and both are hooked in.
 for(const k of ["const GAIT = { walk: 1.87, run: 1.96 }",'function stride(rig)','function measure(rig, S, dt)','rig.strideK = k; rig.gaitScale = scale; rig.gaitGain = gain;'])assert(src.includes(k),k+' in motion source');
 for(const hook of ['MOTION.begin(rig); MOTION.stride(rig);','MOTION.measure(rig, S, dt);','rig.char===PLAY_AS&&S.char===PLAY_AS'])assert(html.includes(hook),hook+' hook');
+// The jump is the converted Mixamo clip: right size, unit quaternions, and the old CMU jump kept beside it.
+{const a=html.indexOf('id="mocap-data">')+16,D=JSON.parse(html.slice(a,html.indexOf('</script>',a))),j=D.clips.jump;
+assert.strictEqual(j.source,'Mixamo Jumping.fbx','jump comes from the uploaded FBX');assert.strictEqual(j.q.length,j.frames*D.bones.length*4,'jump has a rotation for every bone and frame');assert.strictEqual(j.y.length,j.frames,'jump has a hip height for every frame');
+for(let i=0;i<j.q.length;i+=4)assert(Math.abs(Math.hypot(j.q[i],j.q[i+1],j.q[i+2],j.q[i+3])-1)<1e-3,'jump rotations are unit quaternions');
+assert(D.clips.jumpCmu&&D.clips.jumpCmu.frames===42,'the original jump is kept as jumpCmu');assert(fs.existsSync(path.join(__dirname,'../models/anim/Jumping.fbx')),'the source FBX is in the repo');}
 console.log('Character motion, first-person feel, clear-night and main-character checks passed.');

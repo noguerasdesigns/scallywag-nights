@@ -238,3 +238,7 @@ The first load fetches three.js from a CDN, so you need to be online. Use Chrome
 - **Footsteps** (both views): synthesised per surface (asphalt, concrete, wood, metal, tile, carpet, water) from the distance walked, with jump and landing sounds; quieter crouched.
 - **Tuning**: every value is in `FP.CFG`.
 - **Check**: run `FP.selfTest()` in the browser console. It replays the same inputs at 30, 60 and 120 frames a second (jog, sprint, stop, strafe, 180° turn, jump, crouch) and reports each figure and the worst difference; `pass` means under 8%. Last run: 4%.
+
+## Jump animation
+
+The jump is your Mixamo clip, `models/anim/Jumping.fbx`, converted for the game's 25-bone rig by `tools/fbx-to-mocap.js` (run with `tools/convert-jump.cjs`, which writes the result into `#mocap-data` in `index.html`). The converter aims each bone along the source bone's direction, because the two skeletons rest differently, and keeps only what the game needs: five frames of push-off, the airborne part stretched to the game's 0.62 s of air time, and six frames of landing. The run-up crouch is dropped because the game leaves the ground the moment you press jump. The previous jump is kept in the data as `jumpCmu`. The same converter will take other Mixamo clips with small changes to the frame selection.
