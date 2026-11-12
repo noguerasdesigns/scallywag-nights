@@ -63,6 +63,23 @@ The legacy city also gets blade signs, podium billboards and blinking rooftop be
 four draw calls. Geometry, UVs and collisions are unchanged. `/?quality=high` doubles the
 facade texture resolution. Run `node tools/test-architecture-realism.cjs`.
 
+## Character motion
+`tools/character-motion.js` (inlined between `MOTION:BEGIN` and `MOTION:END`) layers on the recorded
+motion: walk and run hand over at the same point in the stride, fighters hold a guard stance between
+strikes, hits bend the body along the blow, standing characters breathe, shift their weight and look
+at whoever is near, talkers take turns, and dancers string five moves together on a shared beat.
+
+## First person
+`tools/fps-feel.js` (inlined between `FPS FEEL BEGIN` and `FPS FEEL END`): a crosshair that opens with
+movement and sustained fire, a target readout, hit, headshot and kill markers, double damage to the
+head, ejected brass, weapon sway, and arm IK that puts the player's own hands on the grip and
+handguard. The crosshair and lock-on ring now show during play.
+
+## Night and main character
+The city is always a clear night with stars; rain, storm, snow, fog and haze are removed, and the
+clock loops from 21:00 to 05:00. The player starts as Proph (`MAIN_CHARACTER` in `index.html`); the
+Artist remains available from Play As. Run `node tools/test-character-motion.cjs`.
+
 ## Character collision shields
 Characters use swept collision shields against buildings and solid props, including fast
 flight and knockback. Crowd separation rechecks walls, and overhead surfaces block
