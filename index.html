@@ -4176,6 +4176,7 @@ const UZER = (function () {
   const PLACES = [['Brickell', 'scallywags'], ['Downtown', 'the-dogs'], ['Overtown', 'ot-boys'], ['Edgewater', 'the-dragons'], ['Little Havana', 'ocho-kings'], ['Port of Miami', 'port'], ['Scallywag Tower', 'tower']];
   const S = { phase: 'idle', control: false, cab: null, group: null, doors: [], door: 0, doorWant: 0, t: 0, fare: 0, dest: null, look: 0, lastYaw: 0, paid: false, left: 0 };
   const fareFor = metres => Math.ceil(4 + 3 * metres / 1000);
+  const rideFree = () => typeof PLAY_AS !== 'undefined' && PLAY_AS === 'proph';   // TESTING: Proph rides free for now. Make this return false to charge him again.
   const ready = () => on && typeof geographicWorldActive === 'function' && geographicWorldActive() && GEOTRAFFIC.S.ready && CAR_KIT.gltf;
 
   // ---- the cab ------------------------------------------------------------------------------------------------------------
@@ -4233,7 +4234,7 @@ const UZER = (function () {
     const q = quotes(); if (!q || !q.here) { showBanner('Uzer', 'No street within reach — walk to a road first'); return; }
     const trip = q.list.find(l => l.id === id); if (!trip) { showBanner('Uzer', 'No route to that neighbourhood from here'); return; }
     if (trip.near) { showBanner('Uzer', 'You are already in ' + trip.name); return; }
-    if ((P.cash || 0) < trip.fare) { showBanner('Uzer · fare $' + trip.fare, 'You have $' + Math.floor(P.cash || 0) + ' — not enough for this ride'); return; }
+    if (!rideFree() && (P.cash || 0) < trip.fare) { showBanner('Uzer · fare $' + trip.fare, 'You have $' + Math.floor(P.cash || 0) + ' — not enough for this ride'); return; }
     if (!S.group) buildCab();
     const way = GEOTRAFFIC.approach(q.here.e, 190), first = way[0] || q.here.e, [x, z, h] = GEOTRAFFIC.pointAt(first, way.length ? 1 : Math.max(1, q.here.s - 40));
     S.cab = { e: first, s: way.length ? 1 : Math.max(1, q.here.s - 40), seg: 1, v: 6, x, z, yaw: h, roll: 0, gy: 0, temper: 1, fast: 1.25, lane: 1, wait: 0, next: null, route: way.slice(1).concat(way.length ? [q.here.e] : []), stopAt: { e: q.here.e, s: q.here.s }, arrived: false };
@@ -4266,17 +4267,17 @@ const UZER = (function () {
     } else if (S.phase === 'enter') {
       const [sx, sz] = doorPoint(c, false), k = Math.min(1, S.t / 0.7), e = k * k * (3 - 2 * k); P.x = S.from[0] + (sx - S.from[0]) * e; P.z = S.from[1] + (sz - S.from[1]) * e; P.y = S.from[2] + (c.gy + 0.25 - S.from[2]) * e; P.vx = P.vz = 0;
       if (k >= 1) {
-        if ((P.cash || 0) < S.fare) { S.control = false; S.doorWant = 0; const [ox, oz] = doorPoint(c, true); P.x = ox; P.z = oz; P.y = groundAt(ox, oz, 1); cancel('Fare is $' + S.fare + ' — you no longer have it'); return; }
-        P.cash -= S.fare; S.paid = true; if (typeof cashPop === 'function') cashPop(P); S.doorWant = 0; S.phase = 'riding'; S.t = 0; S.look = 0; S.lastYaw = cam.yaw; c.noYield = false;
+        if (!rideFree() && (P.cash || 0) < S.fare) { S.control = false; S.doorWant = 0; const [ox, oz] = doorPoint(c, true); P.x = ox; P.z = oz; P.y = groundAt(ox, oz, 1); cancel('Fare is $' + S.fare + ' — you no longer have it'); return; }
+        if (!rideFree()) { P.cash -= S.fare; if (typeof cashPop === 'function') cashPop(P); } S.paid = true; S.doorWant = 0; S.phase = 'riding'; S.t = 0; S.look = 0; S.lastYaw = cam.yaw; c.noYield = false;
         const reach = GEOTRAFFIC.spread(c.e.b), path = reach.path(S.dest.stop.e.a); c.route = (path || []).concat([S.dest.stop.e]); c.stopAt = { e: S.dest.stop.e, s: S.dest.stop.s }; c.arrived = false; c.next = null; c.fast = 1.6;
         if (c.e === S.dest.stop.e && c.s > S.dest.stop.s) c.stopAt = { e: c.e, s: c.e.len - 2 };
-        showBanner('Uzer · $' + S.fare + ' paid', 'Heading to ' + S.dest.name + ' · T to get out early');
+        showBanner(rideFree() ? 'Uzer · free test ride' : 'Uzer · $' + S.fare + ' paid', 'Heading to ' + S.dest.name + ' · T to get out early');
       }
     } else if (S.phase === 'riding') {
       P.x = c.x; P.z = c.z; P.y = c.gy + 0.2; P.vx = P.vz = P.vy = 0; P.yaw = c.yaw; rig.root.visible = false;
       let left = c.stopAt && c.e === c.stopAt.e ? c.stopAt.s - c.s : c.e.len - c.s; if (!(c.stopAt && c.e === c.stopAt.e)) { if (c.next) left += c.next.len; for (const e of c.route) left += e.len; left -= S.dest.stop.e.len - S.dest.stop.s; }
       S.left = Math.max(0, left); hud('UZER → ' + S.dest.name + ' · ' + (S.left > 950 ? (S.left / 1000).toFixed(1) + ' km' : Math.round(S.left / 10) * 10 + ' m') + ' to go · T to get out');
-      if (Math.floor(S.t * 2) !== S.meterTick) { S.meterTick = Math.floor(S.t * 2); meter(['To ' + S.dest.name, '$' + S.fare + ' paid', (S.left / 1000).toFixed(1) + ' km']); }
+      if (Math.floor(S.t * 2) !== S.meterTick) { S.meterTick = Math.floor(S.t * 2); meter(['To ' + S.dest.name, rideFree() ? 'Free test ride' : '$' + S.fare + ' paid', (S.left / 1000).toFixed(1) + ' km']); }
       if (c.arrived || S.out) { if (S.out && c.v > 0.4) { c.stopAt = { e: c.e, s: Math.min(c.e.len - 1, c.s + c.v * c.v / 9 + 3) }; } else { S.phase = 'exit'; S.t = 0; S.doorWant = 1; S.arrivedThere = c.arrived && !S.out; } }
     } else if (S.phase === 'exit') {
       P.x = c.x; P.z = c.z; rig.root.visible = false;
@@ -4298,7 +4299,7 @@ const UZER = (function () {
     if (S.phase !== 'idle') rows = '<button class="all" data-u="cancel">' + (S.phase === 'riding' ? 'RIDE IN PROGRESS' : 'CANCEL THE RIDE') + '</button>';
     else if (!q) rows = '<div class="hint">No drivers yet. The streets are still loading.</div>';
     else if (!q.here) rows = '<div class="hint">No street within reach. Walk to a road and try again.</div>';
-    else rows = q.list.map(l => '<button data-u="' + l.id + '"' + (l.near || cash < l.fare ? ' style="opacity:.45"' : '') + '><span class="av">U</span><span class="who">' + l.name + '<small>' + (l.near ? 'you are here' : l.km.toFixed(1) + ' km · ' + (cash < l.fare ? 'need $' + l.fare : 'about ' + Math.max(1, Math.round(l.km / 0.65)) + ' min')) + '</small></span><span class="call">$' + l.fare + '</span></button>').join('');
+    else rows = q.list.map(l => '<button data-u="' + l.id + '"' + (l.near || (!rideFree() && cash < l.fare) ? ' style="opacity:.45"' : '') + '><span class="av">U</span><span class="who">' + l.name + '<small>' + (l.near ? 'you are here' : l.km.toFixed(1) + ' km · ' + (!rideFree() && cash < l.fare ? 'need $' + l.fare : 'about ' + Math.max(1, Math.round(l.km / 0.65)) + ' min')) + '</small></span><span class="call">' + (rideFree() ? 'FREE' : '$' + l.fare) + '</span></button>').join('');
     el.innerHTML = '<div class="notch"></div><div class="bar"><span>UZER</span><span>Wallet $' + cash + '</span></div><h3>Where to?</h3><div class="list">' + rows + '<button class="home" data-u="back">Back</button></div><div class="hint">$4 + $3 per km · pay when you get in</div>';
     el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { const k = b.dataset.u; if (k === 'back') return back(); if (k === 'cancel') { if (S.phase !== 'riding' && S.phase !== 'enter' && S.phase !== 'exit') { S.control = false; cancel('Ride cancelled'); } el.hidden = true; return; } el.hidden = true; call(k); }));
   }
