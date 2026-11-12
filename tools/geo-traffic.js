@@ -209,7 +209,7 @@ const GEOTRAFFIC = (function () {
     for (let tries = 0; tries < 14; tries++) {
       const cx = Math.floor((fx + (rnd() * 2 - 1) * RANGE) / CELL), cz = Math.floor((fz + (rnd() * 2 - 1) * RANGE) / CELL), list = S.cells.get(cx + ',' + cz); if (!list) continue;
       const e = list[Math.floor(rnd() * list.length)]; if (e.len < 14 || (port(e) && !c.police)) continue; const s = 2 + rnd() * (e.len - 8), [x, z, h, seg] = pointAt(e, s), d = Math.hypot(x - fx, z - fz);
-      if (d > RANGE || (hidden && d < 130) || e.cars.some(o => Math.abs(o.s - s) < 11 && (e.lpd < 2 || o.lane === c.lane))) continue;
+      if (d > RANGE || (hidden && d < 130) || e.cars.some(o => Math.abs(o.s - s) < 11 && (e.lpd < 2 || o.lane === c.lane)) || S.cars.some(o => o.live && o !== c && Math.abs(o.x - x) < 8 && Math.abs(o.z - z) < 8) || S.extra.some(o => Math.abs(o.x - x) < 10 && Math.abs(o.z - z) < 10)) continue;   // never appear on top of another car
       Object.assign(c, { e, s, seg, v: e.speed * 0.7, x, z, gy: e.y, yaw: h, roll: 0, live: true, next: null, wait: 0 }); e.cars.push(c); return true;
     }
     return false;
@@ -222,7 +222,9 @@ const GEOTRAFFIC = (function () {
   }
   function stepCars(dt, t, fx, fz) {
     const onFoot = !P.car && !P.inside && P.y < 2.6 && !(typeof HELI !== 'undefined' && HELI.on) && !(typeof UZER !== 'undefined' && /riding|enter|exit/.test(UZER.S.phase)); let respawns = 0;
-    for (const c of S.extra.length ? S.cars.concat(S.extra) : S.cars) {
+    const all = S.extra.length ? S.cars.concat(S.extra) : S.cars, near = new Map(), walkers = typeof GEOPEDS !== 'undefined' && GEOPEDS.onRoad ? GEOPEDS.onRoad() : [];
+    for (const c of all) if (c.live) { const k = Math.floor(c.x / 10) + ',' + Math.floor(c.z / 10); let l = near.get(k); if (!l) near.set(k, l = []); l.push(c); }   // every car, by 10 m square, so each can see what is physically around it
+    for (const c of all) {
       if (!c.live) { if (!c.extra && respawns++ < 4) spawn(c, fx, fz, S.warm); continue; }
       const e = c.e, node = S.nodes.get(e.b); if (!c.next) c.next = choose(c);
       let gap = 1e3;
@@ -239,6 +241,18 @@ const GEOTRAFFIC = (function () {
       }
       if (!c.next) gap = Math.min(gap, e.len - c.s - 1);
       if (c.stopAt && c.stopAt.e === e) { const ds = c.stopAt.s - c.s; gap = Math.min(gap, ds); c.arrived = ds < 1.6 && c.v < 0.4; } else if (c.extra) c.arrived = false;
+      {                                                                    // whatever street it is on, no car drives into one that is in front of it
+        const sy = Math.sin(c.yaw), cy = Math.cos(c.yaw), reach = S.carLen + 3 + c.v * 0.9, gx = Math.floor(c.x / 10), gz = Math.floor(c.z / 10); let blocked = 1e3;
+        for (let i = gx - 2; i <= gx + 2; i++) for (let j = gz - 2; j <= gz + 2; j++) for (const o of near.get(i + ',' + j) || []) {
+          if (o === c || Math.abs((o.gy || 0) - (c.gy || 0)) > 3) continue; const dx = o.x - c.x, dz = o.z - c.z, f = dx * sy + dz * cy, l = dx * cy - dz * sy; if (f < 0.4 || f > reach || Math.abs(l) > 1.75) continue;
+          if (Math.cos(o.yaw - c.yaw) < -0.5) continue;                                                       // oncoming traffic in the other lane is not an obstacle
+          const mine = -dx * Math.sin(o.yaw) - dz * Math.cos(o.yaw), side = -dx * Math.cos(o.yaw) + dz * Math.sin(o.yaw), mutual = mine > 0.4 && mine < S.carLen + 6 && Math.abs(side) < 1.75;
+          if (mutual && (c.extra || (!o.extra && c.i < o.i)) ) continue;                                       // two cars crossing each other's path: the lower number goes first, the other waits
+          blocked = Math.min(blocked, f - S.carLen - 0.9);
+        }
+        if (blocked < 1e3 && !(c.wait > 6 && c.wait < 8)) gap = Math.min(gap, blocked);                      // after six seconds stuck, creep for two to break a stand-off
+        for (const w of walkers) { const dx = w.x - c.x, dz = w.z - c.z, f = dx * sy + dz * cy, l = dx * cy - dz * sy; if (f > 0 && f < 11 + c.v * 0.7 && Math.abs(l) < 2.4) gap = Math.min(gap, f - S.zF - 1.6); }   // and every car stops for someone on the road
+      }
       if (onFoot && !c.noYield) { const dx = P.x - c.x, dz = P.z - c.z, f = dx * Math.sin(c.yaw) + dz * Math.cos(c.yaw), l = dx * Math.cos(c.yaw) - dz * Math.sin(c.yaw); if (f > 0 && f < 14 && Math.abs(l) < 2.2) gap = Math.min(gap, f - S.zF - 1.4); }
       const curve = c.next && toStop < 16 ? Math.abs(wrap(c.next.h0 - e.h1)) : 0, vmax = e.speed * c.temper * (c.fast || 1) * (curve > 0.5 ? 0.55 : 1);
       const want = gap <= 0.2 ? 0 : Math.min(vmax, Math.sqrt(2 * 5.5 * Math.max(0, gap)));
@@ -320,5 +334,7 @@ const GEOTRAFFIC = (function () {
   function addExtra(c) { if (!S.extra.includes(c)) S.extra.push(c); c.extra = true; c.live = true; if (c.e && !c.e.cars.includes(c)) c.e.cars.push(c); }
   function removeExtra(c) { const k = S.extra.indexOf(c); if (k >= 0) S.extra.splice(k, 1); if (c.e) { const j = c.e.cars.indexOf(c); if (j >= 0) c.e.cars.splice(j, 1); } c.live = false; }
   const stats = () => ({ on, ready: S.ready, error: S.error, edges: S.edges.length, nodes: S.nodes.size, signals: S.signals.length, signalHeads: S.heads, lamps: S.lamps, paint: S.paint || 0, cars: S.cars.filter(c => c.live).length, moving: S.cars.filter(c => c.live && c.v > 0.5).length });
-  return { on, start, frame, stats, S, nearestEdge, spread, approach, addExtra, removeExtra, pointAt };
+  function roads() { return [...new Set(S.edges.map(e => e.road))]; }
+  function carsNear(x, z, r) { let n = 0; for (const c of S.extra.length ? S.cars.concat(S.extra) : S.cars) if (c.live && c.v > 0.6 && Math.abs(c.x - x) < r && Math.abs(c.z - z) < r && Math.hypot(c.x - x, c.z - z) < r) n++; return n; }
+  return { on, start, frame, stats, S, roads, carsNear, nearestEdge, spread, approach, addExtra, removeExtra, pointAt };
 })();

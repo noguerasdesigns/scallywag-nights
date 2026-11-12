@@ -3716,7 +3716,7 @@ const GEOTRAFFIC = (function () {
     for (let tries = 0; tries < 14; tries++) {
       const cx = Math.floor((fx + (rnd() * 2 - 1) * RANGE) / CELL), cz = Math.floor((fz + (rnd() * 2 - 1) * RANGE) / CELL), list = S.cells.get(cx + ',' + cz); if (!list) continue;
       const e = list[Math.floor(rnd() * list.length)]; if (e.len < 14 || (port(e) && !c.police)) continue; const s = 2 + rnd() * (e.len - 8), [x, z, h, seg] = pointAt(e, s), d = Math.hypot(x - fx, z - fz);
-      if (d > RANGE || (hidden && d < 130) || e.cars.some(o => Math.abs(o.s - s) < 11 && (e.lpd < 2 || o.lane === c.lane))) continue;
+      if (d > RANGE || (hidden && d < 130) || e.cars.some(o => Math.abs(o.s - s) < 11 && (e.lpd < 2 || o.lane === c.lane)) || S.cars.some(o => o.live && o !== c && Math.abs(o.x - x) < 8 && Math.abs(o.z - z) < 8) || S.extra.some(o => Math.abs(o.x - x) < 10 && Math.abs(o.z - z) < 10)) continue;   // never appear on top of another car
       Object.assign(c, { e, s, seg, v: e.speed * 0.7, x, z, gy: e.y, yaw: h, roll: 0, live: true, next: null, wait: 0 }); e.cars.push(c); return true;
     }
     return false;
@@ -3729,7 +3729,9 @@ const GEOTRAFFIC = (function () {
   }
   function stepCars(dt, t, fx, fz) {
     const onFoot = !P.car && !P.inside && P.y < 2.6 && !(typeof HELI !== 'undefined' && HELI.on) && !(typeof UZER !== 'undefined' && /riding|enter|exit/.test(UZER.S.phase)); let respawns = 0;
-    for (const c of S.extra.length ? S.cars.concat(S.extra) : S.cars) {
+    const all = S.extra.length ? S.cars.concat(S.extra) : S.cars, near = new Map(), walkers = typeof GEOPEDS !== 'undefined' && GEOPEDS.onRoad ? GEOPEDS.onRoad() : [];
+    for (const c of all) if (c.live) { const k = Math.floor(c.x / 10) + ',' + Math.floor(c.z / 10); let l = near.get(k); if (!l) near.set(k, l = []); l.push(c); }   // every car, by 10 m square, so each can see what is physically around it
+    for (const c of all) {
       if (!c.live) { if (!c.extra && respawns++ < 4) spawn(c, fx, fz, S.warm); continue; }
       const e = c.e, node = S.nodes.get(e.b); if (!c.next) c.next = choose(c);
       let gap = 1e3;
@@ -3746,6 +3748,18 @@ const GEOTRAFFIC = (function () {
       }
       if (!c.next) gap = Math.min(gap, e.len - c.s - 1);
       if (c.stopAt && c.stopAt.e === e) { const ds = c.stopAt.s - c.s; gap = Math.min(gap, ds); c.arrived = ds < 1.6 && c.v < 0.4; } else if (c.extra) c.arrived = false;
+      {                                                                    // whatever street it is on, no car drives into one that is in front of it
+        const sy = Math.sin(c.yaw), cy = Math.cos(c.yaw), reach = S.carLen + 3 + c.v * 0.9, gx = Math.floor(c.x / 10), gz = Math.floor(c.z / 10); let blocked = 1e3;
+        for (let i = gx - 2; i <= gx + 2; i++) for (let j = gz - 2; j <= gz + 2; j++) for (const o of near.get(i + ',' + j) || []) {
+          if (o === c || Math.abs((o.gy || 0) - (c.gy || 0)) > 3) continue; const dx = o.x - c.x, dz = o.z - c.z, f = dx * sy + dz * cy, l = dx * cy - dz * sy; if (f < 0.4 || f > reach || Math.abs(l) > 1.75) continue;
+          if (Math.cos(o.yaw - c.yaw) < -0.5) continue;                                                       // oncoming traffic in the other lane is not an obstacle
+          const mine = -dx * Math.sin(o.yaw) - dz * Math.cos(o.yaw), side = -dx * Math.cos(o.yaw) + dz * Math.sin(o.yaw), mutual = mine > 0.4 && mine < S.carLen + 6 && Math.abs(side) < 1.75;
+          if (mutual && (c.extra || (!o.extra && c.i < o.i)) ) continue;                                       // two cars crossing each other's path: the lower number goes first, the other waits
+          blocked = Math.min(blocked, f - S.carLen - 0.9);
+        }
+        if (blocked < 1e3 && !(c.wait > 6 && c.wait < 8)) gap = Math.min(gap, blocked);                      // after six seconds stuck, creep for two to break a stand-off
+        for (const w of walkers) { const dx = w.x - c.x, dz = w.z - c.z, f = dx * sy + dz * cy, l = dx * cy - dz * sy; if (f > 0 && f < 11 + c.v * 0.7 && Math.abs(l) < 2.4) gap = Math.min(gap, f - S.zF - 1.6); }   // and every car stops for someone on the road
+      }
       if (onFoot && !c.noYield) { const dx = P.x - c.x, dz = P.z - c.z, f = dx * Math.sin(c.yaw) + dz * Math.cos(c.yaw), l = dx * Math.cos(c.yaw) - dz * Math.sin(c.yaw); if (f > 0 && f < 14 && Math.abs(l) < 2.2) gap = Math.min(gap, f - S.zF - 1.4); }
       const curve = c.next && toStop < 16 ? Math.abs(wrap(c.next.h0 - e.h1)) : 0, vmax = e.speed * c.temper * (c.fast || 1) * (curve > 0.5 ? 0.55 : 1);
       const want = gap <= 0.2 ? 0 : Math.min(vmax, Math.sqrt(2 * 5.5 * Math.max(0, gap)));
@@ -3827,7 +3841,9 @@ const GEOTRAFFIC = (function () {
   function addExtra(c) { if (!S.extra.includes(c)) S.extra.push(c); c.extra = true; c.live = true; if (c.e && !c.e.cars.includes(c)) c.e.cars.push(c); }
   function removeExtra(c) { const k = S.extra.indexOf(c); if (k >= 0) S.extra.splice(k, 1); if (c.e) { const j = c.e.cars.indexOf(c); if (j >= 0) c.e.cars.splice(j, 1); } c.live = false; }
   const stats = () => ({ on, ready: S.ready, error: S.error, edges: S.edges.length, nodes: S.nodes.size, signals: S.signals.length, signalHeads: S.heads, lamps: S.lamps, paint: S.paint || 0, cars: S.cars.filter(c => c.live).length, moving: S.cars.filter(c => c.live && c.v > 0.5).length });
-  return { on, start, frame, stats, S, nearestEdge, spread, approach, addExtra, removeExtra, pointAt };
+  function roads() { return [...new Set(S.edges.map(e => e.road))]; }
+  function carsNear(x, z, r) { let n = 0; for (const c of S.extra.length ? S.cars.concat(S.extra) : S.cars) if (c.live && c.v > 0.6 && Math.abs(c.x - x) < r && Math.abs(c.z - z) < r && Math.hypot(c.x - x, c.z - z) < r) n++; return n; }
+  return { on, start, frame, stats, S, roads, carsNear, nearestEdge, spread, approach, addExtra, removeExtra, pointAt };
 })();
 // GEOTRAFFIC:END
 // GEOPEDS:BEGIN (source: tools/geo-peds.js)
@@ -3839,7 +3855,7 @@ const GEOTRAFFIC = (function () {
 const GEOPEDS = (function () {
   const on = new URLSearchParams(location.search).get('peds') !== 'off';
   // Who walks where: each gang's own members on their turf, everyone else anywhere. Only characters that are still in the cast.
-  const ANYWHERE = ['bob', 'blondie', 'coco', 'bobbybeyond', 'thaiky', 'fi', 'finley', 'spy', 'bigmama', 'ingrid', 'joshua', 'bigbro', 'twerker'];
+  const ANYWHERE = ['bob', 'bobbybeyond', 'thaiky', 'fi', 'finley', 'spy', 'bigmama', 'ingrid', 'joshua', 'bigbro', 'twerker'];
   const TURF = { 'ot-boys': ['otboy1', 'otboy4', 'otgirl2', 'otgirl3'], 'ocho-kings': ['ochoking1', 'ochoking2', 'ochoking3', 'ochoking4'], 'the-dogs': ['dog1', 'dog2', 'dog3', 'dog4'], 'the-dragons': ['dragon1', 'dragon2', 'dragon3', 'dragon4'] };
   const ROAMERS = ['outlander1', 'outlander2', 'outlander3', 'outlander4'];   // no turf of their own; they keep out of Scallywag and police ground
   const NEAR = 26, FAR = 115, CELL = 100;
@@ -3869,6 +3885,27 @@ const GEOPEDS = (function () {
       S.ready = true;
     } catch (error) { S.error = String(error && error.stack || error); console.warn('[peds] ' + S.error); }
   }
+  // Where each sidewalk path lies on a carriageway, metre by metre. Walkers stop at the kerb until the road is clear, and
+  // paths that run along inside a road for a long way are not used at all.
+  let grid = null;
+  function roadGrid() {
+    if (grid || typeof GEOTRAFFIC === 'undefined' || !GEOTRAFFIC.S.graph) return grid; grid = new Map();
+    for (const r of GEOTRAFFIC.roads()) { if (r.deck || r.bridge) continue; const half = (r.width || 6.6) / 2; for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], seg = [a[0], a[1], b[0], b[1], half], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 12));
+      for (let k = 0; k <= n; k++) { const key = Math.floor((a[0] + (b[0] - a[0]) * k / n) / 24) + ',' + Math.floor((a[1] + (b[1] - a[1]) * k / n) / 24); let l = grid.get(key); if (!l) grid.set(key, l = []); if (l[l.length - 1] !== seg) l.push(seg); } } }
+    return grid;
+  }
+  function onCarriageway(x, z) {
+    const gx = Math.floor(x / 24), gz = Math.floor(z / 24);
+    for (let i = gx - 1; i <= gx + 1; i++) for (let j = gz - 1; j <= gz + 1; j++) for (const g of grid.get(i + ',' + j) || []) { const dx = g[2] - g[0], dz = g[3] - g[1], u = Math.max(0, Math.min(1, ((x - g[0]) * dx + (z - g[1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - g[0] - dx * u, z - g[1] - dz * u) < g[4] - 0.2) return true; }
+    return false;
+  }
+  function survey(p) {                                                     // p.road[m] = 1 where metre m of the path is on a road; p.bad when it walks along one
+    if (p.road) return true; if (typeof GEOTRAFFIC === 'undefined' || !GEOTRAFFIC.on) { p.road = new Uint8Array(1); p.bad = false; return true; }   // no traffic, nothing to wait for
+    if (!roadGrid()) return false; const n = Math.ceil(p.len) + 1; p.road = new Uint8Array(n); let run = 0, longest = 0;
+    for (let m = 0; m < n; m++) { const [x, z] = at(p, Math.min(p.len, m)); if (onCarriageway(x, z)) { p.road[m] = 1; run++; longest = Math.max(longest, run); } else run = 0; }
+    p.bad = longest > 34; return true;
+  }
+  const roadAt = (p, s) => p.road ? p.road[Math.max(0, Math.min(p.road.length - 1, Math.round(s)))] : 0;
   function dress(e) {                                                      // one model download at a time, shared by every ped that wears it
     if (e.dressed || e.asked || S.loading > 1) return; e.asked = true; S.loading++;
     const id = e.char, ready = CHAR_MODELS[id] ? Promise.resolve(CHAR_MODELS[id]) : loadGLBCharacter(CHAR_SRC(id), id);
@@ -3882,7 +3919,7 @@ const GEOPEDS = (function () {
   function spawn(e, warm) {
     for (let tries = 0; tries < 10; tries++) {
       const list = S.cells.get(Math.floor((P.x + (rnd() * 2 - 1) * FAR) / CELL) + ',' + Math.floor((P.z + (rnd() * 2 - 1) * FAR) / CELL)); if (!list) continue;
-      const p = list[Math.floor(rnd() * list.length)], s = rnd() * p.len, [x, z, h, seg] = at(p, s), d = Math.hypot(x - P.x, z - P.z);
+      const p = list[Math.floor(rnd() * list.length)]; if (!survey(p) || p.bad) continue; const s = rnd() * p.len; if (roadAt(p, s)) continue; const [x, z, h, seg] = at(p, s), d = Math.hypot(x - P.x, z - P.z);
       if (d > FAR || d < (warm ? 5 : NEAR) || S.peds.some(o => o.live && Math.abs(o.x - x) < 1.5 && Math.abs(o.z - z) < 1.5)) continue;
       const floor = CC_GAME.portGroundAt ? CC_GAME.portGroundAt(x, z, 1.5) : 0; if (floor === null || floor > 1.5) continue;
       if (CC_GAME.cityPlaytest && CC_GAME.cityPlaytest.territoryAt) { const here = CC_GAME.cityPlaytest.territoryAt(x, z); if (here === 'police' || (e.turf && (e.turf === 'roam' ? here === 'scallywags' : here !== e.turf))) continue; }   // the port belongs to the police: nobody else walks there
@@ -3896,10 +3933,15 @@ const GEOPEDS = (function () {
     if (e.pause > 0) { e.pause -= dt; e.vx *= Math.exp(-8 * dt); e.vz *= Math.exp(-8 * dt); return; }
     const dx = P.x - e.x, dz = P.z - e.z, f = dx * Math.sin(e.yaw) + dz * Math.cos(e.yaw), l = dx * Math.cos(e.yaw) - dz * Math.sin(e.yaw);
     const blocked = Math.abs(P.y - e.y) < 2 && f > -0.2 && f < 1.5 && Math.abs(l) < 0.8;   // gives way instead of walking through you
-    const v = blocked ? 0 : e.speed; e.s += e.dir * v * dt;
+    let v = blocked ? 0 : e.speed; const here = roadAt(p, e.s), ahead = roadAt(p, e.s + e.dir * 1.2); e.onRoad = !!here;
+    if (!here && ahead) {                                                  // at the kerb: look both ways, and wait for a gap
+      const [cx, cz] = at(p, Math.max(0, Math.min(p.len, e.s + e.dir * 4))); if (GEOTRAFFIC.carsNear(cx, cz, 24) && (e.kerb = (e.kerb || 0) + dt) < 25) v = 0; else e.kerb = 0;
+    } else if (here) v = e.speed * 1.25;                                    // and cross briskly
+    e.s += e.dir * v * dt;
     if (e.s <= 0 || e.s >= p.len) {
       const end = e.s <= 0 ? 0 : 1, opts = (S.ends.get(key(p.pts[end ? p.pts.length - 1 : 0])) || []).filter(o => o[0] !== p);
-      if (opts.length && rnd() < 0.85) { const [np, nend] = opts[Math.floor(rnd() * opts.length)]; e.path = np; e.dir = nend ? -1 : 1; e.s = nend ? np.len : 0; e.seg = 1; }
+      const good = opts.filter(o => survey(o[0]) && !o[0].bad);
+      if (good.length && rnd() < 0.85) { const [np, nend] = good[Math.floor(rnd() * good.length)]; e.path = np; e.dir = nend ? -1 : 1; e.s = nend ? np.len : 0; e.seg = 1; }
       else { e.dir *= -1; e.s = Math.max(0, Math.min(p.len, e.s)); e.pause = 1.5 + rnd() * 4; }
     } else if (rnd() < dt * 0.012) e.pause = 2 + rnd() * 5;                 // stops to look at something
     const [x, z, h, seg] = at(e.path, e.s, e.seg); e.seg = seg; const face = e.dir > 0 ? h : h + Math.PI;
@@ -3923,8 +3965,9 @@ const GEOPEDS = (function () {
     }
     if (active) S.warm = true;
   }
-  const stats = () => ({ on, ready: S.ready, error: S.error, paths: S.paths.length, peds: S.peds.length, live: S.peds.filter(e => e.live).length, dressed: S.peds.filter(e => e.dressed).length, shown: S.peds.filter(e => e.rig.root.visible).length });
-  return { on, start, frame, stats };
+  const onRoad = () => S.peds.filter(e => e.live && e.onRoad);
+  const stats = () => ({ on, ready: S.ready, crossing: S.peds.filter(e => e.live && e.onRoad).length, waiting: S.peds.filter(e => e.live && e.kerb > 0).length, error: S.error, paths: S.paths.length, peds: S.peds.length, live: S.peds.filter(e => e.live).length, dressed: S.peds.filter(e => e.dressed).length, shown: S.peds.filter(e => e.rig.root.visible).length });
+  return { on, start, frame, stats, onRoad };
 })();
 // GEOPEDS:END
 // PORTHQ:BEGIN (source: tools/port-hq.js)
@@ -7780,7 +7823,7 @@ function carKitMaterials() {
   if (CAR_KIT.shared) return CAR_KIT.shared;
   const S = {}, env = (CYBER.probe && CYBER.probeEnv) || glbEnvMap();
   const std = (o) => { const m = new THREE.MeshStandardMaterial(o); m.envMap = env; m.envMapIntensity = o.envI ?? 0.9; CAR_KIT.envMats.push(m); return m; };
-  S.glass = std({ color: 0x070a0f, metalness: 0.7, roughness: 0.02, transparent: true, opacity: 0.82, envI: 1.8 });
+  S.glass = std({ color: 0x070a0f, metalness: 0.75, roughness: 0.05, envI: 1.8 });
   S.cracked = CAR_MAT.cracked || std({ color: 0x3a4048, metalness: 0.4, roughness: 0.5 });
   S.trim = std({ color: 0x0b0c0e, metalness: 0.1, roughness: 0.6, envI: 0.3 }); S.gloss = std({ color: 0x050506, metalness: 0.4, roughness: 0.1, envI: 1.2 });
   S.chrome = std({ color: 0xe8eaee, metalness: 1, roughness: 0.06, envI: 1.6 }); S.under = new THREE.MeshLambertMaterial({ color: 0x050506 });
