@@ -204,3 +204,11 @@ All of this lives in `tools/architecture-realism.js` (the ARCH block) unless not
 - **Windows**: lit windows show a room with depth, part-drawn blinds, curtains, the occasional figure and a frame; dark panes catch the sky.
 - **Different buildings**: `tagBuildings()` gives every vertex its building's seed, and the facade shader uses it to pick the cladding (brick, metal panel, fins, board-marked concrete or render), wall colour, glass tint, light colour and how many rooms are lit.
 - **Characters** (`characterFinish`, `characterBounds` in `index.html`): maximum anisotropic filtering, fine skin and cloth detail up close, a skin sheen and a rim of city light, in one shared shader. Skinned meshes are now frustum culled with generous bounds, so off-screen characters cost nothing.
+
+## Play locally
+
+1. Get the game: `git clone https://github.com/noguerasdesigns/scallywag-nights.git` (or download the ZIP from GitHub and unzip it).
+2. Start it: double-click `play.command` on a Mac, `play.bat` on Windows, or run `./play.command` on Linux. It needs Python 3, which Macs and most Linux systems already have; on Windows install it from python.org.
+3. The game opens at http://localhost:8000/. Close the launcher window to stop it.
+
+The first load fetches three.js from a CDN, so you need to be online. Use Chrome or Edge with hardware acceleration on.
