@@ -186,10 +186,11 @@ const GEOTRAFFIC = (function () {
     S.tail = inst(new THREE.PlaneGeometry(3.2, 2.4).rotateX(-Math.PI / 2).translate(0, 0, S.zR - 0.9), additive(TAILGLOW_TEX, 0.75), N_CARS, 3);
     S.under = inst(new THREE.PlaneGeometry(3.4, S.carLen + 1.4).rotateX(-Math.PI / 2), additive(glowTex('rgba(255,255,255,0.8)', 'rgba(255,255,255,0.3)'), 0.55), N_CARS, 3);
     for (let i = 0; i < N_CARS; i++) {
-      const [p, g] = PAINT[Math.floor(rnd() * PAINT.length)], c = { i, lane: rnd() < 0.5 ? 0 : 1, e: null, s: 0, v: 0, seg: 1, next: null, x: 0, y: 0.7, z: 0, yaw: 0, roll: 0, temper: 0.82 + rnd() * 0.36, ph: rnd() * 6.28, size: 0.94 + rnd() * 0.14, live: false, wait: 0 };
+      const [p, g] = PAINT[Math.floor(rnd() * PAINT.length)], c = { i, police: i % 7 === 0, lane: rnd() < 0.5 ? 0 : 1, e: null, s: 0, v: 0, seg: 1, next: null, x: 0, y: 0.7, z: 0, yaw: 0, roll: 0, temper: 0.82 + rnd() * 0.36, ph: rnd() * 6.28, size: 0.94 + rnd() * 0.14, live: false, wait: 0 };
       S.cars.push(c);
-      for (const part of S.parts) if (part.kind === 'paint') part.mesh.setColorAt(i, C.setHex(p)); else if (part.kind === 'glow') part.mesh.setColorAt(i, C.setHex(g).multiplyScalar(2.2));
-      S.under.setColorAt(i, C.setHex(g).multiplyScalar(0.7));
+      const pc = c.police ? 0xe6ebf2 : p, gc = c.police ? 0x1e6bff : g;       // one car in seven is a police cruiser: white, blue running lights, and the only traffic allowed into the port
+      for (const part of S.parts) if (part.kind === 'paint') part.mesh.setColorAt(i, C.setHex(pc)); else if (part.kind === 'glow') part.mesh.setColorAt(i, C.setHex(gc).multiplyScalar(2.2));
+      S.under.setColorAt(i, C.setHex(gc).multiplyScalar(0.7));
     }
     for (const part of S.parts) if (part.mesh.instanceColor) part.mesh.instanceColor.needsUpdate = true; S.under.instanceColor.needsUpdate = true;
   }
@@ -207,14 +208,14 @@ const GEOTRAFFIC = (function () {
     drop(c);
     for (let tries = 0; tries < 14; tries++) {
       const cx = Math.floor((fx + (rnd() * 2 - 1) * RANGE) / CELL), cz = Math.floor((fz + (rnd() * 2 - 1) * RANGE) / CELL), list = S.cells.get(cx + ',' + cz); if (!list) continue;
-      const e = list[Math.floor(rnd() * list.length)]; if (e.len < 14 || port(e)) continue; const s = 2 + rnd() * (e.len - 8), [x, z, h, seg] = pointAt(e, s), d = Math.hypot(x - fx, z - fz);
+      const e = list[Math.floor(rnd() * list.length)]; if (e.len < 14 || (port(e) && !c.police)) continue; const s = 2 + rnd() * (e.len - 8), [x, z, h, seg] = pointAt(e, s), d = Math.hypot(x - fx, z - fz);
       if (d > RANGE || (hidden && d < 130) || e.cars.some(o => Math.abs(o.s - s) < 11 && (e.lpd < 2 || o.lane === c.lane))) continue;
       Object.assign(c, { e, s, seg, v: e.speed * 0.7, x, z, gy: e.y, yaw: h, roll: 0, live: true, next: null, wait: 0 }); e.cars.push(c); return true;
     }
     return false;
   }
   function choose(c) {
-    const e = c.e, n = S.nodes.get(e.b); let outs = n.out.filter(o => !(o.b === e.a && o.road === e.road) && !port(o)); if (!outs.length) outs = n.out.filter(o => !port(o)); if (!outs.length) return null;
+    const e = c.e, n = S.nodes.get(e.b); const ok = o => c.police || !port(o); let outs = n.out.filter(o => !(o.b === e.a && o.road === e.road) && ok(o)); if (!outs.length) outs = n.out.filter(ok); if (!outs.length) return null;
     let total = 0; const w = outs.map(o => { const k = 0.12 + Math.pow(Math.max(0, Math.cos(wrap(o.h0 - e.h1))), 2) * (o.main ? 1.4 : 0.8) + (o.main ? 0.15 : 0); total += k; return k; });
     let r = rnd() * total; for (let i = 0; i < outs.length; i++) { r -= w[i]; if (r <= 0) return outs[i]; } return outs[outs.length - 1];
   }
