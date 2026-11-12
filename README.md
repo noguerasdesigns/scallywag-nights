@@ -222,3 +222,21 @@ The first load fetches three.js from a CDN, so you need to be online. Use Chrome
 ## Miami 2099 city pass (opt-in)
 
 `tools/miami-2099.js` (the M2099 block) is off unless the URL has `city=2099`. `/?city=2099` replaces every palm with one of five South Florida species (royal, coconut, sabal, foxtail, gumbo-limbo), dresses the shrub beds, and adds rooftop plant, service risers, fascia signs and LED banners to the benchmark block. `/?city=2099all` applies the building kit to all 34 original buildings. Both work with `layout=geographic`. Old planting is hidden, not edited; no collider or footprint changes. Audit, screenshots and measured cost: `docs/MIAMI_2099_CITY_PASS.md`. Run `node tools/test-miami-2099.cjs`.
+
+## City defaults and switches
+
+The full Miami map, city life and the 2099 city pass load by default at `/`.
+
+| URL switch | Effect |
+| --- | --- |
+| `?layout=legacy` | the old Calle Ocho grid city |
+| `?city=off` | no 2099 planting, building kit, atmosphere or district street trees |
+| `?traffic=off` | no hover traffic, signal gates, street lamps or road paint |
+| `?peds=off` | no ambient pedestrians |
+| `?cityPlaytest=off` | no gang, police and Skydeck life |
+| `?style=anime` | start with the anime layer on (F9 toggles it in game) |
+
+Districts (Brickell, Downtown, Overtown, Edgewater, Little Havana, Port of Miami) come from `config/playtest-territories.json`.
+Each has its own building lighting mix, roofs, ground, sidewalks, road wear, street lamps and street trees.
+Sources: `tools/geo-traffic.js`, `tools/geo-peds.js`, `tools/miami-2099.js`, `tools/architecture-realism.js`.
+Optional Skydeck music: put your own track at `models/sfx/skydeck.mp3`.

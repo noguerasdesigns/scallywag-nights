@@ -194,8 +194,8 @@ const ARCH = (function () {
   function litWindows(material, grid, lit) {
     material.onBeforeCompile = shader => {
       shader.uniforms.uArchTime = time; shader.uniforms.uArchId = identity; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) }; warUniforms(shader);
-      shader.vertexShader = 'attribute float aBld; varying float vBld; varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vBld = aBld; vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      shader.fragmentShader = WAR_GLSL + `uniform float uArchTime, uArchId; uniform vec3 uArchGrid; varying vec3 vArchWorld; varying float vBld; float archWar, archWarHole;
+      shader.vertexShader = 'attribute float aBld; varying float vBld, vZone; varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vBld = fract(aBld); vZone = floor(aBld + 0.001); vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = WAR_GLSL + `uniform float uArchTime, uArchId; uniform vec3 uArchGrid; varying vec3 vArchWorld; varying float vBld, vZone; float archWar, archWarHole;
         float archHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
         float archNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(archHash(i), archHash(i + vec2(1.0, 0.0)), f.x), mix(archHash(i + vec2(0.0, 1.0)), archHash(i + vec2(1.0, 1.0)), f.x), f.y); }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         { vec3 archFn = normalize(cross(dFdx(vArchWorld), dFdy(vArchWorld))); vec2 archAlong = abs(archFn.x) > abs(archFn.z) ? vArchWorld.zy : vArchWorld.xy;
@@ -241,9 +241,17 @@ const ARCH = (function () {
           vec2 archFw = fwidth(archG); float archLod = smoothstep(0.45, 1.3, max(archFw.x, archFw.y));                                     // 0 near; 1 once a window is under a pixel
           if (uArchId > 0.5 && vBld > 0.0) {                                 // one lighting scheme per building: lamp colour, occupancy, how the lit rooms group, and an accent
             float i1 = fract(vBld * 23.9), i2 = fract(vBld * 149.3), i3 = fract(vBld * 311.1), i4 = fract(vBld * 517.7), i5 = fract(vBld * 733.3), bid = floor(vBld * 997.0);
-            vec3 pal = i1 < 0.22 ? vec3(1.0, 0.72, 0.42) : i1 < 0.4 ? vec3(0.86, 0.95, 1.1) : i1 < 0.52 ? vec3(1.0, 0.86, 0.62) : i1 < 0.64 ? vec3(0.5, 0.95, 1.0) : i1 < 0.74 ? vec3(1.05, 0.55, 0.75) : i1 < 0.84 ? vec3(0.68, 0.78, 1.15) : i1 < 0.93 ? vec3(1.0, 0.6, 0.3) : vec3(0.78, 1.0, 0.82);
+            vec3 WARM = vec3(1.0, 0.72, 0.42), COOL = vec3(0.86, 0.95, 1.1), GOLD = vec3(1.0, 0.86, 0.62), TEAL = vec3(0.5, 0.95, 1.0), ROSE = vec3(1.05, 0.55, 0.75), BLUE = vec3(0.68, 0.78, 1.15), SODIUM = vec3(1.0, 0.6, 0.3), MINT = vec3(0.78, 1.0, 0.82);
+            vec3 pal = i1 < 0.22 ? WARM : i1 < 0.4 ? COOL : i1 < 0.52 ? GOLD : i1 < 0.64 ? TEAL : i1 < 0.74 ? ROSE : i1 < 0.84 ? BLUE : i1 < 0.93 ? SODIUM : MINT;
+            float occLo = 0.16, occHi = 0.8, zn = vZone;                     // each district has its own mix: 1 Brickell, 2 Downtown, 3 Overtown, 4 Edgewater, 5 Little Havana, 6 the port
+            if (zn > 5.5) { pal = i1 < 0.7 ? COOL : BLUE; occLo = 0.04; occHi = 0.2; i4 = 0.9; }                                       // warehouses and sheds, mostly dark
+            else if (zn > 4.5) { pal = i1 < 0.5 ? WARM : i1 < 0.75 ? SODIUM : i1 < 0.9 ? GOLD : ROSE; occLo = 0.22; occHi = 0.6; i3 = 0.6 + i3 * 0.4; i5 = i5 < 0.5 ? 0.3 : 0.45; i4 = i4 < 0.35 ? i4 : 0.9; }   // lived-in low rise, tungsten rooms, pink and amber trim
+            else if (zn > 3.5) { pal = i1 < 0.45 ? GOLD : i1 < 0.7 ? WARM : i1 < 0.88 ? TEAL : COOL; occLo = 0.3; occHi = 0.72; i5 = i5 < 0.7 ? 0.1 : 0.75; }                        // new bayfront condos, teal trim
+            else if (zn > 2.5) { pal = i1 < 0.6 ? SODIUM : WARM; occLo = 0.06; occHi = 0.3; i3 = 0.6 + i3 * 0.4; i4 = 0.9; }                                                    // sparse, warm, no architectural lighting
+            else if (zn > 1.5) { occLo = 0.22; occHi = 0.8; }                                                                                                              // the mixed core keeps the full range
+            else if (zn > 0.5) { pal = i1 < 0.4 ? COOL : i1 < 0.62 ? BLUE : i1 < 0.8 ? TEAL : i1 < 0.92 ? GOLD : WARM; occLo = 0.34; occHi = 0.86; i3 *= 0.62; i5 = i5 < 0.55 ? 0.1 : i5 < 0.8 ? 0.75 : 0.6; }   // glass offices: cool light, whole floors lit
             archTint = a3 < 0.9 ? pal * mix(vec3(1.0), archTint, 0.22) : archTint; archMeanTint = pal;
-            archThr = 1.0 - mix(0.16, 0.8, i2);
+            archThr = 1.0 - mix(occLo, occHi, i2);
             float rowR = archHash(vec2(archCell.y * 1.37 + 3.0, bid)), colR = archHash(vec2(archCell.x * 1.91 + 31.0, bid)), suiteR = archHash(floor(archCell / vec2(3.0, 2.0)) + bid);
             archPr = i3 < 0.24 ? mix(a1, rowR, 0.85) : i3 < 0.44 ? mix(a1, colR, 0.8) : i3 < 0.6 ? mix(a1, suiteR, 0.75) : a1;            // whole floors, stacked rooms, suites, or scattered
             archAccent = i5 < 0.2 ? vec3(0.1, 0.9, 1.0) : i5 < 0.38 ? vec3(1.0, 0.15, 0.6) : i5 < 0.54 ? vec3(1.0, 0.62, 0.14) : i5 < 0.68 ? vec3(0.55, 0.3, 1.0) : i5 < 0.84 ? vec3(1.0, 0.95, 0.85) : vec3(0.3, 1.0, 0.5);
@@ -498,7 +506,7 @@ const ARCH = (function () {
   // Every shop bay draws a different storefront from the sheet, chosen from the bay, the side of the block and the building.
   function shopVariety(material) {
     material.onBeforeCompile = shader => {
-      shader.vertexShader = 'attribute float aBld; varying float vBld; varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vBld = aBld; vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.vertexShader = 'attribute float aBld; varying float vBld, vZone; varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vBld = fract(aBld); vZone = floor(aBld + 0.001); vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       let f = shader.fragmentShader; for (const chunk of ['map_fragment', 'emissivemap_fragment', 'roughnessmap_fragment', 'metalnessmap_fragment', 'normal_fragment_maps']) f = f.replace('#include <' + chunk + '>', THREE.ShaderChunk[chunk].replace(/texture2D\(\s*(\w+)\s*,\s*vUv\s*\)/g, 'shopTex($1)'));
       shader.fragmentShader = `varying float vBld; varying vec3 vArchWorld; vec2 shopUv, shopDx, shopDy;
         vec4 shopTex(sampler2D s) {

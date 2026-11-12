@@ -264,19 +264,19 @@ const M2099 = (function () {
   }
   // Replace the planting found under `source` (the street kit, a geographic street assembly, or the tower) and add it to `parent`.
   function plant(source, parent, opt) {
-    const trunks = pieces(source, opt.trunk), lamps = (opt.lamps || []).map(l => [l[0], l[1], l[2], 1, 0.7, 0.4, 0.5, 30]), mats = plant.mats || (plant.mats = materials()), chunks = new Map(), glow = buffer();
+    const trunks = source ? pieces(source, opt.trunk) : [], lamps = (opt.lamps || []).map(l => [l[0], l[1], l[2], 1, 0.7, 0.4, 0.5, 30]), mats = plant.mats || (plant.mats = materials()), chunks = new Map(), glow = buffer();
     const chunk = (x, z) => { const k = Math.floor(x / 120) + ',' + Math.floor(z / 120); let c = chunks.get(k); if (!c) chunks.set(k, c = { bark: buffer(), leaf: buffer() }); return c; };
-    let trees = opt.group ? opt.group(trunks) : trunks.map(t => ({ x: (t.min[0] + t.max[0]) / 2, y: t.min[1], z: (t.min[2] + t.max[2]) / 2, h: t.max[1] - t.min[1] }));
+    let trees = opt.trees ? opt.trees : opt.group ? opt.group(trunks) : trunks.map(t => ({ x: (t.min[0] + t.max[0]) / 2, y: t.min[1], z: (t.min[2] + t.max[2]) / 2, h: t.max[1] - t.min[1] }));
     for (const t of trees) {
       const seed = Math.round(t.x * 13 + t.z * 71), T = { x: t.x, y: t.y, z: t.z, h: t.h, R: rng(seed), scale: opt.scale || 1, lamps: [], wall: null, clear: 9 };
       if (!opt.free) { const w = nearestWall(t.x, t.z); T.clear = w.d; if (w.d < 3.2 && w.dir) T.wall = w.dir; }
       for (const l of lamps) if (Math.hypot(l[0] - t.x, l[2] - t.z) < 16) T.lamps.push(l);
       T.h *= 0.88 + T.R() * 0.3;                                                                      // mixed maturity
-      if (T.R() < (opt.uplit == null ? 0.55 : opt.uplit)) {                                           // an in-ground up-light in the tree pit
+      if (T.R() < (t.uplit != null ? t.uplit : opt.uplit == null ? 0.55 : opt.uplit)) {                                           // an in-ground up-light in the tree pit
         const n = NEON[(Math.round(t.x / 52) + Math.round(t.z / 52) * 3 & 255) % NEON.length], k = T.R() < 0.3 ? 0.55 : 0.12, c = [lerp(1, n[0], k), lerp(0.86, n[1], k), lerp(0.66, n[2], k)], a = T.R() * 6.283, lx = t.x + Math.cos(a) * 0.55, lz = t.z + Math.sin(a) * 0.55;
         T.lamps.push([lx, t.y + 0.2, lz, c[0], c[1], c[2], 0.5, 7]); puck(glow, lx, t.y + 0.13, lz, 0.09, [c[0] * 1.6, c[1] * 1.6, c[2] * 1.6]);
       }
-      const kind = opt.species || speciesFor(T); SPECIES[kind](chunk(t.x, t.z), T); stats.trees++; stats.species[kind] = (stats.species[kind] || 0) + 1;
+      const kind = t.kind || opt.species || speciesFor(T); SPECIES[kind](chunk(t.x, t.z), T); stats.trees++; stats.species[kind] = (stats.species[kind] || 0) + 1;
     }
     if (opt.shrub) for (const s of pieces(source, opt.shrub)) { const x = (s.min[0] + s.max[0]) / 2, z = (s.min[2] + s.max[2]) / 2, T = { x, y: s.min[1], z, R: rng(Math.round(x * 31 + z * 17)), lamps: lamps.filter(l => Math.hypot(l[0] - x, l[2] - z) < 12) }; understory(chunk(x, z).leaf, T, [x, s.min[1], z], Math.max(s.max[0] - s.min[0], s.max[2] - s.min[2]) / 2, s.max[1]); stats.shrubs++; }
     if (opt.planter) for (const s of pieces(source, opt.planter)) {
@@ -290,7 +290,7 @@ const M2099 = (function () {
     for (const [k, c] of chunks) { if (c.bark.i.length) group.add(toMesh(c.bark, mats.wood, 'M2099 trunks ' + k)); if (c.leaf.i.length) group.add(toMesh(c.leaf, mats.leaf, 'M2099 foliage ' + k)); }
     if (glow.i.length) group.add(toMesh(glow, glowMaterial(), 'M2099 planting lights'));
     parent.updateMatrixWorld(true); group.matrix.copy(parent.matrixWorld).invert(); group.matrixAutoUpdate = false; parent.add(group);
-    hide(source, opt.hide);
+    if (source) hide(source, opt.hide);
     return group;
   }
 
@@ -444,6 +444,54 @@ const M2099 = (function () {
       kit(B, tiers, { x: q.x, z: q.z, c: Math.cos(q.yaw), s: Math.sin(q.yaw) }, keep.map(p => [p[0] - cx, p[1] - cz, p[2] - cx, p[3] - cz, p[4], p[5]]));
     }
     kitEnd(root); neon(root); for (const r of CYBER.roots) neon(r);
+    streets(root, data);
+  }
+  /* ------------------------------------------------------------------ street trees, district by district
+     Brickell gets formal rows of royal palms, Edgewater coconut palms off the bay, Downtown cabbage palms, Overtown and
+     Little Havana broad shade trees with gaps where the city never replanted, and the port none. Positions come from
+     the mapped roads (read only). Trees are built a 250 m cell at a time around the player and released behind them. */
+  const STREET = { cells: new Map(), built: new Map(), ready: false, root: null, trees: 0 };
+  const ROWS = {
+    0: { step: [26, 36], gap: 0.35, uplit: 0.1, mix: [['sabal', 0.4], ['coconut', 0.3], ['royal', 0.3]] },
+    1: { step: [15, 22], gap: 0.06, uplit: 0.6, mix: [['royal', 0.7], ['foxtail', 0.3]] },
+    2: { step: [21, 30], gap: 0.25, uplit: 0.25, mix: [['sabal', 0.5], ['royal', 0.3], ['gumbo', 0.2]] },
+    3: { step: [30, 40], gap: 0.5, uplit: 0, mix: [['gumbo', 0.6], ['sabal', 0.4]] },
+    4: { step: [17, 25], gap: 0.12, uplit: 0.4, mix: [['coconut', 0.6], ['royal', 0.4]] },
+    5: { step: [20, 27], gap: 0.3, uplit: 0.12, mix: [['gumbo', 0.5], ['coconut', 0.25], ['sabal', 0.25]] }
+  };
+  const TALL = { royal: [11, 15.5], coconut: [8, 11.5], sabal: [5, 7.5], foxtail: [7, 9.5], gumbo: [7, 10] };
+  function streets(root, data) {
+    if (!on || STREET.root || typeof DISTRICT === 'undefined') return; STREET.root = root;
+    DISTRICT.ready.then(() => {
+      const R = rng(4099);
+      for (const r of data.roads || []) {
+        if (!/^(primary|secondary|tertiary|residential|unclassified|trunk)$/.test(r.highway) || r.bridge || r.deck || r.tunnel || r.layer || !r.pts || r.pts.length < 2) continue;
+        const main = r.highway !== 'residential' && r.highway !== 'unclassified', off = (r.width || 6.6) / 2 + 2.5; let total = 0; for (let i = 1; i < r.pts.length; i++) total += Math.hypot(r.pts[i][0] - r.pts[i - 1][0], r.pts[i][1] - r.pts[i - 1][1]);
+        if (total < 26) continue; let walked = 0, next = 10 + R() * 6, k = R() < 0.5 ? 0 : 1, row = null;
+        for (let i = 1; i < r.pts.length; i++) {
+          const a = r.pts[i - 1], b = r.pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.01) continue; const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
+          while (next < walked + l && next < total - 10) {
+            const s = next - walked, side = k++ % 2 ? 1 : -1, x = a[0] + dx * s - dz * off * side, z = a[1] + dz * s + dx * off * side, spec = ROWS[DISTRICT.zone(x, z)];
+            if (!spec) { next += 30; continue; }
+            if (!row || row.spec !== spec) { let pick = R(), kind = spec.mix[0][0]; for (const [name, w] of spec.mix) { if (pick < w) { kind = name; break; } pick -= w; } row = { spec, kind }; }   // one species per street, as planted
+            if (R() >= spec.gap) { const h = TALL[row.kind], key = Math.floor(x / 250) + ',' + Math.floor(z / 250); if (!STREET.cells.has(key)) STREET.cells.set(key, []); STREET.cells.get(key).push({ x, y: 0.06, z, h: h[0] + R() * (h[1] - h[0]), kind: row.kind, uplit: spec.uplit }); STREET.trees++; }
+            next += spec.step[main ? 0 : 1] * (0.5 + R() * 0.1);
+          }
+          walked += l;
+        }
+      }
+      STREET.ready = true;
+    });
+  }
+  let streetTick = 0;
+  function streetsFrame() {
+    if (!STREET.ready || ++streetTick % 10) return; const cx = Math.floor(P.x / 250), cz = Math.floor(P.z / 250); let best = null, bd = 1e9;
+    for (let x = cx - 2; x <= cx + 2; x++) for (let z = cz - 2; z <= cz + 2; z++) { const k = x + ',' + z; if (STREET.built.has(k) || !STREET.cells.has(k)) continue; const d = Math.hypot((x + 0.5) * 250 - P.x, (z + 0.5) * 250 - P.z); if (d < bd && d < 520) { bd = d; best = k; } }
+    if (best) STREET.built.set(best, plant(null, STREET.root, { trees: STREET.cells.get(best), free: true, lamps: [] }));
+    for (const [k, group] of STREET.built) {
+      const [x, z] = k.split(',').map(Number); if (Math.hypot((x + 0.5) * 250 - P.x, (z + 0.5) * 250 - P.z) < 820) continue;
+      group.traverse(m => { if (m.isMesh) m.geometry.dispose(); }); if (group.parent) group.parent.remove(group); STREET.built.delete(k); break;
+    }
   }
   // Night air over the mapped city: a lit haze the far towers sink into, a sky that glows at the horizon and enough
   // bounce light to read the ground. The clock and weather code is untouched; this only restyles its clear-night result.
@@ -461,8 +509,8 @@ const M2099 = (function () {
       geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
       airSky = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); airSky.renderOrder = -10; airSky.frustumCulled = false; scene.add(airSky);
     }
-    airSky.position.copy(camera.position); scene.background = null; renderer.setClearColor(0x2c2236, 1);
+    streetsFrame(); airSky.position.copy(camera.position); scene.background = null; renderer.setClearColor(0x2c2236, 1);
     scene.fog.color.setHex(0x2c2236); scene.fog.density = 0.0036; hemi.intensity = Math.max(hemi.intensity, 1.55);
   }
-  return { on, everywhere, legacy, tower, geographic, stats, SPECIES, pieces, air };
+  return { on, everywhere, legacy, tower, geographic, stats, SPECIES, pieces, air, STREET };
 })();

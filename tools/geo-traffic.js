@@ -3,6 +3,24 @@
 //   /?traffic=off   turns the whole module off
 // Everything here is extra instanced geometry over the existing map. Road, sidewalk, footprint and collider data are read, never edited.
 // The old grid traffic (CARS, VEHICLES_ENABLED) is untouched and stays off.
+// Districts: which neighbourhood a point is in, from the owner-approved territory polygons (read only).
+// zone(): 1 Brickell, 2 Downtown, 3 Overtown, 4 Edgewater, 5 Little Havana, 6 Port of Miami, 0 anywhere else.
+const DISTRICT = (function () {
+  const ZONE = { scallywags: 1, 'the-dogs': 2, 'ot-boys': 3, 'the-dragons': 4, 'ocho-kings': 5, police: 6 }, NAME = ['Miami', 'Brickell', 'Downtown', 'Overtown', 'Edgewater', 'Little Havana', 'Port of Miami'];
+  let shapes = [];
+  const ready = fetch('config/playtest-territories.json').then(r => r.json()).then(d => {
+    shapes = (d.territories || []).filter(t => ZONE[t.id]).map(t => { const ring = t.geometry.coordinates[0]; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of ring) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); } return { zone: ZONE[t.id], ring, x0, x1, z0, z1 }; });
+  }).catch(error => console.warn('[district] ' + error.message));
+  function zone(x, z) {
+    for (const s of shapes) {
+      if (x < s.x0 || x > s.x1 || z < s.z0 || z > s.z1) continue; let inside = false;
+      for (let i = 0, j = s.ring.length - 1; i < s.ring.length; j = i++) { const a = s.ring[i], b = s.ring[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside; }
+      if (inside) return s.zone;
+    }
+    return 0;
+  }
+  return { ready, zone, name: (x, z) => NAME[zone(x, z)] };
+})();
 const GEOTRAFFIC = (function () {
   const Q = new URLSearchParams(location.search), on = Q.get('traffic') !== 'off';
   const SPEED = { motorway: 24, trunk: 19, primary: 15, secondary: 13.5, tertiary: 12, residential: 9, unclassified: 9, motorway_link: 14, trunk_link: 13, primary_link: 12, secondary_link: 11, tertiary_link: 10 };
@@ -27,7 +45,8 @@ const GEOTRAFFIC = (function () {
     const line = lane ? offsetLine(pts, lane) : pts.map(p => [p[0], p[1]]), cum = [0];
     for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
     const n = line.length, len = cum[n - 1]; if (len < 0.5) return null;
-    const e = { road, a, b, line, cum, len, y: +road.deck || 0, speed: SPEED[road.highway], width: road.width || 6.6, main: !!MAIN[road.highway],
+    const lpd = Math.max(1, Math.min(2, Math.floor((road.lanes || 2) / (road.oneway ? 1 : 2)))), laneW = (road.oneway ? (road.width || 6.6) : (road.width || 6.6) / 2) / lpd;
+    const e = { road, a, b, line, cum, len, lpd, laneW, y: +road.deck || 0, speed: SPEED[road.highway], width: road.width || 6.6, main: !!MAIN[road.highway],
       h0: Math.atan2(line[1][0] - line[0][0], line[1][1] - line[0][1]), h1: Math.atan2(line[n - 1][0] - line[n - 2][0], line[n - 1][1] - line[n - 2][1]), cars: [], signal: null, phase: 0, stop: len };
     S.edges.push(e); S.nodes.get(a).out.push(e); S.nodes.get(b).in.push(e);
     const mid = line[n >> 1], ck = Math.floor(mid[0] / CELL) + ',' + Math.floor(mid[1] / CELL); if (!S.cells.has(ck)) S.cells.set(ck, []); S.cells.get(ck).push(e);
@@ -70,12 +89,12 @@ const GEOTRAFFIC = (function () {
     const spots = [];
     for (const r of roads) {
       if (/_link$|motorway/.test(r.highway) || r.deck || r.bridge) continue;
-      const step = MAIN[r.highway] ? 48 : 62, side0 = rnd() < 0.5 ? 1 : -1; let carry = Math.min(step, r.pts.length > 1 ? 4 : 0) + step * rnd() * 0.5, k = 0;
+      const zone0 = DISTRICT.zone(r.pts[0][0], r.pts[0][1]), step = (MAIN[r.highway] ? 48 : 62) * [1, 0.85, 1, 1.45, 0.95, 0.9, 1.5][zone0], side0 = rnd() < 0.5 ? 1 : -1; let carry = Math.min(step, r.pts.length > 1 ? 4 : 0) + step * rnd() * 0.5, k = 0;
       for (let i = 1; i < r.pts.length; i++) {
         const a = r.pts[i - 1], b = r.pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.01) continue; const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
         while (carry < l) {
           const side = (k++ % 2 ? 1 : -1) * side0, off = (r.width || 6.6) / 2 + 1.1, x = a[0] + dx * carry - dz * off * side, z = a[1] + dz * carry + dx * off * side;
-          spots.push([x, z, Math.atan2(-dz * -side, dx * -side), MAIN[r.highway] ? 1 : 0, off]);
+          spots.push([x, z, Math.atan2(-dz * -side, dx * -side), MAIN[r.highway] ? 1 : 0, off, zone0]);
           carry += step;
         }
         carry -= l;
@@ -89,15 +108,42 @@ const GEOTRAFFIC = (function () {
     const poles = inst(poleGeo, dark, n), arms = inst(armGeo, dark, n), heads = inst(headGeo, new THREE.MeshBasicMaterial({ color: 0xffffff }), n);
     const pools = inst(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), additive(glowTex('rgba(255,255,255,0.8)', 'rgba(255,255,255,0.4)'), 0.7), n, 2);
     spots.forEach((p, i) => {
-      const cool = (Math.sin(p[0] * 0.013) + Math.sin(p[1] * 0.017) > 0.9) || rnd() < 0.08;   // some districts have been refitted with cold LED columns
+      const cool = rnd() < [0.15, 0.88, 0.4, 0, 0.6, 0.04, 1][p[5]], dead = p[5] === 3 && rnd() < 0.28;   // Brickell and the port run cold LED, Overtown and Little Havana old sodium; a quarter of Overtown's lamps are out
       place(poles, i, p[0], 0, p[1], p[2]); place(arms, i, p[0], 0, p[1], p[2]); place(heads, i, p[0], 0, p[1], p[2]);
       const px = p[0] + Math.sin(p[2]) * (p[4] * 0.45 + 1.0), pz = p[1] + Math.cos(p[2]) * (p[4] * 0.45 + 1.0), r = p[3] ? 30 : 25;
       place(pools, i, px, 0.31, pz, 0, r, 1, r);
-      if (cool) { heads.setColorAt(i, C.setRGB(1.5, 2.3, 2.6)); pools.setColorAt(i, C.setRGB(0.55, 0.95, 1.15)); } else { heads.setColorAt(i, C.setRGB(2.6, 1.7, 0.9)); pools.setColorAt(i, C.setRGB(1.25, 0.8, 0.4)); }
+      if (dead) { heads.setColorAt(i, C.setRGB(0.05, 0.05, 0.05)); pools.setColorAt(i, C.setRGB(0, 0, 0)); }
+      else if (cool) { heads.setColorAt(i, C.setRGB(1.5, 2.3, 2.6)); pools.setColorAt(i, C.setRGB(0.55, 0.95, 1.15)); } else { heads.setColorAt(i, C.setRGB(2.6, 1.7, 0.9)); pools.setColorAt(i, C.setRGB(1.25, 0.8, 0.4)); }
     });
     for (const m of [poles, arms, heads, pools]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
   }
 
+  function buildPaint(roads) {                                             // white lane lines on the wide streets and zebra crossings at every signal
+    const pos = [], uv = [], idx = [], quad = (x, z, h, w, l, u0, u1) => {       // a flat quad centred on x,z: w across, l along heading h
+      const fx = Math.sin(h) * l / 2, fz = Math.cos(h) * l / 2, rx = -Math.cos(h) * w / 2, rz = Math.sin(h) * w / 2, n = pos.length / 3;
+      pos.push(x - fx - rx, 0, z - fz - rz, x - fx + rx, 0, z - fz + rz, x + fx + rx, 0, z + fz + rz, x + fx - rx, 0, z + fz - rz); uv.push(u0, 0, u1, 0, u1, 1, u0, 1); idx.push(n, n + 2, n + 1, n, n + 3, n + 2);
+    };
+    for (const r of roads) {
+      if (r.deck || r.bridge) continue; const one = !!r.oneway, lanes = r.lanes || 2, w = r.width || 6.6, offs = [];
+      if (one && lanes >= 2) for (let k = 1; k < lanes; k++) offs.push(-w / 2 + w * k / lanes); else if (!one && lanes >= 4) offs.push(-w / 4, w / 4);
+      if (!offs.length) continue; let total = 0; for (let i = 1; i < r.pts.length; i++) total += Math.hypot(r.pts[i][0] - r.pts[i - 1][0], r.pts[i][1] - r.pts[i - 1][1]);
+      let walked = 0, next = 14;
+      for (let i = 1; i < r.pts.length; i++) {
+        const a = r.pts[i - 1], b = r.pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.01) continue; const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, h = Math.atan2(dx, dz);
+        while (next < walked + l && next < total - 14) { const s = next - walked; for (const o of offs) quad(a[0] + dx * s - dz * o, a[1] + dz * s + dx * o, h, 0.14, 3, 0.02, 0.04); next += 9; }
+        walked += l;
+      }
+    }
+    for (const n of S.signals) for (const e of n.in) {
+      const [x, z, h] = pointAt(e, Math.min(e.len, e.stop + 2.6)), one = !!e.road.oneway, laneOff = one ? 0 : Math.min(3.4, e.width / 4), shift = one ? 0 : e.width / 4 - laneOff, span = one ? e.width : e.width / 2;
+      quad(x - Math.cos(h) * shift, z + Math.sin(h) * shift, h, span, 2.6, 0, span / 1.1);
+    }
+    if (!idx.length) return;
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(pos.length).map((v, i) => i % 3 === 1 ? 1 : 0), 3)); geo.setIndex(idx);
+    const tex = textCanvas(64, 8, x => { x.fillStyle = '#fff'; x.fillRect(0, 0, 36, 8); }); tex.wrapS = THREE.RepeatWrapping; tex.magFilter = THREE.LinearFilter;
+    const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex, color: 0xb9b9b2, emissive: 0x1c1c1a, side: THREE.DoubleSide, transparent: true, alphaTest: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+    mesh.position.y = 0.075; mesh.frustumCulled = false; mesh.renderOrder = 1; mesh.name = 'Road paint'; S.group.add(mesh); S.paint = idx.length / 6;
+  }
   const LIGHT = [[0.1, 2.6, 1.6], [2.8, 1.5, 0.1], [2.8, 0.12, 0.2]], BAR = [[0.05, 0.9, 0.55], [1.0, 0.5, 0.04], [1.0, 0.05, 0.1]];
   function buildSignals() {                                                // a light gate over each approach and a light barrier on its stop line
     const heads = []; for (const n of S.signals) for (const e of n.in) heads.push(e);
@@ -140,7 +186,7 @@ const GEOTRAFFIC = (function () {
     S.tail = inst(new THREE.PlaneGeometry(3.2, 2.4).rotateX(-Math.PI / 2).translate(0, 0, S.zR - 0.9), additive(TAILGLOW_TEX, 0.75), N_CARS, 3);
     S.under = inst(new THREE.PlaneGeometry(3.4, S.carLen + 1.4).rotateX(-Math.PI / 2), additive(glowTex('rgba(255,255,255,0.8)', 'rgba(255,255,255,0.3)'), 0.55), N_CARS, 3);
     for (let i = 0; i < N_CARS; i++) {
-      const [p, g] = PAINT[Math.floor(rnd() * PAINT.length)], c = { i, e: null, s: 0, v: 0, seg: 1, next: null, x: 0, y: 0.7, z: 0, yaw: 0, roll: 0, temper: 0.82 + rnd() * 0.36, ph: rnd() * 6.28, size: 0.94 + rnd() * 0.14, live: false, wait: 0 };
+      const [p, g] = PAINT[Math.floor(rnd() * PAINT.length)], c = { i, lane: rnd() < 0.5 ? 0 : 1, e: null, s: 0, v: 0, seg: 1, next: null, x: 0, y: 0.7, z: 0, yaw: 0, roll: 0, temper: 0.82 + rnd() * 0.36, ph: rnd() * 6.28, size: 0.94 + rnd() * 0.14, live: false, wait: 0 };
       S.cars.push(c);
       for (const part of S.parts) if (part.kind === 'paint') part.mesh.setColorAt(i, C.setHex(p)); else if (part.kind === 'glow') part.mesh.setColorAt(i, C.setHex(g).multiplyScalar(2.2));
       S.under.setColorAt(i, C.setHex(g).multiplyScalar(0.7));
@@ -162,7 +208,7 @@ const GEOTRAFFIC = (function () {
     for (let tries = 0; tries < 14; tries++) {
       const cx = Math.floor((fx + (rnd() * 2 - 1) * RANGE) / CELL), cz = Math.floor((fz + (rnd() * 2 - 1) * RANGE) / CELL), list = S.cells.get(cx + ',' + cz); if (!list) continue;
       const e = list[Math.floor(rnd() * list.length)]; if (e.len < 14 || port(e)) continue; const s = 2 + rnd() * (e.len - 8), [x, z, h, seg] = pointAt(e, s), d = Math.hypot(x - fx, z - fz);
-      if (d > RANGE || (hidden && d < 130) || e.cars.some(o => Math.abs(o.s - s) < 11)) continue;
+      if (d > RANGE || (hidden && d < 130) || e.cars.some(o => Math.abs(o.s - s) < 11 && (e.lpd < 2 || o.lane === c.lane))) continue;
       Object.assign(c, { e, s, seg, v: e.speed * 0.7, x, z, gy: e.y, yaw: h, roll: 0, live: true, next: null, wait: 0 }); e.cars.push(c); return true;
     }
     return false;
@@ -178,8 +224,8 @@ const GEOTRAFFIC = (function () {
       if (!c.live) { if (respawns++ < 4) spawn(c, fx, fz, S.warm); continue; }
       const e = c.e, node = S.nodes.get(e.b); if (!c.next) c.next = choose(c);
       let gap = 1e3;
-      for (const o of e.cars) if (o !== c && o.s > c.s) gap = Math.min(gap, o.s - c.s - S.carLen - 1.5);
-      if (c.next) for (const o of c.next.cars) gap = Math.min(gap, e.len - c.s + o.s - S.carLen - 1.5);
+      for (const o of e.cars) if (o !== c && o.s > c.s && (e.lpd < 2 || o.lane === c.lane)) gap = Math.min(gap, o.s - c.s - S.carLen - 1.5);   // follow only the car ahead in your own lane
+      if (c.next) for (const o of c.next.cars) if (c.next.lpd < 2 || o.lane === c.lane) gap = Math.min(gap, e.len - c.s + o.s - S.carLen - 1.5);
       const toStop = e.stop - c.s;
       if (toStop > -1.5) {
         if (e.signal) { const st = lightAt(e.signal, e.phase, t); if (st === 2 || (st === 1 && toStop > c.v * 1.1)) gap = Math.min(gap, toStop); }
@@ -197,7 +243,8 @@ const GEOTRAFFIC = (function () {
         if (!c.next) { drop(c); continue; }
         const k = e.cars.indexOf(c); if (k >= 0) e.cars.splice(k, 1); c.s -= e.len; c.e = c.next; c.next = null; c.seg = 1; c.e.cars.push(c); if (c.s > c.e.len) c.s = c.e.len * 0.5;
       }
-      const [x, z, h, seg] = pointAt(c.e, c.s, c.seg); c.seg = seg;
+      let [x, z, h, seg] = pointAt(c.e, c.s, c.seg); c.seg = seg;
+      if (c.e.lpd > 1) { const shift = (c.lane ? 0.5 : -0.5) * c.e.laneW; x -= Math.cos(h) * shift; z += Math.sin(h) * shift; }   // two lanes each way on the wide streets
       const k = 1 - Math.exp(-9 * dt), turn = wrap(h - c.yaw) * (1 - Math.exp(-5 * dt)); c.x += (x - c.x) * k; c.z += (z - c.z) * k; c.yaw += turn; c.gy = (c.gy || 0) + (c.e.y - (c.gy || 0)) * (1 - Math.exp(-0.9 * dt));
       c.roll += (Math.max(-0.22, Math.min(0.22, -turn / Math.max(dt, 1e-3) * 0.09)) - c.roll) * (1 - Math.exp(-6 * dt));
       if (Math.hypot(c.x - fx, c.z - fz) > RANGE + 110) drop(c);
@@ -220,7 +267,8 @@ const GEOTRAFFIC = (function () {
     if (!on || S.building || S.ready) return; S.building = true;
     try {
       S.group = new THREE.Group(); S.group.name = 'GeographicTraffic'; root.add(S.group);
-      const roads = buildGraph(data); buildLighting(roads, data); buildSignals(); S.graph = true;
+      const roads = buildGraph(data); buildSignals(); buildPaint(roads); S.graph = true;
+      DISTRICT.ready.then(() => { try { buildLighting(roads, data); } catch (error) { console.warn('[traffic] lighting ' + error.message); } });
     } catch (error) { S.error = String(error && error.stack || error); console.warn('[traffic] ' + S.error); }
   }
   function frame(now) {
@@ -236,6 +284,6 @@ const GEOTRAFFIC = (function () {
     if (game.state === 'playing' || game.state === 'menu') stepCars(dt, t, P.x, P.z);
     drawCars(t);
   }
-  const stats = () => ({ on, ready: S.ready, error: S.error, edges: S.edges.length, nodes: S.nodes.size, signals: S.signals.length, signalHeads: S.heads, lamps: S.lamps, cars: S.cars.filter(c => c.live).length, moving: S.cars.filter(c => c.live && c.v > 0.5).length });
+  const stats = () => ({ on, ready: S.ready, error: S.error, edges: S.edges.length, nodes: S.nodes.size, signals: S.signals.length, signalHeads: S.heads, lamps: S.lamps, paint: S.paint || 0, cars: S.cars.filter(c => c.live).length, moving: S.cars.filter(c => c.live && c.v > 0.5).length });
   return { on, start, frame, stats, S };
 })();
