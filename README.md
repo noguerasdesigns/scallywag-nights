@@ -184,3 +184,12 @@ All three imports have compatible 25-joint skeletons and original-model previews
 in All Characters. `node tools/test-imported-characters.cjs` checks skin weights,
 arm chains, textures, and triangle budgets. Blender preparation sources live in
 `tools/characters/`; original uploads are never overwritten.
+
+## Building recipes
+
+Every building picks up the realistic finish from one registry in `tools/architecture-realism.js` (inlined as the ARCH block):
+
+- `FACADES` maps a material name to a facade style (`stucco`, `aqua`, `office`, `condo`). Any new material named `FAC_*` or `SKY_*` is styled automatically, with lit rooms behind the glass. `TILE` rescales a model whose UVs are not 12 m per tile (the tower uses it).
+- `WEATHERED` lists concrete, stone, roof and trim materials that get streaks, formwork joints and a street-level splash zone.
+- New model: call `ARCH.upgrade(root)` after `cyberMat(root)`. New material made in code: `ARCH.finish(material, amount)` for concrete or `ARCH.style(material, 'office')` for a facade. The city, street kit, Scallywag tower, jail and HQ, generated map buildings, ground floors and walk-in stores all go through these.
+- Interiors: `LM({ map, rough, metal })` returns a lit material and derives a normal and roughness map from the painted canvas, so a new room recipe only needs a `TEXS` texture. Rooms get skirting, cornice and a panelled ceiling from the `trim` field of their recipe.

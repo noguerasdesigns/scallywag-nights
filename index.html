@@ -2480,11 +2480,37 @@ const ARCH = (function () {
   function litWindows(material, grid, lit) {
     material.onBeforeCompile = shader => {
       shader.uniforms.uArchTime = time; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) };
-      shader.fragmentShader = 'uniform float uArchTime; uniform vec3 uArchGrid;\n' + shader.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      shader.vertexShader = 'varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = `uniform float uArchTime; uniform vec3 uArchGrid; varying vec3 vArchWorld;
+        float archHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+        float archNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(archHash(i), archHash(i + vec2(1.0, 0.0)), f.x), mix(archHash(i + vec2(0.0, 1.0)), archHash(i + vec2(1.0, 1.0)), f.x), f.y); }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        { vec3 archFn = normalize(cross(dFdx(vArchWorld), dFdy(vArchWorld))); vec2 archAlong = abs(archFn.x) > abs(archFn.z) ? vArchWorld.zy : vArchWorld.xy;
+          float archBlock = archNoise(vArchWorld.xz * 0.03 + 7.0), archRun = smoothstep(0.5, 0.95, archNoise(vec2(archAlong.x * 1.7, archAlong.y * 0.09)));
+          diffuseColor.rgb *= (0.8 + 0.4 * archBlock) * (1.0 - 0.28 * archRun) * mix(0.66, 1.0, smoothstep(0.3, 5.5, vArchWorld.y));                  // each block ages differently; runs of dirt; splash zone at street level
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.08, 1.0, 0.9), archNoise(vArchWorld.xz * 0.011 + 31.0)); }`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         #ifdef USE_EMISSIVEMAP
-        { vec2 archCell = floor(vUv * uArchGrid.xy); float a1 = fract(sin(dot(archCell, vec2(127.1, 311.7))) * 43758.5453), a2 = fract(a1 * 57.31), a3 = fract(a1 * 113.97);
+        { vec2 archG = vUv * uArchGrid.xy, archCell = floor(archG), archP = fract(archG);
+          float a1 = fract(sin(dot(archCell, vec2(127.1, 311.7))) * 43758.5453), a2 = fract(a1 * 57.31), a3 = fract(a1 * 113.97);
           vec3 archTint = a3 < 0.62 ? vec3(1.0, 0.76, 0.48) : a3 < 0.87 ? vec3(0.8, 0.92, 1.1) : a3 < 0.95 ? vec3(0.35, 0.6, 1.25) * (0.75 + 0.25 * sin(uArchTime * (5.0 + a2 * 9.0) + a1 * 40.0)) : a3 < 0.975 ? vec3(1.1, 0.3, 0.8) : vec3(0.25, 1.0, 0.95);
-          totalEmissiveRadiance *= step(uArchGrid.z, a1) * mix(0.4, 1.2, a2) * archTint; }
+          float archOn = step(uArchGrid.z, a1) * mix(0.4, 1.2, a2), archShade = 1.0;
+          // Interior mapping: each lit window opens onto a room with real depth. The view ray is traced to the
+          // room's side walls, floor, ceiling or back wall, so the interior shifts correctly as the camera moves.
+          vec3 archD1 = dFdx(vViewPosition), archD2 = dFdy(vViewPosition); vec2 archU1 = dFdx(archG), archU2 = dFdy(archG);
+          float archDet = archU1.x * archU2.y - archU1.y * archU2.x;
+          if (abs(archDet) > 1e-10) {
+            vec3 archT = (archD2 * archU1.y - archD1 * archU2.y) / archDet, archB = (archD1 * archU2.x - archD2 * archU1.x) / archDet;   // one cell across, one cell down
+            vec3 archV = normalize(vViewPosition), archN = normalize(cross(archT, archB)); if (dot(archN, archV) < 0.0) archN = -archN;
+            float archW = max(length(archT), 1e-4), archH = max(length(archB), 1e-4), archDepth = 1.1 + a2 * 0.7;
+            vec3 archRay = vec3(-dot(archV, archT) / (archW * archW), -dot(archV, archB) / (archH * archH), max(dot(archV, archN), 1e-3) / (0.5 * (archW + archH)));
+            vec3 archStep = vec3(archRay.x > 0.0 ? (1.0 - archP.x) / archRay.x : -archP.x / min(archRay.x, -1e-5), archRay.y > 0.0 ? (1.0 - archP.y) / archRay.y : -archP.y / min(archRay.y, -1e-5), archDepth / archRay.z);
+            float archHitT = min(archStep.x, min(archStep.y, archStep.z)); vec3 archHit = vec3(archP, 0.0) + archRay * archHitT;
+            if (archHitT == archStep.z) { archShade = 0.78 - 0.22 * archHit.y; float archF = fract(a2 * 7.0) * 0.5; archShade *= 1.0 - 0.5 * step(0.6, archHit.y) * step(archF, archHit.x) * step(archHit.x, archF + 0.38); archShade += 0.16 * step(0.2, archHit.y) * step(archHit.y, 0.5) * step(1.0 - archF - 0.22, archHit.x) * step(archHit.x, 1.0 - archF); }   // back wall, furniture, a picture
+            else if (archHitT == archStep.y) archShade = archRay.y > 0.0 ? 0.3 : 0.85 + 0.6 * smoothstep(0.3, 0.0, length(vec2(archHit.x - 0.5, archHit.z / archDepth - 0.45)));   // floor, or ceiling with its light
+            else archShade = 0.52;                                                                                                                              // side walls
+            archShade *= 1.0 - 0.3 * archHit.z / archDepth;
+          }
+          float archPane = dot(emissiveColor.rgb, vec3(0.3333));      // blinds, curtains and mullions stay on the glass plane
+          totalEmissiveRadiance = emissive * archOn * archTint * archShade * smoothstep(0.02, 0.18, archPane) * mix(0.6, 1.0, archPane) * 1.45; }
         #endif`);
     };
     material.customProgramCacheKey = () => 'arch-lit-windows';
@@ -2503,34 +2529,56 @@ const ARCH = (function () {
             vec2 archAlong = abs(archN.x) > abs(archN.z) ? vArchWorld.zy : vArchWorld.xy;
             archStain = mix(archNoise(vArchWorld.xz * 0.45), archNoise(archAlong * vec2(0.5, 0.35)), archWall) * 0.65 + archNoise(vArchWorld.xz * 2.3 + vArchWorld.y * 1.7) * 0.35;
             archStreak = archWall * smoothstep(0.55, 0.95, archNoise(vec2(archAlong.x * 2.6, archAlong.y * 0.16)));
-            diffuseColor.rgb *= (1.0 - uArchWear * 0.5) + uArchWear * 0.62 * archStain; diffuseColor.rgb *= 1.0 - uArchWear * 0.45 * archStreak; }`)
+            vec2 archJoint = abs(fract(archAlong * vec2(0.4167, 0.3125)) - 0.5); float archSeam = archWall * smoothstep(0.487, 0.497, max(archJoint.x, archJoint.y));   // formwork joints, 2.4 m by 3.2 m
+            diffuseColor.rgb *= (1.0 - uArchWear * 0.5) + uArchWear * 0.62 * archStain; diffuseColor.rgb *= (1.0 - uArchWear * 0.45 * archStreak) * (1.0 - 0.3 * archSeam); }`)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + (archStain - 0.55) * 0.5 * uArchWear - archStreak * 0.3 * uArchWear, 0.06, 1.0);');
     };
     material.customProgramCacheKey = () => 'arch-weather';
   }
-  const FACADES = { FAC_stucco: 'stucco', FAC_aqua: 'aqua', FAC_office: 'office', FAC_glass: 'condo', SKY_condo: 'condo', SKY_aqua: 'aqua', SKY_office: 'office' };
-  const WEATHERED = { SLAB: 0.8, PANEL: 0.8, LEDGE: 0.7, ROOF: 0.9, DECK: 0.5, TRIM: 0.4, AC: 0.5 };
+  // The building recipe registry. Any material named here is restyled when its model loads. A facade name that is
+  // not listed but starts with FAC_ or SKY_ still gets one of the four styles, so new buildings pick up the look
+  // without further work; call ARCH.upgrade(root) on a new model, or ARCH.finish / ARCH.style on a new material.
+  const FACADES = { FAC_stucco: 'stucco', FAC_aqua: 'aqua', FAC_office: 'office', FAC_glass: 'condo', SKY_condo: 'condo', SKY_aqua: 'aqua', SKY_office: 'office', TW_GLASS: 'office' };
+  const TILE = { TW_GLASS: [3.7 / 12, 3.26 / 12] };                     // facade tiles are 12 m square; models mapped at another scale say so here
+  const WEATHERED = { SLAB: 0.8, PANEL: 0.8, LEDGE: 0.7, ROOF: 0.9, DECK: 0.5, TRIM: 0.4, AC: 0.5, TW_BAND: 0.5, TW_STONE: 0.5, TW_QUAY: 0.8, TW_PAD: 0.6, JX_CONC: 0.9, JX_FLOOR: 0.7, PLANTER: 0.6, KERB: 0.6 };
+  const STYLE_KEYS = ['stucco', 'aqua', 'office', 'condo'];
+  const styleFor = name => FACADES[name] || (/^(FAC_|SKY_)/.test(name) ? STYLE_KEYS[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % 4] : null);
+  const scaled = new Map();
+  function tiled(key, set, tile) {                                      // the same images at another tile size
+    if (!tile) return set; const id = key + tile.join(','); let out = scaled.get(id);
+    if (!out) { out = { grid: set.grid, lit: set.lit }; for (const k of ['map', 'emissiveMap', 'roughnessMap', 'normalMap']) { const t = set[k].clone(); t.repeat.set(tile[0], tile[1]); t.needsUpdate = true; out[k] = t; ours.add(t); } out.metalnessMap = out.roughnessMap; scaled.set(id, out); }
+    return out;
+  }
+  function finish(material, amount = 0.7) { if (!material || !material.isMeshStandardMaterial || upgraded.has(material)) return material; upgraded.add(material); weather(material, amount); material.needsUpdate = true; return material; }
+  function style(material, key, tile) { if (material && material.isMeshStandardMaterial && !upgraded.has(material) && STYLE_KEYS.includes(key)) { jobs.push([material, key, tile || null, 'FAC_']); pump(); } return material; }
   const sets = {}, upgraded = new Set(), ours = new Set();
-  function upgrade(root) {
-    const materials = new Map(); root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.userData && m.userData.cyber && !upgraded.has(m)) materials.set(m, m.userData.cyber); });
-    const jobs = [];
-    for (const [m, name] of materials) {
-      if (!m.isMeshStandardMaterial) continue;
-      if (WEATHERED[name] != null) { upgraded.add(m); weather(m, WEATHERED[name]); m.needsUpdate = true; }
-      else if (FACADES[name] || name === 'SHOP') jobs.push([m, name]);
-    }
-    // One texture set per frame so the work never shows up as a hitch.
+  const jobs = []; let pumping = false;
+  // One texture set per frame so the work never shows up as a hitch.
+  function pump() {
+    if (pumping) return; pumping = true;
     const next = () => {
-      const job = jobs.shift(); if (!job) return;
-      const [m, name] = job, key = name === 'SHOP' ? 'shop' : FACADES[name], fresh = !sets[key], set = sets[key] || (sets[key] = key === 'shop' ? storefronts() : facade(key));
-      if (fresh) for (const k of ['map', 'emissiveMap', 'roughnessMap', 'normalMap']) ours.add(set[k]);
+      const job = jobs.shift(); if (!job) { pumping = false; return; }
+      const [m, key, tile, name] = job, fresh = !sets[key], base = sets[key] || (sets[key] = key === 'shop' ? storefronts() : facade(key));
+      if (fresh) for (const k of ['map', 'emissiveMap', 'roughnessMap', 'normalMap']) ours.add(base[k]);
+      const set = tiled(key, base, tile);
       for (const k of ['map', 'emissiveMap', 'roughnessMap', 'metalnessMap', 'normalMap']) { const old = m[k]; m[k] = set[k]; if (old && !ours.has(old)) old.dispose(); }
       m.roughness = 1; m.metalness = 1; m.normalScale.set(1, 1); m.color.setRGB(1, 1, 1); m.emissive.setRGB(1, 1, 1);
-      if (name === 'SHOP') m.emissiveIntensity = 1.0; else { m.emissiveIntensity = name.startsWith('SKY_') ? 1.5 : 1.1; litWindows(m, set.grid, set.lit); }
+      if (key === 'shop') m.emissiveIntensity = 1.0; else { m.emissiveIntensity = name.startsWith('SKY_') ? 1.5 : 1.1; litWindows(m, set.grid, set.lit); }
       if (CYBER.probeEnv) { m.envMap = CYBER.probeEnv; m.envMapIntensity = 0.55; }
       upgraded.add(m); m.needsUpdate = true; setTimeout(next, 0);
     };
     setTimeout(next, 0);
+  }
+  function upgrade(root) {
+    const materials = new Map(); root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.userData && m.userData.cyber && !upgraded.has(m)) materials.set(m, m.userData.cyber); });
+    for (const [m, name] of materials) {
+      if (m.isMeshBasicMaterial && name.startsWith('NEON_')) { upgraded.add(m); m.color.multiplyScalar(name === 'NEON_ffe7c2' || name === 'NEON_dff6ff' || name === 'NEON_ffffff' ? 0.36 : 0.82); continue; }   // white soffit bands were brighter than any real fitting
+      if (!m.isMeshStandardMaterial) continue;
+      if (WEATHERED[name] != null) finish(m, WEATHERED[name]);
+      else if (name === 'SHOP') jobs.push([m, 'shop', null, name]);
+      else if (styleFor(name)) jobs.push([m, styleFor(name), TILE[name] || null, name]);
+    }
+    pump();
   }
 
   /* ---- signage: blade signs over the pavement, podium billboards, rooftop beacons ---- */
@@ -2618,7 +2666,7 @@ const ARCH = (function () {
     time.value = t % 3600;
     if (dressing) { dressing.visible = !!(CYBER.city && CYBER.city.visible); if (beaconMaterial) { const p = Math.pow(Math.max(0, Math.sin(t * 2.1)), 6); beaconMaterial.color.setRGB(0.25 + 2.4 * p, 0.03 + 0.2 * p, 0.02 + 0.12 * p); } }
   }
-  return { upgrade, dress, update, time };
+  return { upgrade, finish, style, dress, update, time, FACADES, WEATHERED, TILE };
 })();
 // ARCH:END
 
@@ -6695,7 +6743,7 @@ if (TOWER) for (const s of TOWER.solids) solids.push(s);
 if (EXTRA) { const [x0, x1, z1, z0] = EXTRA.jail; solids.push({ x0, x1, z0: z1, z1: z0 - 4.7, h: 9 }); }
 function loadTower() {
   loadGLBCharacter('models/cyber/tower.glb.txt', 'tower').then(g => {
-    cyberMat(g.scene); scene.add(g.scene); CYBER.roots.push(g.scene); TW.root = g.scene; g.scene.updateMatrixWorld(true);
+    cyberMat(g.scene); scene.add(g.scene); CYBER.roots.push(g.scene); TW.root = g.scene; g.scene.updateMatrixWorld(true); ARCH.upgrade(g.scene);
     g.scene.traverse(o => { if (!o.isMesh) return; const n = o.material.userData.cyber || '';
       if (n === 'BAY_WATER') o.material=cityWaterMaterial('bay');
       if (n === 'POOL_WATER') { o.material.emissiveIntensity = 0.9; }
@@ -6703,7 +6751,7 @@ function loadTower() {
       if (n === 'TW_GLASS') o.material.emissiveIntensity = 0.7; });
   }).catch(e => console.warn('[tower]', e.message));
   loadGLBCharacter('models/cyber/extra.glb.txt', 'extra').then(g => {
-    cyberMat(g.scene); TW.extra = g;
+    cyberMat(g.scene); TW.extra = g; ARCH.upgrade(g.scene);
     const jail = g.scene.getObjectByName('JAIL'); if (jail) { scene.add(jail); jail.updateMatrixWorld(true); jail.traverse(o => { if (o.isMesh) { o.matrixAutoUpdate = false; o.updateMatrix(); } }); }
     buildHeli(g); MECH_TPL = g; placeCCTV(g);
   }).catch(e => console.warn('[extra]', e.message));
@@ -7736,16 +7784,80 @@ const INTERIORS = {};
 const titleCase = w => w.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 const inLightA = new THREE.PointLight(0xffc58a, 0, 26, 1.5), inLightB = new THREE.PointLight(0xffffff, 0, 26, 1.5);
 scene.add(inLightA, inLightB);
-function ctex(draw, rx, ry, size = 256) { const t = textCanvas(size, size, draw); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; }
+function ctex(draw, rx, ry, size = 256, relief = 2.2) { const t = textCanvas(size, size, draw); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.userData = { relief }; return t; }
+/* Interior finishes. Every room surface is a lit PBR material: LM() derives a normal map and a roughness map from
+   the painted canvas, so a new interior recipe gets relief and sheen by passing a map (and an optional rough/metal). */
+const rnd = (a, b) => a + Math.random() * (b - a);
+function speckle(x, w, h, n, a, s = 2) { for (let i = 0; i < n; i++) { x.fillStyle = Math.random() < 0.5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a * 1.4})`; x.fillRect(Math.random() * w, Math.random() * h, rnd(1, s), rnd(1, s)); } }
+function mottle(x, w, h, n, a) { for (let i = 0; i < n; i++) { const cx = Math.random() * w, cy = Math.random() * h, r = rnd(30, 110), dark = Math.random() < 0.55; for (const [ox, oy] of [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h]]) { const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, r); g.addColorStop(0, dark ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a * 0.7})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx + ox - r, cy + oy - r, r * 2, r * 2); } } }
 const TEXS = {
-  planks: (light) => ctex((x, w, h) => { for (let i = 0; i < 8; i++) { const v = (light ? 150 : 95) + Math.random() * 30; x.fillStyle = `rgb(${v},${v * 0.66},${v * 0.42})`; x.fillRect(0, i * 32, w, 32); x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(0, i * 32, w, 2); x.fillRect((i * 97) % w, i * 32, 2, 32); } }, 4, 3),
-  bricks: () => ctex((x, w, h) => { x.fillStyle = '#3a2420'; x.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) { const v = 110 + Math.random() * 40; x.fillStyle = `rgb(${v},${v * 0.45},${v * 0.35})`; x.fillRect(c * 64 + (r % 2) * 32 - 32 + 3, r * 32 + 3, 58, 26); } }, 4, 1.5),
-  grid: () => ctex((x, w, h) => { x.fillStyle = '#0c0a18'; x.fillRect(0, 0, w, h); x.strokeStyle = '#2ff2ff'; x.globalAlpha = 0.55; x.lineWidth = 3; x.strokeRect(0, 0, w, h); x.strokeStyle = '#ff2fd6'; x.globalAlpha = 0.25; x.strokeRect(w / 4, h / 4, w / 2, h / 2); }, 8, 6),
-  checker: () => ctex((x, w, h) => { for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { x.fillStyle = (r + c) % 2 ? '#1a1a1e' : '#d8d4c8'; x.fillRect(c * 64, r * 64, 64, 64); } }, 4, 3),
-  plaster: (col) => ctex((x, w, h) => { x.fillStyle = col; x.fillRect(0, 0, w, h); for (let i = 0; i < 600; i++) { x.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.06)'; x.fillRect(Math.random() * w, Math.random() * h, 3, 3); } x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(0, h * 0.72, w, 6); }, 3, 1),
+  planks: (light) => ctex((x, w, h) => {
+    const rows = 8, rh = h / rows;
+    for (let i = 0; i < rows; i++) { let px = -rnd(0, 200); while (px < w) { const len = rnd(170, 330), v = (light ? 158 : 92) + rnd(-16, 20), warm = rnd(0.6, 0.7);
+      x.fillStyle = `rgb(${v | 0},${v * warm | 0},${v * (warm - 0.24) | 0})`; x.fillRect(px, i * rh, len, rh);
+      for (let k = 0; k < 26; k++) { x.strokeStyle = `rgba(${Math.random() < 0.5 ? '0,0,0' : '255,220,170'},${rnd(0.03, 0.12)})`; x.lineWidth = rnd(0.5, 1.6); const gy = i * rh + rnd(3, rh - 3); x.beginPath(); x.moveTo(px, gy); x.bezierCurveTo(px + len * 0.3, gy + rnd(-3, 3), px + len * 0.7, gy + rnd(-3, 3), px + len, gy + rnd(-2, 2)); x.stroke(); }   // grain
+      if (Math.random() < 0.3) { const kx = px + rnd(20, len - 20), ky = i * rh + rnd(14, rh - 14); x.fillStyle = 'rgba(30,14,6,0.55)'; x.beginPath(); x.ellipse(kx, ky, rnd(4, 8), rnd(2.5, 4.5), 0, 0, 7); x.fill(); x.strokeStyle = 'rgba(30,14,6,0.25)'; x.lineWidth = 1; x.beginPath(); x.ellipse(kx, ky, 13, 6, 0, 0, 7); x.stroke(); }
+      x.fillStyle = 'rgba(0,0,0,0.6)'; x.fillRect(px + len - 2, i * rh, 2, rh); px += len; }
+      x.fillStyle = 'rgba(0,0,0,0.62)'; x.fillRect(0, i * rh, w, 2.5); x.fillStyle = 'rgba(255,230,190,0.07)'; x.fillRect(0, i * rh + 2.5, w, 1.5); }
+    mottle(x, w, h, 14, 0.1); speckle(x, w, h, 900, 0.04);
+  }, 8, 6, 512),
+  bricks: () => ctex((x, w, h) => {
+    x.fillStyle = '#4b423c'; x.fillRect(0, 0, w, h); speckle(x, w, h, 2500, 0.06);
+    const rows = 16, rh = h / rows, bw = w / 8;
+    for (let r = 0; r < rows; r++) for (let c = -1; c < 8; c++) { const v = rnd(96, 150), burnt = Math.random() < 0.12, pale = Math.random() < 0.08, bx = c * bw + (r % 2) * bw / 2 + 2.5, by = r * rh + 2.5;
+      x.fillStyle = burnt ? `rgb(${v * 0.5 | 0},${v * 0.28 | 0},${v * 0.25 | 0})` : pale ? `rgb(${v * 1.05 | 0},${v * 0.72 | 0},${v * 0.58 | 0})` : `rgb(${v | 0},${v * 0.45 | 0},${v * 0.34 | 0})`; x.fillRect(bx, by, bw - 5, rh - 5);
+      x.fillStyle = 'rgba(255,210,180,0.1)'; x.fillRect(bx, by, bw - 5, 1.5); x.fillStyle = 'rgba(0,0,0,0.3)'; x.fillRect(bx, by + rh - 7, bw - 5, 2);
+      for (let k = 0; k < 9; k++) { x.fillStyle = `rgba(0,0,0,${rnd(0.05, 0.2)})`; x.fillRect(bx + rnd(0, bw - 9), by + rnd(0, rh - 8), rnd(1, 4), rnd(1, 3)); } }
+    mottle(x, w, h, 10, 0.16);
+  }, 8, 2, 512),
+  grid: () => ctex((x, w, h) => {                                        // arcade carpet: dark pile with a neon weave
+    x.fillStyle = '#0d0b1a'; x.fillRect(0, 0, w, h); speckle(x, w, h, 5000, 0.05, 2);
+    const cols = ['#2ff2ff', '#ff2fd6', '#ffd23a', '#8cff4f'];
+    for (let i = 0; i < 26; i++) { x.strokeStyle = cols[i % 4]; x.globalAlpha = rnd(0.25, 0.5); x.lineWidth = rnd(2, 5); const cx = Math.random() * w, cy = Math.random() * h, s = rnd(14, 42); x.beginPath(); if (i % 3 === 0) { x.moveTo(cx, cy - s); x.lineTo(cx + s, cy + s); x.lineTo(cx - s, cy + s); x.closePath(); } else if (i % 3 === 1) x.arc(cx, cy, s * 0.6, 0, rnd(2, 6)); else { x.moveTo(cx - s, cy); x.lineTo(cx - s / 3, cy - s / 2); x.lineTo(cx + s / 3, cy + s / 2); x.lineTo(cx + s, cy); } x.stroke(); }
+    x.globalAlpha = 1; speckle(x, w, h, 3000, 0.04, 2);
+  }, 4, 3, 512),
+  checker: () => ctex((x, w, h) => {                                     // veined marble tiles with grout
+    const n = 4, s = w / n;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const dark = (r + c) % 2, v = dark ? rnd(22, 34) : rnd(205, 226); x.fillStyle = dark ? `rgb(${v},${v},${v + 4})` : `rgb(${v},${v - 4},${v - 14})`; x.fillRect(c * s, r * s, s, s);
+      x.save(); x.beginPath(); x.rect(c * s, r * s, s, s); x.clip();
+      for (let k = 0; k < 7; k++) { x.strokeStyle = dark ? `rgba(210,205,190,${rnd(0.08, 0.3)})` : `rgba(70,62,52,${rnd(0.08, 0.26)})`; x.lineWidth = rnd(0.6, 2.2); let vx = c * s + rnd(0, s), vy = r * s; x.beginPath(); x.moveTo(vx, vy); while (vy < (r + 1) * s) { vx += rnd(-16, 16); vy += rnd(8, 22); x.lineTo(vx, vy); } x.stroke(); }
+      x.restore(); x.strokeStyle = 'rgba(60,56,50,0.9)'; x.lineWidth = 2; x.strokeRect(c * s + 1, r * s + 1, s - 2, s - 2); }
+    mottle(x, w, h, 8, 0.07);
+  }, 4, 3, 512, 0.35),
+  tiles: (col, grout = 'rgba(70,84,84,0.55)') => ctex((x, w, h) => { x.fillStyle = col; x.fillRect(0, 0, w, h); mottle(x, w, h, 10, 0.05); speckle(x, w, h, 2600, 0.035); const n = 8, s = w / n; x.strokeStyle = grout; x.lineWidth = 2; for (let i = 0; i <= n; i++) { x.beginPath(); x.moveTo(i * s, 0); x.lineTo(i * s, h); x.moveTo(0, i * s); x.lineTo(w, i * s); x.stroke(); } for (let i = 0; i < 12; i++) { x.fillStyle = 'rgba(0,0,0,0.05)'; x.fillRect((Math.random() * n | 0) * s, (Math.random() * n | 0) * s, s, s); } }, 4, 3, 512),
+  ceiling: (hex) => ctex((x, w, h) => { const c = new THREE.Color(hex).multiplyScalar(1.5).addScalar(0.035); x.fillStyle = '#' + c.getHexString(); x.fillRect(0, 0, w, h); mottle(x, w, h, 8, 0.1); speckle(x, w, h, 3500, 0.05, 2); const n = 4, s = w / n; for (let i = 0; i <= n; i++) { x.fillStyle = 'rgba(0,0,0,0.5)'; x.fillRect(i * s - 3, 0, 6, h); x.fillRect(0, i * s - 3, w, 6); x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(i * s + 3, 0, 1.5, h); x.fillRect(0, i * s + 3, w, 1.5); } }, 4, 3, 512),
+  plaster: (col, panel) => ctex((x, w, h) => {
+    x.fillStyle = col; x.fillRect(0, 0, w, h); mottle(x, w, h, 18, 0.1); speckle(x, w, h, 4500, 0.04, 3);
+    for (let i = 0; i < 5; i++) { x.strokeStyle = 'rgba(0,0,0,0.12)'; x.lineWidth = 0.8; let cx = Math.random() * w, cy = rnd(0, h * 0.5); x.beginPath(); x.moveTo(cx, cy); for (let k = 0; k < 6; k++) { cx += rnd(-12, 12); cy += rnd(8, 22); x.lineTo(cx, cy); } x.stroke(); }   // hairline cracks
+    const y0 = h * 0.7, base = new THREE.Color(panel || col).multiplyScalar(panel ? 1 : 0.55);                      // wainscot below a dado rail
+    x.fillStyle = '#' + base.getHexString(); x.fillRect(0, y0, w, h - y0);
+    const pw = w / 4; for (let i = 0; i < 4; i++) { x.strokeStyle = 'rgba(0,0,0,0.5)'; x.lineWidth = 3; x.strokeRect(i * pw + 14, y0 + 26, pw - 28, h - y0 - 56); x.strokeStyle = 'rgba(255,255,255,0.1)'; x.lineWidth = 1.5; x.strokeRect(i * pw + 17, y0 + 29, pw - 28, h - y0 - 56); }
+    x.fillStyle = 'rgba(0,0,0,0.5)'; x.fillRect(0, y0 - 2, w, 4); x.fillStyle = 'rgba(255,255,255,0.16)'; x.fillRect(0, y0 + 2, w, 5); x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(0, y0 + 7, w, 3);
+    x.fillStyle = 'rgba(0,0,0,0.45)'; x.fillRect(0, h - 22, w, 22); x.fillStyle = 'rgba(255,255,255,0.1)'; x.fillRect(0, h - 22, w, 2);
+    const g = x.createLinearGradient(0, y0, 0, h); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.22)'); x.fillStyle = g; x.fillRect(0, y0, w, h - y0);
+  }, 4, 1, 512, 1.4),
   screen: () => textCanvas(64, 64, (x, w, h) => { x.fillStyle = '#05050a'; x.fillRect(0, 0, w, h); for (let i = 0; i < 14; i++) { x.fillStyle = ['#ff2fd6', '#2ff2ff', '#ffd23a', '#8cff4f'][i % 4]; x.fillRect(Math.random() * w, Math.random() * h, 6 + Math.random() * 10, 4 + Math.random() * 8); } })
 };
-const LM = c => new THREE.MeshLambertMaterial(typeof c === 'number' ? { color: c } : c);
+const RELIEF = new WeakMap();
+function reliefFor(tex, strength = (tex.userData && tex.userData.relief) || 2.2) {                                 // normal + roughness maps from the painted surface
+  let out = RELIEF.get(tex); if (out) return out;
+  const src = tex.image; if (!src || !src.getContext || src.width < 128) return null;
+  const w = src.width, h = src.height, d = src.getContext('2d').getImageData(0, 0, w, h).data, L = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) L[i] = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255;
+  const make = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, nc = make(), rc = make(), nx = nc.getContext('2d'), rx = rc.getContext('2d'), ni = nx.createImageData(w, h), ri = rx.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, l = L[y * w + (x + w - 1) % w], r = L[y * w + (x + 1) % w], u = L[((y + h - 1) % h) * w + x], b = L[((y + 1) % h) * w + x];
+    let vx = (l - r) * strength, vy = (b - u) * strength; const k = 1 / Math.hypot(vx, vy, 1); ni.data[i * 4] = (vx * k * 0.5 + 0.5) * 255; ni.data[i * 4 + 1] = (vy * k * 0.5 + 0.5) * 255; ni.data[i * 4 + 2] = (k * 0.5 + 0.5) * 255; ni.data[i * 4 + 3] = 255;
+    const q = Math.min(255, (0.62 + (0.5 - L[i]) * 0.5) * 255); ri.data[i * 4] = ri.data[i * 4 + 1] = ri.data[i * 4 + 2] = q; ri.data[i * 4 + 3] = 255; }
+  nx.putImageData(ni, 0, 0); rx.putImageData(ri, 0, 0);
+  const wrap = c => { const t = new THREE.CanvasTexture(c); t.wrapS = tex.wrapS; t.wrapT = tex.wrapT; t.repeat.copy(tex.repeat); return t; };
+  out = { normalMap: wrap(nc), roughnessMap: wrap(rc) }; RELIEF.set(tex, out); return out;
+}
+const LM = c => {
+  const o = typeof c === 'number' ? { color: c } : Object.assign({}, c), rough = o.rough == null ? 0.82 : o.rough, metal = o.metal || 0; delete o.rough; delete o.metal;
+  const m = new THREE.MeshStandardMaterial(Object.assign({ roughness: rough, metalness: metal }, o)); m.envMapIntensity = 0.35;
+  if (o.map) { o.map.anisotropy = 8; const r = reliefFor(o.map); if (r) { m.normalMap = r.normalMap; m.normalScale.set(0.9, 0.9); m.roughnessMap = r.roughnessMap; m.roughness = Math.min(1, rough / 0.62); } }
+  return m;
+};
 const glow = c => new THREE.MeshBasicMaterial({ color: c });
 
 /* ---- The Crown & Lion saloon: a two-level Victorian interior with a gallery,
@@ -8103,16 +8215,21 @@ function buildInterior(kind, ox, oz) {
   const cyl = (r, h, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 16), mat); m.position.set(ox + x, y + h / 2, oz + z); scene.add(m); return m; };
   const plane = (w, d, mat, y, rotX) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = rotX; m.position.set(ox, y, oz); m.receiveShadow = true; scene.add(m); return m; };
   const P_ = {
-    bar: { floor: LM({ map: TEXS.planks(false) }), wall: LM({ map: TEXS.bricks() }), ceil: 0x1a120e, la: 0xffc58a, lb: 0xff9f5a },
-    arcade: { floor: LM({ map: TEXS.grid() }), wall: LM(0x1c1030), ceil: 0x0a0812, la: 0xff7adf, lb: 0x7af0ff },
-    shop: { floor: LM({ map: TEXS.planks(true) }), wall: LM({ map: TEXS.plaster('#4a5a44') }), ceil: 0x2a2620, la: 0xffd9a0, lb: 0xfff0d0 },
-    hospital:{floor:LM(0xdce5e5),wall:LM(0xbcd5d3),ceil:0xe0ecec,la:0xe5ffff,lb:0xc8eaff},
-    lobby: { floor: LM({ map: TEXS.checker() }), wall: LM({ map: TEXS.plaster('#5a2a2a') }), ceil: 0x2a1a14, la: 0xffe0b0, lb: 0xffd090 },
+    bar: { floor: LM({ map: TEXS.planks(false), rough: 0.6 }), wall: LM({ map: TEXS.bricks(), rough: 0.9 }), ceil: 0x1a120e, la: 0xffc58a, lb: 0xff9f5a, trim: 0x24150d, beams: true },
+    arcade: { floor: LM({ map: TEXS.grid(), rough: 0.95 }), wall: LM({ map: TEXS.plaster('#1c1030', '#120a22') }), ceil: 0x0a0812, la: 0xff7adf, lb: 0x7af0ff, trim: 0x0c0818 },
+    shop: { floor: LM({ map: TEXS.planks(true), rough: 0.55 }), wall: LM({ map: TEXS.plaster('#4a5a44', '#2c3a2c') }), ceil: 0x2a2620, la: 0xffd9a0, lb: 0xfff0d0, trim: 0xd8d2c0 },
+    hospital:{floor:LM({map:TEXS.tiles('#dce5e5'),rough:.35}),wall:LM({map:TEXS.plaster('#c9dedc','#8fbdb8')}),ceil:0xe0ecec,la:0xe5ffff,lb:0xc8eaff,trim:0xeef4f2},
+    lobby: { floor: LM({ map: TEXS.checker(), rough: 0.22 }), wall: LM({ map: TEXS.plaster('#5a2a2a', '#2a1410') }), ceil: 0x2a1a14, la: 0xffe0b0, lb: 0xffd090, trim: 0xb08a4a, gilt: true },
     pub: { floor: LM({ map: TEXS.planks(false) }), wall: LM({ map: TEXS.plaster('#22402e') }), ceil: 0x1c0f08, la: 0xffb36b, lb: 0xffd2a0 }
   }[kind];
   R.lights = [P_.la, P_.lb];
   plane(16, 12, P_.floor, 0.01, -Math.PI / 2);
-  plane(16, 12, LM(P_.ceil), H, Math.PI / 2);
+  plane(16, 12, LM({ map: TEXS.ceiling(P_.ceil) }), H, Math.PI / 2);
+  if (P_.trim != null) {                                                  // skirting, cornice and (in the bar) ceiling beams close every junction
+    const trim = LM({ color: P_.trim, rough: P_.gilt ? 0.35 : 0.7, metal: P_.gilt ? 0.8 : 0 });
+    for (const [w, d, x, z] of [[16, 0.06, 0, -5.97], [0.06, 12, -7.97, 0], [0.06, 12, 7.97, 0], [7, 0.06, -4.5, 5.97], [7, 0.06, 4.5, 5.97]]) { box(w, 0.16, d, trim, x, 0, z); box(w + (w > 1 ? 0 : 0.1), 0.14, d + (d > 1 ? 0 : 0.1), trim, x, H - 0.14, z); }
+    if (P_.beams) for (let i = -2; i <= 2; i++) box(0.28, 0.3, 12, trim, i * 3.2, H - 0.3, 0);
+  }
   box(16.8, H, 0.4, P_.wall, 0, 0, -6.2, 8); box(0.4, H, 12.8, P_.wall, -8.2, 0, 0, 8); box(0.4, H, 12.8, P_.wall, 8.2, 0, 0, 8);
   box(7.1, H, 0.4, P_.wall, -4.45, 0, 6.2, 8); box(7.1, H, 0.4, P_.wall, 4.45, 0, 6.2, 8); box(1.8, H - 2.7, 0.4, P_.wall, 0, 2.7, 6.2);
   const ip = new THREE.Group(); ip.position.set(ox - 0.8, 0, oz + 6.02); scene.add(ip);
@@ -10510,7 +10627,7 @@ areaTravelButton.onclick=travelBetweenCityAndPort;CC_GAME.travelBetweenCityAndPo
 // Architectural bases use the existing footprints, automatic doors and streamed interior pool.
 const GROUND_FLOORS={data:null,promise:null,byBuilding:new Map(),materials:null,review:[],installed:0,pending:new Map(),nextStream:0,signs:new Map()};
 function initGroundFloors(){return GROUND_FLOORS.promise||(GROUND_FLOORS.promise=geographicJSON('geodata/ground-floors/manifest.json').then(data=>{GROUND_FLOORS.data=data;for(const e of data.entries)GROUND_FLOORS.byBuilding.set(e.id,e);GROUND_FLOORS.review=data.review;return data;}));}
-function groundFloorMaterials(){if(GROUND_FLOORS.materials)return GROUND_FLOORS.materials;const a=storeAssets();return GROUND_FLOORS.materials={base:[a.materials[0],a.materials[1],a.materials[8]],trim:a.materials[9],window:new THREE.MeshStandardMaterial({color:0x6c9298,roughness:.28,metalness:.5,emissive:0x102429,emissiveIntensity:.12})};}
+function groundFloorMaterials(){if(GROUND_FLOORS.materials)return GROUND_FLOORS.materials;const a=storeAssets();return GROUND_FLOORS.materials={base:[a.materials[0],a.materials[1],a.materials[8]].map(m=>typeof ARCH==='undefined'?m:ARCH.finish(m.clone(),.75)),trim:a.materials[9],window:new THREE.MeshStandardMaterial({color:0x6c9298,roughness:.28,metalness:.5,emissive:0x102429,emissiveIntensity:.12})};}
 // Split triangles at the real lobby boundary, interpolating original normals and UVs.
 // Upper surfaces keep exactly their existing material, texture coordinates and positions.
 function groundFloorGeometry(geometry,height,baseIndex){if(!geometry.attributes.normal)geometry.computeVertexNormals();const out={position:[],normal:[],uv:[]},groups=[],pos=geometry.attributes.position,n=geometry.attributes.normal,uv=geometry.attributes.uv,index=geometry.index;const emit=poly=>{for(let j=1;j<poly.length-1;j++)for(const v of [poly[0],poly[j],poly[j+1]]){out.position.push(...v.world);out.normal.push(...v.normal);out.uv.push(...v.uv);}};for(const g of geometry.groups.length?geometry.groups:[{start:0,count:index?index.count:pos.count,materialIndex:0}]){const triangles=[];for(let i=g.start;i<g.start+g.count;i+=3){const tri=[];for(let j=0;j<3;j++){const k=index?index.getX(i+j):i+j,world=[pos.getX(k),pos.getY(k),pos.getZ(k)];tri.push({world,p:world,normal:[n.getX(k),n.getY(k),n.getZ(k)],uv:uv?[uv.getX(k),uv.getY(k)]:[0,0]});}triangles.push(tri);}for(const lower of [false,true]){const start=out.position.length/3;for(const tri of triangles)emit(storeClipPolygon(tri,1,height,!lower));groups.push({start,count:out.position.length/3-start,materialIndex:lower?baseIndex:g.materialIndex});}}const result=new THREE.BufferGeometry();for(const [k,a]of Object.entries(out))result.setAttribute(k,new THREE.Float32BufferAttribute(a,k==='uv'?2:3));for(const g of groups)if(g.count)result.addGroup(g.start,g.count,g.materialIndex);geometry.dispose();return result;}
@@ -10717,7 +10834,7 @@ CC_GAME.onGeographicStart=()=>{if(!geographicLayoutRequested())return;const port
 // Generated architecture occupies only approved OSM building footprints, streamed with floor cells.
 const MAPPED_CITY={materials:null,colliders:new Map(),active:new Set(),cell:null,groups:new Map(),revision:0,buildings:0,work:Promise.resolve()};
 function mappedCityMaterials(){if(MAPPED_CITY.materials)return MAPPED_CITY.materials;const source=new Map();CYBER.city.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))source.set(m.userData?.cyber||m.name,m);});const fallback=source.get('PANEL')||ground.material;const facades=['FAC_stucco','FAC_aqua','FAC_office','FAC_glass'].map(n=>source.get(n)||fallback),roof=source.get('ROOF')||fallback,neon=['NEON_ff2bd6','NEON_39ff88','NEON_00e5ff','NEON_ffe7c2','NEON_9d4dff'].map(n=>{const m=source.get(n);return new THREE.LineBasicMaterial({color:m?.emissive||m?.color||0x70e1d1});});return MAPPED_CITY.materials={facades,roof,neon};}
-async function loadMappedBuildings(cell,parent){const data=BRICKELL_GEOGRAPHY.data,entry=data.generatedBuildingIndex?.find(q=>q.file===cell.file);if(!entry)return;await initWalkInStores();await initGroundFloors();const content=await geographicJSON('geodata/density/'+entry.file);return queueMappedCityGeometry(async()=>{const m=mappedCityMaterials(),batches=new Map(),lines=Array.from({length:5},()=>[]),colliders=[];function append(key,material,geometry,start,count){let b=batches.get(key);if(!b){b={material,position:[],normal:[],uv:[]};batches.set(key,b);}for(const name of ['position','normal','uv']){const a=geometry.attributes[name];for(let i=start;i<start+count;i++)for(let k=0;k<a.itemSize;k++)b[name].push(a.array[i*a.itemSize+k]);}}
+async function loadMappedBuildings(cell,parent){const data=BRICKELL_GEOGRAPHY.data,entry=data.generatedBuildingIndex?.find(q=>q.file===cell.file);if(!entry)return;await initWalkInStores();await initGroundFloors();const content=await geographicJSON('geodata/density/'+entry.file);return queueMappedCityGeometry(async()=>{const m=mappedCityMaterials(),batches=new Map(),lines=Array.from({length:5},()=>[]),colliders=[];function append(key,material,geometry,start,count){let b=batches.get(key);if(!b){b={material,position:[],normal:[],uv:[]};batches.set(key,b);}for(const name of ['position','normal','uv']){const a=geometry.attributes[name],facade=name==='uv'&&key.startsWith('facade');for(let i=start;i<start+count;i++)for(let k=0;k<a.itemSize;k++){const v=a.array[i*a.itemSize+k];b[name].push(facade?k?1+(v-1)/12:v/12:v);}}}   // facade tiles are 12 m square (four 3 m floors), not one metre
  let sliceStarted=performance.now();for(const q of content.buildings){const base=GROUND_FLOORS.byBuilding.get(q.id),storefront=WALKIN_STORES.byBuilding.get(q.id)||base?.lobby;const rings=q.footprint.coordinates,origin=q.center,shape=new THREE.Shape(rings[0].map(p=>new THREE.Vector2(p[0]-origin[0],-(p[1]-origin[1]))));for(const ring of rings.slice(1))shape.holes.push(new THREE.Path(ring.map(p=>new THREE.Vector2(p[0]-origin[0],-(p[1]-origin[1])))));let geometry=new THREE.ExtrudeGeometry(shape,{depth:q.height,bevelEnabled:false,steps:1,curveSegments:1});geometry.rotateX(-Math.PI/2);geometry.translate(origin[0],.07,origin[1]);if(base)geometry=groundFloorGeometry(geometry,base.height+.07,2);geometry=walkInFacadeGeometry(geometry,storefront);for(const group of geometry.groups)append(group.materialIndex===2?'base'+base.variant:group.materialIndex?'facade'+q.style:'roof',group.materialIndex===2?groundFloorMaterials().base[base.variant]:group.materialIndex?m.facades[q.style]:m.roof,geometry,group.start,group.count);
   if(base)groundFloorDetails(q,base,append);const levels=[q.height,...(q.height>14?[base?.height||4.2,q.height*.5]:[base?.height||3])];for(const ring of rings)for(let i=1;i<ring.length;i++){const a=ring[i-1],b=ring[i];for(const y of levels)lines[q.accent].push(a[0],y+.08,a[1],b[0],y+.08,b[1]);const length=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(length/2)),cuts=Array.from({length:n+1},(_,i)=>i/n);if(storefront){const pa=storeLocal(storefront,...a),pb=storeLocal(storefront,...b);if(Math.abs(pa[1])<.05&&Math.abs(pb[1])<.05)for(const edge of [-storefront.width/2,storefront.width/2]){const t=(edge-pa[0])/(pb[0]-pa[0]);if(t>0&&t<1)cuts.push(t);}}cuts.sort((a,b)=>a-b);for(let j=0;j<cuts.length-1;j++){const x0=a[0]+(b[0]-a[0])*cuts[j],z0=a[1]+(b[1]-a[1])*cuts[j],x1=a[0]+(b[0]-a[0])*cuts[j+1],z1=a[1]+(b[1]-a[1])*cuts[j+1];colliders.push({x0:Math.min(x0,x1)-.06,x1:Math.max(x0,x1)+.06,z0:Math.min(z0,z1)-.06,z1:Math.max(z0,z1)+.06,y0:walkInWallBase(storefront,[x0,z0],[x1,z1]),h:q.height+.07,mappedBuilding:true});}}
   const probe=new THREE.Mesh(geometry,m.roof);indexPortFloors(probe,BRICKELL_GEOGRAPHY.floorGrid,false);geometry.dispose();if(storefront?.architecturalLobby)queueArchitecturalLobby(storefront,parent);else installWalkInStore(storefront,parent);MAPPED_CITY.buildings++;if(performance.now()-sliceStarted>6){await new Promise(requestAnimationFrame);sliceStarted=performance.now();}
@@ -10839,7 +10956,7 @@ function storeDoorState(state,actors,dt){let near=false,hold=false;for(const a o
 function storeClipPolygon(poly,axis,value,greater){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],inside=greater?a.p[axis]>=value:a.p[axis]<=value,next=greater?b.p[axis]>=value:b.p[axis]<=value;if(inside)out.push(a);if(inside!==next){const t=(value-a.p[axis])/(b.p[axis]-a.p[axis]),lerp=(a,b)=>a.map((v,k)=>v+(b[k]-v)*t);out.push({p:lerp(a.p,b.p),world:lerp(a.world,b.world),normal:lerp(a.normal,b.normal),uv:lerp(a.uv,b.uv)});}}return out;}
 function walkInFacadeGeometry(geometry,spec){if(!spec)return geometry;const out={position:[],normal:[],uv:[]},groups=[];const emit=poly=>{for(let k=1;k<poly.length-1;k++)for(const v of [poly[0],poly[k],poly[k+1]]){out.position.push(...v.world);out.normal.push(...v.normal);out.uv.push(...v.uv);}};const pos=geometry.attributes.position,normal=geometry.attributes.normal,uv=geometry.attributes.uv;for(const group of geometry.groups){const start=out.position.length/3;for(let i=group.start;i<group.start+group.count;i+=3){const tri=[];for(let j=0;j<3;j++){const k=i+j,world=[pos.getX(k),pos.getY(k),pos.getZ(k)],local=storeLocal(spec,world[0],world[2]);tri.push({world,p:[local[0],world[1],local[1]],normal:[normal.getX(k),normal.getY(k),normal.getZ(k)],uv:[uv.getX(k),uv.getY(k)]});}if((group.materialIndex===1||group.materialIndex===2)&&tri.every(v=>Math.abs(v.p[2])<.025)){emit(storeClipPolygon(tri,0,-spec.width/2,false));emit(storeClipPolygon(tri,0,spec.width/2,true));emit(storeClipPolygon(storeClipPolygon(storeClipPolygon(tri,0,-spec.width/2,true),0,spec.width/2,false),1,spec.facadeHeight||3.47,true));}else emit(tri);}groups.push({start,count:out.position.length/3-start,materialIndex:group.materialIndex});}const result=new THREE.BufferGeometry();for(const [key,data]of Object.entries(out))result.setAttribute(key,new THREE.Float32BufferAttribute(data,key==='uv'?2:3));for(const g of groups)result.addGroup(g.start,g.count,g.materialIndex);geometry.dispose();return result;}
 function walkInWallBase(spec,a,b){if(!spec)return .02;const p=storeLocal(spec,(a[0]+b[0])/2,(a[1]+b[1])/2);return Math.abs(p[1])<.05&&Math.abs(p[0])<spec.width/2?spec.facadeHeight||3.47:.02;}
-function storeAssets(){if(WALKIN_STORES.assets)return WALKIN_STORES.assets;const colors=[0x293139,0x60736e,0x8b594b,0x26354b,0x4a314b,0x857549,0x6cb7b1,0xb5547d,0xe0d5b3,0x181d24];const materials=colors.map(color=>new THREE.MeshStandardMaterial({color,roughness:.7,metalness:.12,emissive:color,emissiveIntensity:.13}));materials.push(new THREE.MeshStandardMaterial({color:0xb4c9ca,metalness:.95,roughness:.15,envMap:CYBER.probeEnv||null}));const screen=document.createElement('canvas');screen.width=256;screen.height=128;const sc=screen.getContext('2d');sc.fillStyle='#061820';sc.fillRect(0,0,256,128);sc.strokeStyle='#5fbab7';for(let i=0;i<7;i++){sc.beginPath();sc.moveTo(12,35+i*12);sc.lineTo(244,35+i*12);sc.stroke();}sc.fillStyle='#b6fff2';sc.font='bold 21px monospace';sc.fillText('SIGNAL // 2099',16,25);materials.push(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(screen)}));const art=document.createElement('canvas');art.width=128;art.height=256;const ac=art.getContext('2d');ac.fillStyle='#21172b';ac.fillRect(0,0,128,256);ac.strokeStyle='#eeb36c';ac.lineWidth=3;for(let i=0;i<5;i++){ac.beginPath();ac.ellipse(64,128,16+i*8,25+i*16,i*.45,0,Math.PI*2);ac.stroke();}materials.push(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(art)}));materials.push(new THREE.MeshBasicMaterial({color:0xb9e8e2}));const glow=new THREE.MeshBasicMaterial({color:0x9ce9e0}),glass=new THREE.MeshStandardMaterial({color:0x9dd4db,transparent:true,opacity:.14,roughness:.2,metalness:0,depthWrite:false});materials.push(glass);return WALKIN_STORES.assets={box:new THREE.BoxGeometry(1,1,1),cylinder:new THREE.CylinderGeometry(.5,.5,1,12),materials,glow,glass};}
+function storeAssets(){if(WALKIN_STORES.assets)return WALKIN_STORES.assets;const colors=[0x293139,0x60736e,0x8b594b,0x26354b,0x4a314b,0x857549,0x6cb7b1,0xb5547d,0xe0d5b3,0x181d24];const materials=colors.map(color=>{const m=new THREE.MeshStandardMaterial({color,roughness:.7,metalness:.12,emissive:color,emissiveIntensity:.13});return typeof ARCH==='undefined'?m:ARCH.finish(m,.55);});materials.push(new THREE.MeshStandardMaterial({color:0xb4c9ca,metalness:.95,roughness:.15,envMap:CYBER.probeEnv||null}));const screen=document.createElement('canvas');screen.width=256;screen.height=128;const sc=screen.getContext('2d');sc.fillStyle='#061820';sc.fillRect(0,0,256,128);sc.strokeStyle='#5fbab7';for(let i=0;i<7;i++){sc.beginPath();sc.moveTo(12,35+i*12);sc.lineTo(244,35+i*12);sc.stroke();}sc.fillStyle='#b6fff2';sc.font='bold 21px monospace';sc.fillText('SIGNAL // 2099',16,25);materials.push(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(screen)}));const art=document.createElement('canvas');art.width=128;art.height=256;const ac=art.getContext('2d');ac.fillStyle='#21172b';ac.fillRect(0,0,128,256);ac.strokeStyle='#eeb36c';ac.lineWidth=3;for(let i=0;i<5;i++){ac.beginPath();ac.ellipse(64,128,16+i*8,25+i*16,i*.45,0,Math.PI*2);ac.stroke();}materials.push(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(art)}));materials.push(new THREE.MeshBasicMaterial({color:0xb9e8e2}));const glow=new THREE.MeshBasicMaterial({color:0x9ce9e0}),glass=new THREE.MeshStandardMaterial({color:0x9dd4db,transparent:true,opacity:.14,roughness:.2,metalness:0,depthWrite:false});materials.push(glass);return WALKIN_STORES.assets={box:new THREE.BoxGeometry(1,1,1),cylinder:new THREE.CylinderGeometry(.5,.5,1,12),materials,glow,glass};}
 function storeCollider(s,x,y,z,w,h,d){const corners=[storeWorld(s,x-w/2,z-d/2),storeWorld(s,x+w/2,z-d/2),storeWorld(s,x+w/2,z+d/2),storeWorld(s,x-w/2,z+d/2)];return {x0:Math.min(...corners.map(p=>p[0])),x1:Math.max(...corners.map(p=>p[0])),z0:Math.min(...corners.map(p=>p[1])),z1:Math.max(...corners.map(p=>p[1])),y0:y+.07,h:y+h+.07,walkInStore:s.id,storeShape:{spec:s,x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2}};}
 function storeRoot(spec){const root=new THREE.Group();root.name=spec.name+' / walk-in';root.matrixAutoUpdate=false;root.matrix.set(spec.u[0],0,spec.inward[0],spec.origin[0],0,1,0,.07,spec.u[1],0,spec.inward[1],spec.origin[1],0,0,0,1);root.updateMatrixWorld(true);return root;}
 // Phase 3A: four existing business signs only; original resources and collision stay owned by the store.

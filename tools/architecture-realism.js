@@ -157,11 +157,37 @@ const ARCH = (function () {
   function litWindows(material, grid, lit) {
     material.onBeforeCompile = shader => {
       shader.uniforms.uArchTime = time; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) };
-      shader.fragmentShader = 'uniform float uArchTime; uniform vec3 uArchGrid;\n' + shader.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      shader.vertexShader = 'varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = `uniform float uArchTime; uniform vec3 uArchGrid; varying vec3 vArchWorld;
+        float archHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+        float archNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(archHash(i), archHash(i + vec2(1.0, 0.0)), f.x), mix(archHash(i + vec2(0.0, 1.0)), archHash(i + vec2(1.0, 1.0)), f.x), f.y); }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        { vec3 archFn = normalize(cross(dFdx(vArchWorld), dFdy(vArchWorld))); vec2 archAlong = abs(archFn.x) > abs(archFn.z) ? vArchWorld.zy : vArchWorld.xy;
+          float archBlock = archNoise(vArchWorld.xz * 0.03 + 7.0), archRun = smoothstep(0.5, 0.95, archNoise(vec2(archAlong.x * 1.7, archAlong.y * 0.09)));
+          diffuseColor.rgb *= (0.8 + 0.4 * archBlock) * (1.0 - 0.28 * archRun) * mix(0.66, 1.0, smoothstep(0.3, 5.5, vArchWorld.y));                  // each block ages differently; runs of dirt; splash zone at street level
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.08, 1.0, 0.9), archNoise(vArchWorld.xz * 0.011 + 31.0)); }`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         #ifdef USE_EMISSIVEMAP
-        { vec2 archCell = floor(vUv * uArchGrid.xy); float a1 = fract(sin(dot(archCell, vec2(127.1, 311.7))) * 43758.5453), a2 = fract(a1 * 57.31), a3 = fract(a1 * 113.97);
+        { vec2 archG = vUv * uArchGrid.xy, archCell = floor(archG), archP = fract(archG);
+          float a1 = fract(sin(dot(archCell, vec2(127.1, 311.7))) * 43758.5453), a2 = fract(a1 * 57.31), a3 = fract(a1 * 113.97);
           vec3 archTint = a3 < 0.62 ? vec3(1.0, 0.76, 0.48) : a3 < 0.87 ? vec3(0.8, 0.92, 1.1) : a3 < 0.95 ? vec3(0.35, 0.6, 1.25) * (0.75 + 0.25 * sin(uArchTime * (5.0 + a2 * 9.0) + a1 * 40.0)) : a3 < 0.975 ? vec3(1.1, 0.3, 0.8) : vec3(0.25, 1.0, 0.95);
-          totalEmissiveRadiance *= step(uArchGrid.z, a1) * mix(0.4, 1.2, a2) * archTint; }
+          float archOn = step(uArchGrid.z, a1) * mix(0.4, 1.2, a2), archShade = 1.0;
+          // Interior mapping: each lit window opens onto a room with real depth. The view ray is traced to the
+          // room's side walls, floor, ceiling or back wall, so the interior shifts correctly as the camera moves.
+          vec3 archD1 = dFdx(vViewPosition), archD2 = dFdy(vViewPosition); vec2 archU1 = dFdx(archG), archU2 = dFdy(archG);
+          float archDet = archU1.x * archU2.y - archU1.y * archU2.x;
+          if (abs(archDet) > 1e-10) {
+            vec3 archT = (archD2 * archU1.y - archD1 * archU2.y) / archDet, archB = (archD1 * archU2.x - archD2 * archU1.x) / archDet;   // one cell across, one cell down
+            vec3 archV = normalize(vViewPosition), archN = normalize(cross(archT, archB)); if (dot(archN, archV) < 0.0) archN = -archN;
+            float archW = max(length(archT), 1e-4), archH = max(length(archB), 1e-4), archDepth = 1.1 + a2 * 0.7;
+            vec3 archRay = vec3(-dot(archV, archT) / (archW * archW), -dot(archV, archB) / (archH * archH), max(dot(archV, archN), 1e-3) / (0.5 * (archW + archH)));
+            vec3 archStep = vec3(archRay.x > 0.0 ? (1.0 - archP.x) / archRay.x : -archP.x / min(archRay.x, -1e-5), archRay.y > 0.0 ? (1.0 - archP.y) / archRay.y : -archP.y / min(archRay.y, -1e-5), archDepth / archRay.z);
+            float archHitT = min(archStep.x, min(archStep.y, archStep.z)); vec3 archHit = vec3(archP, 0.0) + archRay * archHitT;
+            if (archHitT == archStep.z) { archShade = 0.78 - 0.22 * archHit.y; float archF = fract(a2 * 7.0) * 0.5; archShade *= 1.0 - 0.5 * step(0.6, archHit.y) * step(archF, archHit.x) * step(archHit.x, archF + 0.38); archShade += 0.16 * step(0.2, archHit.y) * step(archHit.y, 0.5) * step(1.0 - archF - 0.22, archHit.x) * step(archHit.x, 1.0 - archF); }   // back wall, furniture, a picture
+            else if (archHitT == archStep.y) archShade = archRay.y > 0.0 ? 0.3 : 0.85 + 0.6 * smoothstep(0.3, 0.0, length(vec2(archHit.x - 0.5, archHit.z / archDepth - 0.45)));   // floor, or ceiling with its light
+            else archShade = 0.52;                                                                                                                              // side walls
+            archShade *= 1.0 - 0.3 * archHit.z / archDepth;
+          }
+          float archPane = dot(emissiveColor.rgb, vec3(0.3333));      // blinds, curtains and mullions stay on the glass plane
+          totalEmissiveRadiance = emissive * archOn * archTint * archShade * smoothstep(0.02, 0.18, archPane) * mix(0.6, 1.0, archPane) * 1.45; }
         #endif`);
     };
     material.customProgramCacheKey = () => 'arch-lit-windows';
@@ -180,34 +206,56 @@ const ARCH = (function () {
             vec2 archAlong = abs(archN.x) > abs(archN.z) ? vArchWorld.zy : vArchWorld.xy;
             archStain = mix(archNoise(vArchWorld.xz * 0.45), archNoise(archAlong * vec2(0.5, 0.35)), archWall) * 0.65 + archNoise(vArchWorld.xz * 2.3 + vArchWorld.y * 1.7) * 0.35;
             archStreak = archWall * smoothstep(0.55, 0.95, archNoise(vec2(archAlong.x * 2.6, archAlong.y * 0.16)));
-            diffuseColor.rgb *= (1.0 - uArchWear * 0.5) + uArchWear * 0.62 * archStain; diffuseColor.rgb *= 1.0 - uArchWear * 0.45 * archStreak; }`)
+            vec2 archJoint = abs(fract(archAlong * vec2(0.4167, 0.3125)) - 0.5); float archSeam = archWall * smoothstep(0.487, 0.497, max(archJoint.x, archJoint.y));   // formwork joints, 2.4 m by 3.2 m
+            diffuseColor.rgb *= (1.0 - uArchWear * 0.5) + uArchWear * 0.62 * archStain; diffuseColor.rgb *= (1.0 - uArchWear * 0.45 * archStreak) * (1.0 - 0.3 * archSeam); }`)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + (archStain - 0.55) * 0.5 * uArchWear - archStreak * 0.3 * uArchWear, 0.06, 1.0);');
     };
     material.customProgramCacheKey = () => 'arch-weather';
   }
-  const FACADES = { FAC_stucco: 'stucco', FAC_aqua: 'aqua', FAC_office: 'office', FAC_glass: 'condo', SKY_condo: 'condo', SKY_aqua: 'aqua', SKY_office: 'office' };
-  const WEATHERED = { SLAB: 0.8, PANEL: 0.8, LEDGE: 0.7, ROOF: 0.9, DECK: 0.5, TRIM: 0.4, AC: 0.5 };
+  // The building recipe registry. Any material named here is restyled when its model loads. A facade name that is
+  // not listed but starts with FAC_ or SKY_ still gets one of the four styles, so new buildings pick up the look
+  // without further work; call ARCH.upgrade(root) on a new model, or ARCH.finish / ARCH.style on a new material.
+  const FACADES = { FAC_stucco: 'stucco', FAC_aqua: 'aqua', FAC_office: 'office', FAC_glass: 'condo', SKY_condo: 'condo', SKY_aqua: 'aqua', SKY_office: 'office', TW_GLASS: 'office' };
+  const TILE = { TW_GLASS: [3.7 / 12, 3.26 / 12] };                     // facade tiles are 12 m square; models mapped at another scale say so here
+  const WEATHERED = { SLAB: 0.8, PANEL: 0.8, LEDGE: 0.7, ROOF: 0.9, DECK: 0.5, TRIM: 0.4, AC: 0.5, TW_BAND: 0.5, TW_STONE: 0.5, TW_QUAY: 0.8, TW_PAD: 0.6, JX_CONC: 0.9, JX_FLOOR: 0.7, PLANTER: 0.6, KERB: 0.6 };
+  const STYLE_KEYS = ['stucco', 'aqua', 'office', 'condo'];
+  const styleFor = name => FACADES[name] || (/^(FAC_|SKY_)/.test(name) ? STYLE_KEYS[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % 4] : null);
+  const scaled = new Map();
+  function tiled(key, set, tile) {                                      // the same images at another tile size
+    if (!tile) return set; const id = key + tile.join(','); let out = scaled.get(id);
+    if (!out) { out = { grid: set.grid, lit: set.lit }; for (const k of ['map', 'emissiveMap', 'roughnessMap', 'normalMap']) { const t = set[k].clone(); t.repeat.set(tile[0], tile[1]); t.needsUpdate = true; out[k] = t; ours.add(t); } out.metalnessMap = out.roughnessMap; scaled.set(id, out); }
+    return out;
+  }
+  function finish(material, amount = 0.7) { if (!material || !material.isMeshStandardMaterial || upgraded.has(material)) return material; upgraded.add(material); weather(material, amount); material.needsUpdate = true; return material; }
+  function style(material, key, tile) { if (material && material.isMeshStandardMaterial && !upgraded.has(material) && STYLE_KEYS.includes(key)) { jobs.push([material, key, tile || null, 'FAC_']); pump(); } return material; }
   const sets = {}, upgraded = new Set(), ours = new Set();
-  function upgrade(root) {
-    const materials = new Map(); root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.userData && m.userData.cyber && !upgraded.has(m)) materials.set(m, m.userData.cyber); });
-    const jobs = [];
-    for (const [m, name] of materials) {
-      if (!m.isMeshStandardMaterial) continue;
-      if (WEATHERED[name] != null) { upgraded.add(m); weather(m, WEATHERED[name]); m.needsUpdate = true; }
-      else if (FACADES[name] || name === 'SHOP') jobs.push([m, name]);
-    }
-    // One texture set per frame so the work never shows up as a hitch.
+  const jobs = []; let pumping = false;
+  // One texture set per frame so the work never shows up as a hitch.
+  function pump() {
+    if (pumping) return; pumping = true;
     const next = () => {
-      const job = jobs.shift(); if (!job) return;
-      const [m, name] = job, key = name === 'SHOP' ? 'shop' : FACADES[name], fresh = !sets[key], set = sets[key] || (sets[key] = key === 'shop' ? storefronts() : facade(key));
-      if (fresh) for (const k of ['map', 'emissiveMap', 'roughnessMap', 'normalMap']) ours.add(set[k]);
+      const job = jobs.shift(); if (!job) { pumping = false; return; }
+      const [m, key, tile, name] = job, fresh = !sets[key], base = sets[key] || (sets[key] = key === 'shop' ? storefronts() : facade(key));
+      if (fresh) for (const k of ['map', 'emissiveMap', 'roughnessMap', 'normalMap']) ours.add(base[k]);
+      const set = tiled(key, base, tile);
       for (const k of ['map', 'emissiveMap', 'roughnessMap', 'metalnessMap', 'normalMap']) { const old = m[k]; m[k] = set[k]; if (old && !ours.has(old)) old.dispose(); }
       m.roughness = 1; m.metalness = 1; m.normalScale.set(1, 1); m.color.setRGB(1, 1, 1); m.emissive.setRGB(1, 1, 1);
-      if (name === 'SHOP') m.emissiveIntensity = 1.0; else { m.emissiveIntensity = name.startsWith('SKY_') ? 1.5 : 1.1; litWindows(m, set.grid, set.lit); }
+      if (key === 'shop') m.emissiveIntensity = 1.0; else { m.emissiveIntensity = name.startsWith('SKY_') ? 1.5 : 1.1; litWindows(m, set.grid, set.lit); }
       if (CYBER.probeEnv) { m.envMap = CYBER.probeEnv; m.envMapIntensity = 0.55; }
       upgraded.add(m); m.needsUpdate = true; setTimeout(next, 0);
     };
     setTimeout(next, 0);
+  }
+  function upgrade(root) {
+    const materials = new Map(); root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.userData && m.userData.cyber && !upgraded.has(m)) materials.set(m, m.userData.cyber); });
+    for (const [m, name] of materials) {
+      if (m.isMeshBasicMaterial && name.startsWith('NEON_')) { upgraded.add(m); m.color.multiplyScalar(name === 'NEON_ffe7c2' || name === 'NEON_dff6ff' || name === 'NEON_ffffff' ? 0.36 : 0.82); continue; }   // white soffit bands were brighter than any real fitting
+      if (!m.isMeshStandardMaterial) continue;
+      if (WEATHERED[name] != null) finish(m, WEATHERED[name]);
+      else if (name === 'SHOP') jobs.push([m, 'shop', null, name]);
+      else if (styleFor(name)) jobs.push([m, styleFor(name), TILE[name] || null, name]);
+    }
+    pump();
   }
 
   /* ---- signage: blade signs over the pavement, podium billboards, rooftop beacons ---- */
@@ -295,5 +343,5 @@ const ARCH = (function () {
     time.value = t % 3600;
     if (dressing) { dressing.visible = !!(CYBER.city && CYBER.city.visible); if (beaconMaterial) { const p = Math.pow(Math.max(0, Math.sin(t * 2.1)), 6); beaconMaterial.color.setRGB(0.25 + 2.4 * p, 0.03 + 0.2 * p, 0.02 + 0.12 * p); } }
   }
-  return { upgrade, dress, update, time };
+  return { upgrade, finish, style, dress, update, time, FACADES, WEATHERED, TILE };
 })();
