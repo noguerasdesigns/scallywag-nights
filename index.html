@@ -2640,7 +2640,7 @@ const ARCH = (function () {
         float gH(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
         float gN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }
         float gCrackAt(vec2 p) { float a = abs(gN(p * 0.55 + 20.0) - 0.5), b = abs(gN(p * 1.9 + 40.0) - 0.5);
-          return clamp((1.0 - smoothstep(0.004, 0.012, a)) * smoothstep(0.45, 0.6, gN(p * 0.11 + 50.0)) + (1.0 - smoothstep(0.006, 0.02, b)) * smoothstep(0.62, 0.72, gN(p * 0.09 + 70.0)), 0.0, 1.0); }
+          return clamp((1.0 - smoothstep(0.0015, 0.005, a)) * smoothstep(0.5, 0.62, gN(p * 0.11 + 50.0)) + (1.0 - smoothstep(0.003, 0.009, b)) * smoothstep(0.62, 0.72, gN(p * 0.09 + 70.0)), 0.0, 1.0); }
         float gSlabJoint(vec2 p) { vec2 l = abs(fract(p / 1.5) - 0.5); return 1.0 - smoothstep(0.006, 0.022, (0.5 - max(l.x, l.y)) * 1.5); }
         float gBrickJoint(vec2 p) { vec2 b = p / vec2(0.2, 0.1); b.x += 0.5 * mod(floor(b.y), 2.0); vec2 l = abs(fract(b) - 0.5); return smoothstep(0.4, 0.48, max(l.x, l.y * 1.0)); }
         float gHeight(vec2 p, float band) {
@@ -2665,7 +2665,7 @@ const ARCH = (function () {
           float gAgg = mix(0.5, gN(gp * 46.0) * 0.55 + gN(gp * 110.0) * 0.45, gNear), gMacro = gN(gp * 0.06 + 3.0) * 0.6 + gN(gp * 0.31) * 0.4;
           float gBand = 0.0; vec3 c = diffuseColor.rgb; gRough = 0.0;
           #if GND_KIND == 0
-            vec2 gpc = floor(gp / vec2(11.0, 8.0)), gpl = fract(gp / vec2(11.0, 8.0)); float gph = step(0.72, gH(gpc));
+            vec2 gpc = floor(gp / vec2(11.0, 8.0)), gpl = fract(gp / vec2(11.0, 8.0)); float gph = step(0.9, gH(gpc));
             vec2 gps = vec2(0.25 + 0.4 * gH(gpc + 3.0), 0.2 + 0.35 * gH(gpc + 5.0)), gpd = abs(gpl - vec2(0.1 + 0.3 * gH(gpc + 9.0), 0.1 + 0.3 * gH(gpc + 11.0)) - gps * 0.5) - gps * 0.5;
             float gpm = max(gpd.x * 11.0, gpd.y * 8.0), gPatch = gph * (1.0 - smoothstep(-0.02, 0.02, gpm)), gSeal = gph * (1.0 - smoothstep(0.0, 0.05, abs(gpm)));   // utility repairs with a tar seal
             float gCrack = gCrackAt(gp) * (1.0 - smoothstep(25.0, 60.0, gDist));
@@ -2675,7 +2675,7 @@ const ARCH = (function () {
             float gGut = gIn * step(0.0, gEdge) * (1.0 - smoothstep(0.0, 0.9, gEdge));
             float gDrain = gIn * (1.0 - gCross) * step(0.06, gEdge) * step(gEdge, 0.5) * step(abs(gRun - 9.0), 0.45);
             c *= (0.72 + 0.56 * gAgg) * (0.8 + 0.4 * gMacro); c += vec3(0.006) * gNear * smoothstep(0.82, 0.96, gN(gp * 160.0));   // pale stones in the mix
-            c = mix(c, c * 0.6, gPatch); c *= (1.0 - 0.55 * gSeal) * (1.0 - 0.75 * gCrack) * (1.0 + 0.25 * gTrack) * (1.0 - 0.32 * gOil) * (1.0 - 0.4 * gGut);
+            c = mix(c, c * 0.8, gPatch); c *= (1.0 - 0.35 * gSeal) * (1.0 - 0.5 * gCrack) * (1.0 + 0.07 * gTrack * (0.4 + gMacro)) * (1.0 - 0.14 * gOil) * (1.0 - 0.3 * gGut);   // wear reads up close, not as stripes from a rooftop
             c = mix(c, vec3(0.03, 0.032, 0.036) * step(0.45, fract(gRun * 11.0)), gDrain);
             gRough = (gAgg - 0.5) * 0.12 - gTrack * 0.1 - gSeal * 0.25 - gOil * 0.12 - gPatch * 0.08 + gCrack * 0.2 - gDrain * 0.3;
           #elif GND_KIND == 1
@@ -2751,7 +2751,11 @@ const ARCH = (function () {
     material.onBeforeCompile = shader => {
       shader.uniforms.uArchTime = time; shader.uniforms.uLeaf = { value: new THREE.Vector2(base, kind) };
       shader.vertexShader = 'varying vec3 vGW; varying vec3 vLeafObj; uniform float uArchTime; uniform vec2 uLeaf;\n' + shader.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
-        { vec3 w = (modelMatrix * vec4(transformed, 1.0)).xyz; vLeafObj = w; float up = max(w.y - uLeaf.x, 0.0), lean = ${kind === 1 ? '0.0' : 'smoothstep(1.5, 9.0, up) * 0.16'};
+        { vec4 lp = vec4(transformed, 1.0);
+          #ifdef USE_INSTANCING
+            lp = instanceMatrix * lp;
+          #endif
+          vec3 w = (modelMatrix * lp).xyz; vLeafObj = w; float up = max(w.y - uLeaf.x, 0.0), lean = ${kind === 1 ? '0.0' : 'smoothstep(1.5, 9.0, up) * 0.16'};
           float ph = w.x * 0.045 + w.z * 0.038, gust = 0.6 + 0.4 * sin(uArchTime * 0.23 + ph * 0.4);
           vec3 off = vec3(sin(uArchTime * 0.9 + ph), 0.0, cos(uArchTime * 0.7 + ph * 1.3)) * lean * gust;                             // the whole palm leans together
           ${kind === 0 ? 'off += vec3(sin(uArchTime * 2.3 + w.x * 1.7 + w.y * 0.9), sin(uArchTime * 3.1 + w.z * 2.1 + w.x), cos(uArchTime * 2.7 + w.z * 1.5)) * 0.035 * gust * smoothstep(3.5, 7.0, up);' : ''}
@@ -2822,6 +2826,59 @@ const ARCH = (function () {
     };
     material.customProgramCacheKey = () => 'arch-shops';
   }
+  /* ---- real palms: the model's five flat blades per tree are replaced by a full crown of arching fronds. Each frond is
+     a bent, V-folded card carrying a painted frond (midrib and some sixty leaflets) with its gaps cut out, so a crown
+     of eighteen costs about 580 triangles and every palm in the city is one instanced draw call. ---- */
+  let frondTex = null, crownGeo = null;
+  function frondTexture() {
+    if (frondTex) return frondTex; const R = rng(57);
+    frondTex = textCanvas(256, 1024, (x, w, h) => {
+      x.clearRect(0, 0, w, h); const cx = w / 2;
+      for (let i = 0; i < 64; i++) for (const side of [-1, 1]) {
+        const t = i / 63, y = h * (0.97 - t * 0.95), len = w * 0.47 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.7) * 0.94 + 0.08), 0.8) * (0.85 + R() * 0.3), up = h * (0.035 + 0.05 * t) * (0.7 + R() * 0.6), wd = 5.5 + R() * 3;
+        const dry = R() < 0.07, g = 70 + R() * 70; x.fillStyle = dry ? `rgb(${110 + R() * 40 | 0},${88 + R() * 30 | 0},40)` : `rgb(${g * 0.32 | 0},${g | 0},${g * 0.28 | 0})`;
+        x.beginPath(); x.moveTo(cx, y + wd); x.quadraticCurveTo(cx + side * len * 0.55, y - up * 0.35 + wd, cx + side * len, y - up); x.quadraticCurveTo(cx + side * len * 0.5, y - up * 0.55 - wd * 0.6, cx, y - wd * 0.4); x.closePath(); x.fill();
+        x.strokeStyle = 'rgba(190,220,120,0.25)'; x.lineWidth = 1; x.beginPath(); x.moveTo(cx, y); x.quadraticCurveTo(cx + side * len * 0.55, y - up * 0.45, cx + side * len, y - up); x.stroke();
+      }
+      const g = x.createLinearGradient(0, h, 0, 0); g.addColorStop(0, '#6f7a32'); g.addColorStop(1, '#3f6a22'); x.strokeStyle = g; x.lineCap = 'round';
+      for (let k = 0; k < 20; k++) { x.lineWidth = 9 - k * 0.38; x.beginPath(); x.moveTo(cx, h * (1 - k / 20)); x.lineTo(cx, h * (1 - (k + 1) / 20) - 1); x.stroke(); }
+    });
+    frondTex.anisotropy = 8; return frondTex;
+  }
+  function crownGeometry() {
+    if (crownGeo) return crownGeo; const R = rng(123), pos = [], uv = [], idx = [], SEG = 8, N = 18, v = new THREE.Vector3();
+    for (let f = 0; f < N; f++) {
+      const ring = f < 7 ? 0 : f < 13 ? 1 : 2, az = f * 2.399 + R() * 0.4, e0 = [0.2, 0.75, 1.2][ring] + (R() - 0.5) * 0.25, L = 3.4 * [1, 0.95, 0.72][ring] * (0.88 + R() * 0.24), droop = [1.45, 1.0, 0.45][ring] * (0.85 + R() * 0.3), W = 0.62 * (0.9 + R() * 0.2), twist = (R() - 0.5) * 0.5;
+      const ca = Math.cos(az), sa = Math.sin(az), base = pos.length / 3;
+      for (let k = 0; k <= SEG; k++) {
+        const t = k / SEG, out = L * t * Math.cos(e0 * (1 - t * 0.5)), y = L * (Math.sin(e0) * t - droop * 0.5 * t * t) + 0.1, wd = W * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, t * 1.05 + 0.02))), fold = 0.42 + t * 0.35 + twist * t;   // leaflets hang lower toward the tip
+        for (const [side, u] of [[-1, 0], [0, 0.5], [1, 1]]) { v.set(out * ca - side * wd * sa, y - Math.abs(side) * wd * Math.sin(fold), out * sa + side * wd * ca); pos.push(v.x, v.y, v.z); uv.push(u, t); }
+        if (k < SEG) { const a = base + k * 3; idx.push(a, a + 3, a + 1, a + 1, a + 3, a + 4, a + 1, a + 4, a + 2, a + 2, a + 4, a + 5); }
+      }
+    }
+    crownGeo = new THREE.BufferGeometry(); crownGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); crownGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); crownGeo.setIndex(idx); crownGeo.computeVertexNormals(); return crownGeo;
+  }
+  function islands(mesh) {                                                // world-space bounds of each separate part of a merged mesh
+    const pos = mesh.geometry.attributes.position, n = pos.count, parent = new Int32Array(n).map((_, i) => i), seen = new Map(), v = new THREE.Vector3();
+    const find = i => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; }, join = (a, b) => { a = find(a); b = find(b); if (a !== b) parent[b] = a; };
+    for (let i = 0; i < n; i++) { const k = pos.getX(i) + ',' + pos.getY(i) + ',' + pos.getZ(i), j = seen.get(k); if (j == null) seen.set(k, i); else join(j, i); }
+    const idx = mesh.geometry.index; for (let i = 0, c = idx ? idx.count : n; i + 2 < c; i += 3) { const a = idx ? idx.getX(i) : i, b = idx ? idx.getX(i + 1) : i + 1, d = idx ? idx.getX(i + 2) : i + 2; join(a, b); join(a, d); }
+    const norm = pos.normalized ? 1 / (pos.array instanceof Int16Array ? 32767 : pos.array instanceof Uint16Array ? 65535 : pos.array instanceof Int8Array ? 127 : 255) : 1, out = new Map(); mesh.updateMatrixWorld(true);
+    for (let i = 0; i < n; i++) { v.set(pos.getX(i) * norm, pos.getY(i) * norm, pos.getZ(i) * norm).applyMatrix4(mesh.matrixWorld); const r = find(i); let b = out.get(r); if (!b) out.set(r, b = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9, y0: 1e9, y1: -1e9 }); b.x0 = Math.min(b.x0, v.x); b.x1 = Math.max(b.x1, v.x); b.z0 = Math.min(b.z0, v.z); b.z1 = Math.max(b.z1, v.z); b.y0 = Math.min(b.y0, v.y); b.y1 = Math.max(b.y1, v.y); }
+    return [...out.values()];
+  }
+  function replant(root) {
+    const R = rng(808); let trunks = [], shafts = [], leaves = [], base = 0;
+    root.traverse(o => { if (!o.isMesh) return; const n = (o.material.userData && o.material.userData.cyber) || ''; if (n === 'TRUNK' || n === 'TW_PALM') { trunks.push(o); if (n === 'TW_PALM' && typeof TOWER !== 'undefined' && TOWER) base = TOWER.deck; } else if (n === 'CROWNSHAFT') shafts.push(o); else if (n === 'FROND' || n === 'TW_LEAF') leaves.push(o); });
+    if (!trunks.length || !leaves.length || root.userData.replanted) return; root.userData.replanted = true;
+    const tops = []; for (const m of shafts.length ? shafts : trunks) for (const b of islands(m)) if (b.x1 - b.x0 < 2.5 && b.z1 - b.z0 < 2.5 && b.y1 - base > 1.5) tops.push([(b.x0 + b.x1) / 2, b.y1, (b.z0 + b.z1) / 2]);
+    if (!tops.length) return; for (const m of leaves) m.visible = false;
+    const mat = new THREE.MeshStandardMaterial({ map: frondTexture(), alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.62, metalness: 0, color: 0xffffff }); mat.userData.cyber = 'FROND_CARD'; if (CYBER.probeEnv) { mat.envMap = CYBER.probeEnv; mat.envMapIntensity = 0.3; }
+    foliage(mat, 0, base); upgraded.add(mat);
+    const mesh = new THREE.InstancedMesh(crownGeometry(), mat, tops.length), o = new THREE.Object3D(); mesh.name = 'Palm crowns'; mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = false;
+    tops.forEach(([x, y, z], i) => { const k = Math.max(0.45, Math.min(1.08, (y - base) * 0.42 / 3.4)) * (0.9 + R() * 0.2); o.position.set(x, y - 0.25 * k, z); o.rotation.set((R() - 0.5) * 0.12, R() * 6.283, (R() - 0.5) * 0.12); o.scale.setScalar(k); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); });
+    mesh.instanceMatrix.needsUpdate = true; root.add(mesh); mesh.updateMatrixWorld(true);
+  }
   // Tag every vertex with the building it belongs to, so one shared facade material can still give each building its own look.
   function tagBuildings(geo) {
     if (geo.attributes.aBld || !geo.attributes.position) return; const pos = geo.attributes.position, n = pos.count, parent = new Int32Array(n).map((_, i) => i), seen = new Map();
@@ -2867,6 +2924,7 @@ const ARCH = (function () {
       else if (styleFor(name)) jobs.push([m, styleFor(name), TILE[name] || null, name]);
     }
     pump();
+    try { replant(root); } catch (e) { console.warn('[palms]', e.message); }
   }
 
   /* ---- signage: blade signs over the pavement, podium billboards, rooftop beacons ---- */
@@ -2881,6 +2939,56 @@ const ARCH = (function () {
   }
   function box(out, cx, cy, cz, sx, sy, sz) { const g = new THREE.BoxGeometry(sx, sy, sz).toNonIndexed(); g.translate(cx, cy, cz); out.position.push(...g.attributes.position.array); g.dispose(); }
   function mesh(out, material) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(out.position, 3)); if (out.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(out.uv, 2)); g.computeBoundingSphere(); const m = new THREE.Mesh(g, material); m.matrixAutoUpdate = false; return m; }
+  /* ---- city pass: the things a real street has and the light a real city gives off. Street furniture is instanced
+     (one draw call per kind) and collides; lamp heads glow and throw wider pools; the sky carries the city's glow. ---- */
+  let skyGlow = null, lampHalos = null;
+  function furnish() {
+    const R = rng(311), parts = (...g) => mergeGeos(g), at = (g, x, y, z) => { g.translate(x, y, z); return g; }, std = (o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.7, metalness: 0.2 }, o)); if (CYBER.probeEnv) { m.envMap = CYBER.probeEnv; m.envMapIntensity = 0.4; } return m; };
+    const cyl = (r0, r1, h, n = 12) => new THREE.CylinderGeometry(r0, r1, h, n), box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+    const kinds = {
+      hydrant: [parts(at(cyl(0.1, 0.12, 0.5), 0, 0.25, 0), at(new THREE.SphereGeometry(0.105, 12, 8, 0, 6.3, 0, 1.6), 0, 0.5, 0), at(cyl(0.035, 0.035, 0.08, 6), 0, 0.63, 0), at(cyl(0.15, 0.15, 0.04), 0, 0.02, 0), at(cyl(0.05, 0.05, 0.34, 8).rotateZ(Math.PI / 2), 0, 0.36, 0), at(cyl(0.06, 0.06, 0.1, 8).rotateX(Math.PI / 2), 0, 0.3, 0.12)), std({ roughness: 0.55, metalness: 0.35 }), [0.14, 0.14, 0.7]],
+      bin: [parts(at(cyl(0.27, 0.23, 0.82, 16), 0, 0.43, 0), at(cyl(0.3, 0.3, 0.05, 16), 0, 0.86, 0), at(cyl(0.2, 0.26, 0.12, 16), 0, 0.94, 0), at(cyl(0.25, 0.25, 0.03, 16), 0, 0.015, 0)), std({ roughness: 0.6, metalness: 0.5 }), [0.3, 0.3, 1.0]],
+      bench: [parts(at(box(1.7, 0.05, 0.14), 0, 0.46, -0.14), at(box(1.7, 0.05, 0.14), 0, 0.46, 0.02), at(box(1.7, 0.05, 0.14), 0, 0.46, 0.18), at(box(1.7, 0.12, 0.04).rotateX(-0.2), 0, 0.7, -0.26), at(box(1.7, 0.12, 0.04).rotateX(-0.2), 0, 0.88, -0.3), at(box(0.06, 0.46, 0.5), -0.7, 0.23, 0), at(box(0.06, 0.46, 0.5), 0.7, 0.23, 0), at(box(0.05, 0.5, 0.05).rotateX(-0.2), -0.7, 0.7, -0.27), at(box(0.05, 0.5, 0.05).rotateX(-0.2), 0.7, 0.7, -0.27)), std({ roughness: 0.75, metalness: 0.1 }), [0.9, 0.32, 0.95]],
+      bollard: [parts(at(cyl(0.075, 0.085, 0.9, 10), 0, 0.45, 0), at(new THREE.SphereGeometry(0.075, 10, 6, 0, 6.3, 0, 1.6), 0, 0.9, 0), at(cyl(0.11, 0.11, 0.03, 10), 0, 0.015, 0)), std({ roughness: 0.4, metalness: 0.8 }), [0.1, 0.1, 0.95]],
+      kiosk: [parts(at(box(0.52, 1.15, 0.42), 0, 0.675, 0), at(box(0.58, 0.05, 0.48), 0, 1.27, 0), at(box(0.4, 0.1, 0.38), 0, 0.05, 0)), std({ roughness: 0.5, metalness: 0.45 }), [0.3, 0.25, 1.3]],
+      bag: [parts(at(new THREE.SphereGeometry(0.3, 9, 7).scale(1, 0.72, 0.9), 0, 0.2, 0), at(new THREE.ConeGeometry(0.07, 0.14, 6), 0, 0.46, 0)), std({ roughness: 0.32, metalness: 0, color: 0x0b0b0d }), null],
+      carton: [at(box(0.5, 0.36, 0.38), 0, 0.18, 0), std({ roughness: 0.95, metalness: 0 }), null]
+    };
+    const list = {}; for (const k in kinds) list[k] = [];
+    const busy = (x, z, r) => { for (const q of solids) if (q.h > 0.3 && (q.y0 || 0) < 1 && x > q.x0 - r && x < q.x1 + r && z > q.z0 - r && z < q.z1 + r) return true; return false; };
+    const put = (k, x, z, yaw, col, scale = 1) => {
+      const dx = Math.cos(yaw), dz = -Math.sin(yaw);                       // along the kerb
+      for (let i = 0; i < 5 && kinds[k][2] && busy(x, z, 0.75); i++) { x += dx * 1.4; z += dz * 1.4; }
+      if (kinds[k][2] && busy(x, z, 0.5)) return; list[k].push([x, z, yaw, col, scale]);
+      const c = kinds[k][2]; if (c) { const w = Math.abs(dx) > 0.5 ? c[0] : c[1], d = Math.abs(dx) > 0.5 ? c[1] : c[0]; solids.push({ x0: x - w, x1: x + w, z0: z - d, z1: z + d, h: c[2], furniture: k }); }
+    };
+    const HY = [0xb3261e, 0xc9a514, 0xb3261e], BIN = [0x1f3b2c, 0x24262a, 0x1c2f45], WOOD = [0x5a3a22, 0x4a3324, 0x6b4a2c], KIO = [0x1c3f8a, 0x8a1c2a, 0x202326, 0xb38a14];
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (let s = 0; s < 4; s++) {
+      const nx = [1, 0, -1, 0][s], nz = [0, 1, 0, -1][s], tx = -nz, tz = nx, cx = i * PITCH, cz = j * PITCH, e = BLOCK / 2 - 0.75, yaw = Math.atan2(nx, nz);   // furniture faces the street
+      const P2 = (t, inset = 0) => [cx + nx * (e - inset) + tx * t, cz + nz * (e - inset) + tz * t];
+      put('hydrant', ...P2(-10.5 + R() * 2), yaw, HY[R() * 3 | 0]);
+      put('bin', ...P2(-5 + R() * 2), yaw, BIN[R() * 3 | 0]); if (R() < 0.6) put('bin', ...P2(9 + R() * 2), yaw, BIN[R() * 3 | 0]);
+      if (R() < 0.7) put('bench', ...P2(1.5 + R() * 3, 0.5), yaw + Math.PI, WOOD[R() * 3 | 0]);
+      if (R() < 0.55) put('kiosk', ...P2(5.5 + R() * 2, 0.2), yaw + Math.PI, KIO[R() * 4 | 0]);
+      for (const t of [-14.6, -13.4, 13.4, 14.6]) put('bollard', ...P2(t), yaw, 0x8f959c);
+      if (R() < 0.45) { const t = -5 + R() * 14, n = 2 + (R() * 3 | 0); for (let b = 0; b < n; b++) put('bag', ...P2(t + b * 0.5 + R() * 0.2, 0.4 + R() * 0.5), R() * 6.3, 0x0b0b0d, 0.75 + R() * 0.5); if (R() < 0.6) put('carton', ...P2(t - 0.7, 0.6), R() * 6.3, 0x8a6f4a, 0.8 + R() * 0.5); }
+    }
+    const o = new THREE.Object3D(), c = new THREE.Color();
+    for (const k in kinds) { const L = list[k]; if (!L.length) continue; const mesh = new THREE.InstancedMesh(kinds[k][0], kinds[k][1], L.length); mesh.name = 'Street furniture ' + k; mesh.castShadow = false; mesh.receiveShadow = true;
+      L.forEach(([x, z, yaw, col, sc], n) => { o.position.set(x, 0.12, z); o.rotation.set(0, yaw, 0); o.scale.setScalar(sc); o.updateMatrix(); mesh.setMatrixAt(n, o.matrix); mesh.setColorAt(n, c.setHex(col)); });
+      mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true; mesh.frustumCulled = false; dressing.add(mesh); }
+    // lamp heads glow, and each throws a wider, warmer pool
+    const lamps = STREET_DATA.lamps, pos = new Float32Array(lamps.length * 3); lamps.forEach((l, n) => { pos[n * 3] = l[0]; pos[n * 3 + 1] = l[1] - 0.25; pos[n * 3 + 2] = l[2]; });
+    const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const halo = textCanvas(64, 64, (x, w) => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,236,200,1)'); g.addColorStop(0.18, 'rgba(255,190,110,0.55)'); g.addColorStop(0.5, 'rgba(255,150,60,0.12)'); g.addColorStop(1, 'rgba(255,140,50,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
+    lampHalos = new THREE.Points(hg, new THREE.PointsMaterial({ map: halo, size: 2.6, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffc890, fog: true })); lampHalos.frustumCulled = false; dressing.add(lampHalos);
+    if (typeof lampPools !== 'undefined' && lampPools.mesh) { lamps.forEach(([x, y, z], n) => { o.position.set(x, 0.2, z); o.rotation.set(0, 0, 0); o.scale.setScalar(15); o.updateMatrix(); lampPools.mesh.setMatrixAt(n, o.matrix); }); lampPools.mesh.instanceMatrix.needsUpdate = true; lampPools.mesh.material.color.setHex(0xffb060); }
+    // the glow a city this size puts into the sky, strongest at the horizon
+    skyGlow = new THREE.Mesh(new THREE.CylinderGeometry(520, 520, 420, 48, 1, true), new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, depthTest: true, fog: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'varying vec2 vU; void main() { float h = vU.y, a = vU.x * 6.2832; float lobes = 0.75 + 0.25 * sin(a * 3.0 + 1.0) * sin(a * 5.0); vec3 low = mix(vec3(0.34, 0.15, 0.2), vec3(0.2, 0.16, 0.3), 0.5 + 0.5 * sin(a * 2.0)); vec3 c = mix(low, vec3(0.03, 0.05, 0.1), smoothstep(0.42, 0.7, h)) * (1.0 - smoothstep(0.45, 0.95, h)) * smoothstep(0.3, 0.5, h) * lobes; gl_FragColor = vec4(c * 0.55, 1.0); }' }));
+    skyGlow.renderOrder = -5; skyGlow.frustumCulled = false; scene.add(skyGlow);
+  }
   function dress() {
     if (dressing || !STREET_DATA || geographicLayoutRequested()) return;
     dressing = new THREE.Group(); dressing.name = 'Architecture signage'; scene.add(dressing);
@@ -2949,9 +3057,11 @@ const ARCH = (function () {
     if (boards.position.length) dressing.add(mesh(boards, boardMaterial));
     if (frames.position.length) dressing.add(mesh(frames, new THREE.MeshBasicMaterial({ color: 0x08090b })));
     if (beacons.position.length) dressing.add(mesh(beacons, beaconMaterial));
+    try { furnish(); } catch (e) { console.warn('[city furniture]', e.message); }
   }
   function update(t) {
     time.value = t % 3600;
+    if (skyGlow) { skyGlow.position.set(camera.position.x, 0, camera.position.z); skyGlow.visible = !(typeof P !== 'undefined' && P.inside); }
     if (dressing) { dressing.visible = !!(CYBER.city && CYBER.city.visible); if (beaconMaterial) { const p = Math.pow(Math.max(0, Math.sin(t * 2.1)), 6); beaconMaterial.color.setRGB(0.25 + 2.4 * p, 0.03 + 0.2 * p, 0.02 + 0.12 * p); } }
   }
   return { upgrade, finish, style, ground, warZone, WAR, dress, update, time, FACADES, WEATHERED, TILE };
@@ -3340,7 +3450,7 @@ function holdPosture(rig, k) {
 // recorded CMU motion; the clips themselves and every gameplay timing are unchanged.
 const MOTION = (function () {
   const noop = () => { };
-  if (!MOCAP.ready) return { ready: false, begin: noop, end: noop, locomotion: noop, react: noop, life: noop, dance: noop };
+  if (!MOCAP.ready) return { ready: false, begin: noop, end: noop, locomotion: noop, stride: noop, measure: noop, naturalSpeed: () => 2, react: noop, life: noop, dance: noop };
   const D = MOCAP.D, C = MOCAP.clips;
 
   // Fight stance: the opening frame of the jab, held. Every punch starts from it, so strikes no longer pop out of a relaxed idle.
@@ -3369,7 +3479,13 @@ const MOTION = (function () {
       mcPlay(rig, name, 1, name === 'stance' ? 0.16 : rig.curName === 'stance' ? 0.45 : 0.3, false);
       return;
     }
-    const from = rig.curName, previous = rig.cur, scale = clamp(spd / C[L].meta.speed, 0.42, 1.55);
+    // Feet must cover the ground the body covers. The clip is played faster up to a natural cadence, and past that the
+    // stride itself is lengthened (see stride), using the speed this model's feet really travel, measured as it moves.
+    // A longer stride comes first, then a quicker step, as a person does it; measured on the models, a full sprint
+    // used to cover barely half the ground the body did.
+    const total = spd / naturalSpeed(rig, L), k = total > 1 ? Math.min(1.5, Math.pow(total, 0.6)) : 1, gain = L === 'walk' ? 1 + (k - 1) * 1.3 : 1 + (k - 1) * 0.96;
+    const scale = clamp(total / gain, 0.45, L === 'run' ? 2.0 : 1.4); rig.strideK = k; rig.gaitScale = scale; rig.gaitGain = gain;
+    const from = rig.curName, previous = rig.cur;
     mcPlay(rig, L, scale, from === 'walk' || from === 'run' ? 0.3 : 0.24, false);
     // Carry the stride across the change so the same foot keeps swinging.
     if (from !== L) rig.cur.time = gaitTime(L, (from === 'walk' || from === 'run') && previous ? gaitPhase(from, previous) : 0.08);
@@ -3390,6 +3506,34 @@ const MOTION = (function () {
     if (has && p.x === last[k] && p.y === last[k + 1] && p.z === last[k + 2]) p.set(base[k], base[k + 1], base[k + 2]);
     else { base[k] = p.x; base[k + 1] = p.y; base[k + 2] = p.z; }
   }
+  /* ---- foot sliding ---- */
+  const GAIT = { walk: 1.87, run: 1.96 };                       // metres a planted foot travels per second of clip, measured
+  const learned = new Map(), legMean = {}, _dq = new THREE.Quaternion(), _a = new THREE.Vector3(), _b = new THREE.Vector3();
+  for (const name of ['walk', 'run']) for (const bone of ['LeftUpLeg', 'RightUpLeg']) {                    // the thigh's average direction through each stride
+    const tr = C[name] && C[name].tracks.find(t => t.name === bone + '.quaternion'); if (!tr) continue; const v = tr.values, q = [0, 0, 0, 0];
+    for (let i = 0; i < v.length; i += 4) { const sgn = v[i] * v[0] + v[i + 1] * v[1] + v[i + 2] * v[2] + v[i + 3] * v[3] < 0 ? -1 : 1; for (let k = 0; k < 4; k++) q[k] += v[i + k] * sgn; }
+    legMean[name + bone] = new THREE.Quaternion(q[0], q[1], q[2], q[3]).normalize();
+  }
+  const gaitKey = (rig, name) => (rig.char || (rig.glb ? 'glb' : 'rig')) + ':' + name;
+  const naturalSpeed = (rig, name) => learned.get(gaitKey(rig, name)) || GAIT[name] || 2;
+  // Swing each thigh further about its average direction: the same cadence covers more ground.
+  function stride(rig) {
+    const k = rig.strideK || 1, name = rig.loco; if (k < 1.02 || (name !== 'walk' && name !== 'run') || rig.curName !== name) return;
+    for (const bone of ['LeftUpLeg', 'RightUpLeg']) { const b = rig.bones[bone], mean = legMean[name + bone]; if (!b || !mean) continue;
+      _dq.copy(mean).invert().multiply(b.quaternion); if (_dq.w < 0) { _dq.x = -_dq.x; _dq.y = -_dq.y; _dq.z = -_dq.z; _dq.w = -_dq.w; }
+      const half = Math.acos(Math.min(1, _dq.w)), sn = Math.sin(half); if (sn < 1e-4) continue; const h2 = half * k, r = Math.sin(h2) / sn; _dq.set(_dq.x * r, _dq.y * r, _dq.z * r, Math.cos(h2)); b.quaternion.copy(mean).multiply(_dq); }
+  }
+  // Watch the planted foot: how far it travels under the body per second of clip is this model's true stride speed.
+  function measure(rig, S, dt) {
+    const name = rig.loco; if ((name !== 'walk' && name !== 'run') || rig.curName !== name || !S.grounded || !(dt > 0) || dt > 0.1) { rig.gaitFoot = null; return; }
+    const M = rig.glb && rig.glb.M, L = (M && (M.toeL || M.footL)) || rig.bones.LeftFoot, R = (M && (M.toeR || M.footR)) || rig.bones.RightFoot; if (!L || !R) return;
+    L.getWorldPosition(_a); R.getWorldPosition(_b); const foot = _a.y < _b.y ? 0 : 1, apart = Math.abs(_a.y - _b.y), p = foot ? _b : _a; rig.root.worldToLocal(p); const sc = rig.root.scale.x || 1;
+    const g = rig.gaitFoot, same = g && g.foot === foot && g.name === name;
+    if (same && apart > 0.02) { g.dist += Math.hypot(p.x - g.x, p.z - g.z) * sc; g.time += dt * (rig.gaitScale || 1) * (rig.gaitGain || 1); g.x = p.x; g.z = p.z;
+      if (g.time > 0.45) { const est = clamp(g.dist / g.time, 1.2, 3.4), key = gaitKey(rig, name), old = learned.get(key); learned.set(key, old ? old + (est - old) * 0.25 : (GAIT[name] + est) / 2); g.dist = 0; g.time = 0; } }
+    else rig.gaitFoot = { foot, name, x: p.x, z: p.z, dist: same ? g.dist : 0, time: same ? g.time : 0 };
+  }
+
   function end(rig) {
     const list = rig.motionBones, last = rig.motionLast; if (!list || !last) return;
     for (let i = 0, k = 0; i < list.length; i++, k += 4) { const q = list[i].quaternion; last[k] = q.x; last[k + 1] = q.y; last[k + 2] = q.z; last[k + 3] = q.w; }
@@ -3524,10 +3668,10 @@ const MOTION = (function () {
     aimBone(rig, 'LeftArm', 'LeftForeArm', body(S, pose[10], pose[11], pose[12]), 0.95); aimBone(rig, 'LeftForeArm', 'LeftHand', body(S, pose[13], pose[14], pose[15]), 0.92);
     aimBone(rig, 'RightArm', 'RightForeArm', body(S, pose[16], pose[17], pose[18]), 0.95); aimBone(rig, 'RightForeArm', 'RightHand', body(S, pose[19], pose[20], pose[21]), 0.92);
   }
-  return { ready: true, begin, end, locomotion, react, life, dance, gaitPhase, gaitTime, move, pick };
+  return { ready: true, begin, end, locomotion, stride, measure, naturalSpeed, learned, react, life, dance, gaitPhase, gaitTime, move, pick };
 })();
 // MOTION:END
-function animateRig(rig, S, dt, t) {if(Math.hypot(S.vx||0,S.vz||0)<.05&&S.grounded&&!S.atk&&!S.pose)t=0; if(isDeletedCharacter(rig.char)){rig.root.visible=false;return;} return rig.mocap ? animateMocap(rig, S, dt, t) : animateProcedural(rig, S, dt, t); }
+function animateRig(rig, S, dt, t) {if(Math.hypot(S.vx||0,S.vz||0)<.05&&S.grounded&&!S.atk&&!S.pose)t=0; if(isDeletedCharacter(rig.char)||(S!==P&&rig.char&&rig.char===PLAY_AS&&S.char===PLAY_AS)){rig.root.visible=false;return;} return rig.mocap ? animateMocap(rig, S, dt, t) : animateProcedural(rig, S, dt, t); }
 
 function mcPlay(rig, name, scale, fade, restart) {
   const clip = MOCAP.clips[name], act = rig.actions[name] || (rig.actions[name] = rig.mixer.clipAction(clip));
@@ -3560,7 +3704,7 @@ function animateMocap(rig, S, dt, t) {
   }
   if (S.atk === null || S.atk === undefined) rig.atkRef = null;
   rig.wasGrounded = S.grounded; rig.wasBlocking = S.blocking;
-  advanceCharacterMixer(rig,S,spd,dt); MOTION.begin(rig);
+  advanceCharacterMixer(rig,S,spd,dt); MOTION.begin(rig); MOTION.stride(rig);
 
   // layers on top of the recorded motion: body lean, landing squash, flinch, impact flash
   const fx = Math.sin(S.yaw), fz = Math.cos(S.yaw), accF = S.ax * fx + S.az * fz;
@@ -3588,6 +3732,7 @@ function animateMocap(rig, S, dt, t) {
   if (rig.person) updatePerson(rig);
   if (S.pose && S.state !== 'ko') applyPose(rig, S, t);
   if (rig.glb) updateGLBCharacter(rig);
+  MOTION.measure(rig, S, dt);
   if (rig.glb && typeof applyMHPose === 'function') applyMHPose(rig, S, t);
   MOTION.end(rig);
 }
@@ -5844,7 +5989,7 @@ const FLASHES = []; for (let i = 0; i < 3; i++) { const l = new THREE.PointLight
 const RINGS = []; for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd8a0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); r.visible = false; scene.add(r); RINGS.push({ r, life: 0 }); }
 const GRENADES = [];
 function explode(p, power = 1, from = null) {
-  if (!(from && (from.policeMech || from.patrol))) PATROL.report(p.x, p.z, 'shots', p.y);
+  if (!(from && MECHS.includes(from))) PATROL.report(p.x, p.z, 'shots', p.y);   // a mech's own cannon is not a new incident
   for (let i = 0; i < 6 + power * 4; i++) { const f = FIREBALLS.find(q => q.life <= 0); if (!f) break; f.life = f.max = 0.45 + Math.random() * 0.4 * power; f.s.visible = true; f.s.position.set(p.x + (Math.random() - 0.5) * power, p.y + 0.3 + Math.random() * power * 0.8, p.z + (Math.random() - 0.5) * power); f.sz = (1.2 + Math.random()) * power; f.v = new V3((Math.random() - 0.5) * 2, 1.5 + Math.random() * 2, (Math.random() - 0.5) * 2); }
   const fl = FLASHES.find(q => q.life <= 0) || FLASHES[0]; fl.l.position.set(p.x, p.y + 1.2, p.z); fl.life = 0.35; fl.pow = 6 * power;
   const rg = RINGS.find(q => q.life <= 0) || RINGS[0]; rg.r.position.set(p.x, 0.08, p.z); rg.life = rg.max = 0.5; rg.r.visible = true; rg.size = 3.5 * power;

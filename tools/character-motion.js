@@ -4,7 +4,7 @@
 // recorded CMU motion; the clips themselves and every gameplay timing are unchanged.
 const MOTION = (function () {
   const noop = () => { };
-  if (!MOCAP.ready) return { ready: false, begin: noop, end: noop, locomotion: noop, react: noop, life: noop, dance: noop };
+  if (!MOCAP.ready) return { ready: false, begin: noop, end: noop, locomotion: noop, stride: noop, measure: noop, naturalSpeed: () => 2, react: noop, life: noop, dance: noop };
   const D = MOCAP.D, C = MOCAP.clips;
 
   // Fight stance: the opening frame of the jab, held. Every punch starts from it, so strikes no longer pop out of a relaxed idle.
@@ -33,7 +33,13 @@ const MOTION = (function () {
       mcPlay(rig, name, 1, name === 'stance' ? 0.16 : rig.curName === 'stance' ? 0.45 : 0.3, false);
       return;
     }
-    const from = rig.curName, previous = rig.cur, scale = clamp(spd / C[L].meta.speed, 0.42, 1.55);
+    // Feet must cover the ground the body covers. The clip is played faster up to a natural cadence, and past that the
+    // stride itself is lengthened (see stride), using the speed this model's feet really travel, measured as it moves.
+    // A longer stride comes first, then a quicker step, as a person does it; measured on the models, a full sprint
+    // used to cover barely half the ground the body did.
+    const total = spd / naturalSpeed(rig, L), k = total > 1 ? Math.min(1.5, Math.pow(total, 0.6)) : 1, gain = L === 'walk' ? 1 + (k - 1) * 1.3 : 1 + (k - 1) * 0.96;
+    const scale = clamp(total / gain, 0.45, L === 'run' ? 2.0 : 1.4); rig.strideK = k; rig.gaitScale = scale; rig.gaitGain = gain;
+    const from = rig.curName, previous = rig.cur;
     mcPlay(rig, L, scale, from === 'walk' || from === 'run' ? 0.3 : 0.24, false);
     // Carry the stride across the change so the same foot keeps swinging.
     if (from !== L) rig.cur.time = gaitTime(L, (from === 'walk' || from === 'run') && previous ? gaitPhase(from, previous) : 0.08);
@@ -54,6 +60,34 @@ const MOTION = (function () {
     if (has && p.x === last[k] && p.y === last[k + 1] && p.z === last[k + 2]) p.set(base[k], base[k + 1], base[k + 2]);
     else { base[k] = p.x; base[k + 1] = p.y; base[k + 2] = p.z; }
   }
+  /* ---- foot sliding ---- */
+  const GAIT = { walk: 1.87, run: 1.96 };                       // metres a planted foot travels per second of clip, measured
+  const learned = new Map(), legMean = {}, _dq = new THREE.Quaternion(), _a = new THREE.Vector3(), _b = new THREE.Vector3();
+  for (const name of ['walk', 'run']) for (const bone of ['LeftUpLeg', 'RightUpLeg']) {                    // the thigh's average direction through each stride
+    const tr = C[name] && C[name].tracks.find(t => t.name === bone + '.quaternion'); if (!tr) continue; const v = tr.values, q = [0, 0, 0, 0];
+    for (let i = 0; i < v.length; i += 4) { const sgn = v[i] * v[0] + v[i + 1] * v[1] + v[i + 2] * v[2] + v[i + 3] * v[3] < 0 ? -1 : 1; for (let k = 0; k < 4; k++) q[k] += v[i + k] * sgn; }
+    legMean[name + bone] = new THREE.Quaternion(q[0], q[1], q[2], q[3]).normalize();
+  }
+  const gaitKey = (rig, name) => (rig.char || (rig.glb ? 'glb' : 'rig')) + ':' + name;
+  const naturalSpeed = (rig, name) => learned.get(gaitKey(rig, name)) || GAIT[name] || 2;
+  // Swing each thigh further about its average direction: the same cadence covers more ground.
+  function stride(rig) {
+    const k = rig.strideK || 1, name = rig.loco; if (k < 1.02 || (name !== 'walk' && name !== 'run') || rig.curName !== name) return;
+    for (const bone of ['LeftUpLeg', 'RightUpLeg']) { const b = rig.bones[bone], mean = legMean[name + bone]; if (!b || !mean) continue;
+      _dq.copy(mean).invert().multiply(b.quaternion); if (_dq.w < 0) { _dq.x = -_dq.x; _dq.y = -_dq.y; _dq.z = -_dq.z; _dq.w = -_dq.w; }
+      const half = Math.acos(Math.min(1, _dq.w)), sn = Math.sin(half); if (sn < 1e-4) continue; const h2 = half * k, r = Math.sin(h2) / sn; _dq.set(_dq.x * r, _dq.y * r, _dq.z * r, Math.cos(h2)); b.quaternion.copy(mean).multiply(_dq); }
+  }
+  // Watch the planted foot: how far it travels under the body per second of clip is this model's true stride speed.
+  function measure(rig, S, dt) {
+    const name = rig.loco; if ((name !== 'walk' && name !== 'run') || rig.curName !== name || !S.grounded || !(dt > 0) || dt > 0.1) { rig.gaitFoot = null; return; }
+    const M = rig.glb && rig.glb.M, L = (M && (M.toeL || M.footL)) || rig.bones.LeftFoot, R = (M && (M.toeR || M.footR)) || rig.bones.RightFoot; if (!L || !R) return;
+    L.getWorldPosition(_a); R.getWorldPosition(_b); const foot = _a.y < _b.y ? 0 : 1, apart = Math.abs(_a.y - _b.y), p = foot ? _b : _a; rig.root.worldToLocal(p); const sc = rig.root.scale.x || 1;
+    const g = rig.gaitFoot, same = g && g.foot === foot && g.name === name;
+    if (same && apart > 0.02) { g.dist += Math.hypot(p.x - g.x, p.z - g.z) * sc; g.time += dt * (rig.gaitScale || 1) * (rig.gaitGain || 1); g.x = p.x; g.z = p.z;
+      if (g.time > 0.45) { const est = clamp(g.dist / g.time, 1.2, 3.4), key = gaitKey(rig, name), old = learned.get(key); learned.set(key, old ? old + (est - old) * 0.25 : (GAIT[name] + est) / 2); g.dist = 0; g.time = 0; } }
+    else rig.gaitFoot = { foot, name, x: p.x, z: p.z, dist: same ? g.dist : 0, time: same ? g.time : 0 };
+  }
+
   function end(rig) {
     const list = rig.motionBones, last = rig.motionLast; if (!list || !last) return;
     for (let i = 0, k = 0; i < list.length; i++, k += 4) { const q = list[i].quaternion; last[k] = q.x; last[k + 1] = q.y; last[k + 2] = q.z; last[k + 3] = q.w; }
@@ -188,5 +222,5 @@ const MOTION = (function () {
     aimBone(rig, 'LeftArm', 'LeftForeArm', body(S, pose[10], pose[11], pose[12]), 0.95); aimBone(rig, 'LeftForeArm', 'LeftHand', body(S, pose[13], pose[14], pose[15]), 0.92);
     aimBone(rig, 'RightArm', 'RightForeArm', body(S, pose[16], pose[17], pose[18]), 0.95); aimBone(rig, 'RightForeArm', 'RightHand', body(S, pose[19], pose[20], pose[21]), 0.92);
   }
-  return { ready: true, begin, end, locomotion, react, life, dance, gaitPhase, gaitTime, move, pick };
+  return { ready: true, begin, end, locomotion, stride, measure, naturalSpeed, learned, react, life, dance, gaitPhase, gaitTime, move, pick };
 })();

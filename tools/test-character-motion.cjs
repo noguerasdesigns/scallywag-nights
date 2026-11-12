@@ -11,4 +11,7 @@ for(const p of [0,.1,.33,.5,.77,.99]){assert(Math.abs(runPhase(runClip(walkPhase
 assert(/weather: 'clear'/.test(html)&&!/KeyY'[^\n]*cycleWeather/.test(html),'weather is fixed to a clear night');
 assert(/const MAIN_CHARACTER = 'proph'/.test(html),'Proph is the starting character');
 assert(html.includes("castNpc(cid,x,TOWER.deck,z")&&html.includes("const npcCastId = id => id === MAIN_CHARACTER"),'the Artist takes the main character\'s Skydeck place');
+// Foot sliding: stride speed is measured, the stride lengthens before the step quickens, and both are hooked in.
+for(const k of ["const GAIT = { walk: 1.87, run: 1.96 }",'function stride(rig)','function measure(rig, S, dt)','rig.strideK = k; rig.gaitScale = scale; rig.gaitGain = gain;'])assert(src.includes(k),k+' in motion source');
+for(const hook of ['MOTION.begin(rig); MOTION.stride(rig);','MOTION.measure(rig, S, dt);','rig.char===PLAY_AS&&S.char===PLAY_AS'])assert(html.includes(hook),hook+' hook');
 console.log('Character motion, first-person feel, clear-night and main-character checks passed.');
