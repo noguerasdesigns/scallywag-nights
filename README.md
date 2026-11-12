@@ -193,3 +193,14 @@ Every building picks up the realistic finish from one registry in `tools/archite
 - `WEATHERED` lists concrete, stone, roof and trim materials that get streaks, formwork joints and a street-level splash zone.
 - New model: call `ARCH.upgrade(root)` after `cyberMat(root)`. New material made in code: `ARCH.finish(material, amount)` for concrete or `ARCH.style(material, 'office')` for a facade. The city, street kit, Scallywag tower, jail and HQ, generated map buildings, ground floors and walk-in stores all go through these.
 - Interiors: `LM({ map, rough, metal })` returns a lit material and derives a normal and roughness map from the painted canvas, so a new room recipe only needs a `TEXS` texture. Rooms get skirting, cornice and a panelled ceiling from the `trim` field of their recipe.
+
+## Streets, Skydeck, planting, windows and characters
+
+All of this lives in `tools/architecture-realism.js` (the ARCH block) unless noted, and is applied by `ARCH.upgrade(root)` from the material's name.
+
+- **Streets and sidewalks** (`GROUND`, `ground()`): asphalt, paving and road paint are shaded in world space, so nothing tiles. The road is dry: puddle meshes are hidden and the wet maps and road reflections are gone. The block grid places wheel tracks, oil lines, utility repairs, cracks and drain grates on the road, and concrete slabs, a brick strip along the kerb and tactile pads at the corners on the sidewalk.
+- **Skydeck**: hardwood decking, glass mosaic and veined marble use the same `ground()` kinds; `pool()` adds moving caustics and ripples; the pool and bar light the deck (`TW.deckLights` in the tower loader).
+- **Trees and planting** (`FOLIAGE`, `foliage()`): palms and shrubs sway in the breeze, and fronds, trunks and beds get varied colour, leaf-scar rings and the odd dry frond or flower.
+- **Windows**: lit windows show a room with depth, part-drawn blinds, curtains, the occasional figure and a frame; dark panes catch the sky.
+- **Different buildings**: `tagBuildings()` gives every vertex its building's seed, and the facade shader uses it to pick the cladding (brick, metal panel, fins, board-marked concrete or render), wall colour, glass tint, light colour and how many rooms are lit.
+- **Characters** (`characterFinish`, `characterBounds` in `index.html`): maximum anisotropic filtering, fine skin and cloth detail up close, a skin sheen and a rim of city light, in one shared shader. Skinned meshes are now frustum culled with generous bounds, so off-screen characters cost nothing.

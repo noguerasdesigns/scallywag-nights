@@ -157,19 +157,36 @@ const ARCH = (function () {
   function litWindows(material, grid, lit) {
     material.onBeforeCompile = shader => {
       shader.uniforms.uArchTime = time; shader.uniforms.uArchGrid = { value: new THREE.Vector3(grid[0], grid[1], lit) };
-      shader.vertexShader = 'varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      shader.fragmentShader = `uniform float uArchTime; uniform vec3 uArchGrid; varying vec3 vArchWorld;
+      shader.vertexShader = 'attribute float aBld; varying float vBld; varying vec3 vArchWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vBld = aBld; vArchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = `uniform float uArchTime; uniform vec3 uArchGrid; varying vec3 vArchWorld; varying float vBld;
         float archHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
         float archNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(archHash(i), archHash(i + vec2(1.0, 0.0)), f.x), mix(archHash(i + vec2(0.0, 1.0)), archHash(i + vec2(1.0, 1.0)), f.x), f.y); }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         { vec3 archFn = normalize(cross(dFdx(vArchWorld), dFdy(vArchWorld))); vec2 archAlong = abs(archFn.x) > abs(archFn.z) ? vArchWorld.zy : vArchWorld.xy;
           float archBlock = archNoise(vArchWorld.xz * 0.03 + 7.0), archRun = smoothstep(0.5, 0.95, archNoise(vec2(archAlong.x * 1.7, archAlong.y * 0.09)));
           diffuseColor.rgb *= (0.8 + 0.4 * archBlock) * (1.0 - 0.28 * archRun) * mix(0.66, 1.0, smoothstep(0.3, 5.5, vArchWorld.y));                  // each block ages differently; runs of dirt; splash zone at street level
-          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.08, 1.0, 0.9), archNoise(vArchWorld.xz * 0.011 + 31.0)); }`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.08, 1.0, 0.9), archNoise(vArchWorld.xz * 0.011 + 31.0));
+          #ifdef USE_EMISSIVEMAP
+          if (vBld > 0.0) {                                                   // every building has its own cladding, colour and glass
+            float b1 = fract(vBld * 91.7), b2 = fract(vBld * 37.3), b3 = fract(vBld * 57.9), archNear = 1.0 - smoothstep(30.0, 95.0, length(vViewPosition));
+            float archGlassHere = smoothstep(0.02, 0.18, dot(texture2D(emissiveMap, vUv).rgb, vec3(0.3333)));
+            vec3 archWallTint = b1 < 0.125 ? vec3(1.0) : b1 < 0.25 ? vec3(1.14, 0.98, 0.78) : b1 < 0.375 ? vec3(1.1, 0.6, 0.46) : b1 < 0.5 ? vec3(0.4, 0.42, 0.47) : b1 < 0.625 ? vec3(0.55, 0.9, 0.88) : b1 < 0.75 ? vec3(1.15, 0.72, 0.78) : b1 < 0.875 ? vec3(1.3, 1.3, 1.27) : vec3(0.42, 0.52, 0.82);
+            vec3 archGlassTint = b2 < 0.3 ? vec3(1.15, 0.85, 0.58) : b2 < 0.6 ? vec3(0.6, 0.8, 1.2) : b2 < 0.8 ? vec3(0.65, 1.05, 0.85) : vec3(1.0);
+            float archClad = 1.0;
+            if (b3 < 0.27) { vec2 bk = archAlong / vec2(0.24, 0.08); bk.x += 0.5 * mod(floor(bk.y), 2.0); vec2 bl = abs(fract(bk) - 0.5); archClad = (0.72 + 0.5 * archHash(floor(bk))) * (1.0 - 0.45 * smoothstep(0.4, 0.48, max(bl.x, bl.y))); archWallTint *= vec3(1.0, 0.72, 0.6); }   // brick
+            else if (b3 < 0.52) { vec2 pl = abs(fract(archAlong / vec2(1.2, 0.6)) - 0.5); archClad = (0.88 + 0.2 * archHash(floor(archAlong / vec2(1.2, 0.6)))) * (1.0 - 0.5 * smoothstep(0.47, 0.495, max(pl.x, pl.y))); }                                         // metal panels
+            else if (b3 < 0.72) archClad = 0.72 + 0.36 * smoothstep(0.2, 0.3, abs(fract(archAlong.x * 3.3) - 0.5));                                                                                                                                              // vertical fins
+            else if (b3 < 0.86) archClad = 0.8 + 0.25 * smoothstep(0.42, 0.47, abs(fract(archAlong.y / 0.4) - 0.5));                                                                                                                                             // board-marked concrete
+            diffuseColor.rgb *= mix(archWallTint * mix(0.92, archClad, archNear), archGlassTint, archGlassHere);
+          }
+          #endif
+        }`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         #ifdef USE_EMISSIVEMAP
         { vec2 archG = vUv * uArchGrid.xy, archCell = floor(archG), archP = fract(archG);
           float a1 = fract(sin(dot(archCell, vec2(127.1, 311.7))) * 43758.5453), a2 = fract(a1 * 57.31), a3 = fract(a1 * 113.97);
           vec3 archTint = a3 < 0.62 ? vec3(1.0, 0.76, 0.48) : a3 < 0.87 ? vec3(0.8, 0.92, 1.1) : a3 < 0.95 ? vec3(0.35, 0.6, 1.25) * (0.75 + 0.25 * sin(uArchTime * (5.0 + a2 * 9.0) + a1 * 40.0)) : a3 < 0.975 ? vec3(1.1, 0.3, 0.8) : vec3(0.25, 1.0, 0.95);
-          float archOn = step(uArchGrid.z, a1) * mix(0.4, 1.2, a2), archShade = 1.0;
+          float b4 = fract(vBld * 13.7), b5 = fract(vBld * 71.1);
+          if (vBld > 0.0) { if (b5 > 0.78) archTint = vec3(0.85, 0.95, 1.1); else archTint *= mix(vec3(1.12, 0.9, 0.7), vec3(0.9, 1.0, 1.15), b4); }      // offices burn one cool white; homes lean warm or cool by building
+          float archOn = step(clamp(uArchGrid.z + (vBld > 0.0 ? (b4 - 0.5) * 0.5 : 0.0), 0.05, 0.95), a1) * mix(0.4, 1.2, a2), archShade = 1.0;
           // Interior mapping: each lit window opens onto a room with real depth. The view ray is traced to the
           // room's side walls, floor, ceiling or back wall, so the interior shifts correctly as the camera moves.
           vec3 archD1 = dFdx(vViewPosition), archD2 = dFdy(vViewPosition); vec2 archU1 = dFdx(archG), archU2 = dFdy(archG);
@@ -186,8 +203,19 @@ const ARCH = (function () {
             else archShade = 0.52;                                                                                                                              // side walls
             archShade *= 1.0 - 0.3 * archHit.z / archDepth;
           }
-          float archPane = dot(emissiveColor.rgb, vec3(0.3333));      // blinds, curtains and mullions stay on the glass plane
-          totalEmissiveRadiance = emissive * archOn * archTint * archShade * smoothstep(0.02, 0.18, archPane) * mix(0.6, 1.0, archPane) * 1.45; }
+          float archPane = dot(emissiveColor.rgb, vec3(0.3333)), archGlass = smoothstep(0.02, 0.18, archPane);
+          // What sits on the glass plane: slatted blinds part-drawn, curtains gathered at the sides, someone at the window, the frame.
+          float a4 = fract(a1 * 271.3), a5 = fract(a1 * 419.7), a6 = fract(a1 * 733.1);
+          float archBlind = step(a4, 0.3) * step(archP.y, 0.2 + 0.75 * fract(a4 * 31.0));
+          archShade = mix(archShade, mix(0.34 + 0.4 * smoothstep(0.25, 0.6, abs(fract(archP.y * 24.0) - 0.5) * 2.0), 0.5, smoothstep(0.12, 0.45, fwidth(archP.y) * 24.0)), archBlind * 0.92);   // slats blend to an even tone before they can shimmer
+          float archCw = 0.1 + 0.2 * fract(a5 * 17.0), archCurt = step(a5, 0.24) * (1.0 - archBlind) * max(step(archP.x, archCw), step(1.0 - archCw, archP.x));
+          archShade = mix(archShade, 0.3 + 0.2 * sin(archP.x * 95.0) * (1.0 - smoothstep(0.02, 0.07, fwidth(archP.x))), archCurt);
+          vec2 archWho = vec2(0.28 + 0.44 * fract(a6 * 91.0), 0.5); float archBody = step(a6, 0.06) * (1.0 - archBlind) * max(1.0 - smoothstep(0.045, 0.055, length((archP - archWho) * vec2(1.0, 0.75))), (1.0 - smoothstep(0.075, 0.09, abs(archP.x - archWho.x))) * step(archWho.y + 0.07, archP.y));
+          archShade *= 1.0 - 0.88 * archBody;
+          float archFrame = smoothstep(0.0, 0.03, min(min(archP.x, 1.0 - archP.x), min(archP.y, 1.0 - archP.y))) * (1.0 - 0.75 * (1.0 - smoothstep(0.004, 0.012, abs(archP.x - 0.5))));
+          archShade *= mix(0.72, 1.0, smoothstep(0.0, 0.5, archP.x + (a4 - 0.5)));                                                        // light falls off across the room from its lamp
+          totalEmissiveRadiance = emissive * archOn * archTint * archShade * archFrame * archGlass * mix(0.6, 1.0, archPane) * 1.5;
+          totalEmissiveRadiance += vec3(0.02, 0.03, 0.05) * archGlass * archFrame * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0) * (1.0 - 0.6 * step(uArchGrid.z, a1)); }   // dark panes still catch the night sky
         #endif`);
     };
     material.customProgramCacheKey = () => 'arch-lit-windows';
@@ -212,6 +240,161 @@ const ARCH = (function () {
     };
     material.customProgramCacheKey = () => 'arch-weather';
   }
+  /* ---- streets and sidewalks: asphalt, paving and road paint are shaded in world space, so there is no tiling and
+     the detail holds up underfoot. The block grid (PITCH, BLOCK) places wheel tracks, gutters, drain grates, the
+     brick furnishing strip along the kerb and the tactile pads at each corner; other layouts get the surface only. ---- */
+  const GROUND = { ASPHALT: 0, PAVERS: 1, MARK_W: 2, MARK_Y: 2, TW_DECK: 3, TW_TILE: 4, TW_MARBLE: 5 };
+  function ground(material, kind) {
+    if (kind === 0) { for (const k of ['map', 'roughnessMap', 'metalnessMap']) material[k] = null; material.color.setRGB(0.19, 0.19, 0.195); material.roughness = 0.94; material.metalness = 0; }   // dry road: the old maps carried the wet patches
+    if (kind === 1) { for (const k of ['map', 'roughnessMap', 'metalnessMap']) material[k] = null; material.color.setRGB(0.3, 0.3, 0.285); material.roughness = 0.86; material.metalness = 0; }
+    if (kind === 2) material.roughness = 0.5;
+    if (kind === 3) { material.map = null; material.color.setRGB(0.3, 0.16, 0.085); material.roughness = 0.6; }                  // oiled hardwood decking
+    if (kind === 4) { material.map = null; material.color.setRGB(0.1, 0.42, 0.5); material.roughness = 0.22; }                   // glass mosaic
+    if (kind === 5) material.roughness = 0.16;
+    material.onBeforeCompile = shader => {
+      const grid = typeof geographicLayoutRequested === 'function' && geographicLayoutRequested() ? 0 : 1;
+      shader.uniforms.uGnd = { value: new THREE.Vector3(PITCH, BLOCK / 2, grid) };
+      shader.vertexShader = 'varying vec3 vGW;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vGW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = `#define GND_KIND ${kind}
+        varying vec3 vGW; uniform vec3 uGnd; float gRough; vec2 gSlope;
+        float gH(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+        float gN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }
+        float gCrackAt(vec2 p) { float a = abs(gN(p * 0.55 + 20.0) - 0.5), b = abs(gN(p * 1.9 + 40.0) - 0.5);
+          return clamp((1.0 - smoothstep(0.004, 0.012, a)) * smoothstep(0.45, 0.6, gN(p * 0.11 + 50.0)) + (1.0 - smoothstep(0.006, 0.02, b)) * smoothstep(0.62, 0.72, gN(p * 0.09 + 70.0)), 0.0, 1.0); }
+        float gSlabJoint(vec2 p) { vec2 l = abs(fract(p / 1.5) - 0.5); return 1.0 - smoothstep(0.006, 0.022, (0.5 - max(l.x, l.y)) * 1.5); }
+        float gBrickJoint(vec2 p) { vec2 b = p / vec2(0.2, 0.1); b.x += 0.5 * mod(floor(b.y), 2.0); vec2 l = abs(fract(b) - 0.5); return smoothstep(0.4, 0.48, max(l.x, l.y * 1.0)); }
+        float gHeight(vec2 p, float band) {
+          #if GND_KIND == 0
+            return gN(p * 46.0) * 0.0022 + gN(p * 110.0) * 0.0008 - gCrackAt(p) * 0.008;
+          #elif GND_KIND == 1
+            return gN(p * 70.0) * 0.0025 - mix(gSlabJoint(p), gBrickJoint(p), band) * 0.006;
+          #elif GND_KIND == 2
+            return gN(p * 46.0) * 0.004;
+          #elif GND_KIND == 3
+            return gN(vec2(p.x * 3.0, p.y * 60.0)) * 0.0015 - (1.0 - smoothstep(0.0, 0.05, 0.5 - abs(fract(p.y / 0.14) - 0.5))) * 0.006;
+          #elif GND_KIND == 4
+            { vec2 l = abs(fract(p / 0.05) - 0.5); return -smoothstep(0.4, 0.48, max(l.x, l.y)) * 0.002; }
+          #else
+            return 0.0;
+          #endif
+        }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        { vec3 gFn = normalize(cross(dFdx(vGW), dFdy(vGW))); float gFlat = step(0.6, abs(gFn.y)); vec2 gp = gFlat > 0.5 ? vGW.xz : abs(gFn.x) > abs(gFn.z) ? vGW.zy : vGW.xy; float gDist = length(vViewPosition), gNear = 1.0 - smoothstep(7.0, 26.0, gDist);
+          vec2 gCell = floor(gp / uGnd.x + 0.5), gq = abs(gp - gCell * uGnd.x);
+          float gIn = uGnd.z * step(max(abs(gCell.x), abs(gCell.y)), 2.5), gEdge = max(gq.x, gq.y) - uGnd.y;      // metres out from the kerb line
+          float gLat = uGnd.x * 0.5 - max(gq.x, gq.y), gRun = min(gq.x, gq.y), gCross = step(uGnd.y, gRun);
+          float gAgg = mix(0.5, gN(gp * 46.0) * 0.55 + gN(gp * 110.0) * 0.45, gNear), gMacro = gN(gp * 0.06 + 3.0) * 0.6 + gN(gp * 0.31) * 0.4;
+          float gBand = 0.0; vec3 c = diffuseColor.rgb; gRough = 0.0;
+          #if GND_KIND == 0
+            vec2 gpc = floor(gp / vec2(11.0, 8.0)), gpl = fract(gp / vec2(11.0, 8.0)); float gph = step(0.72, gH(gpc));
+            vec2 gps = vec2(0.25 + 0.4 * gH(gpc + 3.0), 0.2 + 0.35 * gH(gpc + 5.0)), gpd = abs(gpl - vec2(0.1 + 0.3 * gH(gpc + 9.0), 0.1 + 0.3 * gH(gpc + 11.0)) - gps * 0.5) - gps * 0.5;
+            float gpm = max(gpd.x * 11.0, gpd.y * 8.0), gPatch = gph * (1.0 - smoothstep(-0.02, 0.02, gpm)), gSeal = gph * (1.0 - smoothstep(0.0, 0.05, abs(gpm)));   // utility repairs with a tar seal
+            float gCrack = gCrackAt(gp) * (1.0 - smoothstep(25.0, 60.0, gDist));
+            float gLane = gIn * (1.0 - gCross) * step(0.0, gEdge) * step(gLat, 7.2);
+            float gTrack = gLane * (1.0 - smoothstep(0.12, 0.42, abs(abs(mod(gLat, 2.6) - 1.3) - 0.78)));                       // tyres polish two lines per lane
+            float gOil = gLane * (1.0 - smoothstep(0.0, 0.4, abs(mod(gLat, 2.6) - 1.3))) * smoothstep(0.35, 0.8, gN(gp * 0.9));  // drips down the middle
+            float gGut = gIn * step(0.0, gEdge) * (1.0 - smoothstep(0.0, 0.9, gEdge));
+            float gDrain = gIn * (1.0 - gCross) * step(0.06, gEdge) * step(gEdge, 0.5) * step(abs(gRun - 9.0), 0.45);
+            c *= (0.72 + 0.56 * gAgg) * (0.8 + 0.4 * gMacro); c += vec3(0.006) * gNear * smoothstep(0.82, 0.96, gN(gp * 160.0));   // pale stones in the mix
+            c = mix(c, c * 0.6, gPatch); c *= (1.0 - 0.55 * gSeal) * (1.0 - 0.75 * gCrack) * (1.0 + 0.25 * gTrack) * (1.0 - 0.32 * gOil) * (1.0 - 0.4 * gGut);
+            c = mix(c, vec3(0.03, 0.032, 0.036) * step(0.45, fract(gRun * 11.0)), gDrain);
+            gRough = (gAgg - 0.5) * 0.12 - gTrack * 0.1 - gSeal * 0.25 - gOil * 0.12 - gPatch * 0.08 + gCrack * 0.2 - gDrain * 0.3;
+          #elif GND_KIND == 1
+            gBand = gIn * smoothstep(-1.12, -1.08, gEdge);                                                                       // brick furnishing strip against the kerb
+            float gFw = fwidth(gp.x) + fwidth(gp.y); vec2 gs = gp / 1.5, gsc = floor(gs), gsl = abs(fract(gs) - 0.5);
+            float gJoint = 1.0 - smoothstep(0.006, 0.014 + gFw, (0.5 - max(gsl.x, gsl.y)) * 1.5);
+            float gTone = mix(0.84 + 0.26 * gH(gsc + 0.5), 1.25, step(0.93, gH(gsc + 17.0)));                                    // one slab in fifteen has been replaced
+            vec2 gsf = fract(gs) - 0.5; float gBroke = step(gH(gsc + 4.0), 0.09) * (1.0 - smoothstep(0.004, 0.012, abs(gsf.x + gsf.y * (gH(gsc + 6.0) - 0.5) * 1.4 + 0.05 * sin(gsf.y * 9.0)))) * gNear;
+            vec2 gg = gp / 0.45, ggc = floor(gg); float gGum = step(0.88, gH(ggc)) * (1.0 - smoothstep(0.025, 0.04, length(fract(gg) - 0.5 - (vec2(gH(ggc + 1.0), gH(ggc + 2.0)) - 0.5) * 0.6) * 0.45)) * gNear;
+            vec3 slab = c * gTone * (0.86 + 0.28 * gAgg) * (0.74 + 0.5 * gMacro) * (1.0 - 0.6 * gJoint) * (1.0 - 0.7 * gBroke) * (1.0 - 0.6 * gGum);
+            vec2 gb = gp / vec2(0.2, 0.1); gb.x += 0.5 * mod(floor(gb.y), 2.0); float gbh = gH(floor(gb)), gbj = mix(0.2, gBrickJoint(gp), gNear);
+            vec3 brick = mix(vec3(0.17, 0.085, 0.065), vec3(0.1, 0.085, 0.08), step(0.7, gbh)) * (0.7 + 0.6 * gbh) * (0.85 + 0.3 * gAgg) * (0.75 + 0.5 * gMacro) * (1.0 - 0.7 * gbj);
+            float gPad = gIn * step(-1.08, gEdge) * step(uGnd.y - 3.4, gRun);                                                    // tactile warning pad wrapping each corner
+            float gDome = (1.0 - smoothstep(0.2, 0.32, length(fract(gp / 0.06) - 0.5))) * gNear;
+            c = mix(slab, brick, gBand); c = mix(c, vec3(0.42, 0.3, 0.035) * (0.7 + 0.5 * gDome) * (0.8 + 0.3 * gMacro), gPad);
+            gRough = (gAgg - 0.5) * 0.2 - gGum * 0.3 + gJoint * 0.1 - gBand * 0.12 - (gMacro - 0.5) * 0.25;
+          #elif GND_KIND == 3
+            vec2 gbd = vec2(gp.x / 2.6, gp.y / 0.14); gbd.x += gH(vec2(floor(gbd.y), 1.0)); vec2 gbi = floor(gbd);                 // boards 14 cm wide, staggered butt joints
+            float gGap = 1.0 - smoothstep(0.0, 0.05 + fwidth(gbd.y), 0.5 - abs(fract(gbd.y) - 0.5)), gButt = 1.0 - smoothstep(0.0, 0.004, (0.5 - abs(fract(gbd.x) - 0.5)) * 2.6);
+            float gGrain = gN(vec2(gp.x * 2.5 + gH(gbi) * 9.0, gp.y * 70.0)) * 0.6 + gN(vec2(gp.x * 9.0, gp.y * 160.0)) * 0.4;
+            vec2 gsw = vec2(fract(gbd.x) * 2.6, fract(gbd.y) * 0.14); float gScrew = (1.0 - smoothstep(0.004, 0.007, length(vec2(min(gsw.x, 2.6 - gsw.x) - 0.04, abs(gsw.y - 0.07) - 0.035)))) * gNear;
+            c *= (0.72 + 0.56 * gH(gbi + 0.5)) * (0.7 + 0.6 * mix(0.5, gGrain, gNear)) * (0.85 + 0.3 * gMacro); c = mix(c, c * vec3(0.8, 0.86, 0.9) * 1.25, 0.35 * smoothstep(0.55, 0.9, gN(gp * 0.35 + 9.0)));   // sun-silvered patches
+            c *= (1.0 - 0.85 * gGap) * (1.0 - 0.7 * gButt); c = mix(c, vec3(0.35, 0.36, 0.38), gScrew);
+            gRough = (gGrain - 0.5) * 0.3 * gNear - gScrew * 0.3;
+          #elif GND_KIND == 4
+            vec2 gm = gp / 0.05, gmi = floor(gm), gml = abs(fract(gm) - 0.5); float gmh = gH(gmi), gGrout = mix(0.25, smoothstep(0.4, 0.48, max(gml.x, gml.y)), gNear);
+            c = mix(mix(vec3(0.03, 0.2, 0.32), vec3(0.08, 0.45, 0.55), gmh), vec3(0.4, 0.75, 0.78), step(0.86, gmh)) * (0.85 + 0.3 * gH(gmi + 7.0)); c = mix(c, vec3(0.5, 0.55, 0.55), gGrout * 0.8);
+            gRough = gGrout * 0.5 + (gmh - 0.5) * 0.1;
+          #elif GND_KIND == 5
+            float gWarp = gN(gp * 2.6) * 1.6 + gN(gp * 7.0) * 0.5, gVein = 1.0 - smoothstep(0.0, 0.035, abs(gN(gp * 1.1 + gWarp) - 0.5)), gVein2 = 1.0 - smoothstep(0.0, 0.012, abs(gN(gp * 3.3 - gWarp * 0.6) - 0.5));
+            vec2 gmt = abs(fract(gp / 0.9) - 0.5); float gSlabLine = 1.0 - smoothstep(0.003, 0.006 + fwidth(gp.x), (0.5 - max(gmt.x, gmt.y)) * 0.9);
+            c *= (0.9 + 0.16 * gMacro) * (1.0 - 0.42 * gVein * (0.5 + 0.5 * gN(gp * 0.8))) * (1.0 - 0.2 * gVein2) * (1.0 - 0.55 * gSlabLine); c = mix(c, c * vec3(1.06, 0.98, 0.86), gN(gp * 0.5 + 4.0) * 0.5);
+            gRough = gVein * 0.08 + gSlabLine * 0.3;
+          #else
+            float gWear = smoothstep(0.35, 0.85, gN(gp * 1.1) * 0.7 + gN(gp * 3.7) * 0.3);                                      // paint scuffed back to the road
+            c = mix(c * (0.8 + 0.4 * gAgg), vec3(0.05, 0.05, 0.055), gWear * 0.55); c *= 1.0 - 0.7 * gCrackAt(gp) * gNear;
+            gRough = gWear * 0.35 + (gAgg - 0.5) * 0.2;
+          #endif
+          float ge = 0.012, gh0 = gHeight(gp, gBand); gSlope = vec2(gHeight(gp + vec2(ge, 0.0), gBand) - gh0, gHeight(gp + vec2(0.0, ge), gBand) - gh0) / ge * gNear * gFlat;
+          diffuseColor.rgb = c; }`)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + gRough, 0.05, 1.0);')
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = normalize(normal + (viewMatrix * vec4(-gSlope.x, 0.0, -gSlope.y, 0.0)).xyz);');
+    };
+    material.customProgramCacheKey = () => 'arch-ground-' + kind;
+  }
+  /* ---- pool: moving caustics on the lit floor and ripples on the surface ---- */
+  function pool(material) {
+    material.roughness = 0.04; material.metalness = 0;
+    material.onBeforeCompile = shader => {
+      shader.uniforms.uArchTime = time;
+      shader.vertexShader = 'varying vec3 vGW;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vGW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = `varying vec3 vGW; uniform float uArchTime;
+        float gH(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+        float gN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }
+        float gWave(vec2 p) { return gN(p * 1.3 + vec2(uArchTime * 0.35, uArchTime * 0.2)) + 0.5 * gN(p * 3.1 - vec2(uArchTime * 0.3, -uArchTime * 0.42)); }
+        float gCaustic(vec2 p) { vec2 q = p + 0.35 * vec2(gN(p * 0.9 + uArchTime * 0.25), gN(p * 0.9 + 7.0 - uArchTime * 0.2)); float a = 1.0 - abs(2.0 * gN(q * 2.2 + uArchTime * 0.18) - 1.0), b = 1.0 - abs(2.0 * gN(q * 3.4 - uArchTime * 0.22 + 5.0) - 1.0); return pow(a * b, 2.2); }\n` + shader.fragmentShader
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+          { float e = 0.05, h0 = gWave(vGW.xz); vec2 sl = vec2(gWave(vGW.xz + vec2(e, 0.0)) - h0, gWave(vGW.xz + vec2(0.0, e)) - h0) / e * 0.05; normal = normalize(normal + (viewMatrix * vec4(-sl.x, 0.0, -sl.y, 0.0)).xyz); }`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          { vec2 tile = abs(fract(vGW.xz / 0.3) - 0.5); float grout = smoothstep(0.44, 0.49, max(tile.x, tile.y));                    // the tiled floor seen through the water
+            totalEmissiveRadiance = vec3(0.03, 0.42, 0.55) * (0.55 + 1.5 * gCaustic(vGW.xz)) * (1.0 - 0.25 * grout) * (0.85 + 0.3 * gN(vGW.xz * 0.2)); }`);
+    };
+    material.customProgramCacheKey = () => 'arch-pool';
+  }
+  /* ---- trees and planting: every palm and shrub moves in the breeze and loses the single flat green ---- */
+  const FOLIAGE = { FROND: 0, TW_LEAF: 0, SHRUB: 1, TRUNK: 2, TW_PALM: 2, CROWNSHAFT: 3 };
+  function foliage(material, kind, base) {
+    material.onBeforeCompile = shader => {
+      shader.uniforms.uArchTime = time; shader.uniforms.uLeaf = { value: new THREE.Vector2(base, kind) };
+      shader.vertexShader = 'varying vec3 vGW; varying vec3 vLeafObj; uniform float uArchTime; uniform vec2 uLeaf;\n' + shader.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+        { vec3 w = (modelMatrix * vec4(transformed, 1.0)).xyz; vLeafObj = w; float up = max(w.y - uLeaf.x, 0.0), lean = ${kind === 1 ? '0.0' : 'smoothstep(1.5, 9.0, up) * 0.16'};
+          float ph = w.x * 0.045 + w.z * 0.038, gust = 0.6 + 0.4 * sin(uArchTime * 0.23 + ph * 0.4);
+          vec3 off = vec3(sin(uArchTime * 0.9 + ph), 0.0, cos(uArchTime * 0.7 + ph * 1.3)) * lean * gust;                             // the whole palm leans together
+          ${kind === 0 ? 'off += vec3(sin(uArchTime * 2.3 + w.x * 1.7 + w.y * 0.9), sin(uArchTime * 3.1 + w.z * 2.1 + w.x), cos(uArchTime * 2.7 + w.z * 1.5)) * 0.035 * gust * smoothstep(3.5, 7.0, up);' : ''}
+          ${kind === 1 ? 'off += vec3(sin(uArchTime * 2.6 + w.x * 4.0 + w.y * 3.0), 0.0, cos(uArchTime * 2.2 + w.z * 4.0)) * 0.012 * gust;' : ''}
+          vGW = w + off; mvPosition = viewMatrix * vec4(vGW, 1.0); gl_Position = projectionMatrix * mvPosition; }`);
+      shader.fragmentShader = `#define LEAF_KIND ${kind}
+        varying vec3 vGW; varying vec3 vLeafObj; uniform vec2 uLeaf;
+        float gH(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+        float gN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }
+        float gN3(vec3 p) { return (gN(p.xy + p.z * 1.7) + gN(p.yz * 1.1 + p.x * 2.3) + gN(p.zx * 0.9 + p.y * 1.3)) / 3.0; }\n` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        { vec3 p = vLeafObj; float tree = gN(floor(p.xz / 6.0) + 0.5), big = gN3(p * 0.7), fine = gN3(p * 9.0), near = 1.0 - smoothstep(10.0, 34.0, length(vViewPosition)); vec3 c = diffuseColor.rgb;
+          #if LEAF_KIND == 0
+            float rib = mix(0.5, abs(fract(gN3(p * 2.0) * 9.0 + (p.x + p.z) * 3.0) - 0.5) * 2.0, near);                                     // leaflets either side of the midrib
+            c = mix(c * 1.5, vec3(0.2, 0.3, 0.05), 0.5 * big) * (0.6 + 0.8 * tree) * (0.6 + 0.6 * rib); c = mix(c, vec3(0.3, 0.22, 0.06), smoothstep(0.72, 0.95, gN3(p * 1.3 + 9.0)) * 0.7);   // a few dry, browning fronds
+          #elif LEAF_KIND == 1
+            float leaf = mix(0.5, gN3(p * 22.0), near), depth = smoothstep(0.0, 0.9, p.y - uLeaf.x);
+            c = mix(c * 0.7, vec3(0.1, 0.24, 0.05), big) * (0.45 + 1.1 * leaf) * (0.55 + 0.6 * depth); c = mix(c, vec3(0.5, 0.1, 0.25), step(0.93, gN3(p * 14.0 + 3.0)) * near * step(0.5, tree));   // some beds are in flower
+          #elif LEAF_KIND == 2
+            float ring = abs(fract(p.y * 4.2 + fine * 0.25) - 0.5) * 2.0;                                                                   // leaf-scar rings up the trunk
+            c *= (0.55 + 0.5 * big) * (0.72 + 0.4 * smoothstep(0.1, 0.5, ring) * near + 0.14 * (1.0 - near)) * (0.8 + 0.4 * fine); c = mix(c, c * vec3(0.7, 0.9, 0.6), 0.35 * smoothstep(0.6, 0.9, gN3(p * 0.9 + 5.0)));   // lichen
+          #else
+            c *= (0.7 + 0.5 * big) * (0.85 + 0.3 * abs(fract(p.y * 9.0) - 0.5));
+          #endif
+          diffuseColor.rgb = c; }`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor ${kind === 0 ? '- 0.22' : kind === 2 ? '+ 0.15' : '+ 0.0'}, 0.1, 1.0);`);
+    };
+    material.customProgramCacheKey = () => 'arch-foliage-' + kind + '-' + base;
+  }
   // The building recipe registry. Any material named here is restyled when its model loads. A facade name that is
   // not listed but starts with FAC_ or SKY_ still gets one of the four styles, so new buildings pick up the look
   // without further work; call ARCH.upgrade(root) on a new model, or ARCH.finish / ARCH.style on a new material.
@@ -229,6 +412,18 @@ const ARCH = (function () {
   function finish(material, amount = 0.7) { if (!material || !material.isMeshStandardMaterial || upgraded.has(material)) return material; upgraded.add(material); weather(material, amount); material.needsUpdate = true; return material; }
   function style(material, key, tile) { if (material && material.isMeshStandardMaterial && !upgraded.has(material) && STYLE_KEYS.includes(key)) { jobs.push([material, key, tile || null, 'FAC_']); pump(); } return material; }
   const sets = {}, upgraded = new Set(), ours = new Set();
+  // Tag every vertex with the building it belongs to, so one shared facade material can still give each building its own look.
+  function tagBuildings(geo) {
+    if (geo.attributes.aBld || !geo.attributes.position) return; const pos = geo.attributes.position, n = pos.count, parent = new Int32Array(n).map((_, i) => i), seen = new Map();
+    const find = i => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; }, join = (a, b) => { a = find(a); b = find(b); if (a !== b) parent[b] = a; };
+    for (let i = 0; i < n; i++) { const k = pos.getX(i) + ',' + pos.getY(i) + ',' + pos.getZ(i), j = seen.get(k); if (j == null) seen.set(k, i); else join(j, i); }
+    const idx = geo.index; for (let i = 0, c = idx ? idx.count : n; i + 2 < c; i += 3) { const a = idx ? idx.getX(i) : i, b = idx ? idx.getX(i + 1) : i + 1, d = idx ? idx.getX(i + 2) : i + 2; join(a, b); join(a, d); }
+    const boxes = new Map(); for (let i = 0; i < n; i++) { const r = find(i), x = pos.getX(i), z = pos.getZ(i); let b = boxes.get(r); if (!b) boxes.set(r, b = [x, x, z, z, r]); if (x < b[0]) b[0] = x; if (x > b[1]) b[1] = x; if (z < b[2]) b[2] = z; if (z > b[3]) b[3] = z; }
+    const list = [...boxes.values()].sort((a, b) => (b[1] - b[0]) * (b[3] - b[2]) - (a[1] - a[0]) * (a[3] - a[2]));                 // setback tiers and crowns join the footprint they stand on
+    for (let i = 1; i < list.length; i++) { const cx = (list[i][0] + list[i][1]) / 2, cz = (list[i][2] + list[i][3]) / 2; for (let j = 0; j < i; j++) if (cx >= list[j][0] && cx <= list[j][1] && cz >= list[j][2] && cz <= list[j][3]) { list[i][4] = list[j][4]; break; } }
+    const owner = new Map(list.map(b => [b[4], b])), seedOf = new Map(); for (const [r, b] of boxes) { const o = owner.get(b[4]) || b, v = Math.sin((o[0] + o[1]) * 0.0129898 + (o[2] + o[3]) * 0.0782331 + 1.7) * 43758.5453; seedOf.set(r, 0.02 + 0.97 * (v - Math.floor(v))); }
+    const out = new Float32Array(n); for (let i = 0; i < n; i++) out[i] = seedOf.get(find(i)); geo.setAttribute('aBld', new THREE.BufferAttribute(out, 1));
+  }
   const jobs = []; let pumping = false;
   // One texture set per frame so the work never shows up as a hitch.
   function pump() {
@@ -247,11 +442,17 @@ const ARCH = (function () {
     setTimeout(next, 0);
   }
   function upgrade(root) {
-    const materials = new Map(); root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.userData && m.userData.cyber && !upgraded.has(m)) materials.set(m, m.userData.cyber); });
+    const materials = new Map(); root.traverse(o => { if (o.isMesh && o.material.userData && o.material.userData.cyber === 'PUDDLE') o.visible = false; });   // clear, dry night
+    root.traverse(o => { if (o.isMesh && /^(FAC_|SKY_)/.test((o.material.userData && o.material.userData.cyber) || '')) tagBuildings(o.geometry); });
+    root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.userData && m.userData.cyber && !upgraded.has(m)) materials.set(m, m.userData.cyber); });
     for (const [m, name] of materials) {
       if (m.isMeshBasicMaterial && name.startsWith('NEON_')) { upgraded.add(m); m.color.multiplyScalar(name === 'NEON_ffe7c2' || name === 'NEON_dff6ff' || name === 'NEON_ffffff' ? 0.36 : 0.82); continue; }   // white soffit bands were brighter than any real fitting
       if (!m.isMeshStandardMaterial) continue;
-      if (WEATHERED[name] != null) finish(m, WEATHERED[name]);
+      if (name === 'KERB') m.color.setRGB(0.3, 0.3, 0.29);                // cast concrete, not black
+      if (GROUND[name] != null) { upgraded.add(m); ground(m, GROUND[name]); m.needsUpdate = true; }
+      else if (name === 'POOL_WATER') { upgraded.add(m); pool(m); m.needsUpdate = true; }
+      else if (FOLIAGE[name] != null) { upgraded.add(m); foliage(m, FOLIAGE[name], name.startsWith('TW_') && typeof TOWER !== 'undefined' && TOWER ? TOWER.deck : 0); m.needsUpdate = true; }
+      else if (WEATHERED[name] != null) finish(m, WEATHERED[name]);
       else if (name === 'SHOP') jobs.push([m, 'shop', null, name]);
       else if (styleFor(name)) jobs.push([m, styleFor(name), TILE[name] || null, name]);
     }
@@ -343,5 +544,5 @@ const ARCH = (function () {
     time.value = t % 3600;
     if (dressing) { dressing.visible = !!(CYBER.city && CYBER.city.visible); if (beaconMaterial) { const p = Math.pow(Math.max(0, Math.sin(t * 2.1)), 6); beaconMaterial.color.setRGB(0.25 + 2.4 * p, 0.03 + 0.2 * p, 0.02 + 0.12 * p); } }
   }
-  return { upgrade, finish, style, dress, update, time, FACADES, WEATHERED, TILE };
+  return { upgrade, finish, style, ground, dress, update, time, FACADES, WEATHERED, TILE };
 })();
