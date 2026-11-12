@@ -4,7 +4,7 @@
 // recorded CMU motion; the clips themselves and every gameplay timing are unchanged.
 const MOTION = (function () {
   const noop = () => { };
-  if (!MOCAP.ready) return { ready: false, begin: noop, end: noop, locomotion: noop, stride: noop, measure: noop, naturalSpeed: () => 2, react: noop, life: noop, dance: noop };
+  if (!MOCAP.ready) return { ready: false, begin: noop, end: noop, locomotion: noop, crouch: noop, stride: noop, measure: noop, naturalSpeed: () => 2, react: noop, life: noop, dance: noop };
   const D = MOCAP.D, C = MOCAP.clips;
 
   // Fight stance: the opening frame of the jab, held. Every punch starts from it, so strikes no longer pop out of a relaxed idle.
@@ -222,5 +222,5 @@ const MOTION = (function () {
     aimBone(rig, 'LeftArm', 'LeftForeArm', body(S, pose[10], pose[11], pose[12]), 0.95); aimBone(rig, 'LeftForeArm', 'LeftHand', body(S, pose[13], pose[14], pose[15]), 0.92);
     aimBone(rig, 'RightArm', 'RightForeArm', body(S, pose[16], pose[17], pose[18]), 0.95); aimBone(rig, 'RightForeArm', 'RightHand', body(S, pose[19], pose[20], pose[21]), 0.92);
   }
-  return { ready: true, begin, end, locomotion, stride, measure, naturalSpeed, learned, react, life, dance, gaitPhase, gaitTime, move, pick };
+  return { ready: true, begin, end, locomotion, crouch, stride, measure, naturalSpeed, learned, react, life, dance, gaitPhase, gaitTime, move, pick };
 })();

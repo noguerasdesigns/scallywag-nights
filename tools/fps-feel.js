@@ -94,6 +94,9 @@ const FPSX = (function () {
     const carry = 1 - P.ads;                                                   // held close and angled in toward the centre of the view, squaring up behind the sight when aiming
     g.rotation.y += -S.swayX * 2.2 + S.sprint * 0.5 + carry * 0.1; g.rotation.x += S.swayY * 2 - S.sprint * 0.22; g.rotation.z += S.swayX * 1.4 + carry * 0.05;
     g.scale.setScalar(1 + carry * 0.16);
+    // the weapon rides the body: it bobs with each step, dips on landing, lags in the air, and breathes when still
+    const fs = FP.S, calm = 1 - 0.85 * P.ads, air = P.grounded ? 0 : clamp(P.vy * 0.0028, -0.022, 0.022);
+    g.position.y += (Math.sin(fs.bob * 2) * 0.006 * fs.bobAmt + Math.sin(performance.now() / 660) * 0.0016) * calm + fs.dip * 0.4 - air; g.position.x += Math.cos(fs.bob) * 0.0045 * fs.bobAmt * calm; g.rotation.z += fs.roll * 1.6; g.rotation.x += fs.dip * 0.5 - air * 1.5;
     if (g === VM.guns.pistol) { g.position.x -= carry * 0.045; g.position.y += carry * 0.04; g.position.z += carry * 0.03; }   // a handgun is held up and nearer the centre, in both hands
   }
   // Hands on the weapon: two-bone reach for each arm of the player's own body, solved against the gun after the

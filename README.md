@@ -225,3 +225,16 @@ The first load fetches three.js from a CDN, so you need to be online. Use Chrome
 - **Palms** (`replant()`): the five flat blades per tree are replaced by a crown of eighteen arching fronds, each a folded card carrying a painted frond with its gaps cut out. About 580 triangles a palm, one instanced draw call for the city and one for the Skydeck.
 - **Foot sliding** (`tools/character-motion.js`): the clips' stated speeds were wrong for the models (a planted foot covers 1.87 m per clip-second walking and 1.96 running, not 2.55 and 3.5). `locomotion` now lengthens the stride first (`stride()` swings each thigh further about its average direction) and then quickens the step; `measure()` watches the planted foot while a character moves and refines the figure per model. Measured slide, before to after: walk 28% to 2%, jog 44% to 0, full sprint 54% to 12%.
 - **Fixes**: no visible twin of the character you are playing; a mech's own cannon fire no longer counts as a new incident; the bully test fixture matches the current Skydeck data.
+
+## First person
+
+`tools/fps-controller.js` (the FP block) is a feel layer on the game's single player step (`stepPlayer`) and single camera (`updateCamera`); third person is unchanged and V still switches.
+
+- **Movement**: in first person the body faces where you look, so you strafe and back-pedal; you jog at once, Shift sprints only while moving forward, C or Ctrl crouches (lower eye, 1.9 m/s), Alt walks. Acceleration and braking are quicker than third person. Jumps and stops are now integrated with the mean of the old and new velocity, so they are identical at any frame rate.
+- **Camera**: the eye follows the animated head eased, so mocap wobble does not reach the view; a small head bob driven by distance covered, roll into strafes and turns, a sprung landing dip, a wider view when sprinting, all reduced while aiming.
+- **Weapon**: the viewmodel bobs with each step, dips on landing, lags in the air and breathes when still.
+- **Mouse**: `[` and `]` change sensitivity in play (remembered). `FP.CFG.smooth` eases the look if wanted (off by default).
+- **Interaction**: in first person the door prompt only appears for a door you are facing.
+- **Footsteps** (both views): synthesised per surface (asphalt, concrete, wood, metal, tile, carpet, water) from the distance walked, with jump and landing sounds; quieter crouched.
+- **Tuning**: every value is in `FP.CFG`.
+- **Check**: run `FP.selfTest()` in the browser console. It replays the same inputs at 30, 60 and 120 frames a second (jog, sprint, stop, strafe, 180° turn, jump, crouch) and reports each figure and the worst difference; `pass` means under 8%. Last run: 4%.

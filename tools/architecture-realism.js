@@ -316,8 +316,10 @@ const ARCH = (function () {
         varying vec3 vGW; uniform vec3 uGnd; float gRough; vec2 gSlope;
         float gH(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
         float gN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }
-        float gCrackAt(vec2 p) { float a = abs(gN(p * 0.55 + 20.0) - 0.5), b = abs(gN(p * 1.9 + 40.0) - 0.5);
-          return clamp((1.0 - smoothstep(0.0015, 0.005, a)) * smoothstep(0.5, 0.62, gN(p * 0.11 + 50.0)) + (1.0 - smoothstep(0.003, 0.009, b)) * smoothstep(0.62, 0.72, gN(p * 0.09 + 70.0)), 0.0, 1.0); }
+        float gCrackAt(vec2 p) {                                           // crazing: the edges between irregular cells, only where the surface has failed
+          vec2 q = p / 2.4 + (gN(p * 0.7) - 0.5) * 0.4, i = floor(q), f = fract(q); float d1 = 9.0, d2 = 9.0;
+          for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(float(x), float(y)); float d = length(g + vec2(gH(i + g), gH(i + g + 17.3)) - f); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
+          return (1.0 - smoothstep(0.006, 0.018, d2 - d1)) * smoothstep(0.5, 0.66, gN(p * 0.07 + 50.0)); }
         float gSlabJoint(vec2 p) { vec2 l = abs(fract(p / 1.5) - 0.5); return 1.0 - smoothstep(0.006, 0.022, (0.5 - max(l.x, l.y)) * 1.5); }
         float gBrickJoint(vec2 p) { vec2 b = p / vec2(0.2, 0.1); b.x += 0.5 * mod(floor(b.y), 2.0); vec2 l = abs(fract(b) - 0.5); return smoothstep(0.4, 0.48, max(l.x, l.y * 1.0)); }
         float gHeight(vec2 p, float band) {
