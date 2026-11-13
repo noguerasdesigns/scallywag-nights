@@ -40,6 +40,13 @@ namespace ScallywagNights.Game
 
         public static int Rep(string faction) => faction != null && Reputation.TryGetValue(faction, out var v) ? v : 0;
         public static void AddRep(string faction, int d) { if (faction == null) return; Reputation[faction] = Mathf.Clamp(Rep(faction) + d, -100, 100); }
+        // City history: every mission ever finished, in any campaign. Drives cross-story events and side-mission unlocks,
+        // so what one character did shows up in another character's New Miami. Kept in PlayerPrefs, not in a save slot.
+        public static List<string> World { get { if (world == null) { world = new List<string>(); foreach (var x in PlayerPrefs.GetString("worldHistory", "").Split(',')) if (x.Length > 0) world.Add(x); } return world; } }
+        static List<string> world;
+        public static void Record(string id) { if (id == null || World.Contains(id)) return; World.Add(id); PlayerPrefs.SetString("worldHistory", string.Join(",", World)); PlayerPrefs.Save(); }
+        public static void ForgetWorld() { world = null; PlayerPrefs.DeleteKey("worldHistory"); }
+        public static bool Done(string id) => Completed.Contains(id) || World.Contains(id);
         public static void SetFlag(string f) { if (!Flags.Contains(f)) Flags.Add(f); }
         public static bool Flag(string f) => Flags.Contains(f);
 

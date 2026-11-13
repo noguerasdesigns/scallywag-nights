@@ -13,6 +13,7 @@ namespace ScallywagNights.Story
     public class MainMenu : MonoBehaviour
     {
         public static bool Open { get; private set; }
+        const string OpeningScene = "brothers_who_saved_miami";   // chains into kings_of_brickell
         public static MainMenu Instance { get; private set; }
         enum Page { Main, Campaigns, FreeRoam, Load }
         Page page; Vector2 scroll; int pick; float orbit;
@@ -31,7 +32,7 @@ namespace ScallywagNights.Story
         {
             var gb = GameBootstrap.Instance; while (gb.City == null || !gb.City.InitialAreaReady) yield return null;
             yield return new WaitForSeconds(1.5f);
-            Open = false; Cinematics.Instance.Play("opening", () => Show());
+            Open = false; Cinematics.Instance.Play(OpeningScene, () => Show());
         }
 
         public void Show()
@@ -62,7 +63,7 @@ namespace ScallywagNights.Story
         public static void BackToMenu() { Session.Started = false; Session.StartCampaign = null; Time.timeScale = 1; UnityEngine.SceneManagement.SceneManager.LoadScene(0); }
 
         // Test hook: start a campaign without clicking.
-        public static void TestLaunch(string campaign) { var c = StoryFile.Load().Campaign(campaign); if (c != null) Launch(c.lead, c.id); }
+        public static void TestLaunch(string campaign) { if (campaign.StartsWith("free:")) { Launch(campaign.Substring(5), null); return; } var c = StoryFile.Load().Campaign(campaign); if (c != null) Launch(c.lead, c.id); }   // "free:<character>" = free roam
 
         void OnGUI()
         {
@@ -87,23 +88,23 @@ namespace ScallywagNights.Story
                 if (GUI.Button(new Rect(50, y, 420, 50), "New Game · choose a story", big)) { page = Page.Campaigns; pick = 0; Sfx.Ui(); } y += 62;
                 if (GUI.Button(new Rect(50, y, 420, 50), "Free Roam", big)) { page = Page.FreeRoam; Sfx.Ui(); } y += 62;
                 if (GUI.Button(new Rect(50, y, 420, 50), "Load Game", big)) { page = Page.Load; Sfx.Ui(); } y += 62;
-                if (GUI.Button(new Rect(50, y, 420, 50), "Watch the Opening", big)) { Open = false; Cinematics.Instance.Play("opening", () => Show()); } y += 62;
+                if (GUI.Button(new Rect(50, y, 420, 50), "Watch the Opening", big)) { Open = false; Cinematics.Instance.Play(OpeningScene, () => Show()); } y += 62;
                 if (GUI.Button(new Rect(50, y, 420, 50), "Quit", big)) { GameState.SaveSettings(); Application.Quit(); }
             }
             else if (page == Page.Campaigns && story.campaigns != null)
             {
-                for (int i = 0; i < story.campaigns.Length; i++) { var c = story.campaigns[i]; GUI.color = i == pick ? new Color(1f, 0.85f, 0.3f) : Color.white; if (GUI.Button(new Rect(50, 210 + i * 58, 440, 50), c.title, big)) { pick = i; Sfx.Ui(); } }
+                for (int i = 0; i < story.campaigns.Length; i++) { var c = story.campaigns[i]; GUI.color = i == pick ? new Color(1f, 0.85f, 0.3f) : Color.white; if (GUI.Button(new Rect(50, 190 + i * 48, 440, 42), c.title, big)) { pick = i; Sfx.Ui(); } }
                 GUI.color = Color.white; var sel = story.campaigns[pick];
                 var panel = new Rect(600, 210, Mathf.Min(760, W - 640), 470); GUI.color = new Color(0, 0, 0, 0.7f); GUI.DrawTexture(panel, white); GUI.color = Color.white;
                 var e = CharacterCatalog.Instance ? CharacterCatalog.Instance.Get(sel.lead) : null;
                 GUI.Label(new Rect(panel.x + 24, panel.y + 18, panel.width - 48, 40), $"<size=30><b>{sel.title}</b></size>", body);
                 GUI.Label(new Rect(panel.x + 24, panel.y + 62, panel.width - 48, 30), $"<color=#ffd740>{sel.tagline}</color>", body);
                 GUI.Label(new Rect(panel.x + 24, panel.y + 100, panel.width - 48, 260), sel.bio, body);
-                GUI.Label(new Rect(panel.x + 24, panel.y + 370, panel.width - 48, 30), $"Playing as {(e != null ? e.displayName : sel.lead)}  ·  {sel.missions.Length} mission(s) written so far", small);
+                GUI.Label(new Rect(panel.x + 24, panel.y + 370, panel.width - 48, 30), $"Playing as {(e != null ? e.displayName : sel.lead)}  ·  {sel.missions.Length} mission(s) written so far" + (sel.noDeath ? "  ·  NO-DEATH RUN" : ""), small);
                 GUI.enabled = e != null && e.prefab != null;
                 if (GUI.Button(new Rect(panel.x + 24, panel.yMax - 60, 260, 46), "Start this story", big)) Launch(sel.lead, sel.id);
                 GUI.enabled = true;
-                if (GUI.Button(new Rect(50, 210 + story.campaigns.Length * 58 + 20, 200, 44), "Back", big)) page = Page.Main;
+                if (GUI.Button(new Rect(50, 190 + story.campaigns.Length * 48 + 14, 200, 42), "Back", big)) page = Page.Main;
             }
             else if (page == Page.FreeRoam)
             {

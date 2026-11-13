@@ -141,3 +141,8 @@ crashlytics-build.properties
 
 .DS_Store
 .sync/
+
+._*
+
+# Written by the editor bridge while Unity runs (status.txt is rewritten on every editor load); not source.
+Bridge/

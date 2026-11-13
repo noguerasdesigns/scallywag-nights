@@ -1,6 +1,8 @@
 // Mission framework (§18): runs a campaign's missions from story data in the live world. Each objective is a
 // real task in the city: go somewhere, talk to someone, watch a cinematic, fight a crew, take out a mark,
-// sedate a mark unseen, collect an item, get away, enter a business, catch fish, tag walls, wait.
+// sedate a mark unseen, take a mark down silently, hack terminals, eavesdrop on a conversation, collect an item, get away,
+// enter a business, catch fish, tag walls, wait. Side missions are offered by giver NPCs in the world; world events
+// (cross-story cinematics) fire from the city history of every mission ever completed.
 // Objectives show in the HUD with distance, on the minimap, and as a light beam in the world. Failure (death,
 // being spotted on a stealth job, losing the mark) offers a retry. Progress saves with the game.
 using System.Collections;
@@ -25,9 +27,12 @@ namespace ScallywagNights.Story
         public bool Journal { get; private set; }
         readonly List<MissionNPC> spawned = new List<MissionNPC>(), companions = new List<MissionNPC>();
         public static bool TestInteract;   // test hook: acts as one press of E
+        public static float TestHoldUntil;  // test hook: hold E until this time (hacking)
         static bool Interact() { if (TestInteract) { TestInteract = false; return true; } return GameInput.Interact.WasPressedThisFrame(); } readonly List<GameObject> props = new List<GameObject>();
         MissionNPC contact, mark; GameObject beam, pickup; int startCount; Vector3 escapeFrom; float waitUntil, objectiveStart;
         string barkName, barkText; float barkUntil; bool busy, detected; string myPrompt;
+        readonly List<GameObject> terminals = new List<GameObject>(); readonly List<float> hackProgress = new List<float>(); float eavesdrop; int heardLines; Vector3? tagArea; MissionNPC speakerA, speakerB;
+        readonly Dictionary<string, Giver> givers = new Dictionary<string, Giver>(); float nextGiverCheck; string pendingEvent;
 
         void Awake() { Instance = this; }
 
@@ -60,7 +65,7 @@ namespace ScallywagNights.Story
             var o = Current.objectives[Step]; ObjectiveText = o.text; objectiveStart = Time.time;
             Vector3 at = Vector3.zero; Quaternion frame = Quaternion.identity; bool hasAnchor = !string.IsNullOrEmpty(o.anchor) && Anchors.Resolve(o.anchor, out at, out frame);
             // Wait for the city around the objective to stream in before placing people there.
-            if (hasAnchor && (o.type == "talk" || o.type == "kill" || o.type == "target" || o.type == "sedate" || o.type == "collect"))
+            if (hasAnchor && (o.type == "talk" || o.type == "kill" || o.type == "target" || o.type == "sedate" || o.type == "takedown" || o.type == "collect" || o.type == "hack" || o.type == "eavesdrop"))
             {
                 Marker = at; SetBeam(at);
                 while ((GameBootstrap.Instance.Player.transform.position - at).magnitude > 160) yield return new WaitForSeconds(0.5f);
@@ -79,7 +84,21 @@ namespace ScallywagNights.Story
                     startCount = o.count;
                     for (int i = 0; i < o.count; i++) { var p = at + Quaternion.Euler(0, i * 360f / o.count, 0) * Vector3.forward * Random.Range(4f, 9f); var n = MissionNPC.Spawn(o.chars[i % o.chars.Length], Anchors.Footway(p), Random.Range(0, 360), MissionNPC.Role.Hostile, o.faction, null, transform); if (n) spawned.Add(n); }
                     Marker = at; break;
-                case "target": case "sedate":
+                case "hack":
+                    terminals.Clear(); hackProgress.Clear(); startCount = o.count;
+                    // nodes go on real footway near the anchor, spread out so each one is its own approach
+                    var spots = Anchors.FootwaySpots(at, 70, o.count, o.count > 1 ? 12 : 0);
+                    for (int i = 0; i < o.count; i++) { var tp = i < spots.Count ? spots[i] : Anchors.Footway(at); var t = MakeTerminal(Anchors.Ground(tp)); terminals.Add(t); hackProgress.Add(0); props.Add(t); }
+                    for (int i = 0; i < o.guards; i++) { var gp = at + Quaternion.Euler(0, 40 + i * 360f / Mathf.Max(1, o.guards), 0) * Vector3.forward * 9f; var g = MissionNPC.Spawn(o.chars[i % o.chars.Length], Anchors.Footway(gp), Random.Range(0, 360), MissionNPC.Role.Guard, o.faction, null, transform); if (g) { g.onAlarm = OnAlarm; spawned.Add(g); } }
+                    Marker = terminals.Count > 0 ? terminals[0].transform.position : at; break;
+                case "eavesdrop":
+                    eavesdrop = 0; heardLines = 0;
+                    speakerA = MissionNPC.Spawn(o.npc, at, Yaw(frame), MissionNPC.Role.Guard, o.faction, o.npcName, transform);
+                    speakerB = o.chars != null && o.chars.Length > 0 ? MissionNPC.Spawn(o.chars[0], at + frame * new Vector3(1.4f, 0, 1.2f), Yaw(frame) + 200, MissionNPC.Role.Guard, o.faction, o.label, transform) : null;
+                    foreach (var sp in new[] { speakerA, speakerB }) if (sp) { sp.onAlarm = OnAlarm; sp.actor.invincible = true; spawned.Add(sp); }
+                    if (speakerA && speakerB) { speakerA.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(speakerB.transform.position - speakerA.transform.position, Vector3.up)); speakerB.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(speakerA.transform.position - speakerB.transform.position, Vector3.up)); }
+                    Marker = at; break;
+                case "target": case "sedate": case "takedown":
                     mark = MissionNPC.Spawn(o.npc, at, Yaw(frame), MissionNPC.Role.Target, o.faction, o.npcName, transform); spawned.Add(mark);
                     for (int i = 0; i < o.guards; i++) { var p = at + Quaternion.Euler(0, 60 + i * 120, 0) * Vector3.forward * 6f; var g = MissionNPC.Spawn(o.chars[i % o.chars.Length], Anchors.Footway(p), Random.Range(0, 360), o.type == "target" ? MissionNPC.Role.Hostile : MissionNPC.Role.Guard, o.faction, null, transform); if (g) { g.onAlarm = OnAlarm; spawned.Add(g); } }
                     if (mark) mark.onAlarm = OnAlarm; Marker = at; break;
@@ -90,8 +109,9 @@ namespace ScallywagNights.Story
                 case "escape": escapeFrom = GameBootstrap.Instance.Player.transform.position; break;
                 case "companions": foreach (var id in o.companions) { var n = MissionNPC.Spawn(id, GameBootstrap.Instance.Player.transform.position + Random.insideUnitSphere.normalized * 2 + Vector3.up, 0, MissionNPC.Role.Companion, Factions.Civilian, null, transform); if (n) companions.Add(n); } StartCoroutine(Advance()); break;
                 case "recruit": if (contact) { contact.role = MissionNPC.Role.Companion; contact.actor.invincible = false; spawned.Remove(contact); companions.Add(contact); contact = null; } StartCoroutine(Advance()); break;
+                case "retrieve": startCount = Fishing.Packages; Fishing.PackageDue = true; { var pp = GameBootstrap.Instance.Player.transform.position; if (Fishing.NearestSpot(pp, 60, out var spot, out _)) Marker = spot; } break;
                 case "fish": startCount = Fishing.Caught; { var pp = GameBootstrap.Instance.Player.transform.position; if (Fishing.NearestSpot(pp, 60, out var spot, out _)) Marker = spot; } break;
-                case "tag": startCount = GameState.Tags.Count; break;
+                case "tag": startCount = GameState.Tags.Count; tagArea = hasAnchor ? at : (Vector3?)null; if (hasAnchor) Marker = at; break;
                 case "wait": waitUntil = Time.time + o.seconds; break;
             }
             if (Marker.HasValue) SetBeam(Marker.Value);
@@ -115,8 +135,10 @@ namespace ScallywagNights.Story
                 if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) { var id = Current.id; Clear(); Begin(id); }
                 return;
             }
+            if (myPrompt != null && Current == null && GameState.Prompt == myPrompt) { GameState.Prompt = ""; myPrompt = null; }
+            UpdateGivers(p);
             if (Current == null || busy || Step < 0 || Step >= Current.objectives.Length || Dialogue.Active || Cinematics.Playing) return;
-            if (me != null && me.dead) { Fail("You died."); return; }
+            if (me != null && me.dead) { NoDeathBroken(); Fail("You died."); return; }
             var o = Current.objectives[Step]; float dist = Marker.HasValue ? Flat(Marker.Value - p) : 0;
             if (myPrompt != null && GameState.Prompt == myPrompt) GameState.Prompt = ""; myPrompt = null;   // clear only our own prompt; fishing etc. set theirs
             switch (o.type)
@@ -133,19 +155,19 @@ namespace ScallywagNights.Story
                     break;
                 case "kill": { int alive = 0; foreach (var n in spawned) if (n && n.role == MissionNPC.Role.Hostile && !n.Dead) alive++; ObjectiveText = $"{o.text}  ({startCount - alive}/{startCount})"; if (alive == 0) Next(); break; }
                 case "target":
-                    if (mark == null || mark.Dead) Next();
+                    if (mark == null || mark.Dead) { if (!string.IsNullOrEmpty(o.npc)) { GameState.SetFlag("eliminated:" + (o.label ?? o.npc)); } Next(); }
                     else { Marker = mark.transform.position; if (Flat(mark.transform.position - p) < 30 && !mark.alerted) foreach (var n in spawned) if (n && n.role == MissionNPC.Role.Hostile) { } }
                     break;
-                case "sedate":
+                case "sedate": case "takedown":
                     if (mark == null) { Next(); break; }
                     Marker = mark.transform.position;
                     if (mark.sedated) { Next(); break; }
-                    if (mark.Dead) { Fail("The mark is dead. The client wanted them alive."); break; }
+                    if (mark.Dead) { if (o.type == "takedown") { Next(); break; } Fail("The mark is dead. The client wanted them alive."); break; }
                     var toMark = mark.transform.position - p; bool behind = Vector3.Dot(mark.transform.forward, toMark.normalized) > 0.35f;
                     if (Flat(toMark) < 1.8f && !mark.alerted)
                     {
-                        GameState.Prompt = myPrompt = behind ? "E · Sedate (from behind)" : "Get behind them";
-                        if (behind && Interact()) { mark.Sedate(); Sfx.Ui(300); GameState.ShowBanner("Sedated", 2); }
+                        GameState.Prompt = myPrompt = behind ? (o.type == "takedown" ? "E · Silent takedown (from behind)" : "E · Sedate (from behind)") : "Get behind them";
+                        if (behind && Interact()) { if (o.type == "takedown") { mark.Takedown(); GameState.ShowBanner("Clean.", 2); } else { mark.Sedate(); GameState.ShowBanner("Sedated", 2); } Sfx.Ui(300); }
                     }
                     break;
                 case "collect":
@@ -155,8 +177,43 @@ namespace ScallywagNights.Story
                     break;
                 case "escape": { float away = Flat(p - escapeFrom); ObjectiveText = $"{o.text}  ({Mathf.Min(away, o.radius):F0}/{o.radius:F0} m)"; if (away > o.radius && (!o.undetected || Police.Wanted == 0)) Next(); break; }
                 case "fish": ObjectiveText = $"{o.text}  ({Fishing.Caught - startCount}/{o.count})"; if (Fishing.Caught - startCount >= o.count) Next(); break;
-                case "tag": ObjectiveText = $"{o.text}  ({GameState.Tags.Count - startCount}/{o.count})"; if (GameState.Tags.Count - startCount >= o.count) Next(); break;
+                case "retrieve": ObjectiveText = Fishing.PackageDue ? o.text : o.text + "  ✓"; if (Fishing.Packages > startCount) Next(); break;
+                case "tag":
+                {
+                    // with an anchor, only walls inside that area count (e.g. "three walls in Dogs territory")
+                    int n = 0; for (int i = startCount; i < GameState.Tags.Count; i++) { var t = GameState.Tags[i]; if (!tagArea.HasValue || Flat(new Vector3(t.x, 0, t.z) - tagArea.Value) < o.radius) n++; }
+                    ObjectiveText = $"{o.text}  ({n}/{o.count})"; if (n >= o.count) Next(); break;
+                }
                 case "wait": if (Time.time > waitUntil) Next(); break;
+                case "hack":
+                {
+                    int done = 0, nearest = -1; float nd = 1e9f;
+                    for (int i = 0; i < terminals.Count; i++) { if (hackProgress[i] >= 1) { done++; continue; } float d = Flat(terminals[i].transform.position - p); if (d < nd) { nd = d; nearest = i; } }
+                    ObjectiveText = $"{o.text}  ({done}/{terminals.Count})";
+                    if (done >= terminals.Count) { Next(); break; }
+                    Marker = terminals[nearest].transform.position;
+                    if (nd < 1.8f)
+                    {
+                        float need = o.seconds > 0 ? o.seconds : 4; bool holding = GameInput.Interact.IsPressed() || Time.time < TestHoldUntil;
+                        hackProgress[nearest] = holding ? Mathf.Min(1, hackProgress[nearest] + Time.deltaTime / need) : Mathf.Max(0, hackProgress[nearest] - Time.deltaTime * 0.5f);
+                        GameState.Prompt = myPrompt = hackProgress[nearest] >= 1 ? "Node open" : $"Hold E · Hack the node  {hackProgress[nearest] * 100:F0}%";
+                        if (hackProgress[nearest] >= 1) { Sfx.Ui(1600); GameState.ShowBanner($"NODE {done + 1}/{terminals.Count} OPEN", 2); var r = terminals[nearest].GetComponentInChildren<Light>(); if (r) r.color = new Color(0.2f, 1f, 0.4f); }
+                    }
+                    break;
+                }
+                case "eavesdrop":
+                {
+                    if (speakerA == null || speakerA.Dead) { Fail("There's nobody left to listen to."); break; }
+                    var conv = StoryFile.Load().Conversation(o.conversation); int total = conv != null ? conv.lines.Length : 1;
+                    float need = o.seconds > 0 ? o.seconds : 18; float range = o.radius > 6 ? o.radius : 10;
+                    bool inRange = Flat(speakerA.transform.position - p) < range;
+                    if (inRange) eavesdrop += Time.deltaTime;
+                    int shouldHear = Mathf.Min(total, Mathf.FloorToInt(eavesdrop / need * total + 0.001f) + (inRange ? 1 : 0));
+                    if (conv != null && inRange && shouldHear > heardLines) { var L = conv.lines[Mathf.Min(heardLines, total - 1)]; ShowBark(L.speaker, L.text); heardLines = shouldHear; }
+                    ObjectiveText = inRange ? $"{o.text}  ({Mathf.Min(100, eavesdrop / need * 100):F0}%)" : $"{o.text}  — get within earshot ({range:F0} m), stay unseen";
+                    if (eavesdrop >= need) { GameState.ShowBanner("Heard enough.", 2); Next(); }
+                    break;
+                }
             }
             if (o.undetected && Police.Wanted > 0 && o.type != "escape") { Fail("The police got involved. Too loud."); }
         }
@@ -167,17 +224,88 @@ namespace ScallywagNights.Story
 
         void Complete()
         {
-            var m = Current; GameState.Completed.Add(m.id); GameState.Cash += m.rewardCash;
+            var m = Current; GameState.Completed.Add(m.id); GameState.Record(m.id); GameState.Cash += m.rewardCash;
             if (m.rep != null) foreach (var r in m.rep) GameState.AddRep(r.faction, r.delta);
             GameState.ShowBanner($"MISSION COMPLETE · {m.title}  +${m.rewardCash}", 5); Sfx.Ui(1500);
             ObjectiveText = ""; Marker = null; SetBeam(null);
             StartCoroutine(Cleanup(8));
-            System.Action next = () => { var c = StoryFile.Load().Campaign(m.campaign); string nid = m.next; if (string.IsNullOrEmpty(nid) && c != null) { int i = System.Array.IndexOf(c.missions, m.id); if (i >= 0 && i + 1 < c.missions.Length) nid = c.missions[i + 1]; } Current = null; GameState.Save(0, true); if (!string.IsNullOrEmpty(nid)) StartCoroutine(BeginLater(nid)); else ObjectiveText = "To be continued · free roam"; };
+            System.Action next = () =>
+            {
+                var c = StoryFile.Load().Campaign(m.campaign); string nid = m.next;
+                if (string.IsNullOrEmpty(nid) && c != null) { int i = System.Array.IndexOf(c.missions, m.id); if (i >= 0 && i + 1 < c.missions.Length) nid = c.missions[i + 1]; }
+                // a side job finished: pick the player's own campaign back up where it was
+                if (string.IsNullOrEmpty(nid) && m.category == "side") nid = NextInCampaign();
+                Current = null; GameState.Save(0, true);
+                System.Action go = () => { if (!string.IsNullOrEmpty(nid)) StartCoroutine(BeginLater(nid)); else ObjectiveText = "To be continued · free roam"; };
+                var ev = DueEvent(); if (ev != null) PlayEvent(ev, go); else go();
+            };
             if (!string.IsNullOrEmpty(m.onComplete) && Cinematics.Instance) Cinematics.Instance.Play(m.onComplete, next); else next();
         }
 
         IEnumerator BeginLater(string id) { yield return new WaitForSeconds(6); Begin(id); }
         IEnumerator Cleanup(float s) { var list = new List<MissionNPC>(spawned); list.AddRange(companions); spawned.Clear(); companions.Clear(); yield return new WaitForSeconds(s); foreach (var n in list) if (n) Destroy(n.gameObject); }
+
+        string NextInCampaign() { var c = GameState.Campaign != null ? StoryFile.Load().Campaign(GameState.Campaign) : null; if (c == null) return null; foreach (var id in c.missions) if (!GameState.Completed.Contains(id)) return id; return null; }
+
+        static bool Met(string[] req) { if (req == null) return true; foreach (var r in req) if (!GameState.Done(r)) return false; return true; }
+
+        // Cross-story events: once everything an event needs has happened somewhere in the city's history, it plays (once).
+        StoryEvent DueEvent() { var evs = StoryFile.Load().events; if (evs == null) return null; foreach (var e in evs) if (!GameState.World.Contains("event:" + e.id) && Met(e.requires)) return e; return null; }
+        void PlayEvent(StoryEvent e, System.Action then) { GameState.Record("event:" + e.id); GameState.SetFlag("event:" + e.id); if (!string.IsNullOrEmpty(e.banner)) GameState.ShowBanner(e.banner, 5); if (!string.IsNullOrEmpty(e.cinematic) && Cinematics.Instance) Cinematics.Instance.Play(e.cinematic, then); else then(); }
+        public string EventStatus() { var sb = new System.Text.StringBuilder(); foreach (var e in StoryFile.Load().events ?? new StoryEvent[0]) sb.Append($"{e.id}: {(GameState.World.Contains("event:" + e.id) ? "played" : Met(e.requires) ? "due" : "waiting")}; "); return sb.ToString(); }
+
+        // Red Notice: dying even once breaks the no-death run, and that is recorded for good.
+        void NoDeathBroken()
+        {
+            var c = GameState.Campaign != null ? StoryFile.Load().Campaign(GameState.Campaign) : null; if (c == null || !c.noDeath) return;
+            if (!GameState.Flag(c.id + ":died")) { GameState.SetFlag(c.id + ":died"); GameState.Record(c.id + ":died"); GameState.ShowBanner("NO-DEATH RUN FAILED · it stays on the record", 6); GameState.Save(0, true); }
+        }
+
+        GameObject MakeTerminal(Vector3 at)
+        {
+            var root = new GameObject("Hack Node"); root.transform.position = at;
+            var post = GameObject.CreatePrimitive(PrimitiveType.Cube); post.transform.SetParent(root.transform, false); post.transform.localPosition = new Vector3(0, 0.6f, 0); post.transform.localScale = new Vector3(0.5f, 1.2f, 0.3f);
+            var face = GameObject.CreatePrimitive(PrimitiveType.Cube); Destroy(face.GetComponent<Collider>()); face.transform.SetParent(root.transform, false); face.transform.localPosition = new Vector3(0, 0.95f, -0.16f); face.transform.localScale = new Vector3(0.4f, 0.3f, 0.02f);
+            var wa = WorldAssets.Instance; if (wa) { post.GetComponent<Renderer>().sharedMaterial = wa.metalDark; face.GetComponent<Renderer>().sharedMaterial = wa.hologram ? wa.hologram : wa.signalAmber; }
+            var l = new GameObject("Glow").AddComponent<Light>(); l.transform.SetParent(root.transform, false); l.transform.localPosition = new Vector3(0, 1.1f, -0.5f); l.type = LightType.Point; l.color = new Color(0.2f, 0.7f, 1f); l.range = 4; l.intensity = 120;
+            return root;
+        }
+
+        // ---- side missions: givers stand in the world while you're between jobs ----
+        void UpdateGivers(Vector3 p)
+        {
+            if (Time.time > nextGiverCheck)
+            {
+                nextGiverCheck = Time.time + 1.5f; var story = StoryFile.Load();
+                foreach (var m in story.missions ?? new Mission[0])
+                {
+                    if (string.IsNullOrEmpty(m.giver)) continue;
+                    bool want = Current == null && !GameState.Done(m.id) && Met(m.requires) && (string.IsNullOrEmpty(m.character) || m.character == GameBootstrap.Instance.CharacterId);
+                    givers.TryGetValue(m.id, out var g);
+                    if (want && g == null && Anchors.Resolve(m.giverAnchor, out var at, out var fr) && Flat(at - p) < 150 && (CityStreamer.Instance == null || CityStreamer.Instance.HasGroundNear(at)))
+                    {
+                        // a character who already lives there (Omar on the Skydeck) offers the job himself; otherwise one is placed
+                        Transform resident = null; foreach (var a in Actor.All) if (a && a.characterId == m.giver && !a.GetComponent<MissionNPC>() && Flat(a.transform.position - at) < 60) { resident = a.transform; break; }
+                        if (resident) { givers[m.id] = new Giver { t = resident, name = m.giverName }; }
+                        else { var n = MissionNPC.Spawn(m.giver, at, Yaw(fr), MissionNPC.Role.Neutral, Factions.Civilian, m.giverName, transform); if (n) { n.actor.invincible = true; givers[m.id] = new Giver { t = n.transform, name = m.giverName, spawned = true }; } }
+                    }
+                    else if (g != null && (g.t == null || !want || Flat(g.t.position - p) > 220)) { if (g.spawned && g.t) Destroy(g.t.gameObject); givers.Remove(m.id); }
+                }
+            }
+            if (Current != null || Dialogue.Active || Cinematics.Playing) return;
+            foreach (var kv in givers)
+            {
+                var g = kv.Value; if (g == null || g.t == null || Flat(g.t.position - p) > 2.8f) continue;
+                var m = StoryFile.Load().Mission(kv.Key);
+                GameState.Prompt = myPrompt = $"E · {g.name}: \"{m.title}\"";
+                if (Interact()) { GameState.Prompt = ""; var id = m.id; var who = g.t; if (!string.IsNullOrEmpty(m.giverConversation)) Dialogue.Instance.Play(m.giverConversation, who.gameObject, f => StartSide(id)); else StartSide(id); }
+                break;
+            }
+        }
+        void StartSide(string id) { foreach (var g in givers.Values) if (g.spawned && g.t) Destroy(g.t.gameObject); givers.Clear(); Begin(id); }
+        public string GiverStatus() { var sb = new System.Text.StringBuilder(); foreach (var kv in givers) if (kv.Value.t) sb.Append($"{kv.Key}@{kv.Value.t.position}{(kv.Value.spawned ? "" : " (resident)")}; "); return sb.Length == 0 ? "none" : sb.ToString(); }
+        public bool GoGiver() { foreach (var g in givers.Values) if (g.t) { var gb = GameBootstrap.Instance; gb.Player.Teleport(g.t.position + g.t.forward * 1.6f, g.t.eulerAngles.y + 180); return true; } return false; }
+        class Giver { public Transform t; public string name; public bool spawned; }
 
         void Fail(string why)
         {
@@ -190,7 +318,8 @@ namespace ScallywagNights.Story
             foreach (var n in spawned) if (n) Destroy(n.gameObject); spawned.Clear();
             foreach (var n in companions) if (n) Destroy(n.gameObject); companions.Clear();
             foreach (var g in props) if (g) Destroy(g); props.Clear();
-            contact = mark = null; pickup = null; SetBeam(null); Marker = null; Failed = null;
+            terminals.Clear(); hackProgress.Clear(); speakerA = speakerB = null;
+            Fishing.PackageDue = false; contact = mark = null; pickup = null; SetBeam(null); Marker = null; Failed = null;
         }
 
         // The beam guides from afar; up close (and in conversations) it would wash out the people standing in it.
@@ -255,6 +384,10 @@ namespace ScallywagNights.Story
             var sb = new System.Text.StringBuilder();
             if (c != null) { sb.Append($"<b>{c.title}</b>  ·  {c.tagline}\n\n"); foreach (var mid in c.missions) { var m = story.Mission(mid); if (m == null) continue; bool done = GameState.Completed.Contains(mid), now = Current != null && Current.id == mid; sb.Append(done ? "<color=#7cff9a>✓</color> " : now ? "<color=#ffd740>▶</color> " : "   "); sb.Append($"{m.title}" + (now ? $"\n      <i>{m.description}</i>" : "") + "\n"); } }
             else sb.Append("Free roam. Pick a campaign from the main menu (P ▸ Main menu).\n");
+            if (c != null && c.noDeath) sb.Append(GameState.Flag(c.id + ":died") ? "\n<color=#ff6b6b>No-death run: FAILED (recorded)</color>\n" : "\n<color=#7cff9a>No-death run: intact</color>\n");
+            if (c != null && c.targets != null && c.targets.Length > 0) { sb.Append("<b>The list</b>  (Bully and Papo are never on it)\n"); foreach (var t in c.targets) sb.Append((GameState.Flag("eliminated:" + t) ? "<color=#7cff9a>✗</color> " : "   ") + Canon.NameOf(t) + "    "); sb.Append("\n"); }
+            var sides = new System.Text.StringBuilder(); foreach (var m in story.missions ?? new Mission[0]) if (!string.IsNullOrEmpty(m.giver) && !GameState.Done(m.id) && Met(m.requires) && (string.IsNullOrEmpty(m.character) || m.character == GameBootstrap.Instance.CharacterId)) sides.Append($"   {m.title} — ask {m.giverName}\n");
+            if (sides.Length > 0) sb.Append("\n<b>Side jobs around the city</b>\n").Append(sides);
             sb.Append("\n<b>Reputation</b>\n");
             foreach (var f in new[] { Factions.Scallywags, Factions.OchoKings, Factions.Dogs, Factions.OTBoys, Factions.Dragons, Factions.Police, Factions.Outlanders }) sb.Append($"{Factions.Name(f)}: {GameState.Rep(f)}    ");
             sb.Append($"\n\n<b>Fish caught</b>: {Fishing.Caught} ({Fishing.Species} species)    <b>Vibes tags</b>: {GameState.Tags.Count}/100    <b>Cash</b>: ${GameState.Cash}");

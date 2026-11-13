@@ -15,9 +15,9 @@ MonoBehaviour:
   characters:
   - id: bigbro
     displayName: Big Bro
-    realName: Unknown
-    group: Ocho Kings
-    faction: ocho-kings
+    realName: Big Bro
+    group: Leader of the OT Boys
+    faction: ot-boys
     sex: m
     heightCm: 178
     prefab: {fileID: 7733334921914825985, guid: b203f6c54bb914000b592bece8d7f240, type: 3}
@@ -37,19 +37,19 @@ MonoBehaviour:
     stationary: 0
   - id: blondie
     displayName: Blondie
-    realName: Skydeck waitress
-    group: Scallywag Skydeck staff
+    realName: Blondie
+    group: Skydeck regular
     faction: scallywags
     sex: f
     heightCm: 178
     prefab: {fileID: 8759446385753405662, guid: 19d19daadb6b041e3965ba3bbdba499b, type: 3}
     avatar: {fileID: 9000000, guid: acb7ebb87acfc4c50b6ff271b3e60bf2, type: 2}
-    playable: 1
+    playable: 0
     stationary: 1
   - id: bobbybeyond
-    displayName: BobbyBeyond
-    realName: Underground cyber network operator
-    group: Scallywag associates
+    displayName: Bobby
+    realName: Bobby Beyond
+    group: Director of Technology and Intelligence
     faction: scallywags
     sex: m
     heightCm: 178
@@ -59,30 +59,30 @@ MonoBehaviour:
     stationary: 0
   - id: bully
     displayName: Bully
-    realName: Big Bully
-    group: Scallywags
+    realName: Bully
+    group: Supreme overlord, Scallywag Industries
     faction: scallywags
     sex: m
     heightCm: 178
     prefab: {fileID: 8229832209216772972, guid: 0e661296f2914449e8da2cb1f863247e, type: 3}
     avatar: {fileID: 9000000, guid: 7652e184c1d034b6c8888e208feeb73a, type: 2}
-    playable: 1
+    playable: 0
     stationary: 1
   - id: coco
     displayName: Coco
-    realName: Skydeck dancer
-    group: Scallywag Skydeck staff
+    realName: Coco
+    group: Skydeck regular
     faction: scallywags
     sex: f
     heightCm: 178
     prefab: {fileID: 2863515779619858016, guid: 0f4be3b96425a4df298f7ffeda19e52b, type: 3}
     avatar: {fileID: 9000000, guid: c0709919fd62640288f3cde81848b7c7, type: 2}
-    playable: 1
+    playable: 0
     stationary: 1
   - id: cyborg
-    displayName: Cyborg Unit
-    realName: MPD Cyber Division
-    group: Police
+    displayName: AI Police Commissioner
+    realName: AI Police Commissioner
+    group: Head of the mechanised Miami Police
     faction: police
     sex: m
     heightCm: 178
@@ -102,9 +102,9 @@ MonoBehaviour:
     playable: 1
     stationary: 0
   - id: dog1
-    displayName: Dog 1
-    realName: The Dogs member
-    group: The Dogs
+    displayName: Dogs Commander
+    realName: Dogs Commander
+    group: Dogs field commander
     faction: the-dogs
     sex: m
     heightCm: 178
@@ -192,24 +192,24 @@ MonoBehaviour:
   - id: fi
     displayName: Fi
     realName: Fi
-    group: Red Notice
+    group: "Former operative \xB7 explosives"
     faction: civilian
     sex: f
     heightCm: 178
     prefab: {fileID: 5795637437068616029, guid: 45adc2e45633947819b44140d1b2a515, type: 3}
     avatar: {fileID: 9000000, guid: d4ddf99b456f14916aa8b60d75d75960, type: 2}
-    playable: 1
+    playable: 0
     stationary: 0
   - id: finley
     displayName: Finley
-    realName: "Ex-spy \xB7 Special forces \xB7 Freelance contractor for hire"
-    group: Red Notice
+    realName: Finley
+    group: Former military intelligence
     faction: civilian
     sex: m
     heightCm: 178
     prefab: {fileID: 7648642543504202475, guid: 710dc1a34149949a7a95a1b873ed33d5, type: 3}
     avatar: {fileID: 9000000, guid: 64c00cb2103ce40f3891c5a7001742e9, type: 2}
-    playable: 1
+    playable: 0
     stationary: 0
   - id: ingrid
     displayName: Ingrid
@@ -225,8 +225,8 @@ MonoBehaviour:
   - id: joshua
     displayName: Joshua
     realName: Joshua
-    group: Smoke Rats
-    faction: civilian
+    group: Transport specialist
+    faction: scallywags
     sex: m
     heightCm: 178
     prefab: {fileID: 7554985727175232739, guid: 80a19ab07bfdb4538bdeb263b05f28f9, type: 3}
@@ -322,15 +322,15 @@ MonoBehaviour:
     playable: 1
     stationary: 0
   - id: outlander1
-    displayName: Outlander 1
-    realName: Outlanders member
-    group: Outlanders
+    displayName: Outlander Chief
+    realName: Outlander Chief
+    group: Leads the nearest Outlander band
     faction: outlanders
     sex: m
     heightCm: 178
     prefab: {fileID: 1874271852894317846, guid: eafe991b9fd76408686bfd90010feea7, type: 3}
     avatar: {fileID: 9000000, guid: 95efae16a73be44e99c361695a3f2df5, type: 2}
-    playable: 1
+    playable: 0
     stationary: 0
   - id: outlander2
     displayName: Outlander 2
@@ -367,8 +367,8 @@ MonoBehaviour:
     stationary: 0
   - id: proph
     displayName: Proph
-    realName: The Prophet
-    group: Scallywags
+    realName: Proph
+    group: "Retired Scallywag \xB7 maritime smuggler"
     faction: scallywags
     sex: m
     heightCm: 178
@@ -389,8 +389,8 @@ MonoBehaviour:
     stationary: 0
   - id: spy
     displayName: Weston
-    realName: Unknown
-    group: Chrome Owls
+    realName: Weston
+    group: Burned intelligence operative
     faction: civilian
     sex: m
     heightCm: 178
@@ -400,9 +400,9 @@ MonoBehaviour:
     stationary: 0
   - id: thaiky
     displayName: ThaiKy
-    realName: Scallywag tattoo artist
-    group: Scallywags
-    faction: scallywags
+    realName: ThaiKy
+    group: "Leader of the Ocho Kings \xB7 tattoo artist"
+    faction: ocho-kings
     sex: m
     heightCm: 178
     prefab: {fileID: 2199316792332111424, guid: 33f215b49395545049ca4ad6f56066c1, type: 3}
@@ -444,8 +444,8 @@ MonoBehaviour:
     stationary: 0
   - id: dj
     displayName: The DJ
-    realName: Sofia Moretti
-    group: Neon Saints
+    realName: The DJ
+    group: Club drug trade
     faction: civilian
     sex: f
     heightCm: 178
@@ -456,7 +456,7 @@ MonoBehaviour:
   - id: artist
     displayName: The Artist
     realName: VibesOner
-    group: Player
+    group: "Graffiti artist \xB7 VIBES"
     faction: civilian
     sex: m
     heightCm: 178
@@ -466,8 +466,8 @@ MonoBehaviour:
     stationary: 0
   - id: damien
     displayName: Damien Morgan
-    realName: Damien Morgan
-    group: Contractor
+    realName: The Brickell Bay Butcher
+    group: The Brickell Bay Butcher
     faction: civilian
     sex: m
     heightCm: 178
@@ -478,7 +478,7 @@ MonoBehaviour:
   - id: papo
     displayName: Papo
     realName: Papo Suarez
-    group: Scallywags
+    group: Supreme overlord, Scallywag Industries
     faction: scallywags
     sex: m
     heightCm: 178
@@ -486,4 +486,114 @@ MonoBehaviour:
     avatar: {fileID: 9000000, guid: 863035a36b332467682cb9e83d265b06, type: 2}
     playable: 0
     stationary: 1
+  - id: bob
+    displayName: Bob
+    realName: Bob
+    group: Co-founder of the Scallywag Brotherhood
+    faction: scallywags
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 551788112721837084, guid: 1d95ee7f0b0d74268863c3ed8848e943, type: 3}
+    avatar: {fileID: 9000000, guid: ae2555c25cae64832b22c3b4045f9bd0, type: 2}
+    playable: 0
+    stationary: 0
+  - id: omar
+    displayName: Omar
+    realName: Omar
+    group: Co-founder, retired
+    faction: scallywags
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 4653778651760392099, guid: 38c16aec4f7a74517ae9d1188a01fb8b, type: 3}
+    avatar: {fileID: 9000000, guid: 37994eaee9c9b44209e53f51e5d23e34, type: 2}
+    playable: 0
+    stationary: 0
+  - id: ben
+    displayName: Ben
+    realName: Ben
+    group: Leader of the Dragons
+    faction: the-dragons
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 8048382926833155873, guid: 3cd58e1b63a7941f784c483756ea9c65, type: 3}
+    avatar: {fileID: 9000000, guid: 8b1a013e595c8411c9d86aba433bc3c1, type: 2}
+    playable: 0
+    stationary: 0
+  - id: chen
+    displayName: Chen
+    realName: Chen
+    group: "Errand boy \xB7 hidden heir"
+    faction: the-dragons
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 8937873674918964894, guid: 7f8434efb5857420e9a6b0b5952c86d2, type: 3}
+    avatar: {fileID: 9000000, guid: e6634d4b20a8049f8bb2b0f5e2e21845, type: 2}
+    playable: 1
+    stationary: 0
+  - id: ninja
+    displayName: Ninja
+    realName: Ninja
+    group: The Dragons' assassin
+    faction: the-dragons
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 4795455847193692323, guid: 41b6e773fbfe24751ad678920ea897a4, type: 3}
+    avatar: {fileID: 9000000, guid: f7575784808d04e7287ecb64164b195c, type: 2}
+    playable: 1
+    stationary: 0
+  - id: fbi
+    displayName: Special Agent Brian Snatchem
+    realName: Special Agent Brian Snatchem
+    group: "FBI \xB7 federal task force"
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 7644586791124286474, guid: d1b522a674cea4496bba53462aa97099, type: 3}
+    avatar: {fileID: 9000000, guid: de25784987d094608a70aeb034e49a44, type: 2}
+    playable: 0
+    stationary: 0
+  - id: dea
+    displayName: DEA Agent
+    realName: DEA Agent
+    group: "DEA \xB7 federal task force"
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 2059987279864608525, guid: 120f25f5dce854336aba0d74292fe7a6, type: 3}
+    avatar: {fileID: 9000000, guid: 0995048a5cf1848a4a0a5ff00badf066, type: 2}
+    playable: 0
+    stationary: 0
+  - id: rednotice
+    displayName: The Fugitive
+    realName: The Fugitive
+    group: Red Notice Crew lead
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 7079959760844658033, guid: 6a7f69121c8674940aec327c5e490f04, type: 3}
+    avatar: {fileID: 9000000, guid: 692ae1bdceb3d4c99a7f42990935d54c, type: 2}
+    playable: 1
+    stationary: 0
+  - id: hale
+    displayName: Marcus Hale
+    realName: Marcus Hale
+    group: Loan shark
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6557996885160773953, guid: 1c91a0f8728fa4e34a287adb839a6492, type: 3}
+    avatar: {fileID: 9000000, guid: 5a208196693f541d68c63b657450be14, type: 2}
+    playable: 0
+    stationary: 0
+  - id: bodyguard
+    displayName: Hired muscle
+    realName: Hired muscle
+    group: Bodyguard
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6046278752795006291, guid: 4f388d9f5440149dfb7161c962a9e574, type: 3}
+    avatar: {fileID: 9000000, guid: 07b24f244dce14028af536da2b3f302b, type: 2}
+    playable: 0
+    stationary: 0
   locomotion: {fileID: 9100000, guid: 354eadef9d20d43cfaa6d45feb353236, type: 2}

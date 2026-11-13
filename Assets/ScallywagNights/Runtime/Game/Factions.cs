@@ -1,8 +1,8 @@
 // The established faction rules of New Miami 2099.
 //  Scallywags hold Brickell, Ocho Kings Little Havana, The Dogs Downtown, OT Boys Overtown, Dragons Edgewater,
 //  the mechanised police the Port of Miami; Outlanders roam the outskirts with no turf.
-//  Scallywags and Ocho Kings are allies and cross each other's territory freely. Every other gang attacks
-//  gang intruders on its turf. Bully and Papo are God Tier and cannot be killed.
+//  Scallywags and Ocho Kings are allies and cross each other's territory freely. OT Boys/Ocho Kings and
+//  Dragons/Dogs are rivals and fight on sight anywhere. Every other gang attacks gang intruders on its turf. Bully and Papo are God Tier and cannot be killed.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,7 +10,7 @@ namespace ScallywagNights.Game
 {
     public static class Factions
     {
-        public const string Scallywags = "scallywags", OchoKings = "ocho-kings", Dogs = "the-dogs", OTBoys = "ot-boys", Dragons = "the-dragons", Police = "police", Outlanders = "outlanders", Civilian = "civilian";
+        public const string Scallywags = "scallywags", OchoKings = "ocho-kings", Dogs = "the-dogs", OTBoys = "ot-boys", Dragons = "the-dragons", Police = "police", Outlanders = "outlanders", Civilian = "civilian", Rogue = "rogue", Federal = "federal";
         static readonly string[] ZoneOwner = { null, Scallywags, Dogs, OTBoys, Dragons, OchoKings, Police };
         static readonly HashSet<string> Unkillable = new HashSet<string> { "bully", "papo" };
         static readonly Dictionary<string, Color> Colours = new Dictionary<string, Color> {
@@ -19,18 +19,20 @@ namespace ScallywagNights.Game
 
         public static string Owner(int zone) => zone >= 0 && zone < ZoneOwner.Length ? ZoneOwner[zone] : null;
         public static bool IsGang(string f) => f == Scallywags || f == OchoKings || f == Dogs || f == OTBoys || f == Dragons || f == Outlanders;
-        public static bool Allied(string a, string b) => a == b || a == Scallywags && b == OchoKings || a == OchoKings && b == Scallywags;
-        public static bool Invincible(string characterId) => Unkillable.Contains(characterId);
+        // Relationships come from the canon registry (StreamingAssets/Story/canon.json); the built-in pair is a fallback.
+        public static bool Allied(string a, string b) => a == b || Story.Canon.Allied(a, b) || a == Scallywags && b == OchoKings || a == OchoKings && b == Scallywags;
+        public static bool Rivals(string a, string b) => a != null && b != null && (Story.Canon.Rivals(a, b) || Story.Canon.Rivals(b, a));
+        public static bool Invincible(string characterId) => Unkillable.Contains(characterId) || Story.Canon.GodTier(characterId);
         public static Color Colour(string f) => f != null && Colours.TryGetValue(f, out var c) ? c : Color.white;
-        public static string Name(string f) => f switch { Scallywags => "Scallywags", OchoKings => "Ocho Kings", Dogs => "The Dogs", OTBoys => "OT Boys", Dragons => "Dragons", Police => "Police", Outlanders => "Outlanders", _ => "Civilian" };
+        public static string Name(string f) => f switch { Scallywags => "Scallywags", OchoKings => "Ocho Kings", Dogs => "The Dogs", OTBoys => "OT Boys", Dragons => "Dragons", Police => "Police", Outlanders => "Outlanders", Rogue => "Rogue", Federal => "Federal task force", _ => "Civilian" };
 
         // Does a member of `turfGang`, standing on its own turf (`zone`), attack `intruder` on sight?
         public static bool AttacksIntruder(string turfGang, int zone, string intruder)
         {
             if (turfGang == Police || !IsGang(turfGang) || turfGang == Outlanders) return false;
-            if (Owner(zone) != turfGang) return false;                // only on home turf
-            if (!IsGang(intruder)) return false;                      // civilians pass
-            return !Allied(turfGang, intruder);
+            if (!IsGang(intruder) || Allied(turfGang, intruder)) return false;   // civilians, rogues and allies pass
+            if (Rivals(turfGang, intruder)) return true;              // sworn rivals fight on sight, anywhere
+            return Owner(zone) == turfGang;                           // anyone else only on home turf
         }
     }
 }

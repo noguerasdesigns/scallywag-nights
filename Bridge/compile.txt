@@ -1,8 +1,0 @@
-compiling 2026-11-13T19:46:14.1166690Z
-done Assembly-CSharp-Editor.dll errors=0
-done Assembly-CSharp.dll errors=0
-done ScallywagNights.Editor.dll errors=0
-done ScallywagNights.dll errors=0
-Warning ScallywagNights.dll Assets/ScallywagNights/Runtime/Story/Missions.cs:30 Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
-Warning ScallywagNights.dll Assets/ScallywagNights/Runtime/Player/PlayerController.cs:35 Assets/ScallywagNights/Runtime/Player/PlayerController.cs(35,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
-Warning ScallywagNights.dll Assets/ScallywagNights/Runtime/Player/PlayerController.cs:30 Assets/ScallywagNights/Runtime/Player/PlayerController.cs(30,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)

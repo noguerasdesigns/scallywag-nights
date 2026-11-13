@@ -28,7 +28,9 @@ namespace ScallywagNights.Activities
         public static int Caught { get { int n = 0; foreach (var v in GameState.Fish.Values) n += v; return n; } }
         public static int Species => GameState.Fish.Count;
 
-        public static bool TestPress, AutoStrike;   // test hooks: one press of E / strike every bite   // test hook: one press of E
+        public static bool TestPress, AutoStrike;
+        // Proph's real job: when a cartel drop is in the water, the next strike brings up the package instead of a fish.
+        public static bool PackageDue; public static int Packages;   // test hooks: one press of E / strike every bite   // test hook: one press of E
         public static string TestState => Instance ? Instance.state.ToString() : "none";
         public static Fishing Instance { get; private set; }
         void Awake() { Instance = this; }
@@ -64,6 +66,7 @@ namespace ScallywagNights.Activities
                     GameState.Prompt = $"Reeling in…"; timer -= Time.deltaTime; bobberAt = Vector3.MoveTowards(bobberAt, pc.transform.position + pc.transform.forward * 1.2f, Time.deltaTime * 4); Bob(0.08f);
                     if (timer <= 0)
                     {
+                        if (PackageDue) { PackageDue = false; Packages++; Stop("Sealed package on the line · stow it before anyone looks"); Sfx.Ui(900); break; }
                         float lb = Mathf.Round(Random.Range(hooked.minLb, hooked.maxLb) * 10) / 10f; bool first = !GameState.Fish.ContainsKey(hooked.name);
                         GameState.Fish[hooked.name] = (GameState.Fish.TryGetValue(hooked.name, out var n) ? n : 0) + 1; GameState.Cash += hooked.value;
                         Stop($"{hooked.name} · {lb} lb  +${hooked.value}" + (first ? "  · NEW SPECIES" : "")); Sfx.Ui(first ? 1700 : 1300);

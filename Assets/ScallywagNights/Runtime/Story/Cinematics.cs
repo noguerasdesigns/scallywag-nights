@@ -18,6 +18,8 @@ namespace ScallywagNights.Story
 {
     public class Cinematics : MonoBehaviour
     {
+        readonly List<GameObject> hidden = new List<GameObject>();
+        public static int TestStartShot; public static bool TestHold;   // test hooks (Diagnostics.CineAt / CineHold)
         public static Cinematics Instance { get; private set; }
         public static bool Playing => Instance != null && Instance.playing;
         public string Current { get; private set; }
@@ -54,6 +56,8 @@ namespace ScallywagNights.Story
             {
                 if (a.character == "$player") { if (pc) actors[a.key ?? "player"] = pc.gameObject; continue; }
                 var at = Anchors.At(a.anchor, a.offset); Anchors.Resolve(a.anchor, out _, out var frame);
+                // the same person already standing nearby (Skydeck residents, mission NPCs) steps out of frame for the scene
+                foreach (var other in new List<ScallywagNights.Game.Actor>(ScallywagNights.Game.Actor.All)) if (other && other.characterId == a.character && other.gameObject.activeSelf && (pc == null || other.gameObject != pc.gameObject) && (other.transform.position - at).sqrMagnitude < 90 * 90) { other.gameObject.SetActive(false); hidden.Add(other.gameObject); }
                 var go = CharacterCatalog.Instance ? CharacterCatalog.Instance.Spawn(a.character, at, frame * Quaternion.Euler(0, a.yaw, 0), transform) : null;
                 if (go == null) continue;
                 go.transform.position = Anchors.Ground(at);
@@ -61,9 +65,12 @@ namespace ScallywagNights.Story
                 if (an) { an.cullingMode = AnimatorCullingMode.AlwaysAnimate; an.SetBool("Grounded", true); an.SetBool("Talk", a.anim == "talk"); an.SetBool("Dance", a.anim == "dance"); an.SetFloat("DanceStyle", UnityEngine.Random.Range(0, 3)); }
                 if (a.hologram) Hologram(go);
                 actors[a.key ?? a.character] = go;
+                // blocking: walk to a mark (offset in the anchor's frame) starting `moveAt` seconds into the scene
+                if (a.moveTo != null && a.moveTo.Length >= 3) StartCoroutine(Walk(go, an, Anchors.Ground(Anchors.At(a.anchor, a.moveTo)), a.moveAt, a.moveSpeed));
             }
             for (float t = 0; t < 0.4f; t += Time.unscaledDeltaTime) { Letterbox = t / 0.4f; yield return null; }
-            for (int si = 0; si < c.shots.Length && !skip; si++)
+            int first = Mathf.Clamp(TestStartShot, 0, Mathf.Max(0, c.shots.Length - 1)); TestStartShot = 0;
+            for (int si = first; si < c.shots.Length && !skip; si++)
             {
                 var s = c.shots[si]; Title = s.title;
                 Vector3 basePos; Quaternion frame;
@@ -77,6 +84,7 @@ namespace ScallywagNights.Story
                 int shown = -1; float t0 = Time.unscaledTime;
                 while (!skip)
                 {
+                    if (TestHold) { t0 += Time.unscaledDeltaTime; }   // test hook: freeze the current moment of the shot
                     float t = Time.unscaledTime - t0; if (t >= s.duration) break;
                     float k = Mathf.SmoothStep(0, 1, t / Mathf.Max(0.01f, s.duration));
                     var p = Vector3.Lerp(from, to, k);
@@ -104,12 +112,28 @@ namespace ScallywagNights.Story
             for (float t = 0; t < 0.4f; t += Time.unscaledDeltaTime) { Letterbox = 1 - t / 0.4f; Fade = 0; yield return null; }
             Letterbox = 0; Fade = 0;
             foreach (var a in actors.Values) if (a && (pc == null || a != pc.gameObject)) Destroy(a); actors.Clear();
+            foreach (var h in hidden) if (h) h.SetActive(true); hidden.Clear();
             if (cam) cam.fieldOfView = savedFov;
             if (brain) brain.enabled = true;
             if (gb && gb.City && pc) gb.City.focus = pc.transform;
             if (pc) { pc.InputLocked = false; pc.LookLocked = false; }
             playing = false; var id = Current; Current = null;
-            Finished?.Invoke(id); done?.Invoke();
+            Finished?.Invoke(id);
+            if (!skip && !string.IsNullOrEmpty(c.next) && StoryFile.Load().Cinematic(c.next) != null) Play(c.next, done);   // chained scenes (skipping skips the chain)
+            else done?.Invoke();
+        }
+
+        IEnumerator Walk(GameObject go, Animator an, Vector3 target, float delay, float speed)
+        {
+            for (float t = 0; t < delay; t += Time.unscaledDeltaTime) yield return null;
+            while (go != null)
+            {
+                var d = target - go.transform.position; d.y = 0; if (d.magnitude < 0.15f) break;
+                go.transform.rotation = Quaternion.Slerp(go.transform.rotation, Quaternion.LookRotation(d), 1 - Mathf.Exp(-6 * Time.unscaledDeltaTime));
+                go.transform.position += d.normalized * Mathf.Min(d.magnitude, speed * Time.unscaledDeltaTime);
+                if (an) an.SetFloat("Speed", speed); yield return null;
+            }
+            if (an) an.SetFloat("Speed", 0);
         }
 
         void SetTalking(string speaker)

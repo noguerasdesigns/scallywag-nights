@@ -3,9 +3,9 @@
   {
    "id": "bigbro",
    "displayName": "Big Bro",
-   "realName": "Unknown",
-   "group": "Ocho Kings",
-   "faction": "ocho-kings",
+   "realName": "Big Bro",
+   "group": "Leader of the OT Boys",
+   "faction": "ot-boys",
    "sex": "m",
    "stationary": false,
    "playable": true
@@ -23,18 +23,18 @@
   {
    "id": "blondie",
    "displayName": "Blondie",
-   "realName": "Skydeck waitress",
-   "group": "Scallywag Skydeck staff",
+   "realName": "Blondie",
+   "group": "Skydeck regular",
    "faction": "scallywags",
    "sex": "f",
    "stationary": true,
-   "playable": true
+   "playable": false
   },
   {
    "id": "bobbybeyond",
-   "displayName": "BobbyBeyond",
-   "realName": "Underground cyber network operator",
-   "group": "Scallywag associates",
+   "displayName": "Bobby",
+   "realName": "Bobby Beyond",
+   "group": "Director of Technology and Intelligence",
    "faction": "scallywags",
    "sex": "m",
    "stationary": false,
@@ -43,28 +43,28 @@
   {
    "id": "bully",
    "displayName": "Bully",
-   "realName": "Big Bully",
-   "group": "Scallywags",
+   "realName": "Bully",
+   "group": "Supreme overlord, Scallywag Industries",
    "faction": "scallywags",
    "sex": "m",
    "stationary": true,
-   "playable": true
+   "playable": false
   },
   {
    "id": "coco",
    "displayName": "Coco",
-   "realName": "Skydeck dancer",
-   "group": "Scallywag Skydeck staff",
+   "realName": "Coco",
+   "group": "Skydeck regular",
    "faction": "scallywags",
    "sex": "f",
    "stationary": true,
-   "playable": true
+   "playable": false
   },
   {
    "id": "cyborg",
-   "displayName": "Cyborg Unit",
-   "realName": "MPD Cyber Division",
-   "group": "Police",
+   "displayName": "AI Police Commissioner",
+   "realName": "AI Police Commissioner",
+   "group": "Head of the mechanised Miami Police",
    "faction": "police",
    "sex": "m",
    "stationary": false,
@@ -82,9 +82,9 @@
   },
   {
    "id": "dog1",
-   "displayName": "Dog 1",
-   "realName": "The Dogs member",
-   "group": "The Dogs",
+   "displayName": "Dogs Commander",
+   "realName": "Dogs Commander",
+   "group": "Dogs field commander",
    "faction": "the-dogs",
    "sex": "m",
    "stationary": false,
@@ -164,21 +164,21 @@
    "id": "fi",
    "displayName": "Fi",
    "realName": "Fi",
-   "group": "Red Notice",
+   "group": "Former operative \u00b7 explosives",
    "faction": "civilian",
    "sex": "f",
    "stationary": false,
-   "playable": true
+   "playable": false
   },
   {
    "id": "finley",
    "displayName": "Finley",
-   "realName": "Ex-spy \u00b7 Special forces \u00b7 Freelance contractor for hire",
-   "group": "Red Notice",
+   "realName": "Finley",
+   "group": "Former military intelligence",
    "faction": "civilian",
    "sex": "m",
    "stationary": false,
-   "playable": true
+   "playable": false
   },
   {
    "id": "ingrid",
@@ -194,8 +194,8 @@
    "id": "joshua",
    "displayName": "Joshua",
    "realName": "Joshua",
-   "group": "Smoke Rats",
-   "faction": "civilian",
+   "group": "Transport specialist",
+   "faction": "scallywags",
    "sex": "m",
    "stationary": false,
    "playable": true
@@ -282,13 +282,13 @@
   },
   {
    "id": "outlander1",
-   "displayName": "Outlander 1",
-   "realName": "Outlanders member",
-   "group": "Outlanders",
+   "displayName": "Outlander Chief",
+   "realName": "Outlander Chief",
+   "group": "Leads the nearest Outlander band",
    "faction": "outlanders",
    "sex": "m",
    "stationary": false,
-   "playable": true
+   "playable": false
   },
   {
    "id": "outlander2",
@@ -323,8 +323,8 @@
   {
    "id": "proph",
    "displayName": "Proph",
-   "realName": "The Prophet",
-   "group": "Scallywags",
+   "realName": "Proph",
+   "group": "Retired Scallywag \u00b7 maritime smuggler",
    "faction": "scallywags",
    "sex": "m",
    "stationary": false,
@@ -343,8 +343,8 @@
   {
    "id": "spy",
    "displayName": "Weston",
-   "realName": "Unknown",
-   "group": "Chrome Owls",
+   "realName": "Weston",
+   "group": "Burned intelligence operative",
    "faction": "civilian",
    "sex": "m",
    "stationary": false,
@@ -353,9 +353,9 @@
   {
    "id": "thaiky",
    "displayName": "ThaiKy",
-   "realName": "Scallywag tattoo artist",
-   "group": "Scallywags",
-   "faction": "scallywags",
+   "realName": "ThaiKy",
+   "group": "Leader of the Ocho Kings \u00b7 tattoo artist",
+   "faction": "ocho-kings",
    "sex": "m",
    "stationary": false,
    "playable": true
@@ -393,8 +393,8 @@
   {
    "id": "dj",
    "displayName": "The DJ",
-   "realName": "Sofia Moretti",
-   "group": "Neon Saints",
+   "realName": "The DJ",
+   "group": "Club drug trade",
    "faction": "civilian",
    "sex": "f",
    "stationary": true,
@@ -404,7 +404,7 @@
    "id": "artist",
    "displayName": "The Artist",
    "realName": "VibesOner",
-   "group": "Player",
+   "group": "Graffiti artist \u00b7 VIBES",
    "faction": "civilian",
    "sex": "m",
    "stationary": false,
@@ -413,8 +413,8 @@
   {
    "id": "damien",
    "displayName": "Damien Morgan",
-   "realName": "Damien Morgan",
-   "group": "Contractor",
+   "realName": "The Brickell Bay Butcher",
+   "group": "The Brickell Bay Butcher",
    "faction": "civilian",
    "sex": "m",
    "stationary": false,
@@ -424,10 +424,110 @@
    "id": "papo",
    "displayName": "Papo",
    "realName": "Papo Suarez",
-   "group": "Scallywags",
+   "group": "Supreme overlord, Scallywag Industries",
    "faction": "scallywags",
    "sex": "m",
    "stationary": true,
+   "playable": false
+  },
+  {
+   "id": "bob",
+   "displayName": "Bob",
+   "realName": "Bob",
+   "group": "Co-founder of the Scallywag Brotherhood",
+   "faction": "scallywags",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "omar",
+   "displayName": "Omar",
+   "realName": "Omar",
+   "group": "Co-founder, retired",
+   "faction": "scallywags",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "ben",
+   "displayName": "Ben",
+   "realName": "Ben",
+   "group": "Leader of the Dragons",
+   "faction": "the-dragons",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "chen",
+   "displayName": "Chen",
+   "realName": "Chen",
+   "group": "Errand boy \u00b7 hidden heir",
+   "faction": "the-dragons",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "ninja",
+   "displayName": "Ninja",
+   "realName": "Ninja",
+   "group": "The Dragons' assassin",
+   "faction": "the-dragons",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "fbi",
+   "displayName": "Special Agent Brian Snatchem",
+   "realName": "Special Agent Brian Snatchem",
+   "group": "FBI \u00b7 federal task force",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "dea",
+   "displayName": "DEA Agent",
+   "realName": "DEA Agent",
+   "group": "DEA \u00b7 federal task force",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "rednotice",
+   "displayName": "The Fugitive",
+   "realName": "The Fugitive",
+   "group": "Red Notice Crew lead",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "hale",
+   "displayName": "Marcus Hale",
+   "realName": "Marcus Hale",
+   "group": "Loan shark",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "bodyguard",
+   "displayName": "Hired muscle",
+   "realName": "Hired muscle",
+   "group": "Bodyguard",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
    "playable": false
   }
  ]

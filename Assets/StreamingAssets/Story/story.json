@@ -2,78 +2,163 @@
  "campaigns": [
   {
    "id": "bigbro",
-   "title": "Big Bro",
+   "title": "Rise of Big Bro",
    "lead": "bigbro",
-   "tagline": "Take over New Miami's drug trade.",
-   "startAnchor": "~zone:5",
-   "intro": "bigbro_intro",
-   "bio": "Ocho Kings muscle with bigger plans. Big Bro wants the corners, the product and the clubs — everything below Bully and Papo, because nobody climbs past them.",
+   "tagline": "Overtown first. Then New Miami.",
+   "startAnchor": "~zone:3",
+   "intro": "king_of_overtown",
+   "bio": "Leader of the OT Boys. Big Bro wants every corner in the city — starting with the Ocho Kings' — and he knows exactly who sits above him.",
    "missions": [
-    "bb_01"
+    "bb_01",
+    "bb_02"
    ]
   },
   {
-   "id": "weston",
-   "title": "Weston",
-   "lead": "spy",
-   "tagline": "Dismantle the gangs of New Miami.",
-   "startAnchor": "~zone:2",
-   "intro": "weston_intro",
-   "companions": [
-    "fi",
-    "finley"
-   ],
-   "bio": "An ex-intelligence operative fighting a quiet war on New Miami's criminal organisations, with Red Notice's Fi and Finley at his side.",
+   "id": "thaiky",
+   "title": "Ink and Information",
+   "lead": "thaiky",
+   "tagline": "The chair hears everything.",
+   "startAnchor": "~store:Ink Circuit",
+   "intro": "ink_and_information",
+   "bio": "Leader of the Ocho Kings and a Scallywag. His tattoo shop in Little Havana is the best intelligence operation in the city.",
    "missions": [
-    "we_01"
+    "th_01"
    ]
   },
   {
    "id": "proph",
-   "title": "Proph",
+   "title": "King of the Water",
    "lead": "proph",
-   "tagline": "Catch every fish in New Miami's waters.",
+   "tagline": "Fishing is the cover. The water is the business.",
    "startAnchor": "yacht",
-   "intro": "proph_intro",
-   "bio": "Scallywag royalty with a yacht, a rod and a life list. Proph wants every species in the flooded city's water — and the water has other people in it.",
+   "intro": "gone_fishing",
+   "bio": "Retired Scallywag with a mega yacht and a life list of fish. The cartel planes drop their cargo into his water, and Proph is always out fishing.",
    "missions": [
     "pr_01"
    ]
   },
   {
-   "id": "artist",
-   "title": "The Artist",
-   "lead": "artist",
-   "tagline": "Tag 100 walls with VIBES.",
-   "startAnchor": "~zone:3",
-   "intro": "artist_intro",
-   "bio": "VibesOner. One signature, one hundred walls, one city that would rather paint over everything. The drones are watching. Good.",
+   "id": "joshua",
+   "title": "Special Delivery",
+   "lead": "joshua",
+   "tagline": "Moving company. We move things.",
+   "startAnchor": "yacht",
+   "intro": "special_delivery",
+   "bio": "Proph's partner on land. Whatever comes out of the water leaves the quay in Joshua's moving truck.",
    "missions": [
-    "ar_01"
+    "jo_01"
+   ]
+  },
+  {
+   "id": "weston",
+   "title": "Burned in Miami",
+   "lead": "spy",
+   "tagline": "No backup. No allegiance. Just the job.",
+   "startAnchor": "~zone:5",
+   "intro": "burned_operatives",
+   "companions": [
+    "fi",
+    "finley"
+   ],
+   "bio": "A disavowed operative working for whoever needs him, with Fi and Finley at his side. No faction owns them.",
+   "missions": [
+    "we_01"
+   ]
+  },
+  {
+   "id": "damien",
+   "title": "The Brickell Bay Butcher",
+   "lead": "damien",
+   "tagline": "Learn the routine. The routine does the rest.",
+   "startAnchor": "~zone:1",
+   "intro": "brickell_bay_butcher",
+   "bio": "A polite, forgettable man with an ordinary job — and a second life the city only knows by its nickname.",
+   "missions": [
+    "dm_01"
+   ]
+  },
+  {
+   "id": "artist",
+   "title": "Vibes Across Miami",
+   "lead": "artist",
+   "tagline": "One hundred walls. One name.",
+   "startAnchor": "~zone:3",
+   "intro": "vibes",
+   "bio": "The Artist wants to be the most recognised name on New Miami's walls. Every tag is saved; the drones are watching.",
+   "missions": [
+    "ar_01",
+    "ar_02"
    ]
   },
   {
    "id": "rednotice",
-   "title": "Red Notice Crew",
-   "lead": "finley",
-   "tagline": "Eliminate faction leaders. Don't die.",
-   "startAnchor": "~zone:4",
-   "intro": "rednotice_intro",
-   "bio": "Ex-spies and special forces, freelance contractors for hire. Finley and Fi take the contracts nobody survives. Bully and Papo are never on the list.",
+   "title": "Red Notice",
+   "lead": "rednotice",
+   "tagline": "Every name on the list. Don't die.",
+   "startAnchor": "outskirts",
+   "intro": null,
+   "noDeath": true,
+   "targets": [
+    "outlander1",
+    "dog1",
+    "ben",
+    "bigbro"
+   ],
+   "bio": "A contract crew with one rule: finish every eligible leader on the list without dying once. Bully and Papo are never on it.",
    "missions": [
     "rn_01"
    ]
   },
   {
-   "id": "damien",
-   "title": "Damien Morgan",
-   "lead": "damien",
-   "tagline": "Take them without anyone seeing.",
-   "startAnchor": "~store:Club Space",
-   "intro": "damien_intro",
-   "bio": "A stealth contractor who takes people, not lives, when the client says so. Surveillance, sedation, extraction. If anyone sees him, the job is over.",
+   "id": "chen",
+   "title": "Blood of the Dragon",
+   "lead": "chen",
+   "tagline": "Errands. Smiles. Tea. Not yet.",
+   "startAnchor": "~zone:4",
+   "intro": "blood_of_the_dragon",
+   "bio": "A Dragons errand boy. Ben killed his father and took the family. Chen knows, and must never let it show.",
    "missions": [
-    "dm_01"
+    "ch_01"
+   ]
+  },
+  {
+   "id": "ninja",
+   "title": "Silent Dragon",
+   "lead": "ninja",
+   "tagline": "Nobody will say they saw him.",
+   "startAnchor": "~zone:2",
+   "intro": "silent_assassin",
+   "bio": "The Dragons' assassin and the quietest man in the game: guards notice him at a third of the usual speed, and he makes no sound.",
+   "missions": [
+    "ni_01"
+   ]
+  },
+  {
+   "id": "dogs",
+   "title": "Dogs of War",
+   "lead": "dog1",
+   "tagline": "Raid. Load. Gone.",
+   "startAnchor": "~zone:2",
+   "intro": "dogs_of_war",
+   "companions": [
+    "dog2",
+    "dog3"
+   ],
+   "bio": "Ex-military militia running Downtown, raiding every rival armoury they can find on the way to taking the whole city.",
+   "missions": [
+    "dg_01"
+   ]
+  },
+  {
+   "id": "bobby",
+   "title": "The Hacker Prince",
+   "lead": "bobbybeyond",
+   "tagline": "Every camera answers to him. Almost.",
+   "startAnchor": "tower",
+   "intro": "hacker_prince",
+   "bio": "Bob and Omar's protégé, director of the Scallywag Network. He helped take the police; now someone is trying to take it from him.",
+   "missions": [
+    "bo_01"
    ]
   }
  ],
@@ -81,9 +166,134 @@
   {
    "id": "bb_01",
    "campaign": "bigbro",
-   "title": "Bread and Water",
-   "description": "Rico has a line on an OT Boys shipment of the DJ's product moving through Overtown.",
-   "rewardCash": 400,
+   "category": "story",
+   "title": "Overtown Pays",
+   "description": "Make every corner of Overtown pay Big Bro — starting with the bar and the stash house.",
+   "rewardCash": 450,
+   "rep": [
+    {
+     "faction": "ot-boys",
+     "delta": 10
+    },
+    {
+     "faction": "outlanders",
+     "delta": -10
+    }
+   ],
+   "onComplete": "bb_01_end",
+   "objectives": [
+    {
+     "type": "talk",
+     "text": "Meet Dre on the block",
+     "anchor": "~zone:3",
+     "npc": "otboy1",
+     "npcName": "Dre",
+     "conversation": "bb_dre"
+    },
+    {
+     "type": "talk",
+     "text": "Collect from the bar owner",
+     "anchor": "inside:Cobalt Quarter Neighborhood Bar 014",
+     "npc": "scallywag",
+     "npcName": "Bar owner",
+     "conversation": "bb_owner"
+    },
+    {
+     "type": "kill",
+     "text": "Clear the Outlanders out of the stash house",
+     "anchor": "~zone:3",
+     "faction": "outlanders",
+     "chars": [
+      "outlander2",
+      "outlander3",
+      "outlander4"
+     ],
+     "count": 4
+    },
+    {
+     "type": "collect",
+     "text": "Take the cash box",
+     "anchor": "~zone:3",
+     "label": "the cash box"
+    },
+    {
+     "type": "goto",
+     "text": "Bring it back to Dre",
+     "anchor": "~zone:3",
+     "radius": 8
+    }
+   ]
+  },
+  {
+   "id": "bb_02",
+   "campaign": "bigbro",
+   "category": "faction",
+   "title": "Raid on Calle Ocho",
+   "description": "Hit the Ocho Kings' truck behind Calle Eight Market and take the Scallywag cargo.",
+   "rewardCash": 700,
+   "rep": [
+    {
+     "faction": "ocho-kings",
+     "delta": -15
+    },
+    {
+     "faction": "ot-boys",
+     "delta": 10
+    },
+    {
+     "faction": "scallywags",
+     "delta": -5
+    }
+   ],
+   "onComplete": "bb_02_end",
+   "objectives": [
+    {
+     "type": "talk",
+     "text": "Get the plan from Dre",
+     "anchor": "~zone:3",
+     "npc": "otboy1",
+     "npcName": "Dre",
+     "conversation": "bb_raid"
+    },
+    {
+     "type": "goto",
+     "text": "Get to Little Havana",
+     "anchor": "~store:Calle Eight Market",
+     "radius": 35
+    },
+    {
+     "type": "kill",
+     "text": "Take out the Ocho Kings guarding the truck",
+     "anchor": "~store:Calle Eight Market",
+     "faction": "ocho-kings",
+     "chars": [
+      "ochoking1",
+      "ochoking2",
+      "ochoking3",
+      "ochoking4"
+     ],
+     "count": 5
+    },
+    {
+     "type": "collect",
+     "text": "Grab the cargo",
+     "anchor": "~store:Calle Eight Market",
+     "label": "the cargo"
+    },
+    {
+     "type": "escape",
+     "text": "Get out of Little Havana",
+     "radius": 300
+    }
+   ]
+  },
+  {
+   "id": "th_01",
+   "campaign": "thaiky",
+   "category": "investigation",
+   "title": "The Chair Hears Everything",
+   "description": "A client talks too much in ThaiKy's chair. Big Bro is coming for Calle Ocho tonight.",
+   "rewardCash": 500,
    "rep": [
     {
      "faction": "ocho-kings",
@@ -92,62 +302,155 @@
     {
      "faction": "ot-boys",
      "delta": -15
+    },
+    {
+     "faction": "scallywags",
+     "delta": 5
     }
    ],
-   "onComplete": "bb_01_end",
+   "onComplete": "th_01_end",
    "objectives": [
     {
      "type": "talk",
-     "text": "Meet Rico in Little Havana",
-     "anchor": "~store:Calle Eight Market",
-     "npc": "ochoking2",
-     "npcName": "Rico",
-     "conversation": "bb_rico"
+     "text": "Finish the tattoo — and the conversation",
+     "anchor": "inside:Ink Circuit",
+     "npc": "otboy4",
+     "npcName": "Client",
+     "conversation": "th_client"
     },
     {
      "type": "goto",
-     "text": "Get to the OT Boys' drop in Overtown",
-     "anchor": "~zone:3",
-     "radius": 30
+     "text": "Get behind Calle Eight Market before the OT Boys",
+     "anchor": "~store:Calle Eight Market",
+     "radius": 25
     },
     {
      "type": "kill",
-     "text": "Take out the OT Boys guarding the drop",
-     "anchor": "~zone:3",
+     "text": "Stop the OT Boys raid",
+     "anchor": "~store:Calle Eight Market",
      "faction": "ot-boys",
      "chars": [
       "otboy1",
-      "otboy4",
       "otgirl2",
+      "otboy4",
       "otgirl3"
      ],
      "count": 5
     },
     {
-     "type": "collect",
-     "text": "Grab the shipment",
-     "anchor": "~zone:3",
-     "label": "the shipment"
+     "type": "goto",
+     "text": "Back to the shop",
+     "anchor": "~store:Ink Circuit",
+     "radius": 6
+    }
+   ]
+  },
+  {
+   "id": "pr_01",
+   "campaign": "proph",
+   "category": "maritime",
+   "title": "Gone Fishing",
+   "description": "Fish like a retiree. Pull up the cartel's package like a Scallywag. Hand it to Joshua.",
+   "rewardCash": 600,
+   "rep": [
+    {
+     "faction": "scallywags",
+     "delta": 5
+    }
+   ],
+   "onComplete": "pr_01_end",
+   "objectives": [
+    {
+     "type": "talk",
+     "text": "Talk to Joshua on deck",
+     "anchor": "yacht",
+     "npc": "joshua",
+     "npcName": "Joshua",
+     "conversation": "pr_josh"
     },
     {
-     "type": "escape",
-     "text": "Get out of Overtown",
-     "radius": 300
+     "type": "fish",
+     "text": "Catch two fish for the cover story (face the water, E to cast)",
+     "count": 2
+    },
+    {
+     "type": "retrieve",
+     "text": "Cast again over the drop and reel in the package"
+    },
+    {
+     "type": "talk",
+     "text": "Hand the package to Joshua",
+     "anchor": "yacht",
+     "npc": "joshua",
+     "npcName": "Joshua",
+     "conversation": "pr_handoff"
     },
     {
      "type": "goto",
-     "text": "Bring it back to Rico",
-     "anchor": "~store:Calle Eight Market",
+     "text": "Take the fish up to the Skydeck kitchen (G at the lobby door)",
+     "anchor": "skydeck:bar",
      "radius": 8
+    }
+   ]
+  },
+  {
+   "id": "jo_01",
+   "campaign": "joshua",
+   "category": "delivery",
+   "title": "Moving Day",
+   "description": "Collect Proph's package at the yacht and deliver it to Big Bro's people in Overtown without drawing police heat.",
+   "rewardCash": 550,
+   "rep": [
+    {
+     "faction": "scallywags",
+     "delta": 5
+    },
+    {
+     "faction": "ot-boys",
+     "delta": 5
+    }
+   ],
+   "onComplete": "jo_01_end",
+   "objectives": [
+    {
+     "type": "talk",
+     "text": "Get the package from Proph",
+     "anchor": "yacht",
+     "npc": "proph",
+     "npcName": "Proph",
+     "conversation": "jo_proph"
+    },
+    {
+     "type": "collect",
+     "text": "Load the package",
+     "anchor": "~yacht",
+     "label": "the package"
+    },
+    {
+     "type": "goto",
+     "text": "Deliver to the bar in Overtown — no police heat",
+     "anchor": "~store:Cobalt Quarter Neighborhood Bar 014",
+     "radius": 12,
+     "undetected": true
+    },
+    {
+     "type": "talk",
+     "text": "Hand it over",
+     "anchor": "~store:Cobalt Quarter Neighborhood Bar 014",
+     "npc": "otboy4",
+     "npcName": "OT buyer",
+     "conversation": "jo_buyer",
+     "undetected": true
     }
    ]
   },
   {
    "id": "we_01",
    "campaign": "weston",
-   "title": "Clean Sweep",
-   "description": "The Dogs are holding stolen police-grade rifles behind Club Space. Take them back with Fi and Finley.",
-   "rewardCash": 500,
+   "category": "investigation",
+   "title": "Burned",
+   "description": "A client's brother is held by the Dogs in a warehouse full of stolen police rifles. Find out where, then get him out.",
+   "rewardCash": 650,
    "rep": [
     {
      "faction": "the-dogs",
@@ -161,34 +464,46 @@
    "onComplete": "we_01_end",
    "objectives": [
     {
-     "type": "talk",
-     "text": "Meet Fi in Downtown",
-     "anchor": "~zone:2",
-     "npc": "fi",
-     "npcName": "Fi",
-     "conversation": "we_brief"
-    },
-    {
-     "type": "recruit",
-     "text": "Fi joins you"
-    },
-    {
      "type": "companions",
-     "text": "Finley joins you",
+     "text": "Fi and Finley are with you",
      "companions": [
+      "fi",
       "finley"
      ]
     },
     {
      "type": "goto",
-     "text": "Head to the Dogs' stash behind Club Space",
+     "text": "Head Downtown",
+     "anchor": "~zone:2",
+     "radius": 40
+    },
+    {
+     "type": "eavesdrop",
+     "text": "Listen in on the two Dogs by the van",
      "anchor": "~store:Club Space",
-     "radius": 25
+     "npc": "dog2",
+     "npcName": "Dog",
+     "chars": [
+      "dog3"
+     ],
+     "label": "Dog",
+     "faction": "the-dogs",
+     "conversation": "we_overheard",
+     "seconds": 20,
+     "radius": 11,
+     "undetected": true
+    },
+    {
+     "type": "hack",
+     "text": "Plant Finley's tap on the warehouse camera",
+     "anchor": "~store:E11EVEN",
+     "count": 1,
+     "seconds": 4
     },
     {
      "type": "kill",
-     "text": "Clear out the Dogs",
-     "anchor": "~store:Club Space",
+     "text": "Clear the warehouse",
+     "anchor": "~store:E11EVEN",
      "faction": "the-dogs",
      "chars": [
       "dog1",
@@ -199,58 +514,83 @@
      "count": 6
     },
     {
-     "type": "collect",
-     "text": "Recover the rifle crates",
-     "anchor": "~store:Club Space",
-     "label": "the rifle crates"
+     "type": "talk",
+     "text": "Free the client's brother",
+     "anchor": "~store:E11EVEN",
+     "npc": "scallywag",
+     "npcName": "The brother",
+     "conversation": "we_brother"
     },
     {
      "type": "escape",
-     "text": "Get clear of Downtown",
+     "text": "Get everyone clear of Downtown",
      "radius": 250
     }
    ]
   },
   {
-   "id": "pr_01",
-   "campaign": "proph",
-   "title": "Lines in the Water",
-   "description": "Three fresh fish for the Skydeck kitchen before it closes.",
-   "rewardCash": 250,
-   "rep": [
-    {
-     "faction": "scallywags",
-     "delta": 5
-    }
-   ],
-   "onComplete": "pr_01_end",
+   "id": "dm_01",
+   "campaign": "damien",
+   "category": "stealth",
+   "title": "Thursday",
+   "description": "Marcus Hale, loan shark. Learn his routine, wait for him to be alone, and leave nothing behind.",
+   "rewardCash": 0,
+   "onComplete": "dm_01_end",
    "objectives": [
     {
-     "type": "talk",
-     "text": "Talk to Joshua on the quay",
-     "anchor": "yacht",
-     "npc": "joshua",
-     "npcName": "Joshua",
-     "conversation": "pr_josh"
-    },
-    {
-     "type": "fish",
-     "text": "Catch three fish (face the water, E to cast)",
-     "count": 3
+     "type": "eavesdrop",
+     "text": "Learn Hale's routine — listen without being noticed",
+     "anchor": "~store:Velvet Relay Cigar Lounge 328",
+     "npc": "hale",
+     "npcName": "Marcus Hale",
+     "chars": [
+      "bodyguard"
+     ],
+     "label": "Hired muscle",
+     "faction": "civilian",
+     "conversation": "dm_overheard",
+     "seconds": 18,
+     "radius": 10,
+     "undetected": true
     },
     {
      "type": "goto",
-     "text": "Take the catch up to the Skydeck (G at the lobby door)",
-     "anchor": "skydeck:bar",
-     "radius": 8
+     "text": "Get to the bayside lot before Hale does",
+     "anchor": "~yacht",
+     "radius": 25
+    },
+    {
+     "type": "wait",
+     "text": "Wait in the dark",
+     "seconds": 6
+    },
+    {
+     "type": "takedown",
+     "text": "Take Hale from behind. No witnesses (crouch with C)",
+     "anchor": "~yacht",
+     "npc": "hale",
+     "npcName": "Marcus Hale",
+     "faction": "civilian",
+     "chars": [
+      "bodyguard"
+     ],
+     "guards": 1,
+     "undetected": true
+    },
+    {
+     "type": "escape",
+     "text": "Leave the lot unseen",
+     "radius": 150,
+     "undetected": true
     }
    ]
   },
   {
    "id": "ar_01",
    "campaign": "artist",
+   "category": "graffiti",
    "title": "First Coat",
-   "description": "Bobby Beyond says Overtown's walls stay painted forever. Start the hundred there.",
+   "description": "Overtown's walls stay painted forever. Start the hundred there.",
    "rewardCash": 150,
    "rep": [
     {
@@ -265,16 +605,10 @@
    "onComplete": "ar_01_end",
    "objectives": [
     {
-     "type": "talk",
-     "text": "Find Bobby Beyond in Overtown",
-     "anchor": "~zone:3",
-     "npc": "bobbybeyond",
-     "npcName": "Bobby Beyond",
-     "conversation": "ar_bobby"
-    },
-    {
      "type": "tag",
-     "text": "Tag three walls with VIBES (hold E at a wall)",
+     "text": "Tag three Overtown walls with VIBES (hold E at a wall)",
+     "anchor": "zone:3",
+     "radius": 400,
      "count": 3
     },
     {
@@ -286,10 +620,203 @@
    ]
   },
   {
+   "id": "ar_02",
+   "campaign": "artist",
+   "category": "graffiti",
+   "title": "Dogs' Turf",
+   "description": "Downtown repaints in a week. Make them work for it.",
+   "rewardCash": 250,
+   "rep": [
+    {
+     "faction": "the-dogs",
+     "delta": -5
+    }
+   ],
+   "onComplete": "ar_02_end",
+   "objectives": [
+    {
+     "type": "goto",
+     "text": "Get into Downtown",
+     "anchor": "~zone:2",
+     "radius": 60
+    },
+    {
+     "type": "tag",
+     "text": "Tag three walls in Dogs territory",
+     "anchor": "zone:2",
+     "radius": 400,
+     "count": 3,
+     "undetected": true
+    },
+    {
+     "type": "escape",
+     "text": "Get out with no police heat",
+     "radius": 250,
+     "undetected": true
+    }
+   ]
+  },
+  {
    "id": "rn_01",
    "campaign": "rednotice",
-   "title": "The Contract",
-   "description": "Eliminate Jade Ma, a Dragons enforcer, in Edgewater. Don't die.",
+   "category": "assassination",
+   "title": "First Name",
+   "description": "An Outlander chief has been taking people off the highway. He's first on the list.",
+   "rewardCash": 900,
+   "rep": [
+    {
+     "faction": "outlanders",
+     "delta": -20
+    }
+   ],
+   "onComplete": "rn_01_end",
+   "objectives": [
+    {
+     "type": "talk",
+     "text": "Meet the broker at the edge of the outskirts",
+     "anchor": "outskirts",
+     "npc": "scallywag",
+     "npcName": "Broker",
+     "conversation": "rn_brief"
+    },
+    {
+     "type": "target",
+     "text": "Eliminate the Outlander Chief",
+     "anchor": "outskirts",
+     "npc": "outlander1",
+     "npcName": "Outlander Chief",
+     "label": "outlander1",
+     "faction": "outlanders",
+     "chars": [
+      "outlander2",
+      "outlander3",
+      "outlander4"
+     ],
+     "guards": 3
+    },
+    {
+     "type": "escape",
+     "text": "Get out alive",
+     "radius": 300
+    }
+   ]
+  },
+  {
+   "id": "ch_01",
+   "campaign": "chen",
+   "category": "investigation",
+   "title": "Errands",
+   "description": "Carry a package for Ben. Listen to what the elders say when they think nobody important is near.",
+   "rewardCash": 80,
+   "rep": [
+    {
+     "faction": "the-dragons",
+     "delta": 5
+    }
+   ],
+   "onComplete": "ch_01_end",
+   "objectives": [
+    {
+     "type": "collect",
+     "text": "Pick up Ben's package at the bodega",
+     "anchor": "~store:Nova Orbit Bodega 182",
+     "label": "Ben's package"
+    },
+    {
+     "type": "talk",
+     "text": "Deliver it to Auntie Lin",
+     "anchor": "~store:Ember Vista Tattoo Parlor 239",
+     "npc": "dragon2",
+     "npcName": "Auntie Lin",
+     "conversation": "ch_contact"
+    },
+    {
+     "type": "eavesdrop",
+     "text": "Listen to the elders. Stay unseen.",
+     "anchor": "~store:Solstice Signal Neighborhood Bar 216",
+     "npc": "dragon1",
+     "npcName": "Elder",
+     "chars": [
+      "dragon3"
+     ],
+     "label": "Elder",
+     "faction": "the-dragons",
+     "conversation": "ch_overheard",
+     "seconds": 16,
+     "radius": 10,
+     "undetected": true
+    },
+    {
+     "type": "talk",
+     "text": "Report back to Ben",
+     "anchor": "~zone:4",
+     "npc": "ben",
+     "npcName": "Ben",
+     "conversation": "ch_ben"
+    }
+   ]
+  },
+  {
+   "id": "ni_01",
+   "campaign": "ninja",
+   "category": "stealth",
+   "title": "No Witnesses",
+   "description": "The Dogs' quartermaster keeps their raid plans. Remove him and the plans. Nobody sees you.",
+   "rewardCash": 900,
+   "rep": [
+    {
+     "faction": "the-dogs",
+     "delta": -15
+    },
+    {
+     "faction": "the-dragons",
+     "delta": 10
+    }
+   ],
+   "onComplete": "ni_01_end",
+   "objectives": [
+    {
+     "type": "goto",
+     "text": "Get close to the Dogs' post by Club Space",
+     "anchor": "~store:Club Space",
+     "radius": 45
+    },
+    {
+     "type": "takedown",
+     "text": "Silent takedown on the quartermaster (from behind)",
+     "anchor": "~store:Club Space",
+     "npc": "dog4",
+     "npcName": "Quartermaster",
+     "faction": "the-dogs",
+     "chars": [
+      "dog1",
+      "dog2",
+      "dog3"
+     ],
+     "guards": 4,
+     "undetected": true
+    },
+    {
+     "type": "collect",
+     "text": "Take the raid plans",
+     "anchor": "~store:Club Space",
+     "label": "the raid plans",
+     "undetected": true
+    },
+    {
+     "type": "escape",
+     "text": "Vanish",
+     "radius": 150,
+     "undetected": true
+    }
+   ]
+  },
+  {
+   "id": "dg_01",
+   "campaign": "dogs",
+   "category": "raid",
+   "title": "Hit the Armoury",
+   "description": "Breach the Dragons' armoury behind the Edgewater gun shop, take the rifles, get out.",
    "rewardCash": 800,
    "rep": [
     {
@@ -298,233 +825,367 @@
     },
     {
      "faction": "the-dogs",
-     "delta": 5
+     "delta": 10
     }
    ],
-   "onComplete": "rn_01_end",
+   "onComplete": "dg_01_end",
    "objectives": [
     {
+     "type": "companions",
+     "text": "Your fire team is with you",
+     "companions": [
+      "dog2",
+      "dog3"
+     ]
+    },
+    {
      "type": "talk",
-     "text": "Get the contract from Fi",
-     "anchor": "~zone:4",
-     "npc": "fi",
-     "npcName": "Fi",
-     "conversation": "rn_fi"
+     "text": "Brief the team at the Dogs' garage",
+     "anchor": "inside:Velvet Pulse Auto Repair Garage 024",
+     "npc": "dog4",
+     "npcName": "Dog",
+     "conversation": "dg_brief"
     },
     {
-     "type": "recruit",
-     "text": "Fi has your back"
+     "type": "goto",
+     "text": "Move on the Edgewater armoury",
+     "anchor": "~store:Ember Tide Gun Shop 092",
+     "radius": 30
     },
     {
-     "type": "target",
-     "text": "Eliminate Jade Ma",
-     "anchor": "~zone:4",
-     "npc": "dragon2",
-     "npcName": "Jade Ma",
+     "type": "kill",
+     "text": "Clear the Dragons",
+     "anchor": "~store:Ember Tide Gun Shop 092",
      "faction": "the-dragons",
      "chars": [
       "dragon1",
+      "dragon2",
       "dragon3",
       "dragon4"
      ],
-     "guards": 3
+     "count": 6
+    },
+    {
+     "type": "collect",
+     "text": "Load the rifle crates",
+     "anchor": "~store:Ember Tide Gun Shop 092",
+     "label": "the rifle crates"
     },
     {
      "type": "escape",
-     "text": "Get out of Edgewater",
+     "text": "Exfil — get clear of Edgewater",
      "radius": 300
     }
    ]
   },
   {
-   "id": "dm_01",
-   "campaign": "damien",
-   "title": "Quiet Hours",
-   "description": "Take Marcus Hale, the Dogs' paymaster, without anyone seeing you.",
+   "id": "bo_01",
+   "campaign": "bobby",
+   "category": "hacking",
+   "title": "Ghost in the Grid",
+   "description": "Someone is using Bobby's own access to read the police AI. Patch three Port camera nodes by hand and trace them.",
    "rewardCash": 700,
    "rep": [
     {
-     "faction": "the-dogs",
-     "delta": -5
+     "faction": "scallywags",
+     "delta": 10
     }
    ],
-   "onComplete": "dm_01_end",
+   "onComplete": "bo_01_end",
    "objectives": [
     {
-     "type": "goto",
-     "text": "Get eyes on Club Space",
-     "anchor": "~store:Club Space",
-     "radius": 40
+     "type": "cinematic",
+     "text": "",
+     "cinematic": "ai_commissioner"
     },
     {
-     "type": "sedate",
-     "text": "Sedate Marcus Hale from behind without being seen (crouch with C)",
-     "anchor": "~store:E11EVEN",
-     "npc": "dog4",
-     "npcName": "Marcus Hale",
-     "faction": "the-dogs",
-     "chars": [
-      "dog1",
-      "dog2",
-      "dog3"
-     ],
-     "guards": 3,
+     "type": "hack",
+     "text": "Patch the three camera nodes outside the Port fence — no police heat",
+     "anchor": "portgate",
+     "count": 3,
+     "seconds": 4,
      "undetected": true
     },
     {
      "type": "escape",
-     "text": "Slip away unseen",
-     "radius": 120,
+     "text": "Slip away before a patrol sweeps the fence",
+     "radius": 250,
      "undetected": true
+    }
+   ]
+  },
+  {
+   "id": "om_side",
+   "campaign": "side",
+   "category": "side",
+   "title": "The Retired Legend",
+   "description": "Omar holds court on the Skydeck. Sit down and listen.",
+   "rewardCash": 0,
+   "giver": "omar",
+   "giverName": "Omar",
+   "giverAnchor": "skydeck:bar",
+   "objectives": [
+    {
+     "type": "cinematic",
+     "text": "",
+     "cinematic": "retired_legend"
+    }
+   ]
+  },
+  {
+   "id": "bob_side",
+   "campaign": "side",
+   "category": "side",
+   "title": "Beneath the City",
+   "description": "Somebody is stealing Bob's tunnel equipment. The Dogs are wearing it.",
+   "rewardCash": 600,
+   "giver": "bob",
+   "giverName": "Bob",
+   "giverAnchor": "~zone:1",
+   "giverConversation": "bob_hello",
+   "rep": [
+    {
+     "faction": "the-dogs",
+     "delta": -10
+    },
+    {
+     "faction": "scallywags",
+     "delta": 10
+    }
+   ],
+   "onComplete": "bob_side_end",
+   "objectives": [
+    {
+     "type": "cinematic",
+     "text": "",
+     "cinematic": "beneath_the_city"
+    },
+    {
+     "type": "goto",
+     "text": "Track the stolen equipment into Downtown",
+     "anchor": "~store:Velvet Pulse Auto Repair Garage 024",
+     "radius": 30
+    },
+    {
+     "type": "kill",
+     "text": "Deal with the Dogs who took it",
+     "anchor": "~store:Velvet Pulse Auto Repair Garage 024",
+     "faction": "the-dogs",
+     "chars": [
+      "dog1",
+      "dog2",
+      "dog3",
+      "dog4"
+     ],
+     "count": 4
+    },
+    {
+     "type": "collect",
+     "text": "Recover the boring-head controller",
+     "anchor": "~store:Velvet Pulse Auto Repair Garage 024",
+     "label": "the controller"
+    },
+    {
+     "type": "goto",
+     "text": "Return it to Bob's site",
+     "anchor": "~zone:1",
+     "radius": 12
+    }
+   ]
+  },
+  {
+   "id": "dj_side",
+   "campaign": "side",
+   "category": "side",
+   "title": "Somebody Else's Product",
+   "description": "The DJ wants the name behind the new dealers in Overtown.",
+   "rewardCash": 500,
+   "giver": "dj",
+   "giverName": "The DJ",
+   "giverAnchor": "~store:Club Space",
+   "giverConversation": "dj_brief",
+   "onComplete": "dj_side_end",
+   "objectives": [
+    {
+     "type": "cinematic",
+     "text": "",
+     "cinematic": "djs_empire"
+    },
+    {
+     "type": "eavesdrop",
+     "text": "Find the dealers in Overtown and listen in",
+     "anchor": "~store:Cobalt Quarter Neighborhood Bar 014",
+     "npc": "otboy4",
+     "npcName": "Dealer",
+     "chars": [
+      "otgirl2"
+     ],
+     "label": "Dealer",
+     "faction": "ot-boys",
+     "conversation": "dj_overheard",
+     "seconds": 14,
+     "radius": 10,
+     "undetected": true
+    },
+    {
+     "type": "goto",
+     "text": "Bring the name back to the DJ",
+     "anchor": "~store:Club Space",
+     "radius": 10
     }
    ]
   }
  ],
  "conversations": [
   {
-   "id": "bb_rico",
+   "id": "bb_dre",
    "lines": [
     {
-     "speaker": "Rico",
-     "text": "Big Bro. You're late, and you're never late, so somebody must be following you.",
+     "speaker": "Dre",
+     "text": "Big Bro. Half the corners paid this week. The other half say Outlanders are squatting the stash house and they ain't moving.",
      "id": "l0"
     },
     {
      "speaker": "Big Bro",
-     "text": "Nobody follows me, Rico. They just end up where I'm going.",
+     "text": "Outlanders in my building?",
+     "choices": [
+      {
+       "text": "\"Then we clear it and every corner sees us do it.\"",
+       "flag": "bb_public",
+       "rep": [
+        {
+         "faction": "ot-boys",
+         "delta": 5
+        }
+       ]
+      },
+      {
+       "text": "\"Quiet. Clear it, take the box, let the rumour do the work.\"",
+       "flag": "bb_quiet"
+      }
+     ],
      "id": "l1"
     },
     {
-     "speaker": "Rico",
-     "text": "Listen. The OT Boys are moving a shipment through Overtown tonight. The DJ's product, cut and bagged, headed for the clubs.",
+     "speaker": "Dre",
+     "text": "Bar on the corner first — the owner's two weeks behind. Then the stash house.",
      "id": "l2"
-    },
-    {
-     "speaker": "Rico",
-     "text": "Bully's people want it stopped. Quiet. They don't care who does it, as long as it's not on their books.",
-     "id": "l3"
-    },
-    {
-     "speaker": "Big Bro",
-     "text": "And if I take it, it's mine?",
-     "id": "ask",
-     "choices": [
-      {
-       "text": "\"I take all of it. My corners, my product.\"",
-       "next": "greedy",
-       "flag": "bb_greedy",
-       "rep": [
-        {
-         "faction": "ot-boys",
-         "delta": -10
-        }
-       ]
-      },
-      {
-       "text": "\"I take it, and the OT Boys learn whose street this is.\"",
-       "next": "message",
-       "flag": "bb_message",
-       "rep": [
-        {
-         "faction": "ot-boys",
-         "delta": -15
-        },
-        {
-         "faction": "ocho-kings",
-         "delta": 5
-        }
-       ]
-      },
-      {
-       "text": "\"Bully eats first. Then we talk about mine.\"",
-       "next": "loyal",
-       "flag": "bb_loyal",
-       "rep": [
-        {
-         "faction": "scallywags",
-         "delta": 10
-        },
-        {
-         "faction": "ocho-kings",
-         "delta": 5
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "speaker": "Rico",
-     "text": "Bold. Bully likes bold, right up until bold forgets who owns the building.",
-     "id": "greedy",
-     "next": "go"
-    },
-    {
-     "speaker": "Rico",
-     "text": "They'll come back at us for that. Good. Let them come back to Little Havana.",
-     "id": "message",
-     "next": "go"
-    },
-    {
-     "speaker": "Rico",
-     "text": "Smart. Feed the people above you and they let you grow.",
-     "id": "loyal",
-     "next": "go"
-    },
-    {
-     "speaker": "Rico",
-     "text": "Drop's in Overtown. Five of theirs, maybe more. Bring it back here.",
-     "id": "go"
     }
    ]
   },
   {
-   "id": "we_brief",
+   "id": "bb_owner",
    "lines": [
     {
-     "speaker": "Fi",
-     "text": "Weston. Glad you made it. Finley's on overwatch, which means he's on a roof eating something.",
+     "speaker": "Bar owner",
+     "text": "Big Bro, I swear, Thursday —",
      "id": "l0"
     },
     {
-     "speaker": "Weston",
-     "text": "What've we got?",
+     "speaker": "Big Bro",
+     "text": "It's always Thursday. Today it's today.",
      "id": "l1"
     },
     {
-     "speaker": "Fi",
-     "text": "The Dogs lifted a rack of police-grade rifles off a deployment ship. They're holding them behind Club Space until a buyer shows.",
+     "speaker": "Bar owner",
+     "text": "Okay. Okay. It's in the register. All of it.",
      "id": "l2"
+    }
+   ]
+  },
+  {
+   "id": "bb_raid",
+   "lines": [
+    {
+     "speaker": "Dre",
+     "text": "ThaiKy's people move product off a truck behind Calle Eight Market. Scallywag product.",
+     "id": "l0"
     },
     {
-     "speaker": "Weston",
-     "text": "Police-grade in Dogs hands is a war with the Dragons by Friday.",
+     "speaker": "Big Bro",
+     "text": "Ocho Kings guarding Scallywag trucks. In my city.",
      "choices": [
       {
-       "text": "\"We go in loud. They should know someone's taking this back.\"",
-       "flag": "we_loud",
+       "text": "\"We take the trucks. All of them.\"",
+       "flag": "bb_greedy",
        "rep": [
         {
-         "faction": "the-dogs",
+         "faction": "ocho-kings",
          "delta": -15
         }
        ]
       },
       {
-       "text": "\"Quiet as we can. I want them guessing who did it.\"",
-       "flag": "we_quiet",
+       "text": "\"We take the cargo and leave ThaiKy a message.\"",
+       "flag": "bb_message",
        "rep": [
         {
-         "faction": "the-dogs",
-         "delta": -5
+         "faction": "ocho-kings",
+         "delta": -10
+        },
+        {
+         "faction": "ot-boys",
+         "delta": 5
         }
        ]
       }
      ],
+     "id": "l1"
+    },
+    {
+     "speaker": "Dre",
+     "text": "Bully's people won't like it.",
+     "id": "l2"
+    },
+    {
+     "speaker": "Big Bro",
+     "text": "Bully's people aren't here.",
+     "id": "l3"
+    }
+   ]
+  },
+  {
+   "id": "th_client",
+   "lines": [
+    {
+     "speaker": "ThaiKy",
+     "text": "You were saying. About Thursday.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Client",
+     "text": "I didn't say Thursday. Did I say Thursday?",
+     "id": "l1"
+    },
+    {
+     "speaker": "ThaiKy",
+     "text": "You said Thursday, trucks, and Big Bro. The needle doesn't lie. Neither should you.",
+     "choices": [
+      {
+       "text": "\"Relax. This stays between you and my chair.\"",
+       "flag": "th_gentle",
+       "rep": [
+        {
+         "faction": "ocho-kings",
+         "delta": 5
+        }
+       ]
+      },
+      {
+       "text": "\"Who else is coming with him?\"",
+       "flag": "th_press"
+      }
+     ],
+     "id": "l2"
+    },
+    {
+     "speaker": "Client",
+     "text": "Crew of five. Tonight, not Thursday. Behind Calle Eight Market. Please don't tell him it was me.",
      "id": "l3"
     },
     {
-     "speaker": "Fi",
-     "text": "Whatever you say. Red Notice is on your clock tonight. Finley, wake up, we're moving.",
+     "speaker": "ThaiKy",
+     "text": "Tell who? I'm just a tattoo artist.",
      "id": "l4"
     }
    ]
@@ -534,261 +1195,667 @@
    "lines": [
     {
      "speaker": "Joshua",
-     "text": "Captain! She's fueled, she's clean, and the rods are rigged. You want the good bait or the expensive bait?",
+     "text": "Rods are rigged. Cooler's empty. Marker buoy's out past the stern.",
      "id": "l0"
     },
     {
      "speaker": "Proph",
-     "text": "Is there a difference?",
+     "text": "Then we fish like we mean it. If a federal drone is watching, it sees a rich man catching snapper.",
      "id": "l1"
     },
     {
      "speaker": "Joshua",
-     "text": "The expensive one has a receipt.",
-     "id": "l2"
-    },
-    {
-     "speaker": "Proph",
-     "text": "Here's the plan. Three fish off the stern before the Skydeck kitchen closes. Blondie promised Bully fresh snapper.",
+     "text": "And if it's watching closely?",
      "choices": [
       {
-       "text": "\"Get the expensive bait. Bully's paying.\"",
-       "flag": "pr_spender",
+       "text": "\"It sees a rich man catching a lot of snapper.\"",
+       "flag": "pr_cover"
+      },
+      {
+       "text": "\"Then it gets bored first. We're patient.\"",
+       "flag": "pr_patient",
        "rep": [
         {
          "faction": "scallywags",
          "delta": 5
         }
        ]
+      }
+     ],
+     "id": "l2"
+    },
+    {
+     "speaker": "Joshua",
+     "text": "Face the water, cast with E, strike when it bites. I'll have the truck at the quay.",
+     "id": "l3"
+    }
+   ]
+  },
+  {
+   "id": "pr_handoff",
+   "lines": [
+    {
+     "speaker": "Proph",
+     "text": "Two for the kitchen. One for you.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Joshua",
+     "text": "Overtown by dinner. Nobody looks twice at a moving truck.",
+     "id": "l1"
+    }
+   ]
+  },
+  {
+   "id": "jo_proph",
+   "lines": [
+    {
+     "speaker": "Proph",
+     "text": "It came up dry. Feels like it's worth more than the yacht.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Joshua",
+     "text": "Who's buying?",
+     "id": "l1"
+    },
+    {
+     "speaker": "Proph",
+     "text": "Big Bro's people, behind the Overtown bar. Cash on the counter. Scallywags get their cut either way.",
+     "id": "l2"
+    },
+    {
+     "speaker": "Joshua",
+     "text": "And the cops?",
+     "choices": [
+      {
+       "text": "\"Cops don't stop a Scallywag truck.\"",
+       "flag": "jo_bold"
       },
       {
-       "text": "\"Cheap bait. Skill does the rest.\"",
-       "flag": "pr_skill"
+       "text": "\"I'll drive like my grandmother.\"",
+       "flag": "jo_careful"
       }
      ],
      "id": "l3"
     },
     {
-     "speaker": "Joshua",
-     "text": "Stand at the rail, face the water, cast with E, and strike when it bites. Don't fall in. Again.",
+     "speaker": "Proph",
+     "text": "It's not the cops I'm worried about. Stay off the radar anyway — no heat, Joshua.",
      "id": "l4"
     }
    ]
   },
   {
-   "id": "ar_bobby",
+   "id": "jo_buyer",
    "lines": [
     {
-     "speaker": "Bobby Beyond",
-     "text": "So you're the one painting VIBES on things that shouldn't have words on them.",
+     "speaker": "OT buyer",
+     "text": "Moving company?",
      "id": "l0"
     },
     {
-     "speaker": "The Artist",
-     "text": "Somebody's got to put something on these walls besides bullet holes.",
+     "speaker": "Joshua",
+     "text": "Sign here, here, and here.",
      "id": "l1"
     },
     {
-     "speaker": "Bobby Beyond",
-     "text": "Here's the thing. This city scrubs everything. Brickell washes overnight. Downtown paints over in a week.",
+     "speaker": "OT buyer",
+     "text": "You're funny. Cash is in the box. Tell Proph thanks.",
+     "id": "l2"
+    }
+   ]
+  },
+  {
+   "id": "we_witness",
+   "lines": [
+    {
+     "speaker": "Fi",
+     "text": "Two Dogs by the van are talking about tonight. Get close. Don't get seen.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Finley",
+     "text": "I'll be on the roof eating something. Professionally.",
+     "id": "l1"
+    }
+   ]
+  },
+  {
+   "id": "we_brother",
+   "lines": [
+    {
+     "speaker": "The brother",
+     "text": "You're not Dogs. Who sent you?",
+     "id": "l0"
+    },
+    {
+     "speaker": "Weston",
+     "text": "Your sister. Can you run?",
+     "id": "l1"
+    },
+    {
+     "speaker": "The brother",
+     "text": "For you? I can fly.",
      "id": "l2"
     },
     {
-     "speaker": "Bobby Beyond",
-     "text": "Overtown? Nobody fixes anything there. Your work stays up forever. But the drones log every tag, and the log goes straight to the Commissioner.",
+     "speaker": "Fi",
+     "text": "Lovely. Fly that way. Now.",
+     "id": "l3"
+    }
+   ]
+  },
+  {
+   "id": "we_overheard",
+   "lines": [
+    {
+     "speaker": "Dog",
+     "text": "Rifles came off the deployment ship this morning. Police-grade.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Dog",
+     "text": "From the Commissioner's own ship? Who signed that off?",
+     "id": "l1"
+    },
+    {
+     "speaker": "Dog",
+     "text": "Same guy who signs everything. Don't ask. We hit the Dragons' armoury after, while they're still counting.",
+     "id": "l2"
+    },
+    {
+     "speaker": "Dog",
+     "text": "And the hostage?",
+     "id": "l3"
+    },
+    {
+     "speaker": "Dog",
+     "text": "In the warehouse with the crates. Nobody's coming for him.",
+     "id": "l4"
+    }
+   ]
+  },
+  {
+   "id": "rn_brief",
+   "lines": [
+    {
+     "speaker": "Broker",
+     "text": "You know the rules of a Red Notice list.",
+     "id": "l0"
+    },
+    {
+     "speaker": "The Fugitive",
+     "text": "Every name, no second tries, no funeral for us.",
+     "id": "l1"
+    },
+    {
+     "speaker": "Broker",
+     "text": "And two names that are never on any list in this city, for any price.",
+     "id": "l2"
+    },
+    {
+     "speaker": "The Fugitive",
+     "text": "Bully and Papo. I can read.",
+     "id": "l3"
+    },
+    {
+     "speaker": "Broker",
+     "text": "First name: an Outlander chief in the outskirts who's been taking people off the highway. Guarded. Unstable.",
      "choices": [
       {
-       "text": "\"Then the Commissioner gets a collection.\"",
-       "flag": "ar_bold",
+       "text": "\"Unstable I can work with.\"",
+       "flag": "rn_cool"
+      },
+      {
+       "text": "\"Double the fee for 'unstable'.\"",
+       "flag": "rn_greedy"
+      }
+     ],
+     "id": "l4"
+    },
+    {
+     "speaker": "Broker",
+     "text": "Die and the list wins. Don't let the list win.",
+     "id": "l5"
+    }
+   ]
+  },
+  {
+   "id": "dm_overheard",
+   "lines": [
+    {
+     "speaker": "Marcus Hale",
+     "text": "She'll pay. They always pay when you visit the kids' school.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Hired muscle",
+     "text": "Same time Thursday?",
+     "id": "l1"
+    },
+    {
+     "speaker": "Marcus Hale",
+     "text": "Same time every Thursday. Collections, then the bayside lot, alone. I like the quiet.",
+     "id": "l2"
+    },
+    {
+     "speaker": "Hired muscle",
+     "text": "You sure you don't want us there?",
+     "id": "l3"
+    },
+    {
+     "speaker": "Marcus Hale",
+     "text": "Who in Brickell would touch me?",
+     "id": "l4"
+    }
+   ]
+  },
+  {
+   "id": "ch_contact",
+   "lines": [
+    {
+     "speaker": "Auntie Lin",
+     "text": "Ben's errand boy. You're late.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Chen",
+     "text": "Sorry, auntie. The bridge was busy.",
+     "id": "l1"
+    },
+    {
+     "speaker": "Auntie Lin",
+     "text": "You have your father's face. Did anyone ever tell you that?",
+     "choices": [
+      {
+       "text": "\"No. Nobody talks about him.\"",
+       "flag": "ch_quiet"
+      },
+      {
+       "text": "\"(Say nothing. Bow.)\"",
+       "flag": "ch_bow"
+      }
+     ],
+     "id": "l2"
+    },
+    {
+     "speaker": "Auntie Lin",
+     "text": "Hm. Smart boy. The elders are by the water. Ben wants their answer. Don't interrupt them — just listen for it.",
+     "id": "l3"
+    }
+   ]
+  },
+  {
+   "id": "ch_overheard",
+   "lines": [
+    {
+     "speaker": "Elder",
+     "text": "Ben asks for our answer again.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Elder",
+     "text": "Our answer is what it was the night the old man died. We are loyal to whoever is still alive.",
+     "id": "l1"
+    },
+    {
+     "speaker": "Elder",
+     "text": "The boy who carries his tea has the old man's walk.",
+     "id": "l2"
+    },
+    {
+     "speaker": "Elder",
+     "text": "Then let us hope Ben never watches him walk.",
+     "id": "l3"
+    }
+   ]
+  },
+  {
+   "id": "ch_ben",
+   "lines": [
+    {
+     "speaker": "Ben",
+     "text": "Well?",
+     "id": "l0"
+    },
+    {
+     "speaker": "Chen",
+     "text": "The elders say they are loyal, sir.",
+     "choices": [
+      {
+       "text": "\"(Keep your eyes down.)\"",
+       "flag": "ch_obedient"
+      },
+      {
+       "text": "\"(Hold his gaze, a moment too long.)\"",
+       "flag": "ch_risk"
+      }
+     ],
+     "id": "l1"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Loyal. Good. Bring tea.",
+     "id": "l2"
+    }
+   ]
+  },
+  {
+   "id": "dg_brief",
+   "lines": [
+    {
+     "speaker": "Dogs Commander",
+     "text": "Dragons have rifles stacked behind that gun shop like it's a museum.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Dog",
+     "text": "Rules of engagement?",
+     "id": "l1"
+    },
+    {
+     "speaker": "Dogs Commander",
+     "text": "Anything in red armour is hostile. Anything with a trigger is ours.",
+     "id": "l2"
+    }
+   ]
+  },
+  {
+   "id": "bo_brief",
+   "lines": [
+    {
+     "speaker": "Bobby",
+     "text": "The intrusion came in through three camera nodes on the Port perimeter. Old hardware, my favourite kind.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Bobby",
+     "text": "I patch them by hand, the trace runs back to whoever's knocking. Police units sweep that fence, so no noise.",
+     "choices": [
+      {
+       "text": "\"I'll be a ghost.\"",
+       "flag": "bo_ghost"
+      },
+      {
+       "text": "\"If they see me, they see a Scallywag. They work for us.\"",
+       "flag": "bo_bold",
        "rep": [
         {
          "faction": "police",
          "delta": -5
         }
        ]
-      },
-      {
-       "text": "\"I'll be gone before the drones finish focusing.\"",
-       "flag": "ar_fast"
       }
      ],
-     "id": "l3"
+     "id": "l1"
     },
     {
-     "speaker": "Bobby Beyond",
-     "text": "A hundred walls, they say. Start with three. Hold E on a wall to spray. Then get clear before anyone calls it in.",
-     "id": "l4"
+     "speaker": "Bobby",
+     "text": "They work for the money. Tonight somebody else might be paying.",
+     "id": "l2"
     }
    ]
   },
   {
-   "id": "rn_fi",
+   "id": "dj_brief",
    "lines": [
     {
-     "speaker": "Fi",
-     "text": "Contract came in at midnight. A Dragons enforcer called Jade Ma. She's been carving up Dogs runners on the border.",
+     "speaker": "The DJ",
+     "text": "You want the job or the speech?",
      "id": "l0"
     },
     {
-     "speaker": "Finley",
-     "text": "Who's paying?",
+     "speaker": "The DJ",
+     "text": "Job, then. Two dealers working Overtown with somebody else's product. Find where they talk business.",
+     "id": "l1"
+    }
+   ]
+  },
+  {
+   "id": "dj_overheard",
+   "lines": [
+    {
+     "speaker": "Dealer",
+     "text": "DJ's tax is too high. Big Bro says we sell our own now.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Dealer",
+     "text": "In the DJ's clubs? That's suicide.",
      "id": "l1"
     },
     {
-     "speaker": "Fi",
-     "text": "Anonymous. Paid half up front, which is either generous or a trap.",
+     "speaker": "Dealer",
+     "text": "Big Bro says the DJ needs Overtown more than Overtown needs him.",
      "id": "l2"
+    }
+   ]
+  },
+  {
+   "id": "bob_hello",
+   "lines": [
+    {
+     "speaker": "Bob",
+     "text": "You're the one Omar said doesn't ask questions.",
+     "id": "l0"
     },
     {
-     "speaker": "Finley",
-     "text": "Rules?",
-     "choices": [
-      {
-       "text": "\"Same as always. No witnesses, no second tries.\"",
-       "flag": "rn_clean",
-       "rep": [
-        {
-         "faction": "the-dragons",
-         "delta": -10
-        }
-       ]
-      },
-      {
-       "text": "\"We find out who's paying before we pull a trigger.\"",
-       "flag": "rn_curious"
-      }
-     ],
-     "id": "l3"
-    },
-    {
-     "speaker": "Fi",
-     "text": "And the standing rule: whatever anybody offers, Bully and Papo are never on the list. Not for any price.",
-     "id": "l4"
-    },
-    {
-     "speaker": "Fi",
-     "text": "She's in Edgewater with three guards. You die out there, Red Notice dies with you. Don't.",
-     "id": "l5"
+     "speaker": "Bob",
+     "text": "Good. Somebody's lifting my tunnel equipment and the Dogs are wearing it.",
+     "id": "l1"
     }
    ]
   }
  ],
  "cinematics": [
   {
-   "id": "opening",
+   "id": "brothers_who_saved_miami",
    "actors": [
     {
-     "key": "commissioner",
-     "character": "cyborg",
-     "anchor": "~port",
-     "offset": [
-      6,
-      0,
-      0
-     ],
-     "yaw": 90,
-     "hologram": true
-    },
-    {
-     "key": "dog_a",
-     "character": "dog1",
-     "anchor": "~zone:2",
-     "offset": [
-      -3,
-      0,
-      0
-     ],
-     "yaw": 90,
-     "hologram": false,
-     "anim": "talk"
-    },
-    {
-     "key": "dog_b",
-     "character": "dog3",
-     "anchor": "~zone:2",
+     "key": "bob",
+     "character": "bob",
+     "anchor": "~yacht",
      "offset": [
       -4,
       0,
-      1.5
+      -14
      ],
      "yaw": 90,
-     "hologram": false
-    },
-    {
-     "key": "dragon_a",
-     "character": "dragon1",
-     "anchor": "~zone:2",
-     "offset": [
-      3,
-      0,
-      0
-     ],
-     "yaw": -90,
      "hologram": false,
      "anim": "talk"
     },
     {
-     "key": "dragon_b",
-     "character": "dragon3",
-     "anchor": "~zone:2",
+     "key": "omar",
+     "character": "omar",
+     "anchor": "~yacht",
      "offset": [
-      4,
+      -2.6,
       0,
-      -1.5
+      -13.2
      ],
-     "yaw": -90,
-     "hologram": false
-    },
-    {
-     "key": "ocho_a",
-     "character": "ochoking1",
-     "anchor": "~zone:5",
-     "offset": [
-      0,
-      0,
-      0
-     ],
-     "yaw": 180,
+     "yaw": 250,
      "hologram": false,
      "anim": "talk"
-    },
+    }
+   ],
+   "shots": [
     {
-     "key": "ocho_b",
-     "character": "ochoking3",
-     "anchor": "~zone:5",
-     "offset": [
-      1.2,
-      0,
-      0.8
+     "from": [
+      1300,
+      60,
+      -1300
      ],
-     "yaw": 200,
-     "hologram": false,
-     "anim": "talk"
-    },
-    {
-     "key": "out_a",
-     "character": "outlander1",
-     "anchor": "~outskirts",
-     "offset": [
+     "to": [
+      900,
+      40,
+      -900
+     ],
+     "look": [
       0,
-      0,
+      10,
       0
      ],
-     "yaw": 30,
-     "hologram": false
+     "duration": 8,
+     "fov": 45,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "World War Four ended the old map. The ocean finished the job.",
+       "at": 0.8,
+       "dur": 3.6
+      },
+      {
+       "speaker": "New Miami",
+       "text": "The Keys went first. Then the coast. Then most of Miami.",
+       "at": 4.6,
+       "dur": 3.2
+      }
+     ],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "tower",
+     "title": "2081 · THE WAR"
     },
     {
-     "key": "out_b",
-     "character": "outlander3",
-     "anchor": "~outskirts",
-     "offset": [
-      2,
-      0,
-      1
+     "from": [
+      -12,
+      2.6,
+      -24
      ],
-     "yaw": -20,
-     "hologram": false
+     "to": [
+      -9,
+      2.4,
+      -19
+     ],
+     "look": [
+      -3,
+      1.6,
+      -13.5
+     ],
+     "duration": 8,
+     "fov": 40,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "Two brothers got rich selling guns to the rebellion: Bob and Omar.",
+       "at": 0.4,
+       "dur": 3.6
+      },
+      {
+       "speaker": "Bob",
+       "text": "Everybody's going to need walls, Omar. Big ones.",
+       "at": 4.2,
+       "dur": 3.4
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "anchor": "~yacht"
     },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 7,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Omar",
+       "text": "Then we sell them walls, too.",
+       "at": 0.3,
+       "dur": 2.6
+      },
+      {
+       "speaker": "New Miami",
+       "text": "They built the flood walls with war money. The water stopped at their line.",
+       "at": 3.0,
+       "dur": 3.8
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "omar"
+    },
+    {
+     "from": [
+      640,
+      140,
+      -40
+     ],
+     "to": [
+      480,
+      120,
+      120
+     ],
+     "look": [
+      0,
+      40,
+      0
+     ],
+     "duration": 7,
+     "fov": 50,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "Criminals. Profiteers. The men who saved Miami. All true at once.",
+       "at": 0.5,
+       "dur": 4.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "anchor": "tower"
+    },
+    {
+     "from": [
+      900,
+      160,
+      -900
+     ],
+     "to": [
+      520,
+      110,
+      -560
+     ],
+     "look": [
+      0,
+      60,
+      0
+     ],
+     "duration": 6,
+     "fov": 45,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "Out of the Brotherhood came Scallywag Industries. Out of the flood came New Miami.",
+       "at": 0.4,
+       "dur": 4.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "anchor": "tower",
+     "title": "NEW MIAMI · 2099"
+    }
+   ],
+   "next": "kings_of_brickell"
+  },
+  {
+   "id": "kings_of_brickell",
+   "actors": [
     {
      "key": "bully",
      "character": "bully",
@@ -814,46 +1881,33 @@
      "yaw": 220,
      "hologram": false,
      "anim": "talk"
+    },
+    {
+     "key": "blondie",
+     "character": "blondie",
+     "anchor": "skydeck:bar",
+     "offset": [
+      -1.8,
+      0,
+      1.6
+     ],
+     "yaw": 140,
+     "hologram": false
+    },
+    {
+     "key": "coco",
+     "character": "coco",
+     "anchor": "skydeck:bar",
+     "offset": [
+      2.6,
+      0,
+      2.4
+     ],
+     "yaw": 210,
+     "hologram": false
     }
    ],
    "shots": [
-    {
-     "from": [
-      900,
-      160,
-      -900
-     ],
-     "to": [
-      520,
-      110,
-      -560
-     ],
-     "look": [
-      0,
-      60,
-      0
-     ],
-     "duration": 9,
-     "fov": 45,
-     "lines": [
-      {
-       "speaker": "New Miami",
-       "text": "The water took Florida in pieces. First the Keys, then the coast.",
-       "at": 1.0,
-       "dur": 3.8
-      },
-      {
-       "speaker": "New Miami",
-       "text": "World War Four finished what the ocean started.",
-       "at": 5.0,
-       "dur": 3.6
-      }
-     ],
-     "fadeIn": true,
-     "fadeOut": false,
-     "anchor": "tower",
-     "title": "NEW MIAMI · 2099"
-    },
     {
      "from": [
       -160,
@@ -870,193 +1924,19 @@
       50,
       0
      ],
-     "duration": 8,
+     "duration": 7,
      "fov": 50,
      "lines": [
       {
        "speaker": "New Miami",
-       "text": "What survived became territory.",
+       "text": "Brickell: the towers, the money, the law if you can call it that.",
        "at": 0.6,
-       "dur": 3.0
-      },
-      {
-       "speaker": "New Miami",
-       "text": "Brickell belongs to Scallywag Industries. The money. The towers. The law, if you can call it that.",
-       "at": 3.7,
-       "dur": 4.2
+       "dur": 3.8
       }
      ],
      "fadeIn": false,
      "fadeOut": false,
      "anchor": "~zone:1"
-    },
-    {
-     "from": [
-      0,
-      45,
-      -110
-     ],
-     "to": [
-      60,
-      22,
-      -70
-     ],
-     "look": [
-      0,
-      5,
-      0
-     ],
-     "duration": 7,
-     "fov": 55,
-     "lines": [
-      {
-       "speaker": "New Miami",
-       "text": "Ten minutes north, Overtown burns and stays burned.",
-       "at": 0.5,
-       "dur": 3.2
-      },
-      {
-       "speaker": "New Miami",
-       "text": "The OT Boys run what's left. Nothing there ever gets fixed.",
-       "at": 3.8,
-       "dur": 3.2
-      }
-     ],
-     "fadeIn": false,
-     "fadeOut": false,
-     "anchor": "zone:3"
-    },
-    {
-     "from": [
-      -7,
-      3.5,
-      6
-     ],
-     "to": [
-      -4,
-      2.2,
-      4
-     ],
-     "look": [
-      0,
-      1.6,
-      0
-     ],
-     "duration": 7,
-     "fov": 45,
-     "lines": [
-      {
-       "speaker": "New Miami",
-       "text": "The police don't sleep, because the police aren't people.",
-       "at": 0.4,
-       "dur": 3.0
-      },
-      {
-       "speaker": "AI Police Commissioner",
-       "text": "Every street in New Miami is observed. Order is maintained.",
-       "at": 3.6,
-       "dur": 3.4
-      }
-     ],
-     "fadeIn": false,
-     "fadeOut": false,
-     "lookAt": "commissioner"
-    },
-    {
-     "from": [
-      0,
-      6,
-      -14
-     ],
-     "to": [
-      0,
-      3.2,
-      -9
-     ],
-     "look": [
-      0,
-      1.5,
-      0
-     ],
-     "duration": 7,
-     "fov": 45,
-     "lines": [
-      {
-       "speaker": "New Miami",
-       "text": "Downtown is the Dogs: ex-military, armed like an army.",
-       "at": 0.4,
-       "dur": 3.2
-      },
-      {
-       "speaker": "New Miami",
-       "text": "Edgewater is the Dragons: quiet money and friends overseas. They've been circling each other since the war.",
-       "at": 3.7,
-       "dur": 3.3
-      }
-     ],
-     "fadeIn": false,
-     "fadeOut": false,
-     "anchor": "~zone:2"
-    },
-    {
-     "from": [
-      -6,
-      2.4,
-      -7
-     ],
-     "to": [
-      -3,
-      2.0,
-      -5
-     ],
-     "look": [
-      0.6,
-      1.5,
-      0.4
-     ],
-     "duration": 6,
-     "fov": 45,
-     "lines": [
-      {
-       "speaker": "New Miami",
-       "text": "Little Havana answers to the Ocho Kings, the street arm of Scallywag Industries.",
-       "at": 0.5,
-       "dur": 5.0
-      }
-     ],
-     "fadeIn": false,
-     "fadeOut": false,
-     "anchor": "~zone:5"
-    },
-    {
-     "from": [
-      -12,
-      5,
-      -14
-     ],
-     "to": [
-      -7,
-      2.6,
-      -9
-     ],
-     "look": [
-      1,
-      1.5,
-      0.5
-     ],
-     "duration": 6,
-     "fov": 50,
-     "lines": [
-      {
-       "speaker": "New Miami",
-       "text": "And past the last streetlight, the Outlanders. People who kept replacing pieces of themselves until nobody could say what was left.",
-       "at": 0.4,
-       "dur": 5.4
-      }
-     ],
-     "fadeIn": false,
-     "fadeOut": false,
-     "anchor": "~outskirts"
     },
     {
      "from": [
@@ -1079,26 +1959,56 @@
      "lines": [
       {
        "speaker": "New Miami",
-       "text": "Above all of it, on the Skydeck: Bully and Papo.",
+       "text": "Today it belongs to Bully and Papo. It always will.",
        "at": 0.4,
-       "dur": 3.0
+       "dur": 3.2
       },
       {
        "speaker": "Bully",
-       "text": "Whoever's down there tonight is working for us. They just don't know it yet.",
-       "at": 3.6,
+       "text": "Every gang down there thinks it's climbing. They're just walking up our stairs.",
+       "at": 3.8,
        "dur": 3.6
       },
       {
        "speaker": "Papo",
-       "text": "Let them find out slow.",
-       "at": 7.3,
-       "dur": 1.7
+       "text": "And we own the stairs.",
+       "at": 7.4,
+       "dur": 1.6
       }
      ],
      "fadeIn": false,
      "fadeOut": false,
      "lookAt": "bully"
+    },
+    {
+     "from": [
+      0,
+      45,
+      -110
+     ],
+     "to": [
+      60,
+      22,
+      -70
+     ],
+     "look": [
+      0,
+      5,
+      0
+     ],
+     "duration": 6,
+     "fov": 55,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "Overtown burns and stays burned. Downtown arms itself. Edgewater keeps its secrets.",
+       "at": 0.4,
+       "dur": 4.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "anchor": "~zone:3"
     },
     {
      "from": [
@@ -1127,7 +2037,7 @@
    ]
   },
   {
-   "id": "bigbro_intro",
+   "id": "retired_legend",
    "actors": [
     {
      "key": "me",
@@ -1142,15 +2052,161 @@
      "hologram": false
     },
     {
-     "key": "rico",
-     "character": "ochoking2",
-     "anchor": "~store:Calle Eight Market",
+     "key": "omar",
+     "character": "omar",
+     "anchor": "skydeck:bar",
      "offset": [
-      1.4,
+      0.5,
       0,
       1.2
      ],
      "yaw": 200,
+     "hologram": false,
+     "anim": "talk"
+    },
+    {
+     "key": "blondie",
+     "character": "blondie",
+     "anchor": "skydeck:bar",
+     "offset": [
+      -1.4,
+      0,
+      1.8
+     ],
+     "yaw": 150,
+     "hologram": false
+    },
+    {
+     "key": "coco",
+     "character": "coco",
+     "anchor": "skydeck:bar",
+     "offset": [
+      1.8,
+      0,
+      2.4
+     ],
+     "yaw": 220,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      30,
+      14,
+      30
+     ],
+     "to": [
+      14,
+      6,
+      14
+     ],
+     "look": [
+      0,
+      1,
+      0
+     ],
+     "duration": 5,
+     "fov": 50,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "skydeck",
+     "title": "THE RETIRED LEGEND"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 9,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Omar",
+       "text": "People ask me how we got the police. They expect a gun story.",
+       "at": 0.3,
+       "dur": 3.6
+      },
+      {
+       "speaker": "Omar",
+       "text": "It was a payroll story. Bobby's kids rewrote who signs the checks. The machines never noticed.",
+       "at": 4.1,
+       "dur": 4.4
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "omar"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 6,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Omar",
+       "text": "My brother still thinks in walls. Now he's digging under them. Me? I earned the view.",
+       "at": 0.3,
+       "dur": 4.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "omar"
+    }
+   ]
+  },
+  {
+   "id": "beneath_the_city",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "bob",
+     "character": "bob",
+     "anchor": "player",
+     "offset": [
+      2.2,
+      0,
+      2.6
+     ],
+     "yaw": 220,
      "hologram": false,
      "anim": "talk"
     }
@@ -1158,14 +2214,239 @@
    "shots": [
     {
      "from": [
-      -30,
-      40,
-      -40
+      -6,
+      4,
+      -8
      ],
      "to": [
-      -12,
-      14,
-      -18
+      -3,
+      2.6,
+      -5
+     ],
+     "look": [
+      0,
+      1,
+      0
+     ],
+     "duration": 5,
+     "fov": 50,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "title": "BENEATH THE CITY",
+     "lookAt": "bob"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 9,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Bob",
+       "text": "Under this street is a tunnel you can't see, and under that, another one.",
+       "at": 0.3,
+       "dur": 3.8
+      },
+      {
+       "speaker": "Bob",
+       "text": "Waterproof, quiet, ours. When it's finished, a Scallywag can cross New Miami without ever seeing the sky.",
+       "at": 4.3,
+       "dur": 4.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "bob"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 4.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Bob",
+       "text": "Somebody's been walking off with my boring heads. Find them.",
+       "at": 0.3,
+       "dur": 3.4
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "bob"
+    }
+   ]
+  },
+  {
+   "id": "hacker_prince",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      180,
+      120,
+      140
+     ],
+     "to": [
+      150,
+      95,
+      110
+     ],
+     "look": [
+      0,
+      80,
+      0
+     ],
+     "duration": 5,
+     "fov": 50,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "tower",
+     "title": "THE HACKER PRINCE"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 6,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Bobby",
+       "text": "Forty thousand cameras, eleven thousand drones, one police AI. And every one of them answers to my password.",
+       "at": 0.3,
+       "dur": 5.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "me"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 4.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Bobby",
+       "text": "Which is why somebody else trying my password tonight is a problem.",
+       "at": 0.3,
+       "dur": 3.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "ink_and_information",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "inside:Ink Circuit",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "hologram": false
+    },
+    {
+     "key": "client",
+     "character": "otboy4",
+     "anchor": "inside:Ink Circuit",
+     "offset": [
+      0.2,
+      0,
+      -1.4
+     ],
+     "yaw": 0,
+     "hologram": false,
+     "anim": "talk"
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      -8,
+      5,
+      -10
+     ],
+     "to": [
+      -4,
+      3,
+      -6
      ],
      "look": [
       0,
@@ -1177,43 +2458,109 @@
      "lines": [],
      "fadeIn": true,
      "fadeOut": false,
-     "anchor": "~zone:5",
-     "title": "BIG BRO · CORNER TO CROWN"
+     "anchor": "~store:Ink Circuit",
+     "title": "INK AND INFORMATION"
     },
     {
      "from": [
-      2.2,
-      1.8,
-      2.4
+      1.7,
+      1.75,
+      2.3
      ],
      "to": [
-      1.6,
+      1.2,
       1.7,
-      1.8
+      1.7
      ],
      "look": [
       0,
-      1.6,
+      1.55,
       0
      ],
-     "duration": 6,
-     "fov": 40,
+     "duration": 5.5,
+     "fov": 38,
      "lines": [
       {
-       "speaker": "Big Bro",
-       "text": "Every corner in this city pays somebody. I'm tired of being the somebody who collects for somebody else.",
+       "speaker": "Client",
+       "text": "...so Big Bro says Overtown's too small for him now. Says Calle Ocho's next.",
        "at": 0.3,
-       "dur": 5.4
+       "dur": 4.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "client"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 6.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "ThaiKy",
+       "text": "Hold still. Big Bro says a lot of things.",
+       "at": 0.3,
+       "dur": 2.8
+      },
+      {
+       "speaker": "Client",
+       "text": "Thursday. Trucks. That's all I heard, I swear.",
+       "at": 3.4,
+       "dur": 2.8
       }
      ],
      "fadeIn": false,
      "fadeOut": false,
      "lookAt": "me"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 4.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "ThaiKy",
+       "text": "(to himself) Thursday. Trucks. And now so do the Scallywags.",
+       "at": 0.3,
+       "dur": 3.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
     }
    ]
   },
   {
-   "id": "weston_intro",
+   "id": "gone_fishing",
    "actors": [
     {
      "key": "me",
@@ -1223,6 +2570,741 @@
       0,
       0,
       0
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "josh",
+     "character": "joshua",
+     "anchor": "player",
+     "offset": [
+      1.8,
+      0,
+      1.6
+     ],
+     "yaw": 220,
+     "hologram": false,
+     "anim": "talk"
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      40,
+      25,
+      40
+     ],
+     "to": [
+      18,
+      8,
+      16
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "duration": 6,
+     "fov": 50,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "Proph: retired, rich, and always fishing.",
+       "at": 0.6,
+       "dur": 3.0
+      }
+     ],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "yacht",
+     "title": "GONE FISHING"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 4,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Proph",
+       "text": "Best part of the day. The water doesn't talk back.",
+       "at": 0.3,
+       "dur": 3.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "me"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 7.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Joshua",
+       "text": "Plane went over low at the marker twenty minutes ago. Something splashed.",
+       "at": 0.3,
+       "dur": 3.8
+      },
+      {
+       "speaker": "Proph",
+       "text": "Then let's go see what's biting.",
+       "at": 4.4,
+       "dur": 2.4
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "josh"
+    }
+   ]
+  },
+  {
+   "id": "special_delivery",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "proph",
+     "character": "proph",
+     "anchor": "player",
+     "offset": [
+      1.8,
+      0,
+      1.6
+     ],
+     "yaw": 220,
+     "hologram": false,
+     "anim": "talk"
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      -30,
+      12,
+      30
+     ],
+     "to": [
+      -14,
+      5,
+      14
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "duration": 5,
+     "fov": 50,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "yacht",
+     "title": "SPECIAL DELIVERY"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 4.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Proph",
+       "text": "Sealed, dry, and nobody saw a thing. It's yours from here.",
+       "at": 0.3,
+       "dur": 3.4
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "proph"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Joshua",
+       "text": "Moving company, Proph. We move things. Says so right on the truck.",
+       "at": 0.3,
+       "dur": 3.8
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "king_of_overtown",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "ot1",
+     "character": "otboy1",
+     "anchor": "player",
+     "offset": [
+      -1.6,
+      0,
+      3.4
+     ],
+     "yaw": 170,
+     "hologram": false
+    },
+    {
+     "key": "ot2",
+     "character": "otgirl2",
+     "anchor": "player",
+     "offset": [
+      0.2,
+      0,
+      4.0
+     ],
+     "yaw": 180,
+     "hologram": false
+    },
+    {
+     "key": "ot3",
+     "character": "otboy4",
+     "anchor": "player",
+     "offset": [
+      1.8,
+      0,
+      3.6
+     ],
+     "yaw": 195,
+     "hologram": false
+    },
+    {
+     "key": "ot4",
+     "character": "otgirl3",
+     "anchor": "player",
+     "offset": [
+      3.0,
+      0,
+      2.6
+     ],
+     "yaw": 215,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      -25,
+      30,
+      -30
+     ],
+     "to": [
+      -8,
+      8,
+      -10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "duration": 5,
+     "fov": 55,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "~zone:3",
+     "title": "THE KING OF OVERTOWN"
+    },
+    {
+     "from": [
+      0.6,
+      1.6,
+      7.5
+     ],
+     "to": [
+      0.4,
+      1.7,
+      6.2
+     ],
+     "look": [
+      0,
+      1.6,
+      0
+     ],
+     "duration": 8,
+     "fov": 45,
+     "lines": [
+      {
+       "speaker": "Big Bro",
+       "text": "Look around. Nobody fixes Overtown. Nobody's coming to save it.",
+       "at": 0.3,
+       "dur": 3.6
+      },
+      {
+       "speaker": "Big Bro",
+       "text": "So we stop waiting. Little Havana first. Then Downtown. Then all of it.",
+       "at": 4.1,
+       "dur": 3.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "me"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 5.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Big Bro",
+       "text": "Bully and Papo had their turn. New Miami needs a king who still bleeds.",
+       "at": 0.3,
+       "dur": 4.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "blood_of_the_dragon",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "ben",
+     "character": "ben",
+     "anchor": "player",
+     "offset": [
+      2.6,
+      0,
+      2.2
+     ],
+     "yaw": 230,
+     "hologram": false,
+     "anim": "talk"
+    },
+    {
+     "key": "lt",
+     "character": "dragon2",
+     "anchor": "player",
+     "offset": [
+      3.6,
+      0,
+      0.8
+     ],
+     "yaw": 270,
+     "hologram": false,
+     "anim": "talk"
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      30,
+      45,
+      -40
+     ],
+     "to": [
+      12,
+      12,
+      -16
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "duration": 5,
+     "fov": 50,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "~zone:4",
+     "title": "BLOOD OF THE DRAGON"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 7.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Ben",
+       "text": "The old man ran this family like a temple. Slow. Proud. Soft.",
+       "at": 0.3,
+       "dur": 3.6
+      },
+      {
+       "speaker": "Ben",
+       "text": "A family needs teeth. So I became the teeth.",
+       "at": 4.1,
+       "dur": 2.8
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "ben"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 5.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Ben",
+       "text": "Boy. The tea is cold.",
+       "at": 0.3,
+       "dur": 2.0
+      },
+      {
+       "speaker": "Chen",
+       "text": "Yes, sir. Right away, sir.",
+       "at": 2.6,
+       "dur": 2.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "me"
+    },
+    {
+     "from": [
+      0.25,
+      1.62,
+      0.9
+     ],
+     "to": [
+      0.2,
+      1.62,
+      0.75
+     ],
+     "look": [
+      0,
+      1.62,
+      0
+     ],
+     "duration": 3.5,
+     "fov": 28,
+     "lines": [],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "silent_assassin",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "g1",
+     "character": "dog2",
+     "anchor": "player",
+     "offset": [
+      0.6,
+      0,
+      6.5
+     ],
+     "yaw": 180,
+     "hologram": false
+    },
+    {
+     "key": "g2",
+     "character": "dog3",
+     "anchor": "player",
+     "offset": [
+      -3.5,
+      0,
+      9
+     ],
+     "yaw": 90,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      -30,
+      26,
+      -30
+     ],
+     "to": [
+      -10,
+      9,
+      -12
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "duration": 5,
+     "fov": 50,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "~zone:2",
+     "title": "THE SILENT ASSASSIN"
+    },
+    {
+     "from": [
+      5,
+      2.2,
+      7
+     ],
+     "to": [
+      4,
+      2.0,
+      5
+     ],
+     "look": [
+      0,
+      1.0,
+      4
+     ],
+     "duration": 6,
+     "fov": 45,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "Twelve guards. Four cameras. Two dogs that don't bark anymore.",
+       "at": 0.4,
+       "dur": 3.6
+      },
+      {
+       "speaker": "New Miami",
+       "text": "Nobody will ever say they saw him.",
+       "at": 4.2,
+       "dur": 1.8
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "me"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 3,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Ninja",
+       "text": "...",
+       "at": 0.5,
+       "dur": 1.5
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "dogs_of_war",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "d2",
+     "character": "dog2",
+     "anchor": "player",
+     "offset": [
+      -1.2,
+      0,
+      -1.4
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "d3",
+     "character": "dog3",
+     "anchor": "player",
+     "offset": [
+      1.3,
+      0,
+      -1.6
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "d4",
+     "character": "dog4",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      -2.8
      ],
      "yaw": 0,
      "hologram": false
@@ -1251,42 +3333,226 @@
      "fadeIn": true,
      "fadeOut": false,
      "anchor": "~zone:2",
-     "title": "WESTON · CLEAN SWEEP"
+     "title": "DOGS OF WAR"
     },
     {
      "from": [
-      1.8,
-      1.8,
-      2.2
+      0.8,
+      1.7,
+      3.2
      ],
      "to": [
-      1.2,
+      0.6,
       1.7,
-      1.6
+      2.5
      ],
      "look": [
       0,
-      1.6,
-      0
+      1.5,
+      -1
      ],
-     "duration": 6,
-     "fov": 40,
+     "duration": 7,
+     "fov": 42,
      "lines": [
       {
-       "speaker": "Weston",
-       "text": "Every gang in this city thinks the war ended. It didn't. It just moved indoors.",
+       "speaker": "Dogs Commander",
+       "text": "Dragons are sitting on a warehouse of rifles in Edgewater. They think the war's over.",
        "at": 0.3,
-       "dur": 5.4
+       "dur": 4.0
+      },
+      {
+       "speaker": "Dogs Commander",
+       "text": "Two teams. Breach, clear, load, gone. We don't steal from them — we liberate.",
+       "at": 4.5,
+       "dur": 3.4
       }
      ],
      "fadeIn": false,
-     "fadeOut": false,
+     "fadeOut": true,
      "lookAt": "me"
     }
    ]
   },
   {
-   "id": "proph_intro",
+   "id": "burned_operatives",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "fi",
+     "character": "fi",
+     "anchor": "player",
+     "offset": [
+      1.6,
+      0,
+      1.4
+     ],
+     "yaw": 225,
+     "hologram": false,
+     "anim": "talk"
+    },
+    {
+     "key": "fin",
+     "character": "finley",
+     "anchor": "player",
+     "offset": [
+      -1.6,
+      0,
+      1.6
+     ],
+     "yaw": 140,
+     "hologram": false,
+     "anim": "talk"
+    },
+    {
+     "key": "client",
+     "character": "scallywag",
+     "anchor": "player",
+     "offset": [
+      0.2,
+      0,
+      3.4
+     ],
+     "yaw": 180,
+     "hologram": false,
+     "anim": "talk"
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      -30,
+      40,
+      -40
+     ],
+     "to": [
+      -12,
+      14,
+      -18
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "duration": 5,
+     "fov": 50,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "~zone:5",
+     "title": "THE BURNED OPERATIVES"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Client",
+       "text": "My brother runs a warehouse. The Dogs took it — and him — and nobody will touch them.",
+       "at": 0.3,
+       "dur": 4.4
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "client"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 7.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Weston",
+       "text": "When you're burned, you don't get backup. You get whatever's in the trunk.",
+       "at": 0.3,
+       "dur": 3.8
+      },
+      {
+       "speaker": "Fi",
+       "text": "And what's in my trunk is extremely effective.",
+       "at": 4.3,
+       "dur": 2.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "me"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Finley",
+       "text": "I know a guy who knows the guy who sells the Dogs their coffee. We'll be inside by lunch.",
+       "at": 0.3,
+       "dur": 4.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "fin"
+    }
+   ]
+  },
+  {
+   "id": "brickell_bay_butcher",
    "actors": [
     {
      "key": "me",
@@ -1304,62 +3570,424 @@
    "shots": [
     {
      "from": [
-      40,
-      25,
-      40
+      -20,
+      22,
+      30
      ],
      "to": [
-      18,
-      8,
-      16
+      -6,
+      4,
+      12
      ],
      "look": [
       0,
       2,
       0
      ],
-     "duration": 6,
+     "duration": 5,
      "fov": 50,
      "lines": [],
      "fadeIn": true,
      "fadeOut": false,
-     "anchor": "yacht",
-     "title": "PROPH · LINES IN THE WATER"
+     "anchor": "~zone:1",
+     "title": "THE BRICKELL BAY BUTCHER"
     },
     {
      "from": [
-      2.0,
-      1.9,
-      2.4
+      1.7,
+      1.75,
+      2.3
      ],
      "to": [
-      1.4,
+      1.2,
       1.7,
-      1.8
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 7.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Damien Morgan",
+       "text": "Good morning, Mrs. Ortiz. Yes, the bay is lovely today.",
+       "at": 0.3,
+       "dur": 3.0
+      },
+      {
+       "speaker": "New Miami",
+       "text": "Damien Morgan: polite neighbour, punctual employee, forgettable face.",
+       "at": 3.6,
+       "dur": 3.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "me"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 7.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "The news has another name for him.",
+       "at": 0.3,
+       "dur": 2.4
+      },
+      {
+       "speaker": "Damien Morgan",
+       "text": "Everyone has a routine. You learn it, you wait, and the routine does the rest.",
+       "at": 2.9,
+       "dur": 4.0
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "federal_eyes",
+   "actors": [
+    {
+     "key": "fbi",
+     "character": "fbi",
+     "anchor": "~port",
+     "offset": [
+      -30,
+      0,
+      20
+     ],
+     "yaw": 60,
+     "hologram": false,
+     "anim": "talk"
+    },
+    {
+     "key": "dea",
+     "character": "dea",
+     "anchor": "~port",
+     "offset": [
+      -28.6,
+      0,
+      20.8
+     ],
+     "yaw": 240,
+     "hologram": false,
+     "anim": "talk"
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      -60,
+      30,
+      0
+     ],
+     "to": [
+      -40,
+      10,
+      12
+     ],
+     "look": [
+      -29,
+      2,
+      20
+     ],
+     "duration": 6,
+     "fov": 50,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "Some people in New Miami don't take Scallywag money.",
+       "at": 0.5,
+       "dur": 3.4
+      }
+     ],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "~port",
+     "title": "FEDERAL EYES"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 6,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "DEA Agent",
+       "text": "Cartel plane over the bay, Tuesday. A yacht 'fishing' under it. A moving truck in Overtown by dinner.",
+       "at": 0.3,
+       "dur": 5.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "dea"
+    },
+    {
+     "from": [
+      -1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      -1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 8,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Special Agent Snatchem",
+       "text": "And not one police unit within a mile of any of it. The machines didn't miss it. They were told to.",
+       "at": 0.3,
+       "dur": 4.8
+      },
+      {
+       "speaker": "Special Agent Snatchem",
+       "text": "Find out who wrote the order.",
+       "at": 5.4,
+       "dur": 2.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "fbi"
+    }
+   ]
+  },
+  {
+   "id": "ai_commissioner",
+   "actors": [
+    {
+     "key": "holo",
+     "character": "cyborg",
+     "anchor": "~port",
+     "offset": [
+      6,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "hologram": true
+    },
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      -40,
+      26,
+      -30
+     ],
+     "to": [
+      -20,
+      12,
+      -14
+     ],
+     "look": [
+      6,
+      3,
+      0
+     ],
+     "duration": 6,
+     "fov": 50,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "Port of Miami: drone foundries, mech bays, deployment ships. No people.",
+       "at": 0.5,
+       "dur": 4.2
+      }
+     ],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "~port",
+     "title": "THE AI COMMISSIONER"
+    },
+    {
+     "from": [
+      -7,
+      3.5,
+      6
+     ],
+     "to": [
+      -4,
+      2.2,
+      4
      ],
      "look": [
       0,
       1.6,
       0
      ],
-     "duration": 6,
-     "fov": 40,
+     "duration": 8,
+     "fov": 45,
      "lines": [
       {
-       "speaker": "Proph",
-       "text": "They say there's nothing left alive in this water. I say they never sat still long enough to find out.",
-       "at": 0.3,
-       "dur": 5.4
+       "speaker": "AI Police Commissioner",
+       "text": "Every street in New Miami is observed. Order is maintained.",
+       "at": 0.4,
+       "dur": 3.4
+      },
+      {
+       "speaker": "AI Police Commissioner",
+       "text": "Anomaly logged: an unregistered user is reading my patrol orders.",
+       "at": 4.2,
+       "dur": 3.4
       }
      ],
      "fadeIn": false,
-     "fadeOut": false,
-     "lookAt": "me"
+     "fadeOut": true,
+     "lookAt": "holo"
     }
    ]
   },
   {
-   "id": "artist_intro",
+   "id": "djs_empire",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    },
+    {
+     "key": "dj",
+     "character": "dj",
+     "anchor": "player",
+     "offset": [
+      2.0,
+      0,
+      2.2
+     ],
+     "yaw": 220,
+     "hologram": false,
+     "anim": "talk"
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      -20,
+      22,
+      30
+     ],
+     "to": [
+      -6,
+      4,
+      12
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "duration": 5,
+     "fov": 50,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "~store:Club Space",
+     "title": "THE DJ'S EMPIRE"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 9,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "The DJ",
+       "text": "Every club in this city runs on two things: my music, and what I sell between songs.",
+       "at": 0.3,
+       "dur": 4.2
+      },
+      {
+       "speaker": "The DJ",
+       "text": "Somebody's selling in Overtown who isn't me. Find them. Bring me a name.",
+       "at": 4.8,
+       "dur": 3.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "dj"
+    }
+   ]
+  },
+  {
+   "id": "vibes",
    "actors": [
     {
      "key": "me",
@@ -1397,182 +4025,72 @@
      "fadeIn": true,
      "fadeOut": false,
      "anchor": "~zone:3",
-     "title": "THE ARTIST · 100 WALLS"
+     "title": "VIBES"
     },
     {
      "from": [
-      2.0,
-      1.8,
-      2.2
+      0,
+      9,
+      -6
      ],
      "to": [
-      1.4,
-      1.7,
-      1.6
+      0,
+      7,
+      -4
      ],
      "look": [
       0,
-      1.6,
-      0
+      1.4,
+      1.5
      ],
-     "duration": 6,
-     "fov": 40,
+     "duration": 4.5,
+     "fov": 45,
      "lines": [
       {
-       "speaker": "The Artist",
-       "text": "This city paints over everything that isn't paying rent. So I'm going to put my name where they can't afford to cover it.",
-       "at": 0.3,
-       "dur": 5.6
+       "speaker": "New Miami",
+       "text": "A police drone sweeps the block. It logs everything it sees.",
+       "at": 0.4,
+       "dur": 3.4
       }
      ],
      "fadeIn": false,
      "fadeOut": false,
      "lookAt": "me"
-    }
-   ]
-  },
-  {
-   "id": "rednotice_intro",
-   "actors": [
-    {
-     "key": "me",
-     "character": "$player",
-     "anchor": "player",
-     "offset": [
-      0,
-      0,
-      0
-     ],
-     "yaw": 0,
-     "hologram": false
-    }
-   ],
-   "shots": [
-    {
-     "from": [
-      30,
-      45,
-      -40
-     ],
-     "to": [
-      12,
-      12,
-      -16
-     ],
-     "look": [
-      0,
-      2,
-      0
-     ],
-     "duration": 5,
-     "fov": 50,
-     "lines": [],
-     "fadeIn": true,
-     "fadeOut": false,
-     "anchor": "~zone:4",
-     "title": "RED NOTICE · NO SECOND CHANCES"
     },
     {
      "from": [
-      2.0,
-      1.8,
-      2.2
+      1.7,
+      1.75,
+      2.3
      ],
      "to": [
-      1.4,
+      1.2,
       1.7,
       1.7
      ],
      "look": [
       0,
-      1.6,
+      1.55,
       0
      ],
-     "duration": 6,
-     "fov": 40,
+     "duration": 7.5,
+     "fov": 38,
      "lines": [
       {
-       "speaker": "Finley",
-       "text": "Red Notice takes the jobs nobody survives. That's the brand. Our job is to keep it a lie.",
+       "speaker": "The Artist",
+       "text": "Good. Log this.",
        "at": 0.3,
-       "dur": 5.4
+       "dur": 2.0
+      },
+      {
+       "speaker": "The Artist",
+       "text": "One hundred walls. When I'm done, nobody in New Miami will be able to look away from my name.",
+       "at": 2.6,
+       "dur": 4.4
       }
      ],
      "fadeIn": false,
-     "fadeOut": false,
-     "lookAt": "me"
-    }
-   ]
-  },
-  {
-   "id": "damien_intro",
-   "actors": [
-    {
-     "key": "me",
-     "character": "$player",
-     "anchor": "player",
-     "offset": [
-      0,
-      0,
-      0
-     ],
-     "yaw": 0,
-     "hologram": false
-    }
-   ],
-   "shots": [
-    {
-     "from": [
-      -20,
-      22,
-      30
-     ],
-     "to": [
-      -6,
-      4,
-      12
-     ],
-     "look": [
-      0,
-      2,
-      0
-     ],
-     "duration": 5,
-     "fov": 50,
-     "lines": [],
-     "fadeIn": true,
-     "fadeOut": false,
-     "anchor": "~store:Club Space",
-     "title": "DAMIEN MORGAN · QUIET HOURS"
-    },
-    {
-     "from": [
-      1.8,
-      1.8,
-      2.0
-     ],
-     "to": [
-      1.3,
-      1.7,
-      1.5
-     ],
-     "look": [
-      0,
-      1.6,
-      0
-     ],
-     "duration": 6,
-     "fov": 40,
-     "lines": [
-      {
-       "speaker": "Damien Morgan",
-       "text": "Nobody remembers the man who took them. That's the whole job: be nobody, for exactly as long as it takes.",
-       "at": 0.3,
-       "dur": 5.4
-      }
-     ],
-     "fadeIn": false,
-     "fadeOut": false,
+     "fadeOut": true,
      "lookAt": "me"
     }
    ]
@@ -1596,34 +4114,248 @@
    "shots": [
     {
      "from": [
-      2.0,
-      1.8,
-      2.2
+      1.7,
+      1.75,
+      2.3
      ],
      "to": [
-      1.4,
+      1.2,
       1.7,
-      1.6
+      1.7
      ],
      "look": [
       0,
-      1.6,
+      1.55,
       0
      ],
      "duration": 7,
-     "fov": 40,
+     "fov": 38,
      "lines": [
       {
-       "speaker": "Rico",
-       "text": "You moved OT weight through their own block and walked out. People are going to talk.",
+       "speaker": "Dre",
+       "text": "Overtown pays you now. All of it.",
        "at": 0.3,
-       "dur": 3.4
+       "dur": 2.6
       },
       {
        "speaker": "Big Bro",
-       "text": "Let 'em. Talk is advertising.",
-       "at": 3.9,
+       "text": "Overtown was always mine. Now the money knows it too.",
+       "at": 3.1,
+       "dur": 3.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "bb_02_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 9.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Big Bro",
+       "text": "ThaiKy's trucks, my garage. Tell Calle Ocho the tax went up.",
+       "at": 0.3,
+       "dur": 3.6
+      },
+      {
+       "speaker": "Dre",
+       "text": "And Brickell? They're Scallywag trucks too, Bro.",
+       "at": 4.1,
        "dur": 2.6
+      },
+      {
+       "speaker": "Big Bro",
+       "text": "Then Brickell can come ask for them.",
+       "at": 6.9,
+       "dur": 2.4
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "th_01_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 8,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "ThaiKy",
+       "text": "Big Bro wants Calle Ocho. He'll have to come through my chair first.",
+       "at": 0.3,
+       "dur": 3.8
+      },
+      {
+       "speaker": "ThaiKy",
+       "text": "Send word to Bobby: OT Boys are moving on Scallywag routes.",
+       "at": 4.3,
+       "dur": 3.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "pr_01_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      30,
+      25,
+      30
+     ],
+     "to": [
+      12,
+      10,
+      12
+     ],
+     "look": [
+      0,
+      1,
+      0
+     ],
+     "duration": 6,
+     "fov": 50,
+     "lines": [
+      {
+       "speaker": "Proph",
+       "text": "Two snapper for the kitchen, one package for Joshua. Good day on the water.",
+       "at": 0.5,
+       "dur": 4.5
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "anchor": "skydeck"
+    }
+   ]
+  },
+  {
+   "id": "jo_01_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 4.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Joshua",
+       "text": "Delivered, signed for, forgotten. Best moving company in Miami.",
+       "at": 0.3,
+       "dur": 3.6
       }
      ],
      "fadeIn": false,
@@ -1688,69 +4420,20 @@
       },
       {
        "speaker": "AI Police Commissioner",
-       "text": "Your continued usefulness is also being logged.",
+       "text": "So has the fact that the Dogs bought those rifles from one of my own deployment ships.",
        "at": 4.0,
-       "dur": 2.6
+       "dur": 3.8
       },
       {
        "speaker": "Weston",
-       "text": "Tell your owners I don't work for them.",
-       "at": 6.8,
-       "dur": 2.2
+       "text": "Somebody's selling you out, Commissioner. I'd find out who.",
+       "at": 8.0,
+       "dur": 1.0
       }
      ],
      "fadeIn": false,
      "fadeOut": true,
      "lookAt": "holo"
-    }
-   ]
-  },
-  {
-   "id": "pr_01_end",
-   "actors": [
-    {
-     "key": "me",
-     "character": "$player",
-     "anchor": "player",
-     "offset": [
-      0,
-      0,
-      0
-     ],
-     "yaw": 0,
-     "hologram": false
-    }
-   ],
-   "shots": [
-    {
-     "from": [
-      30,
-      25,
-      30
-     ],
-     "to": [
-      12,
-      10,
-      12
-     ],
-     "look": [
-      0,
-      1,
-      0
-     ],
-     "duration": 6,
-     "fov": 50,
-     "lines": [
-      {
-       "speaker": "Proph",
-       "text": "Three for three. Tomorrow we go out past the Port, where the big ones are.",
-       "at": 0.5,
-       "dur": 4.5
-      }
-     ],
-     "fadeIn": false,
-     "fadeOut": true,
-     "anchor": "skydeck"
     }
    ]
   },
@@ -1773,28 +4456,77 @@
    "shots": [
     {
      "from": [
-      2.4,
-      2.4,
-      3.0
+      1.7,
+      1.75,
+      2.3
      ],
      "to": [
-      1.6,
-      1.9,
-      2.0
+      1.2,
+      1.7,
+      1.7
      ],
      "look": [
       0,
-      1.6,
+      1.55,
       0
      ],
-     "duration": 6,
-     "fov": 45,
+     "duration": 4.5,
+     "fov": 38,
      "lines": [
       {
        "speaker": "The Artist",
-       "text": "Three down. Ninety-seven to go. By the time I'm done, the drones will be photographing my work for free.",
+       "text": "Three down. Ninety-seven to go. The drones can keep the photos.",
        "at": 0.3,
-       "dur": 5.2
+       "dur": 3.8
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "ar_02_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 4.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "The Artist",
+       "text": "VIBES on Dogs turf. Now they know my name in Downtown too.",
+       "at": 0.3,
+       "dur": 3.6
       }
      ],
      "fadeIn": false,
@@ -1822,34 +4554,28 @@
    "shots": [
     {
      "from": [
-      2.0,
-      1.8,
-      2.2
+      1.7,
+      1.75,
+      2.3
      ],
      "to": [
-      1.4,
+      1.2,
       1.7,
-      1.6
+      1.7
      ],
      "look": [
       0,
-      1.6,
+      1.55,
       0
      ],
-     "duration": 7,
-     "fov": 40,
+     "duration": 5,
+     "fov": 38,
      "lines": [
       {
-       "speaker": "Fi",
-       "text": "Clean. The client paid before you even holstered.",
+       "speaker": "The Fugitive",
+       "text": "One name off the list. Still breathing. That's the only score that matters.",
        "at": 0.3,
-       "dur": 3.0
-      },
-      {
-       "speaker": "Finley",
-       "text": "Then they knew we'd make it. I don't like clients who know things.",
-       "at": 3.5,
-       "dur": 3.2
+       "dur": 4.2
       }
      ],
      "fadeIn": false,
@@ -1877,33 +4603,517 @@
    "shots": [
     {
      "from": [
-      1.8,
-      1.8,
-      2.0
+      1.7,
+      1.75,
+      2.3
      ],
      "to": [
-      1.3,
+      1.2,
       1.7,
-      1.5
+      1.7
      ],
      "look": [
       0,
-      1.6,
+      1.55,
       0
      ],
-     "duration": 6,
-     "fov": 40,
+     "duration": 7.5,
+     "fov": 38,
      "lines": [
       {
-       "speaker": "Damien Morgan",
-       "text": "Package delivered. He'll wake up in a warehouse, with no idea how he got there. Nobody saw a thing.",
+       "speaker": "New Miami",
+       "text": "Marcus Hale missed his Thursday collections. Then his Friday ones.",
        "at": 0.3,
-       "dur": 5.2
+       "dur": 3.6
+      },
+      {
+       "speaker": "Damien Morgan",
+       "text": "The bay keeps its own counsel. So do I.",
+       "at": 4.1,
+       "dur": 2.8
       }
      ],
      "fadeIn": false,
      "fadeOut": true,
      "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "ch_01_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 7,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Chen",
+       "text": "(quietly) He called it 'the old man's mistake'. He laughed.",
+       "at": 0.3,
+       "dur": 3.4
+      },
+      {
+       "speaker": "Chen",
+       "text": "Errands. Smiles. Tea. Not yet.",
+       "at": 4.0,
+       "dur": 2.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "ni_01_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 4.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "New Miami",
+       "text": "Downtown woke up one quartermaster short and nobody could say why.",
+       "at": 0.3,
+       "dur": 3.8
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "dg_01_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Dogs Commander",
+       "text": "Rifles loaded, Dragons bleeding, and not a scratch on us. Next time we take a street.",
+       "at": 0.3,
+       "dur": 4.2
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "bo_01_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 8.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Bobby",
+       "text": "Found the other password. It's not a gang. The access traces to a federal task force.",
+       "at": 0.3,
+       "dur": 4.4
+      },
+      {
+       "speaker": "Bobby",
+       "text": "Tell Bully and Papo the feds are reading the police. Politely.",
+       "at": 5.0,
+       "dur": 3.0
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "dj_side_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 4.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "The DJ",
+       "text": "OT dealers in my clubs. Big Bro's people. Of course it is.",
+       "at": 0.3,
+       "dur": 3.4
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "bob_side_end",
+   "actors": [
+    {
+     "key": "me",
+     "character": "$player",
+     "anchor": "player",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Bob",
+       "text": "The controller's back, the tunnel's dry, and the Dogs know where the edge of my patience is.",
+       "at": 0.3,
+       "dur": 4.4
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "me"
+    }
+   ]
+  },
+  {
+   "id": "dogs_raid_fallout",
+   "actors": [
+    {
+     "key": "ben",
+     "character": "ben",
+     "anchor": "~zone:4",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "hologram": false,
+     "anim": "talk"
+    },
+    {
+     "key": "chen",
+     "character": "chen",
+     "anchor": "~zone:4",
+     "offset": [
+      1.6,
+      0,
+      1.4
+     ],
+     "yaw": 220,
+     "hologram": false
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      30,
+      45,
+      -40
+     ],
+     "to": [
+      12,
+      12,
+      -16
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "duration": 4,
+     "fov": 50,
+     "lines": [],
+     "fadeIn": true,
+     "fadeOut": false,
+     "anchor": "~zone:4",
+     "title": "EDGEWATER"
+    },
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 8,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "Ben",
+       "text": "The Dogs took a whole armoury and nobody saw them come. Somebody let them in.",
+       "at": 0.3,
+       "dur": 4.2
+      },
+      {
+       "speaker": "Ben",
+       "text": "When I find who, they'll join the old man.",
+       "at": 4.8,
+       "dur": 2.6
+      }
+     ],
+     "fadeIn": false,
+     "fadeOut": false,
+     "lookAt": "ben"
+    },
+    {
+     "from": [
+      0.25,
+      1.62,
+      0.9
+     ],
+     "to": [
+      0.2,
+      1.62,
+      0.75
+     ],
+     "look": [
+      0,
+      1.62,
+      0
+     ],
+     "duration": 3,
+     "fov": 28,
+     "lines": [],
+     "fadeIn": false,
+     "fadeOut": true,
+     "lookAt": "chen"
+    }
+   ]
+  },
+  {
+   "id": "ochos_answer",
+   "actors": [
+    {
+     "key": "thaiky",
+     "character": "thaiky",
+     "anchor": "inside:Ink Circuit",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "hologram": false,
+     "anim": "talk"
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      1.7,
+      1.75,
+      2.3
+     ],
+     "to": [
+      1.2,
+      1.7,
+      1.7
+     ],
+     "look": [
+      0,
+      1.55,
+      0
+     ],
+     "duration": 7.5,
+     "fov": 38,
+     "lines": [
+      {
+       "speaker": "ThaiKy",
+       "text": "Big Bro hit my trucks. Overtown will hear from Little Havana tonight.",
+       "at": 0.3,
+       "dur": 3.8
+      },
+      {
+       "speaker": "ThaiKy",
+       "text": "And Brickell will hear about Big Bro.",
+       "at": 4.3,
+       "dur": 2.4
+      }
+     ],
+     "fadeIn": true,
+     "fadeOut": true,
+     "title": "LITTLE HAVANA",
+     "lookAt": "thaiky"
     }
    ]
   }
@@ -1937,6 +5147,33 @@
     "Watch your corner.",
     "Target down."
    ]
+  }
+ ],
+ "events": [
+  {
+   "id": "federal_pressure",
+   "requires": [
+    "pr_01",
+    "jo_01"
+   ],
+   "cinematic": "federal_eyes",
+   "banner": "FEDERAL PRESSURE · the feds are watching the water"
+  },
+  {
+   "id": "dogs_raid_fallout",
+   "requires": [
+    "dg_01"
+   ],
+   "cinematic": "dogs_raid_fallout",
+   "banner": "EDGEWATER · Ben wants a name"
+  },
+  {
+   "id": "ochos_answer",
+   "requires": [
+    "bb_02"
+   ],
+   "cinematic": "ochos_answer",
+   "banner": "LITTLE HAVANA · ThaiKy heard about the trucks"
   }
  ]
 }

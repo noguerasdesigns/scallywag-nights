@@ -10,15 +10,25 @@ is wired in, not yet checked in play. **Partial** = some of it works; the note s
 
 ## How to resume (read first)
 
-1. Unity 6.6 (6000.6.9f1, HDRP) project at `/Users/bob/scallywag-nights-unity`. The editor must be open for
-   the bridge to answer.
+1. Unity 6.6 (6000.6.9f1, HDRP) project at **`/Volumes/ND Mobile/scallywag-nights-unity`** (external drive; the
+   only copy). Git branch `unity` of `noguerasdesigns/scallywag-nights`; never touch `main`. The editor must be
+   open on this project for the bridge to answer.
 2. The workflow is in `PLAYBOOK.md`: edit in the cloud copy, `python3 Converter/pack.py …`, commit the
-   `part-*` files and `count` to `.sync/`, run `bash .sync/apply.sh` on the Mac, then
-   `bash .sync/b.sh <id> refresh` and check `Logs/Editor.log` for new `error CS` lines.
-3. Test hooks are in `Assets/ScallywagNights/Runtime/Diagnostics.cs`: `Report`, `GameInfo`, `AnimInfo`,
+   `part-*` files and `count` to `.sync/`, then on the Mac `bash .sync/cycle.sh play` (unpacks with
+   `apply2.sh`, recompiles, reports new `error CS` lines, re-enters play mode). The drive will not create
+   `.sync/sync.tar`, so `apply.sh` no longer works there; and a file created on the drive can take a second
+   to become readable.
+3. Story data is generated: `python3 Converter/canon_source.py` (canon registry + cast sync) and
+   `python3 Converter/story_source.py` (campaigns, missions, dialogue, cinematics, events; it refuses to write
+   data that breaks canon, e.g. Bully or Papo as an enemy).
+4. Test hooks are in `Assets/ScallywagNights/Runtime/Diagnostics.cs`: `Report`, `GameInfo`, `AnimInfo`,
    `Store <n>`, `StoreFind <name>`, `Walk <m>`, `Release`, `CarView`/`Unfreeze`, `District <zone>`,
-   `Skydeck`, `Fly 1`, `God 1`, `Uzer <place>`, `Heat <n>`.
-4. To see what the player sees (with HUD), use computer use on Unity's Game view. The bridge's `shot`
+   `Skydeck`, `Fly 1`, `God 1`, `Uzer <place>`, `Heat <n>`; story: `Launch <campaign>` or `Launch free:<character>`,
+   `Mission`, `Menu`, `Cine <id>`, `CineAt <id> <shot> <freezeAfterSeconds>`, `CineHold 0|1`, `SkipCinematic`,
+   `GoMarker`, `NearContact`, `Interact`, `Say <choice>`, `KillHostiles`, `Retry`, `HackHold <s>`, `TagHold <s>`,
+   `WallSpot`, `FishSpot`/`FishPress`/`FishAuto`, `Crouch`, `Behind <m>`, `Stealth`, `Givers`/`GoGiver`,
+   `Events`, `ForgetWorld`, `GodTier`, `Hostility <turf> <zone> <intruder>`, `SaveSlot`/`LoadSlot`/`SlotInfo`.
+5. To see what the player sees (with HUD), use computer use on Unity's Game view. The bridge's `shot`
    command does not include the HUD.
 
 ## Done and tested
@@ -41,6 +51,24 @@ is wired in, not yet checked in play. **Partial** = some of it works; the note s
 | 21 | HUD, sharp minimap with a turning arrow, district name, controls panel | |
 | 23 | Night lighting, window lights per building, signs | |
 
+## Story, canon and missions (canon directive in `docs/CANON.md`)
+
+| Feature | Status | Notes |
+|---|---|---|
+| Canon registry `StreamingAssets/Story/canon.json` (28 characters, 10 factions, rules) | **Tested** | Factions read alliances/rivalries/God Tier from it; cast names and sides are synced from it |
+| Faction rules: Ocho Kings + Scallywags allied; OT Boys vs Ocho Kings and Dragons vs Dogs fight anywhere; others defend turf | **Tested** (`Hostility` hook) | |
+| Bully and Papo God Tier | **Tested** | 10,000 damage leaves them at full health; spawning them as an enemy is refused in code and in the data generator |
+| Mission system: talk, goto, enter, kill, target, collect, escape, sedate, **takedown**, **hack**, **eavesdrop**, fish, **retrieve** (cartel package), tag (optionally limited to an area), recruit/companions, cinematic, wait | Built; hack, sedate, fish, tag, talk/choices, kill, collect, escape **Tested** | Fail on death or (for stealth steps) on being seen or getting police heat; retry with R |
+| Side jobs offered by people in the world | **Tested** | Omar (poolside on the Skydeck, as a resident) and Bob (Brickell) give their jobs; the DJ at Club Space is wired the same way, not yet played |
+| City history across campaigns + world events | Built | Every completed mission is recorded for good; `federal_pressure` (Proph + Joshua), `dogs_raid_fallout` (Dogs raid → Ben and Chen), `ochos_answer` (Big Bro's raid → ThaiKy) |
+| Red Notice no-death run | Built | A death is recorded permanently; the journal shows the target list and run status |
+| 18 signature cinematics | 1, 2, 3, 4 **Tested** on screen; 5 and 16 played through (subtitles checked, not inspected on screen); the rest Built | Actors, walking marks, chained scenes, holograms, subtitles, skip; residents of the same name step out of frame |
+| Leadership batch: opening (Bob & Omar → Bully & Papo), Omar's *The Retired Legend*, Bob's *Beneath the City*, Bobby's *Ghost in the Grid* | **Tested end to end** | |
+| Campaign first missions: Big Bro (2), ThaiKy, Proph, Joshua, Weston, Damien, Artist (2), Red Notice, Chen, Ninja, Dogs | Built | Earlier versions of Big Bro, Weston, Proph, Artist, Red Notice and Damien missions were tested before the canon rewrite; the rewritten ones still need a play-through |
+
+Placeholder bodies (documented in `canon.json`): Bob uses El Patron, Ben/Chen/Ninja use Dragon bodies, the Red
+Notice lead uses the Fugitive and his identity is not defined in canon, Hale uses the Bookie, his bodyguard the Bouncer.
+
 ## Built, not yet verified in play
 
 Weapons and hit detection (§12), gang attacks on rival intruders (§5), pause menu and settings, save/load (§27,
@@ -48,8 +76,8 @@ one slot), phone menus, full map, the macOS app (last built before the stores).
 
 ## Not started (major)
 
-- §6–9, 18, 25: story campaign, the six character campaigns, missions framework, dialogue system, Timeline
-  cinematics, AI Police Commissioner hologram, the DJ.
+- Missions 2+ for most campaigns and campaign endings; Bob's tunnel site has no construction set yet (Bob stands
+  in a Brickell park); no drivable truck for Joshua (deliveries are on foot or flying).
 - §17: club mission triggers and the DJ's drug-trade role; per-club playlist manifests beyond the folder convention.
 - §15: player driving, vehicle entry and exit, hover landing and sinking rules, faction vehicles, the yacht and
   boats.
@@ -73,6 +101,8 @@ one slot), phone menus, full map, the macOS app (last built before the stores).
 
 ## Next session order
 
-1. Mission, dialogue and cinematic framework (§18, 9, 8), then the first playable mission per character.
-2. Player vehicles and hover rules (§15).
-3. Fishing and the yacht (Proph), then graffiti (the Artist).
+1. Play through the rewritten faction campaigns in order: ThaiKy and Big Bro (and the `ochos_answer` event),
+   Proph and Joshua (and `federal_pressure`), Dogs (and `dogs_raid_fallout`), Chen, Ninja, Weston, Damien,
+   Artist, Red Notice; fix what breaks.
+2. Bob's tunnel construction site; the DJ's side job.
+3. Player vehicles and hover rules (§15), then Joshua's truck.

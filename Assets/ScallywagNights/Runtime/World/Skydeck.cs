@@ -50,7 +50,11 @@ namespace ScallywagNights.World
                 Residents++;
             }
             Person("bully", P(d.bar[0] + 3.2f, d.bar[1] + 2.2f), centre, false);
+            Person("papo", P(d.bar[0] + 4.6f, d.bar[1] + 2.8f), P(d.bar[0] + 3.2f, d.bar[1] + 2.2f), true);   // Bully and Papo hold court together
             Person("thaiky", P(d.tattooDoor[0] + 2.2f, d.tattooDoor[1]), centre, false);
+            // Omar, retired, poolside with a cold drink and company.
+            { var om = P(d.pool[1] + 2.4f, (d.pool[2] + d.pool[3]) / 2); Person("omar", om, P(d.pool[0], (d.pool[2] + d.pool[3]) / 2), true);
+              Person("twerker", om + new Vector3(1.1f, 0, 0.9f), om, true); Person("blondie", om + new Vector3(-1.0f, 0, 1.1f), om, false); }
             // Pairs of Scallywags in conversation at the original deck spots.
             var used = new HashSet<int>(); int placed = 0, nSpots = d.spots.Length / 2;
             for (int k = 0; k < 400 && placed < 8; k++)

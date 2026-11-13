@@ -25,6 +25,8 @@ namespace ScallywagNights.Story
         public static MissionNPC Spawn(string character, Vector3 at, float yaw, Role role, string faction, string name, Transform parent)
         {
             var cast = CharacterCatalog.Instance; if (cast == null) return null;
+            // Canon: God Tier characters can never be made into enemies or marks, whatever the mission data says.
+            if (Canon.GodTier(character) && role != Role.Neutral && role != Role.Companion) { Debug.LogError($"[canon] refused to spawn God Tier '{character}' as {role}"); role = Role.Neutral; }
             var root = new GameObject(name ?? character); root.transform.SetParent(parent, false); root.transform.SetPositionAndRotation(Anchors.Ground(at) + Vector3.up * 0.05f, Quaternion.Euler(0, yaw, 0));
             var model = cast.Spawn(character, root.transform.position, root.transform.rotation, root.transform);
             var n = root.AddComponent<MissionNPC>(); n.role = role; n.faction = faction; n.displayName = name ?? (cast.Get(character)?.displayName ?? character);
@@ -54,6 +56,9 @@ namespace ScallywagNights.Story
             sedated = true; actor.dead = true; if (anim) anim.enabled = false; cc.enabled = false; deadAt = Time.time;
             transform.rotation = Quaternion.Euler(-85, transform.eulerAngles.y, 0); transform.position += Vector3.up * 0.25f;
         }
+
+        // A silent takedown from behind: the target drops without a shot fired, so nobody calls the police.
+        public void Takedown() { if (Factions.Invincible(actor.characterId)) return; actor.invincible = false; actor.health = 0; actor.dead = true; if (anim) anim.enabled = false; cc.enabled = false; deadAt = Time.time; transform.rotation = Quaternion.Euler(-85, transform.eulerAngles.y, 0); transform.position += Vector3.up * 0.25f; }
 
         void Update()
         {
@@ -114,11 +119,12 @@ namespace ScallywagNights.Story
                 // Vision cone: 22 m, 110 degrees, needs line of sight. Closer and standing up fills the meter faster.
                 var to = player.Chest - (transform.position + Vector3.up * 1.6f); float dist = to.magnitude;
                 bool inCone = dist < 22 && Vector3.Angle(transform.forward, new Vector3(to.x, 0, to.z)) < 55 && Visible(player.Chest, 22);
-                bool heard = dist < 2.2f && !GameBootstrap.Instance.Player.Crouching;
+                var gbp = GameBootstrap.Instance; bool silent = Canon.Silent(gbp.CharacterId);
+                bool heard = dist < 2.2f && !gbp.Player.Crouching && !silent;   // Ninja makes no sound
                 if (inCone || heard)
                 {
                     // Meter per second: about 1.5 s to fill standing right in front of them, ~3 s crouched, ~6-12 s at the edge of sight.
-                    float rate = (heard ? 2 : 1) * Mathf.Lerp(0.7f, 0.16f, dist / 22f) * (GameBootstrap.Instance.Player.Crouching ? 0.5f : 1f);
+                    float rate = (heard ? 2 : 1) * Mathf.Lerp(0.7f, 0.16f, dist / 22f) * (gbp.Player.Crouching ? 0.5f : 1f) * Canon.Stealth(gbp.CharacterId);   // per-character stealth from the canon registry
                     detection = Mathf.Min(1, detection + rate * 0.2f); if (detection >= 1) Alarm();
                     else if (detection > 0.3f) Face(player.transform.position);
                 }

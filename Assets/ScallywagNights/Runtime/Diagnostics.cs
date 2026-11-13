@@ -124,6 +124,21 @@ namespace ScallywagNights
         public static string SaveSlot(int slot) => ScallywagNights.Game.GameState.Save(slot) ? "saved " + ScallywagNights.Game.GameState.SlotPath(slot) : "save failed";
         public static string LoadSlot(int slot) => ScallywagNights.Game.GameState.Load(slot) ? "loading" : "no save";
         public static string SlotInfo(int slot) { var d = ScallywagNights.Game.GameState.Read(slot); return d == null ? "empty" : $"campaign {d.campaign} char {d.character} cash {d.cash} completed {string.Join(",", d.completed)} at {d.x:F0},{d.z:F0} tags {d.tags.Count} saved {d.savedAt}"; }
+        public static string HackHold(float seconds) { Story.Missions.TestHoldUntil = Time.time + seconds; return "ok"; }
+        public static string Givers() => Story.Missions.Instance.GiverStatus();
+        public static string GoGiver() => Story.Missions.Instance.GoGiver() ? "ok" : "no giver";
+        public static string Events() => Story.Missions.Instance.EventStatus() + " world: " + string.Join(",", ScallywagNights.Game.GameState.World);
+        public static string ForgetWorld() { ScallywagNights.Game.GameState.ForgetWorld(); return "city history cleared"; }
+        public static string FirstPerson(int on) { var pc = Object.FindAnyObjectByType<Player.PlayerCamera>(); if (pc == null) return "no camera"; pc.SetFirstPerson(on != 0); return "fp " + pc.FirstPerson; }
+        public static string CamMode() { var pc = Object.FindAnyObjectByType<Player.PlayerCamera>(); return pc == null ? "no camera" : "fp " + pc.FirstPerson; }
+        // God Tier check: shoot the nearest Bully/Papo for 10,000 and report whether they are still alive.
+        public static string GodTier() { var sb = new System.Text.StringBuilder(); foreach (var a in ScallywagNights.Game.Actor.All) if (a.characterId == "bully" || a.characterId == "papo") { a.Damage(10000, GameBootstrap.Instance.Player.GetComponent<ScallywagNights.Game.Actor>()); sb.Append($"{a.characterId} hp {a.health:F0} dead {a.dead}; "); } return sb.Length == 0 ? "none nearby" : sb.ToString(); }
+        public static string Hostility(string turf, int zone, string intruder) => ScallywagNights.Game.Factions.AttacksIntruder(turf, zone, intruder).ToString();
+        public static string Cine(string id) { if (Story.StoryFile.Load().Cinematic(id) == null) return "no cinematic " + id; Story.Cinematics.Instance.Play(id, null); return "playing " + id; }
+        public static string CineAt(string id, int shot, float holdAfter) { Story.Cinematics.TestStartShot = shot; var r = Cine(id); if (holdAfter > 0) Story.Cinematics.Instance.StartCoroutine(HoldLater(holdAfter)); return r + " from shot " + shot; }
+        static System.Collections.IEnumerator HoldLater(float s) { yield return new WaitForSecondsRealtime(s); Story.Cinematics.TestHold = true; }
+        public static string CineHold(int on) { Story.Cinematics.TestHold = on != 0; return "hold " + Story.Cinematics.TestHold; }
+        public static string AnchorInfo(string a) { var w = WorldData.Load(); if (!Story.Anchors.Resolve(a, out var p, out _)) return "unresolved"; return $"{a} -> {p} zone {w.Zone(p.x, p.z)}"; }
         public static string Retry() { Story.Missions.Instance.Retry(); return "ok"; }
         public static string Crouch(int on) { GameBootstrap.Instance.Player.SetCrouching(on != 0); return "ok"; }
         public static string Behind(float metres) { var m = Story.Missions.Instance.Mark; if (m == null) return "no mark"; var gb = GameBootstrap.Instance; var p = m.transform.position - m.transform.forward * metres; gb.Player.Teleport(p + Vector3.up * 0.1f, m.transform.eulerAngles.y); gb.Player.Yaw = m.transform.eulerAngles.y; return "ok"; }
@@ -135,7 +150,7 @@ namespace ScallywagNights
         public static string Prompt() => ScallywagNights.Game.GameState.Prompt;
         public static string Interact() { Story.Missions.TestInteract = true; return "ok"; }
         public static string Say(int choice) => Story.Dialogue.Instance ? Story.Dialogue.Instance.TestNext(choice) : "none";
-        public static string GoMarker() { var m = Story.Missions.Instance; var gb = GameBootstrap.Instance; if (m == null || !m.Marker.HasValue) return "no marker"; var p = m.Marker.Value; gb.Player.Teleport(Story.Anchors.Footway(p) + Vector3.up * 0.5f, gb.Player.Yaw); return "ok " + p; }
+        public static string GoMarker() { var m = Story.Missions.Instance; var gb = GameBootstrap.Instance; if (m == null || !m.Marker.HasValue) return "no marker"; var p = m.Marker.Value; var f = Story.Anchors.Footway(p); gb.Player.Teleport((new Vector2(f.x - p.x, f.z - p.z).magnitude < 6 ? f : p + Vector3.back * 1.2f) + Vector3.up * 0.5f, gb.Player.Yaw); return "ok " + p; }
         public static string NearContact() { var gb = GameBootstrap.Instance; foreach (var n in Story.MissionNPC.All) if (n.role == Story.MissionNPC.Role.Neutral) { var p = n.transform.position + n.transform.forward * 1.6f; gb.Player.Teleport(p, n.transform.eulerAngles.y + 180); return "ok " + n.displayName; } return "no contact"; }
         public static string KillHostiles() { int k = 0; foreach (var n in new System.Collections.Generic.List<Story.MissionNPC>(Story.MissionNPC.All)) if ((n.role == Story.MissionNPC.Role.Hostile || n.role == Story.MissionNPC.Role.Target) && !n.Dead) { n.actor.Damage(9999, GameBootstrap.Instance.Player.GetComponent<ScallywagNights.Game.Actor>()); k++; } return "killed " + k; }
 
