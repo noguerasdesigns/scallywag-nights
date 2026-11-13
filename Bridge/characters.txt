@@ -1,0 +1,44 @@
+clips 16 walk=mixamo.com
+bigbro: bones 22, height 1.88 m, hips 0.88, arms were 73 deg off T
+bigmama: bones 22, height 1.78 m, hips 0.90, arms were 47 deg off T
+blondie: bones 22, height 1.76 m, hips 0.85, arms were 73 deg off T
+bobbybeyond: bones 22, height 1.86 m, hips 0.88, arms were 73 deg off T
+bully: bones 22, height 2.22 m, hips 1.04, arms were 73 deg off T
+coco: bones 22, height 1.77 m, hips 0.85, arms were 73 deg off T
+cyborg: static model (no skeleton)
+dex: bones 22, height 1.85 m, hips 0.88, arms were 73 deg off T
+dog1: bones 22, height 1.87 m, hips 0.88, arms were 73 deg off T
+dog2: bones 22, height 1.86 m, hips 0.88, arms were 73 deg off T
+dog3: bones 22, height 1.85 m, hips 0.88, arms were 73 deg off T
+dog4: bones 22, height 1.86 m, hips 0.88, arms were 73 deg off T
+dragon1: bones 22, height 1.87 m, hips 0.88, arms were 73 deg off T
+dragon2: bones 22, height 1.81 m, hips 0.85, arms were 73 deg off T
+dragon3: bones 22, height 1.87 m, hips 0.88, arms were 73 deg off T
+dragon4: bones 22, height 1.85 m, hips 0.88, arms were 73 deg off T
+fi: bones 22, height 1.84 m, hips 0.88, arms were 73 deg off T
+finley: bones 22, height 1.86 m, hips 0.88, arms were 73 deg off T
+ingrid: bones 22, height 1.67 m, hips 0.83, arms were 47 deg off T
+joshua: bones 22, height 1.86 m, hips 0.94, arms were 48 deg off T
+ochoking1: bones 22, height 1.86 m, hips 0.88, arms were 73 deg off T
+ochoking2: bones 22, height 1.81 m, hips 0.85, arms were 73 deg off T
+ochoking3: bones 22, height 1.81 m, hips 0.85, arms were 73 deg off T
+ochoking4: bones 22, height 1.88 m, hips 0.88, arms were 73 deg off T
+otboy1: bones 22, height 1.87 m, hips 0.88, arms were 73 deg off T
+otboy4: bones 22, height 1.87 m, hips 0.88, arms were 73 deg off T
+otgirl2: bones 22, height 1.80 m, hips 0.85, arms were 73 deg off T
+otgirl3: bones 22, height 1.80 m, hips 0.85, arms were 73 deg off T
+outlander1: bones 22, height 1.85 m, hips 0.88, arms were 73 deg off T
+outlander2: bones 22, height 1.85 m, hips 0.88, arms were 73 deg off T
+outlander3: bones 22, height 1.78 m, hips 0.85, arms were 73 deg off T
+outlander4: bones 22, height 1.80 m, hips 0.85, arms were 73 deg off T
+proph: bones 22, height 1.87 m, hips 0.88, arms were 73 deg off T
+scallywag: bones 22, height 1.87 m, hips 0.88, arms were 73 deg off T
+spy: bones 22, height 1.86 m, hips 0.88, arms were 73 deg off T
+thaiky: bones 22, height 1.86 m, hips 0.88, arms were 73 deg off T
+twerker: bones 22, height 1.75 m, hips 0.87, arms were 48 deg off T
+police-mech: static model (no skeleton)
+police-drone: static model (no skeleton)
+dj: bones 22, height 1.78 m, hips 0.90, arms were 48 deg off T
+artist: bones 22, height 1.89 m, hips 0.88, arms were 73 deg off T
+damien: bones 22, height 1.86 m, hips 0.95, arms were 48 deg off T
+papo: bones 22, height 1.73 m, hips 0.88, arms were 47 deg off T

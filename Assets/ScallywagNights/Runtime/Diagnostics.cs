@@ -1,0 +1,160 @@
+// Test hooks used by automated play-mode checks (called through the editor bridge's "exec" command).
+using System.Linq;
+using UnityEngine;
+using ScallywagNights.World;
+
+namespace ScallywagNights
+{
+    public static class Diagnostics
+    {
+        public static string Report()
+        {
+            var gb = GameBootstrap.Instance;
+            if (gb == null) return "not playing";
+            var p = gb.Player ? gb.Player.transform.position : Vector3.zero;
+            var cam = Camera.main ? Camera.main.transform : null;
+            var renderers = Object.FindObjectsByType<MeshRenderer>().Length;
+            var anim = gb.Player ? gb.Player.animator : null;
+            return $"fps {1f / Mathf.Max(0.0001f, Time.smoothDeltaTime):F0} cells {gb.City.LoadedCells} ready {gb.City.InitialAreaReady} renderers {renderers} " +
+                   $"player {p} grounded {(gb.Player ? gb.Player.GetComponent<CharacterController>().isGrounded : false)} district {WorldData.Load().ZoneName(p.x, p.z)} " +
+                   $"cars {(Traffic.TrafficSystem.Instance ? Traffic.TrafficSystem.Instance.ActiveCars + "/" + Traffic.TrafficSystem.Instance.LaneTotal + " lanes, " + Traffic.TrafficSystem.Instance.SignalCount + " signals, overlaps " + Traffic.TrafficSystem.Instance.Overlaps : "-")} " +
+                   $"cam {(cam ? cam.position.ToString() : "none")} fwd {(cam ? cam.forward.ToString() : "")} anim {(anim ? anim.isHuman + " " + anim.GetCurrentAnimatorStateInfo(0).fullPathHash : "none")}";
+        }
+
+        // Moves the player (and so the streaming focus) to a Unity-space point.
+        public static string Teleport(float x, float z, float yaw)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing";
+            gb.Player.Teleport(new Vector3(x, 1, z), yaw);
+            return "ok";
+        }
+
+        public static string Skydeck()
+        {
+            var gb = GameBootstrap.Instance; var lm = World.Landmarks.Instance; if (gb == null || lm == null) return "not ready";
+            gb.Player.Teleport(lm.TowerLocal(146.5f, 110.6f, 4), 200); return "ok " + lm.SkydeckCentre + " residents " + (World.Skydeck.Instance ? World.Skydeck.Instance.Residents : 0);
+        }
+
+        public static string District(int zone)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var w = WorldData.Load(); var c = zone == 6 && World.PortHQ.Instance && World.PortHQ.Instance.HQ != Vector3.zero ? World.PortHQ.Instance.HQ + new Vector3(40, 0, 0) : w.ZoneCentre(zone);
+            // Land on the nearest footway vertex so the player never starts inside a building.
+            float best = 1e12f; Vector3 at = c; foreach (var p in w.paths) for (int i = 0; i < p.pts.Length; i += 2) { float d = (p.pts[i] - c.x) * (p.pts[i] - c.x) + (p.pts[i + 1] - c.z) * (p.pts[i + 1] - c.z); if (d < best) { best = d; at = new Vector3(p.pts[i], 0, p.pts[i + 1]); } }
+            gb.Player.Teleport(at + Vector3.up, 0); return "ok " + at;
+        }
+
+        public static string Uzer(int place) => ScallywagNights.Game.Uzer.Instance ? ScallywagNights.Game.Uzer.Instance.Test(place) : "no uzer";
+        public static string UzerState() => ScallywagNights.Game.Uzer.Instance ? ScallywagNights.Game.Uzer.Instance.State() : "no uzer";
+        public static string GameInfo() { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var a = gb.Player.GetComponent<ScallywagNights.Game.Actor>(); var wp = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); return $"hp {a.health:F0} cash {ScallywagNights.Game.GameState.Cash} wanted {ScallywagNights.Game.Police.Wanted} heat {ScallywagNights.Game.Police.Heat:F1} police units {ScallywagNights.Game.Police.Instance.UnitCount} weapon {wp.Def.name} peds {Object.FindAnyObjectByType<Traffic.Pedestrians>().Active} port {(World.PortHQ.Instance ? World.PortHQ.Instance.Structures : 0)} palms {Object.FindAnyObjectByType<World.StreetProps>().PalmCount} actors {ScallywagNights.Game.Actor.All.Count}"; }
+        public static string Heat(float h) { ScallywagNights.Game.Police.Gunfire(Vector3.zero); ScallywagNights.Game.Police.Heat = h; return "ok"; }
+
+        public static string God(int on) { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; gb.Player.GetComponent<ScallywagNights.Game.Actor>().invincible = on != 0; return "ok"; }
+
+        public static string Anim(float speed) { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; gb.Player.TestSpeed = speed; return "ok"; }
+        public static string Fly(int on) { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; gb.Player.SetFlying(on != 0); return "ok"; }
+
+        public static string AnimInfo() { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var a = gb.Player.animator; if (a == null) return "no animator"; return $"go {a.gameObject.name} avatar {(a.avatar ? a.avatar.name + " valid " + a.avatar.isValid + " human " + a.avatar.isHuman : "none")} ctrl {(a.runtimeAnimatorController ? a.runtimeAnimatorController.name : "none")} enabled {a.enabled} animators {gb.Player.GetComponentsInChildren<Animator>().Length}"; }
+
+        // Stands the player 4 m in front of store n, facing its door.
+        public static string Store(int n)
+        {
+            var gb = GameBootstrap.Instance; var st = World.Stores.Instance; if (gb == null || st == null) return "not playing";
+            if (!st.Front(n, out var pos, out var yaw)) return "no stores"; gb.Player.Teleport(pos, yaw); gb.Player.Pitch = 4; return $"ok {World.WorldData.Load().stores[n].name} ({World.WorldData.Load().stores[n].category}) at {pos}";
+        }
+        public static string StoreFind(string name) { var s = World.WorldData.Load().stores; for (int i = 0; i < s.Length; i++) if (s[i].name.ToLowerInvariant().Contains(name.ToLowerInvariant())) return i.ToString(); return "-1"; }
+        public static string Walk(float metres) { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var t = gb.Player.transform; gb.Player.InputLocked = true; gb.Player.AutoTarget = t.position + Quaternion.Euler(0, gb.Player.Yaw, 0) * Vector3.forward * metres; return "walking"; }
+        public static string Release() { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; gb.Player.AutoTarget = null; gb.Player.InputLocked = false; return "ok"; }
+        public static string StoreInfo() { var st = World.Stores.Instance; var gb = GameBootstrap.Instance; return st == null ? "none" : $"built {st.Built} of {st.Total} prompt '{ScallywagNights.Game.GameState.Prompt}' banner '{ScallywagNights.Game.GameState.CurrentBanner}' player {gb.Player.transform.position} grounded {gb.Player.GetComponent<CharacterController>().isGrounded}"; }
+
+        // Points the camera at the nearest moving car from 9 m away (to inspect cars).
+        public static string CarView()
+        {
+            var ts = Traffic.TrafficSystem.Instance; var gb = GameBootstrap.Instance; if (ts == null || gb == null) return "not playing";
+            Traffic.TrafficSystem.Car best = null; float bd = 1e9f; var p = gb.Player.transform.position;
+            foreach (var c in ts.Cars()) { float d = (c.pos - p).sqrMagnitude; if (c.t && d < bd) { bd = d; best = c; } }
+            if (best == null) return "no cars";
+            Time.timeScale = 0;   // hold the car still for the screenshot; Diagnostics.Unfreeze resumes
+            var side = new Vector3(best.fwd.z, 0, -best.fwd.x); var eye = best.pos + side * 7f + best.fwd * 4f + Vector3.up * 3.2f;
+            var look = Quaternion.LookRotation(best.pos + Vector3.up * 1.6f - eye); var e = look.eulerAngles;
+            return Overview(eye.x, eye.y, eye.z, e.y, e.x) + " car " + best.t.name + " at " + best.pos;
+        }
+
+        public static string Unfreeze() { Time.timeScale = 1; return "ok"; }
+
+        public static string CarInfo()
+        {
+            var ts = Traffic.TrafficSystem.Instance; if (ts == null) return "no traffic"; var sb = new System.Text.StringBuilder(); int n = 0;
+            foreach (var c in ts.Cars())
+            {
+                if (c.t == null || n++ > 0) continue;
+                sb.Append($"{c.t.name} active {c.t.gameObject.activeInHierarchy} pos {c.t.position} scale {c.t.lossyScale} children {c.t.childCount}\n");
+                foreach (var r in c.t.GetComponentsInChildren<Renderer>(true)) sb.Append($"  {r.name} en {r.enabled} act {r.gameObject.activeInHierarchy} b {r.bounds.center} size {r.bounds.size} mats {string.Join(",", System.Array.ConvertAll(r.sharedMaterials, m => m ? m.name + "/" + m.shader.name : "null"))}\n");
+            }
+            return sb.ToString();
+        }
+
+        public static string ClubInfo() { var sb = new System.Text.StringBuilder(); foreach (var c in World.ClubVenue.All) sb.Append($"{c.data.name} (zone {c.data.zone}) crowd {c.Crowd} bpm {c.bpm} playlist {c.HasPlaylist} inside {c.PlayerInside}; "); return sb.Length == 0 ? "no clubs built nearby" : sb.ToString(); }
+        public static string DanceFloor() { var gb = GameBootstrap.Instance; ScallywagNights.World.ClubVenue best = null; float bd = 1e9f; foreach (var c in World.ClubVenue.All) { float d = (c.transform.position - gb.Player.transform.position).sqrMagnitude; if (d < bd) { bd = d; best = c; } } if (best == null) return "none"; var p = best.DanceFloorCentre; var back = best.transform.forward; gb.Player.Teleport(p - back * 3.5f + Vector3.up * 0.2f, best.transform.eulerAngles.y); gb.Player.Pitch = 8; return "ok " + best.data.name; }
+
+        public static string Launch(string campaign) { Story.MainMenu.TestLaunch(campaign); return "launching " + campaign; }
+        public static string Menu() => $"menu {Story.MainMenu.Open} cinematic {(Story.Cinematics.Playing ? Story.Cinematics.Instance.Current + " | " + Story.Cinematics.Instance.Speaker + ": " + Story.Cinematics.Instance.Subtitle : "none")} dialogue {Story.Dialogue.Active}";
+        public static string SkipCinematic() { if (Story.Cinematics.Instance) Story.Cinematics.Instance.Skip(); return "ok"; }
+        public static string Mission() { var m = Story.Missions.Instance; if (m == null) return "none"; return $"campaign {ScallywagNights.Game.GameState.Campaign} mission {(m.Current != null ? m.Current.id + " step " + m.Step + " '" + m.ObjectiveText + "'" : "none")} marker {(m.Marker.HasValue ? m.Marker.Value.ToString() : "-")} failed {m.Failed ?? "no"} npcs {Story.MissionNPC.All.Count} completed {string.Join(",", ScallywagNights.Game.GameState.Completed)}"; }
+        public static string FishSpot() { var gb = GameBootstrap.Instance; if (!Activities.Fishing.NearestSpot(gb.Player.transform.position, 60, out var p, out var yaw)) return "no spot"; gb.Player.Teleport(p + Vector3.up * 0.1f, yaw); gb.Player.Yaw = yaw; return "ok " + p + " yaw " + yaw; }
+        // Stand 1.4 m from the nearest wall within `range` metres, facing it (for testing tags).
+        public static string WallSpot(float range, float skipMetres)
+        {
+            var gb = GameBootstrap.Instance; var o = gb.Player.transform.position + Vector3.up * 1.4f;
+            for (float r = skipMetres; r < range; r += 6) for (int a = 0; a < 360; a += 15)
+            {
+                var start = o + Quaternion.Euler(0, a, 0) * Vector3.forward * r;
+                for (int b = 0; b < 360; b += 30)
+                {
+                    var dir = Quaternion.Euler(0, b, 0) * Vector3.forward;
+                    if (Physics.Raycast(start, dir, out var h, 6, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore) && Mathf.Abs(h.normal.y) < 0.2f && h.collider.GetComponentInParent<ScallywagNights.Game.Actor>() == null)
+                    {
+                        var stand = h.point + h.normal * 1.4f; stand.y = gb.Player.transform.position.y;
+                        if (!Physics.Raycast(stand + Vector3.up * 2, Vector3.down, out var g, 4)) continue;
+                        float yaw = Mathf.Atan2(-h.normal.x, -h.normal.z) * Mathf.Rad2Deg; gb.Player.Teleport(g.point + Vector3.up * 0.1f, yaw); gb.Player.Yaw = yaw; gb.Player.Pitch = 5; return "ok " + h.point;
+                    }
+                }
+            }
+            return "no wall";
+        }
+        public static string SaveSlot(int slot) => ScallywagNights.Game.GameState.Save(slot) ? "saved " + ScallywagNights.Game.GameState.SlotPath(slot) : "save failed";
+        public static string LoadSlot(int slot) => ScallywagNights.Game.GameState.Load(slot) ? "loading" : "no save";
+        public static string SlotInfo(int slot) { var d = ScallywagNights.Game.GameState.Read(slot); return d == null ? "empty" : $"campaign {d.campaign} char {d.character} cash {d.cash} completed {string.Join(",", d.completed)} at {d.x:F0},{d.z:F0} tags {d.tags.Count} saved {d.savedAt}"; }
+        public static string Retry() { Story.Missions.Instance.Retry(); return "ok"; }
+        public static string Crouch(int on) { GameBootstrap.Instance.Player.SetCrouching(on != 0); return "ok"; }
+        public static string Behind(float metres) { var m = Story.Missions.Instance.Mark; if (m == null) return "no mark"; var gb = GameBootstrap.Instance; var p = m.transform.position - m.transform.forward * metres; gb.Player.Teleport(p + Vector3.up * 0.1f, m.transform.eulerAngles.y); gb.Player.Yaw = m.transform.eulerAngles.y; return "ok"; }
+        public static string Stealth() { var sb = new System.Text.StringBuilder(); foreach (var n in Story.MissionNPC.All) sb.Append($"{n.displayName}:{n.role} det {n.detection:F2} alert {n.alerted} sedated {n.sedated}; "); return sb.ToString(); }
+        public static string FishAuto(int on) { Activities.Fishing.AutoStrike = on != 0; return "ok"; }
+        public static string FishPress() { Activities.Fishing.TestPress = true; return "ok"; }
+        public static string FishState() => $"state {Activities.Fishing.TestState} prompt '{ScallywagNights.Game.GameState.Prompt}' caught {Activities.Fishing.Caught} species {Activities.Fishing.Species}";
+        public static string TagHold(float seconds) { Activities.Graffiti.TestHoldUntil = Time.time + seconds; return "prompt '" + ScallywagNights.Game.GameState.Prompt + "' tags " + ScallywagNights.Game.GameState.Tags.Count; }
+        public static string Prompt() => ScallywagNights.Game.GameState.Prompt;
+        public static string Interact() { Story.Missions.TestInteract = true; return "ok"; }
+        public static string Say(int choice) => Story.Dialogue.Instance ? Story.Dialogue.Instance.TestNext(choice) : "none";
+        public static string GoMarker() { var m = Story.Missions.Instance; var gb = GameBootstrap.Instance; if (m == null || !m.Marker.HasValue) return "no marker"; var p = m.Marker.Value; gb.Player.Teleport(Story.Anchors.Footway(p) + Vector3.up * 0.5f, gb.Player.Yaw); return "ok " + p; }
+        public static string NearContact() { var gb = GameBootstrap.Instance; foreach (var n in Story.MissionNPC.All) if (n.role == Story.MissionNPC.Role.Neutral) { var p = n.transform.position + n.transform.forward * 1.6f; gb.Player.Teleport(p, n.transform.eulerAngles.y + 180); return "ok " + n.displayName; } return "no contact"; }
+        public static string KillHostiles() { int k = 0; foreach (var n in new System.Collections.Generic.List<Story.MissionNPC>(Story.MissionNPC.All)) if ((n.role == Story.MissionNPC.Role.Hostile || n.role == Story.MissionNPC.Role.Target) && !n.Dead) { n.actor.Damage(9999, GameBootstrap.Instance.Player.GetComponent<ScallywagNights.Game.Actor>()); k++; } return "killed " + k; }
+
+        public static string Look(float yaw, float pitch)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing";
+            gb.Player.Yaw = yaw; gb.Player.Pitch = pitch; return "ok";
+        }
+
+        // Sets an overview camera that ignores the player, for screenshots from the air.
+        public static string Overview(float x, float y, float z, float yaw, float pitch)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing";
+            var brain = Camera.main.GetComponent<Unity.Cinemachine.CinemachineBrain>();
+            if (brain) brain.enabled = y < 0 ? true : false;
+            if (y >= 0) Camera.main.transform.SetPositionAndRotation(new Vector3(x, y, z), Quaternion.Euler(pitch, yaw, 0));
+            gb.City.focus = y >= 0 ? null : gb.Player.transform;
+            if (y >= 0) { var f = new GameObject("Overview Focus").transform; f.position = new Vector3(x, 0, z); gb.City.focus = f; }
+            return "ok";
+        }
+    }
+}

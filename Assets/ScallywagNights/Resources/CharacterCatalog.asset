@@ -1,0 +1,489 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c84645f5b27b4bc8b74f2d79789426e, type: 3}
+  m_Name: CharacterCatalog
+  m_EditorClassIdentifier: ScallywagNights::ScallywagNights.Characters.CharacterCatalog
+  characters:
+  - id: bigbro
+    displayName: Big Bro
+    realName: Unknown
+    group: Ocho Kings
+    faction: ocho-kings
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 7733334921914825985, guid: b203f6c54bb914000b592bece8d7f240, type: 3}
+    avatar: {fileID: 9000000, guid: 75ec7f677071a42f9bbc70453a1e1ab6, type: 2}
+    playable: 1
+    stationary: 0
+  - id: bigmama
+    displayName: Big Mama
+    realName: Shandaleer Jones
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 1359582495702730666, guid: a0d16343137754b9ab1cf6d60f2c7ddc, type: 3}
+    avatar: {fileID: 9000000, guid: fd418e663a11d45b1b8b7d5851f48168, type: 2}
+    playable: 1
+    stationary: 0
+  - id: blondie
+    displayName: Blondie
+    realName: Skydeck waitress
+    group: Scallywag Skydeck staff
+    faction: scallywags
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 8759446385753405662, guid: 19d19daadb6b041e3965ba3bbdba499b, type: 3}
+    avatar: {fileID: 9000000, guid: acb7ebb87acfc4c50b6ff271b3e60bf2, type: 2}
+    playable: 1
+    stationary: 1
+  - id: bobbybeyond
+    displayName: BobbyBeyond
+    realName: Underground cyber network operator
+    group: Scallywag associates
+    faction: scallywags
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 5005806845847035277, guid: c8bc2ad9ce94a43fcb3cc8c196bf88c3, type: 3}
+    avatar: {fileID: 9000000, guid: 2acc44f314e704502afbe2c10c6c125c, type: 2}
+    playable: 1
+    stationary: 0
+  - id: bully
+    displayName: Bully
+    realName: Big Bully
+    group: Scallywags
+    faction: scallywags
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 8229832209216772972, guid: 0e661296f2914449e8da2cb1f863247e, type: 3}
+    avatar: {fileID: 9000000, guid: 7652e184c1d034b6c8888e208feeb73a, type: 2}
+    playable: 1
+    stationary: 1
+  - id: coco
+    displayName: Coco
+    realName: Skydeck dancer
+    group: Scallywag Skydeck staff
+    faction: scallywags
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 2863515779619858016, guid: 0f4be3b96425a4df298f7ffeda19e52b, type: 3}
+    avatar: {fileID: 9000000, guid: c0709919fd62640288f3cde81848b7c7, type: 2}
+    playable: 1
+    stationary: 1
+  - id: cyborg
+    displayName: Cyborg Unit
+    realName: MPD Cyber Division
+    group: Police
+    faction: police
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 8911756480220617815, guid: 533e6ccf9768144c8aebd22ec32866f6, type: 3}
+    avatar: {fileID: 0}
+    playable: 0
+    stationary: 0
+  - id: dex
+    displayName: Dex
+    realName: "Rogue \xB7 Solo missions \xB7 Night wanderer"
+    group: No group
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6910196855636541657, guid: 4dec322c9bb5b4812ba12d704963a6a0, type: 3}
+    avatar: {fileID: 9000000, guid: 27b34f35dee244e368cc9e2eda21618f, type: 2}
+    playable: 1
+    stationary: 0
+  - id: dog1
+    displayName: Dog 1
+    realName: The Dogs member
+    group: The Dogs
+    faction: the-dogs
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 4575070922135098007, guid: 60358b4ae1daa419c97a7e1666a21d33, type: 3}
+    avatar: {fileID: 9000000, guid: 0d766deace27e4bcbbcf9ec5cd762e20, type: 2}
+    playable: 1
+    stationary: 0
+  - id: dog2
+    displayName: Dog 2
+    realName: The Dogs member
+    group: The Dogs
+    faction: the-dogs
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 5208264416701275496, guid: 170f69af6b4d04eb69bf9cf3d925f579, type: 3}
+    avatar: {fileID: 9000000, guid: cf55389b13b094430aedeb6167ade6a2, type: 2}
+    playable: 1
+    stationary: 0
+  - id: dog3
+    displayName: Dog 3
+    realName: The Dogs member
+    group: The Dogs
+    faction: the-dogs
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 2706696712494068475, guid: 786874bb118924bd6808f201a1bf40fd, type: 3}
+    avatar: {fileID: 9000000, guid: f97ee55873a0749ca9b0b75e72600220, type: 2}
+    playable: 1
+    stationary: 0
+  - id: dog4
+    displayName: Dog 4
+    realName: The Dogs member
+    group: The Dogs
+    faction: the-dogs
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 4573890507084581885, guid: 5037d73ee96014cbfbc99efa23d39ae3, type: 3}
+    avatar: {fileID: 9000000, guid: f3d66157dee784e0bab59ed9404e00d3, type: 2}
+    playable: 1
+    stationary: 0
+  - id: dragon1
+    displayName: Dragon 1
+    realName: The Dragons member
+    group: The Dragons
+    faction: the-dragons
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 5318174992088184974, guid: c6ee0cbefa8ef483a81046b01d86e178, type: 3}
+    avatar: {fileID: 9000000, guid: 8d33bc53366b747f7a79e407786a52fd, type: 2}
+    playable: 1
+    stationary: 0
+  - id: dragon2
+    displayName: Dragon 2
+    realName: The Dragons member
+    group: The Dragons
+    faction: the-dragons
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 1681156448920723141, guid: 6d9f7fd918f714cd89afe095957f50cc, type: 3}
+    avatar: {fileID: 9000000, guid: 01f90b281649e46b8a3e215f343f2428, type: 2}
+    playable: 1
+    stationary: 0
+  - id: dragon3
+    displayName: Dragon 3
+    realName: The Dragons member
+    group: The Dragons
+    faction: the-dragons
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 2948581448393424233, guid: 6a09ad4e049c944f493ce1346c3a11bc, type: 3}
+    avatar: {fileID: 9000000, guid: 25b6f27d9c3464716928c47b5d582a49, type: 2}
+    playable: 1
+    stationary: 0
+  - id: dragon4
+    displayName: Dragon 4
+    realName: The Dragons member
+    group: The Dragons
+    faction: the-dragons
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 7131971329560387408, guid: fc3deca0576c44839832288f3bd08ef7, type: 3}
+    avatar: {fileID: 9000000, guid: a9f812bb4dddd405598350c922db9594, type: 2}
+    playable: 1
+    stationary: 0
+  - id: fi
+    displayName: Fi
+    realName: Fi
+    group: Red Notice
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 5795637437068616029, guid: 45adc2e45633947819b44140d1b2a515, type: 3}
+    avatar: {fileID: 9000000, guid: d4ddf99b456f14916aa8b60d75d75960, type: 2}
+    playable: 1
+    stationary: 0
+  - id: finley
+    displayName: Finley
+    realName: "Ex-spy \xB7 Special forces \xB7 Freelance contractor for hire"
+    group: Red Notice
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 7648642543504202475, guid: 710dc1a34149949a7a95a1b873ed33d5, type: 3}
+    avatar: {fileID: 9000000, guid: 64c00cb2103ce40f3891c5a7001742e9, type: 2}
+    playable: 1
+    stationary: 0
+  - id: ingrid
+    displayName: Ingrid
+    realName: Bob's Awful Show
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 8427727149144531991, guid: eb4aa4b2680ef4723b516aa4335913f2, type: 3}
+    avatar: {fileID: 9000000, guid: bfc36591946724766aa9863d1895349a, type: 2}
+    playable: 1
+    stationary: 0
+  - id: joshua
+    displayName: Joshua
+    realName: Joshua
+    group: Smoke Rats
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 7554985727175232739, guid: 80a19ab07bfdb4538bdeb263b05f28f9, type: 3}
+    avatar: {fileID: 9000000, guid: 5d6f52e53214c40f49157d434948e2d9, type: 2}
+    playable: 1
+    stationary: 0
+  - id: ochoking1
+    displayName: Ocho King 1
+    realName: Ocho Kings member
+    group: Ocho Kings
+    faction: ocho-kings
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 3409415017639054178, guid: f8219f6365d70415987c3868decc6e97, type: 3}
+    avatar: {fileID: 9000000, guid: 9808e112493f34919981fb7d7eda9d2d, type: 2}
+    playable: 1
+    stationary: 0
+  - id: ochoking2
+    displayName: Ocho King 2
+    realName: Ocho Kings member
+    group: Ocho Kings
+    faction: ocho-kings
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 4078421735277555797, guid: c05b13783012c4fd6a6f860fd1b41245, type: 3}
+    avatar: {fileID: 9000000, guid: 3d69d60c31d4842eeaa92ee2dc4db5e3, type: 2}
+    playable: 1
+    stationary: 0
+  - id: ochoking3
+    displayName: Ocho King 3
+    realName: Ocho Kings member
+    group: Ocho Kings
+    faction: ocho-kings
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 4536584683076959754, guid: 74703c80b65b24f258cdef70b7e8452f, type: 3}
+    avatar: {fileID: 9000000, guid: e35e7afa63f294876af2857a1679b749, type: 2}
+    playable: 1
+    stationary: 0
+  - id: ochoking4
+    displayName: Ocho King 4
+    realName: Ocho Kings member
+    group: Ocho Kings
+    faction: ocho-kings
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6199169080108462933, guid: f1fbcdebff70b4ecf8e566073bd7234a, type: 3}
+    avatar: {fileID: 9000000, guid: b9fe3fd00333543719032653c57656d0, type: 2}
+    playable: 1
+    stationary: 0
+  - id: otboy1
+    displayName: OT Boy 1
+    realName: OT Boys member
+    group: OT Boys
+    faction: ot-boys
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6161019906943009806, guid: a930941c2dad84f6180fda7356fd2f6a, type: 3}
+    avatar: {fileID: 9000000, guid: 47fef05203123479faf8f6aab72be133, type: 2}
+    playable: 1
+    stationary: 0
+  - id: otboy4
+    displayName: OT Boy 4
+    realName: OT Boys member
+    group: OT Boys
+    faction: ot-boys
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 3523997228563572192, guid: d119264e26e774ee9821901e2a1130f7, type: 3}
+    avatar: {fileID: 9000000, guid: d1d9b8a71be0d4eada4dfc55488657f6, type: 2}
+    playable: 1
+    stationary: 0
+  - id: otgirl2
+    displayName: OT Girl 2
+    realName: OT Boys member
+    group: OT Boys
+    faction: ot-boys
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 2420085689550273714, guid: c4d9a3446c2c64615aa8f42e971a01e5, type: 3}
+    avatar: {fileID: 9000000, guid: 2a1fcec35256f4037be0e13af6bb0207, type: 2}
+    playable: 1
+    stationary: 0
+  - id: otgirl3
+    displayName: OT Girl 3
+    realName: OT Boys member
+    group: OT Boys
+    faction: ot-boys
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 4911380754343806457, guid: f485046b28805413c96fa540db464562, type: 3}
+    avatar: {fileID: 9000000, guid: ea0ae8fe50efb466fb94bbf3774b75d8, type: 2}
+    playable: 1
+    stationary: 0
+  - id: outlander1
+    displayName: Outlander 1
+    realName: Outlanders member
+    group: Outlanders
+    faction: outlanders
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 1874271852894317846, guid: eafe991b9fd76408686bfd90010feea7, type: 3}
+    avatar: {fileID: 9000000, guid: 95efae16a73be44e99c361695a3f2df5, type: 2}
+    playable: 1
+    stationary: 0
+  - id: outlander2
+    displayName: Outlander 2
+    realName: Outlanders member
+    group: Outlanders
+    faction: outlanders
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 3768979117331194604, guid: 97b75024e49c6450b89ee79f27d18feb, type: 3}
+    avatar: {fileID: 9000000, guid: c1df355f372264a40941c8ff70ae31d1, type: 2}
+    playable: 1
+    stationary: 0
+  - id: outlander3
+    displayName: Outlander 3
+    realName: Outlanders member
+    group: Outlanders
+    faction: outlanders
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 8881905060397885494, guid: c4ef6ef1342114dc8873e61716ef2259, type: 3}
+    avatar: {fileID: 9000000, guid: 387fba497e7b14639ae3a95c6bb864b9, type: 2}
+    playable: 1
+    stationary: 0
+  - id: outlander4
+    displayName: Outlander 4
+    realName: Outlanders member
+    group: Outlanders
+    faction: outlanders
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 363723582845160258, guid: 44f72695745c244f9ba13275c781a582, type: 3}
+    avatar: {fileID: 9000000, guid: ac1bb88a69cef4be08b2da68d2a149c4, type: 2}
+    playable: 1
+    stationary: 0
+  - id: proph
+    displayName: Proph
+    realName: The Prophet
+    group: Scallywags
+    faction: scallywags
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 1077110721531143258, guid: 1eed4db44426a4c41bdf338d5d6d3e44, type: 3}
+    avatar: {fileID: 9000000, guid: 069b09abc23724a3a85f77e2359bf913, type: 2}
+    playable: 1
+    stationary: 0
+  - id: scallywag
+    displayName: Scallywag
+    realName: El Barbaro
+    group: Smoke Rats
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 3792149438452966801, guid: b9ea17c6d42314c6bbae7bbf3a5beefb, type: 3}
+    avatar: {fileID: 9000000, guid: c4d83c82edc184012967e0936040e133, type: 2}
+    playable: 1
+    stationary: 0
+  - id: spy
+    displayName: Weston
+    realName: Unknown
+    group: Chrome Owls
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6281591105756506333, guid: 441556364f26043bb9e0df4f937cff19, type: 3}
+    avatar: {fileID: 9000000, guid: d1416cf2875bd4fc688b36b2e27ee59d, type: 2}
+    playable: 1
+    stationary: 0
+  - id: thaiky
+    displayName: ThaiKy
+    realName: Scallywag tattoo artist
+    group: Scallywags
+    faction: scallywags
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 2199316792332111424, guid: 33f215b49395545049ca4ad6f56066c1, type: 3}
+    avatar: {fileID: 9000000, guid: ce521203a207d4f639994a506808e2bc, type: 2}
+    playable: 1
+    stationary: 0
+  - id: twerker
+    displayName: Diamond (Twerkers)
+    realName: Diamond, Peluca & Divine
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 5341975156208483935, guid: f8b95bdf36c7446b2a52d794ab9050f0, type: 3}
+    avatar: {fileID: 9000000, guid: 5120fdbe554594140a952f457bd3bd28, type: 2}
+    playable: 1
+    stationary: 0
+  - id: police-mech
+    displayName: Police Mech
+    realName: Police Mech
+    group: Police
+    faction: police
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6809640557444878360, guid: 2a995bac7f2154106a64740792860258, type: 3}
+    avatar: {fileID: 0}
+    playable: 0
+    stationary: 0
+  - id: police-drone
+    displayName: Police Drone
+    realName: Police Drone
+    group: Police
+    faction: police
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 629519368564784257, guid: c866c2e8cf8464a6dbd8d83ba67804b0, type: 3}
+    avatar: {fileID: 0}
+    playable: 0
+    stationary: 0
+  - id: dj
+    displayName: The DJ
+    realName: Sofia Moretti
+    group: Neon Saints
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 3678481900409064455, guid: 34e899d43d40144bf85d592c659b057c, type: 3}
+    avatar: {fileID: 9000000, guid: 67c801ce25266442b8f4de91f8810928, type: 2}
+    playable: 0
+    stationary: 1
+  - id: artist
+    displayName: The Artist
+    realName: VibesOner
+    group: Player
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 600684085392196493, guid: 03472568eefb942288a5ee6a4ce66749, type: 3}
+    avatar: {fileID: 9000000, guid: a866573966175487faf721c565eb4b01, type: 2}
+    playable: 1
+    stationary: 0
+  - id: damien
+    displayName: Damien Morgan
+    realName: Damien Morgan
+    group: Contractor
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 5500338335588255195, guid: 36db96f59bc4d4aeabdfd248dc42c072, type: 3}
+    avatar: {fileID: 9000000, guid: 59cf73c2942e647bfbf19b540303e3b5, type: 2}
+    playable: 1
+    stationary: 0
+  - id: papo
+    displayName: Papo
+    realName: Papo Suarez
+    group: Scallywags
+    faction: scallywags
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6297966430373345364, guid: 3b3fc374a19b84327b8f87fb6623c135, type: 3}
+    avatar: {fileID: 9000000, guid: 863035a36b332467682cb9e83d265b06, type: 2}
+    playable: 0
+    stationary: 1
+  locomotion: {fileID: 9100000, guid: 354eadef9d20d43cfaa6d45feb353236, type: 2}

@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 371c304a5e7634b1c8fc7025f2cad61d, type: 3}
+  m_Name: WorldAssets
+  m_EditorClassIdentifier: ScallywagNights::ScallywagNights.World.WorldAssets
+  tower: {fileID: 8771091787928289351, guid: 65b466bfb06b04aabb0444ef46f77d07, type: 3}
+  hoverCar: {fileID: 5198773897667376878, guid: 2b593e074ef434aba8ae151080e5a609, type: 3}
+  policeMech: {fileID: 6425583354355408580, guid: 89b17ebf602184d2aaf52277ce4e6b96, type: 3}
+  policeDrone: {fileID: 1749275760436664367, guid: 18f7d3fadd551449489f37fd7d37763c, type: 3}
+  helicopter: {fileID: -637569448545672503, guid: 04ef765a4a55a4439a2851028e717660, type: 3}
+  lampPole: {fileID: 4300000, guid: db29dbdc6c6634f37bbdcb59980730e7, type: 2}
+  lampHead: {fileID: 4300000, guid: 70d24e87d7adf4fb992b9c6915a86c48, type: 2}
+  lampPoleMat: {fileID: 2100000, guid: f02f8de2d6e6f47cda0cff5380e376f7, type: 2}
+  lampHeadMat: {fileID: 2100000, guid: 94d0f7e7adf64402797b62b80ded4cc8, type: 2}
+  carLiveries:
+  - {fileID: 2100000, guid: 1e89c2fd78a60408c9fdfb6548dfbce2, type: 2}
+  - {fileID: 2100000, guid: 9d7011f2b68444fa8b52c370b1464e2a, type: 2}
+  - {fileID: 2100000, guid: 802d57b9e4c8b4528b05b0af21106ce6, type: 2}
+  - {fileID: 2100000, guid: 593cf5614a1b24b6cb8ea2bae226a16b, type: 2}
+  - {fileID: 2100000, guid: b8db94f36c5ad41cfb98231f86ac2139, type: 2}
+  - {fileID: 2100000, guid: 21eb6bc448c51459c90437820464ec76, type: 2}
+  - {fileID: 2100000, guid: 54bafacb1022e4e28a967ced030e5e2e, type: 2}
+  - {fileID: 2100000, guid: 35577dedd7d5143289e5a0cf347a4a83, type: 2}
+  - {fileID: 2100000, guid: a14e2c3d3d5c545cf92d85079dced72d, type: 2}
+  - {fileID: 2100000, guid: 3efb2479f5b384f2798297b635830a8a, type: 2}
+  policeLivery: {fileID: 2100000, guid: 8614106f5d8ef4a8897492a116cd6b99, type: 2}
+  glassOpaque: {fileID: 2100000, guid: 2e602914db2b24683afc191c425b8051, type: 2}
+  cabLivery: {fileID: 2100000, guid: 26409dfdf81084129ac574d8455f5a53, type: 2}
+  headlight: {fileID: 2100000, guid: 18c40d746a44549bd82b128b92633b81, type: 2}
+  taillight: {fileID: 2100000, guid: 68d3bd4e2b0984740986e365a1122b3b, type: 2}
+  hoverGlow: {fileID: 2100000, guid: 4d9f28f9ebf8a4c4589bf6917bd4d61b, type: 2}
+  palm: {fileID: 4300000, guid: 10eaa3af9e59547c3bb55ff495ef07e0, type: 2}
+  signalPole: {fileID: 4300000, guid: 39292b53f44fd4fc699a09dc9b51e1bf, type: 2}
+  cube: {fileID: 4300000, guid: 2f5ce50f924ac4126a45a8f5b4c13558, type: 2}
+  palmTrunk: {fileID: 2100000, guid: 04f7d0322979147f982215bd9bd26605, type: 2}
+  palmFrond: {fileID: 2100000, guid: 8d92bbd0dff4d4e9c835331d28229f5d, type: 2}
+  signalRed: {fileID: 2100000, guid: efdc707504b7c43b6839ca35781b528d, type: 2}
+  signalAmber: {fileID: 2100000, guid: f206a6fb543ac4faa858f87934d3e2bd, type: 2}
+  signalGreen: {fileID: 2100000, guid: d8a299614d348401ea60b4e406ede0b7, type: 2}
+  signalOff: {fileID: 2100000, guid: 979bf6202c9ff43c6956284833e966a7, type: 2}
+  hologram: {fileID: 2100000, guid: 886590d51fac740e48905a6ca0e3910e, type: 2}
+  beam: {fileID: 2100000, guid: ea49716cef60a43d8bd760e2dac2728b, type: 2}
+  storeGlass: {fileID: 2100000, guid: 718d4d328d9d145abb94aafcb16cea2e, type: 2}
+  storeFloor: {fileID: 2100000, guid: eeb851abb69084c1199ec156a8b53e7c, type: 2}
+  storeCeiling: {fileID: 2100000, guid: f251a7e50ebce435491df789c0cbd021, type: 2}
+  storeTrim: {fileID: 2100000, guid: b275a8818a3fe47b7a726942ff32ca66, type: 2}
+  storePanel: {fileID: 2100000, guid: b8aaee56691724eee9bccbb286a53965, type: 2}
+  storeWalls:
+  - {fileID: 2100000, guid: e7398ec92087d4d589395f4394f483f4, type: 2}
+  - {fileID: 2100000, guid: 93d57ab8db35549eaaa1b36db5e82424, type: 2}
+  - {fileID: 2100000, guid: fd2ef51968be74389a3933ff2ed53f1d, type: 2}
+  - {fileID: 2100000, guid: 4126a5f53ffad4865bc3f36512ce2d0d, type: 2}
+  - {fileID: 2100000, guid: dc19f9ac4963b4cbfa36e7b04d000870, type: 2}
+  - {fileID: 2100000, guid: 19e0dcb8d00034cca8492560eb75d5f6, type: 2}
+  - {fileID: 2100000, guid: 6c7fa5646791046bbae7b88ac7199c2a, type: 2}
+  - {fileID: 2100000, guid: c5aba2c3e70d34b868f095797b27b756, type: 2}
+  - {fileID: 2100000, guid: 12798b394f6264544a8a5d777a61a4b7, type: 2}
+  - {fileID: 2100000, guid: 149e1b4e86a6a478c9b8fe050c62f0a9, type: 2}
+  storeGoods:
+  - {fileID: 2100000, guid: 281295270d94d4ffb8ae17b5eca5f63f, type: 2}
+  - {fileID: 2100000, guid: 7138de12beab74774ba8ab067c550a9b, type: 2}
+  - {fileID: 2100000, guid: 9976d2827e6b243b1be72f6503967e13, type: 2}
+  - {fileID: 2100000, guid: 784a111b62e174851903017fba2116ee, type: 2}
+  - {fileID: 2100000, guid: 35ae3b784e0ac41f48c9c60fc43e5e96, type: 2}
+  - {fileID: 2100000, guid: 0ec311b35537640c39e246c56daba629, type: 2}
+  - {fileID: 2100000, guid: dc04bf73bdbed457b8cfe519f64366b8, type: 2}
+  - {fileID: 2100000, guid: 140652f478469498eb56f3220709b51b, type: 2}
+  towerGlass: {fileID: 2100000, guid: 679acdb2315c2478c9186fc315b4d980, type: 2}
+  portWall: {fileID: 2100000, guid: d00c67fe666a7482ebda17f58fdb6f49, type: 2}
+  portRoof: {fileID: 2100000, guid: cf9eaefc91cc44e34b5d40ac0ad4abb3, type: 2}
+  portBlue: {fileID: 2100000, guid: 30f6b58c7d6854aae96e147bed7bc566, type: 2}
+  containerA: {fileID: 2100000, guid: b774d31822f7c4c96ae03ee7cfdd1a1c, type: 2}
+  containerB: {fileID: 2100000, guid: 566c5945e2c4548e890efdb73ea2854b, type: 2}
+  containerC: {fileID: 2100000, guid: 36ab96a2e68024717b375bede01e43df, type: 2}
+  concrete: {fileID: 2100000, guid: 8a67a033427c14881a4d0bad90f27350, type: 2}
+  metalDark: {fileID: 2100000, guid: 887d94ae1704a4bea82d9f6aac7113e6, type: 2}
+  neonPink: {fileID: 2100000, guid: 7434edcbde269418cb28f1b0abedc847, type: 2}
+  neonCyan: {fileID: 2100000, guid: 1c53f86e8875c49778f04439d6bf4668, type: 2}
+  floorDance: {fileID: 2100000, guid: 3521b21a9449d4733adfdb97e7dba5fa, type: 2}

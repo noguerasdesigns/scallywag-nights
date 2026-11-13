@@ -1,0 +1,267 @@
+
+[12:01:52] Warning: Main Object Name 'bigbroAvatar' does not match filename 'bigbro'
+[12:01:52] Warning: Main Object Name 'bigmamaAvatar' does not match filename 'bigmama'
+[12:01:53] Warning: Main Object Name 'blondieAvatar' does not match filename 'blondie'
+[12:01:53] Warning: Main Object Name 'bobbybeyondAvatar' does not match filename 'bobbybeyond'
+[12:01:53] Warning: Main Object Name 'bullyAvatar' does not match filename 'bully'
+[12:01:53] Warning: Main Object Name 'cocoAvatar' does not match filename 'coco'
+[12:01:53] Warning: Main Object Name 'dexAvatar' does not match filename 'dex'
+[12:01:53] Warning: Main Object Name 'dog1Avatar' does not match filename 'dog1'
+[12:01:53] Warning: Main Object Name 'dog2Avatar' does not match filename 'dog2'
+[12:01:54] Warning: Main Object Name 'dog3Avatar' does not match filename 'dog3'
+[12:01:54] Warning: Main Object Name 'dog4Avatar' does not match filename 'dog4'
+[12:01:54] Warning: Main Object Name 'dragon1Avatar' does not match filename 'dragon1'
+[12:01:54] Warning: Main Object Name 'dragon2Avatar' does not match filename 'dragon2'
+[12:01:54] Warning: Main Object Name 'dragon3Avatar' does not match filename 'dragon3'
+[12:01:54] Warning: Main Object Name 'dragon4Avatar' does not match filename 'dragon4'
+[12:01:55] Warning: Main Object Name 'fiAvatar' does not match filename 'fi'
+[12:01:55] Warning: Main Object Name 'finleyAvatar' does not match filename 'finley'
+[12:01:55] Warning: Main Object Name 'ingridAvatar' does not match filename 'ingrid'
+[12:01:55] Warning: Main Object Name 'joshuaAvatar' does not match filename 'joshua'
+[12:01:55] Warning: Main Object Name 'ochoking1Avatar' does not match filename 'ochoking1'
+[12:01:55] Warning: Main Object Name 'ochoking2Avatar' does not match filename 'ochoking2'
+[12:01:55] Warning: Main Object Name 'ochoking3Avatar' does not match filename 'ochoking3'
+[12:01:56] Warning: Main Object Name 'ochoking4Avatar' does not match filename 'ochoking4'
+[12:01:56] Warning: Main Object Name 'otboy1Avatar' does not match filename 'otboy1'
+[12:01:56] Warning: Main Object Name 'otboy4Avatar' does not match filename 'otboy4'
+[12:01:56] Warning: Main Object Name 'otgirl2Avatar' does not match filename 'otgirl2'
+[12:01:56] Warning: Main Object Name 'otgirl3Avatar' does not match filename 'otgirl3'
+[12:01:56] Warning: Main Object Name 'outlander1Avatar' does not match filename 'outlander1'
+[12:01:57] Warning: Main Object Name 'outlander2Avatar' does not match filename 'outlander2'
+[12:01:57] Warning: Main Object Name 'outlander3Avatar' does not match filename 'outlander3'
+[12:01:57] Warning: Main Object Name 'outlander4Avatar' does not match filename 'outlander4'
+[12:01:57] Warning: Main Object Name 'prophAvatar' does not match filename 'proph'
+[12:01:57] Warning: Main Object Name 'scallywagAvatar' does not match filename 'scallywag'
+[12:01:57] Warning: Main Object Name 'spyAvatar' does not match filename 'spy'
+[12:01:57] Warning: Main Object Name 'thaikyAvatar' does not match filename 'thaiky'
+[12:01:57] Warning: Main Object Name 'twerkerAvatar' does not match filename 'twerker'
+[12:02:00] Log: [lights] 6356 street lamps
+[12:02:00] Log: [traffic] 8405 lanes, 253 signals
+[12:02:00] Log: [port] police HQ built: 66 structures, yaw -65
+[12:02:00] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[12:02:00] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[12:02:00] Log: [stores] 388 walk-in businesses, 30 business types
+[12:03:38] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[12:03:38] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[12:04:16] Log: [lights] 6356 street lamps
+[12:04:16] Log: [traffic] 8405 lanes, 253 signals
+[12:04:16] Log: [port] police HQ built: 66 structures, yaw -65
+[12:04:16] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[12:04:16] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[12:04:16] Log: [stores] 388 walk-in businesses, 30 business types
+[12:06:20] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[12:06:20] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[12:27:29] Warning: Invalid AssetDatabase path: /Users/bob/Downloads/archive/stainless-steel-water-bottle-with-a-straw-lid-white-32-oz-front-6af747993f119.png. Use path relative to the project folder.
+[12:27:29] Warning: Invalid AssetDatabase path: /Users/bob/Downloads/archive/stainless-steel-water-bottle-with-a-straw-lid-white-32-oz-front-6af747993f119.png. Use path relative to the project folder.
+[12:27:29] Warning: Invalid AssetDatabase path: /Users/bob/Downloads/archive/stainless-steel-water-bottle-with-a-straw-lid-white-32-oz-front-6af747993f119.png. Use path relative to the project folder.
+[12:27:29] Warning: Invalid AssetDatabase path: /Users/bob/Downloads/archive/stainless-steel-water-bottle-with-a-straw-lid-white-32-oz-front-6af747993f119.png. Use path relative to the project folder.
+[12:42:06] Error: Assets/ScallywagNights/Runtime/Story/Missions.cs(27,98): error CS0103: The name 'GameInput' does not exist in the current context
+    
+[12:42:06] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[12:42:06] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(29,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[12:42:06] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[12:43:09] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[12:43:09] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[12:43:09] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[12:45:33] Warning: Main Object Name 'bigbroAvatar' does not match filename 'bigbro'
+[12:45:33] Warning: Main Object Name 'bigmamaAvatar' does not match filename 'bigmama'
+[12:45:33] Warning: Main Object Name 'blondieAvatar' does not match filename 'blondie'
+[12:45:34] Warning: Main Object Name 'bobbybeyondAvatar' does not match filename 'bobbybeyond'
+[12:45:34] Warning: Main Object Name 'bullyAvatar' does not match filename 'bully'
+[12:45:34] Warning: Main Object Name 'cocoAvatar' does not match filename 'coco'
+[12:45:34] Warning: Main Object Name 'dexAvatar' does not match filename 'dex'
+[12:45:34] Warning: Main Object Name 'dog1Avatar' does not match filename 'dog1'
+[12:45:34] Warning: Main Object Name 'dog2Avatar' does not match filename 'dog2'
+[12:45:34] Warning: Main Object Name 'dog3Avatar' does not match filename 'dog3'
+[12:45:34] Warning: Main Object Name 'dog4Avatar' does not match filename 'dog4'
+[12:45:35] Warning: Main Object Name 'dragon1Avatar' does not match filename 'dragon1'
+[12:45:35] Warning: Main Object Name 'dragon2Avatar' does not match filename 'dragon2'
+[12:45:35] Warning: Main Object Name 'dragon3Avatar' does not match filename 'dragon3'
+[12:45:35] Warning: Main Object Name 'dragon4Avatar' does not match filename 'dragon4'
+[12:45:35] Warning: Main Object Name 'fiAvatar' does not match filename 'fi'
+[12:45:35] Warning: Main Object Name 'finleyAvatar' does not match filename 'finley'
+[12:45:35] Warning: Main Object Name 'ingridAvatar' does not match filename 'ingrid'
+[12:45:35] Warning: Main Object Name 'joshuaAvatar' does not match filename 'joshua'
+[12:45:35] Warning: Main Object Name 'ochoking1Avatar' does not match filename 'ochoking1'
+[12:45:35] Warning: Main Object Name 'ochoking2Avatar' does not match filename 'ochoking2'
+[12:45:35] Warning: Main Object Name 'ochoking3Avatar' does not match filename 'ochoking3'
+[12:45:35] Warning: Main Object Name 'ochoking4Avatar' does not match filename 'ochoking4'
+[12:45:35] Warning: Main Object Name 'otboy1Avatar' does not match filename 'otboy1'
+[12:45:36] Warning: Main Object Name 'otboy4Avatar' does not match filename 'otboy4'
+[12:45:36] Warning: Main Object Name 'otgirl2Avatar' does not match filename 'otgirl2'
+[12:45:36] Warning: Main Object Name 'otgirl3Avatar' does not match filename 'otgirl3'
+[12:45:36] Warning: Main Object Name 'outlander1Avatar' does not match filename 'outlander1'
+[12:45:36] Warning: Main Object Name 'outlander2Avatar' does not match filename 'outlander2'
+[12:45:36] Warning: Main Object Name 'outlander3Avatar' does not match filename 'outlander3'
+[12:45:36] Warning: Main Object Name 'outlander4Avatar' does not match filename 'outlander4'
+[12:45:36] Warning: Main Object Name 'prophAvatar' does not match filename 'proph'
+[12:45:36] Warning: Main Object Name 'scallywagAvatar' does not match filename 'scallywag'
+[12:45:36] Warning: Main Object Name 'spyAvatar' does not match filename 'spy'
+[12:45:36] Warning: Main Object Name 'thaikyAvatar' does not match filename 'thaiky'
+[12:45:36] Warning: Main Object Name 'twerkerAvatar' does not match filename 'twerker'
+[12:45:36] Warning: Main Object Name 'djAvatar' does not match filename 'dj'
+[12:45:45] Log: [lights] 6356 street lamps
+[12:45:45] Log: [traffic] 8405 lanes, 253 signals
+[12:45:45] Log: [port] police HQ built: 66 structures, yaw -65
+[12:45:45] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[12:45:45] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[12:45:45] Log: [stores] 388 walk-in businesses, 30 business types
+[13:01:08] Log: [lights] 6356 street lamps
+[13:01:08] Log: [traffic] 8405 lanes, 253 signals
+[13:01:08] Log: [port] police HQ built: 66 structures, yaw -65
+[13:01:08] Log: [stores] 388 walk-in businesses, 30 business types
+[13:02:09] Warning: ScriptableRuntimeReflectionSystemSettings.system is assigned more than once. Only a the last instance will be used. (Last instance UnityEngine.Rendering.HighDefinition.HDRuntimeReflectionSystem, New instance UnityEngine.Rendering.HighDefinition.HDRuntimeReflectionSystem)
+[13:02:09] Log: [lights] 6356 street lamps
+[13:02:09] Log: [traffic] 8405 lanes, 253 signals
+[13:02:09] Log: [port] police HQ built: 66 structures, yaw -65
+[13:02:09] Log: [stores] 388 walk-in businesses, 30 business types
+[13:03:31] Log: [lights] 6356 street lamps
+[13:03:31] Log: [traffic] 8405 lanes, 253 signals
+[13:03:31] Log: [port] police HQ built: 66 structures, yaw -65
+[13:03:31] Log: [stores] 388 walk-in businesses, 30 business types
+[13:04:44] Log: [lights] 6356 street lamps
+[13:04:44] Log: [traffic] 8405 lanes, 253 signals
+[13:04:44] Log: [port] police HQ built: 66 structures, yaw -65
+[13:04:44] Log: [stores] 388 walk-in businesses, 30 business types
+[13:06:36] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[13:06:36] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[13:06:36] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[13:07:15] Log: [lights] 6356 street lamps
+[13:07:15] Log: [traffic] 8405 lanes, 253 signals
+[13:07:15] Log: [port] police HQ built: 66 structures, yaw -65
+[13:07:15] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[13:07:15] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[13:07:15] Log: [stores] 388 walk-in businesses, 30 business types
+[13:07:32] Log: [lights] 6356 street lamps
+[13:07:32] Log: [traffic] 8405 lanes, 253 signals
+[13:07:32] Log: [port] police HQ built: 66 structures, yaw -65
+[13:07:32] Log: [stores] 388 walk-in businesses, 30 business types
+[13:12:40] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[13:12:40] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[13:12:40] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[13:13:20] Log: [lights] 6356 street lamps
+[13:13:20] Log: [traffic] 8405 lanes, 253 signals
+[13:13:21] Log: [port] police HQ built: 66 structures, yaw -65
+[13:13:21] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[13:13:21] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[13:13:21] Log: [stores] 388 walk-in businesses, 30 business types
+[13:13:37] Log: [lights] 6356 street lamps
+[13:13:37] Log: [traffic] 8405 lanes, 253 signals
+[13:13:37] Log: [port] police HQ built: 66 structures, yaw -65
+[13:13:37] Log: [stores] 388 walk-in businesses, 30 business types
+[13:16:53] Warning: ScriptableRuntimeReflectionSystemSettings.system is assigned more than once. Only a the last instance will be used. (Last instance UnityEngine.Rendering.HighDefinition.HDRuntimeReflectionSystem, New instance UnityEngine.Rendering.HighDefinition.HDRuntimeReflectionSystem)
+[13:16:53] Log: [lights] 6356 street lamps
+[13:16:53] Log: [traffic] 8405 lanes, 253 signals
+[13:16:53] Log: [port] police HQ built: 66 structures, yaw -65
+[13:16:53] Log: [stores] 388 walk-in businesses, 30 business types
+[13:17:10] Log: [lights] 6356 street lamps
+[13:17:10] Log: [traffic] 8405 lanes, 253 signals
+[13:17:10] Log: [port] police HQ built: 66 structures, yaw -65
+[13:17:10] Log: [stores] 388 walk-in businesses, 30 business types
+[13:18:32] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[13:18:32] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[13:18:32] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[13:19:16] Log: [lights] 6356 street lamps
+[13:19:16] Log: [traffic] 8405 lanes, 253 signals
+[13:19:16] Log: [port] police HQ built: 66 structures, yaw -65
+[13:19:16] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[13:19:16] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[13:19:16] Log: [stores] 388 walk-in businesses, 30 business types
+[13:19:33] Log: [lights] 6356 street lamps
+[13:19:33] Log: [traffic] 8405 lanes, 253 signals
+[13:19:33] Log: [port] police HQ built: 66 structures, yaw -65
+[13:19:33] Log: [stores] 388 walk-in businesses, 30 business types
+[13:21:41] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[13:21:41] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[13:21:41] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[13:22:21] Log: [lights] 6356 street lamps
+[13:22:21] Log: [traffic] 8405 lanes, 253 signals
+[13:22:21] Log: [port] police HQ built: 66 structures, yaw -65
+[13:22:21] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[13:22:21] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[13:22:21] Log: [stores] 388 walk-in businesses, 30 business types
+[13:22:38] Log: [lights] 6356 street lamps
+[13:22:38] Log: [traffic] 8405 lanes, 253 signals
+[13:22:38] Log: [port] police HQ built: 66 structures, yaw -65
+[13:22:38] Log: [stores] 388 walk-in businesses, 30 business types
+[13:27:45] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[13:27:45] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[13:27:45] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[13:28:24] Log: [lights] 6356 street lamps
+[13:28:24] Log: [traffic] 8405 lanes, 253 signals
+[13:28:24] Log: [port] police HQ built: 66 structures, yaw -65
+[13:28:24] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[13:28:24] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[13:28:24] Log: [stores] 388 walk-in businesses, 30 business types
+[13:28:41] Log: [lights] 6356 street lamps
+[13:28:41] Log: [traffic] 8405 lanes, 253 signals
+[13:28:41] Log: [port] police HQ built: 66 structures, yaw -65
+[13:28:41] Log: [stores] 388 walk-in businesses, 30 business types
+[13:31:19] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(34,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[13:31:19] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[13:31:19] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(29,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[13:31:59] Log: [lights] 6356 street lamps
+[13:32:00] Log: [traffic] 8405 lanes, 253 signals
+[13:32:00] Log: [port] police HQ built: 66 structures, yaw -65
+[13:32:00] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[13:32:00] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[13:32:00] Log: [stores] 388 walk-in businesses, 30 business types
+[13:32:17] Log: [lights] 6356 street lamps
+[13:32:17] Log: [traffic] 8405 lanes, 253 signals
+[13:32:17] Log: [port] police HQ built: 66 structures, yaw -65
+[13:32:17] Log: [stores] 388 walk-in businesses, 30 business types
+[13:34:42] Log: [lights] 6356 street lamps
+[13:34:42] Log: [traffic] 8405 lanes, 253 signals
+[13:34:42] Log: [port] police HQ built: 66 structures, yaw -65
+[13:34:42] Log: [stores] 388 walk-in businesses, 30 business types
+[13:36:36] Log: [lights] 6356 street lamps
+[13:36:36] Log: [traffic] 8405 lanes, 253 signals
+[13:36:37] Log: [port] police HQ built: 66 structures, yaw -65
+[13:36:37] Log: [stores] 388 walk-in businesses, 30 business types
+[13:38:02] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[13:38:02] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(35,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[13:38:02] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(30,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[13:38:42] Log: [lights] 6356 street lamps
+[13:38:42] Log: [traffic] 8405 lanes, 253 signals
+[13:38:42] Log: [port] police HQ built: 66 structures, yaw -65
+[13:38:42] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[13:38:42] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[13:38:42] Log: [stores] 388 walk-in businesses, 30 business types
+[13:38:59] Log: [lights] 6356 street lamps
+[13:38:59] Log: [traffic] 8405 lanes, 253 signals
+[13:38:59] Log: [port] police HQ built: 66 structures, yaw -65
+[13:38:59] Log: [stores] 388 walk-in businesses, 30 business types
+[13:40:38] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(35,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[13:40:38] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[13:40:38] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(30,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[13:41:19] Log: [lights] 6356 street lamps
+[13:41:19] Log: [traffic] 8405 lanes, 253 signals
+[13:41:19] Log: [port] police HQ built: 66 structures, yaw -65
+[13:41:19] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[13:41:19] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[13:41:19] Log: [stores] 388 walk-in businesses, 30 business types
+[13:41:36] Log: [lights] 6356 street lamps
+[13:41:36] Log: [traffic] 8405 lanes, 253 signals
+[13:41:36] Log: [port] police HQ built: 66 structures, yaw -65
+[13:41:36] Log: [stores] 388 walk-in businesses, 30 business types
+[13:46:15] Warning: Assets/ScallywagNights/Runtime/Story/Missions.cs(30,64): warning CS0414: The field 'Missions.detected' is assigned but its value is never used
+[13:46:15] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(35,25): warning CS0414: The field 'PlayerController.waitForGround' is assigned but its value is never used
+[13:46:15] Warning: Assets/ScallywagNights/Runtime/Player/PlayerController.cs(30,25): warning UAC1001: Field 'AutoTarget' type 'UnityEngine.Vector3?' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[13:46:55] Log: [lights] 6356 street lamps
+[13:46:55] Log: [traffic] 8405 lanes, 253 signals
+[13:46:55] Log: [port] police HQ built: 66 structures, yaw -65
+[13:46:55] Log: [clubs] Scallywag Social Club is the Brickell nightclub
+[13:46:55] Log: [clubs] Cobalt Quarter Neighborhood Bar 014 is the Overtown nightclub
+[13:46:55] Log: [stores] 388 walk-in businesses, 30 business types
+[13:47:12] Log: [lights] 6356 street lamps
+[13:47:12] Log: [traffic] 8405 lanes, 253 signals
+[13:47:12] Log: [port] police HQ built: 66 structures, yaw -65
+[13:47:12] Log: [stores] 388 walk-in businesses, 30 business types
+[13:48:25] Log: [lights] 6356 street lamps
+[13:48:25] Log: [traffic] 8405 lanes, 253 signals
+[13:48:25] Log: [port] police HQ built: 66 structures, yaw -65
+[13:48:25] Log: [stores] 388 walk-in businesses, 30 business types
+[13:49:00] Log: [lights] 6356 street lamps
+[13:49:00] Log: [traffic] 8405 lanes, 253 signals
+[13:49:00] Log: [port] police HQ built: 66 structures, yaw -65
+[13:49:00] Log: [stores] 388 walk-in businesses, 30 business types

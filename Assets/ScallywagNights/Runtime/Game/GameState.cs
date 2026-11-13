@@ -1,0 +1,91 @@
+// Player progress and settings. Three save slots plus an autosave, as versioned JSON in the user's data
+// folder (same layout on macOS and Windows), written to a temp file and swapped in so a crash never corrupts
+// a save. Settings live in PlayerPrefs. Each campaign keeps its own progress record.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace ScallywagNights.Game
+{
+    [Serializable] public class KV { public string k; public int v; }
+    [Serializable] public class TagData { public float x, y, z, nx, ny, nz; }
+
+    [Serializable]
+    public class SaveData
+    {
+        public int version = 2; public string character = "proph", campaign; public float x, y, z, yaw; public int cash = 60; public float health = 100;
+        public int weapon; public int[] ammo, reserve; public bool[] owned; public string savedAt;
+        public List<string> completed = new List<string>(), flags = new List<string>(); public List<KV> rep = new List<KV>(), fish = new List<KV>();
+        public List<TagData> tags = new List<TagData>();
+    }
+
+    public static class GameState
+    {
+        public static int Cash = 60;
+        public static float Volume = 0.8f, Sensitivity = 0.16f; public static bool InvertY;
+        public static string Banner = "", Prompt = ""; static float bannerUntil;
+        public static string Campaign;
+        public static List<string> Completed = new List<string>(), Flags = new List<string>();
+        public static Dictionary<string, int> Reputation = new Dictionary<string, int>(), Fish = new Dictionary<string, int>();
+        public static List<TagData> Tags = new List<TagData>();
+        public static string SavePath => SlotPath(1);
+        public static string SlotPath(int slot) => Path.Combine(Application.persistentDataPath, slot == 0 ? "autosave.json" : $"save{slot}.json");
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset() { Cash = 60; Banner = ""; Prompt = ""; Campaign = null; Completed = new List<string>(); Flags = new List<string>(); Reputation = new Dictionary<string, int>(); Fish = new Dictionary<string, int>(); Tags = new List<TagData>(); LoadSettings(); }
+
+        public static void ShowBanner(string text, float seconds = 3.5f) { Banner = text; bannerUntil = Time.unscaledTime + seconds; }
+        public static string CurrentBanner => Time.unscaledTime < bannerUntil ? Banner : "";
+
+        public static int Rep(string faction) => faction != null && Reputation.TryGetValue(faction, out var v) ? v : 0;
+        public static void AddRep(string faction, int d) { if (faction == null) return; Reputation[faction] = Mathf.Clamp(Rep(faction) + d, -100, 100); }
+        public static void SetFlag(string f) { if (!Flags.Contains(f)) Flags.Add(f); }
+        public static bool Flag(string f) => Flags.Contains(f);
+
+        public static void LoadSettings() { Volume = PlayerPrefs.GetFloat("volume", 0.8f); Sensitivity = PlayerPrefs.GetFloat("sensitivity", 0.16f); InvertY = PlayerPrefs.GetInt("invertY", 0) == 1; AudioListener.volume = Volume; }
+        public static void SaveSettings() { PlayerPrefs.SetFloat("volume", Volume); PlayerPrefs.SetFloat("sensitivity", Sensitivity); PlayerPrefs.SetInt("invertY", InvertY ? 1 : 0); PlayerPrefs.Save(); AudioListener.volume = Volume; }
+
+        public static bool Save(int slot = 1, bool quiet = false)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return false;
+            var p = gb.Player.transform.position; var w = gb.Player.GetComponent<PlayerWeapons>(); var a = gb.Player.GetComponent<Actor>();
+            var d = new SaveData { character = gb.CharacterId, campaign = Campaign, x = p.x, y = p.y, z = p.z, yaw = gb.Player.Yaw, cash = Cash, health = a ? a.health : 100, savedAt = DateTime.Now.ToString("s"), completed = new List<string>(Completed), flags = new List<string>(Flags), tags = new List<TagData>(Tags) };
+            foreach (var kv in Reputation) d.rep.Add(new KV { k = kv.Key, v = kv.Value }); foreach (var kv in Fish) d.fish.Add(new KV { k = kv.Key, v = kv.Value });
+            if (w) { d.weapon = w.Current; d.ammo = w.ammo; d.reserve = w.reserve; d.owned = w.owned; }
+            var path = SlotPath(slot); var tmp = path + ".tmp";
+            File.WriteAllText(tmp, JsonUtility.ToJson(d, true)); if (File.Exists(path)) File.Delete(path); File.Move(tmp, path);
+            if (!quiet) ShowBanner(slot == 0 ? "Autosaved" : $"Saved to slot {slot}"); return true;
+        }
+
+        public static SaveData Read(int slot = 1) { try { var p = SlotPath(slot); return File.Exists(p) ? JsonUtility.FromJson<SaveData>(File.ReadAllText(p)) : null; } catch { return null; } }
+
+        // Most recent of all slots, for Continue.
+        public static int Latest() { int best = -1; DateTime t = DateTime.MinValue; for (int s = 0; s <= 3; s++) { var p = SlotPath(s); if (File.Exists(p) && File.GetLastWriteTime(p) > t) { t = File.GetLastWriteTime(p); best = s; } } return best; }
+
+        public static bool Load(int slot = 1)
+        {
+            var d = Read(slot); if (d == null) return false;
+            PlayerPrefs.SetString("playAs", d.character); Session.Pending = d; Session.Started = true; Time.timeScale = 1;
+            UnityEngine.SceneManagement.SceneManager.LoadScene(0); return true;
+        }
+
+        public static void Apply(SaveData d)
+        {
+            var gb = GameBootstrap.Instance; Cash = d.cash; Campaign = d.campaign;
+            Completed = d.completed ?? new List<string>(); Flags = d.flags ?? new List<string>(); Tags = d.tags ?? new List<TagData>();
+            Reputation.Clear(); if (d.rep != null) foreach (var kv in d.rep) Reputation[kv.k] = kv.v; Fish.Clear(); if (d.fish != null) foreach (var kv in d.fish) Fish[kv.k] = kv.v;
+            gb.Player.Teleport(new Vector3(d.x, d.y + 0.2f, d.z), d.yaw);
+            var a = gb.Player.GetComponent<Actor>(); if (a) a.health = Mathf.Max(10, d.health);
+            var w = gb.Player.GetComponent<PlayerWeapons>(); if (w && d.ammo != null && d.ammo.Length == w.ammo.Length) { w.ammo = d.ammo; w.reserve = d.reserve; w.owned = d.owned; w.Select(d.weapon); }
+            ShowBanner("Game loaded");
+        }
+    }
+
+    // What survives a scene reload within one run (menu choices, a save being loaded).
+    public static class Session
+    {
+        public static bool Started; public static SaveData Pending; public static string StartCampaign; public static bool Opening = true;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() { Started = false; Pending = null; StartCampaign = null; Opening = true; }
+    }
+}

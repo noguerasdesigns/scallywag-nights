@@ -1,0 +1,434 @@
+{
+ "characters": [
+  {
+   "id": "bigbro",
+   "displayName": "Big Bro",
+   "realName": "Unknown",
+   "group": "Ocho Kings",
+   "faction": "ocho-kings",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "bigmama",
+   "displayName": "Big Mama",
+   "realName": "Shandaleer Jones",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "blondie",
+   "displayName": "Blondie",
+   "realName": "Skydeck waitress",
+   "group": "Scallywag Skydeck staff",
+   "faction": "scallywags",
+   "sex": "f",
+   "stationary": true,
+   "playable": true
+  },
+  {
+   "id": "bobbybeyond",
+   "displayName": "BobbyBeyond",
+   "realName": "Underground cyber network operator",
+   "group": "Scallywag associates",
+   "faction": "scallywags",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "bully",
+   "displayName": "Bully",
+   "realName": "Big Bully",
+   "group": "Scallywags",
+   "faction": "scallywags",
+   "sex": "m",
+   "stationary": true,
+   "playable": true
+  },
+  {
+   "id": "coco",
+   "displayName": "Coco",
+   "realName": "Skydeck dancer",
+   "group": "Scallywag Skydeck staff",
+   "faction": "scallywags",
+   "sex": "f",
+   "stationary": true,
+   "playable": true
+  },
+  {
+   "id": "cyborg",
+   "displayName": "Cyborg Unit",
+   "realName": "MPD Cyber Division",
+   "group": "Police",
+   "faction": "police",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "dex",
+   "displayName": "Dex",
+   "realName": "Rogue \u00b7 Solo missions \u00b7 Night wanderer",
+   "group": "No group",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "dog1",
+   "displayName": "Dog 1",
+   "realName": "The Dogs member",
+   "group": "The Dogs",
+   "faction": "the-dogs",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "dog2",
+   "displayName": "Dog 2",
+   "realName": "The Dogs member",
+   "group": "The Dogs",
+   "faction": "the-dogs",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "dog3",
+   "displayName": "Dog 3",
+   "realName": "The Dogs member",
+   "group": "The Dogs",
+   "faction": "the-dogs",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "dog4",
+   "displayName": "Dog 4",
+   "realName": "The Dogs member",
+   "group": "The Dogs",
+   "faction": "the-dogs",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "dragon1",
+   "displayName": "Dragon 1",
+   "realName": "The Dragons member",
+   "group": "The Dragons",
+   "faction": "the-dragons",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "dragon2",
+   "displayName": "Dragon 2",
+   "realName": "The Dragons member",
+   "group": "The Dragons",
+   "faction": "the-dragons",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "dragon3",
+   "displayName": "Dragon 3",
+   "realName": "The Dragons member",
+   "group": "The Dragons",
+   "faction": "the-dragons",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "dragon4",
+   "displayName": "Dragon 4",
+   "realName": "The Dragons member",
+   "group": "The Dragons",
+   "faction": "the-dragons",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "fi",
+   "displayName": "Fi",
+   "realName": "Fi",
+   "group": "Red Notice",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "finley",
+   "displayName": "Finley",
+   "realName": "Ex-spy \u00b7 Special forces \u00b7 Freelance contractor for hire",
+   "group": "Red Notice",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "ingrid",
+   "displayName": "Ingrid",
+   "realName": "Bob's Awful Show",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "joshua",
+   "displayName": "Joshua",
+   "realName": "Joshua",
+   "group": "Smoke Rats",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "ochoking1",
+   "displayName": "Ocho King 1",
+   "realName": "Ocho Kings member",
+   "group": "Ocho Kings",
+   "faction": "ocho-kings",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "ochoking2",
+   "displayName": "Ocho King 2",
+   "realName": "Ocho Kings member",
+   "group": "Ocho Kings",
+   "faction": "ocho-kings",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "ochoking3",
+   "displayName": "Ocho King 3",
+   "realName": "Ocho Kings member",
+   "group": "Ocho Kings",
+   "faction": "ocho-kings",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "ochoking4",
+   "displayName": "Ocho King 4",
+   "realName": "Ocho Kings member",
+   "group": "Ocho Kings",
+   "faction": "ocho-kings",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "otboy1",
+   "displayName": "OT Boy 1",
+   "realName": "OT Boys member",
+   "group": "OT Boys",
+   "faction": "ot-boys",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "otboy4",
+   "displayName": "OT Boy 4",
+   "realName": "OT Boys member",
+   "group": "OT Boys",
+   "faction": "ot-boys",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "otgirl2",
+   "displayName": "OT Girl 2",
+   "realName": "OT Boys member",
+   "group": "OT Boys",
+   "faction": "ot-boys",
+   "sex": "f",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "otgirl3",
+   "displayName": "OT Girl 3",
+   "realName": "OT Boys member",
+   "group": "OT Boys",
+   "faction": "ot-boys",
+   "sex": "f",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "outlander1",
+   "displayName": "Outlander 1",
+   "realName": "Outlanders member",
+   "group": "Outlanders",
+   "faction": "outlanders",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "outlander2",
+   "displayName": "Outlander 2",
+   "realName": "Outlanders member",
+   "group": "Outlanders",
+   "faction": "outlanders",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "outlander3",
+   "displayName": "Outlander 3",
+   "realName": "Outlanders member",
+   "group": "Outlanders",
+   "faction": "outlanders",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "outlander4",
+   "displayName": "Outlander 4",
+   "realName": "Outlanders member",
+   "group": "Outlanders",
+   "faction": "outlanders",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "proph",
+   "displayName": "Proph",
+   "realName": "The Prophet",
+   "group": "Scallywags",
+   "faction": "scallywags",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "scallywag",
+   "displayName": "Scallywag",
+   "realName": "El Barbaro",
+   "group": "Smoke Rats",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "spy",
+   "displayName": "Weston",
+   "realName": "Unknown",
+   "group": "Chrome Owls",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "thaiky",
+   "displayName": "ThaiKy",
+   "realName": "Scallywag tattoo artist",
+   "group": "Scallywags",
+   "faction": "scallywags",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "twerker",
+   "displayName": "Diamond (Twerkers)",
+   "realName": "Diamond, Peluca & Divine",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "police-mech",
+   "displayName": "Police Mech",
+   "realName": "Police Mech",
+   "group": "Police",
+   "faction": "police",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "police-drone",
+   "displayName": "Police Drone",
+   "realName": "Police Drone",
+   "group": "Police",
+   "faction": "police",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "dj",
+   "displayName": "The DJ",
+   "realName": "Sofia Moretti",
+   "group": "Neon Saints",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": true,
+   "playable": false
+  },
+  {
+   "id": "artist",
+   "displayName": "The Artist",
+   "realName": "VibesOner",
+   "group": "Player",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "damien",
+   "displayName": "Damien Morgan",
+   "realName": "Damien Morgan",
+   "group": "Contractor",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "papo",
+   "displayName": "Papo",
+   "realName": "Papo Suarez",
+   "group": "Scallywags",
+   "faction": "scallywags",
+   "sex": "m",
+   "stationary": true,
+   "playable": false
+  }
+ ]
+}

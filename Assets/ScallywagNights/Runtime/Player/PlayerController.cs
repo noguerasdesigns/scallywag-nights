@@ -1,0 +1,135 @@
+// Third/first-person player movement: camera-relative WASD with smooth acceleration, sprint, crouch, jump,
+// strafing while aiming, and the original game's flight (F to take off/land, Space up, Ctrl down).
+// A CharacterController keeps the player out of buildings in every mode, including flight.
+using UnityEngine;
+using ScallywagNights.World;
+
+namespace ScallywagNights.Player
+{
+    [RequireComponent(typeof(CharacterController))]
+    public class PlayerController : MonoBehaviour
+    {
+        public float walkSpeed = 1.85f, runSpeed = 4.2f, sprintSpeed = 6.6f, crouchSpeed = 1.3f, flySpeed = 20f, flyBoost = 55f;
+        public float acceleration = 10f, deceleration = 14f, turnSpeed = 720f, jumpHeight = 1.15f, gravity = -22f;
+        public Transform cameraTarget;      // pivot the Cinemachine cameras follow; its rotation is the look direction
+        public Animator animator;
+        public float lookSensitivity = 0.11f;
+        public bool invertY;
+
+        public float Yaw { get; set; }
+        public float Pitch { get; set; }
+        public bool Flying { get; private set; }
+        public bool Crouching { get; private set; }
+        public void SetCrouching(bool on) { Crouching = on && !Flying; }
+        public bool Aiming { get; private set; }
+        public bool InputLocked { get; set; }
+        public bool LookLocked { get; set; }
+        public bool Frozen { get; set; }      // no movement at all (riding as a passenger)
+        public Vector3 Velocity => velocity;
+        public float TestSpeed = -1;     // test hook: forces the animator's speed
+        public Vector3? AutoTarget;
+        public bool Dancing { get; private set; }      // when set, the character walks itself to this point (boarding an Uzer)
+
+        CharacterController cc;
+        Vector3 velocity;
+        float speedNow, waitForGround = 6f;
+        static readonly int SpeedId = Animator.StringToHash("Speed"), GroundedId = Animator.StringToHash("Grounded"), JumpId = Animator.StringToHash("Jump"),
+            CrouchId = Animator.StringToHash("Crouch"), FlyId = Animator.StringToHash("Flying"), AimId = Animator.StringToHash("Aim"), StrafeXId = Animator.StringToHash("StrafeX"), StrafeZId = Animator.StringToHash("StrafeZ");
+
+        void Awake()
+        {
+            cc = GetComponent<CharacterController>();
+            GameInput.Ensure();
+            Yaw = transform.eulerAngles.y;
+        }
+
+        void Update()
+        {
+            float dt = Time.deltaTime;
+            Look();
+            if (Frozen) return;
+            // Never fall through the world: hold still while the streamed ground here has no collider yet.
+            if (!Flying && CityStreamer.Instance != null && transform.position.y < 3 && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
+            Vector2 move = InputLocked ? Vector2.zero : GameInput.Move.ReadValue<Vector2>();
+            if (!InputLocked && GameInput.Fly.WasPressedThisFrame()) SetFlying(!Flying);
+            if (!InputLocked && GameInput.Crouch.WasPressedThisFrame() && !Flying) Crouching = !Crouching;
+            bool sprintHeld = !InputLocked && GameInput.Sprint.IsPressed();
+            var kbd = UnityEngine.InputSystem.Keyboard.current;
+            if (!InputLocked && kbd != null && kbd.nKey.wasPressedThisFrame && !Flying) { Dancing = !Dancing; if (animator) animator.SetFloat("DanceStyle", Random.Range(0, 3)); }
+            if (move.sqrMagnitude > 0.04f || Flying || InputLocked) Dancing = false;
+            Aiming = !InputLocked && GameInput.Aim.IsPressed();
+            bool sprint = !InputLocked && GameInput.Sprint.IsPressed() && !Aiming;
+            if (sprint && Crouching) Crouching = false;
+
+            var camYaw = Quaternion.Euler(0, Yaw, 0);
+            Vector3 wish = camYaw * new Vector3(move.x, 0, move.y);
+            if (wish.sqrMagnitude > 1) wish.Normalize();
+            if (AutoTarget.HasValue) { var to = AutoTarget.Value - transform.position; to.y = 0; if (to.magnitude < 0.5f) AutoTarget = null; else { wish = to.normalized * 0.5f; move = new Vector2(0, 0.5f); Flying = false; } }
+            float target = Flying ? (sprint ? flyBoost : flySpeed) : Crouching ? crouchSpeed : sprint ? sprintSpeed : move.magnitude > 0.6f ? runSpeed : walkSpeed * 1.4f;
+            float targetSpeed = wish.magnitude * target;
+            speedNow = Mathf.MoveTowards(speedNow, targetSpeed, (targetSpeed > speedNow ? acceleration * (Flying ? 1.4f : 1) : deceleration * (Flying ? 1.6f : 1)) * dt * Mathf.Max(1, target * 0.25f));
+            Vector3 horizontal = wish.sqrMagnitude > 0.0001f ? wish.normalized * speedNow : Vector3.MoveTowards(new Vector3(velocity.x, 0, velocity.z), Vector3.zero, deceleration * dt * 2);
+            if (wish.sqrMagnitude <= 0.0001f) speedNow = horizontal.magnitude;
+
+            // Facing: toward travel normally; toward the camera while aiming or in first person (strafe).
+            bool strafe = Aiming || PlayerCamera.Instance != null && PlayerCamera.Instance.FirstPerson;
+            float faceYaw = strafe || Flying && wish.sqrMagnitude > 0.001f && move.y > 0.3f ? Yaw : wish.sqrMagnitude > 0.001f ? Mathf.Atan2(wish.x, wish.z) * Mathf.Rad2Deg : transform.eulerAngles.y;
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(0, faceYaw, 0), turnSpeed * dt);
+
+            if (Flying)
+            {
+                // Original flight: WASD fly, Space up, C (or Ctrl) down, Shift boost, land on any roof, X drops.
+                float up = InputLocked ? 0 : (GameInput.Jump.IsPressed() ? 1 : 0) - (GameInput.Descend.IsPressed() ? 1 : 0);
+                if (takeoff > 0) { takeoff -= dt; up = Mathf.Max(up, 1); }               // lift off clear of the ground first
+                velocity.y = Mathf.MoveTowards(velocity.y, up * (sprintHeld ? 26 : 13), 60 * dt);
+                if (cc.isGrounded && up < 0 && takeoff <= 0) SetFlying(false);              // touch down on the street or any roof
+            }
+            else
+            {
+                if (cc.isGrounded)
+                {
+                    if (velocity.y < 0) velocity.y = -2f;
+                    if (!InputLocked && GameInput.Jump.WasPressedThisFrame() && !Crouching) { velocity.y = Mathf.Sqrt(2 * -gravity * jumpHeight); if (animator) animator.SetTrigger(JumpId); }
+                }
+                velocity.y += gravity * dt;
+            }
+            velocity.x = horizontal.x; velocity.z = horizontal.z;
+            cc.height = Crouching ? 1.15f : 1.75f; cc.center = new Vector3(0, cc.height * 0.5f, 0);
+            cc.Move(velocity * dt);
+
+            // Fell into the bay or off the map: back to the nearest safe ground (the original respawns at the kerb).
+            if (transform.position.y < -12) { cc.enabled = false; transform.position = WorldData.Load().SpawnPoint + Vector3.up; cc.enabled = true; velocity = Vector3.zero; }
+
+            if (animator)
+            {
+                // Lean into flight like the original: upright when hovering, nearly level at full boost.
+                float lean = Flying ? Mathf.Clamp01(new Vector2(velocity.x, velocity.z).magnitude / flyBoost) * 62f + Mathf.Clamp(-velocity.y, -10, 10) : 0;
+                var mt = animator.transform; mt.localRotation = Quaternion.Slerp(mt.localRotation, Quaternion.Euler(lean, 0, 0), 1 - Mathf.Exp(-6 * dt));
+                var local = transform.InverseTransformDirection(new Vector3(velocity.x, 0, velocity.z));
+                animator.SetFloat(SpeedId, TestSpeed >= 0 ? TestSpeed : Flying ? 0 : new Vector2(velocity.x, velocity.z).magnitude, 0.08f, dt);
+                animator.SetFloat(StrafeXId, local.x, 0.1f, dt); animator.SetFloat(StrafeZId, local.z, 0.1f, dt);
+                animator.SetBool(GroundedId, cc.isGrounded || Flying);
+                animator.SetBool(CrouchId, Crouching); animator.SetBool("Dance", Dancing); animator.SetBool(FlyId, Flying); animator.SetBool(AimId, Aiming);
+            }
+        }
+
+        float takeoff;
+        public void SetFlying(bool on) { Flying = on; velocity.y = on ? 8f : 0; takeoff = on ? 0.55f : 0; if (on) Crouching = false; Game.GameState.ShowBanner(on ? "FLYING · Space up · Ctrl down · X to land" : "Landed", 2.5f); }
+
+        void Look()
+        {
+            if (LookLocked || Cursor.lockState != CursorLockMode.Locked) { ApplyLook(); return; }
+            var d = GameInput.Look.ReadValue<Vector2>() * Game.GameState.Sensitivity; invertY = Game.GameState.InvertY;
+            Yaw += d.x; Pitch = Mathf.Clamp(Pitch + (invertY ? d.y : -d.y), -75, 80);
+            ApplyLook();
+        }
+
+        void ApplyLook() { if (cameraTarget) cameraTarget.rotation = Quaternion.Euler(Pitch, Yaw, 0); }
+
+        public void Teleport(Vector3 p, float yaw)
+        {
+            cc.enabled = false; transform.position = p; transform.rotation = Quaternion.Euler(0, yaw, 0); cc.enabled = true;
+            Yaw = yaw; velocity = Vector3.zero; speedNow = 0; Flying = false; waitForGround = 6f;
+        }
+    }
+}
