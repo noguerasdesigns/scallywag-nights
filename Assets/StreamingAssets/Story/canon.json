@@ -7,44 +7,31 @@
    "role": "Co-founder of the Scallywag Brotherhood",
    "rank": "founder",
    "bio": "Armed the rebellion in World War IV, then paid for the flood walls that saved what was left of Miami. Off the streets now: he is building a waterproof tunnel network under the city.",
-   "motivation": "Finish the tunnels — a hidden city beneath the city.",
+   "motivation": "Finish the tunnels, a hidden city beneath the city.",
    "model": "bob",
    "playable": false,
-   "godTier": false,
+   "godTier": true,
    "stealth": 1.0,
    "silent": false,
    "aliases": [],
    "placeholderModel": "patron.glb (El Patron) until Bob's own model exists"
   },
   {
-   "id": "omar",
-   "name": "Omar",
-   "faction": "scallywags",
-   "role": "Co-founder, retired",
-   "rank": "founder",
-   "bio": "Bob's brother. War profiteer, flood-wall builder, legend. Retired to the Skydeck with cold drinks and good company; he remembers how all of it really happened.",
-   "motivation": "Enjoy what he built. Pass on the history — selectively.",
-   "model": "omar",
-   "playable": false,
-   "godTier": false,
-   "stealth": 1.0,
-   "silent": false,
-   "aliases": []
-  },
-  {
    "id": "bully",
    "name": "Bully",
    "faction": "scallywags",
-   "role": "Supreme overlord, Scallywag Industries",
+   "role": "Co-founder · supreme overlord, Scallywag Industries",
    "rank": "overlord",
-   "bio": "Runs New Miami from Scallywag Towers in Brickell, alongside Papo. Owns the money, the towers and — quietly — the police.",
+   "bio": "Born Omar, Bob's brother. The two of them armed the rebellion in World War IV and built the flood walls that saved Miami; the city calls him Bully now. With Papo he sits above everyone in New Miami, holding court on the Skydeck with cold drinks and beautiful company. He owns the money, the towers and, quietly, the police.",
    "motivation": "Keep the city exactly as it is: theirs.",
    "model": "bully",
    "playable": false,
    "godTier": true,
    "stealth": 1.0,
    "silent": false,
-   "aliases": []
+   "aliases": [
+    "Omar"
+   ]
   },
   {
    "id": "papo",
@@ -69,8 +56,8 @@
    "faction": "scallywags",
    "role": "Director of Technology and Intelligence",
    "rank": "director",
-   "bio": "Bob and Omar's protégé. His hackers helped the brothers take the police department; now he watches the whole city through its own cameras.",
-   "motivation": "Keep the Scallywag network ahead of everyone — including the feds.",
+   "bio": "Bob and Bully's protégé. His hackers helped the brothers take the police department; now he watches the whole city through its own cameras.",
+   "motivation": "Keep the Scallywag network ahead of everyone, including the feds.",
    "model": "bobbybeyond",
    "playable": true,
    "godTier": false,
@@ -102,7 +89,7 @@
    "role": "Retired Scallywag · maritime smuggler",
    "rank": "lieutenant",
    "bio": "Officially a rich retiree who fishes all day from a mega yacht. Actually the man who pulls cartel drops out of the ocean for the Scallywags.",
-   "motivation": "Land every shipment — and every fish — without the feds noticing.",
+   "motivation": "Land every shipment, and every fish, without the feds noticing.",
    "model": "proph",
    "playable": true,
    "godTier": false,
@@ -161,14 +148,16 @@
    "faction": "rogue",
    "role": "Club drug trade",
    "rank": "boss",
-   "bio": "Plays the decks at Club Space and runs the product moving through every nightclub in New Miami. Every faction buys from him; none of them own him.",
+   "bio": "Sofia Moretti, the DJ. Plays the decks at Club Space and runs the product moving through every nightclub in New Miami. Every faction buys from her; none of them own her.",
    "motivation": "Keep every club supplied and every faction dependent.",
    "model": "dj",
    "playable": false,
    "godTier": false,
    "stealth": 1.0,
    "silent": false,
-   "aliases": []
+   "aliases": [
+    "Sofia Moretti"
+   ]
   },
   {
    "id": "bigbro",
@@ -176,7 +165,7 @@
    "faction": "ot-boys",
    "role": "Leader of the OT Boys",
    "rank": "leader",
-   "bio": "Runs Overtown's drugs, gambling and girls. Wants all of New Miami and will go to war with anyone — the Ocho Kings first.",
+   "bio": "Runs Overtown's drugs, gambling and girls. Wants all of New Miami and will go to war with anyone, the Ocho Kings first.",
    "motivation": "Rule New Miami.",
    "model": "bigbro",
    "playable": true,
@@ -191,7 +180,7 @@
    "faction": "the-dragons",
    "role": "Leader of the Dragons",
    "rank": "leader",
-   "bio": "Took the Dragons in an internal fracture by murdering the old leader — Chen's father. Ruthless about keeping what he took.",
+   "bio": "Took the Dragons in an internal fracture by murdering the old leader, Chen's father. Ruthless about keeping what he took.",
    "motivation": "Hold the Dragons; push the Dogs out of his way.",
    "model": "ben",
    "playable": false,
@@ -208,7 +197,7 @@
    "role": "Errand boy · hidden heir",
    "rank": "errand boy",
    "bio": "Runs errands for the Dragons. His father led them until Ben killed him. Chen knows, and says nothing.",
-   "motivation": "Revenge — slowly, invisibly.",
+   "motivation": "Revenge, slowly, invisibly.",
    "model": "chen",
    "playable": true,
    "godTier": false,
@@ -255,7 +244,7 @@
    "role": "Leads the nearest Outlander band",
    "rank": "leader",
    "bio": "More machine than the others, and less stable for it.",
-   "motivation": "Take what the city throws away — including people.",
+   "motivation": "Take what the city throws away, including people.",
    "model": "outlander1",
    "playable": false,
    "godTier": false,
@@ -301,7 +290,7 @@
    "faction": "police",
    "role": "Head of the mechanised Miami Police",
    "rank": "commissioner",
-   "bio": "A machine intelligence that runs every drone, mech and cyborg from Port headquarters. Seen only as a hologram. Funded — and influenced — by Scallywag money.",
+   "bio": "A machine intelligence that runs every drone, mech and cyborg from Port headquarters. Seen only as a hologram. Funded, and influenced, by Scallywag money.",
    "motivation": "Order. Whose order, it doesn't ask.",
    "model": "cyborg",
    "playable": false,
@@ -316,7 +305,7 @@
    "faction": "federal",
    "role": "FBI · federal task force",
    "rank": "member",
-   "bio": "An outside investigator. Not part of the Miami police, and not owned by anybody — yet.",
+   "bio": "An outside investigator. Not part of the Miami police, and not owned by anybody, yet.",
    "motivation": "Prove who really runs the Miami police.",
    "model": "fbi",
    "playable": false,
@@ -391,7 +380,7 @@
    "faction": "rogue",
    "role": "The Brickell Bay Butcher",
    "rank": "rogue",
-   "bio": "A polite, forgettable man with an ordinary job — and a second life the city only knows by its nickname.",
+   "bio": "A polite, forgettable man with an ordinary job, and a second life the city only knows by its nickname.",
    "motivation": "Keep the two lives from ever touching.",
    "model": "damien",
    "playable": true,
@@ -425,7 +414,7 @@
    "faction": "rogue",
    "role": "Red Notice Crew lead",
    "rank": "rogue",
-   "bio": "Leads the Red Notice Crew: contract killers with one rule — finish every name on the list without dying. (Placeholder identity until the crew's canon is set.)",
+   "bio": "Leads the Red Notice Crew: contract killers with one rule, finish every name on the list without dying. (Placeholder identity until the crew's canon is set.)",
    "motivation": "Eliminate every eligible leader. Survive.",
    "model": "rednotice",
    "playable": true,
@@ -535,7 +524,7 @@
    "allies": [],
    "rivals": [],
    "gang": false,
-   "note": "External investigators — not part of the Miami police."
+   "note": "External investigators, not part of the Miami police."
   },
   {
    "id": "rogue",
@@ -560,18 +549,57 @@
    "note": ""
   }
  ],
+ "districts": [
+  {
+   "zone": 1,
+   "name": "Brickell",
+   "tier": 1,
+   "wealth": "richest",
+   "note": "Towers, money, luxury cars, the Skydeck."
+  },
+  {
+   "zone": 4,
+   "name": "Edgewater",
+   "tier": 2,
+   "wealth": "rich",
+   "note": "Quiet money; waterfront condos."
+  },
+  {
+   "zone": 2,
+   "name": "Downtown",
+   "tier": 3,
+   "wealth": "middle",
+   "note": "Offices, arenas, the Dogs' turf."
+  },
+  {
+   "zone": 5,
+   "name": "Little Havana",
+   "tier": 4,
+   "wealth": "working class",
+   "note": "Family businesses, Calle Ocho, Domino Park."
+  },
+  {
+   "zone": 3,
+   "name": "Overtown",
+   "tier": 5,
+   "wealth": "poorest",
+   "note": "Burned out and never repaired."
+  }
+ ],
  "rules": [
   "Ocho Kings and Scallywags are permanent allies and cross each other's territory without hostility.",
   "OT Boys and Ocho Kings are rivals; Dragons and The Dogs are rivals. Rivals fight on sight anywhere.",
   "Any other gang member entering a gang's turf is attacked there.",
   "Police answer to the AI Commissioner and lean toward Scallywag interests.",
   "Rogue characters have no permanent faction allegiance.",
-  "Bully and Papo are God Tier: they cannot be killed, defeated, or lose Brickell. No mission may target them.",
+  "Bully and Papo can never be defeated or lose Brickell. No mission may target Bully, Papo or Bob.",
   "The DJ controls the nightclub drug trade. The Port of Miami has no nightclub.",
-  "Bob and Omar are founders, not soldiers. Omar is retired. Bob is building the tunnels.",
+  "Bob and Bully (born Omar) are the founding brothers, not soldiers. Bob is building the tunnels; Bully rules from the Skydeck with Papo.",
+  "Bully, Papo and Bob are God Tier: they cannot be killed and cannot be played.",
   "Chen is a low-ranking errand boy hiding his intentions; his plans are not revealed early.",
   "Ninja is the most stealth-capable character in the game.",
   "ATF/DEA/FBI agents are federal investigators, never Miami police.",
-  "Road vehicles hover; they cannot cross water. Proph's yacht floats."
+  "Road vehicles hover; they cannot cross water. Proph's yacht floats.",
+  "Wealth, richest to poorest: Brickell, Edgewater, Downtown, Little Havana, Overtown."
  ]
 }

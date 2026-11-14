@@ -74,7 +74,9 @@ namespace ScallywagNights.Player
             // Facing: toward travel normally; toward the camera while aiming or in first person (strafe).
             bool strafe = Aiming || PlayerCamera.Instance != null && PlayerCamera.Instance.FirstPerson;
             float faceYaw = strafe || Flying && wish.sqrMagnitude > 0.001f && move.y > 0.3f ? Yaw : wish.sqrMagnitude > 0.001f ? Mathf.Atan2(wish.x, wish.z) * Mathf.Rad2Deg : transform.eulerAngles.y;
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(0, faceYaw, 0), turnSpeed * dt);
+            // Turn quickly from a standstill and in tight moves, more gradually at a run so direction changes arc instead of snapping.
+            float turnRate = strafe ? turnSpeed : Mathf.Lerp(turnSpeed, turnSpeed * 0.45f, Mathf.InverseLerp(runSpeed * 0.6f, sprintSpeed, speedNow));
+            var want = Quaternion.Euler(0, faceYaw, 0); transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Slerp(transform.rotation, want, 1 - Mathf.Exp(-14 * dt)), turnRate * dt);
 
             if (Flying)
             {
@@ -98,7 +100,7 @@ namespace ScallywagNights.Player
             cc.Move(velocity * dt);
 
             // Fell into the bay or off the map: back to the nearest safe ground (the original respawns at the kerb).
-            if (transform.position.y < -12) { cc.enabled = false; transform.position = WorldData.Load().SpawnPoint + Vector3.up; cc.enabled = true; velocity = Vector3.zero; }
+            if (transform.position.y < -12) { cc.enabled = false; transform.position = WorldData.Load().StreetSpawn + Vector3.up; cc.enabled = true; velocity = Vector3.zero; }
 
             if (animator)
             {

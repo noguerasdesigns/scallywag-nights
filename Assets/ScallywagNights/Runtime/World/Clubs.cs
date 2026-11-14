@@ -1,4 +1,4 @@
-// Nightclubs (§17): every nightclub business becomes a full venue — dance floor with beat-synced light tiles,
+// Nightclubs (§17): every nightclub business becomes a full venue, dance floor with beat-synced light tiles,
 // DJ booth on a riser with speaker stacks, a bar with bartender and bottles, lounge seating, moving lights,
 // security at the door, a dancing crowd, and music. Each district has its own look (territory colours):
 // Brickell gold, Downtown purple, Overtown green, Edgewater red, Little Havana orange. The Port never has one.
@@ -161,7 +161,9 @@ namespace ScallywagNights.World
                 var files = Directory.GetFiles(dir, "*.mp3"); System.Array.Sort(files);
                 foreach (var f in files)
                 {
-                    using var req = UnityWebRequestMultimedia.GetAudioClip("file://" + f, AudioType.MPEG); yield return req.SendWebRequest();
+                    using var req = UnityWebRequestMultimedia.GetAudioClip("file://" + f, AudioType.MPEG);
+                    ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio = true;   // stream hour-long mixes from disk instead of decoding hundreds of MB into memory
+                    yield return req.SendWebRequest();
                     if (req.result == UnityWebRequest.Result.Success) playlist.Add(DownloadHandlerAudioClip.GetContent(req));
                 }
             }

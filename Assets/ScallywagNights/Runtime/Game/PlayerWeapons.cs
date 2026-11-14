@@ -23,8 +23,10 @@ namespace ScallywagNights.Game
         };
         public int[] ammo, reserve; public bool[] owned;
         public int Current { get; private set; }
+        public static float TestFireUntil;   // test hook: hold the trigger until this time
         public WeaponDef Def => Defs[Current];
         public bool Reloading => reloadUntil > Time.time;
+        public bool Firing => Time.time - lastShotAt < 0.8f; float lastShotAt = -99;
         float nextShot, reloadUntil; int combo; PlayerController pc; Actor me; Transform gun; Light flash; float flashOff;
         static readonly int[] Punch = { Animator.StringToHash("Jab"), Animator.StringToHash("Cross"), Animator.StringToHash("Hook") };
         // Original gun keys: 2 pistol, 4 Uzi, 5 M4, 6 AK, 7 SAW, 8 AA-12, 9 sniper (1 and 3 switch the view).
@@ -56,7 +58,7 @@ namespace ScallywagNights.Game
         void Update()
         {
             if (flash.enabled && Time.time > flashOff) flash.enabled = false;
-            if (pc.InputLocked || me.dead || Cursor.lockState != CursorLockMode.Locked) return;
+            if (pc.InputLocked || me.dead || Cursor.lockState != CursorLockMode.Locked || PlayerVehicle.Driving) return;
             var kb = Keyboard.current;
             if (kb != null)
             {
@@ -70,7 +72,7 @@ namespace ScallywagNights.Game
             var d = Def;
             if (Current > 0 && GameInput.Reload.WasPressedThisFrame()) StartReload();
             if (reloadUntil > 0 && Time.time >= reloadUntil) { int need = d.mag - ammo[Current], take = Mathf.Min(need, reserve[Current]); ammo[Current] += take; reserve[Current] -= take; reloadUntil = 0; }
-            bool trigger = d.auto ? GameInput.Fire.IsPressed() : GameInput.Fire.WasPressedThisFrame();
+            bool trigger = (d.auto ? GameInput.Fire.IsPressed() : GameInput.Fire.WasPressedThisFrame()) || Time.time < TestFireUntil;
             if (!trigger || Time.time < nextShot || Reloading) return;
             nextShot = Time.time + d.rate;
             if (Current == 0) { Melee(d); return; }
@@ -105,14 +107,14 @@ namespace ScallywagNights.Game
                 {
                     end = hit.point; var a = hit.collider.GetComponentInParent<Actor>();
                     if (a != null && !a.dead) { a.Damage(d.dmg, me); Police.Crime(a, a.dead); }
-                    else Fx.Spark(hit.point, hit.normal);
+                    else { Fx.Spark(hit.point, hit.normal); BuildingDamage.Mark(hit); }
                 }
                 Fx.Tracer(muzzle, end);
             }
             flash.enabled = true; flashOff = Time.time + 0.045f;
             Sfx.At(Sfx.Shot(d.pitch, 0.32f), muzzle, 0.9f, 220);
             pc.Pitch -= d.kick * Mathf.Rad2Deg * (pc.Aiming ? 0.6f : 1f); pc.Yaw += Random.Range(-d.kick, d.kick) * 20f;
-            Police.Gunfire(muzzle); Traffic.Pedestrians.Alarm(muzzle, 45);
+            lastShotAt = Time.time; Police.Gunfire(muzzle); Traffic.Pedestrians.Alarm(muzzle, 45);
         }
     }
 

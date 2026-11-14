@@ -99,7 +99,7 @@ namespace ScallywagNights.Story
                         var L = s.lines[li];
                         if (t >= L.at && t < L.at + L.dur)
                         {
-                            Speaker = L.speaker; Subtitle = L.text;
+                            Speaker = L.speaker; Subtitle = Missions.Expand(L.text);
                             if (shown != li) { shown = li; PlayVoice($"{c.id}_{si}_{li}"); SetTalking(L.speaker); }
                         }
                     }

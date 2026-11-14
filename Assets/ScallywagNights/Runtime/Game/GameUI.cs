@@ -13,7 +13,7 @@ namespace ScallywagNights.Game
     {
         enum Panel { None, Phone, Pause, Map }
         Panel panel; int phoneTab; Vector2 scroll; bool help = true;
-        GUIStyle big, small, mid, box; Texture2D map, white; WorldData world; string district = ""; float nextZone;
+        GUIStyle big, small, mid, box, streetMini, streetMap; string street; float nextStreet; Texture2D map, white; WorldData world; string district = ""; float nextZone;
         float mx0, mz0, mScale;   // map: pixels per metre
         const int MiniPx = 220; const float MiniScale = 0.62f;   // minimap pixels per metre
         Texture2D mini; Color32[] miniPx; float nextMini; float[] roadBox;
@@ -111,6 +111,8 @@ namespace ScallywagNights.Game
                 mid = new GUIStyle(GUI.skin.label) { fontSize = 17, fontStyle = FontStyle.Bold }; mid.normal.textColor = Color.white;
                 small = new GUIStyle(GUI.skin.label) { fontSize = 13 }; small.normal.textColor = new Color(0.85f, 0.95f, 1f);
                 box = new GUIStyle(GUI.skin.box); box.normal.background = white;
+                streetMini = new GUIStyle(GUI.skin.label) { fontSize = 10, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter, wordWrap = false, clipping = TextClipping.Overflow }; streetMini.normal.textColor = new Color(1f, 1f, 0.92f);
+                streetMap = new GUIStyle(streetMini) { fontSize = 11 }; streetMap.normal.textColor = new Color(0.95f, 0.97f, 1f);
             }
             float k = Screen.height / 900f; GUI.matrix = Matrix4x4.Scale(new Vector3(k, k, 1)); float W = Screen.width / k, H = 900;
             var p = pc.transform.position; var actor = pc.GetComponent<Actor>(); var wp = pc.GetComponent<PlayerWeapons>();
@@ -122,9 +124,19 @@ namespace ScallywagNights.Game
             if (mini)
             {
                 GUI.DrawTexture(mr, mini);
+                { var pp = p; var c0 = mr.center; GUI.BeginGroup(mr); StreetNames.DrawLabels(new Rect(8, 8, mr.width - 16, mr.height - 16), q => new Vector2(mr.width / 2 + (q.x - pp.x) * MiniScale, mr.height / 2 - (q.y - pp.z) * MiniScale), 5, false, streetMini); GUI.EndGroup(); }
                 var centre = mr.center; float ya = pc.transform.eulerAngles.y * Mathf.Deg2Rad; var dir = new Vector2(Mathf.Sin(ya), -Mathf.Cos(ya)); var side = new Vector2(-dir.y, dir.x);
                 var mm = Story.Missions.Instance ? Story.Missions.Instance.Marker : null;
                 if (mm.HasValue) { var dd = (mm.Value - p) * MiniScale; var c = new Vector2(Mathf.Clamp(centre.x + dd.x, mr.x + 8, mr.xMax - 8), Mathf.Clamp(centre.y - dd.z, mr.y + 8, mr.yMax - 8)); GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 8, c.y - 8, 16, 16), white); GUI.color = new Color(1f, 0.8f, 0.1f); GUI.DrawTexture(new Rect(c.x - 6, c.y - 6, 12, 12), white); }
+                // jobs on offer: story starts (gold) clamp to the edge so you can always head for one; side jobs (cyan) show when in range
+                if (Story.Missions.Instance) foreach (var j in Story.Missions.Instance.Jobs)
+                {
+                    var dd = (j.at - p) * MiniScale; var raw = new Vector2(centre.x + dd.x, centre.y - dd.z);
+                    if ((!j.story || j.lead != null) && !mr.Contains(raw)) continue;   // only your own story clamps to the edge
+                    var c = new Vector2(Mathf.Clamp(raw.x, mr.x + 8, mr.xMax - 8), Mathf.Clamp(raw.y, mr.y + 8, mr.yMax - 8));
+                    GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 7, c.y - 7, 14, 14), white); GUI.color = !j.story ? new Color(0.3f, 0.95f, 1f) : j.lead == null ? new Color(1f, 0.75f, 0.1f) : new Color(1f, 0.5f, 0.85f); GUI.DrawTexture(new Rect(c.x - 5, c.y - 5, 10, 10), white);
+                    GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 1, c.y - 3, 2, 4), white); GUI.DrawTexture(new Rect(c.x - 1, c.y + 2, 2, 2), white);
+                }
                 var cabPos = Uzer.Instance ? Uzer.Instance.CabPosition : null;
                 if (cabPos.HasValue) { var dd = (cabPos.Value - p) * MiniScale; var c = new Vector2(Mathf.Clamp(centre.x + dd.x, mr.x + 7, mr.xMax - 7), Mathf.Clamp(centre.y - dd.z, mr.y + 7, mr.yMax - 7)); GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 7, c.y - 6, 14, 12), white); GUI.color = new Color(1f, 0.83f, 0f); GUI.DrawTexture(new Rect(c.x - 5, c.y - 4, 10, 8), white); }
                 // Player arrow: a triangle built from rows, pointing where the character faces.
@@ -136,6 +148,8 @@ namespace ScallywagNights.Game
                 GUI.color = Color.white; GUI.Label(new Rect(mr.xMax - 18, mr.y + 2, 20, 20), "N", mid);
             }
             GUI.Label(new Rect(20, 246, 400, 30), district, big);
+            if (Time.unscaledTime > nextStreet) { nextStreet = Time.unscaledTime + 0.5f; street = StreetNames.Nearest(p); }
+            if (!string.IsNullOrEmpty(street)) GUI.Label(new Rect(20, 272, 400, 22), street, small);
 
             // ---- vitals ----
             if (actor) Bar(new Rect(20, H - 46, 240, 18), actor.health / actor.maxHealth, new Color(0.2f, 0.9f, 0.4f));
@@ -146,7 +160,13 @@ namespace ScallywagNights.Game
                 GUI.Label(new Rect(W - 330, H - 78, 310, 30), d.name, new GUIStyle(big) { alignment = TextAnchor.MiddleRight });
                 GUI.Label(new Rect(W - 330, H - 48, 310, 26), ammo, new GUIStyle(mid) { alignment = TextAnchor.MiddleRight });
             }
-            if (Police.Wanted > 0) GUI.Label(new Rect(W - 330, 20, 310, 34), new string('★', Police.Wanted) + new string('☆', 5 - Police.Wanted), new GUIStyle(big) { alignment = TextAnchor.MiddleRight, fontSize = 30 });
+            if (Police.Wanted > 0)
+            {
+                // stars flash while the police have lost sight of you and are searching your last known position
+                bool search = Police.Searching; GUI.color = search ? new Color(1, 1, 1, 0.45f + 0.45f * Mathf.PingPong(Time.unscaledTime * 2, 1)) : Color.white;
+                GUI.Label(new Rect(W - 330, 20, 310, 34), new string('★', Police.Wanted) + new string('☆', 5 - Police.Wanted), new GUIStyle(big) { alignment = TextAnchor.MiddleRight, fontSize = 30 }); GUI.color = Color.white;
+                if (search) GUI.Label(new Rect(W - 330, 54, 310, 22), "SEARCHING · stay out of sight", new GUIStyle(small) { alignment = TextAnchor.MiddleRight });
+            }
             string mode = pc.Flying ? "FLYING · Space up · Ctrl down · X land" : pc.Crouching ? "CROUCHED" : "";
             string uz = Uzer.Instance ? Uzer.Instance.Status : "";
             GUI.Label(new Rect(20, H - 74, 900, 22), (uz != "" ? uz : mode), small);
@@ -224,7 +244,18 @@ namespace ScallywagNights.Game
             float s = H - 80; var r = new Rect(W / 2 - s / 2, 40, s, s); GUI.color = new Color(0, 0, 0, 0.85f); GUI.DrawTexture(new Rect(0, 0, W, H), white); GUI.color = Color.white; if (map) GUI.DrawTexture(r, map);
             float kx = s / map.width * mScale;
             for (int z = 1; z <= 6; z++) { var c = world.ZoneCentre(z); GUI.Label(new Rect(r.x + (c.x - mx0) * kx - 60, r.y + s - (c.z - mz0) * kx - 10, 200, 24), world.districts[z].ToUpperInvariant(), mid); }
+            StreetNames.DrawLabels(r, q => new Vector2(r.x + (q.x - mx0) * kx, r.y + s - (q.y - mz0) * kx), 70, true, streetMap);   // main roads by name
+            Vector2 M(Vector3 q) => new Vector2(r.x + (q.x - mx0) * kx, r.y + s - (q.z - mz0) * kx);
+            var ms = Story.Missions.Instance; var jl = new GUIStyle(streetMap) { fontSize = 13, alignment = TextAnchor.MiddleLeft };
+            if (ms) foreach (var j in ms.Jobs)
+            {
+                var c = M(j.at); GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 8, c.y - 8, 16, 16), white); GUI.color = !j.story ? new Color(0.3f, 0.95f, 1f) : j.lead == null ? new Color(1f, 0.75f, 0.1f) : new Color(1f, 0.5f, 0.85f); GUI.DrawTexture(new Rect(c.x - 6, c.y - 6, 12, 12), white);
+                GUI.color = new Color(0, 0, 0, 0.7f); GUI.DrawTexture(new Rect(c.x + 10, c.y - 10, 260, 20), white); GUI.color = Color.white;
+                GUI.Label(new Rect(c.x + 14, c.y - 10, 260, 20), (!j.story ? "JOB · " : j.lead == null ? "STORY · " : "PLAY AS " + j.who.ToUpperInvariant() + " · ") + j.title + (string.IsNullOrEmpty(j.who) || j.lead != null ? "" : "  (" + j.who + ")"), jl);
+            }
+            if (ms && ms.Marker.HasValue) { var c = M(ms.Marker.Value); GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 9, c.y - 9, 18, 18), white); GUI.color = new Color(1f, 0.8f, 0.1f); GUI.DrawTexture(new Rect(c.x - 7, c.y - 7, 14, 14), white); GUI.color = Color.white; GUI.Label(new Rect(c.x + 12, c.y - 10, 300, 20), "OBJECTIVE · " + (ms.Current != null ? ms.Current.title : ""), jl); }
             GUI.color = new Color(0f, 0.95f, 1f); GUI.DrawTexture(new Rect(r.x + (p.x - mx0) * kx - 5, r.y + s - (p.z - mz0) * kx - 5, 10, 10), white); GUI.color = Color.white;
+            GUI.Label(new Rect(W - 420, H - 34, 400, 24), "Gold = story start · Cyan = side job · Yellow = current objective", small);
             GUI.Label(new Rect(20, H - 34, 400, 24), "M to close", small);
         }
     }

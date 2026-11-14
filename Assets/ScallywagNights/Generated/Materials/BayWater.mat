@@ -38,7 +38,7 @@ Material:
     - _BaseColorMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 0.071428575, y: 0.071428575}
-        m_Offset: {x: 0.7101289, y: 0.4734193}
+        m_Offset: {x: 1.6938725, y: 1.1292484}
     - _BentNormalMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}

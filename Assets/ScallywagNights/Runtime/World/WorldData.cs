@@ -63,6 +63,9 @@ namespace ScallywagNights.World
         }
 
         public Vector3 SpawnPoint => new Vector3(spawn[0], 0.1f, spawn[1]);
+        // The player's start: the mapped spawn moved onto the nearest footway, so you begin on the sidewalk, not in a lane.
+        public Vector3 StreetSpawn { get { if (streetSpawn == null) { var near = SpawnPoint; float best = 1e12f; var at = near; if (paths != null) foreach (var path in paths) for (int i = 0; i < path.pts.Length; i += 2) { float dx = path.pts[i] - near.x, dz = path.pts[i + 1] - near.z, d = dx * dx + dz * dz; if (d < best) { best = d; at = new Vector3(path.pts[i], 0.3f, path.pts[i + 1]); } } streetSpawn = at; } return streetSpawn.Value; } }
+        [System.NonSerialized] Vector3? streetSpawn;
 
         // District number at a point: 1 Brickell, 2 Downtown, 3 Overtown, 4 Edgewater, 5 Little Havana, 6 Port, 0 elsewhere.
         public int Zone(float x, float z)

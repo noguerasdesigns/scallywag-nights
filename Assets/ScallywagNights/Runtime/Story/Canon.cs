@@ -8,12 +8,13 @@ using UnityEngine;
 namespace ScallywagNights.Story
 {
     [Serializable] public class CanonCharacter { public string id, name, faction, role, rank, bio, motivation, model, placeholderModel; public bool playable, godTier, silent; public float stealth = 1; public string[] aliases; }
+    [Serializable] public class CanonDistrict { public int zone, tier; public string name, wealth, note; }
     [Serializable] public class CanonFaction { public string id, name, territory, leader, note; public int zone; public string[] allies, rivals; public bool gang; }
 
     [Serializable]
     public class Canon
     {
-        public CanonCharacter[] characters; public CanonFaction[] factions; public string[] rules;
+        public CanonCharacter[] characters; public CanonFaction[] factions; public CanonDistrict[] districts; public string[] rules;
 
         static Canon cached;
         public static Canon Load()
@@ -22,13 +23,15 @@ namespace ScallywagNights.Story
             var p = Path.Combine(Application.streamingAssetsPath, "Story", "canon.json");
             try { cached = File.Exists(p) ? JsonUtility.FromJson<Canon>(File.ReadAllText(p)) : new Canon(); }
             catch (Exception e) { Debug.LogError("[canon] " + e.Message); cached = new Canon(); }
-            cached.characters ??= new CanonCharacter[0]; cached.factions ??= new CanonFaction[0]; cached.rules ??= new string[0];
+            cached.characters ??= new CanonCharacter[0]; cached.factions ??= new CanonFaction[0]; cached.districts ??= new CanonDistrict[0]; cached.rules ??= new string[0];
             return cached;
         }
 
         public static CanonCharacter Character(string id) => id == null ? null : Array.Find(Load().characters, c => c.id == id);
         public static CanonFaction Faction(string id) => id == null ? null : Array.Find(Load().factions, f => f.id == id);
         public static string NameOf(string id) => Character(id)?.name ?? id;
+        // 1 = richest (Brickell) … 5 = poorest (Overtown); 3 for anywhere unlisted.
+        public static int WealthTier(int zone) { var d = Array.Find(Load().districts, x => x.zone == zone); return d != null ? d.tier : 3; }
         public static bool GodTier(string id) => Character(id)?.godTier ?? false;
         public static float Stealth(string id) => Character(id)?.stealth ?? 1f;
         public static bool Silent(string id) => Character(id)?.silent ?? false;

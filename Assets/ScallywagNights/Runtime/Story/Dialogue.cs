@@ -85,7 +85,7 @@ namespace ScallywagNights.Story
         }
 
         // Test hook: advance (choice < 0) or pick a choice (1-based).
-        public string TestNext(int choice) { if (line == null) return "no dialogue"; var was = $"{line.speaker}: {line.text}"; if (choice > 0 && line.choices != null && choice <= line.choices.Length) Pick(line.choices[choice - 1]); else if (line.choices == null || line.choices.Length == 0) Advance(); return was; }
+        public string TestNext(int choice) { if (line == null) return "no dialogue"; var was = $"{line.speaker}: {Missions.Expand(line.text)}"; if (choice > 0 && line.choices != null && choice <= line.choices.Length) Pick(line.choices[choice - 1]); else if (line.choices == null || line.choices.Length == 0) Advance(); return was; }
 
         void Update()
         {
@@ -119,7 +119,7 @@ namespace ScallywagNights.Story
             var name = new GUIStyle(GUI.skin.label) { fontSize = 20, fontStyle = FontStyle.Bold }; name.normal.textColor = new Color(1f, 0.83f, 0.2f);
             var body = new GUIStyle(GUI.skin.label) { fontSize = 21, wordWrap = true }; body.normal.textColor = Color.white;
             GUI.Label(new Rect(box.x + 24, box.y + 14, 600, 28), line.speaker, name);
-            GUI.Label(new Rect(box.x + 24, box.y + 46, box.width - 48, 80), line.text, body);
+            GUI.Label(new Rect(box.x + 24, box.y + 46, box.width - 48, 80), Missions.Expand(line.text), body);
             if (line.choices != null && line.choices.Length > 0)
             {
                 var cs = new GUIStyle(GUI.skin.label) { fontSize = 18 }; cs.normal.textColor = new Color(0.6f, 0.95f, 1f);

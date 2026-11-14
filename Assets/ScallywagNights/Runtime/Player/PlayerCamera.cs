@@ -71,7 +71,7 @@ namespace ScallywagNights.Player
             if (kb != null && !player.InputLocked) { if (kb.digit1Key.wasPressedThisFrame) SetFirstPerson(true); if (kb.digit3Key.wasPressedThisFrame) SetFirstPerson(false); }
             if (aim) aim.gameObject.SetActive(player.Aiming && !FirstPerson);
             // Pull back and widen in flight so the city is visible around the character.
-            if (thirdPerson) { var f = thirdPerson.GetComponent<CinemachineThirdPersonFollow>(); float want = player.Flying ? 6.5f : 3.6f; f.CameraDistance = Mathf.Lerp(f.CameraDistance, want, 1 - Mathf.Exp(-3 * Time.deltaTime)); var l = thirdPerson.Lens; l.FieldOfView = Mathf.Lerp(l.FieldOfView, player.Flying ? 72 : 62, 1 - Mathf.Exp(-3 * Time.deltaTime)); thirdPerson.Lens = l; }
+            if (thirdPerson) { var f = thirdPerson.GetComponent<CinemachineThirdPersonFollow>(); float want = player.Flying ? 6.5f : 3.6f; f.CameraDistance = Mathf.Lerp(f.CameraDistance, want, 1 - Mathf.Exp(-3 * Time.deltaTime)); var l = thirdPerson.Lens; float sprintKick = !player.Flying && player.Velocity.magnitude > player.runSpeed + 0.5f ? 5 : 0; l.FieldOfView = Mathf.Lerp(l.FieldOfView, (player.Flying ? 72 : 62) + sprintKick, 1 - Mathf.Exp(-3 * Time.deltaTime)); thirdPerson.Lens = l; }
         }
 
         public void SetFirstPerson(bool fp)

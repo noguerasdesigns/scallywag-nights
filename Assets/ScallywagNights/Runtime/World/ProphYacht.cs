@@ -189,7 +189,7 @@ namespace ScallywagNights.World
             transform.position = Berth; transform.rotation = Quaternion.Euler(0, 180f, 0);   // bow points south down the channel, stern at the quay
 
             var mHull = Lit(wa.metalDark, new Color(0.012f, 0.012f, 0.016f), 0.55f, 0.93f);
-            var mTeak = Lit(wa.metalDark, new Color(0.50f, 0.33f, 0.17f), 0f, 0.5f);
+            var mTeak = Lit(wa.metalDark, new Color(0.40f, 0.29f, 0.19f), 0f, 0.55f);
             var mWhite = Lit(wa.metalDark, new Color(0.92f, 0.9f, 0.86f), 0f, 0.35f);
             var mGlass = wa.towerGlass ? wa.towerGlass : Lit(wa.metalDark, new Color(0.03f, 0.045f, 0.065f), 1f, 0.93f);
             // Window bands: navy panes between thin gold mullions, about a third lit warm from inside (u runs along the deck, 2 m a pane).
@@ -243,10 +243,14 @@ namespace ScallywagNights.World
             Ramp(new Vector3(4.6f, ClubTop, ClubEnd - 6.6f), new Vector3(4.6f, 6.5f, ClubEnd + 0.1f), 2.6f);
             var rail = Box("Stair Rail", Vector3.zero, Vector3.one, mGold); rail.localPosition = new Vector3(3.25f, (ClubTop + 6.5f) / 2 + 1f, ClubEnd - 3.25f); rail.localRotation = Quaternion.LookRotation(new Vector3(0, 6.5f - ClubTop, 6.5f)); rail.localScale = new Vector3(0.08f, 0.08f, 7.8f);
 
+            // Beach-club entrance in the step face: glass doors under a gold-lit lintel (it was a blank black wall).
+            Box("Club Doors", new Vector3(-1.2f, (ClubTop + 5.7f) / 2, ClubEnd - 0.05f), new Vector3(7.5f, 5.7f - ClubTop, 0.06f), mGlass);
+            Box("Club Lintel", new Vector3(0, 6.15f, ClubEnd - 0.07f), new Vector3(Beam - 1.2f, 0.12f, 0.06f), mGold);
+            Box("Club Sill", new Vector3(0, ClubTop + 0.08f, ClubEnd - 0.07f), new Vector3(Beam - 1.2f, 0.06f, 0.06f), mGold);
             // Beach club: sofas and the transom name.
             Box("Club Sofa", new Vector3(-4.6f, ClubTop + 0.35f, -42f), new Vector3(1.2f, 0.7f, 4.5f), mWhite);
             Board(PixelFont.Texture(Name.ToUpperInvariant(), GoldC, Ink, 6, 2, true), wa.portBlue, new Vector3(0, 1.25f, Stern - 0.06f), Vector3.back, 0.85f, "Transom Name");
-            Board(Crown(Ink), wa.portBlue, new Vector3(0, 6.9f, ClubEnd - 0.06f), Vector3.back, 1.6f, "Transom Crown");
+            Board(Crown(Ink), wa.portBlue, new Vector3(-1.2f, 4.6f, ClubEnd - 0.1f), Vector3.back, 1.4f, "Club Crown");
 
             // Sides: crown + "Scallywags" mid-hull, the yacht's name small near the bow.
             var script = PixelFont.Texture("Scallywags", GoldC, Ink, 6, 2, true);
@@ -261,7 +265,7 @@ namespace ScallywagNights.World
             }
 
             // Crown flags: stern staff and mast top (two back-to-back quads so both sides read).
-            Flag(wa.portBlue, new Vector3(0, ClubTop, Stern + 0.8f), 5.5f, mGoldSolid);
+            Flag(wa.portBlue, new Vector3(-5.6f, ClubTop, Stern + 1.2f), 5.5f, mGoldSolid);   // corner, clear of the gangway
             Flag(wa.portBlue, new Vector3(0, 25.6f, -9f), 2.2f, mGoldSolid);
 
             // Gangway: quay (land starts at world z ≈ 555) up to the beach-club deck.
@@ -272,7 +276,7 @@ namespace ScallywagNights.World
             foreach (var s in new[] { -1f, 1f }) { var r = Box("Gangway Rail", Vector3.zero, Vector3.one, mGold, false); r.position = (transform.TransformPoint(pier + new Vector3(s, 1.3f, 0)) + transform.TransformPoint(top + new Vector3(s, 1.05f, 0))) / 2; r.rotation = ramp.rotation; r.localScale = new Vector3(0.06f, 0.06f, ramp.localScale.z); }
 
             // Gold underwater/hull glow and deck lights so it reads at night like the render.
-            foreach (var (p, range, inten) in new[] { (new Vector3(-8.5f, 0.6f, -20f), 16f, 3000f), (new Vector3(8.5f, 0.6f, -20f), 16f, 3000f), (new Vector3(-8.5f, 0.6f, 15f), 16f, 3000f), (new Vector3(8.5f, 0.6f, 15f), 16f, 3000f), (new Vector3(0, 9f, -32f), 14f, 2000f), (new Vector3(0, 3.5f, -48f), 12f, 2000f) })
+            foreach (var (p, range, inten) in new[] { (new Vector3(-8.5f, 0.6f, -20f), 16f, 3000f), (new Vector3(8.5f, 0.6f, -20f), 16f, 3000f), (new Vector3(-8.5f, 0.6f, 15f), 16f, 3000f), (new Vector3(8.5f, 0.6f, 15f), 16f, 3000f), (new Vector3(0, 9f, -32f), 14f, 500f), (new Vector3(0, 3.5f, -48f), 12f, 700f) })
             {
                 var lg = new GameObject("Yacht Light"); lg.transform.SetParent(transform, false); lg.transform.localPosition = p;
                 var l = lg.AddComponent<Light>(); l.type = LightType.Point; l.color = new Color(1f, 0.72f, 0.35f); l.range = range; l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; l.intensity = inten; l.shadows = LightShadows.None; lg.AddComponent<HDAdditionalLightData>();

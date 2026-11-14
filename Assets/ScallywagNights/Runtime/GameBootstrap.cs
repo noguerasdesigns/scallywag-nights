@@ -26,7 +26,8 @@ namespace ScallywagNights
             var world = WorldData.Load();
             City = new GameObject("City").AddComponent<CityStreamer>();
             CharacterId = PlayerPrefs.GetString("playAs", defaultCharacter);
-            Player = SpawnPlayer(CharacterId, world.SpawnPoint, 180f);
+            { var cc = Story.Canon.Character(CharacterId); if (cc == null || !cc.playable) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // stale or unknown id → default
+            Player = SpawnPlayer(CharacterId, world.StreetSpawn, 180f);
             City.focus = Player.transform;
             new GameObject("Street Lights").AddComponent<StreetLights>();
             new GameObject("Landmarks").AddComponent<Landmarks>();
@@ -35,11 +36,16 @@ namespace ScallywagNights
             new GameObject("Pedestrians").AddComponent<Traffic.Pedestrians>();
             new GameObject("Port HQ").AddComponent<PortHQ>();
             new GameObject("Stores").AddComponent<Stores>();
+            new GameObject("Street Signs").AddComponent<StreetSigns>();
+            new GameObject("NDBuilds Sign").AddComponent<NDBuildsSign>();
             new GameObject("Police").AddComponent<Police>();
+            new GameObject("Faction Events").AddComponent<FactionEvents>();
             new GameObject("Uzer").AddComponent<Uzer>();
+            new GameObject("Player Vehicle").AddComponent<PlayerVehicle>();
             gameObject.AddComponent<GameUI>();
             gameObject.AddComponent<Cinematics>(); gameObject.AddComponent<Dialogue>(); gameObject.AddComponent<Missions>(); gameObject.AddComponent<MainMenu>();
             gameObject.AddComponent<Fishing>(); gameObject.AddComponent<Graffiti>();
+            if (PlayTest.Allowed) gameObject.AddComponent<PlayTest>();
             ApplyRenderScale();
             Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
             if (Session.Started) StartCoroutine(Resume());
@@ -52,6 +58,7 @@ namespace ScallywagNights
             yield return null;
             if (Session.Pending != null) { var d = Session.Pending; Session.Pending = null; GameState.Apply(d); if (!string.IsNullOrEmpty(d.campaign)) Missions.Instance.StartCampaign(d.campaign, false); yield break; }
             var camp = Session.StartCampaign; Session.StartCampaign = null;
+            if (Session.QuickStarted) { Session.QuickStarted = false; GameState.ShowBanner("Brickell · story starts are gold on the map (M) · P pause → Main menu · F9 play-test tools", 7); }
             if (string.IsNullOrEmpty(camp)) yield break;
             var c = StoryFile.Load().Campaign(camp);
             if (c != null && Anchors.Resolve(c.startAnchor, out var at, out var frame)) { City.focus = Player.transform; Player.Teleport(Anchors.Ground(at) + Vector3.up * 0.3f, frame.eulerAngles.y); for (int i = 0; i < 60 && !City.HasGroundNear(at); i++) yield return new WaitForSeconds(0.1f); }
@@ -74,7 +81,7 @@ namespace ScallywagNights
         {
             yield return new WaitForSeconds(4);
             var a = Player.GetComponent<Actor>(); a.Setup(CharacterId, a.faction, 100); a.isPlayer = true; Police.Clear(); GameState.Cash -= GameState.Cash / 10;
-            if (Player.animator) Player.animator.enabled = true; Player.InputLocked = false; Player.Teleport(WorldData.Load().SpawnPoint + Vector3.up * 0.3f, 180);
+            if (Player.animator) Player.animator.enabled = true; Player.InputLocked = false; Player.Teleport(WorldData.Load().StreetSpawn + Vector3.up * 0.3f, 180);
             GameState.ShowBanner("Patched up · the clinic kept 10%");
         }
 

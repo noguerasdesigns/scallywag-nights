@@ -40,7 +40,7 @@ namespace ScallywagNights.Activities
         void Update()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var pc = gb.Player;
-            if (pc.Flying || Story.Dialogue.Active || Story.Cinematics.Playing) { if (state != State.Idle) Stop(""); return; }
+            if (pc.Flying || pc.Frozen || Story.Dialogue.Active || Story.Cinematics.Playing) { if (state != State.Idle) Stop(""); if (GameState.Prompt != null && GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = ""; return; }   // not from a car seat
             bool interact = GameInput.Interact.WasPressedThisFrame() || TestPress; TestPress = false;
             switch (state)
             {

@@ -43,8 +43,8 @@
   {
    "id": "bully",
    "displayName": "Bully",
-   "realName": "Bully",
-   "group": "Supreme overlord, Scallywag Industries",
+   "realName": "Omar",
+   "group": "Co-founder \u00b7 supreme overlord, Scallywag Industries",
    "faction": "scallywags",
    "sex": "m",
    "stationary": true,
@@ -393,7 +393,7 @@
   {
    "id": "dj",
    "displayName": "The DJ",
-   "realName": "The DJ",
+   "realName": "Sofia Moretti",
    "group": "Club drug trade",
    "faction": "civilian",
    "sex": "f",
@@ -435,16 +435,6 @@
    "displayName": "Bob",
    "realName": "Bob",
    "group": "Co-founder of the Scallywag Brotherhood",
-   "faction": "scallywags",
-   "sex": "m",
-   "stationary": false,
-   "playable": false
-  },
-  {
-   "id": "omar",
-   "displayName": "Omar",
-   "realName": "Omar",
-   "group": "Co-founder, retired",
    "faction": "scallywags",
    "sex": "m",
    "stationary": false,

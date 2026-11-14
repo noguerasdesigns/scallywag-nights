@@ -41,6 +41,7 @@ data = open(tar, 'rb').read()
 for k in range(0, max(1, (len(data) + (9 << 20) - 1) // (9 << 20))):
     open(os.path.join(OUT, 'part-%02d' % k), 'wb').write(data[k * (9 << 20):(k + 1) * (9 << 20)])
 os.remove(tar)
+open(os.path.join(OUT, 'count'), 'w').write(str(len([f for f in os.listdir(OUT) if f.startswith('part-')])))
 open(os.path.join(OUT, 'unpack.py'), 'w').write(open(os.path.join(ROOT, 'Converter', 'unpack.py')).read())
 print(len(changed), 'files', len(data) // 1024, 'KB', 'parts', sorted(f for f in os.listdir(OUT) if f.startswith('part-')))
 for rel in changed[:40]:

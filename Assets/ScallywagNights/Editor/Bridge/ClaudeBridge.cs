@@ -143,6 +143,9 @@ namespace ScallywagNights.Bridge
             if (m == null) throw new Exception("method not found: " + path + "/" + args.Length);
             var ps = m.GetParameters();
             var values = args.Select((s, i) => Convert.ChangeType(s, ps[i].ParameterType, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            // A Diagnostics hook means an automated test is driving play mode: keep it out of the player's saves and city history.
+            if (typeName == "ScallywagNights.Diagnostics" && Application.isPlaying)
+                AppDomain.CurrentDomain.GetAssemblies().Select(x => x.GetType("ScallywagNights.Game.GameState")).FirstOrDefault(t => t != null)?.GetMethod("EnterHarness")?.Invoke(null, null);
             var r = m.Invoke(null, values);
             return r == null ? "ok" : r.ToString();
         }

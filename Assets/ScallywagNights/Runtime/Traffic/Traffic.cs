@@ -280,12 +280,25 @@ namespace ScallywagNights.Traffic
                         else if (n.Contains("CHROME") || n.Contains("PLATE")) m = assets.storeTrim;
                         else m = assets.metalDark;                 // trim, underside, gloss black, interior
                     }
-                    if (m != null) ms[i] = m;
+                    if (m != null) ms[i] = TwoSided(m);
                 }
                 r.sharedMaterials = ms;
             }
             Dress(t, police);
             return t;
+        }
+
+        // The car models were authored with double-sided surfaces (thin body shells, roofs, canopies). A one-sided
+        // replacement makes those panels vanish from behind, which reads as a see-through car, so every vehicle
+        // material is drawn from both sides. One clone per source material, shared by all cars.
+        static readonly Dictionary<Material, Material> twoSided = new Dictionary<Material, Material>();
+        public static Material TwoSided(Material m)
+        {
+            if (m == null) return null; if (twoSided.TryGetValue(m, out var d) && d) return d;
+            d = new Material(m) { name = m.name + " (2-sided)" };
+            d.SetFloat("_DoubleSidedEnable", 1); d.SetFloat("_CullMode", 0); d.SetFloat("_CullModeForward", 0); d.EnableKeyword("_DOUBLESIDED_ON"); d.doubleSidedGI = true;
+            if (d.HasProperty("_DoubleSidedNormalMode")) d.SetFloat("_DoubleSidedNormalMode", 1);   // mirror normals on the back side
+            twoSided[m] = d; return d;
         }
 
         // Headlights, tail lights, the hover glow under the hull, and a light bar on police cruisers.
@@ -378,6 +391,9 @@ namespace ScallywagNights.Traffic
         }
 
         public IEnumerable<Car> Cars() { foreach (var c in cars) if (c.active) yield return c; }
+        public Car NearestCar(Vector3 p, float r) { Car best = null; float bd = r * r; foreach (var c in cars) if (c.active && c.t && !c.cab) { float d = (c.pos - p).sqrMagnitude; if (d < bd) { bd = d; best = c; } } return best; }
+        // Take a car out of the traffic simulation (the player is getting in): it keeps its body, lights and collider.
+        public Transform Detach(Car c) { if (c == null) return null; c.active = false; cars.Remove(c); var t = c.t; c.t = null; return t; }
         public bool CarsNear(Vector3 p, float r) { foreach (var c in cars) if (c.active && (c.pos - p).sqrMagnitude < r * r) return true; return false; }
         public Lane GetLane(int i) => lanes[i];
         public int LaneTotal => lanes.Count;

@@ -32,7 +32,7 @@ namespace ScallywagNights.Story
         {
             var gb = GameBootstrap.Instance; while (gb.City == null || !gb.City.InitialAreaReady) yield return null;
             yield return new WaitForSeconds(1.5f);
-            Open = false; Cinematics.Instance.Play(OpeningScene, () => Show());
+            Open = false; PlayerPrefs.SetInt("seenOpening", 1); PlayerPrefs.Save(); Cinematics.Instance.Play(OpeningScene, () => Show());
         }
 
         public void Show()
@@ -52,8 +52,10 @@ namespace ScallywagNights.Story
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
         }
 
-        static void Launch(string character, string campaign)
+        public static void Launch(string character, string campaign)
         {
+            if (Canon.GodTier(character)) { Debug.LogWarning($"[canon] {character} is God Tier and can't be played"); return; }
+            var cc = Canon.Character(character); if (cc == null || !cc.playable) { Debug.LogWarning($"[canon] no playable character '{character}'"); return; }   // Bully, Papo, Omar
             PlayerPrefs.SetString("playAs", character); PlayerPrefs.Save();
             Session.Started = true; Session.StartCampaign = campaign; Session.Pending = null; Open = false; Time.timeScale = 1;
             GameState.Campaign = campaign; GameState.Completed.Clear(); GameState.Flags.Clear(); GameState.Reputation.Clear(); GameState.Cash = 60;
@@ -80,15 +82,18 @@ namespace ScallywagNights.Story
             GUI.color = new Color(0, 0, 0, 0.55f); GUI.DrawTexture(new Rect(0, 0, 560, H), white); GUI.color = Color.white;
             GUI.Label(new Rect(50, 60, 900, 80), "SCALLYWAG NIGHTS", title);
             GUI.Label(new Rect(54, 138, 600, 30), "NEW MIAMI · 2099", new GUIStyle(small) { fontSize = 20 });
+            if (page == Page.Main) GUI.Label(new Rect(54, 650, 480, 60), "Free roam starts on the street in Brickell. Story starts show on the map in gold, walk into the ring and press E." + (Application.isEditor || Debug.isDebugBuild ? "\nF9 in game: play-test tools." : ""), small);
             var story = StoryFile.Load();
             if (page == Page.Main)
             {
                 float y = 230; int latest = GameState.Latest();
+                { var who = PlayerPrefs.GetString("playAs", "proph"); if (Canon.GodTier(who)) who = "proph"; var e = CharacterCatalog.Instance ? CharacterCatalog.Instance.Get(who) : null;
+                  if (GUI.Button(new Rect(50, y - 62, 420, 50), $"Play  ·  {(e != null ? e.displayName : who)} in Brickell", big)) Launch(who, null); }
                 GUI.enabled = latest >= 0; if (GUI.Button(new Rect(50, y, 420, 50), "Continue", big)) { GameState.Load(latest); } GUI.enabled = true; y += 62;
                 if (GUI.Button(new Rect(50, y, 420, 50), "New Game · choose a story", big)) { page = Page.Campaigns; pick = 0; Sfx.Ui(); } y += 62;
                 if (GUI.Button(new Rect(50, y, 420, 50), "Free Roam", big)) { page = Page.FreeRoam; Sfx.Ui(); } y += 62;
                 if (GUI.Button(new Rect(50, y, 420, 50), "Load Game", big)) { page = Page.Load; Sfx.Ui(); } y += 62;
-                if (GUI.Button(new Rect(50, y, 420, 50), "Watch the Opening", big)) { Open = false; Cinematics.Instance.Play(OpeningScene, () => Show()); } y += 62;
+                if (GUI.Button(new Rect(50, y, 420, 50), "Watch the Opening", big)) { Open = false; PlayerPrefs.SetInt("seenOpening", 1); PlayerPrefs.Save(); Cinematics.Instance.Play(OpeningScene, () => Show()); } y += 62;
                 if (GUI.Button(new Rect(50, y, 420, 50), "Quit", big)) { GameState.SaveSettings(); Application.Quit(); }
             }
             else if (page == Page.Campaigns && story.campaigns != null)
@@ -109,7 +114,7 @@ namespace ScallywagNights.Story
             else if (page == Page.FreeRoam)
             {
                 var cat = CharacterCatalog.Instance; scroll = GUI.BeginScrollView(new Rect(50, 210, 470, 600), scroll, new Rect(0, 0, 440, (cat ? cat.characters.Count : 0) * 44));
-                int row = 0; if (cat) foreach (var c in cat.characters) { if (!c.playable || c.prefab == null) continue; GUI.color = Factions.Colour(c.faction); if (GUI.Button(new Rect(0, row * 44, 440, 40), $"{c.displayName}   ·   {Factions.Name(c.faction)}", big)) Launch(c.id, null); row++; }
+                int row = 0; if (cat) foreach (var c in cat.characters) { if (!c.playable || c.prefab == null || Canon.GodTier(c.id)) continue; GUI.color = Factions.Colour(c.faction); if (GUI.Button(new Rect(0, row * 44, 440, 40), $"{c.displayName}   ·   {Factions.Name(c.faction)}", big)) Launch(c.id, null); row++; }
                 GUI.color = Color.white; GUI.EndScrollView();
                 if (GUI.Button(new Rect(50, 830, 200, 44), "Back", big)) page = Page.Main;
             }

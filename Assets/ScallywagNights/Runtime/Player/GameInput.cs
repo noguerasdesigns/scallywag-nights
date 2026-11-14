@@ -10,7 +10,7 @@ namespace ScallywagNights.Player
     public static class GameInput
     {
         public static InputActionAsset Asset { get; private set; }
-        public static InputAction Move, Look, Jump, Sprint, Crouch, Fire, Aim, Reload, Interact, NextWeapon, PrevWeapon, ToggleView, Phone, Map, Pause, Fly, Descend;
+        public static InputAction Move, Look, Jump, Sprint, Crouch, Fire, Aim, Reload, Interact, NextWeapon, PrevWeapon, ToggleView, Phone, Map, Pause, Fly, Descend, Vehicle;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset() { Asset = null; }
@@ -40,7 +40,8 @@ namespace ScallywagNights.Player
             Phone = m.AddAction("Phone", InputActionType.Button, "<Keyboard>/b"); Phone.AddBinding("<Gamepad>/dpad/up");
             Map = m.AddAction("Map", InputActionType.Button, "<Keyboard>/m"); Map.AddBinding("<Gamepad>/select");
             Pause = m.AddAction("Pause", InputActionType.Button, "<Keyboard>/escape"); Pause.AddBinding("<Keyboard>/p"); Pause.AddBinding("<Gamepad>/start");
-            Fly = m.AddAction("Fly", InputActionType.Button, "<Keyboard>/x"); Fly.AddBinding("<Keyboard>/f"); Fly.AddBinding("<Gamepad>/dpad/down");
+            Fly = m.AddAction("Fly", InputActionType.Button, "<Keyboard>/x");
+            Vehicle = m.AddAction("Vehicle", InputActionType.Button, "<Keyboard>/f"); Vehicle.AddBinding("<Gamepad>/select");   // get in / out of a hover car Fly.AddBinding("<Gamepad>/dpad/down");
             Descend = m.AddAction("Descend", InputActionType.Button, "<Keyboard>/leftCtrl"); Descend.AddBinding("<Keyboard>/c");
             var saved = PlayerPrefs.GetString("bindings", "");
             if (!string.IsNullOrEmpty(saved)) Asset.LoadBindingOverridesFromJson(saved);

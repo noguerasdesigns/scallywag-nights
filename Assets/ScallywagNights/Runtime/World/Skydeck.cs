@@ -1,7 +1,7 @@
 // The Scallywag Skydeck, fully equipped (layout from the original TOWER data): lighting for the bar, pool,
 // lounge and dance floor; the crew at their spots (Bully holding court, ThaiKy, Scallywag members talking in
 // pairs, dancers on the floor); the neon helicopter on the helipad; an elevator between the lobby door and
-// the deck (G); and the house music if a file is present at StreamingAssets/Music/skydeck.mp3.
+// the deck (G); and music: the club mixes shuffled (see LoadMusic).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -52,9 +52,9 @@ namespace ScallywagNights.World
             Person("bully", P(d.bar[0] + 3.2f, d.bar[1] + 2.2f), centre, false);
             Person("papo", P(d.bar[0] + 4.6f, d.bar[1] + 2.8f), P(d.bar[0] + 3.2f, d.bar[1] + 2.2f), true);   // Bully and Papo hold court together
             Person("thaiky", P(d.tattooDoor[0] + 2.2f, d.tattooDoor[1]), centre, false);
-            // Omar, retired, poolside with a cold drink and company.
-            { var om = P(d.pool[1] + 2.4f, (d.pool[2] + d.pool[3]) / 2); Person("omar", om, P(d.pool[0], (d.pool[2] + d.pool[3]) / 2), true);
-              Person("twerker", om + new Vector3(1.1f, 0, 0.9f), om, true); Person("blondie", om + new Vector3(-1.0f, 0, 1.1f), om, false); }
+            // Company by the pool (Bully, born Omar, holds court at the bar with Papo).
+            { var om = P(d.pool[1] + 2.4f, (d.pool[2] + d.pool[3]) / 2);
+              Person("twerker", om + new Vector3(1.1f, 0, 0.9f), om, true); Person("twerker", om + new Vector3(-1.0f, 0, 1.1f), om + new Vector3(1.1f, 0, 0.9f), true); }
             // Pairs of Scallywags in conversation at the original deck spots.
             var used = new HashSet<int>(); int placed = 0, nSpots = d.spots.Length / 2;
             for (int k = 0; k < 400 && placed < 8; k++)
@@ -89,14 +89,32 @@ namespace ScallywagNights.World
             l.color = c; l.range = range; l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; l.intensity = lumen; l.shadows = LightShadows.None; go.AddComponent<HDAdditionalLightData>(); return l;
         }
 
+        // Skydeck music: every club mix (StreamingAssets/Music/Clubs/*/), plus anything in Music/Skydeck/ and the old
+        // Music/skydeck.mp3, shuffled and played back to back. Each track streams from disk when its turn comes.
         IEnumerator LoadMusic(Vector3 at)
         {
-            var file = Path.Combine(Application.streamingAssetsPath, "Music", "skydeck.mp3"); if (!File.Exists(file)) yield break;
-            using var req = UnityWebRequestMultimedia.GetAudioClip("file://" + file, AudioType.MPEG); yield return req.SendWebRequest();
-            if (req.result != UnityWebRequest.Result.Success) yield break;
+            var root = Path.Combine(Application.streamingAssetsPath, "Music"); var files = new List<string>();
+            if (File.Exists(Path.Combine(root, "skydeck.mp3"))) files.Add(Path.Combine(root, "skydeck.mp3"));
+            foreach (var sub in new[] { "Skydeck", "Clubs" }) { var dir = Path.Combine(root, sub); if (Directory.Exists(dir)) files.AddRange(Directory.GetFiles(dir, "*.mp3", SearchOption.AllDirectories)); }
+            if (files.Count == 0) yield break;
             var go = new GameObject("Skydeck Music"); go.transform.SetParent(transform, false); go.transform.position = at;
-            music = go.AddComponent<AudioSource>(); music.clip = DownloadHandlerAudioClip.GetContent(req); music.loop = true; music.spatialBlend = 1; music.rolloffMode = AudioRolloffMode.Linear; music.minDistance = 8; music.maxDistance = 70; music.volume = 0.8f; music.Play();
+            music = go.AddComponent<AudioSource>(); music.spatialBlend = 1; music.rolloffMode = AudioRolloffMode.Linear; music.minDistance = 8; music.maxDistance = 70; music.dopplerLevel = 0;
+            var order = new List<string>(); int last = -1;
+            while (this)
+            {
+                if (order.Count == 0) { order.AddRange(files); for (int i = order.Count - 1; i > 0; i--) { int k = Random.Range(0, i + 1); (order[i], order[k]) = (order[k], order[i]); } if (order.Count > 1 && files.IndexOf(order[0]) == last) order.Reverse(); }
+                var f = order[0]; order.RemoveAt(0); last = files.IndexOf(f); NowPlaying = Path.GetFileNameWithoutExtension(f);
+                using (var req = UnityWebRequestMultimedia.GetAudioClip("file://" + f, AudioType.MPEG))
+                {
+                    ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio = true; yield return req.SendWebRequest();
+                    if (req.result != UnityWebRequest.Result.Success) { yield return new WaitForSeconds(1); continue; }
+                    var old = music.clip; music.clip = DownloadHandlerAudioClip.GetContent(req); music.loop = false; music.volume = 0.8f * GameState.Volume; music.Play();
+                    if (old) Destroy(old);
+                }
+                while (this && music && (music.isPlaying || AudioListener.pause)) { music.volume = 0.8f * GameState.Volume; yield return new WaitForSeconds(0.5f); }
+            }
         }
+        public static string NowPlaying { get; private set; }
 
         public bool OnDeck(Vector3 p) => lm != null && d != null && Mathf.Abs(p.y - d.deck) < 6 && (p - lm.SkydeckCentre).sqrMagnitude < 45 * 45;
 

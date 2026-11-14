@@ -7,7 +7,7 @@
    "tagline": "Overtown first. Then New Miami.",
    "startAnchor": "~zone:3",
    "intro": "king_of_overtown",
-   "bio": "Leader of the OT Boys. Big Bro wants every corner in the city — starting with the Ocho Kings' — and he knows exactly who sits above him.",
+   "bio": "Leader of the OT Boys. Big Bro wants every corner in the city, starting with the Ocho Kings', and he knows exactly who sits above him.",
    "missions": [
     "bb_01",
     "bb_02"
@@ -72,7 +72,7 @@
    "tagline": "Learn the routine. The routine does the rest.",
    "startAnchor": "~zone:1",
    "intro": "brickell_bay_butcher",
-   "bio": "A polite, forgettable man with an ordinary job — and a second life the city only knows by its nickname.",
+   "bio": "A polite, forgettable man with an ordinary job, and a second life the city only knows by its nickname.",
    "missions": [
     "dm_01"
    ]
@@ -156,7 +156,7 @@
    "tagline": "Every camera answers to him. Almost.",
    "startAnchor": "tower",
    "intro": "hacker_prince",
-   "bio": "Bob and Omar's protégé, director of the Scallywag Network. He helped take the police; now someone is trying to take it from him.",
+   "bio": "Bob and Bully's protégé, director of the Scallywag Network. He helped take the police; now someone is trying to take it from him.",
    "missions": [
     "bo_01"
    ]
@@ -168,7 +168,7 @@
    "campaign": "bigbro",
    "category": "story",
    "title": "Overtown Pays",
-   "description": "Make every corner of Overtown pay Big Bro — starting with the bar and the stash house.",
+   "description": "Make every corner of Overtown pay Big Bro, starting with the bar and the stash house.",
    "rewardCash": 450,
    "rep": [
     {
@@ -312,7 +312,7 @@
    "objectives": [
     {
      "type": "talk",
-     "text": "Finish the tattoo — and the conversation",
+     "text": "Finish the tattoo, and the conversation",
      "anchor": "inside:Ink Circuit",
      "npc": "otboy4",
      "npcName": "Client",
@@ -428,7 +428,7 @@
     },
     {
      "type": "goto",
-     "text": "Deliver to the bar in Overtown — no police heat",
+     "text": "Deliver to the bar in Overtown, no police heat",
      "anchor": "~store:Cobalt Quarter Neighborhood Bar 014",
      "radius": 12,
      "undetected": true
@@ -539,7 +539,7 @@
    "objectives": [
     {
      "type": "eavesdrop",
-     "text": "Learn Hale's routine — listen without being noticed",
+     "text": "Learn Hale's routine, listen without being noticed",
      "anchor": "~store:Velvet Relay Cigar Lounge 328",
      "npc": "hale",
      "npcName": "Marcus Hale",
@@ -873,7 +873,7 @@
     },
     {
      "type": "escape",
-     "text": "Exfil — get clear of Edgewater",
+     "text": "Exfil, get clear of Edgewater",
      "radius": 300
     }
    ]
@@ -900,7 +900,7 @@
     },
     {
      "type": "hack",
-     "text": "Patch the three camera nodes outside the Port fence — no police heat",
+     "text": "Patch the three camera nodes outside the Port fence, no police heat",
      "anchor": "portgate",
      "count": 3,
      "seconds": 4,
@@ -918,11 +918,11 @@
    "id": "om_side",
    "campaign": "side",
    "category": "side",
-   "title": "The Retired Legend",
-   "description": "Omar holds court on the Skydeck. Sit down and listen.",
+   "title": "How We Got the Police",
+   "description": "Bully holds court on the Skydeck. Sit down and listen.",
    "rewardCash": 0,
-   "giver": "omar",
-   "giverName": "Omar",
+   "giver": "bully",
+   "giverName": "Bully",
    "giverAnchor": "skydeck:bar",
    "objectives": [
     {
@@ -1068,7 +1068,7 @@
     },
     {
      "speaker": "Dre",
-     "text": "Bar on the corner first — the owner's two weeks behind. Then the stash house.",
+     "text": "The bar at {at:~store:Cobalt Quarter Neighborhood Bar 014} first, the owner's two weeks behind. Then the stash house.",
      "id": "l2"
     }
    ]
@@ -1078,7 +1078,7 @@
    "lines": [
     {
      "speaker": "Bar owner",
-     "text": "Big Bro, I swear, Thursday —",
+     "text": "Big Bro, I swear, Thursday -",
      "id": "l0"
     },
     {
@@ -1098,7 +1098,7 @@
    "lines": [
     {
      "speaker": "Dre",
-     "text": "ThaiKy's people move product off a truck behind Calle Eight Market. Scallywag product.",
+     "text": "ThaiKy's people move product off a truck behind Calle Eight Market, {at:~store:Calle Eight Market}. Scallywag product.",
      "id": "l0"
     },
     {
@@ -1180,7 +1180,7 @@
     },
     {
      "speaker": "Client",
-     "text": "Crew of five. Tonight, not Thursday. Behind Calle Eight Market. Please don't tell him it was me.",
+     "text": "Crew of five. Tonight, not Thursday. Behind Calle Eight Market, {at:~store:Calle Eight Market}. Please don't tell him it was me.",
      "id": "l3"
     },
     {
@@ -1261,7 +1261,7 @@
     },
     {
      "speaker": "Proph",
-     "text": "Big Bro's people, behind the Overtown bar. Cash on the counter. Scallywags get their cut either way.",
+     "text": "Big Bro's people, at the bar on {at:~store:Cobalt Quarter Neighborhood Bar 014}. Cash on the counter. Scallywags get their cut either way.",
      "id": "l2"
     },
     {
@@ -1281,7 +1281,7 @@
     },
     {
      "speaker": "Proph",
-     "text": "It's not the cops I'm worried about. Stay off the radar anyway — no heat, Joshua.",
+     "text": "It's not the cops I'm worried about. Stay off the radar anyway, no heat, Joshua.",
      "id": "l4"
     }
    ]
@@ -1311,7 +1311,7 @@
    "lines": [
     {
      "speaker": "Fi",
-     "text": "Two Dogs by the van are talking about tonight. Get close. Don't get seen.",
+     "text": "Two Dogs by the van at {at:~store:Club Space} are talking about tonight. Get close. Don't get seen.",
      "id": "l0"
     },
     {
@@ -1401,7 +1401,7 @@
     },
     {
      "speaker": "Broker",
-     "text": "First name: an Outlander chief in the outskirts who's been taking people off the highway. Guarded. Unstable.",
+     "text": "First name: an Outlander chief camped out past {at:outskirts}, taking people off the highway. Guarded. Unstable.",
      "choices": [
       {
        "text": "\"Unstable I can work with.\"",
@@ -1436,7 +1436,7 @@
     },
     {
      "speaker": "Marcus Hale",
-     "text": "Same time every Thursday. Collections, then the bayside lot, alone. I like the quiet.",
+     "text": "Same time every Thursday. Collections, then the bayside lot by {at:~yacht}, alone. I like the quiet.",
      "id": "l2"
     },
     {
@@ -1481,7 +1481,7 @@
     },
     {
      "speaker": "Auntie Lin",
-     "text": "Hm. Smart boy. The elders are by the water. Ben wants their answer. Don't interrupt them — just listen for it.",
+     "text": "Hm. Smart boy. The elders sit by the water at {at:~store:Solstice Signal Neighborhood Bar 216}. Ben wants their answer. Don't interrupt them, just listen for it.",
      "id": "l3"
     }
    ]
@@ -1546,7 +1546,7 @@
    "lines": [
     {
      "speaker": "Dogs Commander",
-     "text": "Dragons have rifles stacked behind that gun shop like it's a museum.",
+     "text": "Dragons have rifles stacked behind the gun shop at {at:~store:Ember Tide Gun Shop 092} like it's a museum.",
      "id": "l0"
     },
     {
@@ -1607,7 +1607,7 @@
     },
     {
      "speaker": "The DJ",
-     "text": "Job, then. Two dealers working Overtown with somebody else's product. Find where they talk business.",
+     "text": "Job, then. Two dealers working Overtown with somebody else's product, around {at:~store:Cobalt Quarter Neighborhood Bar 014}. Find where they talk business.",
      "id": "l1"
     }
    ]
@@ -1627,7 +1627,7 @@
     },
     {
      "speaker": "Dealer",
-     "text": "Big Bro says the DJ needs Overtown more than Overtown needs him.",
+     "text": "Big Bro says the DJ needs Overtown more than Overtown needs her.",
      "id": "l2"
     }
    ]
@@ -1637,12 +1637,12 @@
    "lines": [
     {
      "speaker": "Bob",
-     "text": "You're the one Omar said doesn't ask questions.",
+     "text": "You're the one my brother says doesn't ask questions.",
      "id": "l0"
     },
     {
      "speaker": "Bob",
-     "text": "Good. Somebody's lifting my tunnel equipment and the Dogs are wearing it.",
+     "text": "Good. Somebody's lifting my tunnel equipment and the Dogs are wearing it. Last seen at the garage on {at:~store:Velvet Pulse Auto Repair Garage 024}.",
      "id": "l1"
     }
    ]
@@ -1667,7 +1667,7 @@
     },
     {
      "key": "omar",
-     "character": "omar",
+     "character": "bully",
      "anchor": "~yacht",
      "offset": [
       -2.6,
@@ -1738,7 +1738,7 @@
      "lines": [
       {
        "speaker": "New Miami",
-       "text": "Two brothers got rich selling guns to the rebellion: Bob and Omar.",
+       "text": "Two brothers got rich selling guns to the rebellion: Bob and Omar, the man New Miami now calls Bully.",
        "at": 0.4,
        "dur": 3.6
       },
@@ -2053,7 +2053,7 @@
     },
     {
      "key": "omar",
-     "character": "omar",
+     "character": "bully",
      "anchor": "skydeck:bar",
      "offset": [
       0.5,
@@ -2112,7 +2112,7 @@
      "fadeIn": true,
      "fadeOut": false,
      "anchor": "skydeck",
-     "title": "THE RETIRED LEGEND"
+     "title": "THE KING WHO WAS OMAR"
     },
     {
      "from": [
@@ -2134,13 +2134,13 @@
      "fov": 38,
      "lines": [
       {
-       "speaker": "Omar",
+       "speaker": "Bully",
        "text": "People ask me how we got the police. They expect a gun story.",
        "at": 0.3,
        "dur": 3.6
       },
       {
-       "speaker": "Omar",
+       "speaker": "Bully",
        "text": "It was a payroll story. Bobby's kids rewrote who signs the checks. The machines never noticed.",
        "at": 4.1,
        "dur": 4.4
@@ -2170,8 +2170,8 @@
      "fov": 38,
      "lines": [
       {
-       "speaker": "Omar",
-       "text": "My brother still thinks in walls. Now he's digging under them. Me? I earned the view.",
+       "speaker": "Bully",
+       "text": "My brother still thinks in walls. Now he's digging under them. Me? I took the view, and the city that comes with it.",
        "at": 0.3,
        "dur": 4.6
       }
@@ -3362,7 +3362,7 @@
       },
       {
        "speaker": "Dogs Commander",
-       "text": "Two teams. Breach, clear, load, gone. We don't steal from them — we liberate.",
+       "text": "Two teams. Breach, clear, load, gone. We don't steal from them, we liberate.",
        "at": 4.5,
        "dur": 3.4
       }
@@ -3474,7 +3474,7 @@
      "lines": [
       {
        "speaker": "Client",
-       "text": "My brother runs a warehouse. The Dogs took it — and him — and nobody will touch them.",
+       "text": "My brother runs a warehouse. The Dogs took it, and him, and nobody will touch them.",
        "at": 0.3,
        "dur": 4.4
       }

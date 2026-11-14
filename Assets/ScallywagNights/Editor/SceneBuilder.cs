@@ -1,5 +1,5 @@
 // Builds Scenes/Miami2099.unity: night lighting (moon, gradient night sky, fog, bloom, fixed exposure),
-// the game bootstrap and build settings. Clear skies, no weather — the established New Miami 2099 look.
+// the game bootstrap and build settings. Clear skies, no weather, the established New Miami 2099 look.
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;

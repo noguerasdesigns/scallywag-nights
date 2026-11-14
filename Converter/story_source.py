@@ -4,12 +4,12 @@ events for Scallywag Nights: Miami 2099. Canon (who is who, who is allied) lives
 this file is the story told with it. All writing is original. Edit here and rerun:
     python3 Converter/story_source.py
 Canon guardrails kept by this data (and enforced in code where possible):
-  * Bully and Papo are God Tier — never targets, never beaten, Brickell stays theirs.
+  * Bully and Papo are God Tier, never targets, never beaten, Brickell stays theirs.
   * Big Bro leads the OT Boys; ThaiKy leads the Ocho Kings; Ben leads the Dragons; Chen hides what he wants.
   * Weston, Fi and Finley are rogues for hire; Damien is the Brickell Bay Butcher; ATF/DEA/FBI are outsiders.
   * The Port has no nightclub. Proph's yacht floats. Overtown never gets fixed.
 Signature scenes (canon Part 10) -> cinematic ids:
-  1 brothers_who_saved_miami  2 kings_of_brickell  3 retired_legend  4 beneath_the_city  5 hacker_prince
+  1 brothers_who_saved_miami  2 kings_of_brickell  3 retired_legend (Bully, born Omar)  4 beneath_the_city  5 hacker_prince
   6 ink_and_information  7 gone_fishing  8 special_delivery  9 king_of_overtown  10 blood_of_the_dragon
   11 silent_assassin  12 dogs_of_war  13 burned_operatives  14 brickell_bay_butcher  15 federal_eyes
   16 ai_commissioner  17 djs_empire  18 vibes
@@ -73,13 +73,13 @@ C = []
 
 # 1 · The Brothers Who Saved Miami  (chains into 2)
 C.append(cine("brothers_who_saved_miami", [
-    actor("bob", "bob", "~yacht", (-4, 0, -14), 90, "talk"), actor("omar", "omar", "~yacht", (-2.6, 0, -13.2), 250, "talk"),
+    actor("bob", "bob", "~yacht", (-4, 0, -14), 90, "talk"), actor("omar", "bully", "~yacht", (-2.6, 0, -13.2), 250, "talk"),
 ], [
     shot("tower", (1300, 60, -1300), (900, 40, -900), (0, 10, 0), 8, 45, [
         sub(N, "World War Four ended the old map. The ocean finished the job.", 0.8, 3.6),
         sub(N, "The Keys went first. Then the coast. Then most of Miami.", 4.6, 3.2)], title="2081 · THE WAR", fadeIn=True),
     shot("~yacht", (-12, 2.6, -24), (-9, 2.4, -19), (-3, 1.6, -13.5), 8, 40, [
-        sub(N, "Two brothers got rich selling guns to the rebellion: Bob and Omar.", 0.4, 3.6),
+        sub(N, "Two brothers got rich selling guns to the rebellion: Bob and Omar, the man New Miami now calls Bully.", 0.4, 3.6),
         sub("Bob", "Everybody's going to need walls, Omar. Big ones.", 4.2, 3.4)]),
     close("omar", [sub("Omar", "Then we sell them walls, too.", 0.3, 2.6),
                    sub(N, "They built the flood walls with war money. The water stopped at their line.", 3.0, 3.8)], 7, -1),
@@ -107,13 +107,13 @@ C.append(cine("kings_of_brickell", [
 
 # 3 · The Retired Legend
 C.append(cine("retired_legend", [
-    actor("me", "$player", "player"), actor("omar", "omar", "skydeck:bar", (0.5, 0, 1.2), 200, "talk"),
+    actor("me", "$player", "player"), actor("omar", "bully", "skydeck:bar", (0.5, 0, 1.2), 200, "talk"),
     actor("blondie", "blondie", "skydeck:bar", (-1.4, 0, 1.8), 150), actor("coco", "coco", "skydeck:bar", (1.8, 0, 2.4), 220),
 ], [
-    shot("skydeck", (30, 14, 30), (14, 6, 14), (0, 1, 0), 5, 50, [], title="THE RETIRED LEGEND", fadeIn=True),
-    close("omar", [sub("Omar", "People ask me how we got the police. They expect a gun story.", 0.3, 3.6),
-                   sub("Omar", "It was a payroll story. Bobby's kids rewrote who signs the checks. The machines never noticed.", 4.1, 4.4)], 9),
-    close("omar", [sub("Omar", "My brother still thinks in walls. Now he's digging under them. Me? I earned the view.", 0.3, 4.6)], 6, -1, fadeOut=True),
+    shot("skydeck", (30, 14, 30), (14, 6, 14), (0, 1, 0), 5, 50, [], title="THE KING WHO WAS OMAR", fadeIn=True),
+    close("omar", [sub("Bully", "People ask me how we got the police. They expect a gun story.", 0.3, 3.6),
+                   sub("Bully", "It was a payroll story. Bobby's kids rewrote who signs the checks. The machines never noticed.", 4.1, 4.4)], 9),
+    close("omar", [sub("Bully", "My brother still thinks in walls. Now he's digging under them. Me? I took the view, and the city that comes with it.", 0.3, 4.6)], 6, -1, fadeOut=True),
 ]))
 
 # 4 · Beneath the City
@@ -207,7 +207,7 @@ C.append(cine("dogs_of_war", [
     shot("~zone:2", (40, 60, -60), (15, 18, -25), (0, 2, 0), 5, 50, [], title="DOGS OF WAR", fadeIn=True),
     shot(None, (0.8, 1.7, 3.2), (0.6, 1.7, 2.5), (0, 1.5, -1), 7, 42, [
         sub("Dogs Commander", "Dragons are sitting on a warehouse of rifles in Edgewater. They think the war's over.", 0.3, 4.0),
-        sub("Dogs Commander", "Two teams. Breach, clear, load, gone. We don't steal from them — we liberate.", 4.5, 3.4)], lookAt="me", fadeOut=True),
+        sub("Dogs Commander", "Two teams. Breach, clear, load, gone. We don't steal from them, we liberate.", 4.5, 3.4)], lookAt="me", fadeOut=True),
 ]))
 
 # 13 · The Burned Operatives
@@ -216,7 +216,7 @@ C.append(cine("burned_operatives", [
     actor("client", "scallywag", "player", (0.2, 0, 3.4), 180, "talk"),
 ], [
     shot("~zone:5", (-30, 40, -40), (-12, 14, -18), (0, 2, 0), 5, 50, [], title="THE BURNED OPERATIVES", fadeIn=True),
-    close("client", [sub("Client", "My brother runs a warehouse. The Dogs took it — and him — and nobody will touch them.", 0.3, 4.4)], 5),
+    close("client", [sub("Client", "My brother runs a warehouse. The Dogs took it, and him, and nobody will touch them.", 0.3, 4.4)], 5),
     close("me", [sub("Weston", "When you're burned, you don't get backup. You get whatever's in the trunk.", 0.3, 3.8),
                  sub("Fi", "And what's in my trunk is extremely effective.", 4.3, 2.6)], 7.5),
     close("fin", [sub("Finley", "I know a guy who knows the guy who sells the Dogs their coffee. We'll be inside by lunch.", 0.3, 4.2)], 5, -1, fadeOut=True),
@@ -329,15 +329,15 @@ V = [
         line("Big Bro", "Outlanders in my building?", choices=[
             choice("\"Then we clear it and every corner sees us do it.\"", None, "bb_public", {"ot-boys": 5}),
             choice("\"Quiet. Clear it, take the box, let the rumour do the work.\"", None, "bb_quiet")]),
-        line("Dre", "Bar on the corner first — the owner's two weeks behind. Then the stash house."),
+        line("Dre", "The bar at {at:~store:Cobalt Quarter Neighborhood Bar 014} first, the owner's two weeks behind. Then the stash house."),
     ]),
     conv("bb_owner", [
-        line("Bar owner", "Big Bro, I swear, Thursday —"),
+        line("Bar owner", "Big Bro, I swear, Thursday -"),
         line("Big Bro", "It's always Thursday. Today it's today."),
         line("Bar owner", "Okay. Okay. It's in the register. All of it."),
     ]),
     conv("bb_raid", [
-        line("Dre", "ThaiKy's people move product off a truck behind Calle Eight Market. Scallywag product."),
+        line("Dre", "ThaiKy's people move product off a truck behind Calle Eight Market, {at:~store:Calle Eight Market}. Scallywag product."),
         line("Big Bro", "Ocho Kings guarding Scallywag trucks. In my city.", choices=[
             choice("\"We take the trucks. All of them.\"", None, "bb_greedy", {"ocho-kings": -15}),
             choice("\"We take the cargo and leave ThaiKy a message.\"", None, "bb_message", {"ocho-kings": -10, "ot-boys": 5})]),
@@ -350,7 +350,7 @@ V = [
         line("ThaiKy", "You said Thursday, trucks, and Big Bro. The needle doesn't lie. Neither should you.", choices=[
             choice("\"Relax. This stays between you and my chair.\"", None, "th_gentle", {"ocho-kings": 5}),
             choice("\"Who else is coming with him?\"", None, "th_press")]),
-        line("Client", "Crew of five. Tonight, not Thursday. Behind Calle Eight Market. Please don't tell him it was me."),
+        line("Client", "Crew of five. Tonight, not Thursday. Behind Calle Eight Market, {at:~store:Calle Eight Market}. Please don't tell him it was me."),
         line("ThaiKy", "Tell who? I'm just a tattoo artist."),
     ]),
     conv("pr_josh", [
@@ -368,11 +368,11 @@ V = [
     conv("jo_proph", [
         line("Proph", "It came up dry. Feels like it's worth more than the yacht."),
         line("Joshua", "Who's buying?"),
-        line("Proph", "Big Bro's people, behind the Overtown bar. Cash on the counter. Scallywags get their cut either way."),
+        line("Proph", "Big Bro's people, at the bar on {at:~store:Cobalt Quarter Neighborhood Bar 014}. Cash on the counter. Scallywags get their cut either way."),
         line("Joshua", "And the cops?", choices=[
             choice("\"Cops don't stop a Scallywag truck.\"", None, "jo_bold"),
             choice("\"I'll drive like my grandmother.\"", None, "jo_careful")]),
-        line("Proph", "It's not the cops I'm worried about. Stay off the radar anyway — no heat, Joshua."),
+        line("Proph", "It's not the cops I'm worried about. Stay off the radar anyway, no heat, Joshua."),
     ]),
     conv("jo_buyer", [
         line("OT buyer", "Moving company?"),
@@ -380,7 +380,7 @@ V = [
         line("OT buyer", "You're funny. Cash is in the box. Tell Proph thanks."),
     ]),
     conv("we_witness", [
-        line("Fi", "Two Dogs by the van are talking about tonight. Get close. Don't get seen."),
+        line("Fi", "Two Dogs by the van at {at:~store:Club Space} are talking about tonight. Get close. Don't get seen."),
         line("Finley", "I'll be on the roof eating something. Professionally."),
     ]),
     conv("we_brother", [
@@ -401,7 +401,7 @@ V = [
         line("The Fugitive", "Every name, no second tries, no funeral for us."),
         line("Broker", "And two names that are never on any list in this city, for any price."),
         line("The Fugitive", "Bully and Papo. I can read."),
-        line("Broker", "First name: an Outlander chief in the outskirts who's been taking people off the highway. Guarded. Unstable.", choices=[
+        line("Broker", "First name: an Outlander chief camped out past {at:outskirts}, taking people off the highway. Guarded. Unstable.", choices=[
             choice("\"Unstable I can work with.\"", None, "rn_cool"),
             choice("\"Double the fee for 'unstable'.\"", None, "rn_greedy")]),
         line("Broker", "Die and the list wins. Don't let the list win."),
@@ -409,7 +409,7 @@ V = [
     conv("dm_overheard", [
         line("Marcus Hale", "She'll pay. They always pay when you visit the kids' school."),
         line("Hired muscle", "Same time Thursday?"),
-        line("Marcus Hale", "Same time every Thursday. Collections, then the bayside lot, alone. I like the quiet."),
+        line("Marcus Hale", "Same time every Thursday. Collections, then the bayside lot by {at:~yacht}, alone. I like the quiet."),
         line("Hired muscle", "You sure you don't want us there?"),
         line("Marcus Hale", "Who in Brickell would touch me?"),
     ]),
@@ -419,7 +419,7 @@ V = [
         line("Auntie Lin", "You have your father's face. Did anyone ever tell you that?", choices=[
             choice("\"No. Nobody talks about him.\"", None, "ch_quiet"),
             choice("\"(Say nothing. Bow.)\"", None, "ch_bow")]),
-        line("Auntie Lin", "Hm. Smart boy. The elders are by the water. Ben wants their answer. Don't interrupt them — just listen for it."),
+        line("Auntie Lin", "Hm. Smart boy. The elders sit by the water at {at:~store:Solstice Signal Neighborhood Bar 216}. Ben wants their answer. Don't interrupt them, just listen for it."),
     ]),
     conv("ch_overheard", [
         line("Elder", "Ben asks for our answer again."),
@@ -435,7 +435,7 @@ V = [
         line("Ben", "Loyal. Good. Bring tea."),
     ]),
     conv("dg_brief", [
-        line("Dogs Commander", "Dragons have rifles stacked behind that gun shop like it's a museum."),
+        line("Dogs Commander", "Dragons have rifles stacked behind the gun shop at {at:~store:Ember Tide Gun Shop 092} like it's a museum."),
         line("Dog", "Rules of engagement?"),
         line("Dogs Commander", "Anything in red armour is hostile. Anything with a trigger is ours."),
     ]),
@@ -448,16 +448,16 @@ V = [
     ]),
     conv("dj_brief", [
         line("The DJ", "You want the job or the speech?"),
-        line("The DJ", "Job, then. Two dealers working Overtown with somebody else's product. Find where they talk business."),
+        line("The DJ", "Job, then. Two dealers working Overtown with somebody else's product, around {at:~store:Cobalt Quarter Neighborhood Bar 014}. Find where they talk business."),
     ]),
     conv("dj_overheard", [
         line("Dealer", "DJ's tax is too high. Big Bro says we sell our own now."),
         line("Dealer", "In the DJ's clubs? That's suicide."),
-        line("Dealer", "Big Bro says the DJ needs Overtown more than Overtown needs him."),
+        line("Dealer", "Big Bro says the DJ needs Overtown more than Overtown needs her."),
     ]),
     conv("bob_hello", [
-        line("Bob", "You're the one Omar said doesn't ask questions."),
-        line("Bob", "Good. Somebody's lifting my tunnel equipment and the Dogs are wearing it."),
+        line("Bob", "You're the one my brother says doesn't ask questions."),
+        line("Bob", "Good. Somebody's lifting my tunnel equipment and the Dogs are wearing it. Last seen at the garage on {at:~store:Velvet Pulse Auto Repair Garage 024}."),
     ]),
 ]
 
@@ -471,7 +471,7 @@ barks = [
 OT_BAR = "~store:Cobalt Quarter Neighborhood Bar 014"
 campaigns = [
     {"id": "bigbro", "title": "Rise of Big Bro", "lead": "bigbro", "tagline": "Overtown first. Then New Miami.", "startAnchor": "~zone:3", "intro": "king_of_overtown",
-     "bio": "Leader of the OT Boys. Big Bro wants every corner in the city — starting with the Ocho Kings' — and he knows exactly who sits above him.", "missions": ["bb_01", "bb_02"]},
+     "bio": "Leader of the OT Boys. Big Bro wants every corner in the city, starting with the Ocho Kings', and he knows exactly who sits above him.", "missions": ["bb_01", "bb_02"]},
     {"id": "thaiky", "title": "Ink and Information", "lead": "thaiky", "tagline": "The chair hears everything.", "startAnchor": "~store:Ink Circuit", "intro": "ink_and_information",
      "bio": "Leader of the Ocho Kings and a Scallywag. His tattoo shop in Little Havana is the best intelligence operation in the city.", "missions": ["th_01"]},
     {"id": "proph", "title": "King of the Water", "lead": "proph", "tagline": "Fishing is the cover. The water is the business.", "startAnchor": "yacht", "intro": "gone_fishing",
@@ -481,7 +481,7 @@ campaigns = [
     {"id": "weston", "title": "Burned in Miami", "lead": "spy", "tagline": "No backup. No allegiance. Just the job.", "startAnchor": "~zone:5", "intro": "burned_operatives", "companions": ["fi", "finley"],
      "bio": "A disavowed operative working for whoever needs him, with Fi and Finley at his side. No faction owns them.", "missions": ["we_01"]},
     {"id": "damien", "title": "The Brickell Bay Butcher", "lead": "damien", "tagline": "Learn the routine. The routine does the rest.", "startAnchor": "~zone:1", "intro": "brickell_bay_butcher",
-     "bio": "A polite, forgettable man with an ordinary job — and a second life the city only knows by its nickname.", "missions": ["dm_01"]},
+     "bio": "A polite, forgettable man with an ordinary job, and a second life the city only knows by its nickname.", "missions": ["dm_01"]},
     {"id": "artist", "title": "Vibes Across Miami", "lead": "artist", "tagline": "One hundred walls. One name.", "startAnchor": "~zone:3", "intro": "vibes",
      "bio": "The Artist wants to be the most recognised name on New Miami's walls. Every tag is saved; the drones are watching.", "missions": ["ar_01", "ar_02"]},
     {"id": "rednotice", "title": "Red Notice", "lead": "rednotice", "tagline": "Every name on the list. Don't die.", "startAnchor": "outskirts", "intro": None, "noDeath": True,
@@ -494,13 +494,13 @@ campaigns = [
     {"id": "dogs", "title": "Dogs of War", "lead": "dog1", "tagline": "Raid. Load. Gone.", "startAnchor": "~zone:2", "intro": "dogs_of_war", "companions": ["dog2", "dog3"],
      "bio": "Ex-military militia running Downtown, raiding every rival armoury they can find on the way to taking the whole city.", "missions": ["dg_01"]},
     {"id": "bobby", "title": "The Hacker Prince", "lead": "bobbybeyond", "tagline": "Every camera answers to him. Almost.", "startAnchor": "tower", "intro": "hacker_prince",
-     "bio": "Bob and Omar's protégé, director of the Scallywag Network. He helped take the police; now someone is trying to take it from him.", "missions": ["bo_01"]},
+     "bio": "Bob and Bully's protégé, director of the Scallywag Network. He helped take the police; now someone is trying to take it from him.", "missions": ["bo_01"]},
 ]
 
 # ---------------------------------------------------------------- missions
 missions = [
     # ---- Big Bro ----
-    {"id": "bb_01", "campaign": "bigbro", "category": "story", "title": "Overtown Pays", "description": "Make every corner of Overtown pay Big Bro — starting with the bar and the stash house.", "rewardCash": 450,
+    {"id": "bb_01", "campaign": "bigbro", "category": "story", "title": "Overtown Pays", "description": "Make every corner of Overtown pay Big Bro, starting with the bar and the stash house.", "rewardCash": 450,
      "rep": [{"faction": "ot-boys", "delta": 10}, {"faction": "outlanders", "delta": -10}], "onComplete": "bb_01_end", "objectives": [
         obj("talk", "Meet Dre on the block", anchor="~zone:3", npc="otboy1", npcName="Dre", conversation="bb_dre"),
         obj("talk", "Collect from the bar owner", anchor="inside:Cobalt Quarter Neighborhood Bar 014", npc="scallywag", npcName="Bar owner", conversation="bb_owner"),
@@ -517,7 +517,7 @@ missions = [
     # ---- ThaiKy ----
     {"id": "th_01", "campaign": "thaiky", "category": "investigation", "title": "The Chair Hears Everything", "description": "A client talks too much in ThaiKy's chair. Big Bro is coming for Calle Ocho tonight.", "rewardCash": 500,
      "rep": [{"faction": "ocho-kings", "delta": 10}, {"faction": "ot-boys", "delta": -15}, {"faction": "scallywags", "delta": 5}], "onComplete": "th_01_end", "objectives": [
-        obj("talk", "Finish the tattoo — and the conversation", anchor="inside:Ink Circuit", npc="otboy4", npcName="Client", conversation="th_client"),
+        obj("talk", "Finish the tattoo, and the conversation", anchor="inside:Ink Circuit", npc="otboy4", npcName="Client", conversation="th_client"),
         obj("goto", "Get behind Calle Eight Market before the OT Boys", anchor="~store:Calle Eight Market", radius=25),
         obj("kill", "Stop the OT Boys raid", anchor="~store:Calle Eight Market", faction="ot-boys", chars=["otboy1", "otgirl2", "otboy4", "otgirl3"], count=5),
         obj("goto", "Back to the shop", anchor="~store:Ink Circuit", radius=6)]},
@@ -534,7 +534,7 @@ missions = [
      "rep": [{"faction": "scallywags", "delta": 5}, {"faction": "ot-boys", "delta": 5}], "onComplete": "jo_01_end", "objectives": [
         obj("talk", "Get the package from Proph", anchor="yacht", npc="proph", npcName="Proph", conversation="jo_proph"),
         obj("collect", "Load the package", anchor="~yacht", label="the package"),
-        obj("goto", "Deliver to the bar in Overtown — no police heat", anchor=OT_BAR, radius=12, undetected=True),
+        obj("goto", "Deliver to the bar in Overtown, no police heat", anchor=OT_BAR, radius=12, undetected=True),
         obj("talk", "Hand it over", anchor=OT_BAR, npc="otboy4", npcName="OT buyer", conversation="jo_buyer", undetected=True)]},
     # ---- Weston ----
     {"id": "we_01", "campaign": "weston", "category": "investigation", "title": "Burned", "description": "A client's brother is held by the Dogs in a warehouse full of stolen police rifles. Find out where, then get him out.", "rewardCash": 650,
@@ -549,7 +549,7 @@ missions = [
     # ---- Damien ----
     {"id": "dm_01", "campaign": "damien", "category": "stealth", "title": "Thursday", "description": "Marcus Hale, loan shark. Learn his routine, wait for him to be alone, and leave nothing behind.", "rewardCash": 0,
      "onComplete": "dm_01_end", "objectives": [
-        obj("eavesdrop", "Learn Hale's routine — listen without being noticed", anchor="~store:Velvet Relay Cigar Lounge 328", npc="hale", npcName="Marcus Hale", chars=["bodyguard"], label="Hired muscle", faction="civilian", conversation="dm_overheard", seconds=18, radius=10, undetected=True),
+        obj("eavesdrop", "Learn Hale's routine, listen without being noticed", anchor="~store:Velvet Relay Cigar Lounge 328", npc="hale", npcName="Marcus Hale", chars=["bodyguard"], label="Hired muscle", faction="civilian", conversation="dm_overheard", seconds=18, radius=10, undetected=True),
         obj("goto", "Get to the bayside lot before Hale does", anchor="~yacht", radius=25),
         obj("wait", "Wait in the dark", seconds=6),
         obj("takedown", "Take Hale from behind. No witnesses (crouch with C)", anchor="~yacht", npc="hale", npcName="Marcus Hale", faction="civilian", chars=["bodyguard"], guards=1, undetected=True),
@@ -592,16 +592,16 @@ missions = [
         obj("goto", "Move on the Edgewater armoury", anchor="~store:Ember Tide Gun Shop 092", radius=30),
         obj("kill", "Clear the Dragons", anchor="~store:Ember Tide Gun Shop 092", faction="the-dragons", chars=["dragon1", "dragon2", "dragon3", "dragon4"], count=6),
         obj("collect", "Load the rifle crates", anchor="~store:Ember Tide Gun Shop 092", label="the rifle crates"),
-        obj("escape", "Exfil — get clear of Edgewater", radius=300)]},
+        obj("escape", "Exfil, get clear of Edgewater", radius=300)]},
     # ---- Bobby ----
     {"id": "bo_01", "campaign": "bobby", "category": "hacking", "title": "Ghost in the Grid", "description": "Someone is using Bobby's own access to read the police AI. Patch three Port camera nodes by hand and trace them.", "rewardCash": 700,
      "rep": [{"faction": "scallywags", "delta": 10}], "onComplete": "bo_01_end", "objectives": [
         obj("cinematic", "", cinematic="ai_commissioner"),
-        obj("hack", "Patch the three camera nodes outside the Port fence — no police heat", anchor="portgate", count=3, seconds=4, undetected=True),
+        obj("hack", "Patch the three camera nodes outside the Port fence, no police heat", anchor="portgate", count=3, seconds=4, undetected=True),
         obj("escape", "Slip away before a patrol sweeps the fence", radius=250, undetected=True)]},
     # ---- side jobs (givers in the world) ----
-    {"id": "om_side", "campaign": "side", "category": "side", "title": "The Retired Legend", "description": "Omar holds court on the Skydeck. Sit down and listen.", "rewardCash": 0,
-     "giver": "omar", "giverName": "Omar", "giverAnchor": "skydeck:bar", "objectives": [obj("cinematic", "", cinematic="retired_legend")]},
+    {"id": "om_side", "campaign": "side", "category": "side", "title": "How We Got the Police", "description": "Bully holds court on the Skydeck. Sit down and listen.", "rewardCash": 0,
+     "giver": "bully", "giverName": "Bully", "giverAnchor": "skydeck:bar", "objectives": [obj("cinematic", "", cinematic="retired_legend")]},
     {"id": "bob_side", "campaign": "side", "category": "side", "title": "Beneath the City", "description": "Somebody is stealing Bob's tunnel equipment. The Dogs are wearing it.", "rewardCash": 600,
      "giver": "bob", "giverName": "Bob", "giverAnchor": "~zone:1", "giverConversation": "bob_hello", "rep": [{"faction": "the-dogs", "delta": -10}, {"faction": "scallywags", "delta": 10}], "onComplete": "bob_side_end", "objectives": [
         obj("cinematic", "", cinematic="beneath_the_city"),

@@ -1,11 +1,11 @@
 // People spawned by missions, with real behaviour:
-//  Hostile   — fights the player and companions: keeps a fighting distance, strafes, falls back when hurt,
+//  Hostile  , fights the player and companions: keeps a fighting distance, strafes, falls back when hurt,
 //              only shoots with line of sight, and calls out.
-//  Guard     — patrols around a post; sees with a cone (range, field of view, line of sight). A detection meter
+//  Guard    , patrols around a post; sees with a cone (range, field of view, line of sight). A detection meter
 //              fills while the player is seen (faster when close, slower when crouched); full = alarm.
-//  Target    — like a guard but the mission's mark; Damien sedates them from behind (G) while unseen.
-//  Companion — follows the player, fights hostiles in sight, regroups when the player moves on.
-//  Neutral   — stands and talks (mission contacts).
+//  Target   , like a guard but the mission's mark; Damien sedates them from behind (G) while unseen.
+//  Companion, follows the player, fights hostiles in sight, regroups when the player moves on.
+//  Neutral  , stands and talks (mission contacts).
 using System.Collections.Generic;
 using UnityEngine;
 using ScallywagNights.Characters;
@@ -17,9 +17,10 @@ namespace ScallywagNights.Story
     {
         public enum Role { Neutral, Hostile, Guard, Target, Companion }
         public Role role; public string displayName, faction; public Actor actor; public Animator anim;
-        public float detection; public bool alerted, sedated; public System.Action<MissionNPC> onAlarm;
+        public float detection; public bool alerted, sedated, takenDown; public System.Action<MissionNPC> onAlarm;
         public static readonly List<MissionNPC> All = new List<MissionNPC>();
-        CharacterController cc; Vector3 home; float nextShot, strafe, nextThink, barkAt, deadAt, patrolAngle; Vector3 goal; Actor enemy;
+        public bool stationary;
+        float homeYaw, fidgetYaw, nextFidget; CharacterController cc; Vector3 home; float nextShot, strafe, nextThink, barkAt, deadAt, patrolAngle; Vector3 goal; Actor enemy;
         static readonly int SpeedId = Animator.StringToHash("Speed");
 
         public static MissionNPC Spawn(string character, Vector3 at, float yaw, Role role, string faction, string name, Transform parent)
@@ -29,11 +30,11 @@ namespace ScallywagNights.Story
             if (Canon.GodTier(character) && role != Role.Neutral && role != Role.Companion) { Debug.LogError($"[canon] refused to spawn God Tier '{character}' as {role}"); role = Role.Neutral; }
             var root = new GameObject(name ?? character); root.transform.SetParent(parent, false); root.transform.SetPositionAndRotation(Anchors.Ground(at) + Vector3.up * 0.05f, Quaternion.Euler(0, yaw, 0));
             var model = cast.Spawn(character, root.transform.position, root.transform.rotation, root.transform);
-            var n = root.AddComponent<MissionNPC>(); n.role = role; n.faction = faction; n.displayName = name ?? (cast.Get(character)?.displayName ?? character);
+            var n = root.AddComponent<MissionNPC>(); n.role = role; n.faction = faction; n.displayName = name ?? ((role == Role.Guard || role == Role.Hostile) ? Factions.Name(faction) : (cast.Get(character)?.displayName ?? character));   // rank-and-file never borrow a named character's identity
             n.cc = root.AddComponent<CharacterController>(); n.cc.height = 1.8f; n.cc.radius = 0.3f; n.cc.center = new Vector3(0, 0.9f, 0); n.cc.stepOffset = 0.4f;
             n.actor = root.AddComponent<Actor>(); n.actor.Setup(character, faction, role == Role.Companion ? 160 : role == Role.Target ? 120 : 100);
             n.anim = model ? model.GetComponentInChildren<Animator>() : null; if (n.anim) { n.anim.cullingMode = AnimatorCullingMode.AlwaysAnimate; n.anim.SetBool("Grounded", true); }
-            n.home = root.transform.position; n.patrolAngle = Random.value * 6.28f;
+            n.home = root.transform.position; n.homeYaw = n.fidgetYaw = yaw; n.nextFidget = Time.time + Random.Range(2f, 6f); n.patrolAngle = Random.value * 6.28f;
             n.actor.onDamaged = (from, amt) => { if (from != null && from != n.actor) { n.enemy = from; if (role == Role.Guard || role == Role.Target) n.Alarm(); } };
             n.actor.onDied = from => { n.deadAt = Time.time; if (n.anim) n.anim.enabled = false; n.cc.enabled = false; if (from != null && from.isPlayer) Police.Crime(n.actor, true); };
             return n;
@@ -58,7 +59,7 @@ namespace ScallywagNights.Story
         }
 
         // A silent takedown from behind: the target drops without a shot fired, so nobody calls the police.
-        public void Takedown() { if (Factions.Invincible(actor.characterId)) return; actor.invincible = false; actor.health = 0; actor.dead = true; if (anim) anim.enabled = false; cc.enabled = false; deadAt = Time.time; transform.rotation = Quaternion.Euler(-85, transform.eulerAngles.y, 0); transform.position += Vector3.up * 0.25f; }
+        public void Takedown() { if (Factions.Invincible(actor.characterId)) return; takenDown = true; actor.invincible = false; actor.health = 0; actor.dead = true; if (anim) anim.enabled = false; cc.enabled = false; deadAt = Time.time; transform.rotation = Quaternion.Euler(-85, transform.eulerAngles.y, 0); transform.position += Vector3.up * 0.25f; }
 
         void Update()
         {
@@ -72,6 +73,16 @@ namespace ScallywagNights.Story
             if (Time.time > nextThink) { nextThink = Time.time + 0.2f; Think(player, pp); }
             switch (role)
             {
+                case Role.Neutral:
+                    if (Dialogue.Active) break;
+                    {
+                        // waiting for the player: turn to face them as they come close; otherwise glance around and shift weight now and then
+                        var to = pp - pos; to.y = 0; float want;
+                        if (to.magnitude < 6f) want = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg;
+                        else { if (Time.time > nextFidget) { nextFidget = Time.time + Random.Range(3.5f, 8f); fidgetYaw = homeYaw + Random.Range(-50f, 50f); } want = fidgetYaw; }
+                        transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(0, want, 0), 140 * dt);
+                    }
+                    break;
                 case Role.Companion:
                     if (enemy != null && !enemy.dead && Visible(enemy.Chest, 40)) { Face(enemy.transform.position); move = Keep(enemy.transform.position, 9, 4.2f); Shoot(enemy, 0.55f, 9, 0.5f); }
                     else { enemy = null; var d = (pp - pos); d.y = 0; if (d.magnitude > 3.5f) { move = d.normalized * Mathf.Min(6, d.magnitude * 1.4f); Face(pp); } }
@@ -82,14 +93,15 @@ namespace ScallywagNights.Story
                     {
                         Face(enemy.transform.position); float hp = actor.health / actor.maxHealth;
                         move = hp < 0.35f ? (pos - enemy.transform.position).normalized * 4f : Keep(enemy.transform.position, 11, 3.6f);   // fall back when hurt
-                        Shoot(enemy, 0.85f, 7, 0.38f); Bark("combat");
+                        Shoot(enemy, 1.3f, 5, 0.3f); Bark("combat");   // a crew of five should take ~10 s to drop a player standing in the open
                     }
                     break;
                 case Role.Guard:
                 case Role.Target:
-                    if (alerted && player != null && !player.dead) { enemy = player; Face(pp); move = Keep(pp, 10, 3.6f); Shoot(player, 0.9f, 6, 0.35f); }
+                    if (alerted && player != null && !player.dead) { enemy = player; Face(pp); move = Keep(pp, 10, 3.6f); Shoot(player, 1.25f, 5, 0.3f); }
                     else
                     {
+                        if (stationary) break;   // people mid-conversation stay put, facing each other
                         // patrol a slow circuit around the post
                         patrolAngle += dt * 0.12f; var target = home + new Vector3(Mathf.Cos(patrolAngle), 0, Mathf.Sin(patrolAngle)) * 4f; var d = target - pos; d.y = 0;
                         if (d.magnitude > 0.4f) { move = d.normalized * 1.2f; Face(pos + d); }

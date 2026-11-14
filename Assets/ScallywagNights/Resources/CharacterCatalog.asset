@@ -59,8 +59,8 @@ MonoBehaviour:
     stationary: 0
   - id: bully
     displayName: Bully
-    realName: Bully
-    group: Supreme overlord, Scallywag Industries
+    realName: Omar
+    group: "Co-founder \xB7 supreme overlord, Scallywag Industries"
     faction: scallywags
     sex: m
     heightCm: 178
@@ -444,7 +444,7 @@ MonoBehaviour:
     stationary: 0
   - id: dj
     displayName: The DJ
-    realName: The DJ
+    realName: Sofia Moretti
     group: Club drug trade
     faction: civilian
     sex: f
@@ -495,17 +495,6 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 551788112721837084, guid: 1d95ee7f0b0d74268863c3ed8848e943, type: 3}
     avatar: {fileID: 9000000, guid: ae2555c25cae64832b22c3b4045f9bd0, type: 2}
-    playable: 0
-    stationary: 0
-  - id: omar
-    displayName: Omar
-    realName: Omar
-    group: Co-founder, retired
-    faction: scallywags
-    sex: m
-    heightCm: 178
-    prefab: {fileID: 4653778651760392099, guid: 38c16aec4f7a74517ae9d1188a01fb8b, type: 3}
-    avatar: {fileID: 9000000, guid: 37994eaee9c9b44209e53f51e5d23e34, type: 2}
     playable: 0
     stationary: 0
   - id: ben

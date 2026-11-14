@@ -106,3 +106,16 @@ one slot), phone menus, full map, the macOS app (last built before the stores).
    Artist, Red Notice; fix what breaks.
 2. Bob's tunnel construction site; the DJ's side job.
 3. Player vehicles and hover rules (§15), then Joshua's truck.
+
+## Session log — 13 Nov 2026 (Phases 3–5)
+
+**Verified in play (bridge harness, 13 Nov evening):**
+- Phase 3: editor Play → street-level Brickell spawn (after the opening has been seen once; PlayerPrefs `seenOpening`, opt out with `editorQuickStart`=0). Third person 4.2 m behind, V/first person at eye height, switch keeps position. Story starts for every campaign on the map (gold = yours, pink = "Play as …" which relaunches as that lead). Walked quay → gangway → yacht deck → ring → E → cinematic → Joshua dialogue → fish ×2 → package → handover (+$30) → Skydeck → complete; Bully side job (+$600). Save/load slot restores missions, cash, position, history. Death → Brickell respawn, −10%.
+- Test harness isolation: any bridge `Diagnostics` call sets `GameState.Harness` → saves go to `harness-save*.json`, city history in memory only; reset every Play. The real `worldHistory` that earlier automated tests had filled was cleared.
+- Phase 4: faction rule matrix (zones 1 Brickell 2 Downtown 3 Overtown 4 Edgewater 5 Little Havana 6 Port); Overtown trespass → bark warning at ~21 m → crew attacks ~6 s later, civilians flee; shipment and raid events run and resolve; Downtown gunfire → camera sighting, wanted 3, units 3→7, search at last known, no tracking after escape; reputation and Overtown building damage survive save/load; Bully/Papo survive 10,000 dmg; 33–49 fps during an event (editor).
+- Not yet tested: leave/return district duplicate check; disguises.
+
+**Changes this session:** ProphYacht (mega yacht), harness isolation, editor quick start, cross-campaign story starts, character id validation, gang hangout crews + closer pedestrian spawns, Big Bro Overtown-only, police heat decay retune, BuildingDamage (Overtown permanent), Diagnostics hooks (NearestGang, Damage, FireAt free-fire).
+
+**Next:** Phase 5 Batch A (player hover-vehicle driving: enter/exit, 5 ft hover, settle on exit, water sinks, chase/cockpit cams, lights, sound), then B–D; then architecture graphics pass.
+- Phase 5 Batch A (hover vehicles), verified: F beside a traffic car takes it (police cruiser = heat; civilian only if witnessed); hover holds 1.45–1.55 m while driving; throttle/brake/steer move it; collisions stop it and cost health; F at low speed exits → car lowers to 0.09 m on the pavement and stays parked ("F · Get in"); driving off the quay over the bay → "no ground" → car sinks → you're put back on the last road. Fishing prompt no longer shows in a car. Not yet verified on screen: cockpit view (V), brake-light swap, engine hum, intersections with player car.
