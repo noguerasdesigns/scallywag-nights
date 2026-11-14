@@ -616,6 +616,56 @@ missions = [
         obj("goto", "Bring the name back to the DJ", anchor="~store:Club Space", radius=10)]},
 ]
 
+# ---- outbreak side jobs (Outlander necromancy; optional, never part of a campaign's main line) ----
+FG, OMG, DC, INK = "cemetery:forgotten", "cemetery:overtown", "cemetery:crypt", "~store:Ink Circuit"
+missions += [
+    {"id": "z_ninja", "campaign": "side", "category": "side", "character": "ninja", "title": "Silent Grave", "description": "Ben wants the Outlanders' resurrection rig at the Forgotten Graves broken before it fires again.", "rewardCash": 900,
+     "giver": "ben", "giverName": "Ben", "giverAnchor": "~zone:4", "giverConversation": "z_ben", "rep": [{"faction": "the-dragons", "delta": 8}, {"faction": "outlanders", "delta": -10}], "objectives": [
+        obj("goto", "Slip into the Forgotten Graves", anchor=FG, radius=26),
+        obj("hack", "Sabotage the rig's med-tech crates", anchor=FG, count=2, seconds=5),
+        obj("outbreak", "The rig misfires and the graves open. Survive", anchor=FG, count=6, label="shambler,crawler,runner"),
+        obj("escape", "Get clear of the cemetery", radius=150)]},
+    {"id": "z_bigbro", "campaign": "side", "category": "side", "character": "bigbro", "title": "Dead Territory", "description": "The dead are coming up out of Overtown's own ground. Big Bro doesn't give up a block to anyone.", "rewardCash": 800,
+     "giver": "otboy1", "giverName": "Dre", "giverAnchor": "~zone:3", "giverConversation": "z_dre", "rep": [{"faction": "ot-boys", "delta": 10}], "objectives": [
+        obj("goto", "Get to the Overtown Memorial Grounds", anchor=OMG, radius=30),
+        obj("outbreak", "Hold Overtown: put every one of them down", anchor=OMG, count=12, label="runner,shambler,brute,crawler")]},
+    {"id": "z_bobby", "campaign": "side", "category": "side", "character": "bobbybeyond", "title": "Patient Zero", "description": "Somebody sold the Outlanders hospital-grade neural kit. Bobby wants the supply chain.", "rewardCash": 1000,
+     "giver": "papo", "giverName": "Papo", "giverAnchor": "skydeck", "giverConversation": "z_papo", "objectives": [
+        obj("goto", "Find the Drowned Crypt", anchor=DC, radius=24),
+        obj("hack", "Pull the device logs off the rig", anchor=DC, count=2, seconds=6),
+        obj("outbreak", "Something heard you. Put them down", anchor=DC, count=7, label="stalker,runner,revenant"),
+        obj("goto", "Bring the logs back to the Skydeck", anchor="skydeck", radius=10)]},
+    {"id": "z_weston", "campaign": "side", "category": "side", "character": "spy", "title": "Containment Contract", "description": "A client who won't give a name is paying to have the Forgotten Graves emptied. Again.", "rewardCash": 1500,
+     "giver": "fi", "giverName": "Fi", "giverAnchor": "~zone:5", "giverConversation": "z_fi", "objectives": [
+        obj("goto", "Get to the Forgotten Graves", anchor=FG, radius=40),
+        obj("outbreak", "Clear the grounds for the client", anchor=FG, count=16, label="runner,shambler,stalker,brute,crawler")]},
+    {"id": "z_thaiky", "campaign": "side", "category": "side", "character": "thaiky", "title": "The Last Customer", "description": "ThaiKy's best source is in the chair when the dead reach Little Havana.", "rewardCash": 900,
+     "giver": "ochoking1", "giverName": "Lalo", "giverAnchor": INK, "giverConversation": "z_lalo", "rep": [{"faction": "ocho-kings", "delta": 8}], "objectives": [
+        obj("talk", "Talk to the customer in the chair", anchor="inside:Ink Circuit", npc="ingrid", npcName="The Customer", conversation="z_customer"),
+        obj("outbreak", "Keep the customer alive", anchor=INK, count=10, label="runner,shambler,crawler", npc="ingrid", npcName="The Customer")]},
+    {"id": "z_bob", "campaign": "side", "category": "side", "title": "Dead Below", "description": "Bob's tunnel crew broke into old graves. What came out is heading for the boring machine.", "rewardCash": 1200,
+     "giver": "bob", "giverName": "Bob", "giverAnchor": "~zone:1", "giverConversation": "z_bob", "requires": ["bob_side"], "rep": [{"faction": "scallywags", "delta": 5}], "objectives": [
+        obj("goto", "Get down to the tunnel mouth", anchor="~zone:1", radius=15),
+        obj("outbreak", "Hold the tunnel mouth", anchor="~zone:1", count=12, label="crawler,shambler,brute,crawler")]},
+]
+V += [
+    conv("z_ben", [line("Ben", "The Outlanders built a machine that wakes the dead, and the dead don't know whose side anyone is on."),
+                   line("Ben", "Forgotten Graves, out past Little Havana. Break the rig quietly. If it fires, don't be standing near it.")]),
+    conv("z_dre", [line("Dre", "Big Bro, they're coming up out of the memorial grounds. Our ground."),
+                   line("Big Bro", "Then it's our problem. Get everybody with a gun.")]),
+    conv("z_papo", [line("Papo", "Bobby. Somebody sold the Outlanders hospital neural kit. Serial numbers mean a supply chain."),
+                    line("Papo", "There's a rig in the Drowned Crypt downtown. Pull its logs and find me patient zero.")]),
+    conv("z_fi", [line("Fi", "Client wants the Forgotten Graves emptied. Cash up front, no name."),
+                  line("Weston", "No name usually means the client made the problem."),
+                  line("Fi", "Then we get paid twice.")]),
+    conv("z_lalo", [line("Lalo", "ThaiKy, your two o'clock is in the chair. Says he's got the Dragons' shipping schedule."),
+                    line("Lalo", "And there's people on Calle Ocho walking wrong. Like they forgot how.")]),
+    conv("z_customer", [line("The Customer", "Finish the line work and I'll give you the whole schedule. Every boat."),
+                        line("The Customer", "What's that noise outside?")]),
+    conv("z_bob", [line("Bob", "My crew cut into an old burial vault under the tunnel. Something's walking up the shaft."),
+                   line("Bob", "That machine cost more than this block. Nothing touches it.")]),
+]
+
 events = [
     {"id": "federal_pressure", "requires": ["pr_01", "jo_01"], "cinematic": "federal_eyes", "banner": "FEDERAL PRESSURE · the feds are watching the water"},
     {"id": "dogs_raid_fallout", "requires": ["dg_01"], "cinematic": "dogs_raid_fallout", "banner": "EDGEWATER · Ben wants a name"},

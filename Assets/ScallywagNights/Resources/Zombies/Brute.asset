@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfceddfe02f6442c299d77e03008f322, type: 3}
+  m_Name: Brute
+  m_EditorClassIdentifier: ScallywagNights::ScallywagNights.Outbreak.ZombieDefinition
+  id: brute
+  displayName: Brute
+  weight: 10
+  elite: 0
+  gait: 0
+  speedMultiplier: 2.6714287
+  roamSpeed: 1.1
+  climbSpeed: 2.4
+  health: 260
+  damage: 16
+  attackRange: 2
+  attackCooldown: 1.7
+  knockback: 2.5
+  detectRange: 28
+  memorySeconds: 5
+  ambush: 0
+  advancedPursuit: 0
+  modelIds:
+  - bodyguard
+  tint: {r: 0.48, g: 0.52, b: 0.46, a: 1}
+  scale: 1.18
+  groans: []
+  attacks: []
+  deaths: []
+  riseTrigger: 
+  attackTriggers: Hook,Kick
+  hitTrigger: 
+  deathTrigger: Die

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfceddfe02f6442c299d77e03008f322, type: 3}
+  m_Name: Crawler
+  m_EditorClassIdentifier: ScallywagNights::ScallywagNights.Outbreak.ZombieDefinition
+  id: crawler
+  displayName: Crawler
+  weight: 15
+  elite: 0
+  gait: 2
+  speedMultiplier: 0.45
+  roamSpeed: 0.4
+  climbSpeed: 2.4
+  health: 35
+  damage: 5
+  attackRange: 1.3
+  attackCooldown: 1
+  knockback: 0
+  detectRange: 14
+  memorySeconds: 5
+  ambush: 0
+  advancedPursuit: 0
+  modelIds:
+  - outlander2
+  - ingrid
+  - dex
+  tint: {r: 0.45, g: 0.5, b: 0.45, a: 1}
+  scale: 1
+  groans: []
+  attacks: []
+  deaths: []
+  riseTrigger: 
+  attackTriggers: Jab,Hook,Cross
+  hitTrigger: Hit
+  deathTrigger: Die

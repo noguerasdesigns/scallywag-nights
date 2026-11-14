@@ -70,6 +70,22 @@ namespace ScallywagNights.Game
             GUI.enabled = true;
             if (GUILayout.Button("Restart the Scallywag leadership campaign", b, GUILayout.Height(30))) { RestartLeadership(); Toggle(false); }
             GUI.enabled = GameState.TestMode; if (GUILayout.Button("Return to normal gameplay", b, GUILayout.Height(30))) { Exit(); Toggle(false); } GUI.enabled = true;
+            // Outbreak dev controls (zombies): rituals, variants, event types, clear, difficulty.
+            var om = ScallywagNights.Outbreak.OutbreakManager.Instance;
+            if (om != null)
+            {
+                GUILayout.Space(6); GUILayout.Label($"Outbreak · {om.settings.difficulty} · {om.Population}/{om.Preset.maxActive} dead walking", h);
+                GUILayout.BeginHorizontal();
+                foreach (var c in om.cemeteries.Values) if (GUILayout.Button("Ritual: " + c.site.displayName.Split(' ')[0], b, GUILayout.Height(26))) { Enter(); om.Begin(ScallywagNights.Outbreak.OutbreakManager.Kind.GraveyardRising, c.site.id); }
+                GUILayout.EndHorizontal(); GUILayout.BeginHorizontal();
+                foreach (var v in om.settings.variants) if (GUILayout.Button(v.displayName, b, GUILayout.Height(26))) { Enter(); om.DevSpawn(v.id, 3); Toggle(false); }
+                GUILayout.EndHorizontal(); GUILayout.BeginHorizontal();
+                foreach (ScallywagNights.Outbreak.OutbreakManager.Kind ok in System.Enum.GetValues(typeof(ScallywagNights.Outbreak.OutbreakManager.Kind))) if (ok != ScallywagNights.Outbreak.OutbreakManager.Kind.Scripted && GUILayout.Button(ok.ToString().Replace("Resurrection", "Res.").Replace("Graveyard", "Grave."), b, GUILayout.Height(26))) { Enter(); om.Begin(ok, null); }
+                GUILayout.EndHorizontal(); GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Clear all zombies", b, GUILayout.Height(26))) om.DevClear();
+                if (GUILayout.Button("Difficulty ▸", b, GUILayout.Height(26))) om.SetDifficulty((ScallywagNights.Outbreak.OutbreakDifficulty)(((int)om.settings.difficulty + 1) % 4));
+                GUILayout.EndHorizontal();
+            }
             GUILayout.Space(8); GUILayout.Label("Test a mission", h);
             scroll = GUILayout.BeginScrollView(scroll);
             foreach (var m in StoryFile.Load().missions ?? new Mission[0])

@@ -42,6 +42,7 @@ namespace ScallywagNights
             new GameObject("Faction Events").AddComponent<FactionEvents>();
             new GameObject("Uzer").AddComponent<Uzer>();
             new GameObject("Player Vehicle").AddComponent<PlayerVehicle>();
+            new GameObject("Outbreaks").AddComponent<ScallywagNights.Outbreak.OutbreakManager>();
             gameObject.AddComponent<GameUI>();
             gameObject.AddComponent<Cinematics>(); gameObject.AddComponent<Dialogue>(); gameObject.AddComponent<Missions>(); gameObject.AddComponent<MainMenu>();
             gameObject.AddComponent<Fishing>(); gameObject.AddComponent<Graffiti>();

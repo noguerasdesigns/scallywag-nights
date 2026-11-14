@@ -1034,6 +1034,233 @@
      "radius": 10
     }
    ]
+  },
+  {
+   "id": "z_ninja",
+   "campaign": "side",
+   "category": "side",
+   "character": "ninja",
+   "title": "Silent Grave",
+   "description": "Ben wants the Outlanders' resurrection rig at the Forgotten Graves broken before it fires again.",
+   "rewardCash": 900,
+   "giver": "ben",
+   "giverName": "Ben",
+   "giverAnchor": "~zone:4",
+   "giverConversation": "z_ben",
+   "rep": [
+    {
+     "faction": "the-dragons",
+     "delta": 8
+    },
+    {
+     "faction": "outlanders",
+     "delta": -10
+    }
+   ],
+   "objectives": [
+    {
+     "type": "goto",
+     "text": "Slip into the Forgotten Graves",
+     "anchor": "cemetery:forgotten",
+     "radius": 26
+    },
+    {
+     "type": "hack",
+     "text": "Sabotage the rig's med-tech crates",
+     "anchor": "cemetery:forgotten",
+     "count": 2,
+     "seconds": 5
+    },
+    {
+     "type": "outbreak",
+     "text": "The rig misfires and the graves open. Survive",
+     "anchor": "cemetery:forgotten",
+     "count": 6,
+     "label": "shambler,crawler,runner"
+    },
+    {
+     "type": "escape",
+     "text": "Get clear of the cemetery",
+     "radius": 150
+    }
+   ]
+  },
+  {
+   "id": "z_bigbro",
+   "campaign": "side",
+   "category": "side",
+   "character": "bigbro",
+   "title": "Dead Territory",
+   "description": "The dead are coming up out of Overtown's own ground. Big Bro doesn't give up a block to anyone.",
+   "rewardCash": 800,
+   "giver": "otboy1",
+   "giverName": "Dre",
+   "giverAnchor": "~zone:3",
+   "giverConversation": "z_dre",
+   "rep": [
+    {
+     "faction": "ot-boys",
+     "delta": 10
+    }
+   ],
+   "objectives": [
+    {
+     "type": "goto",
+     "text": "Get to the Overtown Memorial Grounds",
+     "anchor": "cemetery:overtown",
+     "radius": 30
+    },
+    {
+     "type": "outbreak",
+     "text": "Hold Overtown: put every one of them down",
+     "anchor": "cemetery:overtown",
+     "count": 12,
+     "label": "runner,shambler,brute,crawler"
+    }
+   ]
+  },
+  {
+   "id": "z_bobby",
+   "campaign": "side",
+   "category": "side",
+   "character": "bobbybeyond",
+   "title": "Patient Zero",
+   "description": "Somebody sold the Outlanders hospital-grade neural kit. Bobby wants the supply chain.",
+   "rewardCash": 1000,
+   "giver": "papo",
+   "giverName": "Papo",
+   "giverAnchor": "skydeck",
+   "giverConversation": "z_papo",
+   "objectives": [
+    {
+     "type": "goto",
+     "text": "Find the Drowned Crypt",
+     "anchor": "cemetery:crypt",
+     "radius": 24
+    },
+    {
+     "type": "hack",
+     "text": "Pull the device logs off the rig",
+     "anchor": "cemetery:crypt",
+     "count": 2,
+     "seconds": 6
+    },
+    {
+     "type": "outbreak",
+     "text": "Something heard you. Put them down",
+     "anchor": "cemetery:crypt",
+     "count": 7,
+     "label": "stalker,runner,revenant"
+    },
+    {
+     "type": "goto",
+     "text": "Bring the logs back to the Skydeck",
+     "anchor": "skydeck",
+     "radius": 10
+    }
+   ]
+  },
+  {
+   "id": "z_weston",
+   "campaign": "side",
+   "category": "side",
+   "character": "spy",
+   "title": "Containment Contract",
+   "description": "A client who won't give a name is paying to have the Forgotten Graves emptied. Again.",
+   "rewardCash": 1500,
+   "giver": "fi",
+   "giverName": "Fi",
+   "giverAnchor": "~zone:5",
+   "giverConversation": "z_fi",
+   "objectives": [
+    {
+     "type": "goto",
+     "text": "Get to the Forgotten Graves",
+     "anchor": "cemetery:forgotten",
+     "radius": 40
+    },
+    {
+     "type": "outbreak",
+     "text": "Clear the grounds for the client",
+     "anchor": "cemetery:forgotten",
+     "count": 16,
+     "label": "runner,shambler,stalker,brute,crawler"
+    }
+   ]
+  },
+  {
+   "id": "z_thaiky",
+   "campaign": "side",
+   "category": "side",
+   "character": "thaiky",
+   "title": "The Last Customer",
+   "description": "ThaiKy's best source is in the chair when the dead reach Little Havana.",
+   "rewardCash": 900,
+   "giver": "ochoking1",
+   "giverName": "Lalo",
+   "giverAnchor": "~store:Ink Circuit",
+   "giverConversation": "z_lalo",
+   "rep": [
+    {
+     "faction": "ocho-kings",
+     "delta": 8
+    }
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "text": "Talk to the customer in the chair",
+     "anchor": "inside:Ink Circuit",
+     "npc": "ingrid",
+     "npcName": "The Customer",
+     "conversation": "z_customer"
+    },
+    {
+     "type": "outbreak",
+     "text": "Keep the customer alive",
+     "anchor": "~store:Ink Circuit",
+     "count": 10,
+     "label": "runner,shambler,crawler",
+     "npc": "ingrid",
+     "npcName": "The Customer"
+    }
+   ]
+  },
+  {
+   "id": "z_bob",
+   "campaign": "side",
+   "category": "side",
+   "title": "Dead Below",
+   "description": "Bob's tunnel crew broke into old graves. What came out is heading for the boring machine.",
+   "rewardCash": 1200,
+   "giver": "bob",
+   "giverName": "Bob",
+   "giverAnchor": "~zone:1",
+   "giverConversation": "z_bob",
+   "requires": [
+    "bob_side"
+   ],
+   "rep": [
+    {
+     "faction": "scallywags",
+     "delta": 5
+    }
+   ],
+   "objectives": [
+    {
+     "type": "goto",
+     "text": "Get down to the tunnel mouth",
+     "anchor": "~zone:1",
+     "radius": 15
+    },
+    {
+     "type": "outbreak",
+     "text": "Hold the tunnel mouth",
+     "anchor": "~zone:1",
+     "count": 12,
+     "label": "crawler,shambler,brute,crawler"
+    }
+   ]
   }
  ],
  "conversations": [
@@ -1643,6 +1870,116 @@
     {
      "speaker": "Bob",
      "text": "Good. Somebody's lifting my tunnel equipment and the Dogs are wearing it. Last seen at the garage on {at:~store:Velvet Pulse Auto Repair Garage 024}.",
+     "id": "l1"
+    }
+   ]
+  },
+  {
+   "id": "z_ben",
+   "lines": [
+    {
+     "speaker": "Ben",
+     "text": "The Outlanders built a machine that wakes the dead, and the dead don't know whose side anyone is on.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Forgotten Graves, out past Little Havana. Break the rig quietly. If it fires, don't be standing near it.",
+     "id": "l1"
+    }
+   ]
+  },
+  {
+   "id": "z_dre",
+   "lines": [
+    {
+     "speaker": "Dre",
+     "text": "Big Bro, they're coming up out of the memorial grounds. Our ground.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Big Bro",
+     "text": "Then it's our problem. Get everybody with a gun.",
+     "id": "l1"
+    }
+   ]
+  },
+  {
+   "id": "z_papo",
+   "lines": [
+    {
+     "speaker": "Papo",
+     "text": "Bobby. Somebody sold the Outlanders hospital neural kit. Serial numbers mean a supply chain.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Papo",
+     "text": "There's a rig in the Drowned Crypt downtown. Pull its logs and find me patient zero.",
+     "id": "l1"
+    }
+   ]
+  },
+  {
+   "id": "z_fi",
+   "lines": [
+    {
+     "speaker": "Fi",
+     "text": "Client wants the Forgotten Graves emptied. Cash up front, no name.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Weston",
+     "text": "No name usually means the client made the problem.",
+     "id": "l1"
+    },
+    {
+     "speaker": "Fi",
+     "text": "Then we get paid twice.",
+     "id": "l2"
+    }
+   ]
+  },
+  {
+   "id": "z_lalo",
+   "lines": [
+    {
+     "speaker": "Lalo",
+     "text": "ThaiKy, your two o'clock is in the chair. Says he's got the Dragons' shipping schedule.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Lalo",
+     "text": "And there's people on Calle Ocho walking wrong. Like they forgot how.",
+     "id": "l1"
+    }
+   ]
+  },
+  {
+   "id": "z_customer",
+   "lines": [
+    {
+     "speaker": "The Customer",
+     "text": "Finish the line work and I'll give you the whole schedule. Every boat.",
+     "id": "l0"
+    },
+    {
+     "speaker": "The Customer",
+     "text": "What's that noise outside?",
+     "id": "l1"
+    }
+   ]
+  },
+  {
+   "id": "z_bob",
+   "lines": [
+    {
+     "speaker": "Bob",
+     "text": "My crew cut into an old burial vault under the tunnel. Something's walking up the shaft.",
+     "id": "l0"
+    },
+    {
+     "speaker": "Bob",
+     "text": "That machine cost more than this block. Nothing touches it.",
      "id": "l1"
     }
    ]

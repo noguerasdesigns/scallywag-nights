@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa0fd19e0e3e84153ac1df26e8763fc7, type: 3}
+  m_Name: OutbreakSettings
+  m_EditorClassIdentifier: ScallywagNights::ScallywagNights.Outbreak.OutbreakSettings
+  enabledInFreeRoam: 1
+  difficulty: 1
+  presets:
+  - difficulty: 0
+    zombiesPerRitual: 5
+    intervalGameMinutes: 30
+    maxActive: 30
+    majorChance: 0.1
+  - difficulty: 1
+    zombiesPerRitual: 8
+    intervalGameMinutes: 15
+    maxActive: 60
+    majorChance: 0.25
+  - difficulty: 2
+    zombiesPerRitual: 15
+    intervalGameMinutes: 8
+    maxActive: 100
+    majorChance: 0.45
+  - difficulty: 3
+    zombiesPerRitual: 25
+    intervalGameMinutes: 4
+    maxActive: 150
+    majorChance: 0.75
+  secondsPerGameMinute: 8
+  firstEventGameMinutes: 10
+  ritualSeconds: 20
+  simulationRadius: 170
+  maxSimulated: 36
+  cemeteries:
+  - id: forgotten
+    displayName: Forgotten Graves
+    position: {x: 1225, y: 125}
+    radius: 20
+    primary: 1
+    note: 'Outskirts west of Little Havana: the Outlanders'' main resurrection site.'
+  - id: overtown
+    displayName: Overtown Memorial Grounds
+    position: {x: 1380, y: 1630}
+    radius: 16
+    primary: 0
+    note: Open ground inside OT Boys territory. The real Miami City Cemetery (NE 2nd Ave & NE 18th St) lies north of the mapped area.
+  - id: crypt
+    displayName: Drowned Crypt
+    position: {x: 2400, y: 1230}
+    radius: 14
+    primary: 0
+    note: 'Downtown lot with the crypt''s surface mausoleum. The underground vault interior is NOT built: zombies emerge from the entrance.'
+  variants:
+  - {fileID: 11400000, guid: f2b50c29c4b624f619ae210faea99fab, type: 2}
+  - {fileID: 11400000, guid: a117160e2fd3f4e2ba4a34f0b21d08d7, type: 2}
+  - {fileID: 11400000, guid: 7b50d22b630b3442f968afa99937ed3c, type: 2}
+  - {fileID: 11400000, guid: 6eaca4583c5b9412e96dc6c6b9e2432c, type: 2}
+  - {fileID: 11400000, guid: 2150e176a76084d5aa6537942e955169, type: 2}
+  - {fileID: 11400000, guid: 8bf22622636f841438c6cda9fe5373eb, type: 2}

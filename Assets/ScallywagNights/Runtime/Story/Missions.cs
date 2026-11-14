@@ -29,6 +29,7 @@ namespace ScallywagNights.Story
         public static bool TestInteract;   // test hook: acts as one press of E
         public static float TestHoldUntil;  // test hook: hold E until this time (hacking)
         static bool Interact() { if (TestInteract) { TestInteract = false; return true; } return GameInput.Interact.WasPressedThisFrame(); } readonly List<GameObject> props = new List<GameObject>();
+        ScallywagNights.Outbreak.OutbreakManager.Outbreak horde; MissionNPC protectee;
         MissionNPC contact, mark; GameObject beam, pickup; int startCount; Vector3 escapeFrom; float waitUntil, objectiveStart;
         string barkName, barkText; float barkUntil; bool busy, detected; string myPrompt, baseText;
         readonly List<GameObject> terminals = new List<GameObject>(); readonly List<float> hackProgress = new List<float>(); float eavesdrop; int heardLines; Vector3? tagArea; MissionNPC speakerA, speakerB;
@@ -83,6 +84,10 @@ namespace ScallywagNights.Story
                     { var pl = GameBootstrap.Instance.Player; if (Flat(pl.transform.position - at) < 1.4f) at = Anchors.Ground(pl.transform.position + Quaternion.Euler(0, pl.Yaw, 0) * Vector3.forward * 1.7f); }
                     contact = MissionNPC.Spawn(o.npc, at, Yaw(frame), MissionNPC.Role.Neutral, Factions.Civilian, o.npcName, transform); spawned.Add(contact);
                     if (contact && contact.actor) contact.actor.invincible = true;
+                    Marker = at; break;
+                case "outbreak":   // a scripted horde rises at the anchor; optionally someone (npc) must survive it
+                    { var om = ScallywagNights.Outbreak.OutbreakManager.Instance; horde = om ? om.StartScripted(at, o.count, o.label) : null; }
+                    if (!string.IsNullOrEmpty(o.npc)) { Retire(o.npc); protectee = MissionNPC.Spawn(o.npc, Anchors.Footway(at), Yaw(frame), MissionNPC.Role.Neutral, o.faction, o.npcName, transform); if (protectee) { protectee.stationary = true; spawned.Add(protectee); } }
                     Marker = at; break;
                 case "kill":
                     startCount = o.count;
@@ -158,6 +163,15 @@ namespace ScallywagNights.Story
                         if (Interact() || autoTalk) { autoTalk = false; GameState.Prompt = ""; Dialogue.Instance.Play(o.conversation, contact.gameObject, flag => Next()); }
                     }
                     break;
+                case "outbreak":
+                    {
+                        if (protectee != null && protectee.Dead) { Fail($"{o.npcName ?? "They"} didn't make it."); break; }
+                        if (horde == null) { Next(); break; }
+                        ObjectiveText = $"{baseText}  ({Mathf.Min(horde.killed, o.count)}/{o.count})";
+                        if (horde.Alive > 0 && horde.Alive <= 3) Marker = horde.NearestAlive(p);   // the stragglers: point at them
+                        if (horde.Done || horde.killed >= o.count && horde.Alive == 0 && horde.virtualCount == 0) Next();
+                        break;
+                    }
                 case "kill": { int alive = 0; foreach (var n in spawned) if (n && n.role == MissionNPC.Role.Hostile && !n.Dead) alive++; ObjectiveText = $"{baseText}  ({startCount - alive}/{startCount})"; if (alive == 0) Next(); break; }
                 case "target":
                     if (mark == null || mark.Dead) { if (!string.IsNullOrEmpty(o.npc)) { GameState.SetFlag("eliminated:" + (o.label ?? o.npc)); } Next(); }
@@ -446,6 +460,7 @@ namespace ScallywagNights.Story
             foreach (var n in companions) if (n) Destroy(n.gameObject); companions.Clear();
             foreach (var g in props) if (g) Destroy(g); props.Clear();
             terminals.Clear(); hackProgress.Clear(); speakerA = speakerB = null;
+            if (horde != null && ScallywagNights.Outbreak.OutbreakManager.Instance) ScallywagNights.Outbreak.OutbreakManager.Instance.EndScripted(horde); horde = null; protectee = null;
             Fishing.PackageDue = false; autoTalk = false; contact = mark = null; pickup = null; SetBeam(null); Marker = null; Failed = null;
         }
 

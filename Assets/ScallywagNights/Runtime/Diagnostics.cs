@@ -138,6 +138,26 @@ namespace ScallywagNights
         public static string CarToggle() { ScallywagNights.Game.PlayerVehicle.TestToggle = true; return "ok"; }
         public static string DriveInput(float throttle, float steer, float seconds) { ScallywagNights.Game.PlayerVehicle.TestInput = new Vector2(steer, throttle); ScallywagNights.Game.PlayerVehicle.TestInputUntil = Time.time + seconds; return "ok"; }
         public static string Veh() { var v = ScallywagNights.Game.PlayerVehicle.Instance; return v ? v.Info() + " heat " + ScallywagNights.Game.Police.Heat.ToString("F2") : "none"; }
+        // Outbreak tests
+        static ScallywagNights.Outbreak.OutbreakManager OM => ScallywagNights.Outbreak.OutbreakManager.Instance;
+        public static string Outbreak() => OM ? OM.Status() : "no outbreak manager";
+        public static string OutbreakStart(string kind, string cemetery) { if (!OM) return "none"; var k = (ScallywagNights.Outbreak.OutbreakManager.Kind)System.Enum.Parse(typeof(ScallywagNights.Outbreak.OutbreakManager.Kind), kind); var o = OM.Begin(k, cemetery == "-" ? null : cemetery); return o == null ? "no free cemetery" : $"#{o.id} {o.Label}"; }
+        public static string OutbreakSchedule() { ScallywagNights.Outbreak.OutbreakManager.TestForceSchedule = true; return "ok"; }
+        public static string ZSpawn(string variant, int n) => OM ? OM.DevSpawn(variant, n) : "none";
+        public static string ZSpawnHere(string variant, int n, float dist) => OM ? OM.DevSpawn(variant, n, dist, false) : "none";
+        public static string GodStatus() { var sb = new System.Text.StringBuilder(); foreach (var a in ScallywagNights.Game.Actor.All) if (a.characterId == "bully" || a.characterId == "papo") sb.Append($"{a.characterId} hp {a.health:F0} dead {a.dead} lastHitBy {(a.lastAttacker ? a.lastAttacker.faction : "-")} {(Time.time - a.lastHitTime):F0}s ago; "); return sb.ToString(); }
+        public static string ZKillAll() => OM ? OM.DevKillAll() : "none";
+        public static string ZClear() => OM ? OM.DevClear() : "none";
+        public static string ZDifficulty(int d) { OM.SetDifficulty((ScallywagNights.Outbreak.OutbreakDifficulty)d); return OM.settings.difficulty + " " + JsonUtility.ToJson(OM.Preset); }
+        public static string ZList() { var sb = new System.Text.StringBuilder(); var p = GameBootstrap.Instance.Player.transform.position; foreach (var z in ScallywagNights.Outbreak.Zombie.Live) sb.Append($"{z.def.id} {z.state} {(z.transform.position - p).magnitude:F0}m y{z.transform.position.y:F1} hp{z.actor.health:F0}; "); return sb.Length == 0 ? "none live" : sb.ToString(); }
+        public static string GoCemetery(string id) { var c = OM ? OM.Cemetery(id) : null; if (c == null) return "no cemetery"; var gb = GameBootstrap.Instance; var p = Story.Anchors.Footway(c.Centre + c.transform.forward * -(c.site.radius + 10)); gb.Player.Teleport(p + Vector3.up * 0.3f, 0); return "at " + p + " ground " + Story.Anchors.Ground(c.Centre); }
+        public static string PhysInfo()
+        {
+            var gb = GameBootstrap.Instance; var p = gb.Player.transform.position; var sb = new System.Text.StringBuilder($"player layer {gb.Player.gameObject.layer} ");
+            if (Physics.Raycast(p + Vector3.up * 2, Vector3.down, out var h, 10, ~0, QueryTriggerInteraction.Ignore)) sb.Append($"ground '{h.collider.name}' layer {h.collider.gameObject.layer} type {h.collider.GetType().Name} trigger {h.collider.isTrigger} ignore(0,{h.collider.gameObject.layer})={Physics.GetIgnoreLayerCollision(0, h.collider.gameObject.layer)} ignore(player,ground)={Physics.GetIgnoreLayerCollision(gb.Player.gameObject.layer, h.collider.gameObject.layer)} ");
+            foreach (var z in ScallywagNights.Outbreak.Zombie.Live) { var cc = z.GetComponent<CharacterController>(); sb.Append($"| zombie layer {z.gameObject.layer} cc {cc.enabled} grounded {cc.isGrounded} y {z.transform.position.y:F2} state {z.state} "); break; }
+            return sb.ToString();
+        }
         public static string Census() => ScallywagNights.Traffic.Pedestrians.Census() + " fights " + ScallywagNights.Traffic.Pedestrians.Fights + " fleeing " + ScallywagNights.Traffic.Pedestrians.Fleeing;
         public static string PoliceStatus() => ScallywagNights.Game.Police.Status();
         public static string EventStatus() => World.FactionEvents.Instance ? World.FactionEvents.Instance.Status() : "none";
@@ -168,8 +188,10 @@ namespace ScallywagNights
             {
                 Story.MissionNPC best = null; float bd = 1e9f; var pp = gb.Player.transform.position;
                 foreach (var n in Story.MissionNPC.All) if (n && !n.Dead && (n.role == Story.MissionNPC.Role.Hostile || n.role == Story.MissionNPC.Role.Target)) { float d = (n.transform.position - pp).sqrMagnitude; if (d < bd) { bd = d; best = n; } }
-                if (best == null) { ScallywagNights.Game.PlayerWeapons.TestFireUntil = Time.time + 0.2f; yield return null; continue; }   // no mission target: fire where you face
-                var cam = Camera.main.transform; var to = best.actor.Chest - cam.position;
+                ScallywagNights.Game.Actor aimAt = best ? best.actor : null;
+                if (aimAt == null) { float zd = 60 * 60; foreach (var z in ScallywagNights.Outbreak.Zombie.Live) if (z && !z.Dead && z.state != ScallywagNights.Outbreak.Zombie.State.Resurrect) { float d = (z.transform.position - pp).sqrMagnitude; if (d < zd) { zd = d; aimAt = z.actor; } } }
+                if (aimAt == null) { ScallywagNights.Game.PlayerWeapons.TestFireUntil = Time.time + 0.2f; yield return null; continue; }   // nothing to aim at: fire where you face
+                var cam = Camera.main.transform; var to = aimAt.Chest - cam.position;
                 gb.Player.Yaw = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg; gb.Player.Pitch = -Mathf.Asin(to.normalized.y) * Mathf.Rad2Deg;
                 ScallywagNights.Game.PlayerWeapons.TestFireUntil = Time.time + 0.2f; yield return null;
             }

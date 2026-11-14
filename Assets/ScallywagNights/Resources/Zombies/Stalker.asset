@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfceddfe02f6442c299d77e03008f322, type: 3}
+  m_Name: Stalker
+  m_EditorClassIdentifier: ScallywagNights::ScallywagNights.Outbreak.ZombieDefinition
+  id: stalker
+  displayName: Stalker
+  weight: 5
+  elite: 0
+  gait: 3
+  speedMultiplier: 2.2
+  roamSpeed: 1.1
+  climbSpeed: 2.8
+  health: 55
+  damage: 9
+  attackRange: 1.6
+  attackCooldown: 1
+  knockback: 0
+  detectRange: 40
+  memorySeconds: 5
+  ambush: 1
+  advancedPursuit: 0
+  modelIds:
+  - outlander1
+  - outlander3
+  tint: {r: 0.42, g: 0.47, b: 0.44, a: 1}
+  scale: 1
+  groans: []
+  attacks: []
+  deaths: []
+  riseTrigger: 
+  attackTriggers: Jab,Hook,Cross
+  hitTrigger: Hit
+  deathTrigger: Die

@@ -119,3 +119,8 @@ one slot), phone menus, full map, the macOS app (last built before the stores).
 
 **Next:** Phase 5 Batch A (player hover-vehicle driving: enter/exit, 5 ft hover, settle on exit, water sinks, chase/cockpit cams, lights, sound), then B–D; then architecture graphics pass.
 - Phase 5 Batch A (hover vehicles), verified: F beside a traffic car takes it (police cruiser = heat; civilian only if witnessed); hover holds 1.45–1.55 m while driving; throttle/brake/steer move it; collisions stop it and cost health; F at low speed exits → car lowers to 0.09 m on the pavement and stays parked ("F · Get in"); driving off the quay over the bay → "no ground" → car sinks → you're put back on the last road. Fishing prompt no longer shows in a car. Not yet verified on screen: cockpit view (V), brake-light swap, engine hum, intersections with player car.
+
+## Outbreak system (13 Nov, late) — Runtime/Outbreak/
+Verified in play: 3 cemeteries built on reachable ground; ritual → Outlanders gather → rig charges → 8 rise from graves; zombies stay on the ground (ground-following + no-floor hold), chase/attack peds, gangs, Outlanders and the player; gangs fight back; player kills counted, bounties + containment reward; zombie kills don't raise police heat; Papo hit by undead, stays 100 HP; Dead Zone in Little Havana → stage 3 → ThaiKy + Ochos + Scallywag bodyguard respond (11 kills); Low cap held at 19/30 during Black Resurrection; z_bigbro "Dead Territory" completed (+$800); ZClear leaves nothing live; ~42 fps editor.
+Not verified: climbing over a building on screen, crawler/stalker visuals, Midnight Sprint arrival, Cemetery Siege, stage 4 police mech, the other five missions end-to-end.
+Queued next: GTA-style camera & shooting overhaul (user brief, 23:12).

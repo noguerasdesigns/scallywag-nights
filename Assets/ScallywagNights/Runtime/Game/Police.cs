@@ -36,12 +36,13 @@ namespace ScallywagNights.Game
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() { Heat = 0; lastCrime = -99; }
         void Awake() { Instance = this; Heat = 0; lastCrime = -99; LastKnown = null; LastSeen = -99; lastInvestigate = -99; }   // statics survive play sessions when domain reload is off
 
-        public static void Gunfire(Vector3 at) { Add(0.12f); var gb = GameBootstrap.Instance; if (gb && gb.Player && Instance && Instance.Witnessed(gb.Player.transform.position)) Spotted(gb.Player.transform.position); }
+        public static void Gunfire(Vector3 at) { Add(ScallywagNights.Outbreak.OutbreakManager.DeadNear(at, 45) ? 0.01f : 0.12f);   // shooting at the dead is self-defence, not a crime spree
+            var gb = GameBootstrap.Instance; if (gb && gb.Player && Instance && Instance.Witnessed(gb.Player.transform.position)) Spotted(gb.Player.transform.position); }
         // Someone else's shooting near the player: the machines respond, but it never climbs past one star on its own.
         public static void Disturbance(Vector3 at) { if (Heat < 1f) { Heat = Mathf.Min(1f, Heat + 0.05f); lastCrime = Time.time; } }
         public static void Crime(Actor victim, bool killed)
         {
-            if (victim == null || victim.isPlayer) return;
+            if (victim == null || victim.isPlayer || victim.faction == Factions.Undead || victim.characterId == "resurrection-rig") return;   // putting down the dead is not a crime
             float h = victim.faction == Factions.Police ? 1.2f : victim.faction == Factions.Civilian ? 0.6f : 0.25f;
             Add(killed ? h * 2 : h); Spotted(victim.transform.position);   // a crime puts the police on that spot, not on you
         }

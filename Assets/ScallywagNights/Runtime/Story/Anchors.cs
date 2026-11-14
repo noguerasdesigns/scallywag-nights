@@ -48,6 +48,11 @@ namespace ScallywagNights.Story
                     _ => lm.SkydeckCentre + Vector3.up * 0.2f
                 };
             }
+            else if (anchor.StartsWith("cemetery:"))   // an outbreak site (OutbreakSettings.cemeteries): cemetery:forgotten · cemetery:overtown · cemetery:crypt
+            {
+                var c = ScallywagNights.Outbreak.OutbreakManager.Instance ? ScallywagNights.Outbreak.OutbreakManager.Instance.Cemetery(anchor.Substring(9)) : null;
+                if (c == null) return false; pos = c.Centre; frame = c.transform.rotation;
+            }
             else if (anchor == "tower" && lm != null) pos = lm.TowerLocal(156, 0, 0);
             else if (anchor == "yacht" && World.ProphYacht.Instance != null) { var y = World.ProphYacht.Instance; pos = y.AftDeck; frame = y.transform.rotation; }
             else if (anchor == "yacht" && lm != null) { pos = lm.TowerLocal(199, 3.2f, 18.5f); frame = lm.Tower ? lm.Tower.rotation : Quaternion.identity; }

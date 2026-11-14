@@ -10,7 +10,7 @@ namespace ScallywagNights.Game
 {
     public static class Factions
     {
-        public const string Scallywags = "scallywags", OchoKings = "ocho-kings", Dogs = "the-dogs", OTBoys = "ot-boys", Dragons = "the-dragons", Police = "police", Outlanders = "outlanders", Civilian = "civilian", Rogue = "rogue", Federal = "federal";
+        public const string Scallywags = "scallywags", OchoKings = "ocho-kings", Dogs = "the-dogs", OTBoys = "ot-boys", Dragons = "the-dragons", Police = "police", Outlanders = "outlanders", Civilian = "civilian", Rogue = "rogue", Federal = "federal", Undead = "undead";   // undead: the Outlanders' resurrected, hostile to everyone
         static readonly string[] ZoneOwner = { null, Scallywags, Dogs, OTBoys, Dragons, OchoKings, Police };
         static readonly HashSet<string> Unkillable = new HashSet<string> { "bully", "papo" };
         static readonly Dictionary<string, Color> Colours = new Dictionary<string, Color> {
@@ -24,7 +24,7 @@ namespace ScallywagNights.Game
         public static bool Rivals(string a, string b) => a != null && b != null && (Story.Canon.Rivals(a, b) || Story.Canon.Rivals(b, a));
         public static bool Invincible(string characterId) => Unkillable.Contains(characterId) || Story.Canon.GodTier(characterId);
         public static Color Colour(string f) => f != null && Colours.TryGetValue(f, out var c) ? c : Color.white;
-        public static string Name(string f) => f switch { Scallywags => "Scallywags", OchoKings => "Ocho Kings", Dogs => "The Dogs", OTBoys => "OT Boys", Dragons => "Dragons", Police => "Police", Outlanders => "Outlanders", Rogue => "Rogue", Federal => "Federal task force", _ => "Civilian" };
+        public static string Name(string f) => f switch { Scallywags => "Scallywags", OchoKings => "Ocho Kings", Dogs => "The Dogs", OTBoys => "OT Boys", Dragons => "Dragons", Police => "Police", Outlanders => "Outlanders", Rogue => "Rogue", Federal => "Federal task force", Undead => "The dead", _ => "Civilian" };
 
         // Does a member of `turfGang`, standing on its own turf (`zone`), attack `intruder` on sight?
         public static bool AttacksIntruder(string turfGang, int zone, string intruder)
