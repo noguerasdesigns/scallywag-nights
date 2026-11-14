@@ -8,6 +8,26 @@ namespace ScallywagNights.World
     public class Landmarks : MonoBehaviour
     {
         public Transform Tower { get; private set; }
+        public static readonly Vector3 SeaShift = new Vector3(22f, 0, 0);
+        public const string YachtName = "Slice of Life";   // Proph's yacht (the model's hull still says LEVIATHAN underneath)
+
+        // Name boards over the old painted name: both sides near the stern and across the transom.
+        static void NameYacht(Transform tower, string name)
+        {
+            var hull = tower.Find("TW_HULL"); var r = hull ? hull.GetComponent<Renderer>() : null; var wa = WorldAssets.Instance; if (r == null || wa == null || wa.portBlue == null) return;
+            var b = r.bounds; var tex = PixelFont.Texture(name, new Color(0.96f, 0.97f, 1f), new Color(0.03f, 0.04f, 0.07f), 6, 2, true);
+            var mat = new Material(wa.portBlue) { name = "Yacht Name" }; mat.SetTexture("_UnlitColorMap", tex); mat.SetColor("_UnlitColor", Color.white * 1.4f);
+            float h = 1.15f, w = h * tex.width / tex.height, y = Mathf.Max(b.min.y + 2.6f, 1.8f), z = b.min.z + 2f + w / 2;
+            void Board(Vector3 at, Vector3 outward, float width)
+            {
+                var q = GameObject.CreatePrimitive(PrimitiveType.Quad); Object.Destroy(q.GetComponent<Collider>()); q.name = "Yacht Name"; q.transform.SetParent(tower, true);
+                q.transform.position = at; q.transform.rotation = Quaternion.LookRotation(-outward); q.transform.localScale = new Vector3(width, h, 1);
+                var qr = q.GetComponent<Renderer>(); qr.sharedMaterial = mat; qr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            Board(new Vector3(b.min.x - 0.04f, y, z), Vector3.left, w);
+            Board(new Vector3(b.max.x + 0.04f, y, z), Vector3.right, w);
+            Board(new Vector3(b.center.x, y, b.min.z - 0.04f), Vector3.back, Mathf.Min(w, b.size.x - 0.6f));
+        }
         public static Landmarks Instance { get; private set; }
         const float TowerCentreX = 156f, DeckY = 110f;
         Vector3 root;
@@ -35,6 +55,10 @@ namespace ScallywagNights.World
                 // it so that centre lands on the real lot (migrateBrickellTower), plus the site offset.
                 var off = w.tower.siteOffsetMetres != null && w.tower.siteOffsetMetres.Length == 2 ? new Vector3(w.tower.siteOffsetMetres[0], 0, -w.tower.siteOffsetMetres[1]) : Vector3.zero;
                 root = new Vector3(w.tower.x, 0, w.tower.z) + off - new Vector3(TowerCentreX, 0, 0);
+                // The mapped shoreline runs ~20 m further out than the model's quay, which left the yacht LEVIATHAN
+                // sitting on pavement. Moving the whole group 22 m toward the bay keeps the tower and quay on land and
+                // floats the yacht on open water (every Skydeck/yacht position derives from this root, so all follow).
+                root += SeaShift;
                 var go = Instantiate(a.tower, root, Quaternion.Euler(0, 180f, 0), transform);
                 go.transform.localScale = Vector3.one * (w.tower.scale > 0 ? w.tower.scale : 1);
                 go.name = "Scallywag Tower";
@@ -47,6 +71,9 @@ namespace ScallywagNights.World
                     mf.gameObject.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
                 }
                 Tower = go.transform;
+                // Proph's mega yacht replaces the model's small one (which sat half on the quay).
+                ProphYacht.HideGlbYacht(go.transform);
+                new GameObject("Slice of Life (Proph's mega yacht)").AddComponent<ProphYacht>().Build();
                 // Blondie and Coco work the Skydeck and stay there (they never walk around town).
                 var sd = WorldData.Load().skydeck;
                 if (sd != null && sd.bar != null) { Staff("blondie", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1]); Staff("coco", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1] - 3.2f); }

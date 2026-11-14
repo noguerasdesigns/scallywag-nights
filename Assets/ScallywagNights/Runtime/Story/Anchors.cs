@@ -49,6 +49,7 @@ namespace ScallywagNights.Story
                 };
             }
             else if (anchor == "tower" && lm != null) pos = lm.TowerLocal(156, 0, 0);
+            else if (anchor == "yacht" && World.ProphYacht.Instance != null) { var y = World.ProphYacht.Instance; pos = y.AftDeck; frame = y.transform.rotation; }
             else if (anchor == "yacht" && lm != null) { pos = lm.TowerLocal(199, 3.2f, 18.5f); frame = lm.Tower ? lm.Tower.rotation : Quaternion.identity; }
             else if (anchor == "port") pos = PortHQ.Instance && PortHQ.Instance.HQ != Vector3.zero ? PortHQ.Instance.HQ + new Vector3(40, 0, 0) : w.ZoneCentre(6);
             else if (anchor == "portgate")   // just outside police territory, on the city side of the Port fence
