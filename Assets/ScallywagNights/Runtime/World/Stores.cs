@@ -18,7 +18,8 @@ namespace ScallywagNights.World
     {
         public static Stores Instance { get; private set; }
         public float buildRadius = 95, keepRadius = 130;
-        class Live { public StoreData d; public GameObject root; public Transform doorL, doorR; public float open; public Vector3 counter, clerk; public Light[] lights; public bool inside; }
+        class Live { public StoreData d; public GameObject root; public Transform doorL, doorR; public float open; public Vector3 counter, clerk; public Light[] lights; public bool inside; public Material signMaterial; public Texture2D signTexture; }
+        readonly Dictionary<string, (StoreData store, float elevation)> elevated = new();
         readonly Dictionary<string, Live> live = new Dictionary<string, Live>();
         WorldData w; WorldAssets a; float nextScan; Live current;
         public int Built => live.Count;
@@ -39,6 +40,32 @@ namespace ScallywagNights.World
             return best;
         }
 
+        internal bool RegisterElevated(StoreData d, float elevation) => elevated.TryAdd(d.id, (d, elevation));
+
+        internal void RemoveElevated(string id)
+        {
+            elevated.Remove(id);
+            if (live.TryGetValue(id, out var room)) Unload(room);
+        }
+
+        void Unload(Live room)
+        {
+            if (current == room) current = null;
+            live.Remove(room.d.id);
+            Destroy(room.root);
+            if (room.signMaterial) Destroy(room.signMaterial);
+            if (room.signTexture) Destroy(room.signTexture);
+        }
+
+        void OnDestroy()
+        {
+            foreach (var room in live.Values)
+            {
+                if (room.signMaterial) Destroy(room.signMaterial);
+                if (room.signTexture) Destroy(room.signTexture);
+            }
+        }
+
         void Update()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null || w?.stores == null || a == null || a.cube == null) return;
@@ -51,7 +78,22 @@ namespace ScallywagNights.World
                     float dx = s.origin[0] - p.x, dz = s.origin[1] - p.z, d2 = dx * dx + dz * dz;
                     bool has = live.TryGetValue(s.id, out var l);
                     if (!has && d2 < buildRadius * buildRadius && budget-- > 0 && (CityStreamer.Instance == null || CityStreamer.Instance.HasGroundNear(new Vector3(s.origin[0], 0, s.origin[1])))) live[s.id] = Build(s);
-                    else if (has && d2 > keepRadius * keepRadius) { Destroy(l.root); live.Remove(s.id); if (current == l) current = null; }
+                    else if (has && d2 > keepRadius * keepRadius) Unload(l);
+                }
+                int deckBudget = 2;
+                foreach (var (store, elevation) in elevated.Values)
+                {
+                    var at = new Vector3(store.origin[0], elevation, store.origin[1]);
+                    float distance = (p - at).sqrMagnitude;
+                    if (live.TryGetValue(store.id, out var room))
+                    {
+                        if (distance > keepRadius * keepRadius) Unload(room);
+                    }
+                    else if (distance < 60f * 60f && deckBudget > 0 && CityStreamer.Instance.HasGroundNear(at))
+                    {
+                        live[store.id] = Build(store, elevation);
+                        deckBudget--;
+                    }
                 }
             }
             // Doors open for anyone close; lights only for stores near the player.
@@ -64,7 +106,7 @@ namespace ScallywagNights.World
                 l.open = Mathf.MoveTowards(l.open, near ? 1 : 0, Time.deltaTime * 2.2f);
                 float slide = Mathf.SmoothStep(0, 1, l.open) * 1.0f;
                 if (l.doorL) { l.doorL.localPosition = new Vector3(-0.5f - slide, l.doorL.localPosition.y, l.doorL.localPosition.z); l.doorR.localPosition = new Vector3(0.5f + slide, l.doorR.localPosition.y, l.doorR.localPosition.z); }
-                var pl = t.InverseTransformPoint(p); bool inL = pl.z > 0.3f && pl.z < l.d.depth && Mathf.Abs(pl.x) < l.d.width / 2 && pl.y < 3;
+                var pl = t.InverseTransformPoint(p); bool inL = pl.z > 0.3f && pl.z < l.d.depth && Mathf.Abs(pl.x) < l.d.width / 2 && pl.y >= -0.5f && pl.y < 3;
                 if (inL) inside = l;
                 bool lit = (t.position - p).sqrMagnitude < 45 * 45;
                 if (l.lights != null) foreach (var li in l.lights) if (li && li.enabled != lit) li.enabled = lit;
@@ -75,7 +117,9 @@ namespace ScallywagNights.World
             {
                 var (label, price) = Offer(current.d.category);
                 GameState.Prompt = label == null ? $"{Label(current.d.category)} · just browsing" : $"G · {label} · ${price}";
-                if (label != null && Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame) Buy(current.d.category, label, price, gb);
+                if (label != null && (Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame ||
+                    elevated.ContainsKey(current.d.id) && !gb.Player.InputLocked && Player.GameInput.Interact.WasPressedThisFrame()))
+                    Buy(current.d.category, label, price, gb);
             }
             else if (GameState.Prompt.Contains("browsing") || GameState.Prompt.Contains(" · $")) GameState.Prompt = "";
         }
@@ -112,11 +156,11 @@ namespace ScallywagNights.World
         }
 
         // ---------------- construction ----------------
-        Live Build(StoreData d)
+        Live Build(StoreData d, float elevation = 0.07f)
         {
             var root = new GameObject("Store · " + d.name); root.transform.SetParent(transform, false);
             var fwd = new Vector3(d.inward[0], 0, d.inward[1]).normalized;
-            root.transform.SetPositionAndRotation(new Vector3(d.origin[0], 0.07f, d.origin[1]), Quaternion.LookRotation(fwd));
+            root.transform.SetPositionAndRotation(new Vector3(d.origin[0], elevation, d.origin[1]), Quaternion.LookRotation(fwd));
             var l = new Live { d = d, root = root };
             float W = d.width, D = Mathf.Max(6, d.depth), H = Mathf.Clamp(d.height, 3.1f, 4.1f), top = 4.2f;
             var rnd = new System.Random(d.seed + 7);
@@ -139,6 +183,7 @@ namespace ScallywagNights.World
             var sign = GameObject.CreatePrimitive(PrimitiveType.Quad); Destroy(sign.GetComponent<Collider>()); sign.name = "Sign";
             sign.transform.SetParent(R, false); sign.transform.localPosition = new Vector3(0, (H + top) / 2, -0.21f); sign.transform.localRotation = Quaternion.identity; sign.transform.localScale = new Vector3(sw, sh, 1);
             var sm = new Material(a.portBlue); sm.SetTexture("_UnlitColorMap", tex); sm.SetColor("_UnlitColor", Color.white * 2.6f); sign.GetComponent<Renderer>().sharedMaterial = sm; sign.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            l.signMaterial = sm; l.signTexture = tex;
             // shopfront: glass either side of a 2 m sliding door, slim frames
             float dh = Mathf.Min(2.4f, H - 0.2f);
             Glass(R, -W / 2, -1.0f, H); Glass(R, 1.0f, W / 2, H);

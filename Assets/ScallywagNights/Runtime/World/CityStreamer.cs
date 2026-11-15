@@ -23,7 +23,7 @@ namespace ScallywagNights.World
         public static CityStreamer Instance { get; private set; }
 
         class Layer { public byte kind, sub; public bool lines; public Vector3[] p; public Vector2[] uv, uv2; public int[] i; }
-        class Cell { public string key; public int x, z; public GameObject root; public bool loading; public List<Layer> data; public MeshCollider[] colliders; public bool hasColliders; public Bounds bounds; }
+        class Cell { public string key; public int x, z; public GameObject root; public bool loading; public List<Layer> data; public MeshCollider[] colliders; public BoxCollider[] towerColliders; public bool hasColliders, towerPlanValid; public Bounds bounds; }
 
         readonly Dictionary<string, Cell> cells = new Dictionary<string, Cell>();
         readonly ConcurrentQueue<Cell> ready = new ConcurrentQueue<Cell>();
@@ -33,7 +33,7 @@ namespace ScallywagNights.World
         public bool InitialAreaReady { get; private set; }
         float nextScan;
 
-        void Awake() { Instance = this; world = WorldData.Load(); mats = CityMaterials.Instance; }
+        void Awake() { Instance = this; world = WorldData.Load(); mats = CityMaterials.Instance; Megacity.Load(); }
 
         public Vector3 FocusPosition => focus ? focus.position : (Camera.main ? Camera.main.transform.position : world.SpawnPoint);
 
@@ -43,6 +43,9 @@ namespace ScallywagNights.World
             for (int n = 0; n < buildsPerFrame && ready.TryDequeue(out var c); n++) Build(c);
             UpdateColliders();
         }
+
+        void LateUpdate() => Megacity.Data?.DrawWindows(Camera.main);
+        void OnDestroy() => Megacity.Data?.Dispose();
 
         void Scan()
         {
@@ -69,9 +72,15 @@ namespace ScallywagNights.World
         {
             c.loading = true;
             var path = Path.Combine(WorldData.CityFolder, "cells", c.key + ".bin");
+            var vertical = Megacity.Data;
             Task.Run(() =>
             {
-                try { c.data = Parse(File.ReadAllBytes(path)); }
+                try
+                {
+                    var bytes = File.ReadAllBytes(path);
+                    c.data = Parse(bytes);
+                    c.towerPlanValid = vertical.MatchesCell(c.key, bytes);
+                }
                 catch (Exception e) { Debug.LogWarning($"[city] cell {c.key}: {e.Message}"); c.data = new List<Layer>(); }
                 ready.Enqueue(c);
             });
@@ -129,6 +138,9 @@ namespace ScallywagNights.World
                 }
                 if (first) { bounds = mr.bounds; first = false; } else bounds.Encapsulate(mr.bounds);
             }
+            if (!c.towerPlanValid) Megacity.Data.RejectCell(c.key);
+            c.towerColliders = c.towerPlanValid
+                ? Megacity.Data.BuildCell(c.key, c.root.transform, ref bounds) : Array.Empty<BoxCollider>();
             c.colliders = colliders.ToArray(); c.hasColliders = false; c.bounds = bounds;
             c.data = null;
             LoadedCells++;
@@ -145,12 +157,14 @@ namespace ScallywagNights.World
                 if (want == c.hasColliders) continue;
                 if (want && cooked++ > 1) continue;
                 foreach (var mc in c.colliders) { if (want && mc.sharedMesh == null) mc.sharedMesh = mc.GetComponent<MeshFilter>().sharedMesh; mc.enabled = want; }
+                foreach (var box in c.towerColliders) box.enabled = want;
                 c.hasColliders = want;
             }
         }
 
         void Unload(Cell c)
         {
+            Megacity.Data.ForgetCell(c.key);
             foreach (var mf in c.root.GetComponentsInChildren<MeshFilter>()) Destroy(mf.sharedMesh);
             Destroy(c.root); c.root = null; c.colliders = null; cells.Remove(c.key); LoadedCells--;
         }

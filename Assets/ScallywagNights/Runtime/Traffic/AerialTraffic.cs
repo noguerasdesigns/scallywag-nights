@@ -31,13 +31,17 @@ namespace ScallywagNights.Traffic
             public Vector3 at;
             public Transform deck;
             public Node connection;
+            public Megacity.Tower tower;
+            public string[] shops;
             public Plane parked;
         }
 
         const int AircraftCap = 14;
         const float Radius = 330f, Separation = 13f, Clearance = 3f;
         const float PadClearance = 3.65f;
-        static readonly float[] Bands = { 52f, 76f, 100f };
+        float[] Bands => Megacity.Data?.Count > 0 ? HighBands : OriginalBands;
+        static readonly float[] OriginalBands = { 52f, 76f, 100f };
+        static readonly float[] HighBands = { 52f, 76f, 100f, 128f, 155f, 188f, 222f, 270f, 320f, 370f, 420f };
         static readonly HashSet<string> Major = new() { "primary", "secondary", "trunk", "tertiary", "motorway", "primary_link", "secondary_link" };
         readonly Dictionary<Vector2Int, List<Node>> graphCells = new();
         readonly Dictionary<(Node, Node), Plane> occupied = new();
@@ -76,7 +80,8 @@ namespace ScallywagNights.Traffic
         static bool Clear(Vector3 from, Vector3 to, float radius)
         {
             Vector3 step = to - from;
-            return !Physics.CheckSphere(from, radius, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) &&
+            return (Megacity.Data == null || Megacity.Data.ClearFlight(from, to, radius)) &&
+                !Physics.CheckSphere(from, radius, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) &&
                 (step.sqrMagnitude < 0.001f || !Physics.SphereCast(from, radius, step.normalized, out _, step.magnitude,
                     PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore));
         }
@@ -84,7 +89,8 @@ namespace ScallywagNights.Traffic
         {
             var half = new Vector3(1.68f, 0.66f, 2.6f);
             var step = to - from;
-            return !Physics.CheckBox(to, half, rotation, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) &&
+            return (Megacity.Data == null || Megacity.Data.ClearFlight(from, to, 0.64f)) &&
+                !Physics.CheckBox(to, half, rotation, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) &&
                 (step.sqrMagnitude < 0.00001f || !Physics.BoxCast(from, half, step.normalized, out _, rotation,
                     step.magnitude, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore));
         }
@@ -166,7 +172,8 @@ namespace ScallywagNights.Traffic
                         if (planar < 28f * 28f) continue;
                         slot = delta.y > 0 ? 8 : 9;
                     }
-                    if (delta.sqrMagnitude >= distances[slot]) continue;
+                    if (delta.sqrMagnitude >= distances[slot] ||
+                        Megacity.Data != null && !Megacity.Data.ClearFlight(node.at, next.at, Clearance)) continue;
                     distances[slot] = delta.sqrMagnitude;
                     options[slot] = next;
                 }
@@ -300,6 +307,7 @@ namespace ScallywagNights.Traffic
                 if (!graphCells.TryGetValue(key + offset, out var nodes)) continue;
                 var node = nodes[Random.Range(0, nodes.Count)];
                 float d = PlanarDistance(node.at, focus);
+                if (Mathf.Abs(node.at.y - focus.y) > 150f && Random.value > 0.08f) continue;
                 if (d < 105f * 105f || d > Radius * Radius || node.reserved != null ||
                     node.zone == 3 && Random.value < 0.7f ||
                     !Loaded(node.at)) continue;
@@ -459,9 +467,12 @@ namespace ScallywagNights.Traffic
                 if (pad == taxiTarget || PlanarDistance(focus, pad.at) < 455f * 455f) continue;
                 if (pad.parked != null) Recycle(pad.parked);
                 Destroy(pad.deck.gameObject);
-                padZones[pad.zone]--;
+                if (pad.tower == null) padZones[pad.zone]--;
+                else if (Stores.Instance && pad.shops != null)
+                    foreach (var shop in pad.shops) Stores.Instance.RemoveElevated(shop);
                 pads.RemoveAt(i);
             }
+            RefreshCommerce(focus);
             var key = Cell(focus);
             int budget = 38;
             for (int x = -2; x <= 2 && budget > 0; x++) for (int z = -2; z <= 2 && budget > 0; z++)
@@ -519,10 +530,10 @@ namespace ScallywagNights.Traffic
             return true;
         }
 
-        bool CreatePad(Vector3 point, int zone)
+        bool CreatePad(Vector3 point, int zone, Megacity.Tower tower = null)
         {
             Role role = zone == 6 ? Role.Police : zone == 1 ? Role.Luxury : Role.Taxi;
-            var connection = PadConnection(point, role);
+            var connection = PadConnection(point, role, tower != null);
             if (connection == null) return false;
             var deck = new GameObject("Air landing pad").transform;
             deck.SetParent(transform, false);
@@ -537,7 +548,13 @@ namespace ScallywagNights.Traffic
                 }
                 Part(deck, "Pad center", Vector3.up * 0.025f, new Vector3(1.6f, 0.03f, 0.19f), art.signalAmber);
             }
-            var pad = new Pad { zone = zone, at = point, deck = deck, connection = connection };
+            var pad = new Pad { zone = zone, at = point, deck = deck, connection = connection, tower = tower };
+            if (tower != null)
+            {
+                RegisterShops(pad);
+                pads.Add(pad);
+                return true;
+            }
             int count = padZones.GetValueOrDefault(zone);
             if (count == 0)
             {
@@ -549,7 +566,51 @@ namespace ScallywagNights.Traffic
             return true;
         }
 
-        Node PadConnection(Vector3 at, Role role)
+        void RefreshCommerce(Vector3 focus)
+        {
+            if (Megacity.Data == null || !Stores.Instance) return;
+            foreach (var tower in Megacity.Data.Commerce)
+            {
+                if (PlanarDistance(tower.Dock, focus) > 320f * 320f || !Loaded(tower.Dock) ||
+                    pads.Exists(p => p.tower == tower)) continue;
+                // Prove the actual deck supports the docking point before announcing a business.
+                if (!Physics.Raycast(tower.Dock + Vector3.up, Vector3.down, out var floor, 1.3f,
+                    PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) ||
+                    floor.collider.name != "Tower · " + tower.id) continue;
+                if (CreatePad(floor.point, tower.zone, tower)) return;
+            }
+        }
+
+        void RegisterShops(Pad pad)
+        {
+            var tower = pad.tower;
+            var forward = tower.Rotation * Vector3.forward;
+            var right = tower.Rotation * Vector3.right;
+            var primary = tower.commerce == 1 ? "cafeteria" : tower.commerce == 2 ? "restaurant" : "bar";
+            string primaryName = tower.commerce == 1 ? "Cloudline Cafe" :
+                tower.commerce == 2 ? "High Table Restaurant" : "Crown Lantern Lounge";
+            pad.shops = new string[tower.HasGallery ? 3 : 2];
+            for (int i = 0; i < pad.shops.Length; i++)
+            {
+                bool upper = i == 2;
+                var entry = upper ? -forward : forward;
+                var position = upper
+                    ? tower.Deck + right * 6.2f + forward * 6.25f + Vector3.up * Megacity.Tower.GalleryRise
+                    : tower.Deck + right * (i == 0 ? -5.4f : 5.4f) + forward * 2f;
+                var store = new StoreData
+                {
+                    id = $"sky/{tower.id}/{i}", buildingId = tower.id,
+                    name = upper ? "Upper Gallery Lounge" : i == 0 ? primaryName : "Sky Exchange",
+                    category = upper ? "bar" : i == 0 ? primary : "convenience", width = 8.4f, depth = 7.7f, height = 3.6f,
+                    inward = new[] { entry.x, entry.z }, u = new[] { right.x, right.z },
+                    origin = new[] { position.x, position.z }, seed = tower.seed + i, zone = tower.zone
+                };
+                Stores.Instance.RegisterElevated(store, position.y);
+                pad.shops[i] = store.id;
+            }
+        }
+
+        Node PadConnection(Vector3 at, Role role, bool commercial = false)
         {
             Node best = null;
             float nearest = 95f * 95f;
@@ -565,6 +626,8 @@ namespace ScallywagNights.Traffic
                     if (distance >= nearest || Mathf.Abs(node.at.y - approach.y) > 28f ||
                         Exits(node).Count == 0 || Restricted(node, role) || !Loaded(node.at)) continue;
                     if (!Clear(approach, node.at, PadClearance)) continue;
+                    if (commercial && !Exits(node).Exists(exit => Loaded(exit.at) && !Restricted(exit, role) &&
+                        Clear(node.at, exit.at, Clearance))) continue;
                     best = node;
                     nearest = distance;
                 }
@@ -678,7 +741,7 @@ namespace ScallywagNights.Traffic
                     break;
                 }
             }
-            next.y = Mathf.Min(next.y, 150f);
+            next.y = Mathf.Min(next.y, Megacity.Data?.Count > 0 ? 445f : 150f);
             if (Loaded(next) && ClearHull(body.position, next, facing) &&
                 !aircraft.Exists(p => (p.body.position - next).sqrMagnitude < 5f * 5f))
             {
@@ -729,10 +792,17 @@ namespace ScallywagNights.Traffic
                 return;
             }
             float distance = float.PositiveInfinity;
+            Pad nearest = null;
             foreach (var pad in pads)
-                if (pad.parked == null) distance = Mathf.Min(distance, Vector3.Distance(body.position, pad.at));
+            {
+                if (pad.parked != null) continue;
+                float gap = Vector3.Distance(body.position, pad.at);
+                if (gap >= distance) continue;
+                distance = gap;
+                nearest = pad;
+            }
             SetPrompt(landing != null ? "F / D-pad Right · Land and exit" : float.IsInfinity(distance)
-                ? "Approach a landing pad to exit" : $"LANDING PAD · {distance:F0} m");
+                ? "Approach a landing pad to exit" : $"{(nearest.tower != null ? "SKY COMMERCE" : "LANDING PAD")} · {distance:F0} m");
             FlightCamera(body, input, dt);
         }
 
@@ -747,7 +817,13 @@ namespace ScallywagNights.Traffic
                 return;
             }
             var origin = departure.connection;
-            foreach (var destination in pads)
+            var destinations = new List<Pad>(pads);
+            destinations.Sort((a, b) =>
+            {
+                int commercial = (b.tower != null).CompareTo(a.tower != null);
+                return commercial != 0 ? commercial : PlanarDistance(a.at, departure.at).CompareTo(PlanarDistance(b.at, departure.at));
+            });
+            foreach (var destination in destinations)
             {
                 if (destination == departure || destination.parked != null || destination.zone == 6) continue;
                 var previous = new Dictionary<Node, Node> { [origin] = null };
