@@ -15,6 +15,12 @@ namespace ScallywagNights.Traffic
     public class TrafficSystem : MonoBehaviour
     {
         public int maxCars = 105;
+        bool legacyStreetTraffic;
+        const int PolicePatrolCap = 12;
+        public int OrdinaryStreetCars
+        {
+            get { int count = 0; foreach (var car in cars) if (car.active && !car.police && !car.cab) count++; return count; }
+        }
         public float simRadius = 380, hover = 1.5f;
         public static TrafficSystem Instance { get; private set; }
 
@@ -72,8 +78,9 @@ namespace ScallywagNights.Traffic
         void Start()
         {
             world = WorldData.Load(); assets = WorldAssets.Instance;
+            legacyStreetTraffic = System.Environment.GetEnvironmentVariable("SCALLYWAG_ROAD_TRAFFIC") == "legacy";
             BuildGraph();
-            for (int i = 0; i < maxCars; i++) cars.Add(new Car());
+            for (int i = 0; i < (legacyStreetTraffic ? maxCars : PolicePatrolCap); i++) cars.Add(new Car());
             Debug.Log($"[traffic] {lanes.Count} lanes, {SignalCount} signals, {signals.Count - SignalCount} stop-controlled nodes");
         }
 
@@ -171,6 +178,7 @@ namespace ScallywagNights.Traffic
                 if (l.next.Count == 0 && reverse != null && l.length > 12f && reverse.length > 12f) Connect(l, reverse);
             }
 
+            if (!legacyStreetTraffic) return;
             foreach (var pair in byEnd)
             {
                 if (!byStart.TryGetValue(pair.Key, out var exits)) continue;
@@ -695,7 +703,7 @@ namespace ScallywagNights.Traffic
                 bool clear = true;
                 foreach (var o in cars) if (o.active && (o.pos - p).sqrMagnitude < 12 * 12) { clear = false; break; }
                 if (!clear) continue;
-                c.police = lane.police || rnd.Next(7) == 0;
+                c.police = !legacyStreetTraffic || lane.police || rnd.Next(7) == 0;
                 c.handling = c.police ? Game.PlayerVehicle.Handling.Police : lane.zone switch
                 {
                     1 => Game.PlayerVehicle.Handling.Luxury,
