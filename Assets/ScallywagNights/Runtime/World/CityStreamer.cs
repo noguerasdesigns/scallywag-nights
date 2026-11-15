@@ -43,6 +43,7 @@ namespace ScallywagNights.World
             if (Time.unscaledTime >= nextScan) { nextScan = Time.unscaledTime + 0.25f; Scan(); }
             for (int n = 0; n < buildsPerFrame && ready.TryDequeue(out var c); n++) Build(c);
             UpdateColliders();
+            FloodDefenses.Data.UpdateTide();
         }
 
         void LateUpdate() => Megacity.Data?.DrawWindows(Camera.main);
