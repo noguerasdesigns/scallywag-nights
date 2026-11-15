@@ -97,7 +97,7 @@ namespace ScallywagNights.Player
             if (Flying)
             {
                 // Original flight: WASD fly, Space up, C (or Ctrl) down, Shift boost, land on any roof, X drops.
-                float up = InputLocked ? 0 : (GameInput.Jump.IsPressed() ? 1 : 0) - (GameInput.Descend.IsPressed() ? 1 : 0);
+                float up = InputLocked ? 0 : (GameInput.Jump.IsPressed() ? 1 : 0) - (GameInput.Descend.IsPressed() || GameInput.Crouch.IsPressed() ? 1 : 0);
                 if (takeoff > 0) { takeoff -= dt; up = Mathf.Max(up, 1); }               // lift off clear of the ground first
                 velocity.y = Mathf.MoveTowards(velocity.y, up * (sprintHeld ? 26 : 13), 60 * dt);
                 if (cc.isGrounded && up < 0 && takeoff <= 0) SetFlying(false);              // touch down on the street or any roof
@@ -182,7 +182,7 @@ namespace ScallywagNights.Player
         {
             if (LookLocked || Cursor.lockState != CursorLockMode.Locked) { ApplyLook(); return; }
             var d = GameInput.ReadLookDelta(dt) * Game.GameState.Sensitivity; invertY = Game.GameState.InvertY;
-            Yaw = Mathf.Repeat(Yaw + d.x, 360f); Pitch = Mathf.Clamp(Pitch + (invertY ? d.y : -d.y), -75, 80);
+            Yaw = Mathf.Repeat(Yaw + d.x, 360f); Pitch = Mathf.Clamp(Pitch + (invertY ? d.y : -d.y), -PlayerCamera.VerticalLookLimit, PlayerCamera.VerticalLookLimit);
             ApplyLook();
         }
 

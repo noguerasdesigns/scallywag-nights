@@ -1117,7 +1117,7 @@ namespace ScallywagNights.Traffic
             if (!camera) return;
             var look = input ? GameInput.ReadLookDelta(dt) * GameState.Sensitivity : Vector2.zero;
             viewYaw = Mathf.Repeat(viewYaw + look.x, 360f);
-            viewPitch = Mathf.Clamp(viewPitch - look.y * (GameState.InvertY ? -1 : 1), -45f, 55f);
+            viewPitch = Mathf.Clamp(viewPitch - look.y * (GameState.InvertY ? -1 : 1), -PlayerCamera.VerticalLookLimit, PlayerCamera.VerticalLookLimit);
             var rotation = Quaternion.Euler(viewPitch, yaw + viewYaw, 0);
             if (cockpit)
             {

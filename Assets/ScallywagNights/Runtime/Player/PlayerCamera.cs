@@ -15,7 +15,9 @@ namespace ScallywagNights.Player
         public bool Override { get => over; set { over = value; if (brain) brain.enabled = !value; } }
         bool over;
         CinemachineBrain brain;
-        CinemachineThirdPersonFollow follow;
+        CinemachineThirdPersonFollow follow, aimFollow;
+        static readonly Vector3 WalkingDamping = new(.07f, .12f, .09f);
+        internal const float VerticalLookLimit = 90f;
         float standingHeight;
         readonly System.Collections.Generic.Dictionary<Renderer, UnityEngine.Rendering.ShadowCastingMode> hidden = new();
         internal const int WorldMask = ~(1 << 2 | 1 << 4);
@@ -46,6 +48,7 @@ namespace ScallywagNights.Player
             rig.thirdPerson = MakeThirdPerson(root.transform, "TP Camera", player.cameraTarget, 3.6f, new Vector3(0.55f, 0.25f, 0), 10, 62);
             rig.follow = rig.thirdPerson.GetComponent<CinemachineThirdPersonFollow>();
             rig.aim = MakeThirdPerson(root.transform, "Aim Camera", player.cameraTarget, 1.7f, new Vector3(0.7f, 0.2f, 0), 20, 48);
+            rig.aimFollow = rig.aim.GetComponent<CinemachineThirdPersonFollow>();
             rig.aim.gameObject.SetActive(false);
 
             var fpGo = new GameObject("FP Camera"); fpGo.transform.SetParent(root.transform);
@@ -69,7 +72,7 @@ namespace ScallywagNights.Player
             cam.Priority.Value = priority;
             var tp = go.AddComponent<CinemachineThirdPersonFollow>();
             tp.ShoulderOffset = shoulder; tp.VerticalArmLength = 0.35f; tp.CameraSide = 1; tp.CameraDistance = distance;
-            tp.Damping = new Vector3(0.07f, 0.12f, 0.09f);
+            tp.Damping = WalkingDamping;
             tp.AvoidObstacles.Enabled = true;
             tp.AvoidObstacles.CollisionFilter = WorldMask;
             tp.AvoidObstacles.CameraRadius = 0.22f;
@@ -90,13 +93,21 @@ namespace ScallywagNights.Player
             var kb = UnityEngine.InputSystem.Keyboard.current;
             if (kb != null && !player.InputLocked) { if (kb.digit1Key.wasPressedThisFrame) SetFirstPerson(true); if (kb.digit3Key.wasPressedThisFrame) SetFirstPerson(false); }
             if (aim) aim.gameObject.SetActive(player.Aiming && !FirstPerson);
-            // Pull back and widen in flight so the city is visible around the character.
-            float blend = 1 - Mathf.Exp(-3 * Time.deltaTime);
-            follow.CameraDistance = Mathf.Lerp(follow.CameraDistance, player.Flying ? 6.5f : 3.6f, blend);
-            var lens = thirdPerson.Lens;
-            float sprintKick = !player.Flying && player.Velocity.magnitude > player.runSpeed + 0.5f ? 5 : 0;
-            lens.FieldOfView = Mathf.Lerp(lens.FieldOfView, (player.Flying ? 72 : 62) + sprintKick, blend);
-            thirdPerson.Lens = lens;
+            bool crouched = player.Crouching;
+            float blend = 1f - Mathf.Exp(-9f * Time.deltaTime);
+            follow.Damping = aimFollow.Damping = player.Flying ? Vector3.zero : WalkingDamping;
+            follow.CameraDistance = Mathf.Lerp(follow.CameraDistance, crouched ? 2.65f : 3.6f, blend);
+            aimFollow.CameraDistance = Mathf.Lerp(aimFollow.CameraDistance, crouched ? 1.45f : 1.7f, blend);
+            EaseFieldOfView(thirdPerson, crouched ? 56f : 62f, blend);
+            EaseFieldOfView(aim, crouched ? 42f : 48f, blend);
+            EaseFieldOfView(firstPerson, crouched ? (player.Aiming ? 44f : 61f) : 70f, blend);
+        }
+
+        static void EaseFieldOfView(CinemachineCamera camera, float target, float blend)
+        {
+            var lens = camera.Lens;
+            lens.FieldOfView = Mathf.Lerp(lens.FieldOfView, target, blend);
+            camera.Lens = lens;
         }
 
         public void SetFirstPerson(bool fp)

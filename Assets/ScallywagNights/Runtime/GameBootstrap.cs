@@ -113,6 +113,7 @@ namespace ScallywagNights
                 foreach (var t in model.GetComponentsInChildren<Transform>()) t.gameObject.layer = 2;
                 pc.animator = model.GetComponentInChildren<Animator>(); if (pc.animator) pc.animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 var head = pc.animator && pc.animator.isHuman ? pc.animator.GetBoneTransform(HumanBodyBones.Head) : null;
+                if (head) pc.animator.gameObject.AddComponent<PlayerCrouchPose>().Initialize(pc);
                 if (head) { eyes = new GameObject("Eyes").transform; eyes.SetParent(head, false); eyes.localPosition = new Vector3(0, 0.09f, 0.11f); }
             }
             else
