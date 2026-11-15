@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
 using ScallywagNights.Game;
+using ScallywagNights.Player;
 
 namespace ScallywagNights.Story
 {
@@ -19,15 +20,18 @@ namespace ScallywagNights.Story
         Conversation conv; Line line; GameObject other; Action<string> done; float shown; AudioSource voice; string lastFlag;
         Camera cam; CinemachineBrain brain;
         bool useEyeView, wasInputLocked, wasLookLocked, brainWasEnabled;
-        int voiceTake;
+        int voiceTake, selectedChoice;
+        Vector2 glance;
 
         void Awake() { Instance = this; }
 
         // `npc` is who the player is talking to (for framing); `onDone` gets the last flag set by a choice.
         public bool Play(string id, GameObject npc, Action<string> onDone)
         {
+            if (Active || Cinematics.Playing) return false;
             var c = StoryFile.Load().Conversation(id); if (c == null || c.lines == null || c.lines.Length == 0) { onDone?.Invoke(null); return false; }
             useEyeView = Player.PlayerCamera.Instance && Player.PlayerCamera.Instance.FirstPerson;
+            glance = Vector2.zero;
             conv = c; other = npc; done = onDone; lastFlag = null;
             var pc = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null;
             wasInputLocked = pc && pc.InputLocked; wasLookLocked = pc && pc.LookLocked;
@@ -43,6 +47,7 @@ namespace ScallywagNights.Story
         void Show(Line l)
         {
             StopVoice();
+            selectedChoice = 0;
             line = l; shown = Time.unscaledTime;
             var f = Path.Combine(Application.streamingAssetsPath, "Voice", $"{conv.id}_{l.id}.mp3"); if (File.Exists(f)) StartCoroutine(Voice(f, voiceTake));
             bool playerSpeaks = IsPlayer(l.speaker);
@@ -99,6 +104,13 @@ namespace ScallywagNights.Story
             line = null; StopVoice();
             var pc = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null; if (pc) { pc.InputLocked = wasInputLocked; pc.LookLocked = wasLookLocked; if (pc.animator) pc.animator.SetBool("Talk", false); }
             var na = other ? other.GetComponentInChildren<Animator>() : null; if (na) na.SetBool("Talk", false);
+            if (pc && pc.TryGetComponent<PlayerWeapons>(out var weapons)) weapons.SuppressDialogueFire();
+            if (useEyeView && pc && cam)
+            {
+                var f = cam.transform.forward;
+                pc.Yaw = Mathf.Repeat(Mathf.Atan2(f.x, f.z) * Mathf.Rad2Deg, 360);
+                pc.Pitch = -Mathf.Asin(Mathf.Clamp(f.y, -1, 1)) * Mathf.Rad2Deg;
+            }
             if (brain) brain.enabled = brainWasEnabled;
             var d = done; done = null; d?.Invoke(lastFlag);
         }
@@ -109,12 +121,30 @@ namespace ScallywagNights.Story
         void Update()
         {
             if (line == null) return;
-            var kb = Keyboard.current; bool hasChoices = line.choices != null && line.choices.Length > 0;
-            if (hasChoices)
+            if (useEyeView && GameInput.Look != null && Cursor.lockState == CursorLockMode.Locked)
             {
-                if (kb != null) for (int i = 0; i < line.choices.Length && i < 4; i++) if (kb[Key.Digit1 + i].wasPressedThisFrame || kb[Key.Numpad1 + i].wasPressedThisFrame) { Pick(line.choices[i]); return; }
+                var delta = GameInput.ReadLookDelta(Time.unscaledDeltaTime) * GameState.Sensitivity;
+                glance.x = Mathf.Clamp(glance.x + delta.x, -38, 38);
+                glance.y = Mathf.Clamp(glance.y + (GameState.InvertY ? delta.y : -delta.y), -24, 24);
             }
-            else if (Time.unscaledTime - shown > 0.25f && kb != null && (kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame || kb.gKey.wasPressedThisFrame || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame))) Advance();
+            if (Time.unscaledTime - shown <= .25f) return;
+            var kb = Keyboard.current;
+            var pad = Gamepad.current;
+            bool confirm = GameInput.Interact != null && GameInput.Interact.WasPressedThisFrame();
+            if (line.choices != null && line.choices.Length > 0)
+            {
+                int count = line.choices.Length;
+                if (kb != null)
+                    for (int i = 0; i < Mathf.Min(count, 4); i++)
+                        if (kb[Key.Digit1 + i].wasPressedThisFrame || kb[Key.Numpad1 + i].wasPressedThisFrame) { Pick(line.choices[i]); return; }
+                if ((kb != null && kb.downArrowKey.wasPressedThisFrame) || (pad != null && pad.dpad.down.wasPressedThisFrame))
+                    selectedChoice = (selectedChoice + 1) % count;
+                if ((kb != null && kb.upArrowKey.wasPressedThisFrame) || (pad != null && pad.dpad.up.wasPressedThisFrame))
+                    selectedChoice = (selectedChoice + count - 1) % count;
+                if (confirm || (kb != null && kb.enterKey.wasPressedThisFrame)) Pick(line.choices[selectedChoice]);
+            }
+            else if (confirm || (kb != null && kb.spaceKey.wasPressedThisFrame) ||
+                (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)) Advance();
         }
 
         // Over-the-shoulder framing on whoever is speaking.
@@ -141,14 +171,19 @@ namespace ScallywagNights.Story
                     eye = pivot + offset.normalized * Mathf.Max(0, hit.distance - .03f);
             }
             if ((target - eye).sqrMagnitude < .001f) return;
-            cam.transform.SetPositionAndRotation(eye, Quaternion.Slerp(cam.transform.rotation, Quaternion.LookRotation(target - eye), 1 - Mathf.Exp(-6 * Time.unscaledDeltaTime)));
+            var facing = Quaternion.LookRotation(target - eye);
+            if (useEyeView) facing *= Quaternion.Euler(glance.y, glance.x, 0);
+            cam.transform.SetPositionAndRotation(eye, Quaternion.Slerp(cam.transform.rotation, facing, 1 - Mathf.Exp(-(useEyeView ? 18 : 6) * Time.unscaledDeltaTime)));
         }
 
         void OnGUI()
         {
             if (line == null) return;
             float k = Screen.height / 900f; GUI.matrix = Matrix4x4.Scale(new Vector3(k, k, 1)); float W = Screen.width / k, H = 900;
-            var box = new Rect(W / 2 - 520, H - 230, 1040, 200);
+            int count = line.choices?.Length ?? 0;
+            float width = Mathf.Min(960, W - 32);
+            float height = 146 + count * 28;
+            var box = new Rect((W - width) / 2, H - height - 28, width, height);
             GUI.color = new Color(0.02f, 0.03f, 0.06f, 0.88f); GUI.DrawTexture(box, Texture2D.whiteTexture); GUI.color = new Color(1f, 0.83f, 0.2f); GUI.DrawTexture(new Rect(box.x, box.y, box.width, 3), Texture2D.whiteTexture); GUI.color = Color.white;
             var name = new GUIStyle(GUI.skin.label) { fontSize = 20, fontStyle = FontStyle.Bold }; name.normal.textColor = new Color(1f, 0.83f, 0.2f);
             var body = new GUIStyle(GUI.skin.label) { fontSize = 21, wordWrap = true }; body.normal.textColor = Color.white;
@@ -157,9 +192,19 @@ namespace ScallywagNights.Story
             if (line.choices != null && line.choices.Length > 0)
             {
                 var cs = new GUIStyle(GUI.skin.label) { fontSize = 18 }; cs.normal.textColor = new Color(0.6f, 0.95f, 1f);
-                for (int i = 0; i < line.choices.Length; i++) GUI.Label(new Rect(box.x + 40, box.y + 112 + i * 26, box.width - 80, 26), $"{i + 1}.  {line.choices[i].text}", cs);
+                for (int i = 0; i < count; i++)
+                {
+                    var row = new Rect(box.x + 24, box.y + 103 + i * 28, box.width - 48, 26);
+                    if (i == selectedChoice)
+                    {
+                        GUI.color = new Color(.20f, .32f, .38f, .9f);
+                        GUI.DrawTexture(row, Texture2D.whiteTexture);
+                        GUI.color = Color.white;
+                    }
+                    GUI.Label(row, $"  {i + 1}.  {line.choices[i].text}", cs);
+                }
             }
-            else { var hint = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.MiddleRight }; hint.normal.textColor = new Color(1, 1, 1, 0.55f); GUI.Label(new Rect(box.xMax - 300, box.yMax - 34, 280, 24), "E / Space  continue", hint); }
+            { var hint = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.MiddleRight }; hint.normal.textColor = new Color(1, 1, 1, 0.55f); GUI.Label(new Rect(box.xMax - 300, box.yMax - 34, 280, 24), count > 0 ? "↑↓ / D-pad  Select   ·   Interact  Confirm" : "Interact / Space  Continue", hint); }
         }
     }
 }

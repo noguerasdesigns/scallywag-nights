@@ -203,7 +203,6 @@ namespace ScallywagNights.Game
             string banner = GameState.CurrentBanner;
             if (banner != "") { var st = new GUIStyle(big) { alignment = TextAnchor.MiddleCenter, fontSize = 30 }; GUI.color = new Color(0, 0, 0, 0.55f); GUI.DrawTexture(new Rect(W / 2 - 330, 90, 660, 50), white); GUI.color = Color.white; GUI.Label(new Rect(W / 2 - 330, 90, 660, 50), banner, st); }
             if (gb.City && !gb.City.InitialAreaReady) GUI.Label(new Rect(W / 2 - 90, H / 2 + 40, 300, 30), "Loading Miami…", big);
-            if (panel == Panel.None && !pc.Frozen) { GUI.color = new Color(1, 1, 1, 0.85f); GUI.DrawTexture(new Rect(W / 2 - 1, H / 2 - 8, 2, 16), white); GUI.DrawTexture(new Rect(W / 2 - 8, H / 2 - 1, 16, 2), white); GUI.color = Color.white; }
 
             if (panel == Panel.Phone) Phone(W, H, gb);
             else if (panel == Panel.Pause) Pause(W, H);

@@ -136,6 +136,19 @@ namespace ScallywagNights.Story
             if (o != null && o.undetected) { detected = true; Fail("You were spotted."); }
         }
 
+        static bool CanTalkTo(PlayerController player, Transform contact)
+        {
+            if (!player || !contact || player.InputLocked || player.Frozen || player.Flying ||
+                MainMenu.Open || PlayerVehicle.Driving || Cursor.lockState != CursorLockMode.Locked) return false;
+            var delta = contact.position - player.transform.position;
+            if (Mathf.Abs(delta.y) > 1.2f || Flat(delta) >= 2.8f) return false;
+            var eye = player.cameraTarget ? player.cameraTarget.position : player.transform.position + Vector3.up * 1.5f;
+            var line = contact.position + Vector3.up * 1.35f - eye;
+            if (!Physics.Raycast(eye, line.normalized, out var hit, line.magnitude,
+                PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore)) return true;
+            return hit.transform == contact || hit.transform.IsChildOf(contact);
+        }
+
         void Update()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var pc = gb.Player; var p = pc.transform.position; var me = pc.GetComponent<Actor>();
@@ -157,7 +170,7 @@ namespace ScallywagNights.Story
                 case "enter": if (dist < 2.5f || Clubs.Containing(p) != null && o.anchor.Contains("Club")) Next(); break;
                 case "talk":
                     if (contact == null) { Next(); break; }
-                    if (Flat(contact.transform.position - p) < 2.8f)
+                    if (CanTalkTo(pc, contact.transform))
                     {
                         GameState.Prompt = myPrompt = $"E · Talk to {contact.displayName}";
                         if (Interact() || autoTalk) { autoTalk = false; GameState.Prompt = ""; Dialogue.Instance.Play(o.conversation, contact.gameObject, flag => Next()); }
@@ -345,7 +358,7 @@ namespace ScallywagNights.Story
             if (Current != null || Dialogue.Active || Cinematics.Playing) return;
             foreach (var kv in givers)
             {
-                var g = kv.Value; if (g == null || g.t == null || Flat(g.t.position - p) > 2.8f) continue;
+                var g = kv.Value; if (g == null || !CanTalkTo(GameBootstrap.Instance.Player, g.t)) continue;
                 var m = StoryFile.Load().Mission(kv.Key);
                 GameState.Prompt = myPrompt = $"E · {g.name}: \"{m.title}\"";
                 if (Interact()) { GameState.Prompt = ""; var id = m.id; var who = g.t; if (!string.IsNullOrEmpty(m.giverConversation)) Dialogue.Instance.Play(m.giverConversation, who.gameObject, f => StartSide(id)); else StartSide(id); }

@@ -27,6 +27,14 @@ namespace ScallywagNights.Game
         public int Current { get; private set; }
         public bool RecentHit => Time.time < hitUntil;
         float hitUntil;
+        int dialogueEndedFrame = -1;
+        bool waitForTriggerRelease;
+
+        internal void SuppressDialogueFire()
+        {
+            dialogueEndedFrame = Time.frameCount;
+            waitForTriggerRelease = GameInput.Fire != null && GameInput.Fire.IsPressed();
+        }
         public static float TestFireUntil;   // test hook: hold the trigger until this time
         public WeaponDef Def => Defs[Current];
         public bool Reloading => reloadUntil > Time.time;
@@ -38,6 +46,7 @@ namespace ScallywagNights.Game
         Quaternion animatedArm;
         bool poseApplied, shotRequested;
         float poseWeight, poseRecoil;
+        readonly FirstPersonWeapon firstPersonWeapon = new FirstPersonWeapon();
         static readonly int[] Punch = { Animator.StringToHash("Jab"), Animator.StringToHash("Cross"), Animator.StringToHash("Hook") };
         // Original gun keys: 2 pistol, 4 Uzi, 5 M4, 6 AK, 7 SAW, 8 AA-12, 9 sniper (1 and 3 switch the view).
         static readonly (Key key, int slot)[] GunKeys = { (Key.Digit2, 1), (Key.Digit4, 2), (Key.Digit5, 3), (Key.Digit6, 4), (Key.Digit7, 5), (Key.Digit8, 6), (Key.Digit9, 7) };
@@ -89,6 +98,8 @@ namespace ScallywagNights.Game
             var d = Def;
             if (Current > 0 && GameInput.Reload.WasPressedThisFrame()) StartReload();
             if (reloadUntil > 0 && Time.time >= reloadUntil) { int need = d.mag - ammo[Current], take = Mathf.Min(need, reserve[Current]); ammo[Current] += take; reserve[Current] -= take; reloadUntil = 0; }
+            if (waitForTriggerRelease && !GameInput.Fire.IsPressed()) waitForTriggerRelease = false;
+            if (waitForTriggerRelease || dialogueEndedFrame == Time.frameCount) return;
             bool trigger = (d.auto ? GameInput.Fire.IsPressed() : GameInput.Fire.WasPressedThisFrame()) || Time.time < TestFireUntil;
             if (!trigger || Time.time < nextShot || Reloading) return;
             if (Current == 0) { nextShot = Time.time + d.rate; Melee(d); return; }
@@ -101,11 +112,14 @@ namespace ScallywagNights.Game
             var rig = PlayerCamera.Instance;
             var camera = rig ? rig.Main : Camera.main;
             bool armed = CanUseWeapons && Current > 0 && (!rig || !rig.Override) && camera;
-            bool fire = armed && shotRequested;
+            bool fire = armed && shotRequested && !waitForTriggerRelease && dialogueEndedFrame != Time.frameCount;
             float weight = armed && !Reloading ? (pc.Aiming || fire || Time.time - lastShotAt < 0.22f ? 1f : 0.25f) : 0f;
             poseWeight = Mathf.MoveTowards(poseWeight, weight, Time.deltaTime * (weight > poseWeight ? 15f : 9f));
             poseRecoil = Mathf.MoveTowards(poseRecoil, 0, Time.deltaTime * 48f);
             if (armed) ApplyWeaponPose(camera.transform, fire ? 1f : poseWeight);
+            firstPersonWeapon.Tick(camera, Current, armed && rig && rig.FirstPerson &&
+                !Story.Dialogue.Active && !Story.Cinematics.Playing,
+                pc.Aiming, Reloading ? 1 - (reloadUntil - Time.time) / Def.reload : 0, poseRecoil, pc.Velocity.magnitude);
             if (!fire) return;
             nextShot = Time.time + Def.rate;
             ammo[Current]--;
@@ -136,8 +150,11 @@ namespace ScallywagNights.Game
             poseApplied = false;
         }
 
+        void OnDestroy() => firstPersonWeapon.Dispose();
+
         void OnDisable()
         {
+            firstPersonWeapon.Hide();
             RestorePose();
             shotRequested = false;
             if (flash) flash.enabled = false;
