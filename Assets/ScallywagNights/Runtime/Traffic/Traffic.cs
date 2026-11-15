@@ -14,13 +14,44 @@ namespace ScallywagNights.Traffic
 {
     public class TrafficSystem : MonoBehaviour
     {
-        public int maxCars = 150;
+        public int maxCars = 105;
         public float simRadius = 380, hover = 1.5f;
         public static TrafficSystem Instance { get; private set; }
 
-        public class Lane { public int id; public Vector3[] pts; public float[] cum; public float length, speed; public int startNode, endNode; public List<int> next = new List<int>(); public bool police, main; public int zone; public float heading; }
-        public class Car { public List<int> route; public int routeAt; public float stopS = -1; public bool arrived, cab, hold; public int lane; public float s, v, wait; public Transform t; public bool police, active; public Vector3 pos, fwd; public float len = 4.6f; internal Game.PlayerVehicle.Handling handling; }
-        public class Signal { public Vector3 pos; public float offset; public List<int> lanesIn = new List<int>(); }
+        public class Lane { public int id; public Vector3[] pts; public float[] cum; public float length, speed; public int startNode, endNode; public List<int> next = new List<int>(); public bool police, main; public int zone; public float heading, deck; public int layer; public string road; }
+        public class Car { public List<int> route; public int routeAt; public float stopS = -1; public bool arrived, cab, hold; public int lane; public float s, v, wait; public Transform t; public bool police, active; public Vector3 pos, fwd; public float len = 4.6f;
+            internal int planned = -1;
+            internal float turnS, stoppedAt = -1, recoveryLeft, nextRecovery, parkedAt, pendingTime, ground;
+            internal bool emergency, parking;
+            internal readonly Queue<int> destinations = new();
+            internal int previous = -1;
+            internal Link turn;
+            internal BoxCollider hull; internal Game.PlayerVehicle.Handling handling; }
+        public class Signal
+        {
+            public Vector3 pos;
+            public float offset, primaryHeading;
+            public bool stop;
+            public readonly List<int> lanesIn = new List<int>();
+            internal readonly Dictionary<int, int> approachPhases = new();
+            internal int phaseCount;
+        }
+        internal sealed class Link
+        {
+            public int from, to, node;
+            public float enter, exit, speed;
+            public Vector3[] points;
+            public float[] distances;
+            public float Length => distances[distances.Length - 1];
+        }
+        readonly Dictionary<(int from, int to), Link> links = new();
+        readonly Dictionary<int, Car> junctionOwners = new();
+        readonly Dictionary<(int, int), List<int>> laneCells = new();
+        readonly Stack<List<Car>> gridLists = new();
+        readonly RaycastHit[] obstacles = new RaycastHit[16];
+        readonly Collider[] occupied = new Collider[16];
+        Car pursuit;
+        float nextPursuitRoute;
 
         readonly List<Lane> lanes = new List<Lane>();
         readonly List<Car> cars = new List<Car>();
@@ -32,7 +63,7 @@ namespace ScallywagNights.Traffic
         static readonly HashSet<string> MainRoads = new HashSet<string> { "motorway", "trunk", "primary", "secondary", "tertiary" };
         public int LaneCount => lanes.Count;
         public int ActiveCars { get { int n = 0; foreach (var c in cars) if (c.active) n++; return n; } }
-        public int SignalCount => signals.Count;
+        public int SignalCount { get { int n = 0; foreach (var s in signals.Values) if (!s.stop) n++; return n; } }
         public int Overlaps { get; private set; }
         public IEnumerable<Signal> Signals => signals.Values;
 
@@ -43,57 +74,177 @@ namespace ScallywagNights.Traffic
             world = WorldData.Load(); assets = WorldAssets.Instance;
             BuildGraph();
             for (int i = 0; i < maxCars; i++) cars.Add(new Car());
-            Debug.Log($"[traffic] {lanes.Count} lanes, {signals.Count} signals");
+            Debug.Log($"[traffic] {lanes.Count} lanes, {SignalCount} signals, {signals.Count - SignalCount} stop-controlled nodes");
         }
 
-        static int Key(float x, float z) => (Mathf.RoundToInt(x * 2) * 73856093) ^ (Mathf.RoundToInt(z * 2) * 19349663);
+        static (int, int) Key(float x, float z) => (Mathf.RoundToInt(x * 10), Mathf.RoundToInt(z * 10));
+
+        static (int, int) LaneCell(Vector3 position) =>
+            (Mathf.FloorToInt(position.x / 100f), Mathf.FloorToInt(position.z / 100f));
 
         void BuildGraph()
         {
-            var nodes = new Dictionary<int, int>(); var degree = new Dictionary<int, int>(); var mainDeg = new Dictionary<int, int>(); var nodePos = new Dictionary<int, Vector3>();
-            int NodeOf(float x, float z) { int k = Key(x, z); if (!nodes.TryGetValue(k, out var id)) { id = nodes.Count; nodes[k] = id; nodePos[id] = new Vector3(x, 0, z); } return id; }
+            var roads = new List<RoadData>();
+            var shared = new Dictionary<((int, int), int), int>();
             foreach (var r in world.roads)
             {
                 if (r.tunnel || r.highway == null || !Drivable.Contains(r.highway) || r.pts == null || r.pts.Length < 4) continue;
-                var pts = new Vector3[r.pts.Length / 2];
-                float y = r.bridge || r.deck > 0 ? Mathf.Max(r.deck, 0) : 0;
-                for (int i = 0; i < pts.Length; i++) pts[i] = new Vector3(r.pts[i * 2], y, r.pts[i * 2 + 1]);
-                int a = NodeOf(pts[0].x, pts[0].z), b = NodeOf(pts[pts.Length - 1].x, pts[pts.Length - 1].z);
-                bool main = MainRoads.Contains(r.highway);
-                foreach (var n in new[] { a, b }) { degree[n] = degree.TryGetValue(n, out var d) ? d + 1 : 1; if (main) mainDeg[n] = mainDeg.TryGetValue(n, out var m) ? m + 1 : 1; }
-                int lanesPerDir = Mathf.Max(1, (r.oneway != 0 ? r.lanes : r.lanes / 2));
-                float laneW = Mathf.Clamp((r.width > 0 ? r.width : 6.6f) / Mathf.Max(1, r.oneway != 0 ? r.lanes : r.lanes), 2.6f, 3.6f);
-                float speed = main ? 13.5f : r.highway == "service" ? 6 : 9.5f;
-                int zone = world.Zone(pts[0].x, pts[0].z);
-                AddLane(pts, a, b, laneW, r.oneway != 0 ? (lanesPerDir > 1 ? -laneW * 0.5f : 0) : laneW * 0.5f, speed, main, zone);
-                if (r.oneway == 0) { var rev = (Vector3[])pts.Clone(); System.Array.Reverse(rev); AddLane(rev, b, a, laneW, laneW * 0.5f, speed, main, zone); }
+                roads.Add(r);
+                var seen = new HashSet<(int, int)>();
+                for (int i = 0; i < r.pts.Length; i += 2)
+                {
+                    var key = Key(r.pts[i], r.pts[i + 1]);
+                    if (seen.Add(key)) shared[(key, r.layer)] = shared.GetValueOrDefault((key, r.layer)) + 1;
+                }
             }
-            // Connect lanes end-to-start at shared nodes (no U-turns unless it is a dead end).
-            var byStart = new Dictionary<int, List<int>>();
-            foreach (var l in lanes) { if (!byStart.TryGetValue(l.startNode, out var list)) byStart[l.startNode] = list = new List<int>(); list.Add(l.id); }
+
+            var nodes = new Dictionary<(int, int), int>();
+            var nodePos = new List<Vector3>();
+            int NodeOf(Vector3 pos)
+            {
+                var key = Key(pos.x, pos.z);
+                if (nodes.TryGetValue(key, out int id)) return id;
+                nodes[key] = nodePos.Count;
+                nodePos.Add(pos);
+                return nodePos.Count - 1;
+            }
+            foreach (var r in roads)
+            {
+                int first = 0, last = r.pts.Length / 2 - 1;
+                for (int i = 1; i <= last; i++)
+                {
+                    if (i != last && shared[(Key(r.pts[i * 2], r.pts[i * 2 + 1]), r.layer)] < 2) continue;
+                    var pts = new Vector3[i - first + 1];
+                    // The Unity converter writes all drivable road surfaces at 0.04 m.
+                    // Preserve the source deck and layer separately for topology.
+                    for (int j = first; j <= i; j++)
+                        pts[j - first] = new Vector3(r.pts[j * 2], 0.04f, r.pts[j * 2 + 1]);
+                    first = i;
+                    int a = NodeOf(pts[0]), b = NodeOf(pts[pts.Length - 1]);
+                    bool main = MainRoads.Contains(r.highway);
+                    float laneWidth = Mathf.Clamp((r.width > 0 ? r.width : 6.6f) / Mathf.Max(1, r.lanes), 2.6f, 3.6f);
+                    float speed = r.highway is "motorway" or "trunk" ? 23f : main ? 13.5f : r.highway == "service" ? 6f : 9.5f;
+                    var mid = (pts[0] + pts[pts.Length - 1]) * 0.5f;
+                    int zone = world.Zone(mid.x, mid.z);
+                    if (r.oneway < 0) { System.Array.Reverse(pts); (a, b) = (b, a); }
+                    AddLane(pts, a, b, r.oneway == 0 ? laneWidth * 0.5f : 0f, speed, main, zone, r);
+                    if (r.oneway != 0) continue;
+                    System.Array.Reverse(pts);
+                    AddLane(pts, b, a, laneWidth * 0.5f, speed, main, zone, r);
+                }
+            }
+
+            foreach (var lane in lanes)
+            {
+                for (float s = 0; s <= lane.length + 20f; s += 35f)
+                {
+                    PointAt(lane, s, out var point, out _);
+                    var cell = LaneCell(point);
+                    if (!laneCells.TryGetValue(cell, out var list)) laneCells[cell] = list = new List<int>();
+                    if (list.Count == 0 || list[list.Count - 1] != lane.id) list.Add(lane.id);
+                }
+            }
+            var byStart = new Dictionary<int, List<Lane>>();
+            var byEnd = new Dictionary<int, List<Lane>>();
             foreach (var l in lanes)
             {
-                if (!byStart.TryGetValue(l.endNode, out var outs)) continue;
-                foreach (var o in outs) if (lanes[o].endNode != l.startNode || outs.Count == 1) l.next.Add(o);
+                if (!byStart.TryGetValue(l.startNode, out var exits)) byStart[l.startNode] = exits = new List<Lane>();
+                if (!byEnd.TryGetValue(l.endNode, out var entries)) byEnd[l.endNode] = entries = new List<Lane>();
+                exits.Add(l);
+                entries.Add(l);
             }
-            // Signals where at least three main-road ends meet.
-            foreach (var kv in mainDeg) if (kv.Value >= 3) signals[kv.Key] = new Signal { pos = nodePos[kv.Key], offset = (float)rnd.NextDouble() * 40 };
-            foreach (var l in lanes) if (signals.TryGetValue(l.endNode, out var s)) s.lanesIn.Add(l.id);
+            foreach (var l in lanes)
+            {
+                if (!byStart.TryGetValue(l.endNode, out var exits)) continue;
+                Lane reverse = null;
+                foreach (var exit in exits)
+                {
+                    float step = Mathf.Abs(l.deck - exit.deck);
+                    // A shared coordinate is insufficient at a grade separation. Only named
+                    // continuations or mapped ramps may connect different elevations.
+                    bool ramp = l.road.EndsWith("_link") || exit.road.EndsWith("_link") ||
+                        l.road.Length > 0 && l.road == exit.road && exits.Count <= 2;
+                    if (step > 0.5f && (!ramp || step > 7f) || step <= 0.5f && l.layer != exit.layer) continue;
+                    if (exit.endNode == l.startNode) { if (exit.id != l.id) reverse = exit; continue; }
+                    if (exit.id != l.id) Connect(l, exit);
+                }
+                if (l.next.Count == 0 && reverse != null && l.length > 12f && reverse.length > 12f) Connect(l, reverse);
+            }
+
+            foreach (var pair in byEnd)
+            {
+                if (!byStart.TryGetValue(pair.Key, out var exits)) continue;
+                var unique = new HashSet<int>();
+                foreach (var l in pair.Value) unique.Add(l.startNode);
+                foreach (var l in exits) unique.Add(l.endNode);
+                if (unique.Count < 3 || pair.Value.Exists(l => l.speed > 20f)) continue;
+                Lane major = null;
+                var mainArms = new HashSet<int>();
+                foreach (var l in pair.Value) if (l.main) { mainArms.Add(l.startNode); if (major == null) major = l; }
+                foreach (var l in exits) if (l.main) mainArms.Add(l.endNode);
+                var control = new Signal
+                {
+                    pos = nodePos[pair.Key],
+                    offset = (float)rnd.NextDouble() * 44f,
+                    stop = mainArms.Count < 3,
+                    primaryHeading = major != null ? major.heading : pair.Value[0].heading
+                };
+                var headings = new List<float>();
+                foreach (var l in pair.Value)
+                {
+                    if (l.next.Count == 0) continue;
+                    control.lanesIn.Add(l.id);
+                    if (control.stop) continue;
+                    int group = headings.FindIndex(heading => Mathf.Abs(Mathf.Cos(heading - l.heading)) > 0.94f);
+                    if (group < 0) { group = headings.Count; headings.Add(l.heading); }
+                    control.approachPhases[l.id] = group;
+                }
+                control.phaseCount = headings.Count;
+                if (control.phaseCount < 2) control.stop = true;
+                signals[pair.Key] = control;
+            }
         }
 
-        void AddLane(Vector3[] centre, int a, int b, float laneW, float offset, float speed, bool main, int zone)
+        void AddLane(Vector3[] centre, int a, int b, float offset, float speed, bool main, int zone, RoadData road)
         {
             var pts = new Vector3[centre.Length];
             for (int i = 0; i < centre.Length; i++)
             {
-                var d = (centre[Mathf.Min(i + 1, centre.Length - 1)] - centre[Mathf.Max(i - 1, 0)]); d.y = 0; d.Normalize();
-                var right = new Vector3(d.z, 0, -d.x);
-                pts[i] = centre[i] + right * offset;
+                var d = centre[Mathf.Min(i + 1, centre.Length - 1)] - centre[Mathf.Max(0, i - 1)];
+                d.y = 0;
+                d.Normalize();
+                pts[i] = centre[i] + new Vector3(d.z, 0, -d.x) * offset;
             }
-            var cum = new float[pts.Length]; for (int i = 1; i < pts.Length; i++) cum[i] = cum[i - 1] + Vector3.Distance(pts[i - 1], pts[i]);
-            if (cum[cum.Length - 1] < 1) return;
-            var dir = pts[pts.Length - 1] - pts[Mathf.Max(0, pts.Length - 2)];
-            lanes.Add(new Lane { id = lanes.Count, pts = pts, cum = cum, length = cum[cum.Length - 1], speed = speed, startNode = a, endNode = b, main = main, zone = zone, police = zone == 6, heading = Mathf.Atan2(dir.x, dir.z) });
+            var cum = new float[pts.Length];
+            for (int i = 1; i < pts.Length; i++) cum[i] = cum[i - 1] + Vector3.Distance(pts[i - 1], pts[i]);
+            if (cum[cum.Length - 1] < 1f) return;
+            var dir = pts[pts.Length - 1] - pts[pts.Length - 2];
+            lanes.Add(new Lane { id = lanes.Count, pts = pts, cum = cum, length = cum[cum.Length - 1], speed = speed,
+                startNode = a, endNode = b, main = main, zone = zone, police = zone == 6, layer = road.layer, deck = road.deck,
+                road = road.highway.EndsWith("_link") ? road.highway : road.name ?? "", heading = Mathf.Atan2(dir.x, dir.z) });
+        }
+
+        void Connect(Lane from, Lane to)
+        {
+            float enter = from.length - Mathf.Min(5f, from.length * 0.35f);
+            float exit = Mathf.Min(5f, to.length * 0.35f);
+            PointAt(from, enter, out var a, out var inDir);
+            PointAt(to, exit, out var b, out var outDir);
+            float reach = Mathf.Min(6f, Vector3.Distance(a, b) * 0.55f);
+            var c = a + inDir * reach;
+            var d = b - outDir * reach;
+            var link = new Link { from = from.id, to = to.id, node = from.endNode, enter = enter, exit = exit,
+                points = new Vector3[9], distances = new float[9],
+                speed = Mathf.Min(Mathf.Min(from.speed, to.speed), Vector3.Dot(inDir, outDir) > 0.92f ? 13f : 5.5f) };
+            for (int i = 0; i < link.points.Length; i++)
+            {
+                float t = i / (float)(link.points.Length - 1), k = 1 - t;
+                link.points[i] = k * k * k * a + 3 * k * k * t * c + 3 * k * t * t * d + t * t * t * b;
+                if (i > 0) link.distances[i] = link.distances[i - 1] + Vector3.Distance(link.points[i - 1], link.points[i]);
+            }
+            if (link.Length < 0.05f) return;
+            from.next.Add(to.id);
+            links[(from.id, to.id)] = link;
         }
 
         public void PointAt(Lane l, float s, out Vector3 p, out Vector3 f)
@@ -104,88 +255,387 @@ namespace ScallywagNights.Traffic
             p = Vector3.Lerp(l.pts[i - 1], l.pts[i], t); f = (l.pts[i] - l.pts[i - 1]).normalized;
         }
 
-        // Green for headings within ±45° of north-south during the first half of a 46 s cycle, east-west in the second.
-        public bool Green(Signal s, Lane l, out bool amber)
+        public bool Green(Signal signal, Lane lane, out bool amber) => GreenAt(signal, lane, Time.time, out amber);
+
+        internal static bool GreenAt(Signal signal, Lane lane, float clock, out bool amber)
         {
-            float t = (Time.time + s.offset) % 46f; bool ns = Mathf.Abs(Mathf.Cos(l.heading)) > 0.7071f;
-            bool phaseNS = t < 23; float inPhase = t % 23;
-            amber = inPhase > 19 && (phaseNS == ns);
-            return phaseNS == ns && inPhase < 19;
+            amber = false;
+            if (signal.stop) return false;
+            int count = signal.phaseCount > 0 ? signal.phaseCount : 2;
+            float time = Mathf.Repeat(clock + signal.offset, count * 22f);
+            int phaseId = signal.approachPhases.TryGetValue(lane.id, out var group)
+                ? group : Mathf.Abs(Mathf.Cos(lane.heading - signal.primaryHeading)) >= 0.7071068f ? 0 : 1;
+            bool served = (int)(time / 22f) == phaseId;
+            float phase = time % 22f;
+            amber = served && phase >= 17f && phase < 20f;
+            return served && phase < 17f;
         }
+
+        public float StopLine(Lane lane) => Mathf.Max(0f, lane.length - Mathf.Min(5f, lane.length * 0.35f) - 3f);
 
         void Update()
         {
-            var cam = Camera.main; if (cam == null || lanes.Count == 0) return;
-            var focus = GameBootstrap.Instance && GameBootstrap.Instance.Player ? GameBootstrap.Instance.Player.transform.position : cam.transform.position;
-            float dt = Mathf.Min(Time.deltaTime, 0.05f);
-            Spawn(focus);
-            // spatial hash
+            var cam = Camera.main;
+            if (!cam || lanes.Count == 0) return;
+            var gb = GameBootstrap.Instance;
+            var focus = gb && gb.Player ? gb.Player.transform.position : cam.transform.position;
+            float frameTime = Mathf.Min(Time.deltaTime, 0.05f);
+            if (frameTime <= 0f) return;
+            Spawn(focus, cam);
+            UpdatePursuit(gb, focus);
+            foreach (var list in grid.Values) { list.Clear(); gridLists.Push(list); }
             grid.Clear();
-            foreach (var c in cars) if (c.active) { var k = Cell(c.pos); if (!grid.TryGetValue(k, out var l)) grid[k] = l = new List<Car>(4); l.Add(c); }
+            foreach (var c in cars)
+            {
+                if (!c.active) continue;
+                var key = Cell(c.pos);
+                if (!grid.TryGetValue(key, out var list))
+                    grid[key] = list = gridLists.Count > 0 ? gridLists.Pop() : new List<Car>(4);
+                list.Add(c);
+            }
+            var people = Pedestrians.Walkers(false);
+            Vector3? playerObstacle = gb && gb.Player && !gb.Player.Frozen ? gb.Player.transform.position : null;
             int overlaps = 0;
             for (int i = 0; i < cars.Count; i++)
             {
-                var c = cars[i]; if (!c.active) continue;
-                var lane = lanes[c.lane];
-                float target = lane.speed;
-                // Red light: stop at the line 7 m before the junction.
-                float toEnd = lane.length - c.s;
-                if (signals.TryGetValue(lane.endNode, out var sig) && toEnd < 40)
-                {
-                    bool green = Green(sig, lane, out bool amber);
-                    if (!green && !(amber && toEnd < 9)) target = Mathf.Min(target, Mathf.Max(0, (toEnd - 7) * 0.8f));
-                }
-                // Spacing guard: anything in the corridor ahead (cars, pedestrians, the player) brakes us.
-                float gap = Ahead(c, i, out bool tooClose, ref overlaps);
-                if (gap < 1e5f) target = Mathf.Min(target, Mathf.Max(0, (gap - 2.5f) * 0.9f));
-                if (tooClose) target = 0;
-                if (c.route != null)
-                {
-                    bool last = c.routeAt >= c.route.Count - 1;
-                    if (c.hold) target = 0;
-                    else if (last && c.stopS >= 0) { float left = c.stopS - c.s; target = Mathf.Min(target, Mathf.Max(0, left * 0.7f)); if (left < 0.6f) { c.arrived = true; target = 0; c.v = 0; } }
-                }
-                c.v = Mathf.MoveTowards(c.v, target, (target < c.v ? 9f : 2.6f) * dt);
-                if (c.v < 0.05f) c.wait += dt; else c.wait = 0;
-                // A car stuck for 25 s far from the player is recycled (gridlock breaker the player never sees).
-                if (c.route == null && c.wait > 25 && (c.pos - focus).sqrMagnitude > 120 * 120) { Despawn(c); continue; }
-                c.s += c.v * dt;
-                while (c.s > lane.length)
-                {
-                    c.s -= lane.length;
-                    if (c.route != null) { if (c.routeAt >= c.route.Count - 1) { c.s = lane.length; c.arrived = true; c.v = 0; break; } c.lane = c.route[++c.routeAt]; lane = lanes[c.lane]; continue; }
-                    if (lane.next.Count == 0) { Despawn(c); break; }
-                    int pick = PickNext(lane, c.police); if (pick < 0) { Despawn(c); break; }
-                    c.lane = pick; lane = lanes[pick];
-                }
+                var c = cars[i];
                 if (!c.active) continue;
-                PointAt(lane, c.s, out var p, out var f);
-                c.pos = p; c.fwd = Vector3.Slerp(c.fwd, f, 1 - Mathf.Exp(-8 * dt));
-                if (c.t)
+                float dt = frameTime;
+                if (c.route == null && !c.emergency && (c.pos - focus).sqrMagnitude > 200f * 200f)
                 {
-                    float bob = Mathf.Sin(Time.time * 1.7f + i) * 0.05f;
-                    c.t.SetPositionAndRotation(p + Vector3.up * (hover + bob), Quaternion.LookRotation(c.fwd.sqrMagnitude > 0.01f ? c.fwd : f, Vector3.up) * Quaternion.Euler(-Mathf.Clamp(c.v - target, -2, 2) * 1.2f, 0, 0));
+                    c.pendingTime += frameTime;
+                    if (c.pendingTime < 0.075f) continue;
+                    dt = Mathf.Min(c.pendingTime, 0.12f);
                 }
+                c.pendingTime = 0;
+                var lane = lanes[c.lane];
+                if (c.turn != null)
+                {
+                    UpdateTurn(c, people, c.cab ? null : playerObstacle, dt);
+                    if (c.route == null && c.wait > 20f && (c.pos - focus).sqrMagnitude > 95f * 95f) Despawn(c);
+                    continue;
+                }
+                if (c.parking)
+                {
+                    Place(c, c.pos, c.fwd, dt);
+                    if (Time.time - c.parkedAt > 65f && (c.pos - focus).sqrMagnitude > 95f * 95f) Despawn(c);
+                    continue;
+                }
+                if (c.recoveryLeft > 0f)
+                {
+                    Recover(c, lane, dt);
+                    continue;
+                }
+                bool last = c.route != null && c.routeAt >= c.route.Count - 1;
+                if (c.planned < 0 && !last)
+                    c.planned = c.route != null ? c.route[c.routeAt + 1] : NextDestination(c, lane);
+                links.TryGetValue((c.lane, c.planned), out var link);
+                float stop = StopLine(lane);
+                float limit = link != null ? link.enter : Mathf.Max(0f, lane.length - c.len * 0.5f);
+                var profile = Game.PlayerVehicle.Profile(c.handling);
+                float target = lane.speed * (c.emergency ? 1.32f : c.handling == Game.PlayerVehicle.Handling.Heavy ? 0.82f : 1f);
+                float gap = Ahead(c, i, people, c.cab ? null : playerObstacle, out bool tooClose, ref overlaps);
+                if (gap < 1e5f) target = Mathf.Min(target, BrakingSpeed(gap - 1.8f - c.v * 0.65f));
+                if (tooClose || c.hold) target = 0;
+
+
+                bool pass = false;
+                if (link != null && c.s > stop - 36f && !c.hold)
+                {
+                    signals.TryGetValue(lane.endNode, out var signal);
+                    if (signal != null && signal.stop && c.stoppedAt < 0f && c.s >= stop - 0.35f && c.v < 0.15f) c.stoppedAt = Time.time;
+                    bool alreadyCommitted = junctionOwners.TryGetValue(link.node, out var owner) && owner == c;
+                    bool allowed = signal == null || (signal.stop
+                        ? c.stoppedAt >= 0f && Time.time - c.stoppedAt >= 0.85f && FirstArrival(c, link.node)
+                        : Green(signal, lane, out bool amber) || amber && stop - c.s <= c.v * c.v / 16f + 0.3f);
+                    bool priority = c.emergency || pursuit == null || !pursuit.active || pursuit == c ||
+                        lanes[pursuit.lane].endNode != link.node || pursuit.lane == c.lane ||
+                        StopLine(lanes[pursuit.lane]) - pursuit.s > 13f || pursuit.v < 0.2f;
+                    bool clear = priority && owner == null && ExitClear(c, link);
+                    bool emergencyRelease = c.emergency && !allowed && c.s >= stop - 0.45f && c.v < 0.2f &&
+                        IntersectionClear(c, link);
+                    pass = alreadyCommitted || ((allowed || emergencyRelease) && c.s >= stop - Mathf.Max(3f, c.v * 0.65f) &&
+                        clear && TurnSupported(link));
+                    if (pass) junctionOwners[link.node] = c;
+                    else if (c.wait > 5f && Time.time >= c.nextRecovery && (allowed || signal == null))
+                    {
+                        c.nextRecovery = Time.time + 8f;
+                        RecoverRoute(c, lane, link);
+                    }
+                    limit = pass ? link.enter : stop;
+                    if (pass) target = Mathf.Min(target, link.speed);
+                }
+                else if (link != null) limit = stop;
+
+                if (last && c.stopS >= 0f)
+                {
+                    limit = Mathf.Min(lane.length, c.stopS);
+                    if (!c.hold && limit - c.s < 0.18f && c.v < 0.2f) c.arrived = true;
+                }
+                else if (last && lane.length - c.s < c.len * 0.5f + 0.15f) c.arrived = true;
+
+                if (!pass) target = Mathf.Min(target, BrakingSpeed(limit - c.s));
+                c.v = Mathf.MoveTowards(c.v, target, (target < c.v ? profile.brake * 0.38f : profile.accel * 0.28f) * dt);
+                if (c.v < 0.07f) c.wait += dt; else c.wait = 0;
+                float next = Mathf.Max(c.s, Mathf.Min(limit, c.s + c.v * dt));
+                PointAt(lane, next, out var position, out var forward);
+                if (next > c.s && !RoadStepClear(c, position, forward))
+                {
+                    c.v = 0f;
+                    if (pass && link != null && c.s <= stop + 0.1f) junctionOwners.Remove(link.node);
+                    if (c.route == null && c.wait > 2.2f && Time.time >= c.nextRecovery && c.s > 3f && c.s < stop)
+                    {
+                        c.nextRecovery = Time.time + 12f;
+                        c.recoveryLeft = 2f;
+                    }
+                }
+                else
+                {
+                    c.s = next;
+                    Place(c, position, forward, dt);
+                    if (c.s >= limit - 0.01f && !pass) c.v = 0f;
+                    if (pass && link != null && c.s >= link.enter - 0.01f) { c.turn = link; c.turnS = 0; }
+                }
+                if (c.arrived && c.cab) continue;
+                if (c.route == null && link == null && lane.speed <= 6f && !lane.main && c.wait > 2f &&
+                    c.s >= limit - 0.15f && !c.police)
+                {
+                    c.parking = true;
+                    c.parkedAt = Time.time;
+                }
+                if (c.route == null && c.wait > 18f && (c.pos - focus).sqrMagnitude > 95f * 95f) Despawn(c);
             }
             Overlaps = overlaps;
         }
 
-        int PickNext(Lane lane, bool police)
+        static float BrakingSpeed(float gap) => Mathf.Sqrt(2f * 7f * Mathf.Max(0f, gap));
+
+        void UpdateTurn(Car c, List<Vector3> people, Vector3? playerObstacle, float dt)
         {
-            int n = lane.next.Count;
-            for (int tries = 0; tries < 4; tries++)
+            var link = c.turn;
+            c.v = Mathf.MoveTowards(c.v, link.speed, 4.5f * dt);
+            float next = Mathf.Min(link.Length, c.turnS + c.v * dt);
+            int i = System.Array.BinarySearch(link.distances, next);
+            if (i < 0) i = ~i;
+            i = Mathf.Clamp(i, 1, link.points.Length - 1);
+            float delta = link.distances[i] - link.distances[i - 1];
+            var position = Vector3.Lerp(link.points[i - 1], link.points[i], delta > 0 ? (next - link.distances[i - 1]) / delta : 0);
+            var forward = (link.points[i] - link.points[i - 1]).normalized;
+            bool Crosses(Vector3 person) => (person - position).sqrMagnitude < 3.5f * 3.5f &&
+                Vector3.Dot(person - c.pos, forward) > 0f;
+            bool blocked = playerObstacle.HasValue && Crosses(playerObstacle.Value);
+            foreach (var person in people) if (!blocked && Crosses(person)) { blocked = true; break; }
+            if (blocked || !RoadStepClear(c, position, forward))
             {
-                int o = lane.next[rnd.Next(n)];
-                if (lanes[o].police && !police) continue;           // civilians never enter the port
-                return o;
+                c.v = 0;
+                c.wait += dt;
+                return;
             }
-            foreach (var o in lane.next) if (!lanes[o].police || police) return o;
-            return -1;
+            c.wait = 0;
+            c.turnS = next;
+            Place(c, position, (link.points[i] - link.points[i - 1]).normalized, dt);
+            if (next < link.Length - 0.01f) return;
+            c.s = link.exit;
+            c.previous = c.lane;
+            c.lane = link.to;
+            c.turn = null;
+            c.planned = -1;
+            c.stoppedAt = -1;
+            if (c.route != null) c.routeAt++;
+            junctionOwners.Remove(link.node);
+        }
+
+        bool FirstArrival(Car self, int node)
+        {
+            foreach (var car in cars)
+                if (car != self && car.active && car.stoppedAt >= 0f && car.stoppedAt < self.stoppedAt &&
+                    lanes[car.lane].endNode == node && car.planned >= 0 &&
+                    links.TryGetValue((car.lane, car.planned), out var next) && ExitClear(car, next) && TurnSupported(next))
+                    return false;
+            return true;
+        }
+
+        bool IntersectionClear(Car self, Link link)
+        {
+            var center = link.points[link.points.Length / 2];
+            foreach (var car in cars)
+                if (car != self && car.active && Mathf.Abs(car.pos.y - center.y) < 3f &&
+                    (car.pos - center).sqrMagnitude < 14f * 14f &&
+                    (car.turn != null || car.v > 1.2f && Vector3.Dot(car.fwd, center - car.pos) > 0f))
+                    return false;
+            return true;
+        }
+
+        void RecoverRoute(Car c, Lane lane, Link blocked)
+        {
+            if (c.route != null)
+            {
+                int destination = c.route[c.route.Count - 1];
+                var replacement = FindRoute(c.lane, destination, blocked.to);
+                if (replacement != null && replacement.Count > 1)
+                {
+                    c.route = replacement;
+                    c.routeAt = 0;
+                    c.planned = replacement[1];
+                }
+                return;
+            }
+            foreach (int id in lane.next)
+            {
+                if (id == blocked.to || lanes[id].police && !c.police) continue;
+                var alternative = links[(lane.id, id)];
+                if (!ExitClear(c, alternative) || !TurnSupported(alternative)) continue;
+                c.destinations.Clear();
+                c.planned = id;
+                return;
+            }
+        }
+
+        void Recover(Car c, Lane lane, float dt)
+        {
+            float step = Mathf.Min(c.recoveryLeft, 1.3f * dt);
+            float next = Mathf.Max(0, c.s - step);
+            PointAt(lane, next, out var p, out var f);
+            if (next >= c.s || !RoadStepClear(c, p, f))
+            {
+                c.recoveryLeft = 0;
+                return;
+            }
+            c.s = next;
+            c.recoveryLeft -= step;
+            Place(c, p, f, dt);
+            if (c.recoveryLeft <= 0.01f)
+            {
+                c.planned = -1;
+                c.destinations.Clear();
+            }
+        }
+
+        bool ExitClear(Car self, Link link)
+        {
+            var end = link.points[link.points.Length - 1];
+            foreach (var car in cars)
+                if (car != self && car.active && (car.pos - end).sqrMagnitude < 7f * 7f) return false;
+            return true;
+        }
+
+        bool TurnSupported(Link link)
+        {
+            // Short, streamed lane connectors may not cut across water or missing decks.
+            for (int i = 1; i < link.points.Length; i += 2)
+                if (!RoadSurface(link.points[i], out _)) return false;
+            return true;
+        }
+
+        bool RoadSurface(Vector3 point, out float height)
+        {
+            height = point.y;
+            if (!Physics.Raycast(point + Vector3.up * 1.2f, Vector3.down, out var floor, 2.8f,
+                    ~(1 << 2), QueryTriggerInteraction.Ignore) ||
+                floor.collider.gameObject.layer == 4 || floor.normal.y < 0.65f ||
+                floor.collider.attachedRigidbody ||
+                !floor.collider.name.StartsWith("Roads ", System.StringComparison.Ordinal) ||
+                floor.point.y <= world.waterLevels.bay - 0.02f) return false;
+            height = floor.point.y;
+            return true;
+        }
+
+        bool RoadStepClear(Car c, Vector3 position, Vector3 forward)
+        {
+            if (!RoadSurface(position, out var height)) return false;
+            var step = position - c.pos;
+            float distance = step.magnitude;
+            if (!c.hull || distance < 0.001f) { c.ground = height; return true; }
+            var rotation = c.t.rotation;
+            var centre = c.t.TransformPoint(c.hull.center);
+            var half = Vector3.Scale(c.hull.size * 0.5f, c.t.lossyScale) * 0.88f;
+            int count = Physics.BoxCastNonAlloc(centre, half, step / distance, obstacles, rotation, distance + 0.12f,
+                ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore);
+            if (count == obstacles.Length) return false;
+            for (int i = 0; i < count; i++)
+                if (!obstacles[i].collider.transform.IsChildOf(c.t) && obstacles[i].normal.y < 0.65f) return false;
+            if (Vector3.Angle(forward, c.fwd) < 4f || forward.sqrMagnitude < 0.001f) { c.ground = height; return true; }
+            Quaternion turned = Quaternion.LookRotation(forward);
+            count = Physics.OverlapBoxNonAlloc(centre + step, half, occupied, turned,
+                ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore);
+            if (count == occupied.Length) return false;
+            for (int i = 0; i < count; i++)
+                if (!occupied[i].transform.IsChildOf(c.t)) return false;
+            c.ground = height;
+            return true;
+        }
+
+        void Place(Car c, Vector3 p, Vector3 f, float dt)
+        {
+            c.pos = p;
+            if (!c.t || f.sqrMagnitude < 0.001f) return;
+            c.fwd = Vector3.Slerp(c.fwd, f, 1 - Mathf.Exp(-12f * dt));
+            float bob = Mathf.Sin(Time.time * 1.7f + c.lane) * 0.04f;
+
+            float offset = c.parking ? Mathf.Lerp(hover, 0.07f, Mathf.Clamp01((Time.time - c.parkedAt) / 2f)) : hover + bob;
+            c.t.SetPositionAndRotation(new Vector3(p.x, c.ground + offset, p.z), Quaternion.LookRotation(c.fwd, Vector3.up));
+        }
+
+        int NextDestination(Car car, Lane lane)
+        {
+            if (car.destinations.Count > 0) return car.destinations.Dequeue();
+            var current = lane;
+            int lastNode = car.previous >= 0 ? lanes[car.previous].startNode : -1;
+            int legs = 4 + rnd.Next(5);
+            for (int i = 0; i < legs; i++)
+            {
+                int picked = -1;
+                float best = -1f;
+                foreach (int id in current.next)
+                {
+                    var candidate = lanes[id];
+                    if (candidate.police && !car.police) continue;
+                    float score = (float)rnd.NextDouble();
+                    if (candidate.endNode == lastNode || candidate.next.Count == 0) score *= 0.15f;
+                    if (candidate.id == lane.id) score *= 0.1f;
+                    if (score > best) { best = score; picked = id; }
+                }
+                if (picked < 0) break;
+                car.destinations.Enqueue(picked);
+                lastNode = current.startNode;
+                current = lanes[picked];
+            }
+            return car.destinations.Count > 0 ? car.destinations.Dequeue() : -1;
+        }
+
+        void UpdatePursuit(GameBootstrap game, Vector3 focus)
+        {
+            bool active = game && game.Player && Game.PlayerVehicle.Driving && Game.Police.Wanted >= 2;
+            if (!active)
+            {
+                if (pursuit != null) { pursuit.emergency = false; pursuit.route = null; pursuit.stopS = -1; pursuit = null; }
+                return;
+            }
+            if (pursuit == null || !pursuit.active)
+            {
+                float best = 105f * 105f;
+                pursuit = null;
+                foreach (var car in cars)
+                {
+                    float distance = (car.pos - focus).sqrMagnitude;
+                    if (car.active && car.police && car.route == null && distance < best && distance > 18f * 18f)
+                    { pursuit = car; best = distance; }
+                }
+                if (pursuit == null) return;
+                pursuit.emergency = true;
+                nextPursuitRoute = 0;
+            }
+            if (Time.time < nextPursuitRoute || pursuit.turn != null) return;
+            nextPursuitRoute = Time.time + 3f;
+            int destination = NearestLane(focus - Vector3.up * hover, out float stop);
+            if (destination < 0 || destination == pursuit.lane && stop < pursuit.s) return;
+            var route = Route(pursuit.lane, destination);
+            if (route != null) Reroute(pursuit, route, Mathf.Max(0, stop - 5f));
         }
 
         static long Cell(Vector3 p) => ((long)Mathf.FloorToInt(p.x / 10f) << 32) ^ (uint)Mathf.FloorToInt(p.z / 10f);
 
-        float Ahead(Car c, int index, out bool tooClose, ref int overlaps)
+        float Ahead(Car c, int index, List<Vector3> people, Vector3? playerObstacle, out bool tooClose, ref int overlaps)
         {
             tooClose = false; float best = 1e6f; var f = c.fwd.sqrMagnitude > 0.01f ? c.fwd : Vector3.forward;
             float reach = c.len + 4 + c.v * 1.2f;
@@ -196,7 +646,7 @@ namespace ScallywagNights.Traffic
                 foreach (var o in list)
                 {
                     if (o == c) continue;
-                    var d = o.pos - c.pos; d.y = 0; float along = Vector3.Dot(d, f), side = Vector3.Dot(d, new Vector3(f.z, 0, -f.x));
+                    var d = o.pos - c.pos; if (Mathf.Abs(d.y) > 3f) continue; d.y = 0; float along = Vector3.Dot(d, f), side = Vector3.Dot(d, new Vector3(f.z, 0, -f.x));
                     if (d.magnitude < 3.2f && Vector3.Dot(o.fwd, f) > -0.5f) { overlaps++; if (along > 0 || (along == 0 && cars.IndexOf(o) < index)) tooClose = true; }
                     if (along <= 0 || along > reach || Mathf.Abs(side) > 1.9f) continue;
                     if (Vector3.Dot(o.fwd, f) < -0.6f) continue;    // oncoming in the other lane
@@ -204,30 +654,44 @@ namespace ScallywagNights.Traffic
                 }
             }
             // People: pedestrians crossing and the player.
-            foreach (var w in Pedestrians.Walkers(!c.cab))
+            foreach (var w in people) CheckPerson(w);
+            if (playerObstacle.HasValue) CheckPerson(playerObstacle.Value);
+            return best;
+
+            void CheckPerson(Vector3 w)
             {
-                var d = w - c.pos; d.y = 0; float along = Vector3.Dot(d, f), side = Vector3.Dot(d, new Vector3(f.z, 0, -f.x));
+                var d = w - c.pos; if (Mathf.Abs(d.y) > 2.5f) return; d.y = 0; float along = Vector3.Dot(d, f), side = Vector3.Dot(d, new Vector3(f.z, 0, -f.x));
                 if (along > 0 && along < reach + 3 && Mathf.Abs(side) < 2.2f) best = Mathf.Min(best, along - 1.5f);
             }
-            return best;
         }
 
-        void Spawn(Vector3 focus)
+        void Spawn(Vector3 focus, Camera camera)
         {
             foreach (var c in cars)
             {
-                if (c.active && c.route == null && (c.pos - focus).sqrMagnitude > (simRadius + 60) * (simRadius + 60)) Despawn(c);
+                if (c.active && (c.route == null || c.emergency) && (c.pos - focus).sqrMagnitude > (simRadius + 60) * (simRadius + 60)) Despawn(c);
             }
             int budget = 4;
             foreach (var c in cars)
             {
                 if (c.active || budget <= 0) continue;
                 budget--;
-                var lane = lanes[rnd.Next(lanes.Count)];
+                float distance = Mathf.Lerp(65f, simRadius, (float)rnd.NextDouble());
+                float angle = (float)rnd.NextDouble() * Mathf.PI * 2f;
+                var cell = LaneCell(focus + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance);
+                if (!laneCells.TryGetValue(cell, out var nearby)) continue;
+                var lane = lanes[nearby[rnd.Next(nearby.Count)]];
                 float s = (float)rnd.NextDouble() * lane.length;
                 PointAt(lane, s, out var p, out var f);
                 float d = (p - focus).magnitude;
-                if (d > simRadius || d < 60) continue;           // appear out of the player's immediate view
+                if (d > simRadius || d < 60 || s > StopLine(lane) || !RoadSurface(p, out var ground)) continue;
+                if (d < 180f)
+                {
+                    var point = p + Vector3.up * (hover + 0.5f);
+                    var pixel = camera.WorldToViewportPoint(point);
+                    if (pixel.z > 0 && pixel.x > -0.1f && pixel.x < 1.1f && pixel.y > -0.1f && pixel.y < 1.1f &&
+                        !Physics.Linecast(camera.transform.position, point, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore)) continue;
+                }           // appear out of the player's immediate view
                 bool clear = true;
                 foreach (var o in cars) if (o.active && (o.pos - p).sqrMagnitude < 12 * 12) { clear = false; break; }
                 if (!clear) continue;
@@ -241,9 +705,10 @@ namespace ScallywagNights.Traffic
                     5 => Game.PlayerVehicle.Handling.Lowrider,
                     _ => rnd.Next(3) == 0 ? Game.PlayerVehicle.Handling.Heavy : Game.PlayerVehicle.Handling.Utility
                 };
-                if (lane.police && !c.police) continue;
-                c.lane = lane.id; c.s = s; c.v = lane.speed * 0.6f; c.pos = p; c.fwd = f; c.wait = 0; c.active = true;
+                c.lane = lane.id; c.s = s; c.v = lane.speed * 0.6f; c.pos = p; c.fwd = f; c.wait = 0; c.active = true; c.pendingTime = 0; c.ground = ground; c.parking = false; c.recoveryLeft = 0; c.nextRecovery = 0; c.previous = -1;
                 c.t = Take(c.police, false);
+                c.hull = c.t.GetComponent<BoxCollider>(); c.len = c.hull.size.z;
+                Place(c, p, f, 1f);
             }
         }
 
@@ -333,15 +798,23 @@ namespace ScallywagNights.Traffic
                 if (l.police && !allowPolice) continue;
                 for (int i = 1; i < l.pts.Length; i++)
                 {
-                    var a = l.pts[i - 1]; var ab = l.pts[i] - a; float t = Mathf.Clamp01(Vector3.Dot(p - a, ab) / Mathf.Max(0.0001f, ab.sqrMagnitude)); var q = a + ab * t; q.y = p.y;
-                    float d = (q - p).sqrMagnitude; if (d < bd) { bd = d; best = l.id; s = l.cum[i - 1] + ab.magnitude * t; }
+                    var a = l.pts[i - 1];
+                    var ab = l.pts[i] - a;
+                    float t = Mathf.Clamp01(Vector3.Dot(p - a, ab) / Mathf.Max(0.0001f, ab.sqrMagnitude));
+                    var q = a + ab * t;
+                    float height = Mathf.Min(18f, Mathf.Abs(q.y - p.y));
+                    q.y = p.y;
+                    float d = (q - p).sqrMagnitude + height * height * 2f;
+                    if (d < bd) { bd = d; best = l.id; s = l.cum[i - 1] + ab.magnitude * t; }
                 }
             }
             return best;
         }
 
         // Shortest lane sequence from one lane to another (Dijkstra on lane length).
-        public List<int> Route(int from, int to)
+        public List<int> Route(int from, int to) => FindRoute(from, to, -1);
+
+        List<int> FindRoute(int from, int to, int bypass)
         {
             var dist = new Dictionary<int, float> { [from] = 0 }; var prev = new Dictionary<int, int>(); var open = new SortedSet<(float, int)> { (0, from) };
             while (open.Count > 0)
@@ -350,6 +823,7 @@ namespace ScallywagNights.Traffic
                 if (u == to) break;
                 foreach (var v in lanes[u].next)
                 {
+                    if (u == from && v == bypass) continue;
                     float nd = d + lanes[u].length;
                     if (dist.TryGetValue(v, out var od) && od <= nd) continue;
                     if (dist.ContainsKey(v)) open.Remove((dist[v], v));
@@ -387,22 +861,32 @@ namespace ScallywagNights.Traffic
         public Car AddRouted(List<int> route, float startS, float stopS, bool cab)
         {
             var c = new Car { route = route, routeAt = 0, lane = route[0], s = startS, stopS = stopS, cab = cab, active = true, v = 0 };
-            PointAt(lanes[c.lane], c.s, out c.pos, out c.fwd); c.t = Take(false, cab); cars.Add(c); return c;
+            PointAt(lanes[c.lane], c.s, out c.pos, out c.fwd); c.t = Take(false, cab); c.hull = c.t.GetComponent<BoxCollider>(); c.len = c.hull.size.z; c.ground = RoadSurface(c.pos, out var height) ? height : c.pos.y; Place(c, c.pos, c.fwd, 1f); cars.Add(c); return c;
         }
 
-        public void Reroute(Car c, List<int> route, float stopS) { c.route = route; c.routeAt = 0; c.stopS = stopS; c.arrived = false; if (route[0] != c.lane) { c.lane = route[0]; c.s = 0; } }
-        public void Remove(Car c) { c.active = false; if (c.t) Destroy(c.t.gameObject); c.t = null; cars.Remove(c); }
+        public void Reroute(Car c, List<int> route, float stopS) { ReleaseJunction(c); c.route = route; c.routeAt = 0; c.stopS = stopS; c.arrived = false; if (route[0] != c.lane) { c.lane = route[0]; c.s = 0; } }
+        public void Remove(Car c) { ReleaseJunction(c); c.active = false; if (c.t) Destroy(c.t.gameObject); c.t = null; cars.Remove(c); }
+
+        void ReleaseJunction(Car c)
+        {
+            int node = c.turn != null ? c.turn.node : lanes[c.lane].endNode;
+            if (junctionOwners.TryGetValue(node, out var owner) && owner == c) junctionOwners.Remove(node);
+            c.turn = null;
+            c.planned = -1;
+            c.stoppedAt = -1;
+            c.destinations.Clear();
+        }
 
         void Despawn(Car c)
         {
-            c.active = false; c.v = 0;
+            ReleaseJunction(c); c.active = false; c.v = 0; c.route = null; c.stopS = -1; c.emergency = false; c.arrived = false;
             if (c.t) { c.t.gameObject.SetActive(false); (c.police ? poolPolice : poolCivil).Add(c.t); c.t = null; }
         }
 
         public IEnumerable<Car> Cars() { foreach (var c in cars) if (c.active) yield return c; }
         public Car NearestCar(Vector3 p, float r) { Car best = null; float bd = r * r; foreach (var c in cars) if (c.active && c.t && !c.cab) { float d = (c.pos - p).sqrMagnitude; if (d < bd) { bd = d; best = c; } } return best; }
         // Take a car out of the traffic simulation (the player is getting in): it keeps its body, lights and collider.
-        public Transform Detach(Car c) { if (c == null) return null; c.active = false; cars.Remove(c); var t = c.t; c.t = null; return t; }
+        public Transform Detach(Car c) { if (c == null) return null; ReleaseJunction(c); c.active = false; if (c.cab) cars.Remove(c); else { c.route = null; c.emergency = false; } var t = c.t; c.t = null; return t; }
         public bool CarsNear(Vector3 p, float r) { foreach (var c in cars) if (c.active && (c.pos - p).sqrMagnitude < r * r) return true; return false; }
         public Lane GetLane(int i) => lanes[i];
         public int LaneTotal => lanes.Count;
