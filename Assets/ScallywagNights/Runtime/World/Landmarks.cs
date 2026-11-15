@@ -2,6 +2,7 @@
 // runtime.json tower placement. Three.js → Unity world mapping mirrors z while the glTF importer mirrors x,
 // so a Three.js yaw θ becomes 180° − θ here.
 using UnityEngine;
+using UnityEngine.Rendering.HighDefinition;
 
 namespace ScallywagNights.World
 {
@@ -32,7 +33,9 @@ namespace ScallywagNights.World
         const float TowerCentreX = 156f, DeckY = 110f;
         public const float PlaygroundLift = 403f;
         bool raisedTower;
-        Material mothershipHull;
+        Material mothershipHull, cloudMaterial;
+        Texture2D cloudTexture;
+        Mesh cloudMesh;
         readonly System.Collections.Generic.List<Mesh> towerMeshes = new();
         Vector3 root;
 
@@ -139,6 +142,64 @@ namespace ScallywagNights.World
                     Panel("Keel running light", new Vector3(bay * 56f, -24.4f, edge * 53f),
                         new Vector3(12f, 1f, 4f), bay % 2 == 0 ? art.neonCyan : art.neonPink);
             }
+            BuildClouds(ship.position, bounds, art.neonCyan);
+        }
+
+        void BuildClouds(Vector3 center, float[] bounds, Material unlit)
+        {
+            const int Resolution = 256;
+            cloudTexture = new Texture2D(Resolution, Resolution, TextureFormat.RGBA32, true, true)
+            {
+                name = "Thin cloud cover",
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Trilinear
+            };
+            var pixels = new Color32[Resolution * Resolution];
+            for (int y = 0; y < Resolution; y++)
+            for (int x = 0; x < Resolution; x++)
+            {
+                float u = (float)x / (Resolution - 1), v = (float)y / (Resolution - 1);
+                float noise = Mathf.PerlinNoise(19f + u * 14f, 8f + v * 12f) * .58f
+                    + Mathf.PerlinNoise(4f + u * 32f, 15f + v * 29f) * .29f
+                    + Mathf.PerlinNoise(7f + u * 68f, 23f + v * 61f) * .13f;
+                float edge = Mathf.Min(Mathf.Min(u, 1f - u), Mathf.Min(v, 1f - v));
+                float density = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.43f, .7f, noise));
+                float fade = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(edge * 9f));
+                pixels[y * Resolution + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(density * fade * 255f));
+            }
+            cloudTexture.SetPixels32(pixels);
+            cloudTexture.Apply(true, true);
+
+            cloudMaterial = new Material(unlit) { name = "Translucent cloud haze" };
+            cloudMaterial.SetFloat("_SurfaceType", 1f);
+            cloudMaterial.SetFloat("_BlendMode", 0f);
+            cloudMaterial.SetFloat("_DoubleSidedEnable", 1f);
+            cloudMaterial.SetFloat("_TransparentZWrite", 0f);
+            cloudMaterial.SetTexture("_UnlitColorMap", cloudTexture);
+            cloudMaterial.SetColor("_UnlitColor", new Color(.60f, .66f, .78f, .36f));
+            HDMaterial.ValidateMaterial(cloudMaterial);
+
+            cloudMesh = new Mesh { name = "Cloud sheet" };
+            cloudMesh.vertices = new[] { new Vector3(-.5f, 0f, -.5f), new Vector3(-.5f, 0f, .5f),
+                new Vector3(.5f, 0f, .5f), new Vector3(.5f, 0f, -.5f) };
+            cloudMesh.uv = new[] { Vector2.zero, Vector2.up, Vector2.one, Vector2.right };
+            cloudMesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+            cloudMesh.RecalculateNormals();
+            cloudMesh.RecalculateBounds();
+
+            for (int layer = 0; layer < 2; layer++)
+            {
+                var sheet = new GameObject($"Mothership cloud layer {layer + 1}");
+                sheet.transform.SetParent(transform, false);
+                sheet.transform.position = new Vector3(center.x + layer * 360f, 690f + layer * 76f, center.z);
+                sheet.transform.rotation = Quaternion.Euler(0f, layer * 24f, 0f);
+                sheet.transform.localScale = new Vector3((bounds[2] - bounds[0]) * 1.28f, 1f,
+                    (bounds[3] - bounds[1]) * 1.28f);
+                sheet.AddComponent<MeshFilter>().sharedMesh = cloudMesh;
+                var renderer = sheet.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = cloudMaterial;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
         }
 
         void RaiseShaft(MeshFilter filter)
@@ -163,6 +224,9 @@ namespace ScallywagNights.World
         {
             foreach (var mesh in towerMeshes) Destroy(mesh);
             if (mothershipHull) Destroy(mothershipHull);
+            if (cloudMaterial) Destroy(cloudMaterial);
+            if (cloudTexture) Destroy(cloudTexture);
+            if (cloudMesh) Destroy(cloudMesh);
         }
     }
 }
