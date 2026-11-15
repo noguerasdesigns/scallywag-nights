@@ -191,7 +191,11 @@ namespace ScallywagNights.Game
                 GUI.Label(new Rect(W - 330, 20, 310, 34), new string('★', Police.Wanted) + new string('☆', 5 - Police.Wanted), new GUIStyle(big) { alignment = TextAnchor.MiddleRight, fontSize = 30 }); GUI.color = Color.white;
                 if (search) GUI.Label(new Rect(W - 330, 54, 310, 22), "SEARCHING · stay out of sight", new GUIStyle(small) { alignment = TextAnchor.MiddleRight });
             }
-            string mode = pc.Flying ? "FLYING · Space up · Ctrl down · X land" : pc.Crouching ? "CROUCHED" : "";
+            string mode = PlayerVehicle.Driving
+                ? PlayerVehicle.Instance.Airborne
+                    ? "FLIGHT · Space / A up · Ctrl / B down · X / D-pad Down land"
+                    : "GROUND HOVER · S / stick back reverse · X / D-pad Down fly"
+                : pc.Flying ? "FLYING · Space up · Ctrl down · X land" : pc.Crouching ? "CROUCHED" : "";
             string uz = Uzer.Instance ? Uzer.Instance.Status : "";
             GUI.Label(new Rect(20, H - 74, 900, 22), (uz != "" ? uz : mode), small);
             if (GameState.Prompt != "") { var ps = new GUIStyle(mid) { alignment = TextAnchor.MiddleCenter }; GUI.color = new Color(0, 0, 0, 0.6f); GUI.DrawTexture(new Rect(W / 2 - 220, H - 150, 440, 34), white); GUI.color = Color.white; GUI.Label(new Rect(W / 2 - 220, H - 150, 440, 34), GameState.Prompt, ps); }
