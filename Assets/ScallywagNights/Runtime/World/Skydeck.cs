@@ -116,7 +116,7 @@ namespace ScallywagNights.World
         }
         public static string NowPlaying { get; private set; }
 
-        public bool OnDeck(Vector3 p) => lm != null && d != null && Mathf.Abs(p.y - d.deck) < 6 && (p - lm.SkydeckCentre).sqrMagnitude < 45 * 45;
+        public bool OnDeck(Vector3 p) => lm != null && d != null && Mathf.Abs(p.y - lm.SkydeckCentre.y) < 6 && (p - lm.SkydeckCentre).sqrMagnitude < 45 * 45;
 
         void Update()
         {

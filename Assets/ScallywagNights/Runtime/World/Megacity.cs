@@ -15,10 +15,12 @@ namespace ScallywagNights.World
             public string id, cell;
             public float x, z, baseY, top, hw, hd, yaw;
             public int zone, style, seed, commerce;
+            public bool landmark;
             public Quaternion Rotation => Quaternion.Euler(0, yaw, 0);
             public Vector3 At(float height) => new(x, height, z);
             public Vector3 Deck => At(top + 0.1f);
-            public Vector3 Dock => Deck + Rotation * new Vector3(0, 0, -hd + 5f);
+            public Vector3 Dock => Deck + Rotation * new Vector3(0, 0, -hd + 6.8f);
+            public Vector3 GarageMouth => Deck + Rotation * new Vector3(0, 0, -hd - 10f);
             public bool HasGallery => commerce > 0 && hw >= 16f && hd >= 15f;
             public const float GalleryRise = 4.65f;
         }
@@ -32,7 +34,8 @@ namespace ScallywagNights.World
         readonly Dictionary<string, WindowInstances> windowCells = new();
         readonly Dictionary<Material, Material> instancedMaterials = new();
         readonly Plane[] frustum = new Plane[6];
-        internal readonly List<Tower> Commerce = new();
+        internal readonly List<Tower> Commerce = new(), All = new();
+        internal Tower Empire { get; private set; }
         internal int Count { get; }
         internal static Megacity Data { get; private set; }
 
@@ -69,7 +72,9 @@ namespace ScallywagNights.World
                     if (!airCells.TryGetValue(key, out var list)) airCells[key] = list = new List<Tower>();
                     list.Add(t);
                 }
+                All.Add(t);
                 if (t.commerce > 0) Commerce.Add(t);
+                if (t.landmark && t.id == "scallywag-empire") Empire = t;
             }
             Count = plan.towers.Length;
             Debug.Log($"[megacity] {Count} roof-backed towers in {cells.Count} sectors, {Commerce.Count} commercial decks");
@@ -100,7 +105,7 @@ namespace ScallywagNights.World
                 foreach (var t in list)
                 {
                     if (rejectedCells.Contains(t.cell)) continue;
-                    float cap = t.top + (t.commerce == 0 ? 20f : 5f);
+                    float cap = t.top + (t.commerce == 0 ? 20f : 8f);
                     if (Mathf.Max(a.y, b.y) + radius < t.baseY || Mathf.Min(a.y, b.y) - radius > cap) continue;
                     var inv = Quaternion.Inverse(t.Rotation);
                     Vector3 origin = t.At(0);
@@ -120,15 +125,15 @@ namespace ScallywagNights.World
             return true;
         }
 
-        internal BoxCollider[] BuildCell(string key, Transform parent, ref Bounds bounds)
+        internal BoxCollider[] BuildCell(string key, Transform parent, ref Bounds bounds, List<Mesh> ownedMeshes)
         {
             if (!cells.TryGetValue(key, out var list)) return Array.Empty<BoxCollider>();
             var assets = WorldAssets.Instance;
             if (!assets) return Array.Empty<BoxCollider>();
             var section = new GameObject("Vertical development").transform;
             section.SetParent(parent, false);
-            var high = new Batches(section, "Near");
-            var low = new Batches(section, "Distant");
+            var high = new Batches(section, "Near", ownedMeshes);
+            var low = new Batches(section, "Distant", ownedMeshes);
             var collisions = new List<BoxCollider>();
             var windows = new WindowInstances();
             foreach (var t in list)
@@ -198,7 +203,7 @@ namespace ScallywagNights.World
             float w = t.hw * 2f, d = t.hd * 2f;
             var stone = t.zone == 6 ? a.portWall : t.zone is 3 or 5 ? a.concrete : a.metalDark;
             var glass = t.zone == 6 ? a.metalDark : t.zone is 3 or 5 ? a.towerGlass : a.glassOpaque;
-            var glow = t.zone is 3 or 5 ? a.signalAmber : t.zone == 6 ? a.signalOff : a.neonCyan;
+            var glow = Accent(t, a);
 
             void Box(Vector3 at, Vector3 size, Material material, bool solid = false, bool detail = false, float pitch = 0f)
             {
@@ -275,10 +280,36 @@ namespace ScallywagNights.World
             if (t.commerce != 0)
             {
                 Box(new Vector3(0, height - 0.25f, 0), new Vector3(w - 0.2f, 0.7f, d - 0.2f), stone, true);
+                const float hallWidth = 14f, hallHeight = 6.7f, hallDepth = 12.5f;
+                float hallCenter = -t.hd + hallDepth * 0.5f;
+                // The flight aperture is the actual missing front wall of a roofed hall.
+                Box(new Vector3(0, height + hallHeight + 0.31f, hallCenter),
+                    new Vector3(hallWidth, 0.42f, hallDepth), stone, true);
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Box(new Vector3(side * (hallWidth * 0.5f - 0.28f), height + hallHeight * 0.5f, hallCenter),
+                        new Vector3(0.55f, hallHeight, hallDepth), stone, true);
+                    Box(new Vector3(side * (hallWidth * 0.5f - 0.55f), height + 0.14f, hallCenter),
+                        new Vector3(0.17f, 0.07f, hallDepth * 0.87f), glow);
+                    Box(new Vector3(side * (hallWidth * 0.5f - 0.28f), height + hallHeight * 0.5f, -t.hd + 0.3f),
+                        new Vector3(0.16f, hallHeight - 0.6f, 0.14f), a.signalAmber);
+                }
+                // A pedestrian passage alongside the parked craft connects to the shops.
+                float back = -t.hd + hallDepth - 0.22f;
+                Box(new Vector3(-5.8f, height + hallHeight * 0.5f, back), new Vector3(2.4f, hallHeight, 0.4f), stone, true);
+                Box(new Vector3(2.45f, height + hallHeight * 0.5f, back), new Vector3(9.1f, hallHeight, 0.4f), stone, true);
+                Box(new Vector3(-3.35f, height + 4.65f, back), new Vector3(2.5f, 4.1f, 0.4f), stone, true);
                 for (int s = -1; s <= 1; s += 2)
                 {
                     Box(new Vector3(s * (t.hw - 0.2f), height + 0.65f, 0), new Vector3(0.15f, 1.1f, d - 0.3f), stone, true);
-                    Box(new Vector3(0, height + 0.65f, s * (t.hd - 0.2f)), new Vector3(w - 0.3f, 1.1f, 0.15f), stone, true);
+                    if (s > 0) Box(new Vector3(0, height + 0.65f, t.hd - 0.2f), new Vector3(w - 0.3f, 1.1f, 0.15f), stone, true);
+                    else
+                    {
+                        float width = t.hw - 7;
+                        for (int side = -1; side <= 1; side += 2)
+                            Box(new Vector3(side * (7f + width * 0.5f), height + 0.65f, -t.hd + 0.2f),
+                                new Vector3(width, 1.1f, 0.15f), stone, true);
+                    }
                 }
                 if (t.HasGallery)
                 {
@@ -298,8 +329,11 @@ namespace ScallywagNights.World
                     Box(new Vector3(t.hw - 2.55f, height + 0.1f + Tower.GalleryRise * 0.5f - 0.08f, 4.85f),
                         new Vector3(2.35f, 0.17f, Mathf.Sqrt(10.7f * 10.7f + Tower.GalleryRise * Tower.GalleryRise)),
                         stone, true, pitch: -slope);
-                    Box(new Vector3((t.hw - 0.2f) * 0.5f, level + 0.52f, 11.98f),
-                        new Vector3(t.hw - 0.8f, 1f, 0.13f), stone, true);
+                    Box(new Vector3((t.hw - 4.15f + 0.8f) * 0.5f, level + 0.52f, 11.98f),
+                        new Vector3(t.hw - 4.95f, 1f, 0.13f), stone, true);
+                    var liftBottom = t.Deck + t.Rotation * new Vector3(t.hw - 2.55f, 0f, 13.45f);
+                    VerticalLift.Create(root, liftBottom, Tower.GalleryRise, t.Rotation,
+                        "Commercial deck", "Upper gallery");
                     Box(new Vector3(0.82f, level + 0.52f, 2.75f),
                         new Vector3(0.13f, 1f, 11.5f), stone, true);
                     Box(new Vector3((end + 0.8f) * 0.5f, level + 0.52f, -2.98f),
@@ -322,10 +356,27 @@ namespace ScallywagNights.World
             }
         }
 
-        sealed class Batches
+        static Material Accent(Tower t, WorldAssets a)
+        {
+            if (t.zone is 3 or 5) return t.seed % 4 == 0 ? a.signalRed : a.signalAmber;
+            if (t.zone == 6) return t.seed % 3 == 0 ? a.portBlue : a.signalOff;
+            return (t.seed % 9) switch
+            {
+                0 or 1 or 2 => a.neonCyan,
+                3 => a.signalRed,
+                4 => a.neonPink,
+                5 => a.signalAmber,
+                6 => a.portBlue,
+                7 => a.storePanel,
+                _ => CityMaterials.Instance.For(8, t.zone == 4 ? 2 : 3)
+            };
+        }
+
+        internal sealed class Batches
         {
             readonly Transform parent;
             readonly string label;
+            readonly List<Mesh> ownedMeshes;
             readonly Dictionary<Material, Buffer> buffers = new();
             static readonly Vector3[] Normals = { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back };
             sealed class Buffer
@@ -335,7 +386,8 @@ namespace ScallywagNights.World
                 public readonly List<int> indices = new();
             }
 
-            internal Batches(Transform parent, string label) { this.parent = parent; this.label = label; }
+            internal Batches(Transform parent, string label, List<Mesh> ownedMeshes)
+            { this.parent = parent; this.label = label; this.ownedMeshes = ownedMeshes; }
 
             internal void Box(Vector3 center, Quaternion rotation, Vector3 size, Material material)
             {
@@ -374,6 +426,7 @@ namespace ScallywagNights.World
                     mesh.RecalculateBounds();
                     // Streamed colliders own their own box shapes. These buffers are render-only.
                     mesh.UploadMeshData(true);
+                    ownedMeshes.Add(mesh);
                     var go = new GameObject(label + " · " + entry.Key.name);
                     go.transform.SetParent(parent, false);
                     go.AddComponent<MeshFilter>().sharedMesh = mesh;

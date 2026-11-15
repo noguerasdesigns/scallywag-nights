@@ -10,9 +10,10 @@ import random
 import struct
 
 CITY = Path(__file__).resolve().parents[1] / "Assets/StreamingAssets/City"
-LIMITS = {1: (100, 40, 120), 2: (85, 30, 100), 3: (48, 8, 45),
-          4: (56, 25, 80), 5: (54, 5, 35), 6: (24, 10, 60)}
-COMMERCE = {1: 3, 2: 3, 3: 1, 4: 2, 5: 2}
+LIMITS = {1: (100, 40, 120), 2: (85, 30, 100), 3: (48, 5, 11),
+          4: (56, 25, 80), 5: (54, 3, 7), 6: (24, 10, 60)}
+COMMERCE = {1: 3, 2: 3, 4: 2}
+LOW_RISE_CAP = {3: 35.2, 5: 22.4}
 FLOOR_HEIGHT = 3.2
 
 
@@ -158,7 +159,7 @@ def main():
     bins = defaultdict(list)
     for b in world["buildings"]:
         x, z, h = b["x"], b["z"], b["h"]
-        if b["zone"] not in LIMITS or h < 5 or h > 185:
+        if b["zone"] not in LIMITS or h < 5 or h + 8 > LOW_RISE_CAP.get(b["zone"], 193):
             continue
         if any(hypot(x - lx, z - lz) < r for lx, lz, r in protected):
             continue
@@ -197,7 +198,8 @@ def main():
             # Leave a mix of skyline and foreground, including within high-rise districts.
             if rng.random() < 0.19:
                 stories = max(7, round(stories * 0.54))
-            height = max(b["h"] + 14, stories * FLOOR_HEIGHT)
+            height = max(b["h"] + (8 if zone in LOW_RISE_CAP else 14), stories * FLOOR_HEIGHT)
+            height = min(height, LOW_RISE_CAP.get(zone, height))
             t = dict(id=b["id"], cell=cell, x=b["x"], z=b["z"], baseY=round(b["h"] + 0.07, 3),
                      top=round(height, 2), hw=hw, hd=hd, yaw=yaw, zone=zone, style=rng.randrange(4),
                      seed=rng.randrange(1, 1000000), commerce=0)
@@ -209,6 +211,14 @@ def main():
             selected_by_cell[cell] += 1
         selected.extend(placed)
         print(f"Zone {zone}: {len(candidates[zone])} buildable roofs, {len(placed)} towers, {len(commerce)} commerce decks, {held[zone]} ground overlaps held")
+    # The Empire is an authored site on the west bank parcel beside the original tower.
+    empire = dict(id="scallywag-empire", cell="12_-3", x=3095.0, z=540.0, baseY=0.02,
+                  top=548.64, hw=10.6, hd=11.0, yaw=0, zone=1, style=1, seed=2099, commerce=4, landmark=True)
+    if not clear_ground(empire, (0, 0, empire["hw"] + 0.2, empire["hd"] + 0.2), world["cellSize"]):
+        raise ValueError("The Empire protected site intersects a mapped exclusion")
+    if any(t["top"] + 20 >= 524 for t in selected):
+        raise ValueError("A generated tower exceeds the reserved Scallywag height ranking")
+    selected.append(empire)
     hashes = {key: sha256((CITY / "cells" / f"{key}.bin").read_bytes()).hexdigest()
               for key in sorted({tower["cell"] for tower in selected})}
     (CITY / "megacity.json").write_text(json.dumps(dict(worldSha256=sha256(source).hexdigest(),

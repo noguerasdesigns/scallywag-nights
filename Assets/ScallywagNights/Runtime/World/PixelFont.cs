@@ -63,11 +63,17 @@ namespace ScallywagNights.World
         {
             string key = text + fg + bg + scale + keepCase;
             if (cache.TryGetValue(key, out var t) && t) return t;
+            return cache[key] = CreateTexture(text, fg, bg, scale, pad, keepCase);
+        }
+
+        // Callers that destroy a texture with their streamed object must own a separate instance.
+        public static Texture2D CreateTexture(string text, Color fg, Color bg, int scale = 6, int pad = 2, bool keepCase = false)
+        {
             text = keepCase ? StripAccents(text) : Plain(text); int W = Width(text, scale) + pad * 2 * scale, H = (7 + pad * 2) * scale;
             var px = new Color[W * H]; for (int i = 0; i < px.Length; i++) px[i] = bg;
             Draw(px, W, H, text, pad * scale, pad * scale, scale, fg, keepCase);
-            t = new Texture2D(W, H, TextureFormat.RGBA32, true) { name = "Sign " + text, wrapMode = TextureWrapMode.Clamp };
-            t.SetPixels(px); t.Apply(); cache[key] = t; return t;
+            var t = new Texture2D(W, H, TextureFormat.RGBA32, true) { name = "Sign " + text, wrapMode = TextureWrapMode.Clamp };
+            t.SetPixels(px); t.Apply(); return t;
         }
     }
 }

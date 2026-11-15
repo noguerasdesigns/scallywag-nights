@@ -23,17 +23,18 @@ namespace ScallywagNights.World
         public static CityStreamer Instance { get; private set; }
 
         class Layer { public byte kind, sub; public bool lines; public Vector3[] p; public Vector2[] uv, uv2; public int[] i; }
-        class Cell { public string key; public int x, z; public GameObject root; public bool loading; public List<Layer> data; public MeshCollider[] colliders; public BoxCollider[] towerColliders; public bool hasColliders, towerPlanValid; public Bounds bounds; }
+        class Cell { public string key; public int x, z; public GameObject root; public bool loading; public List<Layer> data; public MeshCollider[] colliders; public BoxCollider[] towerColliders; public List<Mesh> ownedMeshes; public bool hasColliders, towerPlanValid, scarsBuilt; public Bounds bounds; }
 
         readonly Dictionary<string, Cell> cells = new Dictionary<string, Cell>();
         readonly ConcurrentQueue<Cell> ready = new ConcurrentQueue<Cell>();
         WorldData world;
         CityMaterials mats;
+        StreetScars streetScars;
         public int LoadedCells { get; private set; }
         public bool InitialAreaReady { get; private set; }
         float nextScan;
 
-        void Awake() { Instance = this; world = WorldData.Load(); mats = CityMaterials.Instance; Megacity.Load(); }
+        void Awake() { Instance = this; world = WorldData.Load(); mats = CityMaterials.Instance; Megacity.Load(); FloodDefenses.Load(world); streetScars = new StreetScars(world); }
 
         public Vector3 FocusPosition => focus ? focus.position : (Camera.main ? Camera.main.transform.position : world.SpawnPoint);
 
@@ -114,11 +115,13 @@ namespace ScallywagNights.World
             c.root = new GameObject("Cell " + c.key) { isStatic = true };
             c.root.transform.SetParent(transform, false);
             var colliders = new List<MeshCollider>();
+            c.ownedMeshes = new List<Mesh>();
             var bounds = new Bounds(); bool first = true;
             foreach (var l in c.data)
             {
                 if (l.i.Length == 0) continue;
                 var mesh = new Mesh { name = $"{c.key}:{l.kind}:{l.sub}", indexFormat = l.p.Length > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
+                c.ownedMeshes.Add(mesh);
                 mesh.vertices = l.p; mesh.uv = l.uv; mesh.uv2 = l.uv2;
                 if (l.lines) mesh.SetIndices(l.i, MeshTopology.Lines, 0);
                 else { mesh.triangles = l.i; mesh.RecalculateNormals(); mesh.RecalculateTangents(); }
@@ -140,7 +143,10 @@ namespace ScallywagNights.World
             }
             if (!c.towerPlanValid) Megacity.Data.RejectCell(c.key);
             c.towerColliders = c.towerPlanValid
-                ? Megacity.Data.BuildCell(c.key, c.root.transform, ref bounds) : Array.Empty<BoxCollider>();
+                ? Megacity.Data.BuildCell(c.key, c.root.transform, ref bounds, c.ownedMeshes) : Array.Empty<BoxCollider>();
+            var additions = new List<BoxCollider>(c.towerColliders);
+            FloodDefenses.Data.Build(c.key, c.root.transform, c.ownedMeshes, additions, ref bounds);
+            c.towerColliders = additions.ToArray();
             c.colliders = colliders.ToArray(); c.hasColliders = false; c.bounds = bounds;
             c.data = null;
             LoadedCells++;
@@ -159,13 +165,19 @@ namespace ScallywagNights.World
                 foreach (var mc in c.colliders) { if (want && mc.sharedMesh == null) mc.sharedMesh = mc.GetComponent<MeshFilter>().sharedMesh; mc.enabled = want; }
                 foreach (var box in c.towerColliders) box.enabled = want;
                 c.hasColliders = want;
+                if (want && !c.scarsBuilt)
+                {
+                    c.scarsBuilt = true;
+                    streetScars.Build(c.key, c.root.transform, c.ownedMeshes);
+                }
             }
         }
 
         void Unload(Cell c)
         {
             Megacity.Data.ForgetCell(c.key);
-            foreach (var mf in c.root.GetComponentsInChildren<MeshFilter>()) Destroy(mf.sharedMesh);
+            foreach (var mesh in c.ownedMeshes) Destroy(mesh);
+            c.ownedMeshes.Clear();
             Destroy(c.root); c.root = null; c.colliders = null; cells.Remove(c.key); LoadedCells--;
         }
 

@@ -34,6 +34,7 @@ namespace ScallywagNights
             new GameObject("Street Props").AddComponent<StreetProps>();
             new GameObject("Traffic").AddComponent<Traffic.TrafficSystem>();
             new GameObject("Air Traffic").AddComponent<Traffic.AerialTraffic>();
+            new GameObject("Sky Advertising").AddComponent<HologramNetwork>();
             new GameObject("Pedestrians").AddComponent<Traffic.Pedestrians>();
             new GameObject("Port HQ").AddComponent<PortHQ>();
             new GameObject("Stores").AddComponent<Stores>();

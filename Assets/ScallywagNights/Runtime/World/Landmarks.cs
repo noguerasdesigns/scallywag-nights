@@ -30,12 +30,16 @@ namespace ScallywagNights.World
         }
         public static Landmarks Instance { get; private set; }
         const float TowerCentreX = 156f, DeckY = 110f;
+        public const float PlaygroundLift = 403f;
+        bool raisedTower;
+        readonly System.Collections.Generic.List<Mesh> towerMeshes = new();
         Vector3 root;
 
         void Awake() { Instance = this; }
 
         // A point in the original tower frame (TOWER data in index.html) → Unity world.
-        public Vector3 TowerLocal(float lx, float ly, float lz) => root + new Vector3(lx, ly, -lz);
+        float TowerHeight(float y) => raisedTower ? y + PlaygroundLift * Mathf.InverseLerp(8f, 108f, y) : y;
+        public Vector3 TowerLocal(float lx, float ly, float lz) => root + new Vector3(lx, TowerHeight(ly), -lz);
         public Vector3 SkydeckCentre => TowerLocal(TowerCentreX, DeckY, 0);
 
         void Staff(string id, float lx, float lookX, float lz)
@@ -59,12 +63,16 @@ namespace ScallywagNights.World
                 // sitting on pavement. Moving the whole group 22 m toward the bay keeps the tower and quay on land and
                 // floats the yacht on open water (every Skydeck/yacht position derives from this root, so all follow).
                 root += SeaShift;
+                raisedTower = Megacity.Data?.Empire != null;
                 var go = Instantiate(a.tower, root, Quaternion.Euler(0, 180f, 0), transform);
                 go.transform.localScale = Vector3.one * (w.tower.scale > 0 ? w.tower.scale : 1);
-                go.name = "Scallywag Tower";
+                go.name = raisedTower ? "Scallywag Towers · The Playground" : "Scallywag Tower";
                 foreach (var mf in go.GetComponentsInChildren<MeshFilter>())
                 {
                     var n = mf.name;
+                    if (raisedTower && n != "TW_HULL" && n != "TW_YGLASS" && n != "NEON_ff3355" &&
+                        n != "TW_QUAY" && n != "TW_WOOD" && n != "BAY_WATER")
+                        RaiseShaft(mf);
                     // The tower's curtain wall is dark reflective glass (the kit's flat coloured-squares texture reads as a toy).
                     if (n.StartsWith("TW_GLASS") && a.towerGlass) mf.GetComponent<Renderer>().sharedMaterial = a.towerGlass;
                     if (n.StartsWith("NEON") || n.StartsWith("DANCE") || n.Contains("WATER")) continue;   // light strips and water are not solid
@@ -79,7 +87,31 @@ namespace ScallywagNights.World
                 if (sd != null && sd.bar != null) { Staff("blondie", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1]); Staff("coco", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1] - 3.2f); }
                 else { Staff("blondie", 156 - 11, 156 - 0, -14); Staff("coco", 156, 156, -19); }
                 gameObject.AddComponent<Skydeck>().Build(this);
+                if (raisedTower) gameObject.AddComponent<TwinTowers>().Build(this, Megacity.Data.Empire);
             }
+        }
+
+        void RaiseShaft(MeshFilter filter)
+        {
+            if (!filter.sharedMesh || !filter.sharedMesh.isReadable) return;
+            var mesh = Instantiate(filter.sharedMesh);
+            var vertices = mesh.vertices;
+            var t = filter.transform;
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                var point = t.TransformPoint(vertices[i]);
+                point.y = root.y + TowerHeight(point.y - root.y);
+                vertices[i] = t.InverseTransformPoint(point);
+            }
+            mesh.vertices = vertices;
+            mesh.RecalculateBounds();
+            filter.sharedMesh = mesh;
+            towerMeshes.Add(mesh);
+        }
+
+        void OnDestroy()
+        {
+            foreach (var mesh in towerMeshes) Destroy(mesh);
         }
     }
 }

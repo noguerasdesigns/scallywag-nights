@@ -14,6 +14,7 @@ namespace ScallywagNights.Traffic
         sealed class Node
         {
             public int id, band, zone;
+            public bool executive;
             public Vector3 at;
             public List<Node> exits;
             public Plane reserved;
@@ -24,6 +25,10 @@ namespace ScallywagNights.Traffic
             public Transform body;
             public Node from, to;
             public float progress, speed, wait;
+            public Pad garage;
+            public Queue<Node> garageRoute;
+            public int parkingPhase, waypoint;
+            public float parkedUntil;
         }
         sealed class Pad
         {
@@ -34,6 +39,7 @@ namespace ScallywagNights.Traffic
             public Megacity.Tower tower;
             public string[] shops;
             public Plane parked;
+            public Plane appointment;
         }
 
         const int AircraftCap = 14;
@@ -41,9 +47,10 @@ namespace ScallywagNights.Traffic
         const float PadClearance = 3.65f;
         float[] Bands => Megacity.Data?.Count > 0 ? HighBands : OriginalBands;
         static readonly float[] OriginalBands = { 52f, 76f, 100f };
-        static readonly float[] HighBands = { 52f, 76f, 100f, 128f, 155f, 188f, 222f, 270f, 320f, 370f, 420f };
+        static readonly float[] HighBands = { 52f, 76f, 100f, 128f, 155f, 188f, 222f, 270f, 320f, 370f, 420f, 468f, 516f, 562f };
         static readonly HashSet<string> Major = new() { "primary", "secondary", "trunk", "tertiary", "motorway", "primary_link", "secondary_link" };
         readonly Dictionary<Vector2Int, List<Node>> graphCells = new();
+        readonly Dictionary<string, Node> executiveApproaches = new();
         readonly Dictionary<(Node, Node), Plane> occupied = new();
         readonly HashSet<Node> cachedExits = new();
         readonly List<Node> expiredExits = new();
@@ -64,7 +71,7 @@ namespace ScallywagNights.Traffic
         Node taxiPrevious;
         float taxiWait, taxiBlocked;
         Vector3 flightVelocity;
-        float yaw, viewYaw, viewPitch, pilotHealth, chaseDistance, nextSpawn, nextPads, nextEviction, tickTime, noticeAfter;
+        float yaw, viewYaw, viewPitch, pilotHealth, chaseDistance, nextSpawn, nextPads, nextEviction, tickTime, noticeAfter, nextParking;
         bool cockpit;
         public static AerialTraffic Instance { get; private set; }
         public int ActiveAircraft => aircraft.Count;
@@ -81,6 +88,7 @@ namespace ScallywagNights.Traffic
         {
             Vector3 step = to - from;
             return (Megacity.Data == null || Megacity.Data.ClearFlight(from, to, radius)) &&
+                (FloodDefenses.Data == null || FloodDefenses.Data.ClearFlight(from, to, radius)) &&
                 !Physics.CheckSphere(from, radius, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) &&
                 (step.sqrMagnitude < 0.001f || !Physics.SphereCast(from, radius, step.normalized, out _, step.magnitude,
                     PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore));
@@ -90,6 +98,7 @@ namespace ScallywagNights.Traffic
             var half = new Vector3(1.68f, 0.66f, 2.6f);
             var step = to - from;
             return (Megacity.Data == null || Megacity.Data.ClearFlight(from, to, 0.64f)) &&
+                (FloodDefenses.Data == null || FloodDefenses.Data.ClearFlight(from, to, 0.64f)) &&
                 !Physics.CheckBox(to, half, rotation, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) &&
                 (step.sqrMagnitude < 0.00001f || !Physics.BoxCast(from, half, step.normalized, out _, rotation,
                     step.magnitude, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore));
@@ -180,6 +189,8 @@ namespace ScallywagNights.Traffic
             }
             node.exits = new List<Node>(options.Length);
             foreach (var next in options) if (next != null) node.exits.Add(next);
+            foreach (var executive in executiveApproaches.Values)
+                if (executive.exits[0] == node) node.exits.Add(executive);
             cachedExits.Add(node);
             return node.exits;
         }
@@ -194,6 +205,7 @@ namespace ScallywagNights.Traffic
 
         bool Restricted(Node n, Role role)
         {
+            if (n.executive && role is not (Role.Police or Role.Security)) return true;
             if (n.zone == 6 && role != Role.Police && role != Role.Cargo) return true;
             if (world.tower == null || role is Role.Police or Role.Security) return false;
             return PlanarDistance(n.at, new Vector3(world.tower.x, 0, world.tower.z)) < 120f * 120f;
@@ -225,6 +237,12 @@ namespace ScallywagNights.Traffic
                 best = next;
             }
             if (best == null) return false;
+            ReserveLink(plane, at, best);
+            return true;
+        }
+
+        void ReserveLink(Plane plane, Node at, Node best)
+        {
             Release(plane);
             plane.from = at;
             plane.to = best;
@@ -232,7 +250,6 @@ namespace ScallywagNights.Traffic
             plane.wait = 0;
             best.reserved = plane;
             occupied[Edge(at, best)] = plane;
-            return true;
         }
 
         void Release(Plane plane)
@@ -328,6 +345,7 @@ namespace ScallywagNights.Traffic
         {
             if (PlanarDistance(plane.body.position, focus) > (Radius + 95f) * (Radius + 95f) ||
                 !Loaded(plane.body.position)) return false;
+            if (plane.parkingPhase != 0) return ManeuverAtGarage(plane, dt);
             var direction = (plane.to.at - plane.from.at).normalized;
             float length = Vector3.Distance(plane.from.at, plane.to.at);
             float speed = plane.role == Role.Police ? 24f : plane.role == Role.Cargo ? 13f : 18f;
@@ -359,11 +377,124 @@ namespace ScallywagNights.Traffic
             plane.body.SetPositionAndRotation(next, Quaternion.Slerp(plane.body.rotation,
                 Quaternion.LookRotation(direction) * Quaternion.Euler(0, 0, bank), 1f - Mathf.Exp(-5f * dt)));
             if (nextS < length - 0.02f) { plane.wait = 0; return true; }
+            if (plane.garage == null && Time.time >= nextParking && plane.role is Role.Taxi or Role.Cargo)
+            {
+                nextParking = Time.time + 4f;
+                FindGarage(plane);
+            }
+            if (plane.garage != null && !plane.garage.deck) CancelGarage(plane);
+            if (plane.garage != null)
+            {
+                if (plane.to == plane.garage.connection)
+                {
+                    Release(plane);
+                    plane.from = plane.to = null;
+                    plane.parkingPhase = 1;
+                    plane.waypoint = 0;
+                    plane.wait = 0;
+                    return true;
+                }
+                if (plane.garageRoute.Count > 0 && CanEnter(plane, plane.to, plane.garageRoute.Peek()))
+                {
+                    ReserveLink(plane, plane.to, plane.garageRoute.Dequeue());
+                    return true;
+                }
+                plane.wait += dt;
+                if (plane.wait < 5f) return true;
+                CancelGarage(plane);
+            }
             var bias = plane.role == Role.Police && Piloting && Police.Wanted >= 2
                 ? (focus - next).normalized : direction;
             if (Assign(plane, plane.to, bias)) return true;
             plane.wait += dt;
             return plane.wait < 5f;
+        }
+
+        void FindGarage(Plane plane)
+        {
+            foreach (var pad in pads)
+            {
+                if (pad.tower == null || pad.tower.landmark || pad.parked != null || pad.appointment != null ||
+                    pad == taxiTarget || (pad.connection.at - plane.body.position).sqrMagnitude > 185f * 185f) continue;
+                var route = FindRoute(plane.to, pad.connection, plane.role, 95);
+                if (route == null) continue;
+                if (route.Count > 0) route.Dequeue(); // first node is the aircraft's current endpoint
+                plane.garage = pad;
+                plane.garageRoute = route;
+                pad.appointment = plane;
+                return;
+            }
+        }
+
+        Queue<Node> FindRoute(Node start, Node goal, Role role, int budget)
+        {
+            var previous = new Dictionary<Node, Node> { [start] = null };
+            var frontier = new Queue<Node>();
+            frontier.Enqueue(start);
+            while (frontier.Count > 0 && previous.Count < budget && !previous.ContainsKey(goal))
+            {
+                var node = frontier.Dequeue();
+                foreach (var exit in Exits(node))
+                {
+                    if (previous.ContainsKey(exit) || Restricted(exit, role) || !Loaded(exit.at) ||
+                        !Clear(node.at, exit.at, Clearance)) continue;
+                    previous.Add(exit, node);
+                    frontier.Enqueue(exit);
+                }
+            }
+            if (!previous.ContainsKey(goal)) return null;
+            var traced = new Stack<Node>();
+            for (var node = goal; node != null; node = previous[node]) traced.Push(node);
+            return new Queue<Node>(traced);
+        }
+
+        bool ManeuverAtGarage(Plane plane, float dt)
+        {
+            var garage = plane.garage;
+            if (garage == null || !garage.deck) return false;
+            if (plane.parkingPhase == 2)
+            {
+                if (Time.time < plane.parkedUntil) return true;
+                plane.parkingPhase = 3;
+                plane.waypoint = 0;
+            }
+            var inside = garage.at + Vector3.up * 2f;
+            var mouth = garage.tower.GarageMouth + Vector3.up * 2f;
+            var approach = PadApproach(garage);
+            bool inbound = plane.parkingPhase == 1;
+            Vector3 target = inbound ? plane.waypoint == 0 ? approach : plane.waypoint == 1 ? mouth : inside
+                : plane.waypoint == 0 ? mouth : plane.waypoint == 1 ? approach : garage.connection.at;
+            Vector3 next = Vector3.MoveTowards(plane.body.position, target, (plane.waypoint == 2 && inbound ? 4f : 8f) * dt);
+            Quaternion facing = garage.tower.Rotation;
+            if (!Loaded(next) || !ClearHull(plane.body.position, next, facing) || !SeparationClear(plane, next))
+            {
+                plane.wait += dt;
+                return plane.wait < 9f;
+            }
+            plane.body.SetPositionAndRotation(next, Quaternion.Slerp(plane.body.rotation, facing, 1f - Mathf.Exp(-4f * dt)));
+            if ((next - target).sqrMagnitude > 0.005f) { plane.wait = 0; return true; }
+            if (plane.waypoint < 2) { plane.wait = 0; plane.waypoint++; return true; }
+            if (inbound)
+            {
+                plane.parkingPhase = 2;
+                plane.parkedUntil = Time.time + 7f;
+                return true;
+            }
+            if (!Assign(plane, garage.connection, facing * Vector3.forward * -1f))
+            {
+                plane.wait += dt;
+                return plane.wait < 7f;
+            }
+            CancelGarage(plane);
+            return true;
+        }
+
+        static void CancelGarage(Plane plane)
+        {
+            if (plane.garage != null && plane.garage.appointment == plane) plane.garage.appointment = null;
+            plane.garage = null;
+            plane.garageRoute = null;
+            plane.parkingPhase = plane.waypoint = 0;
         }
 
         bool SeparationClear(Plane plane, Vector3 next)
@@ -452,6 +583,7 @@ namespace ScallywagNights.Traffic
 
         void Recycle(Plane plane)
         {
+            CancelGarage(plane);
             Release(plane);
             plane.from = plane.to = null;
             plane.progress = plane.speed = plane.wait = 0;
@@ -532,10 +664,10 @@ namespace ScallywagNights.Traffic
 
         bool CreatePad(Vector3 point, int zone, Megacity.Tower tower = null)
         {
-            Role role = zone == 6 ? Role.Police : zone == 1 ? Role.Luxury : Role.Taxi;
-            var connection = PadConnection(point, role, tower != null);
+            Role role = tower != null && tower.landmark ? Role.Security : zone == 6 ? Role.Police : zone == 1 ? Role.Luxury : Role.Taxi;
+            var connection = PadConnection(point, role, tower);
             if (connection == null) return false;
-            var deck = new GameObject("Air landing pad").transform;
+            var deck = new GameObject(tower == null ? "Air landing pad" : "Interior aircraft parking").transform;
             deck.SetParent(transform, false);
             deck.position = point;
             if (art)
@@ -551,7 +683,7 @@ namespace ScallywagNights.Traffic
             var pad = new Pad { zone = zone, at = point, deck = deck, connection = connection, tower = tower };
             if (tower != null)
             {
-                RegisterShops(pad);
+                if (tower.id != "scallywag-playground") RegisterShops(pad);
                 pads.Add(pad);
                 return true;
             }
@@ -569,16 +701,22 @@ namespace ScallywagNights.Traffic
         void RefreshCommerce(Vector3 focus)
         {
             if (Megacity.Data == null || !Stores.Instance) return;
+            var privateGarage = TwinTowers.Instance ? TwinTowers.Instance.PlaygroundGarage : null;
+            if (privateGarage != null && TryCommercialPad(privateGarage, focus)) return;
             foreach (var tower in Megacity.Data.Commerce)
-            {
+                if (TryCommercialPad(tower, focus)) return;
+        }
+
+        bool TryCommercialPad(Megacity.Tower tower, Vector3 focus)
+        {
                 if (PlanarDistance(tower.Dock, focus) > 320f * 320f || !Loaded(tower.Dock) ||
-                    pads.Exists(p => p.tower == tower)) continue;
+                    pads.Exists(p => p.tower == tower)) return false;
                 // Prove the actual deck supports the docking point before announcing a business.
                 if (!Physics.Raycast(tower.Dock + Vector3.up, Vector3.down, out var floor, 1.3f,
                     PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) ||
-                    floor.collider.name != "Tower · " + tower.id) continue;
-                if (CreatePad(floor.point, tower.zone, tower)) return;
-            }
+                    !floor.collider.name.StartsWith(tower.id == "scallywag-playground" ? "Playground garage floor" :
+                        "Tower · " + tower.id, System.StringComparison.Ordinal)) return false;
+                return CreatePad(floor.point, tower.zone, tower);
         }
 
         void RegisterShops(Pad pad)
@@ -600,8 +738,10 @@ namespace ScallywagNights.Traffic
                 var store = new StoreData
                 {
                     id = $"sky/{tower.id}/{i}", buildingId = tower.id,
-                    name = upper ? "Upper Gallery Lounge" : i == 0 ? primaryName : "Sky Exchange",
-                    category = upper ? "bar" : i == 0 ? primary : "convenience", width = 8.4f, depth = 7.7f, height = 3.6f,
+                    name = tower.landmark ? (i == 0 ? "Scallywag Executive Services" : "Scallywag Technology Office")
+                        : upper ? "Upper Gallery Lounge" : i == 0 ? primaryName : "Sky Exchange",
+                    category = tower.landmark ? (i == 0 ? "clinic" : "electronics") :
+                        upper ? "bar" : i == 0 ? primary : "convenience", width = 8.4f, depth = 7.7f, height = 3.6f,
                     inward = new[] { entry.x, entry.z }, u = new[] { right.x, right.z },
                     origin = new[] { position.x, position.z }, seed = tower.seed + i, zone = tower.zone
                 };
@@ -610,13 +750,16 @@ namespace ScallywagNights.Traffic
             }
         }
 
-        Node PadConnection(Vector3 at, Role role, bool commercial = false)
+        Node PadConnection(Vector3 at, Role role, Megacity.Tower tower = null)
         {
             Node best = null;
             float nearest = 95f * 95f;
-            var approach = new Vector3(at.x, Mathf.Max(42f, at.y + 13f), at.z);
-            if (!Clear(at + Vector3.up * (PadClearance + 0.08f), approach, PadClearance)) return null;
-            var cell = Cell(at);
+            var mouth = tower == null ? at : tower.GarageMouth;
+            var approach = Approach(mouth);
+            if (!Clear(mouth + Vector3.up * (PadClearance + 0.08f), approach, PadClearance)) return null;
+            if (tower != null && (!Loaded(mouth) ||
+                !ClearHull(at + Vector3.up * 2f, mouth + Vector3.up * 2f, tower.Rotation))) return null;
+            var cell = Cell(mouth);
             for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
             {
                 if (!graphCells.TryGetValue(cell + new Vector2Int(x, z), out var list)) continue;
@@ -626,13 +769,46 @@ namespace ScallywagNights.Traffic
                     if (distance >= nearest || Mathf.Abs(node.at.y - approach.y) > 28f ||
                         Exits(node).Count == 0 || Restricted(node, role) || !Loaded(node.at)) continue;
                     if (!Clear(approach, node.at, PadClearance)) continue;
-                    if (commercial && !Exits(node).Exists(exit => Loaded(exit.at) && !Restricted(exit, role) &&
+                    if (tower != null && !Exits(node).Exists(exit => Loaded(exit.at) && !Restricted(exit, role) &&
                         Clear(node.at, exit.at, Clearance))) continue;
                     best = node;
                     nearest = distance;
                 }
             }
+            if (best == null && tower != null && tower.landmark) return ExecutiveConnector(tower, approach, role);
             return best;
+        }
+
+        Node ExecutiveConnector(Megacity.Tower tower, Vector3 approach, Role role)
+        {
+            if (executiveApproaches.TryGetValue(tower.id, out var known))
+                return Loaded(known.at) && Clear(approach, known.at, PadClearance) ? known : null;
+            // The existing riverway has no road-derived nodes next to the VIP doors.
+            // Use a dedicated vertical lead and connect it only above verified clearance.
+            var lead = new Vector3(approach.x, Mathf.Max(567f, approach.y + 9f), approach.z);
+            if (lead.y > 582f || !Loaded(lead) || !Clear(approach, lead, PadClearance)) return null;
+            var key = Cell(lead);
+            Node best = null;
+            float distance = 155f * 155f;
+            for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++)
+            {
+                if (!graphCells.TryGetValue(key + new Vector2Int(x, z), out var nodes)) continue;
+                foreach (var n in nodes)
+                {
+                    float gap = (lead - n.at).sqrMagnitude;
+                    if (gap >= distance || n.at.y < 515f || n.executive || Restricted(n, role) ||
+                        !Loaded(n.at) || !Clear(lead, n.at, PadClearance) ||
+                        !Exits(n).Exists(e => Loaded(e.at) && Clear(n.at, e.at, Clearance))) continue;
+                    distance = gap;
+                    best = n;
+                }
+            }
+            if (best == null) return null;
+            var node = new Node { id = corridors++, zone = 1, band = Bands.Length - 1, executive = true,
+                at = lead, exits = new List<Node> { best } };
+            Exits(best).Add(node);
+            executiveApproaches.Add(tower.id, node);
+            return node;
         }
 
         bool Roof(Vector3 estimate, out Vector3 point)
@@ -661,13 +837,17 @@ namespace ScallywagNights.Traffic
             }
             foreach (var pad in pads)
             {
-                if (pad.parked == null || (player.transform.position - pad.at).sqrMagnitude > 4.7f * 4.7f) continue;
+                if (pad.parked == null || !AllowedAt(pad, player) ||
+                    (player.transform.position - pad.at).sqrMagnitude > 4.7f * 4.7f) continue;
                 SetPrompt("F / D-pad Right · Board aircraft");
                 if (GameInput.Vehicle.WasPressedThisFrame()) Board(player, pad);
                 return;
             }
             SetPrompt(null);
         }
+
+        static bool AllowedAt(Pad pad, PlayerController player) =>
+            pad.tower == null || !pad.tower.landmark || Factions.Allied(player.GetComponent<Actor>().faction, Factions.Scallywags);
 
         void SetPrompt(string next)
         {
@@ -722,6 +902,21 @@ namespace ScallywagNights.Traffic
                 desired = TaxiVelocity(body, dt);
                 facing = Quaternion.Euler(0, yaw, 0);
             }
+            // Slow a straight-in approach to a clear interior stand. Reverse thrust
+            // and a deliberate turn still let the player leave under their own control.
+            foreach (var pad in pads)
+            {
+                if (pad.tower == null || pad.parked != null) continue;
+                Vector3 offset = Quaternion.Inverse(pad.tower.Rotation) * (body.position - pad.at);
+                if (Mathf.Abs(offset.x) > 2.2f || offset.y < 1.4f || offset.y > 3.6f ||
+                    offset.z > 0.2f || offset.z < -13f) continue;
+                Vector3 inward = pad.tower.Rotation * Vector3.forward;
+                float forwardSpeed = Vector3.Dot(desired, inward);
+                if (forwardSpeed <= 0f) continue;
+                float limit = Mathf.Min(10f, Mathf.Sqrt(2f * 12f * Mathf.Max(0f, -offset.z - 0.14f)));
+                desired -= inward * Mathf.Max(0f, forwardSpeed - limit);
+                break;
+            }
             if (pilotHealth <= 0f) { StopTaxi(); desired *= 0.35f; }
             flightVelocity = Vector3.MoveTowards(flightVelocity, desired, dt * 16f);
             if (engine)
@@ -741,7 +936,7 @@ namespace ScallywagNights.Traffic
                     break;
                 }
             }
-            next.y = Mathf.Min(next.y, Megacity.Data?.Count > 0 ? 445f : 150f);
+            next.y = Mathf.Min(next.y, Megacity.Data?.Empire != null ? 585f : Megacity.Data?.Count > 0 ? 445f : 150f);
             if (Loaded(next) && ClearHull(body.position, next, facing) &&
                 !aircraft.Exists(p => (p.body.position - next).sqrMagnitude < 5f * 5f))
             {
@@ -782,7 +977,7 @@ namespace ScallywagNights.Traffic
             }
             Pad landing = null;
             foreach (var pad in pads)
-                if (pad.parked == null && PlanarDistance(body.position, pad.at) < 1.3f * 1.3f &&
+                if (pad.parked == null && pad.appointment == null && AllowedAt(pad, player) && PlanarDistance(body.position, pad.at) < 1.3f * 1.3f &&
                     body.position.y - pad.at.y < 3.6f && body.position.y >= pad.at.y + 1.5f &&
                     flightVelocity.magnitude < 3f) { landing = pad; break; }
             if (landing != null && ((input && GameInput.Vehicle.WasPressedThisFrame()) ||
@@ -801,12 +996,14 @@ namespace ScallywagNights.Traffic
                 distance = gap;
                 nearest = pad;
             }
-            SetPrompt(landing != null ? "F / D-pad Right · Land and exit" : float.IsInfinity(distance)
-                ? "Approach a landing pad to exit" : $"{(nearest.tower != null ? "SKY COMMERCE" : "LANDING PAD")} · {distance:F0} m");
+            SetPrompt(landing != null ? (landing.tower != null ? "F / D-pad Right · Park and exit" : "F / D-pad Right · Land and exit")
+                : float.IsInfinity(distance) ? "Approach a landing pad to exit"
+                : $"{(nearest.tower != null ? "SKY GARAGE" : "LANDING PAD")} · {distance:F0} m");
             FlightCamera(body, input, dt);
         }
 
-        static Vector3 PadApproach(Pad pad) => new(pad.at.x, Mathf.Max(42f, pad.at.y + 13f), pad.at.z);
+        static Vector3 Approach(Vector3 point) => new(point.x, Mathf.Max(42f, point.y + 13f), point.z);
+        static Vector3 PadApproach(Pad pad) => Approach(pad.tower == null ? pad.at : pad.tower.GarageMouth);
 
         void StartTaxi()
         {
@@ -825,27 +1022,17 @@ namespace ScallywagNights.Traffic
             });
             foreach (var destination in destinations)
             {
-                if (destination == departure || destination.parked != null || destination.zone == 6) continue;
-                var previous = new Dictionary<Node, Node> { [origin] = null };
-                var frontier = new Queue<Node>();
-                frontier.Enqueue(origin);
-                while (frontier.Count > 0 && previous.Count < 180 && !previous.ContainsKey(destination.connection))
-                {
-                    var node = frontier.Dequeue();
-                    foreach (var exit in Exits(node))
-                    {
-                        if (previous.ContainsKey(exit) || Restricted(exit, Role.Taxi) || !Loaded(exit.at) ||
-                            !Clear(node.at, exit.at, Clearance)) continue;
-                        previous.Add(exit, node);
-                        frontier.Enqueue(exit);
-                    }
-                }
-                if (!previous.ContainsKey(destination.connection)) continue;
-                var legs = new Stack<Node>();
-                for (var node = destination.connection; node != null; node = previous[node]) legs.Push(node);
+                if (destination == departure || destination.parked != null || destination.appointment != null || destination.zone == 6 ||
+                    destination.tower != null && destination.tower.landmark) continue;
+                var legs = FindRoute(origin, destination.connection, Role.Taxi, 180);
+                if (legs == null) continue;
+                if (departure.tower != null)
+                    taxiPath.Enqueue(new Node { id = -4, at = departure.tower.GarageMouth + Vector3.up * 2f });
                 taxiPath.Enqueue(new Node { id = -1, at = PadApproach(departure) });
-                while (legs.Count > 0) taxiPath.Enqueue(legs.Pop());
+                while (legs.Count > 0) taxiPath.Enqueue(legs.Dequeue());
                 taxiPath.Enqueue(new Node { id = -2, at = PadApproach(destination) });
+                if (destination.tower != null)
+                    taxiPath.Enqueue(new Node { id = -5, at = destination.tower.GarageMouth + Vector3.up * 2f });
                 taxiPath.Enqueue(new Node { id = -3, at = destination.at + Vector3.up * 2f });
                 taxiTarget = destination;
                 taxiWait = taxiBlocked = 0;
@@ -860,7 +1047,7 @@ namespace ScallywagNights.Traffic
             if (taxiPath.Count == 0) return Vector3.zero;
             var next = taxiPath.Peek();
             var delta = next.at - body.position;
-            float tolerance = next.id == -1 || next.id == -2 ? 0.18f : 0.65f;
+            float tolerance = next.id is -1 or -2 or -4 or -5 ? 0.18f : 0.65f;
             if (delta.sqrMagnitude < tolerance * tolerance)
             {
                 Release(piloted);

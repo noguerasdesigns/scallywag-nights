@@ -106,6 +106,9 @@ namespace ScallywagNights.World
             // the two sides are at war; anyone the player shoots answers back
             foreach (var x in e.a) { x.enemies.Add(e.sideB ?? "-"); x.ev = e; }
             foreach (var x in e.b) { x.enemies.Add(e.sideA ?? "-"); x.ev = e; }
+            if (kind is "covert" or "raid" && HologramNetwork.Instance)
+                HologramNetwork.Instance.Hijack(WorldData.Load().Zone(at.x, at.z),
+                    kind == "covert" ? Factions.Dragons : Factions.Dogs, 18f);
             active = e; Debug.Log($"[events] {kind} at {at} ({e.banner})");
         }
 

@@ -115,13 +115,26 @@ namespace ScallywagNights.World
             // Shopping at the counter.
             if (current != null && (current.root.transform.TransformPoint(current.counter) - p).sqrMagnitude < 2.8f * 2.8f)
             {
+                if (current.d.id == "sky/scallywag-empire/1" && gb.CharacterId == "bobbybeyond" &&
+                    HologramNetwork.Instance)
+                {
+                    GameState.Prompt = "E / Y · Override skyline campaigns";
+                    if (!gb.Player.InputLocked && Player.GameInput.Interact.WasPressedThisFrame() &&
+                        HologramNetwork.Instance.Hijack(1, Factions.Scallywags, 30f))
+                    {
+                        GameState.ShowBanner("BOBBY'S NETWORK · Empire screens under Scallywag control", 4f);
+                        Sfx.Ui(1180);
+                    }
+                    return;
+                }
                 var (label, price) = Offer(current.d.category);
                 GameState.Prompt = label == null ? $"{Label(current.d.category)} · just browsing" : $"G · {label} · ${price}";
                 if (label != null && (Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame ||
                     elevated.ContainsKey(current.d.id) && !gb.Player.InputLocked && Player.GameInput.Interact.WasPressedThisFrame()))
                     Buy(current.d.category, label, price, gb);
             }
-            else if (GameState.Prompt.Contains("browsing") || GameState.Prompt.Contains(" · $")) GameState.Prompt = "";
+            else if (GameState.Prompt.Contains("browsing") || GameState.Prompt.Contains(" · $") ||
+                GameState.Prompt == "E / Y · Override skyline campaigns") GameState.Prompt = "";
         }
 
         string Label(string cat) { if (w.storeCatalog != null) foreach (var c in w.storeCatalog) if (c.id == cat) return c.label; return cat; }
@@ -178,7 +191,7 @@ namespace ScallywagNights.World
             Box(R, new Vector3(0, (H + top) / 2, -0.05f), new Vector3(W, top - H + 0.02f, 0.3f), a.storeTrim, true);
             var col = SignColour.TryGetValue(d.category, out var sc) ? sc : Color.HSVToRGB((d.seed % 360) / 360f, 0.55f, 1);
             if (d.category == "nightclub") col = ClubVenue.SignColour(d.zone);   // clubs wear their district's territory colour
-            var tex = PixelFont.Texture(d.name, col, new Color(0.02f, 0.02f, 0.025f));
+            var tex = PixelFont.CreateTexture(d.name, col, new Color(0.02f, 0.02f, 0.025f));
             float sh = Mathf.Min(top - H - 0.1f, 0.75f), sw = Mathf.Min(W * 0.86f, sh * tex.width / tex.height); sh = sw * tex.height / tex.width;
             var sign = GameObject.CreatePrimitive(PrimitiveType.Quad); Destroy(sign.GetComponent<Collider>()); sign.name = "Sign";
             sign.transform.SetParent(R, false); sign.transform.localPosition = new Vector3(0, (H + top) / 2, -0.21f); sign.transform.localRotation = Quaternion.identity; sign.transform.localScale = new Vector3(sw, sh, 1);
@@ -223,6 +236,8 @@ namespace ScallywagNights.World
                 string[] staff = d.zone switch { 1 => new[] { "scallywag" }, 2 => new[] { "dog1", "dog2", "dog3", "dog4" }, 3 => new[] { "otboy1", "otgirl2", "otgirl3", "otboy4" }, 4 => new[] { "dragon1", "dragon2", "dragon3", "dragon4" }, 5 => new[] { "ochoking1", "ochoking2", "ochoking3", "ochoking4" }, _ => new[] { "outlander1", "outlander2", "outlander3", "outlander4" } };
                 var at = R.TransformPoint(l.clerk); var go = cast.Spawn(staff[rnd.Next(staff.Length)], at, R.rotation * Quaternion.Euler(0, 180, 0), R);
                 if (go) { foreach (var smr in go.GetComponentsInChildren<SkinnedMeshRenderer>()) smr.shadowCastingMode = ShadowCastingMode.Off; var an = go.GetComponentInChildren<Animator>(); if (an) an.SetBool("Talk", rnd.Next(2) == 0); }
+                if (go && elevation > 40f) go.name = d.id.StartsWith("sky/scallywag-empire/")
+                    ? "Executive attendant" : "Sky Commerce attendant";
             }
             return l;
         }
