@@ -26,7 +26,7 @@ namespace ScallywagNights
             var world = WorldData.Load();
             City = new GameObject("City").AddComponent<CityStreamer>();
             CharacterId = PlayerPrefs.GetString("playAs", defaultCharacter);
-            { var cc = Story.Canon.Character(CharacterId); if (cc == null || !cc.playable) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // stale or unknown id → default
+            { var cc = Story.Canon.Character(CharacterId); if (cc?.playable != true && (CustomCharacters.Find(CharacterId) == null || CharacterCatalog.Instance?.Get(CharacterId)?.playable != true)) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // stale or unknown id → default
             Player = SpawnPlayer(CharacterId, world.StreetSpawn, 180f);
             City.focus = Player.transform;
             new GameObject("Miami Noir Grade").AddComponent<MiamiNoir>();
@@ -98,10 +98,13 @@ namespace ScallywagNights
             root.transform.SetPositionAndRotation(at, Quaternion.Euler(0, yaw, 0));
             var cc = root.AddComponent<CharacterController>();
             cc.height = 1.75f; cc.radius = 0.32f; cc.center = new Vector3(0, 0.875f, 0); cc.stepOffset = 0.45f; cc.slopeLimit = 50; cc.skinWidth = 0.04f;
+            float characterScale = CustomCharacters.Scale(CustomCharacters.Find(id));
+            cc.height *= characterScale;
+            cc.center *= characterScale;
             var pc = root.AddComponent<PlayerController>();
             var entry = CharacterCatalog.Instance ? CharacterCatalog.Instance.Get(id) : null;
             var actor = root.AddComponent<Actor>(); actor.Setup(id, entry != null ? entry.faction : Factions.Scallywags, 100); actor.isPlayer = true; actor.onDied = OnPlayerDied;
-            var pivot = new GameObject("Camera Target").transform; pivot.SetParent(root.transform, false); pivot.localPosition = new Vector3(0, 1.55f, 0);
+            var pivot = new GameObject("Camera Target").transform; pivot.SetParent(root.transform, false); pivot.localPosition = new Vector3(0, 1.55f * characterScale, 0);
             pc.cameraTarget = pivot;
             var model = CharacterCatalog.Instance ? CharacterCatalog.Instance.Spawn(id, at, root.transform.rotation, root.transform) : null;
             Transform eyes = null;

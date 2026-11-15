@@ -11,7 +11,8 @@ namespace ScallywagNights.Game
 {
     public class GameUI : MonoBehaviour
     {
-        enum Panel { None, Phone, Pause, Map }
+        enum Panel { None, Phone, Pause, Map, Creator }
+        CharacterCreator creator;
         Panel panel; int phoneTab; Vector2 scroll; bool help = true;
         GUIStyle big, small, mid, box, streetMini, streetMap; string street; float nextStreet; Texture2D map, white; WorldData world; string district = ""; float nextZone;
         float mx0, mz0, mScale;   // map: pixels per metre
@@ -85,6 +86,11 @@ namespace ScallywagNights.Game
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var pc = gb.Player;
             if (Story.MainMenu.Open || Story.Cinematics.Playing || Story.Dialogue.Active) { if (panel != Panel.None) panel = Panel.None; Time.timeScale = 1; return; }
             bool riding = Uzer.Instance && (Uzer.Instance.phase == Uzer.Phase.Riding || Uzer.Instance.phase == Uzer.Phase.Walk || Uzer.Instance.phase == Uzer.Phase.Open || Uzer.Instance.phase == Uzer.Phase.Exit);
+            if (panel == Panel.Creator)
+            {
+                if (GameInput.Pause.WasPressedThisFrame()) { creator.Close(); Open(Panel.Pause); }
+                return;
+            }
             if (GameInput.Pause.WasPressedThisFrame()) Open(panel == Panel.None ? Panel.Pause : Panel.None);
             if (GameInput.Phone.WasPressedThisFrame() && panel != Panel.Pause) Open(panel == Panel.Phone ? Panel.None : Panel.Phone);
             if (GameInput.Map.WasPressedThisFrame() && panel != Panel.Pause) Open(panel == Panel.Map ? Panel.None : Panel.Map);
@@ -208,7 +214,8 @@ namespace ScallywagNights.Game
             if (banner != "") { var st = new GUIStyle(big) { alignment = TextAnchor.MiddleCenter, fontSize = 30 }; GUI.color = new Color(0, 0, 0, 0.55f); GUI.DrawTexture(new Rect(W / 2 - 330, 90, 660, 50), white); GUI.color = Color.white; GUI.Label(new Rect(W / 2 - 330, 90, 660, 50), banner, st); }
             if (gb.City && !gb.City.InitialAreaReady) GUI.Label(new Rect(W / 2 - 90, H / 2 + 40, 300, 30), "Loading Miami…", big);
 
-            if (panel == Panel.Phone) Phone(W, H, gb);
+            if (panel == Panel.Creator) creator.Draw(W, () => { creator.Close(); Open(Panel.Pause); });
+            else if (panel == Panel.Phone) Phone(W, H, gb);
             else if (panel == Panel.Pause) Pause(W, H);
             else if (panel == Panel.Map) FullMap(W, H, p);
         }
@@ -249,6 +256,12 @@ namespace ScallywagNights.Game
             var r = new Rect(W / 2 - 220, 150, 440, 600); Frame(r, "SCALLYWAG NIGHTS · PAUSED");
             GUILayout.BeginArea(new Rect(r.x + 24, r.y + 60, r.width - 48, r.height - 80));
             if (GUILayout.Button("Resume", GUILayout.Height(40))) Open(Panel.None);
+            if (GUILayout.Button("Character Creator", GUILayout.Height(32)))
+            {
+                creator ??= gameObject.AddComponent<CharacterCreator>();
+                creator.Begin();
+                Open(Panel.Creator);
+            }
             GUILayout.BeginHorizontal(); for (int s = 1; s <= 3; s++) if (GUILayout.Button($"Save slot {s}", GUILayout.Height(36))) GameState.Save(s); GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal(); for (int s = 0; s <= 3; s++) { GUI.enabled = System.IO.File.Exists(GameState.SlotPath(s)); if (GUILayout.Button(s == 0 ? "Load auto" : $"Load {s}", GUILayout.Height(30))) { GameState.Load(s); } } GUI.enabled = true; GUILayout.EndHorizontal();
             if (GUILayout.Button("Main menu", GUILayout.Height(32))) Story.MainMenu.BackToMenu();

@@ -22,7 +22,7 @@ namespace ScallywagNights.Characters
         public List<CharacterEntry> characters = new List<CharacterEntry>();
         public RuntimeAnimatorController locomotion;
 
-        public CharacterEntry Get(string id) => characters.Find(c => c.id == id);
+        public CharacterEntry Get(string id) => characters.Find(c => c.id == id) ?? CustomCharacters.Resolve(id, this);
 
         static CharacterCatalog instance;
         public static CharacterCatalog Instance => instance != null ? instance : (instance = Resources.Load<CharacterCatalog>("CharacterCatalog"));
@@ -34,6 +34,12 @@ namespace ScallywagNights.Characters
             if (e == null || e.prefab == null) { Debug.LogWarning("[cast] missing character " + id); return null; }
             var go = Instantiate(e.prefab, position, rotation, parent);
             go.name = e.displayName;
+            var custom = CustomCharacters.Find(id);
+            if (custom != null)
+            {
+                go.transform.localScale *= CustomCharacters.Scale(custom);
+                if (custom.tint != 0) CustomCharacters.ApplyTint(go, custom.tint);
+            }
             var anim = go.GetComponentInChildren<Animator>();
             if (anim && e.avatar && anim.avatar != e.avatar) { anim.avatar = e.avatar; anim.Rebind(); }
             if (anim && anim.runtimeAnimatorController == null) anim.runtimeAnimatorController = locomotion;
