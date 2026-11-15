@@ -54,7 +54,7 @@ namespace ScallywagNights.World
         void Start()
         {
             var w = WorldData.Load(); var a = WorldAssets.Instance;
-            if (a && a.cube && a.metalDark && a.neonCyan && a.neonPink) BuildMothership(w.StreetSpawn, a);
+            if (a && a.cube && a.metalDark && a.neonCyan && a.neonPink) BuildMothership(w.bounds, a);
             if (a && a.tower && w.tower != null)
             {
                 // tower.glb is modelled in the old grid frame with the tower centre at (156, 0); the original moves
@@ -93,13 +93,16 @@ namespace ScallywagNights.World
             }
         }
 
-        void BuildMothership(Vector3 streetSpawn, WorldAssets art)
+        void BuildMothership(float[] bounds, WorldAssets art)
         {
+            if (bounds == null || bounds.Length != 4) return;
+
+            const float HullWidth = 660f, HullDepth = 252f;
             var ship = new GameObject("Black Slab Mothership").transform;
             ship.SetParent(transform, false);
             // The underside clears the city's 585 m flight ceiling.
-            ship.SetPositionAndRotation(new Vector3(streetSpawn.x + 140f, 900f, streetSpawn.z + 540f),
-                Quaternion.Euler(0, 18f, 0));
+            ship.position = new Vector3((bounds[0] + bounds[2]) * .5f, 900f, (bounds[1] + bounds[3]) * .5f);
+            ship.localScale = new Vector3((bounds[2] - bounds[0]) / HullWidth, 1f, (bounds[3] - bounds[1]) / HullDepth);
 
             mothershipHull = new Material(art.metalDark) { name = "Mothership black hull" };
             mothershipHull.SetColor("_BaseColor", new Color(.017f, .018f, .023f));
@@ -117,8 +120,13 @@ namespace ScallywagNights.World
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
 
-            Panel("Slab hull", Vector3.zero, new Vector3(660f, 34f, 252f), mothershipHull);
+            Panel("Slab hull", Vector3.zero, new Vector3(HullWidth, 34f, HullDepth), mothershipHull);
             Panel("Inset keel", new Vector3(0, -20f, 0), new Vector3(548f, 8f, 184f), mothershipHull);
+
+            // Interior running lights keep the underside legible from streets far from the perimeter.
+            for (int bay = -3; bay <= 3; bay++)
+                Panel("Cyan belly light", new Vector3(bay * 83f, -24.35f, 0),
+                    new Vector3(48f, .8f, 2f), art.neonCyan);
 
             foreach (int edge in new[] { -1, 1 })
             {
