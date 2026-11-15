@@ -224,7 +224,12 @@ namespace ScallywagNights.World
                 foreach (float x in new[] { -2.4f, -4.2f, 2.4f, 4.2f }) if (Mathf.Abs(x) < W / 2) Box(R, new Vector3(x, 0.5f, -1.4f), new Vector3(0.1f, 1.0f, 0.1f), a.storeTrim, true);
                 Box(R, new Vector3(-3.3f, 0.85f, -1.4f), new Vector3(1.8f, 0.05f, 0.05f), a.signalRed, false); Box(R, new Vector3(3.3f, 0.85f, -1.4f), new Vector3(1.8f, 0.05f, 0.05f), a.signalRed, false);
                 var cc = CharacterCatalog.Instance;
-                if (cc != null) { string[] door = d.zone switch { 2 => new[] { "dog2", "dog3" }, 3 => new[] { "otboy1", "otboy4" }, 4 => new[] { "dragon1", "dragon3" }, 5 => new[] { "ochoking1", "ochoking3" }, _ => new[] { "scallywag" } }; var b = cc.Spawn(door[rnd.Next(door.Length)], R.TransformPoint(new Vector3(1.6f, 0, -1.0f)), R.rotation * Quaternion.Euler(0, 180, 0), R); if (b) b.name = "Door Security"; }
+                var security = cc?.PickCivilianStaff(rnd);
+                if (security != null)
+                {
+                    var guard = cc.Spawn(security, R.TransformPoint(new Vector3(1.6f, 0, -1f)), R.rotation * Quaternion.Euler(0, 180, 0), R);
+                    if (guard) guard.name = "Door Security";
+                }
                 return l;
             }
             // interior fit-out from the original business catalog
@@ -245,8 +250,8 @@ namespace ScallywagNights.World
             var cast = CharacterCatalog.Instance;
             if (cast != null)
             {
-                string[] staff = d.zone switch { 1 => new[] { "scallywag" }, 2 => new[] { "dog1", "dog2", "dog3", "dog4" }, 3 => new[] { "otboy1", "otgirl2", "otgirl3", "otboy4" }, 4 => new[] { "dragon1", "dragon2", "dragon3", "dragon4" }, 5 => new[] { "ochoking1", "ochoking2", "ochoking3", "ochoking4" }, _ => new[] { "outlander1", "outlander2", "outlander3", "outlander4" } };
-                var at = R.TransformPoint(l.clerk); var go = cast.Spawn(staff[rnd.Next(staff.Length)], at, R.rotation * Quaternion.Euler(0, 180, 0), R);
+                var clerk = cast.PickCivilianStaff(rnd);
+                var go = clerk == null ? null : cast.Spawn(clerk, R.TransformPoint(l.clerk), R.rotation * Quaternion.Euler(0, 180, 0), R);
                 if (go) { foreach (var smr in go.GetComponentsInChildren<SkinnedMeshRenderer>()) smr.shadowCastingMode = ShadowCastingMode.Off; var an = go.GetComponentInChildren<Animator>(); if (an) an.SetBool("Talk", rnd.Next(2) == 0); }
                 if (go && elevation > 40f) go.name = d.id.StartsWith("sky/scallywag-empire/")
                     ? "Executive attendant" : "Sky Commerce attendant";

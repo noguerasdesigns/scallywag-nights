@@ -24,6 +24,20 @@ namespace ScallywagNights.Characters
 
         public CharacterEntry Get(string id) => characters.Find(c => c.id == id) ?? CustomCharacters.Resolve(id, this);
 
+        static readonly string[] CivilianStaff = { "bigmama", "ingrid", "twerker" };
+
+        internal string PickCivilianStaff(System.Random random)
+        {
+            int start = random.Next(CivilianStaff.Length);
+            for (int i = 0; i < CivilianStaff.Length; i++)
+            {
+                var entry = Get(CivilianStaff[(start + i) % CivilianStaff.Length]);
+                if (entry != null && entry.prefab && entry.faction == Game.Factions.Civilian && entry.group == "Civilian")
+                    return entry.id;
+            }
+            return null;
+        }
+
         static CharacterCatalog instance;
         public static CharacterCatalog Instance => instance != null ? instance : (instance = Resources.Load<CharacterCatalog>("CharacterCatalog"));
 

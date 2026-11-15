@@ -121,6 +121,7 @@ namespace ScallywagNights.World
             string[] local = data.zone switch { 1 => new[] { "scallywag", "twerker" }, 2 => new[] { "dog1", "dog2", "dog3", "dog4", "twerker" }, 3 => new[] { "otboy1", "otboy4", "otgirl2", "otgirl3" }, 4 => new[] { "dragon1", "dragon2", "dragon3", "dragon4", "twerker" }, 5 => new[] { "ochoking1", "ochoking2", "ochoking3", "ochoking4", "twerker" }, _ => new[] { "outlander1", "outlander2", "twerker", "scallywag" } };
             GameObject Person(string id, Vector3 local, float yaw)
             {
+                if (id == null) return null;
                 var go = cast.Spawn(id, transform.TransformPoint(local), transform.rotation * Quaternion.Euler(0, yaw, 0), transform); if (go == null) return null;
                 foreach (var smr in go.GetComponentsInChildren<SkinnedMeshRenderer>()) smr.shadowCastingMode = ShadowCastingMode.Off;
                 var col = go.AddComponent<CapsuleCollider>(); col.height = 1.8f; col.radius = 0.28f; col.center = new Vector3(0, 0.9f, 0);
@@ -128,11 +129,11 @@ namespace ScallywagNights.World
             }
             // the DJ: the real DJ at Club Space, resident DJs elsewhere
             bool flagship = data.name != null && data.name.ToUpperInvariant().Contains("CLUB SPACE");
-            var dj = Person(flagship && cast.Get("dj") != null && cast.Get("dj").prefab ? "dj" : local[rnd.Next(local.Length)], new Vector3(0, 0.5f, bz + 0.1f), 180);
+            var dj = Person(flagship && cast.Get("dj") != null && cast.Get("dj").prefab ? "dj" : cast.PickCivilianStaff(rnd), new Vector3(0, 0.5f, bz + 0.1f), 180);
             if (dj) { dj.name = flagship ? "The DJ (Sofia Moretti)" : "Resident DJ"; Animate(dj, true, 1.6f, rnd); }
             // bartender, security, regulars at the bar
-            var bt = Person(local[rnd.Next(local.Length)], new Vector3(sx * (data.width / 2 - 0.55f), 0, barZ0 + barLen * 0.5f), sx > 0 ? -90 : 90); if (bt) { bt.name = "Bartender"; Animate(bt, false, 0, rnd, true); }
-            var sec = Person(local[rnd.Next(local.Length)], new Vector3(-sx * 1.6f, 0, 1.3f), 0); if (sec) sec.name = "Security";
+            var bt = Person(cast.PickCivilianStaff(rnd), new Vector3(sx * (data.width / 2 - 0.55f), 0, barZ0 + barLen * 0.5f), sx > 0 ? -90 : 90); if (bt) { bt.name = "Bartender"; Animate(bt, false, 0, rnd, true); }
+            var sec = Person(cast.PickCivilianStaff(rnd), new Vector3(-sx * 1.6f, 0, 1.3f), 0); if (sec) sec.name = "Security";
             for (int i = 0; i < 3; i++) { var g = Person(local[rnd.Next(local.Length)], new Vector3(barX - sx * 0.85f, 0, barZ0 + 0.8f + i * barLen / 3.2f), sx > 0 ? 90 : -90); if (g) { g.name = "Regular"; Animate(g, false, 0, rnd, true); } }
             // the crowd on the floor
             int n = Mathf.Clamp(Mathf.RoundToInt(floorSize.x * floorSize.z / 3.2f), 8, 16);
