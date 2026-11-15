@@ -21,11 +21,34 @@ namespace ScallywagNights.Game
         public static bool TestToggle; public static Vector2 TestInput; public static float TestInputUntil;
 
         Transform car, parked; BoxCollider box; bool inside, cockpit, sinking, wrecked, braking, police;
+        Handling handling, parkedHandling;
         float speed, steer, yawCar, y, health = 100, sinkT, settle, camYaw, camPitch = 8, lastLook, nextSafe, roll, pitch;
         Vector3 vel, lastSafe; float lastSafeYaw, cameraDistance; string myPrompt;
         readonly RaycastHit[] cameraHits = new RaycastHit[12];
         readonly List<Renderer> hidden = new List<Renderer>(); readonly List<Renderer> tails = new List<Renderer>();
         Material tailOff, tailOn; AudioSource hum;
+
+        internal enum Handling { Luxury, Lowrider, Sport, Military, Police, Heavy, Utility }
+
+        internal static (float top, float accel, float brake, float grip, float turn) Profile(Handling type) => type switch
+        {
+            Handling.Sport => (43, 14, 25, 7, 1.10f),
+            Handling.Military => (32, 10, 24, 6, 0.88f),
+            Handling.Police => (40, 13, 27, 8, 1.04f),
+            Handling.Heavy => (27, 8, 20, 5, 0.75f),
+            Handling.Lowrider => (34, 11, 22, 6, 1.06f),
+            Handling.Utility => (31, 10, 21, 5, 0.92f),
+            _ => (MaxFwd, 11, 24, 7, 1)
+        };
+
+        internal static float StepSpeed(float current, float input, float limit, float accel, float brake, bool handbrake, float dt)
+        {
+            if (handbrake) return Mathf.MoveTowards(current, 0, 30 * dt);
+            if (Mathf.Abs(input) < 0.05f) return Mathf.MoveTowards(current, 0, 2.2f * dt);
+            if (current * input < 0) return Mathf.MoveTowards(current, 0, brake * Mathf.Abs(input) * dt);
+            float desired = input > 0 ? limit * input : MaxRev * input;
+            return Mathf.MoveTowards(current, desired, (input > 0 ? accel : 7f) * dt);
+        }
 
         public float Speed => speed; public float Health => health; public bool OverWater { get; private set; }
         public string Info() => car == null && parked == null ? "on foot" : $"{(inside ? "driving" : "parked")} speed {speed:F1} m/s ({speed * 2.237f:F0} mph) hover {(car ? car.position.y - Ground(car.position, out _, out _) : 0):F2} m health {health:F0} water {OverWater} sinking {sinking} braking {braking} cockpit {cockpit} pos {(car ? car.position : parked ? parked.position : Vector3.zero)}";
@@ -55,8 +78,8 @@ namespace ScallywagNights.Game
             SetPrompt(mine ? "F · Get in" : tc.police ? "F · Steal the police cruiser" : "F · Take this hover car");
             if (!Pressed()) return;
             SetPrompt(null);
-            if (mine) { Enter(parked, police); parked = null; return; }
-            police = tc.police; var t = ts.Detach(tc); if (t == null) return;
+            if (mine) { handling = parkedHandling; Enter(parked, police); parked = null; return; }
+            police = tc.police; handling = tc.handling; var t = ts.Detach(tc); if (t == null) return;
             Police.Theft(t.position, police); Traffic.Pedestrians.Alarm(t.position, 15);
             GameState.ShowBanner(police ? "STOLEN POLICE CRUISER" : "Car taken", 2.5f);
             health = 100; wrecked = false; Enter(t, police);
@@ -90,7 +113,8 @@ namespace ScallywagNights.Game
                 var half = box ? box.size.x * 0.5f * car.lossyScale.x : 1f; var g = Ground(car.position, out _, out _);
                 Vector3 l = car.position - car.right * (half + 0.9f), r = car.position + car.right * (half + 0.9f);
                 at = Free(l) ? l : Free(r) ? r : car.position + car.forward * 3.5f; at.y = Ground(at, out _, out _) + 0.2f;
-                parked = car; car = null; settle = 0;
+                if (parked && parked != car) Destroy(parked.gameObject);
+                parked = car; parkedHandling = handling; car = null; settle = 0;
             }
             foreach (var r in hidden) if (r) r.enabled = true; hidden.Clear();
             pc.Frozen = false; pc.Teleport(at, yaw); pc.Yaw = yaw; pc.Pitch = 5;
@@ -103,15 +127,19 @@ namespace ScallywagNights.Game
         void Settle(float dt)
         {
             if (settle >= 1) return; settle = Mathf.Min(1, settle + dt / 1.2f);
-            float g = Ground(parked.position, out _, out _); var p = parked.position; p.y = Mathf.Lerp(p.y, g + 0.05f, settle);
+            float g = Ground(parked.position, out _, out _, parked.GetComponent<BoxCollider>()); var p = parked.position; p.y = Mathf.Lerp(p.y, g + 0.05f, settle);
             var e = parked.eulerAngles; parked.SetPositionAndRotation(p, Quaternion.Euler(0, e.y, 0));
         }
 
-        float Ground(Vector3 p, out bool water, out Vector3 normal)
+        float Ground(Vector3 p, out bool water, out Vector3 normal, BoxCollider ignore = null)
         {
-            water = false; normal = Vector3.up; bool had = box && box.enabled; if (box) box.enabled = false;
+            water = false;
+            normal = Vector3.up;
+            if (!ignore) ignore = box;
+            bool had = ignore && ignore.enabled;
+            if (had) ignore.enabled = false;
             bool hit = Physics.Raycast(p + Vector3.up * 3f, Vector3.down, out var h, 60f, ~(1 << 2), QueryTriggerInteraction.Ignore);
-            if (box) box.enabled = had;
+            if (had) ignore.enabled = true;
             var sea = WorldData.Load().waterLevels.bay;
             if (!hit) { water = true; return sea; }
             if (h.collider.gameObject.layer == 4 || h.collider.name.ToLowerInvariant().Contains("water") || h.point.y < sea + 0.05f) water = true;
@@ -122,35 +150,40 @@ namespace ScallywagNights.Game
         {
             if (car == null) { inside = false; return; }
             if (Pressed() && !sinking) { if (Mathf.Abs(speed) > 7f) GameState.ShowBanner("Slow down to get out", 1.5f); else { Exit(); return; } }
-            var kb = UnityEngine.InputSystem.Keyboard.current;
             Vector2 mv = Time.time < TestInputUntil ? TestInput : (GameInput.Move != null ? GameInput.Move.ReadValue<Vector2>() : Vector2.zero);
-            bool boost = GameInput.Sprint != null && GameInput.Sprint.IsPressed(), hand = kb != null && kb.spaceKey.isPressed;
+            bool boost = GameInput.Sprint != null && GameInput.Sprint.IsPressed(), hand = GameInput.Jump.IsPressed();
             if (!pc.LookLocked && Cursor.lockState == CursorLockMode.Locked && GameInput.ToggleView.WasPressedThisFrame()) cockpit = !cockpit;
             if (sinking || wrecked) mv = Vector2.zero;
 
-            // throttle, brakes, reverse, coasting
-            float thr = mv.y; braking = false; float top = MaxFwd * (boost ? 1.3f : 1f);
-            if (thr > 0.05f) speed += (speed < -0.3f ? 26f : 11f * (boost ? 1.4f : 1f) * (1 - Mathf.Clamp01(speed / top) * 0.6f)) * thr * dt;
-            else if (thr < -0.05f) { if (speed > 0.4f) { speed -= 24f * -thr * dt; braking = true; } else speed += 7f * thr * dt; }
-            else speed = Mathf.MoveTowards(speed, 0, 2.2f * dt);
-            if (hand) { speed = Mathf.MoveTowards(speed, 0, 30f * dt); braking = true; }
-            speed = Mathf.Clamp(speed, -MaxRev, top);
+            var profile = Profile(handling);
+            float thr = mv.y;
+            braking = hand || speed * thr < -0.01f;
+            float top = profile.top * (boost ? 1.22f : 1f);
+            speed = StepSpeed(speed, thr, top, profile.accel * (boost ? 1.25f : 1f), profile.brake, hand, dt);
 
-            // steering with inertia; tighter at low speed, calmer at high speed
-            steer = Mathf.MoveTowards(steer, mv.x, (Mathf.Abs(mv.x) > 0.05f ? 3.2f : 4.5f) * dt);
-            float rate = Mathf.Lerp(78f, 30f, Mathf.Abs(speed) / MaxFwd) * Mathf.Clamp01(Mathf.Abs(speed) / 2.5f) * Mathf.Sign(speed);
-            yawCar += steer * rate * dt;
+            steer = Mathf.MoveTowards(steer, mv.x, (Mathf.Abs(mv.x) > 0.05f ? 4f : 5f) * dt);
+            float turn = Mathf.Lerp(76f, 25f, Mathf.Clamp01(Mathf.Abs(speed) / top)) * profile.turn;
+            float oldYaw = yawCar;
+            yawCar += steer * turn * Mathf.Clamp(speed / 3.5f, -1f, 1f) * dt;
             var fwd = Quaternion.Euler(0, yawCar, 0) * Vector3.forward;
-            // grip: velocity swings toward where the nose points (a little slide on hard turns, more with the handbrake)
-            vel = Vector3.Lerp(vel, fwd * speed, 1 - Mathf.Exp(-(hand ? 1.5f : 5.5f) * dt)); vel.y = 0;
+            float lateral = Vector3.Dot(vel, Vector3.Cross(Vector3.up, fwd));
+            lateral *= Mathf.Exp(-(hand ? 2.6f : profile.grip) * dt);
+            vel = fwd * speed + Vector3.Cross(Vector3.up, fwd) * lateral;
+            if (Mathf.Abs(speed) < 0.05f) vel = Vector3.zero;
 
             // collisions: buildings, props and other traffic stop the car (box sweep along the move)
             var pos = car.position; var step = vel * dt; float dist = step.magnitude;
-            if (dist > 0.0001f && box)
+            if (!sinking && box && (dist > 0.0001f || yawCar != oldYaw))
             {
                 var half = Vector3.Scale(box.size, car.lossyScale) * 0.5f; half.y *= 0.6f;
                 var centre = car.TransformPoint(box.center); box.enabled = false;
-                bool hit = Physics.BoxCast(centre, half, step / dist, out var h, Quaternion.Euler(0, yawCar, 0), dist + 0.05f, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore);
+                RaycastHit h = default;
+                bool hit = dist > 0.0001f && Physics.BoxCast(centre, half, step / dist, out h,
+                    Quaternion.Euler(0, oldYaw, 0), dist + 0.05f, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore);
+                var rotation = Quaternion.Euler(0, yawCar, 0);
+                if (yawCar != oldYaw && Physics.CheckBox(pos + step + rotation * box.center, half * 0.98f, rotation,
+                        PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore))
+                    yawCar = oldYaw;
                 box.enabled = true;
                 if (hit && h.normal.y < 0.6f)
                 {
@@ -159,6 +192,15 @@ namespace ScallywagNights.Game
                     step = step / dist * Mathf.Max(0, h.distance - 0.05f);
                     vel = Vector3.ProjectOnPlane(vel, h.normal) * 0.45f; vel.y = 0; speed = Vector3.Dot(vel, fwd) * 0.8f;
                     if (health <= 0 && !wrecked) { wrecked = true; GameState.ShowBanner("WRECKED · F to get out", 3); }
+                }
+            }
+            if (!sinking && step.sqrMagnitude > 0f)
+            {
+                Ground(pos + step, out bool unsupported, out _);
+                if (unsupported)
+                {
+                    Ground(pos, out bool alreadyUnsupported, out _);
+                    if (!alreadyUnsupported) { step = Vector3.zero; vel = Vector3.zero; speed = 0f; braking = true; }
                 }
             }
             pos += step;

@@ -19,7 +19,7 @@ namespace ScallywagNights.Traffic
         public static TrafficSystem Instance { get; private set; }
 
         public class Lane { public int id; public Vector3[] pts; public float[] cum; public float length, speed; public int startNode, endNode; public List<int> next = new List<int>(); public bool police, main; public int zone; public float heading; }
-        public class Car { public List<int> route; public int routeAt; public float stopS = -1; public bool arrived, cab, hold; public int lane; public float s, v, wait; public Transform t; public bool police, active; public Vector3 pos, fwd; public float len = 4.6f; }
+        public class Car { public List<int> route; public int routeAt; public float stopS = -1; public bool arrived, cab, hold; public int lane; public float s, v, wait; public Transform t; public bool police, active; public Vector3 pos, fwd; public float len = 4.6f; internal Game.PlayerVehicle.Handling handling; }
         public class Signal { public Vector3 pos; public float offset; public List<int> lanesIn = new List<int>(); }
 
         readonly List<Lane> lanes = new List<Lane>();
@@ -232,6 +232,15 @@ namespace ScallywagNights.Traffic
                 foreach (var o in cars) if (o.active && (o.pos - p).sqrMagnitude < 12 * 12) { clear = false; break; }
                 if (!clear) continue;
                 c.police = lane.police || rnd.Next(7) == 0;
+                c.handling = c.police ? Game.PlayerVehicle.Handling.Police : lane.zone switch
+                {
+                    1 => Game.PlayerVehicle.Handling.Luxury,
+                    2 => Game.PlayerVehicle.Handling.Military,
+                    3 => Game.PlayerVehicle.Handling.Sport,
+                    4 => Game.PlayerVehicle.Handling.Luxury,
+                    5 => Game.PlayerVehicle.Handling.Lowrider,
+                    _ => rnd.Next(3) == 0 ? Game.PlayerVehicle.Handling.Heavy : Game.PlayerVehicle.Handling.Utility
+                };
                 if (lane.police && !c.police) continue;
                 c.lane = lane.id; c.s = s; c.v = lane.speed * 0.6f; c.pos = p; c.fwd = f; c.wait = 0; c.active = true;
                 c.t = Take(c.police, false);
