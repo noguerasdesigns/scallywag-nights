@@ -34,6 +34,8 @@ namespace ScallywagNights
             new GameObject("Street Props").AddComponent<StreetProps>();
             new GameObject("Traffic").AddComponent<Traffic.TrafficSystem>();
             new GameObject("Air Traffic").AddComponent<Traffic.AerialTraffic>();
+            if (System.Environment.GetEnvironmentVariable("SCALLYWAG_SEADWELLERS") != "off")
+                gameObject.AddComponent<Underwater.SeaDwellerCityManager>();
             new GameObject("Sky Advertising").AddComponent<HologramNetwork>();
             new GameObject("Pedestrians").AddComponent<Traffic.Pedestrians>();
             new GameObject("Port HQ").AddComponent<PortHQ>();

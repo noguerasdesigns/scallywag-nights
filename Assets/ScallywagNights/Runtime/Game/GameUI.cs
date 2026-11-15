@@ -118,10 +118,12 @@ namespace ScallywagNights.Game
             var p = pc.transform.position; var actor = pc.GetComponent<Actor>(); var wp = pc.GetComponent<PlayerWeapons>();
             if (Time.unscaledTime > nextZone) { nextZone = Time.unscaledTime + 0.5f; district = world.ZoneName(p.x, p.z); }
 
+            var ocean = Underwater.SeaDwellerCityManager.CurrentSite;
             // ---- minimap (north up; the arrow turns with the character) ----
             var mr = new Rect(20, 20, 220, 220); GUI.color = new Color(0, 0, 0, 0.8f); GUI.DrawTexture(new Rect(mr.x - 4, mr.y - 4, mr.width + 8, mr.height + 8), white); GUI.color = Color.white;
-            if (Time.unscaledTime > nextMini) { nextMini = Time.unscaledTime + 0.15f; DrawMini(p); }
-            if (mini)
+            if (ocean != null) UnderwaterChart(mr, p, ocean, false);
+            else if (Time.unscaledTime > nextMini) { nextMini = Time.unscaledTime + 0.15f; DrawMini(p); }
+            if (ocean == null && mini)
             {
                 GUI.DrawTexture(mr, mini);
                 { var pp = p; var c0 = mr.center; GUI.BeginGroup(mr); StreetNames.DrawLabels(new Rect(8, 8, mr.width - 16, mr.height - 16), q => new Vector2(mr.width / 2 + (q.x - pp.x) * MiniScale, mr.height / 2 - (q.y - pp.z) * MiniScale), 5, false, streetMini); GUI.EndGroup(); }
@@ -139,6 +141,12 @@ namespace ScallywagNights.Game
                 }
                 var cabPos = Uzer.Instance ? Uzer.Instance.CabPosition : null;
                 if (cabPos.HasValue) { var dd = (cabPos.Value - p) * MiniScale; var c = new Vector2(Mathf.Clamp(centre.x + dd.x, mr.x + 7, mr.xMax - 7), Mathf.Clamp(centre.y - dd.z, mr.y + 7, mr.yMax - 7)); GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 7, c.y - 6, 14, 12), white); GUI.color = new Color(1f, 0.83f, 0f); GUI.DrawTexture(new Rect(c.x - 5, c.y - 4, 10, 8), white); }
+                var airlock = Underwater.SeaDwellerCityManager.SurfaceAirlock;
+                if (airlock.HasValue)
+                {
+                    var access = centre + new Vector2(airlock.Value.x - p.x, p.z - airlock.Value.y) * MiniScale;
+                    if (mr.Contains(access)) MapPip(access, new Color(.18f, .94f, .78f), 8);
+                }
                 // Player arrow: a triangle built from rows, pointing where the character faces.
                 for (int pass = 0; pass < 2; pass++)
                 {
@@ -147,9 +155,10 @@ namespace ScallywagNights.Game
                 }
                 GUI.color = Color.white; GUI.Label(new Rect(mr.xMax - 18, mr.y + 2, 20, 20), "N", mid);
             }
-            GUI.Label(new Rect(20, 246, 400, 30), district, big);
-            if (Time.unscaledTime > nextStreet) { nextStreet = Time.unscaledTime + 0.5f; street = StreetNames.Nearest(p); }
-            if (!string.IsNullOrEmpty(street)) GUI.Label(new Rect(20, 272, 400, 22), street, small);
+            GUI.Label(new Rect(20, 246, 400, 30), ocean?.Name ?? district, big);
+            if (ocean != null) GUI.Label(new Rect(20, 272, 400, 22), $"{-p.y:F0} m deep · {ocean.Region}", small);
+            else if (Time.unscaledTime > nextStreet) { nextStreet = Time.unscaledTime + 0.5f; street = StreetNames.Nearest(p); }
+            if (ocean == null && !string.IsNullOrEmpty(street)) GUI.Label(new Rect(20, 272, 400, 22), street, small);
 
             // ---- vitals ----
             if (actor) Bar(new Rect(20, H - 46, 240, 18), actor.health / actor.maxHealth, new Color(0.2f, 0.9f, 0.4f));
@@ -248,13 +257,60 @@ namespace ScallywagNights.Game
             GUILayout.EndArea();
         }
 
+        void MapPip(Vector2 point, Color color, float size)
+        {
+            GUI.color = color;
+            GUI.DrawTexture(new Rect(point.x - size / 2, point.y - size / 2, size, size), white);
+            GUI.color = Color.white;
+        }
+
+        void UnderwaterChart(Rect area, Vector3 player, Underwater.SeaSettlement ocean, bool full)
+        {
+            GUI.color = new Color(.021f, .12f, .16f, 1);
+            GUI.DrawTexture(area, white);
+            float scale = area.width / (ocean.Radius * 2.4f);
+            Vector2 Project(Vector3 at) => area.center + new Vector2(at.x - ocean.Floor.x, ocean.Floor.z - at.z) * scale;
+            for (int r = 1; r <= ocean.Rings; r++)
+            {
+                float radius = Mathf.Lerp(75, ocean.Radius * .85f, r / (float)ocean.Rings);
+                for (int j = 0; j < ocean.Spokes; j++)
+                {
+                    float angle = (j + (r - 1) * .28f) * Mathf.PI * 2 / ocean.Spokes;
+                    var tower = ocean.Floor + new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle)) * radius;
+                    MapPip(Project(tower), new Color(.19f,.44f,.48f), full ? 7 : 3);
+                }
+            }
+            MapPip(Project(ocean.Plaza), ocean.Glow, full ? 12 : 5);
+            MapPip(Project(ocean.Landmark), Color.white, full ? 8 : 4);
+            MapPip(Project(ocean.Berth(2)), new Color(.25f,1,.76f), full ? 9 : 5);
+            MapPip(Project(player), new Color(1,.72f,.24f), full ? 10 : 6);
+            if (!full) return;
+            GUI.Label(new Rect(area.x+16,area.y+12,area.width-32,32), ocean.Name, big);
+            GUI.Label(new Rect(area.x+16,area.y+48,area.width-32,22), ocean.Region + " · " + ocean.Depth + " m", small);
+            GUI.Label(new Rect(area.x+16,area.yMax-45,area.width-32,24), "Gold · You    White · Landmark    Green · Transit berths", small);
+        }
+
         void FullMap(float W, float H, Vector3 p)
         {
+            var ocean = Underwater.SeaDwellerCityManager.CurrentSite;
+            if (ocean != null)
+            {
+                float span = Mathf.Min(W,H)-80;
+                UnderwaterChart(new Rect((W-span)/2,40,span,span),p,ocean,true);
+                return;
+            }
             float s = H - 80; var r = new Rect(W / 2 - s / 2, 40, s, s); GUI.color = new Color(0, 0, 0, 0.85f); GUI.DrawTexture(new Rect(0, 0, W, H), white); GUI.color = Color.white; if (map) GUI.DrawTexture(r, map);
             float kx = s / map.width * mScale;
             for (int z = 1; z <= 6; z++) { var c = world.ZoneCentre(z); GUI.Label(new Rect(r.x + (c.x - mx0) * kx - 60, r.y + s - (c.z - mz0) * kx - 10, 200, 24), world.districts[z].ToUpperInvariant(), mid); }
             StreetNames.DrawLabels(r, q => new Vector2(r.x + (q.x - mx0) * kx, r.y + s - (q.y - mz0) * kx), 70, true, streetMap);   // main roads by name
             Vector2 M(Vector3 q) => new Vector2(r.x + (q.x - mx0) * kx, r.y + s - (q.z - mz0) * kx);
+            var airlock = Underwater.SeaDwellerCityManager.SurfaceAirlock;
+            if (airlock.HasValue)
+            {
+                var at = M(new Vector3(airlock.Value.x,0,airlock.Value.y));
+                MapPip(at,new Color(.18f,.94f,.78f),10);
+                GUI.Label(new Rect(at.x+10,at.y-9,170,20),"Rivermouth airlock",streetMap);
+            }
             var ms = Story.Missions.Instance; var jl = new GUIStyle(streetMap) { fontSize = 13, alignment = TextAnchor.MiddleLeft };
             if (ms) foreach (var j in ms.Jobs)
             {

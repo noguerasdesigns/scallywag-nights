@@ -50,6 +50,11 @@ namespace ScallywagNights.Player
             if (!Frozen) Look(dt);
             Aiming = !Frozen && !InputLocked && Cursor.lockState == CursorLockMode.Locked && GameInput.Aim.IsPressed();
             if (Frozen) return;
+            if (Underwater.SeaDwellerCityManager.ControlsSwimming(this))
+            {
+                Swim(dt);
+                return;
+            }
             if (!weapons) TryGetComponent(out weapons);
             // Never fall through the world: hold still while the streamed ground here has no collider yet.
             if (!Flying && CityStreamer.Instance != null && transform.position.y < 3 && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
@@ -115,6 +120,39 @@ namespace ScallywagNights.Player
                 animator.SetFloat(StrafeXId, local.x, 0.1f, dt); animator.SetFloat(StrafeZId, local.z, 0.1f, dt);
                 animator.SetBool(GroundedId, cc.isGrounded || Flying);
                 animator.SetBool(CrouchId, Crouching); animator.SetBool("Dance", Dancing); animator.SetBool(FlyId, Flying); animator.SetBool(AimId, Aiming);
+            }
+        }
+
+        void Swim(float dt)
+        {
+            Flying = false;
+            Crouching = false;
+            Dancing = false;
+            Vector2 input = InputLocked ? Vector2.zero : GameInput.Move.ReadValue<Vector2>();
+            float vertical = InputLocked ? 0 : (GameInput.Jump.IsPressed() ? 1 : 0) -
+                (GameInput.Descend.IsPressed() || GameInput.Crouch.IsPressed() ? 1 : 0);
+            var direction = Quaternion.Euler(Pitch * 0.65f, Yaw, 0) * new Vector3(input.x, 0, input.y);
+            direction = Vector3.ClampMagnitude(direction + Vector3.up * vertical, 1);
+            float speed = !InputLocked && GameInput.Sprint.IsPressed() ? 11f : 6.7f;
+            var target = direction * speed;
+            velocity = Vector3.MoveTowards(velocity, target, dt * (target.sqrMagnitude < .01f ? 9f : 6.5f));
+            var before = transform.position;
+            var next = Underwater.SeaDwellerCityManager.Instance.Confine(before + velocity * dt);
+            var flags = cc.Move(next - before);
+            if ((flags & (CollisionFlags.Above | CollisionFlags.Below)) != 0) velocity.y = 0;
+            if ((flags & CollisionFlags.Sides) != 0) velocity = (transform.position - before) / Mathf.Max(dt, .001f);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(0, Yaw, 0), turnSpeed * dt);
+            if (animator)
+            {
+                bool onDeck = cc.isGrounded && vertical <= 0;
+                animator.transform.localRotation = Quaternion.Slerp(animator.transform.localRotation,
+                    Quaternion.Euler(onDeck ? 0 : Mathf.Clamp(velocity.magnitude * 6, 0, 58), 0, 0), 1 - Mathf.Exp(-5 * dt));
+                animator.SetFloat(SpeedId, onDeck ? velocity.magnitude : 0, .12f, dt);
+                animator.SetBool(GroundedId, true);
+                animator.SetBool(FlyId, !onDeck);
+                animator.SetBool(CrouchId, false);
+                animator.SetBool("Dance", false);
+                animator.SetBool(AimId, Aiming);
             }
         }
 
