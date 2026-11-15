@@ -33,7 +33,7 @@ namespace ScallywagNights.Player
         CharacterController cc;
         Game.PlayerWeapons weapons;
         Vector3 velocity;
-        float speedNow, waitForGround = 6f;
+        float waitForGround = 6f;
         static readonly int SpeedId = Animator.StringToHash("Speed"), GroundedId = Animator.StringToHash("Grounded"), JumpId = Animator.StringToHash("Jump"),
             CrouchId = Animator.StringToHash("Crouch"), FlyId = Animator.StringToHash("Flying"), AimId = Animator.StringToHash("Aim"), StrafeXId = Animator.StringToHash("StrafeX"), StrafeZId = Animator.StringToHash("StrafeZ");
 
@@ -73,18 +73,26 @@ namespace ScallywagNights.Player
             if (wish.sqrMagnitude > 1) wish.Normalize();
             if (AutoTarget.HasValue) { var to = AutoTarget.Value - transform.position; to.y = 0; if (to.magnitude < 0.5f) AutoTarget = null; else { wish = to.normalized * 0.5f; move = new Vector2(0, 0.5f); Flying = false; } }
             float target = Flying ? (sprint ? flyBoost : flySpeed) : Crouching ? crouchSpeed : sprint ? sprintSpeed : move.magnitude > 0.6f ? runSpeed : walkSpeed * 1.4f;
-            float targetSpeed = wish.magnitude * target;
-            speedNow = Mathf.MoveTowards(speedNow, targetSpeed, (targetSpeed > speedNow ? acceleration * (Flying ? 1.4f : 1) : deceleration * (Flying ? 1.6f : 1)) * dt * Mathf.Max(1, target * 0.25f));
-            Vector3 horizontal = wish.sqrMagnitude > 0.0001f ? wish.normalized * speedNow : Vector3.MoveTowards(new Vector3(velocity.x, 0, velocity.z), Vector3.zero, deceleration * dt * 2);
-            if (wish.sqrMagnitude <= 0.0001f) speedNow = horizontal.magnitude;
+            var previousHorizontal = new Vector3(velocity.x, 0, velocity.z);
+            var desiredHorizontal = wish * target;
+            bool releasing = wish.sqrMagnitude <= .0001f;
+            bool braking = releasing || Vector3.Dot(previousHorizontal, desiredHorizontal) < 0f ||
+                desiredHorizontal.sqrMagnitude < previousHorizontal.sqrMagnitude;
+            float rate = braking ? deceleration * (Flying ? 1.6f : 1f) : acceleration * (Flying ? 1.4f : 1f);
+            float scale = releasing && !Flying ? 2f : Mathf.Max(1f, target * .25f);
+            // Limit changes to the velocity vector so reversals brake through zero.
+            var horizontal = Vector3.MoveTowards(previousHorizontal, desiredHorizontal, rate * scale * dt);
 
-            // Facing: toward travel normally; toward the camera while aiming or in first person (strafe).
             bool strafe = Aiming || (weapons && !InputLocked && weapons.FiringStance) ||
                 (PlayerCamera.Instance && PlayerCamera.Instance.FirstPerson);
-            float faceYaw = strafe || Flying && wish.sqrMagnitude > 0.001f && move.y > 0.3f ? Yaw : wish.sqrMagnitude > 0.001f ? Mathf.Atan2(wish.x, wish.z) * Mathf.Rad2Deg : transform.eulerAngles.y;
-            // Turn quickly from a standstill and in tight moves, more gradually at a run so direction changes arc instead of snapping.
-            float turnRate = strafe ? turnSpeed : Mathf.Lerp(turnSpeed, turnSpeed * 0.45f, Mathf.InverseLerp(runSpeed * 0.6f, sprintSpeed, speedNow));
-            var want = Quaternion.Euler(0, faceYaw, 0); transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Slerp(transform.rotation, want, 1 - Mathf.Exp(-14 * dt)), turnRate * dt);
+            var facing = Flying && horizontal.sqrMagnitude > .25f ? horizontal : wish;
+            if (strafe || facing.sqrMagnitude > .001f)
+            {
+                float faceYaw = strafe ? Yaw : Mathf.Atan2(facing.x, facing.z) * Mathf.Rad2Deg;
+                float running = Mathf.InverseLerp(runSpeed * .6f, sprintSpeed, horizontal.magnitude);
+                float turnRate = strafe ? turnSpeed : Flying ? 360f : Mathf.Lerp(turnSpeed, turnSpeed * .45f, running);
+                TurnBody(faceYaw, turnRate, dt);
+            }
 
             if (Flying)
             {
@@ -114,9 +122,11 @@ namespace ScallywagNights.Player
             if (animator)
             {
                 // Lean into flight like the original: upright when hovering, nearly level at full boost.
-                float lean = Flying ? Mathf.Clamp01(new Vector2(velocity.x, velocity.z).magnitude / flyBoost) * 62f + Mathf.Clamp(-velocity.y, -10, 10) : 0;
-                var mt = animator.transform; mt.localRotation = Quaternion.Slerp(mt.localRotation, Quaternion.Euler(lean, 0, 0), 1 - Mathf.Exp(-6 * dt));
-                var local = transform.InverseTransformDirection(new Vector3(velocity.x, 0, velocity.z));
+                var local = transform.InverseTransformDirection(horizontal);
+                float lean = Flying ? Mathf.Clamp(local.z / flyBoost, -1f, 1f) * 62f + Mathf.Clamp(-velocity.y, -10, 10) : 0;
+                float bank = Flying ? Mathf.Clamp(-local.x / flySpeed, -1f, 1f) * 18f : 0;
+                var mt = animator.transform;
+                mt.localRotation = Quaternion.Slerp(mt.localRotation, Quaternion.Euler(lean, 0, bank), 1 - Mathf.Exp(-6 * dt));
                 var displacement = transform.position - beforeMove;
                 float animationSpeed = TestSpeed >= 0 ? TestSpeed : Flying ? 0 :
                     Mathf.Min(horizontal.magnitude, new Vector2(displacement.x, displacement.z).magnitude / Mathf.Max(dt, 0.001f));
@@ -147,7 +157,7 @@ namespace ScallywagNights.Player
             var flags = cc.Move(next - before);
             if ((flags & (CollisionFlags.Above | CollisionFlags.Below)) != 0) velocity.y = 0;
             if ((flags & CollisionFlags.Sides) != 0) velocity = (transform.position - before) / Mathf.Max(dt, .001f);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(0, Yaw, 0), turnSpeed * dt);
+            TurnBody(Yaw, turnSpeed, dt);
             if (animator)
             {
                 bool onDeck = cc.isGrounded && vertical <= 0;
@@ -176,12 +186,26 @@ namespace ScallywagNights.Player
             ApplyLook();
         }
 
+        void TurnBody(float targetYaw, float maxDegreesPerSecond, float dt)
+        {
+            float currentYaw = transform.eulerAngles.y;
+            float delta = Mathf.DeltaAngle(currentYaw, targetYaw);
+            // Pick a consistent turn at the 180-degree tie despite float rounding.
+            if (Mathf.Abs(delta) > 179.9f) delta = 180f;
+            float change = Mathf.Clamp(delta * (1f - Mathf.Exp(-14f * dt)),
+                -maxDegreesPerSecond * dt, maxDegreesPerSecond * dt);
+            transform.rotation = Quaternion.Euler(0, currentYaw + change, 0);
+            // The pivot is a child, so restore world look after rotating its parent.
+            ApplyLook();
+        }
+
         void ApplyLook() { if (cameraTarget) cameraTarget.rotation = Quaternion.Euler(Pitch, Yaw, 0); }
 
         public void Teleport(Vector3 p, float yaw)
         {
             cc.enabled = false; transform.position = p; transform.rotation = Quaternion.Euler(0, yaw, 0); cc.enabled = true;
-            Yaw = yaw; velocity = Vector3.zero; speedNow = 0; Flying = false; waitForGround = 6f;
+            Yaw = yaw; velocity = Vector3.zero; Flying = false; waitForGround = 6f;
+            ApplyLook();
         }
     }
 }
