@@ -159,6 +159,15 @@ namespace ScallywagNights.Game
                 var d = wp.Def; string ammo = wp.Current == 0 ? "" : wp.Reloading ? "RELOADING" : $"{wp.ammo[wp.Current]} / {wp.reserve[wp.Current]}";
                 GUI.Label(new Rect(W - 330, H - 78, 310, 30), d.name, new GUIStyle(big) { alignment = TextAnchor.MiddleRight });
                 GUI.Label(new Rect(W - 330, H - 48, 310, 26), ammo, new GUIStyle(mid) { alignment = TextAnchor.MiddleRight });
+                if (wp.Current > 0 && panel == Panel.None && !pc.InputLocked && !pc.Frozen &&
+                    Cursor.lockState == CursorLockMode.Locked && !PlayerVehicle.Driving && actor && !actor.dead)
+                {
+                    float size = pc.Aiming ? 4f : 3f;
+                    GUI.color = Color.black;
+                    GUI.DrawTexture(new Rect((W - size) / 2 - 1, (H - size) / 2 - 1, size + 2, size + 2), white);
+                    GUI.color = Color.white;
+                    GUI.DrawTexture(new Rect((W - size) / 2, (H - size) / 2, size, size), white);
+                }
             }
             if (Police.Wanted > 0)
             {

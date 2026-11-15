@@ -1,4 +1,4 @@
-// Cinemachine camera rig: third-person over-the-shoulder (with collision so it never clips into buildings),
+// Cinemachine camera rig: collision-aware third-person follow,
 // a tighter aim camera, and first person at the eyes. V toggles first/third person.
 using Unity.Cinemachine;
 using UnityEngine;
@@ -12,11 +12,22 @@ namespace ScallywagNights.Player
         public CinemachineCamera thirdPerson, aim, firstPerson;
         public bool FirstPerson { get; private set; }
         // True while something else drives the camera (the Uzer passenger view).
-        public bool Override { get => over; set { over = value; var b = Main ? Main.GetComponent<CinemachineBrain>() : null; if (b) b.enabled = !value; } }
+        public bool Override { get => over; set { over = value; if (brain) brain.enabled = !value; } }
         bool over;
+        CinemachineBrain brain;
+        CinemachineThirdPersonFollow follow;
+        float standingHeight;
+        readonly System.Collections.Generic.Dictionary<Renderer, UnityEngine.Rendering.ShadowCastingMode> hidden = new();
+        internal const int WorldMask = ~(1 << 2 | 1 << 4);
         public Camera Main { get; private set; }
 
         void Awake() { Instance = this; }
+        void OnEnable() => CinemachineCore.CameraUpdatedEvent.AddListener(ConstrainOutput);
+        void OnDisable()
+        {
+            CinemachineCore.CameraUpdatedEvent.RemoveListener(ConstrainOutput);
+            RestoreBody();
+        }
 
         public static PlayerCamera Create(PlayerController player, Transform eyes)
         {
@@ -26,17 +37,21 @@ namespace ScallywagNights.Player
             var main = Camera.main;
             if (main == null) { var go = new GameObject("Main Camera") { tag = "MainCamera" }; main = go.AddComponent<Camera>(); go.AddComponent<AudioListener>(); }
             main.nearClipPlane = 0.08f; main.farClipPlane = 4000f;
-            if (!main.GetComponent<CinemachineBrain>()) main.gameObject.AddComponent<CinemachineBrain>();
-            main.GetComponent<CinemachineBrain>().DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.EaseInOut, 0.25f);
+            rig.brain = main.GetComponent<CinemachineBrain>();
+            if (!rig.brain) rig.brain = main.gameObject.AddComponent<CinemachineBrain>();
+            rig.brain.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.EaseInOut, 0.22f);
             rig.Main = main;
+            rig.standingHeight = eyes ? Mathf.Clamp(eyes.position.y - player.transform.position.y, 1.45f, 1.72f) : player.cameraTarget.localPosition.y;
 
             rig.thirdPerson = MakeThirdPerson(root.transform, "TP Camera", player.cameraTarget, 3.6f, new Vector3(0.55f, 0.25f, 0), 10, 62);
+            rig.follow = rig.thirdPerson.GetComponent<CinemachineThirdPersonFollow>();
             rig.aim = MakeThirdPerson(root.transform, "Aim Camera", player.cameraTarget, 1.7f, new Vector3(0.7f, 0.2f, 0), 20, 48);
             rig.aim.gameObject.SetActive(false);
 
             var fpGo = new GameObject("FP Camera"); fpGo.transform.SetParent(root.transform);
             rig.firstPerson = fpGo.AddComponent<CinemachineCamera>();
-            rig.firstPerson.Target.TrackingTarget = eyes != null ? eyes : player.cameraTarget;
+            // Use eye height with player look rotation, independent of animated head bob and facing lag.
+            rig.firstPerson.Target.TrackingTarget = player.cameraTarget;
             rig.firstPerson.Lens = Lens(70, 0.05f);
             fpGo.AddComponent<CinemachineHardLockToTarget>();
             fpGo.AddComponent<CinemachineRotateWithFollowTarget>();
@@ -54,9 +69,9 @@ namespace ScallywagNights.Player
             cam.Priority.Value = priority;
             var tp = go.AddComponent<CinemachineThirdPersonFollow>();
             tp.ShoulderOffset = shoulder; tp.VerticalArmLength = 0.35f; tp.CameraSide = 1; tp.CameraDistance = distance;
-            tp.Damping = new Vector3(0.04f, 0.1f, 0.08f);   // tight: the camera stays glued to the character, also in flight
+            tp.Damping = new Vector3(0.07f, 0.12f, 0.09f);
             tp.AvoidObstacles.Enabled = true;
-            tp.AvoidObstacles.CollisionFilter = ~(1 << 2 | 1 << 4);   // ignore "Ignore Raycast" and water
+            tp.AvoidObstacles.CollisionFilter = WorldMask;
             tp.AvoidObstacles.CameraRadius = 0.22f;
             tp.AvoidObstacles.IgnoreTag = "Player"; tp.AvoidObstacles.DampingIntoCollision = 0.05f; tp.AvoidObstacles.DampingFromCollision = 0.6f;
             return cam;
@@ -66,28 +81,57 @@ namespace ScallywagNights.Player
 
         void Update()
         {
+            if (Override || !brain || !brain.enabled) return;
+            var pivot = player.cameraTarget;
+            var offset = pivot.localPosition;
+            offset.y = Mathf.Lerp(offset.y, player.Crouching ? standingHeight - 0.55f : standingHeight, 1 - Mathf.Exp(-18 * Time.deltaTime));
+            pivot.localPosition = offset;
             if (GameInput.ToggleView != null && GameInput.ToggleView.WasPressedThisFrame() && !player.InputLocked) SetFirstPerson(!FirstPerson);
             var kb = UnityEngine.InputSystem.Keyboard.current;
             if (kb != null && !player.InputLocked) { if (kb.digit1Key.wasPressedThisFrame) SetFirstPerson(true); if (kb.digit3Key.wasPressedThisFrame) SetFirstPerson(false); }
             if (aim) aim.gameObject.SetActive(player.Aiming && !FirstPerson);
             // Pull back and widen in flight so the city is visible around the character.
-            if (thirdPerson) { var f = thirdPerson.GetComponent<CinemachineThirdPersonFollow>(); float want = player.Flying ? 6.5f : 3.6f; f.CameraDistance = Mathf.Lerp(f.CameraDistance, want, 1 - Mathf.Exp(-3 * Time.deltaTime)); var l = thirdPerson.Lens; float sprintKick = !player.Flying && player.Velocity.magnitude > player.runSpeed + 0.5f ? 5 : 0; l.FieldOfView = Mathf.Lerp(l.FieldOfView, (player.Flying ? 72 : 62) + sprintKick, 1 - Mathf.Exp(-3 * Time.deltaTime)); thirdPerson.Lens = l; }
+            float blend = 1 - Mathf.Exp(-3 * Time.deltaTime);
+            follow.CameraDistance = Mathf.Lerp(follow.CameraDistance, player.Flying ? 6.5f : 3.6f, blend);
+            var lens = thirdPerson.Lens;
+            float sprintKick = !player.Flying && player.Velocity.magnitude > player.runSpeed + 0.5f ? 5 : 0;
+            lens.FieldOfView = Mathf.Lerp(lens.FieldOfView, (player.Flying ? 72 : 62) + sprintKick, blend);
+            thirdPerson.Lens = lens;
         }
 
         public void SetFirstPerson(bool fp)
         {
             FirstPerson = fp;
             if (firstPerson) firstPerson.gameObject.SetActive(fp);
-            // Hide the player's own head and body meshes from the first-person view.
-            foreach (var r in player.GetComponentsInChildren<Renderer>()) r.shadowCastingMode = fp ? UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly : UnityEngine.Rendering.ShadowCastingMode.On;
+            if (fp) RefreshBodyVisibility();
+            else RestoreBody();
         }
 
-        // The point under the screen centre, for aiming weapons exactly where the crosshair is.
-        public Vector3 AimPoint(float range, LayerMask mask, out RaycastHit hit, out bool didHit)
+        internal void RefreshBodyVisibility()
         {
-            var cam = Main ? Main.transform : Camera.main.transform;
-            didHit = Physics.Raycast(cam.position, cam.forward, out hit, range, mask, QueryTriggerInteraction.Ignore);
-            return didHit ? hit.point : cam.position + cam.forward * range;
+            if (!FirstPerson) return;
+            foreach (var renderer in player.GetComponentsInChildren<Renderer>(true))
+                if (hidden.TryAdd(renderer, renderer.shadowCastingMode))
+                    renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+        }
+
+        void RestoreBody()
+        {
+            foreach (var entry in hidden)
+                if (entry.Key) entry.Key.shadowCastingMode = entry.Value;
+            hidden.Clear();
+        }
+
+        void ConstrainOutput(CinemachineBrain updated)
+        {
+            if (updated != brain || Override || !Main || !player || !player.cameraTarget) return;
+            // Cinemachine constrains each follow camera. Also check the blended output between them.
+            var pivot = player.cameraTarget.position;
+            var offset = Main.transform.position - pivot;
+            float distance = offset.magnitude;
+            if (distance > 0.001f && Physics.SphereCast(pivot, 0.19f, offset / distance, out var hit,
+                    distance, WorldMask, QueryTriggerInteraction.Ignore))
+                Main.transform.position = pivot + offset / distance * Mathf.Max(0, hit.distance - 0.03f);
         }
     }
 }

@@ -35,17 +35,27 @@ namespace ScallywagNights.Player
             Reload = m.AddAction("Reload", InputActionType.Button, "<Keyboard>/r"); Reload.AddBinding("<Gamepad>/buttonWest");
             Interact = m.AddAction("Interact", InputActionType.Button, "<Keyboard>/g"); Interact.AddBinding("<Keyboard>/e"); Interact.AddBinding("<Gamepad>/buttonNorth");
             NextWeapon = m.AddAction("NextWeapon", InputActionType.Button, "<Keyboard>/rightBracket"); NextWeapon.AddBinding("<Gamepad>/rightShoulder");
-            PrevWeapon = m.AddAction("PrevWeapon", InputActionType.Button, "<Keyboard>/leftBracket");   // Tab opens the journal PrevWeapon.AddBinding("<Gamepad>/leftShoulder");
+            PrevWeapon = m.AddAction("PrevWeapon", InputActionType.Button, "<Keyboard>/leftBracket");
+            PrevWeapon.AddBinding("<Gamepad>/leftShoulder");
             ToggleView = m.AddAction("ToggleView", InputActionType.Button, "<Keyboard>/v"); ToggleView.AddBinding("<Gamepad>/rightStickPress");
             Phone = m.AddAction("Phone", InputActionType.Button, "<Keyboard>/b"); Phone.AddBinding("<Gamepad>/dpad/up");
             Map = m.AddAction("Map", InputActionType.Button, "<Keyboard>/m"); Map.AddBinding("<Gamepad>/select");
             Pause = m.AddAction("Pause", InputActionType.Button, "<Keyboard>/escape"); Pause.AddBinding("<Keyboard>/p"); Pause.AddBinding("<Gamepad>/start");
             Fly = m.AddAction("Fly", InputActionType.Button, "<Keyboard>/x");
-            Vehicle = m.AddAction("Vehicle", InputActionType.Button, "<Keyboard>/f"); Vehicle.AddBinding("<Gamepad>/select");   // get in / out of a hover car Fly.AddBinding("<Gamepad>/dpad/down");
+            Fly.AddBinding("<Gamepad>/dpad/down");
+            Vehicle = m.AddAction("Vehicle", InputActionType.Button, "<Keyboard>/f");
+            Vehicle.AddBinding("<Gamepad>/dpad/right");
             Descend = m.AddAction("Descend", InputActionType.Button, "<Keyboard>/leftCtrl"); Descend.AddBinding("<Keyboard>/c");
             var saved = PlayerPrefs.GetString("bindings", "");
             if (!string.IsNullOrEmpty(saved)) Asset.LoadBindingOverridesFromJson(saved);
             Asset.Enable();
+        }
+
+        public static Vector2 ReadLookDelta(float deltaTime)
+        {
+            var delta = Look.ReadValue<Vector2>();
+            // Mouse delta is already per frame. Stick deflection represents a rate.
+            return Look.activeControl?.device is Gamepad ? delta * (deltaTime * 60f) : delta;
         }
 
         public static void SaveBindings() { PlayerPrefs.SetString("bindings", Asset.SaveBindingOverridesAsJson()); PlayerPrefs.Save(); }

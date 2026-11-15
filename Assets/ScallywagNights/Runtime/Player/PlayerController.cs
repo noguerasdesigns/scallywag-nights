@@ -31,6 +31,7 @@ namespace ScallywagNights.Player
         public bool Dancing { get; private set; }      // when set, the character walks itself to this point (boarding an Uzer)
 
         CharacterController cc;
+        Game.PlayerWeapons weapons;
         Vector3 velocity;
         float speedNow, waitForGround = 6f;
         static readonly int SpeedId = Animator.StringToHash("Speed"), GroundedId = Animator.StringToHash("Grounded"), JumpId = Animator.StringToHash("Jump"),
@@ -46,8 +47,10 @@ namespace ScallywagNights.Player
         void Update()
         {
             float dt = Time.deltaTime;
-            Look();
+            if (!Frozen) Look(dt);
+            Aiming = !Frozen && !InputLocked && Cursor.lockState == CursorLockMode.Locked && GameInput.Aim.IsPressed();
             if (Frozen) return;
+            if (!weapons) TryGetComponent(out weapons);
             // Never fall through the world: hold still while the streamed ground here has no collider yet.
             if (!Flying && CityStreamer.Instance != null && transform.position.y < 3 && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
             Vector2 move = InputLocked ? Vector2.zero : GameInput.Move.ReadValue<Vector2>();
@@ -57,7 +60,6 @@ namespace ScallywagNights.Player
             var kbd = UnityEngine.InputSystem.Keyboard.current;
             if (!InputLocked && kbd != null && kbd.nKey.wasPressedThisFrame && !Flying) { Dancing = !Dancing; if (animator) animator.SetFloat("DanceStyle", Random.Range(0, 3)); }
             if (move.sqrMagnitude > 0.04f || Flying || InputLocked) Dancing = false;
-            Aiming = !InputLocked && GameInput.Aim.IsPressed();
             bool sprint = !InputLocked && GameInput.Sprint.IsPressed() && !Aiming;
             if (sprint && Crouching) Crouching = false;
 
@@ -72,7 +74,8 @@ namespace ScallywagNights.Player
             if (wish.sqrMagnitude <= 0.0001f) speedNow = horizontal.magnitude;
 
             // Facing: toward travel normally; toward the camera while aiming or in first person (strafe).
-            bool strafe = Aiming || PlayerCamera.Instance != null && PlayerCamera.Instance.FirstPerson;
+            bool strafe = Aiming || (weapons && !InputLocked && weapons.FiringStance) ||
+                (PlayerCamera.Instance && PlayerCamera.Instance.FirstPerson);
             float faceYaw = strafe || Flying && wish.sqrMagnitude > 0.001f && move.y > 0.3f ? Yaw : wish.sqrMagnitude > 0.001f ? Mathf.Atan2(wish.x, wish.z) * Mathf.Rad2Deg : transform.eulerAngles.y;
             // Turn quickly from a standstill and in tight moves, more gradually at a run so direction changes arc instead of snapping.
             float turnRate = strafe ? turnSpeed : Mathf.Lerp(turnSpeed, turnSpeed * 0.45f, Mathf.InverseLerp(runSpeed * 0.6f, sprintSpeed, speedNow));
@@ -118,11 +121,11 @@ namespace ScallywagNights.Player
         float takeoff;
         public void SetFlying(bool on) { Flying = on; velocity.y = on ? 8f : 0; takeoff = on ? 0.55f : 0; if (on) Crouching = false; Game.GameState.ShowBanner(on ? "FLYING · Space up · Ctrl down · X to land" : "Landed", 2.5f); }
 
-        void Look()
+        void Look(float dt)
         {
             if (LookLocked || Cursor.lockState != CursorLockMode.Locked) { ApplyLook(); return; }
-            var d = GameInput.Look.ReadValue<Vector2>() * Game.GameState.Sensitivity; invertY = Game.GameState.InvertY;
-            Yaw += d.x; Pitch = Mathf.Clamp(Pitch + (invertY ? d.y : -d.y), -75, 80);
+            var d = GameInput.ReadLookDelta(dt) * Game.GameState.Sensitivity; invertY = Game.GameState.InvertY;
+            Yaw = Mathf.Repeat(Yaw + d.x, 360f); Pitch = Mathf.Clamp(Pitch + (invertY ? d.y : -d.y), -75, 80);
             ApplyLook();
         }
 

@@ -1,6 +1,6 @@
 // The player's arsenal, with the original game's gun table (GUNS in index.html): rate, damage, magazine,
-// reload time, hip and aimed spread, recoil, range. Shots are hitscan from the crosshair, so bullets land
-// exactly where the player aims. Slot 1 is fists (jab, cross, hook from the mocap set).
+// reload time, hip and aimed spread, recoil, range. Aim comes from the camera and hits are resolved from
+// the muzzle. Slot 1 is fists (jab, cross, hook from the mocap set).
 using UnityEngine;
 using UnityEngine.InputSystem;
 using ScallywagNights.Player;
@@ -9,6 +9,8 @@ namespace ScallywagNights.Game
 {
     public class WeaponDef { public string id, name; public float rate, dmg, reload, spread, ads, kick, range, pitch; public int mag, pellets = 1; public bool auto; }
 
+    // Read the camera after Cinemachine has positioned it and the rig after Animator evaluation.
+    [DefaultExecutionOrder(100)]
     public class PlayerWeapons : MonoBehaviour
     {
         public static readonly WeaponDef[] Defs = {
@@ -27,7 +29,13 @@ namespace ScallywagNights.Game
         public WeaponDef Def => Defs[Current];
         public bool Reloading => reloadUntil > Time.time;
         public bool Firing => Time.time - lastShotAt < 0.8f; float lastShotAt = -99;
-        float nextShot, reloadUntil; int combo; PlayerController pc; Actor me; Transform gun; Light flash; float flashOff;
+        internal bool FiringStance => Current > 0 && !Reloading && CanUseWeapons &&
+            (GameInput.Fire.IsPressed() || Time.time - lastShotAt < 0.22f);
+        float nextShot, reloadUntil; int combo; PlayerController pc; Actor me; Light flash; float flashOff;
+        Transform gun, upperArm, hand;
+        Quaternion animatedArm;
+        bool poseApplied, shotRequested;
+        float poseWeight, poseRecoil;
         static readonly int[] Punch = { Animator.StringToHash("Jab"), Animator.StringToHash("Cross"), Animator.StringToHash("Hook") };
         // Original gun keys: 2 pistol, 4 Uzi, 5 M4, 6 AK, 7 SAW, 8 AA-12, 9 sniper (1 and 3 switch the view).
         static readonly (Key key, int slot)[] GunKeys = { (Key.Digit2, 1), (Key.Digit4, 2), (Key.Digit5, 3), (Key.Digit6, 4), (Key.Digit7, 5), (Key.Digit8, 6), (Key.Digit9, 7) };
@@ -48,17 +56,24 @@ namespace ScallywagNights.Game
             i = Mathf.Clamp(i, 0, Defs.Length - 1); if (!owned[i]) return; Current = i; reloadUntil = 0; if (i > 0) lastGun = i;
             if (gun == null && pc.animator && pc.animator.isHuman)
             {
-                var hand = pc.animator.GetBoneTransform(HumanBodyBones.RightHand);
+                hand = pc.animator.GetBoneTransform(HumanBodyBones.RightHand);
+                upperArm = pc.animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
                 if (hand) { var g = GameObject.CreatePrimitive(PrimitiveType.Cube); Destroy(g.GetComponent<Collider>()); g.layer = 2; gun = g.transform; gun.SetParent(hand, false); var wa = World.WorldAssets.Instance; if (wa && wa.metalDark) g.GetComponent<Renderer>().sharedMaterial = wa.metalDark; }
             }
             if (gun) { gun.gameObject.SetActive(i > 0); float len = i >= 3 ? 0.7f : 0.24f; var s = gun.parent.lossyScale.x; gun.localScale = new Vector3(0.045f, 0.11f, len) / Mathf.Max(0.0001f, s); gun.localPosition = new Vector3(0, 0.1f, 0.04f) / Mathf.Max(0.0001f, s); }
+            if (PlayerCamera.Instance) PlayerCamera.Instance.RefreshBodyVisibility();
             Sfx.Ui(660);
         }
 
+        bool CanUseWeapons => !pc.InputLocked && !pc.Frozen && !me.dead &&
+            Cursor.lockState == CursorLockMode.Locked && !PlayerVehicle.Driving;
+
         void Update()
         {
+            RestorePose();
+            shotRequested = false;
             if (flash.enabled && Time.time > flashOff) flash.enabled = false;
-            if (pc.InputLocked || me.dead || Cursor.lockState != CursorLockMode.Locked || PlayerVehicle.Driving) return;
+            if (!CanUseWeapons) return;
             var kb = Keyboard.current;
             if (kb != null)
             {
@@ -74,10 +89,56 @@ namespace ScallywagNights.Game
             if (reloadUntil > 0 && Time.time >= reloadUntil) { int need = d.mag - ammo[Current], take = Mathf.Min(need, reserve[Current]); ammo[Current] += take; reserve[Current] -= take; reloadUntil = 0; }
             bool trigger = (d.auto ? GameInput.Fire.IsPressed() : GameInput.Fire.WasPressedThisFrame()) || Time.time < TestFireUntil;
             if (!trigger || Time.time < nextShot || Reloading) return;
-            nextShot = Time.time + d.rate;
-            if (Current == 0) { Melee(d); return; }
-            if (ammo[Current] <= 0) { StartReload(); Sfx.Ui(220); return; }
-            ammo[Current]--; Shoot(d);
+            if (Current == 0) { nextShot = Time.time + d.rate; Melee(d); return; }
+            if (ammo[Current] <= 0) { nextShot = Time.time + d.rate; StartReload(); Sfx.Ui(220); return; }
+            shotRequested = true;
+        }
+
+        void LateUpdate()
+        {
+            var rig = PlayerCamera.Instance;
+            var camera = rig ? rig.Main : Camera.main;
+            bool armed = CanUseWeapons && Current > 0 && (!rig || !rig.Override) && camera;
+            bool fire = armed && shotRequested;
+            float weight = armed && !Reloading ? (pc.Aiming || fire || Time.time - lastShotAt < 0.22f ? 1f : 0.25f) : 0f;
+            poseWeight = Mathf.MoveTowards(poseWeight, weight, Time.deltaTime * (weight > poseWeight ? 15f : 9f));
+            poseRecoil = Mathf.MoveTowards(poseRecoil, 0, Time.deltaTime * 48f);
+            if (armed) ApplyWeaponPose(camera.transform, fire ? 1f : poseWeight);
+            if (!fire) return;
+            nextShot = Time.time + Def.rate;
+            ammo[Current]--;
+            Shoot(Def, camera);
+        }
+
+        void ApplyWeaponPose(Transform view, float weight)
+        {
+            if (!gun || !upperArm || !hand) return;
+            animatedArm = upperArm.localRotation;
+            poseApplied = true;
+
+            // Layer the firing arm over the evaluated walk/run pose. Leave the legs and
+            // locomotion state machine free to play their original clips.
+            var reach = hand.position - upperArm.position;
+            var direction = Quaternion.AngleAxis(-poseRecoil, view.right) * view.forward;
+            if (reach.sqrMagnitude > 0.0001f)
+                upperArm.rotation = Quaternion.Slerp(Quaternion.identity,
+                    Quaternion.FromToRotation(reach, direction), weight) * upperArm.rotation;
+            gun.rotation = Quaternion.LookRotation(direction, view.up);
+        }
+
+        void RestorePose()
+        {
+            if (!poseApplied) return;
+            if (upperArm) upperArm.localRotation = animatedArm;
+            if (gun) gun.localRotation = Quaternion.identity;
+            poseApplied = false;
+        }
+
+        void OnDisable()
+        {
+            RestorePose();
+            shotRequested = false;
+            if (flash) flash.enabled = false;
         }
 
         void Step(int dir) { for (int k = 1; k <= Defs.Length; k++) { int i = (Current + dir * k + Defs.Length * 2) % Defs.Length; if (owned[i]) { Select(i); return; } } }
@@ -93,28 +154,67 @@ namespace ScallywagNights.Game
             }
         }
 
-        void Shoot(WeaponDef d)
+        void Shoot(WeaponDef d, Camera camera)
         {
-            var cam = Camera.main.transform; float spread = pc.Aiming ? d.ads : d.spread;
-            var muzzle = transform.position + Vector3.up * 1.4f + transform.forward * 0.6f + transform.right * 0.2f;
+            var cam = camera.transform;
+            var center = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
+            float spread = pc.Aiming ? d.ads : d.spread;
+            var body = transform.position + Vector3.up * (pc.Crouching ? 0.94f : 1.37f);
+            var breech = gun ? gun.TransformPoint(Vector3.back * 0.5f) : body + cam.right * 0.15f;
+            var muzzle = gun ? gun.TransformPoint(Vector3.forward * 0.5f) : breech + center.direction * 0.38f;
+            var tracerStart = muzzle;
+            // Check the path from the player to the weapon and then through the barrel.
+            // A muzzle that already protrudes through cover must still hit that cover.
+            bool covered = CheckSegment(body, breech, out var obstruction);
+            if (covered) tracerStart = body;
+            else if (CheckSegment(breech, muzzle, out obstruction))
+            {
+                covered = true;
+                tracerStart = breech;
+            }
             for (int p = 0; p < d.pellets; p++)
             {
-                var dir = (cam.forward + cam.right * Random.Range(-spread, spread) + cam.up * Random.Range(-spread, spread)).normalized;
-                // Start the ray at the player's depth so walls between camera and player don't eat the shot.
-                var origin = cam.position + cam.forward * Vector3.Dot(muzzle - cam.position, cam.forward);
-                Vector3 end = origin + dir * d.range;
-                if (Physics.Raycast(origin, dir, out var hit, d.range, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore))
+                var dir = (center.direction + cam.right * Random.Range(-spread, spread) + cam.up * Random.Range(-spread, spread)).normalized;
+                var hit = obstruction;
+                bool didHit = covered;
+                Vector3 end = obstruction.point;
+                if (!covered)
+                {
+                    float viewRange = d.range + Vector3.Distance(center.origin, muzzle);
+                    bool hasSight = Physics.Raycast(center.origin, dir, out var sight, viewRange, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore);
+                    var target = hasSight ? sight.point : center.origin + dir * viewRange;
+                    var barrelRay = target - muzzle;
+                    // At very close range the selected point can be behind the barrel tip.
+                    // Keep the shot forward and start at the breech in that case.
+                    tracerStart = Vector3.Dot(barrelRay, dir) > 0.01f ? muzzle : breech;
+                    barrelRay = target - tracerStart;
+                    bool forwardTarget = Vector3.Dot(barrelRay, dir) > 0.01f;
+                    var shotDir = forwardTarget ? barrelRay.normalized : dir;
+                    float reach = hasSight && forwardTarget ? Mathf.Min(d.range, barrelRay.magnitude + 0.02f) : d.range;
+                    end = tracerStart + shotDir * reach;
+                    didHit = Physics.Raycast(tracerStart, shotDir, out hit, reach, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore);
+                }
+                if (didHit)
                 {
                     end = hit.point; var a = hit.collider.GetComponentInParent<Actor>();
                     if (a != null && !a.dead) { a.Damage(d.dmg, me); Police.Crime(a, a.dead); }
                     else { Fx.Spark(hit.point, hit.normal); BuildingDamage.Mark(hit); }
                 }
-                Fx.Tracer(muzzle, end);
+                Fx.Tracer(tracerStart, end);
             }
+            var flashPosition = covered ? obstruction.point + obstruction.normal * 0.03f : muzzle;
+            flash.transform.position = flashPosition;
             flash.enabled = true; flashOff = Time.time + 0.045f;
-            Sfx.At(Sfx.Shot(d.pitch, 0.32f), muzzle, 0.9f, 220);
+            Sfx.At(Sfx.Shot(d.pitch, 0.32f), flashPosition, 0.9f, 220);
             pc.Pitch -= d.kick * Mathf.Rad2Deg * (pc.Aiming ? 0.6f : 1f); pc.Yaw += Random.Range(-d.kick, d.kick) * 20f;
-            lastShotAt = Time.time; Police.Gunfire(muzzle); Traffic.Pedestrians.Alarm(muzzle, 45);
+            poseRecoil = Mathf.Min(12f, poseRecoil + d.kick * 180f);
+            lastShotAt = Time.time; Police.Gunfire(flashPosition); Traffic.Pedestrians.Alarm(flashPosition, 45);
+        }
+
+        static bool CheckSegment(Vector3 from, Vector3 to, out RaycastHit hit)
+        {
+            var path = to - from;
+            return Physics.Raycast(from, path.normalized, out hit, path.magnitude, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore);
         }
     }
 

@@ -22,7 +22,8 @@ namespace ScallywagNights.Game
 
         Transform car, parked; BoxCollider box; bool inside, cockpit, sinking, wrecked, braking, police;
         float speed, steer, yawCar, y, health = 100, sinkT, settle, camYaw, camPitch = 8, lastLook, nextSafe, roll, pitch;
-        Vector3 vel, lastSafe, camVel; float lastSafeYaw; string myPrompt;
+        Vector3 vel, lastSafe; float lastSafeYaw, cameraDistance; string myPrompt;
+        readonly RaycastHit[] cameraHits = new RaycastHit[12];
         readonly List<Renderer> hidden = new List<Renderer>(); readonly List<Renderer> tails = new List<Renderer>();
         Material tailOff, tailOn; AudioSource hum;
 
@@ -65,6 +66,7 @@ namespace ScallywagNights.Game
         {
             var pc = GameBootstrap.Instance.Player; car = t; box = t.GetComponent<BoxCollider>(); inside = true; police = isPolice; settle = 0;
             yawCar = t.eulerAngles.y; y = t.position.y; speed = 0; vel = Vector3.zero; steer = 0; camYaw = 0; sinking = false; cockpit = false;
+            camPitch = 8f; lastLook = Time.time; cameraDistance = 7.5f;
             hidden.Clear(); foreach (var r in pc.GetComponentsInChildren<Renderer>()) if (r.enabled) { r.enabled = false; hidden.Add(r); }
             var cc = pc.GetComponent<CharacterController>(); if (cc) cc.enabled = false; pc.Frozen = true;
             if (PlayerCamera.Instance) PlayerCamera.Instance.Override = true;
@@ -123,7 +125,7 @@ namespace ScallywagNights.Game
             var kb = UnityEngine.InputSystem.Keyboard.current;
             Vector2 mv = Time.time < TestInputUntil ? TestInput : (GameInput.Move != null ? GameInput.Move.ReadValue<Vector2>() : Vector2.zero);
             bool boost = GameInput.Sprint != null && GameInput.Sprint.IsPressed(), hand = kb != null && kb.spaceKey.isPressed;
-            if (GameInput.ToggleView != null && GameInput.ToggleView.WasPressedThisFrame()) cockpit = !cockpit;
+            if (!pc.LookLocked && Cursor.lockState == CursorLockMode.Locked && GameInput.ToggleView.WasPressedThisFrame()) cockpit = !cockpit;
             if (sinking || wrecked) mv = Vector2.zero;
 
             // throttle, brakes, reverse, coasting
@@ -188,28 +190,39 @@ namespace ScallywagNights.Game
             pc.transform.SetPositionAndRotation(pos + Vector3.up * 0.2f, Quaternion.Euler(0, yawCar, 0)); pc.Yaw = yawCar;
             SetBrake(braking);
             if (hum) { float k = Mathf.Abs(speed) / MaxFwd; hum.pitch = 0.55f + k * 1.25f + (boost ? 0.15f : 0); hum.volume = (0.18f + k * 0.22f) * GameState.Volume * (sinking ? 0.3f : 1); }
-            Camera(dt);
+            Camera(dt, pc.LookLocked);
         }
 
         void SetBrake(bool on) { if (tailOn == null) return; foreach (var r in tails) if (r) r.sharedMaterial = on ? tailOn : tailOff; }
 
-        void Camera(float dt)
+        void Camera(float dt, bool lookLocked)
         {
             var cam = PlayerCamera.Instance ? PlayerCamera.Instance.Main : UnityEngine.Camera.main; if (cam == null) return;
-            var look = GameInput.Look != null ? GameInput.Look.ReadValue<Vector2>() : Vector2.zero; var s = GameState.Sensitivity > 0 ? GameState.Sensitivity : 1f;
-            if (look.sqrMagnitude > 0.01f) { camYaw += look.x * s; camPitch = Mathf.Clamp(camPitch - look.y * s * (GameState.InvertY ? -1 : 1), -10, 45); lastLook = Time.time; }
-            else if (Time.time - lastLook > 1.6f) { camYaw = Mathf.LerpAngle(camYaw, 0, 1 - Mathf.Exp(-2.5f * dt)); camPitch = Mathf.Lerp(camPitch, 8, 1 - Mathf.Exp(-2f * dt)); }
+            bool canLook = !lookLocked && Cursor.lockState == CursorLockMode.Locked;
+            var look = canLook ? GameInput.ReadLookDelta(dt) * GameState.Sensitivity : Vector2.zero;
+            if (look.sqrMagnitude > 0.000001f) { camYaw = Mathf.Repeat(camYaw + look.x, 360f); camPitch = Mathf.Clamp(camPitch - look.y * (GameState.InvertY ? -1 : 1), -10, 45); lastLook = Time.time; }
+            else if (canLook && Time.time - lastLook > 1.6f) { camYaw = Mathf.LerpAngle(camYaw, 0, 1 - Mathf.Exp(-2.5f * dt)); camPitch = Mathf.Lerp(camPitch, 8, 1 - Mathf.Exp(-2f * dt)); }
             if (cockpit && box)
             {
                 var seat = car.TransformPoint(new Vector3(box.center.x - box.size.x * 0.18f, box.center.y + box.size.y * 0.32f, box.center.z + box.size.z * 0.05f));
                 cam.transform.SetPositionAndRotation(seat, Quaternion.Euler(camPitch - 8 + pitch, yawCar + camYaw, roll * 0.5f)); cam.fieldOfView = 70; return;
             }
             var rot = Quaternion.Euler(camPitch, yawCar + camYaw, 0); var pivot = car.position + Vector3.up * 1.4f;
-            float distWant = 7.5f + Mathf.Abs(speed) * 0.06f; var want = pivot - rot * Vector3.forward * distWant;
-            // keep the camera out of walls
-            if (Physics.SphereCast(pivot, 0.3f, (want - pivot).normalized, out var h, distWant, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore) && !h.transform.IsChildOf(car)) want = pivot + (want - pivot).normalized * Mathf.Max(1.5f, h.distance - 0.2f);
-            cam.transform.position = Vector3.SmoothDamp(cam.transform.position, want, ref camVel, 0.09f);
-            cam.transform.rotation = Quaternion.LookRotation(pivot + Quaternion.Euler(0, yawCar + camYaw, 0) * Vector3.forward * 3f - cam.transform.position);
+            float distance = 7.5f + Mathf.Abs(speed) * 0.06f;
+            var back = rot * Vector3.back;
+            int count = Physics.SphereCastNonAlloc(pivot, 0.3f, back, cameraHits, distance, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore);
+            var hits = cameraHits;
+            if (count == hits.Length)
+            {
+                hits = Physics.SphereCastAll(pivot, 0.3f, back, distance, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore);
+                count = hits.Length;
+            }
+            for (int i = 0; i < count; i++)
+                if (!hits[i].collider.transform.IsChildOf(car))
+                    distance = Mathf.Min(distance, Mathf.Max(0f, hits[i].distance - 0.05f));
+            // Pull in immediately to clear a wall. Ease out along the verified path.
+            cameraDistance = Mathf.Min(distance, Mathf.Lerp(cameraDistance, distance, 1 - Mathf.Exp(-11 * dt)));
+            cam.transform.SetPositionAndRotation(pivot + back * cameraDistance, rot);
             cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, 60 + Mathf.Abs(speed) * 0.35f, 1 - Mathf.Exp(-3 * dt));
         }
 
