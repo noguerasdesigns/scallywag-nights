@@ -32,6 +32,7 @@ namespace ScallywagNights.World
         const float TowerCentreX = 156f, DeckY = 110f;
         public const float PlaygroundLift = 403f;
         bool raisedTower;
+        Material mothershipHull;
         readonly System.Collections.Generic.List<Mesh> towerMeshes = new();
         Vector3 root;
 
@@ -53,6 +54,7 @@ namespace ScallywagNights.World
         void Start()
         {
             var w = WorldData.Load(); var a = WorldAssets.Instance;
+            if (a && a.cube && a.metalDark && a.neonCyan && a.neonPink) BuildMothership(w.StreetSpawn, a);
             if (a && a.tower && w.tower != null)
             {
                 // tower.glb is modelled in the old grid frame with the tower centre at (156, 0); the original moves
@@ -91,6 +93,46 @@ namespace ScallywagNights.World
             }
         }
 
+        void BuildMothership(Vector3 streetSpawn, WorldAssets art)
+        {
+            var ship = new GameObject("Black Slab Mothership").transform;
+            ship.SetParent(transform, false);
+            // The underside clears the city's 585 m flight ceiling.
+            ship.SetPositionAndRotation(new Vector3(streetSpawn.x + 140f, 900f, streetSpawn.z + 540f),
+                Quaternion.Euler(0, 18f, 0));
+
+            mothershipHull = new Material(art.metalDark) { name = "Mothership black hull" };
+            mothershipHull.SetColor("_BaseColor", new Color(.017f, .018f, .023f));
+            mothershipHull.SetFloat("_Metallic", .45f);
+
+            void Panel(string name, Vector3 position, Vector3 size, Material material)
+            {
+                var panel = new GameObject(name);
+                panel.transform.SetParent(ship, false);
+                panel.transform.localPosition = position;
+                panel.transform.localScale = size;
+                panel.AddComponent<MeshFilter>().sharedMesh = art.cube;
+                var renderer = panel.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = material;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+
+            Panel("Slab hull", Vector3.zero, new Vector3(660f, 34f, 252f), mothershipHull);
+            Panel("Inset keel", new Vector3(0, -20f, 0), new Vector3(548f, 8f, 184f), mothershipHull);
+
+            foreach (int edge in new[] { -1, 1 })
+            {
+                float side = edge * 126f;
+                Panel("Cyan side rail", new Vector3(0, -10f, side), new Vector3(612f, 1.7f, 1.6f), art.neonCyan);
+                Panel("Cyan end cap", new Vector3(edge * 330f, -10f, 0), new Vector3(1.6f, 1.7f, 217f), art.neonCyan);
+                Panel("Magenta underside rail", new Vector3(0, -17.3f, edge * 111f),
+                    new Vector3(584f, .7f, 2.8f), art.neonPink);
+                for (int bay = -4; bay <= 4; bay++)
+                    Panel("Keel running light", new Vector3(bay * 56f, -24.4f, edge * 53f),
+                        new Vector3(12f, 1f, 4f), bay % 2 == 0 ? art.neonCyan : art.neonPink);
+            }
+        }
+
         void RaiseShaft(MeshFilter filter)
         {
             if (!filter.sharedMesh || !filter.sharedMesh.isReadable) return;
@@ -112,6 +154,7 @@ namespace ScallywagNights.World
         void OnDestroy()
         {
             foreach (var mesh in towerMeshes) Destroy(mesh);
+            if (mothershipHull) Destroy(mothershipHull);
         }
     }
 }
