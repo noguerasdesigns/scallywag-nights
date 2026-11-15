@@ -105,6 +105,7 @@ namespace ScallywagNights.Player
             }
             velocity.x = horizontal.x; velocity.z = horizontal.z;
             cc.height = Crouching ? 1.15f : 1.75f; cc.center = new Vector3(0, cc.height * 0.5f, 0);
+            var beforeMove = transform.position;
             cc.Move(velocity * dt);
 
             // Fell into the bay or off the map: back to the nearest safe ground (the original respawns at the kerb).
@@ -116,7 +117,12 @@ namespace ScallywagNights.Player
                 float lean = Flying ? Mathf.Clamp01(new Vector2(velocity.x, velocity.z).magnitude / flyBoost) * 62f + Mathf.Clamp(-velocity.y, -10, 10) : 0;
                 var mt = animator.transform; mt.localRotation = Quaternion.Slerp(mt.localRotation, Quaternion.Euler(lean, 0, 0), 1 - Mathf.Exp(-6 * dt));
                 var local = transform.InverseTransformDirection(new Vector3(velocity.x, 0, velocity.z));
-                animator.SetFloat(SpeedId, TestSpeed >= 0 ? TestSpeed : Flying ? 0 : new Vector2(velocity.x, velocity.z).magnitude, 0.08f, dt);
+                var displacement = transform.position - beforeMove;
+                float animationSpeed = TestSpeed >= 0 ? TestSpeed : Flying ? 0 :
+                    Mathf.Min(horizontal.magnitude, new Vector2(displacement.x, displacement.z).magnitude / Mathf.Max(dt, 0.001f));
+                // A residual walk blend can still move the feet after the body stops.
+                if (animationSpeed < 0.025f) animator.SetFloat(SpeedId, 0);
+                else animator.SetFloat(SpeedId, animationSpeed, 0.08f, dt);
                 animator.SetFloat(StrafeXId, local.x, 0.1f, dt); animator.SetFloat(StrafeZId, local.z, 0.1f, dt);
                 animator.SetBool(GroundedId, cc.isGrounded || Flying);
                 animator.SetBool(CrouchId, Crouching); animator.SetBool("Dance", Dancing); animator.SetBool(FlyId, Flying); animator.SetBool(AimId, Aiming);
@@ -147,7 +153,10 @@ namespace ScallywagNights.Player
                 bool onDeck = cc.isGrounded && vertical <= 0;
                 animator.transform.localRotation = Quaternion.Slerp(animator.transform.localRotation,
                     Quaternion.Euler(onDeck ? 0 : Mathf.Clamp(velocity.magnitude * 6, 0, 58), 0, 0), 1 - Mathf.Exp(-5 * dt));
-                animator.SetFloat(SpeedId, onDeck ? velocity.magnitude : 0, .12f, dt);
+                var groundMotion = transform.position - before;
+                float groundSpeed = new Vector2(groundMotion.x, groundMotion.z).magnitude / Mathf.Max(dt, .001f);
+                if (!onDeck || groundSpeed < .025f) animator.SetFloat(SpeedId, 0);
+                else animator.SetFloat(SpeedId, groundSpeed, .12f, dt);
                 animator.SetBool(GroundedId, true);
                 animator.SetBool(FlyId, !onDeck);
                 animator.SetBool(CrouchId, false);

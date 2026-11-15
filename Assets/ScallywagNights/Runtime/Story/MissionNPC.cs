@@ -108,8 +108,16 @@ namespace ScallywagNights.Story
                     }
                     break;
             }
+            var beforeMove = transform.position;
             if (cc.enabled) cc.Move((move + Vector3.down * 9f) * dt);
-            if (anim) anim.SetFloat(SpeedId, new Vector2(move.x, move.z).magnitude, 0.15f, dt);
+            if (anim)
+            {
+                var displacement = transform.position - beforeMove;
+                float speed = Mathf.Min(new Vector2(move.x, move.z).magnitude,
+                    new Vector2(displacement.x, displacement.z).magnitude / Mathf.Max(dt, .001f));
+                if (speed < .025f) anim.SetFloat(SpeedId, 0);
+                else anim.SetFloat(SpeedId, speed, .15f, dt);
+            }
         }
 
         void Think(Actor player, Vector3 pp)

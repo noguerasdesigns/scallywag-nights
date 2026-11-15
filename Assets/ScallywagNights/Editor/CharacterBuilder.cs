@@ -248,9 +248,42 @@ namespace ScallywagNights.EditorTools
                 }
             }
             finally { handler.Dispose(); UnityEngine.Object.DestroyImmediate(root); }
+            PlantStandingFeet(result["idle"], result["talkA"], result["talkB"]);
             if (idleBase != null) for (int k = 0; k < 3; k++) result["dance" + k] = DanceClip(k);
             AssetDatabase.SaveAssets();
             return result;
+        }
+
+        static void PlantStandingFeet(AnimationClip idle, params AnimationClip[] talking)
+        {
+            // Match the original idle entry pose across standing clips. Keeping the
+            // body root and leg muscles fixed leaves the upper body free to gesture.
+            var stance = AnimationUtility.GetCurveBindings(idle)
+                .Where(binding => binding.propertyName.StartsWith("RootT.", StringComparison.Ordinal)
+                    || binding.propertyName.StartsWith("RootQ.", StringComparison.Ordinal)
+                    || IsLegMuscle(binding.propertyName))
+                .Select(binding => (binding, value: AnimationUtility.GetEditorCurve(idle, binding).Evaluate(0)))
+                .ToArray();
+
+            foreach (var clip in new[] { idle }.Concat(talking))
+            {
+                float duration = clip.length;
+                foreach (var (binding, value) in stance)
+                    clip.SetCurve(binding.path, binding.type, binding.propertyName, AnimationCurve.Constant(0, duration, value));
+                EditorUtility.SetDirty(clip);
+            }
+        }
+
+        static bool IsLegMuscle(string name)
+        {
+            if (name.StartsWith("Left ", StringComparison.Ordinal)) name = name.Substring(5);
+            else if (name.StartsWith("Right ", StringComparison.Ordinal)) name = name.Substring(6);
+            else return false;
+
+            return name.StartsWith("Upper Leg ", StringComparison.Ordinal)
+                || name.StartsWith("Lower Leg ", StringComparison.Ordinal)
+                || name.StartsWith("Foot ", StringComparison.Ordinal)
+                || name.StartsWith("Toes ", StringComparison.Ordinal);
         }
 
         static float[] idleBase; static float idleY = 1; static Quaternion idleQ = Quaternion.identity;
@@ -316,7 +349,7 @@ namespace ScallywagNights.EditorTools
 
             var jump = sm.AddState("Jump"); jump.motion = C("jump");
             var fall = sm.AddState("Fall"); fall.motion = C("idle");   // airborne: stay upright (the captured "fall" take is a knock-down)
-            var talk = sm.AddState("Talk"); talk.motion = C("talkA");
+            var talk = sm.AddState("Talk"); talk.motion = C("talkA"); talk.speed = 0;
             var t = sm.AddAnyStateTransition(jump); t.AddCondition(AnimatorConditionMode.If, 0, "Jump"); t.duration = 0.08f; t.canTransitionToSelf = false;
             var t2 = jump.AddTransition(fall); t2.hasExitTime = true; t2.exitTime = 0.85f; t2.duration = 0.15f;
             var t3 = loco.AddTransition(fall); t3.AddCondition(AnimatorConditionMode.IfNot, 0, "Grounded"); t3.AddCondition(AnimatorConditionMode.IfNot, 0, "Flying"); t3.duration = 0.2f;
@@ -348,9 +381,44 @@ namespace ScallywagNights.EditorTools
                 var back = s.AddTransition(empty); back.hasExitTime = true; back.exitTime = 0.9f; back.duration = 0.12f;
             }
             ac.layers = layers;
+            AddStandingState(ac, C("idle"));
             EditorUtility.SetDirty(ac); AssetDatabase.SaveAssets();
             return ac;
         }
+        static void AddStandingState(AnimatorController controller, AnimationClip idle)
+        {
+            // Hold an authored stance once locomotion stops. Advancing the
+            // Humanoid idle clip still shifts the feet in normal controller playback.
+            var machine = controller.layers[0].stateMachine;
+            var locomotionEntry = machine.states.First(child => child.state.name == "Locomotion");
+            var locomotion = locomotionEntry.state;
+            var standing = machine.AddState("Standing", locomotionEntry.position + new Vector3(-220, 0, 0));
+            standing.motion = idle;
+            standing.speed = 0;
+
+            machine.defaultState = standing;
+
+            foreach (var transition in locomotion.transitions)
+            {
+                var stationaryTransition = standing.AddTransition(transition.destinationState);
+                stationaryTransition.hasExitTime = false;
+                stationaryTransition.hasFixedDuration = transition.hasFixedDuration;
+                stationaryTransition.duration = transition.duration;
+                stationaryTransition.conditions = transition.conditions;
+            }
+
+            var stop = locomotion.AddTransition(standing);
+            stop.hasExitTime = false;
+            stop.duration = 0.08f;
+            stop.AddCondition(AnimatorConditionMode.Less, .024f, "Speed");
+
+            var start = standing.AddTransition(locomotion);
+            start.hasExitTime = false;
+            start.duration = 0.08f;
+            start.AddCondition(AnimatorConditionMode.Greater, .025f, "Speed");
+            EditorUtility.SetDirty(controller);
+        }
+
     }
 
     // Mixamo FBX animations import as Humanoid, looping, in place.

@@ -142,7 +142,7 @@ namespace ScallywagNights.Traffic
                     if (mate != null && mate.idleUntil < w.idleUntil) mate.idleUntil = w.idleUntil;   // the other person stops to talk too
                     var look = mate != null ? mate.pos - w.pos : (warnedBy == w.actor.faction && Time.time - warnedAt < 6 ? focus - w.pos : Vector3.zero); look.y = 0;
                     if (look.sqrMagnitude > 0.01f) w.go.transform.rotation = Quaternion.Slerp(w.go.transform.rotation, Quaternion.LookRotation(look), 1 - Mathf.Exp(-5 * dt));
-                    if (w.anim) w.anim.SetFloat(SpeedId, 0, 0.2f, dt); continue;
+                    if (w.anim) w.anim.SetFloat(SpeedId, 0); continue;
                 }
                 var path = paths[w.path]; var cum = cums[w.path]; float len = cum[cum.Length - 1];
                 float target = w.mode == Mode.Flee ? 4.4f : w.speed;
@@ -170,7 +170,11 @@ namespace ScallywagNights.Traffic
                 { var right = Vector3.Cross(Vector3.up, f * w.dir); right.y = 0; if (right.sqrMagnitude > 0.0001f) w.pos += right.normalized * w.side; }
                 var face = f * w.dir;
                 w.go.transform.SetPositionAndRotation(w.pos, face.sqrMagnitude > 0.001f ? Quaternion.Slerp(w.go.transform.rotation, Quaternion.LookRotation(face), 1 - Mathf.Exp(-6 * dt)) : w.go.transform.rotation);
-                if (w.anim) w.anim.SetFloat(SpeedId, target, 0.15f, dt);
+                if (w.anim)
+                {
+                    if (target == 0) w.anim.SetFloat(SpeedId, 0);
+                    else w.anim.SetFloat(SpeedId, target, 0.15f, dt);
+                }
             }
         }
 
@@ -180,7 +184,7 @@ namespace ScallywagNights.Traffic
             var to = t.transform.position - w.pos; float dist = to.magnitude; to.y = 0;
             if (dist > 55) { w.mode = Mode.Walk; return; }
             if (to.sqrMagnitude > 0.01f) w.go.transform.rotation = Quaternion.Slerp(w.go.transform.rotation, Quaternion.LookRotation(to), 1 - Mathf.Exp(-8 * dt));
-            if (w.anim) w.anim.SetFloat(SpeedId, 0, 0.1f, dt);
+            if (w.anim) w.anim.SetFloat(SpeedId, 0);
             if (Time.time < w.nextShot) return;
             w.nextShot = Time.time + Random.Range(0.55f, 1.2f);
             var muzzle = w.actor.Chest + w.go.transform.forward * 0.5f;

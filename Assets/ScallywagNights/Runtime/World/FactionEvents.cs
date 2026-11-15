@@ -233,8 +233,17 @@ namespace ScallywagNights.World
                 var to = walkTo.Value - pos; to.y = 0; if (to.magnitude < 1.5f) walkTo = null;
                 else { move = to.normalized * (stealthy ? 1.1f : 1.5f); transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), 1 - Mathf.Exp(-6 * dt)); }
             }
-            if (anim) { anim.SetFloat(SpeedId, new Vector2(move.x, move.z).magnitude, 0.15f, dt); anim.SetBool("Crouch", stealthy && target == null); }
+            var beforeMove = transform.position;
             if (cc.enabled) cc.Move((move + Vector3.down * 9f) * dt);
+            if (anim)
+            {
+                var displacement = transform.position - beforeMove;
+                float speed = Mathf.Min(new Vector2(move.x, move.z).magnitude,
+                    new Vector2(displacement.x, displacement.z).magnitude / Mathf.Max(dt, .001f));
+                if (speed < .025f) anim.SetFloat(SpeedId, 0);
+                else anim.SetFloat(SpeedId, speed, .15f, dt);
+            }
+            if (anim) anim.SetBool("Crouch", stealthy && target == null);
         }
 
         void Think(GameBootstrap gb)
