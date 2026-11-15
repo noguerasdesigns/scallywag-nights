@@ -25,6 +25,8 @@ namespace ScallywagNights.Game
         };
         public int[] ammo, reserve; public bool[] owned;
         public int Current { get; private set; }
+        public bool RecentHit => Time.time < hitUntil;
+        float hitUntil;
         public static float TestFireUntil;   // test hook: hold the trigger until this time
         public WeaponDef Def => Defs[Current];
         public bool Reloading => reloadUntil > Time.time;
@@ -197,7 +199,13 @@ namespace ScallywagNights.Game
                 if (didHit)
                 {
                     end = hit.point; var a = hit.collider.GetComponentInParent<Actor>();
-                    if (a != null && !a.dead) { a.Damage(d.dmg, me); Police.Crime(a, a.dead); }
+                    if (a != null && !a.dead)
+                    {
+                        float healthBefore = a.health;
+                        a.Damage(d.dmg, me);
+                        if (a.health < healthBefore) hitUntil = Time.time + 0.15f;
+                        Police.Crime(a, a.dead);
+                    }
                     else { Fx.Spark(hit.point, hit.normal); BuildingDamage.Mark(hit); }
                 }
                 Fx.Tracer(tracerStart, end);

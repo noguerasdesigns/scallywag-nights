@@ -18,6 +18,8 @@ namespace ScallywagNights.Story
         public static bool Active => Instance != null && Instance.line != null;
         Conversation conv; Line line; GameObject other; Action<string> done; float shown; AudioSource voice; string lastFlag;
         Camera cam; CinemachineBrain brain;
+        bool useEyeView, wasInputLocked, wasLookLocked, brainWasEnabled;
+        int voiceTake;
 
         void Awake() { Instance = this; }
 
@@ -25,18 +27,24 @@ namespace ScallywagNights.Story
         public bool Play(string id, GameObject npc, Action<string> onDone)
         {
             var c = StoryFile.Load().Conversation(id); if (c == null || c.lines == null || c.lines.Length == 0) { onDone?.Invoke(null); return false; }
-            conv = c; other = npc; done = onDone; lastFlag = null; Show(c.lines[0]);
-            var pc = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null; if (pc) { pc.InputLocked = true; pc.LookLocked = true; }
-            cam = Camera.main; brain = cam ? cam.GetComponent<CinemachineBrain>() : null; if (brain) brain.enabled = false;
+            useEyeView = Player.PlayerCamera.Instance && Player.PlayerCamera.Instance.FirstPerson;
+            conv = c; other = npc; done = onDone; lastFlag = null;
+            var pc = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null;
+            wasInputLocked = pc && pc.InputLocked; wasLookLocked = pc && pc.LookLocked;
+            if (pc) { pc.InputLocked = true; pc.LookLocked = true; }
+            cam = Camera.main; brain = cam ? cam.GetComponent<CinemachineBrain>() : null; brainWasEnabled = brain && brain.enabled;
+            if (brain) brain.enabled = false;
             if (voice == null) { voice = gameObject.AddComponent<AudioSource>(); voice.spatialBlend = 0; }
-            if (npc && pc) { var to = pc.transform.position - npc.transform.position; to.y = 0; if (to.sqrMagnitude > 0.01f) npc.transform.rotation = Quaternion.LookRotation(to); var back = -to; pc.transform.rotation = Quaternion.LookRotation(back); }
+            if (npc && pc) { var to = pc.transform.position - npc.transform.position; to.y = 0; if (to.sqrMagnitude > 0.01f) npc.transform.rotation = Quaternion.LookRotation(to); if (to.sqrMagnitude > 0.01f) pc.transform.rotation = Quaternion.LookRotation(-to); }
+            Show(c.lines[0]);
             return true;
         }
 
         void Show(Line l)
         {
+            StopVoice();
             line = l; shown = Time.unscaledTime;
-            var f = Path.Combine(Application.streamingAssetsPath, "Voice", $"{conv.id}_{l.id}.mp3"); if (File.Exists(f)) StartCoroutine(Voice(f));
+            var f = Path.Combine(Application.streamingAssetsPath, "Voice", $"{conv.id}_{l.id}.mp3"); if (File.Exists(f)) StartCoroutine(Voice(f, voiceTake));
             bool playerSpeaks = IsPlayer(l.speaker);
             var pa = GameBootstrap.Instance && GameBootstrap.Instance.Player ? GameBootstrap.Instance.Player.animator : null;
             var na = other ? other.GetComponentInChildren<Animator>() : null;
@@ -50,10 +58,21 @@ namespace ScallywagNights.Story
             return e != null && string.Equals(e.displayName, speaker, StringComparison.OrdinalIgnoreCase);
         }
 
-        IEnumerator Voice(string f)
+        void StopVoice()
+        {
+            voiceTake++;
+            if (!voice) return;
+            voice.Stop();
+            if (voice.clip) Destroy(voice.clip);
+            voice.clip = null;
+        }
+
+        void OnDestroy() => StopVoice();
+
+        IEnumerator Voice(string f, int take)
         {
             using var req = UnityWebRequestMultimedia.GetAudioClip("file://" + f, AudioType.MPEG); yield return req.SendWebRequest();
-            if (req.result == UnityWebRequest.Result.Success && line != null) { voice.clip = DownloadHandlerAudioClip.GetContent(req); voice.volume = GameState.Volume; voice.Play(); }
+            if (req.result == UnityWebRequest.Result.Success && line != null && take == voiceTake) { voice.clip = DownloadHandlerAudioClip.GetContent(req); voice.volume = GameState.Volume; voice.Play(); }
         }
 
         void Next(string id)
@@ -77,10 +96,10 @@ namespace ScallywagNights.Story
 
         void End()
         {
-            line = null; voice?.Stop();
-            var pc = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null; if (pc) { pc.InputLocked = false; pc.LookLocked = false; if (pc.animator) pc.animator.SetBool("Talk", false); }
+            line = null; StopVoice();
+            var pc = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null; if (pc) { pc.InputLocked = wasInputLocked; pc.LookLocked = wasLookLocked; if (pc.animator) pc.animator.SetBool("Talk", false); }
             var na = other ? other.GetComponentInChildren<Animator>() : null; if (na) na.SetBool("Talk", false);
-            if (brain) brain.enabled = true;
+            if (brain) brain.enabled = brainWasEnabled;
             var d = done; done = null; d?.Invoke(lastFlag);
         }
 
@@ -107,7 +126,22 @@ namespace ScallywagNights.Story
             var axis = speaker.position - listener.position; axis.y = 0; var dir = axis.sqrMagnitude > 0.01f ? axis.normalized : Vector3.forward; var right = Vector3.Cross(Vector3.up, dir);
             var eye = listener.position - dir * 1.1f + right * 0.55f + Vector3.up * 1.7f;
             var target = speaker.position + Vector3.up * 1.6f;
-            cam.transform.SetPositionAndRotation(Vector3.Lerp(cam.transform.position, eye, 1 - Mathf.Exp(-6 * Time.unscaledDeltaTime)), Quaternion.Slerp(cam.transform.rotation, Quaternion.LookRotation(target - eye), 1 - Mathf.Exp(-6 * Time.unscaledDeltaTime)));
+            // Stay at the player's eyes for first-person conversations, including player replies.
+            if (useEyeView && pc.cameraTarget)
+            {
+                eye = pc.cameraTarget.position;
+                target = other.transform.position + Vector3.up * 1.6f;
+            }
+            else
+            {
+                var pivot = listener.position + Vector3.up * 1.55f;
+                var offset = eye - pivot;
+                if (Physics.SphereCast(pivot, .13f, offset.normalized, out var hit, offset.magnitude,
+                    Player.PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore))
+                    eye = pivot + offset.normalized * Mathf.Max(0, hit.distance - .03f);
+            }
+            if ((target - eye).sqrMagnitude < .001f) return;
+            cam.transform.SetPositionAndRotation(eye, Quaternion.Slerp(cam.transform.rotation, Quaternion.LookRotation(target - eye), 1 - Mathf.Exp(-6 * Time.unscaledDeltaTime)));
         }
 
         void OnGUI()

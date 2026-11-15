@@ -174,8 +174,14 @@ namespace ScallywagNights.Game
                     float size = pc.Aiming ? 4f : 3f;
                     GUI.color = Color.black;
                     GUI.DrawTexture(new Rect((W - size) / 2 - 1, (H - size) / 2 - 1, size + 2, size + 2), white);
-                    GUI.color = Color.white;
+                    GUI.color = wp.RecentHit ? new Color(1f, .68f, .28f) : Color.white;
                     GUI.DrawTexture(new Rect((W - size) / 2, (H - size) / 2, size, size), white);
+                    if (wp.RecentHit)
+                    {
+                        GUI.DrawTexture(new Rect(W / 2 - 12, H / 2 - 1, 5, 2), white);
+                        GUI.DrawTexture(new Rect(W / 2 + 7, H / 2 - 1, 5, 2), white);
+                    }
+                    GUI.color = Color.white;
                 }
             }
             if (Police.Wanted > 0)
@@ -251,6 +257,8 @@ namespace ScallywagNights.Game
             GUILayout.Label("Graphics: " + QualitySettings.names[QualitySettings.GetQualityLevel()], small);
             GUILayout.BeginHorizontal(); for (int i = 0; i < QualitySettings.names.Length; i++) if (GUILayout.Button(QualitySettings.names[i])) QualitySettings.SetQualityLevel(i, true); GUILayout.EndHorizontal();
             GUILayout.Label("Render scale", small); float rs = GUILayout.HorizontalSlider(PlayerPrefs.GetFloat("renderScale", 1f), 0.5f, 1f); if (Mathf.Abs(rs - PlayerPrefs.GetFloat("renderScale", 1f)) > 0.01f) { PlayerPrefs.SetFloat("renderScale", rs); GameBootstrap.ApplyRenderScale(); }
+            bool noir = GUILayout.Toggle(World.MiamiNoir.Enabled, " Miami Noir color grade");
+            if (noir != World.MiamiNoir.Enabled) World.MiamiNoir.Enabled = noir;
             GUILayout.Space(8); GUILayout.Label("WASD move · Shift sprint · Space jump · X fly · B phone · Q draw/holster · 2, 4-9 guns\nLMB fire · RMB aim · R reload · J punch · K kick · 1 / 3 view · G use · O Skydeck · M map", small);
             if (GUI.changed) GameState.SaveSettings();
             GUILayout.FlexibleSpace(); if (GUILayout.Button("Quit", GUILayout.Height(34))) { GameState.SaveSettings(); Application.Quit(); }

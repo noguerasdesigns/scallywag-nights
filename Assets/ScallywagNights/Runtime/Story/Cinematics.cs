@@ -29,7 +29,7 @@ namespace ScallywagNights.Story
         public float Fade { get; private set; }
         public float Letterbox { get; private set; }
         bool playing, skip; readonly Dictionary<string, GameObject> actors = new Dictionary<string, GameObject>();
-        AudioSource voice; float savedFov;
+        AudioSource voice; int voiceTake;
         public event Action<string> Finished;
 
         void Awake() { Instance = this; }
@@ -47,9 +47,19 @@ namespace ScallywagNights.Story
         {
             playing = true; skip = false; Current = c.id;
             var gb = GameBootstrap.Instance; var pc = gb ? gb.Player : null; var cam = Camera.main;
+            bool wasInputLocked = pc && pc.InputLocked, wasLookLocked = pc && pc.LookLocked;
+            var priorFocus = gb && gb.City ? gb.City.focus : null;
             if (pc) { pc.InputLocked = true; pc.LookLocked = true; }
-            var brain = cam ? cam.GetComponent<CinemachineBrain>() : null; if (brain) brain.enabled = false;
-            savedFov = cam ? cam.fieldOfView : 60;
+            var brain = cam ? cam.GetComponent<CinemachineBrain>() : null; bool brainWasEnabled = brain && brain.enabled;
+            if (brain) brain.enabled = false;
+            float savedFov = cam ? cam.fieldOfView : 60;
+            Transform shotFocus = null;
+            if (gb && gb.City)
+            {
+                shotFocus = new GameObject("Cinematic Focus").transform;
+                shotFocus.position = cam ? cam.transform.position : transform.position;
+                gb.City.focus = shotFocus;
+            }
             if (voice == null) { voice = gameObject.AddComponent<AudioSource>(); voice.spatialBlend = 0; }
             // actors
             if (c.actors != null) foreach (var a in c.actors)
@@ -79,8 +89,8 @@ namespace ScallywagNights.Story
                 Vector3 V(float[] a, Vector3 d) => a != null && a.Length >= 3 ? new Vector3(a[0], a[1], a[2]) : d;
                 Vector3 from = basePos + frame * V(s.from, new Vector3(0, 3, -8)), to = basePos + frame * V(s.to, V(s.from, new Vector3(0, 3, -8)));
                 if (cam) cam.fieldOfView = s.fov > 0 ? s.fov : 50;
-                // stream the city around the shot before showing it
-                if (gb && gb.City) { var f = new GameObject("Cinematic Focus").transform; f.position = from; gb.City.focus = f; Destroy(f.gameObject, s.duration + 2); }
+                StopVoice();
+                SetTalking(null);
                 int shown = -1; float t0 = Time.unscaledTime;
                 while (!skip)
                 {
@@ -89,8 +99,10 @@ namespace ScallywagNights.Story
                     float k = Mathf.SmoothStep(0, 1, t / Mathf.Max(0.01f, s.duration));
                     var p = Vector3.Lerp(from, to, k);
                     Vector3 look = basePos + frame * V(s.look, new Vector3(0, 1.6f, 0));
-                    if (!string.IsNullOrEmpty(s.lookAt) && actors.TryGetValue(s.lookAt, out var la)) look = la.transform.position + Vector3.up * 1.6f + frame * V(s.look, Vector3.zero) * 0;
-                    if (cam) cam.transform.SetPositionAndRotation(p, Quaternion.LookRotation(look - p));
+                    if (!string.IsNullOrEmpty(s.lookAt) && actors.TryGetValue(s.lookAt, out var la) && la)
+                        look = string.IsNullOrEmpty(s.anchor) ? la.transform.TransformPoint(V(s.look, new Vector3(0, 1.6f, 0))) : la.transform.position + Vector3.up * 1.6f;
+                    if (shotFocus) shotFocus.position = p;
+                    if (cam && (look - p).sqrMagnitude > .0001f) cam.transform.SetPositionAndRotation(p, Quaternion.LookRotation(look - p));
                     Fade = s.fadeIn && t < 0.8f ? 1 - t / 0.8f : s.fadeOut && t > s.duration - 0.8f ? (t - (s.duration - 0.8f)) / 0.8f : 0;
                     // subtitles
                     Speaker = null; Subtitle = null;
@@ -108,15 +120,18 @@ namespace ScallywagNights.Story
                     yield return null;
                 }
             }
+            StopVoice();
+            SetTalking(null);
             Speaker = Subtitle = Title = null;
             for (float t = 0; t < 0.4f; t += Time.unscaledDeltaTime) { Letterbox = 1 - t / 0.4f; Fade = 0; yield return null; }
             Letterbox = 0; Fade = 0;
             foreach (var a in actors.Values) if (a && (pc == null || a != pc.gameObject)) Destroy(a); actors.Clear();
             foreach (var h in hidden) if (h) h.SetActive(true); hidden.Clear();
             if (cam) cam.fieldOfView = savedFov;
-            if (brain) brain.enabled = true;
-            if (gb && gb.City && pc) gb.City.focus = pc.transform;
-            if (pc) { pc.InputLocked = false; pc.LookLocked = false; }
+            if (brain) brain.enabled = brainWasEnabled;
+            if (gb && gb.City && gb.City.focus == shotFocus) gb.City.focus = priorFocus ? priorFocus : pc ? pc.transform : null;
+            if (shotFocus) Destroy(shotFocus.gameObject);
+            if (pc) { pc.InputLocked = wasInputLocked; pc.LookLocked = wasLookLocked; }
             playing = false; var id = Current; Current = null;
             Finished?.Invoke(id);
             if (!skip && !string.IsNullOrEmpty(c.next) && StoryFile.Load().Cinematic(c.next) != null) Play(c.next, done);   // chained scenes (skipping skips the chain)
@@ -143,13 +158,25 @@ namespace ScallywagNights.Story
 
         void PlayVoice(string key)
         {
-            var f = Path.Combine(Application.streamingAssetsPath, "Voice", key + ".mp3"); if (File.Exists(f)) StartCoroutine(LoadVoice(f));
+            StopVoice();
+            var f = Path.Combine(Application.streamingAssetsPath, "Voice", key + ".mp3"); if (File.Exists(f)) StartCoroutine(LoadVoice(f, voiceTake));
         }
 
-        IEnumerator LoadVoice(string f)
+        void StopVoice()
+        {
+            voiceTake++;
+            if (!voice) return;
+            voice.Stop();
+            if (voice.clip) Destroy(voice.clip);
+            voice.clip = null;
+        }
+
+        void OnDestroy() => StopVoice();
+
+        IEnumerator LoadVoice(string f, int take)
         {
             using var req = UnityWebRequestMultimedia.GetAudioClip("file://" + f, AudioType.MPEG); yield return req.SendWebRequest();
-            if (req.result == UnityWebRequest.Result.Success) { voice.clip = DownloadHandlerAudioClip.GetContent(req); voice.volume = Game.GameState.Volume; voice.Play(); }
+            if (req.result == UnityWebRequest.Result.Success && take == voiceTake && playing) { voice.clip = DownloadHandlerAudioClip.GetContent(req); voice.volume = Game.GameState.Volume; voice.Play(); }
         }
 
         // The AI Police Commissioner and other projections: see-through glowing blue.
