@@ -80,7 +80,7 @@ namespace ScallywagNights.EditorTools
             {
                 float wear = RoadWear[z];
                 cm.roads[z] = Lit($"Road_z{z}", Color.Lerp(new Color(0.85f, 0.85f, 0.88f), new Color(1.1f, 1.05f, 1f), wear), asphalt, null, 0.55f - wear * 0.25f, 0, 1 / 8f, 0, null, asphaltN);
-                cm.sidewalks[z] = Lit($"Sidewalk_z{z}", new Color(0.55f, 0.55f, 0.53f) * (z == 3 || z == 5 ? 0.85f : 1f), flags, null, 0.3f, 0, 1 / 6f, 0, null, flagsN);
+                cm.sidewalks[z] = Lit($"Sidewalk_z{z}", new Color(0.64f, 0.66f, 0.69f), null, null, 0.37f, 0.22f, 1, 0);
                 if (z == 1 || z == 4 || z == 2 || z == 0) { cm.land[z] = Lit($"Land_z{z}", new Color(1.25f, 1.35f, 1.1f), lawn, null, 0.22f, 0, 1 / 6f, 0, null, lawnN); continue; }
                 cm.land[z] = z == 6 ? Lit("Land_z6", new Color(0.5f, 0.51f, 0.53f), apron, null, 0.25f, 0, 1 / 30f, 0)
                     : Lit($"Land_z{z}", z == 3 || z == 5 ? new Color(0.9f, 0.85f, 0.75f) : new Color(0.5f, 0.52f, 0.54f), z == 3 || z == 5 ? grass : flags, null, 0.25f, 0, z == 3 || z == 5 ? 1 / 20f : 1 / 9f, 0, null, z == 3 || z == 5 ? null : flagsN);

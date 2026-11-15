@@ -40,6 +40,7 @@ namespace ScallywagNights.Traffic
             public string[] shops;
             public Plane parked;
             public Plane appointment;
+            public bool manualSkyport;
         }
 
         const int AircraftCap = 14;
@@ -596,14 +597,15 @@ namespace ScallywagNights.Traffic
             for (int i = pads.Count - 1; i >= 0; i--)
             {
                 var pad = pads[i];
-                if (pad == taxiTarget || PlanarDistance(focus, pad.at) < 455f * 455f) continue;
+                if (pad == departure || pad == taxiTarget || PlanarDistance(focus, pad.at) < 455f * 455f) continue;
                 if (pad.parked != null) Recycle(pad.parked);
                 Destroy(pad.deck.gameObject);
-                if (pad.tower == null) padZones[pad.zone]--;
+                if (pad.tower == null && !pad.manualSkyport) padZones[pad.zone]--;
                 else if (Stores.Instance && pad.shops != null)
                     foreach (var shop in pad.shops) Stores.Instance.RemoveElevated(shop);
                 pads.RemoveAt(i);
             }
+            RefreshSkyportPads(focus);
             RefreshCommerce(focus);
             var key = Cell(focus);
             int budget = 38;
@@ -636,6 +638,20 @@ namespace ScallywagNights.Traffic
                 if (world.Zone(estimate.x, estimate.z) != zone || TooNearPad(estimate) || !Loaded(estimate) ||
                     !TerminalSurface(estimate, out var point)) continue;
                 if (CreatePad(point, zone)) break;
+            }
+        }
+
+        void RefreshSkyportPads(Vector3 focus)
+        {
+            for (int index = 0; index < 2; index++)
+            {
+                if (!SkyportTower.TryLandingPad(index, out var point) ||
+                    PlanarDistance(focus, point) > 320f * 320f || !Loaded(point) ||
+                    pads.Exists(pad => pad.manualSkyport && PlanarDistance(pad.at, point) < 1f)) continue;
+                var marker = new GameObject("Skyport aircraft pad").transform;
+                marker.SetParent(transform, false);
+                marker.position = point;
+                pads.Add(new Pad { at = point, deck = marker, manualSkyport = true });
             }
         }
 
@@ -929,7 +945,7 @@ namespace ScallywagNights.Traffic
             {
                 foreach (var pad in pads)
                 {
-                    if (pad.parked != null || PlanarDistance(next, pad.at) > 1.35f * 1.35f ||
+                    if (pad.parked != null || PlanarDistance(next, pad.at) > Mathf.Pow(pad.manualSkyport ? 3f : 1.35f, 2) ||
                         body.position.y < pad.at.y + 1.95f || next.y > pad.at.y + 2f) continue;
                     next.y = pad.at.y + 2f;
                     flightVelocity.y = 0;
@@ -977,7 +993,7 @@ namespace ScallywagNights.Traffic
             }
             Pad landing = null;
             foreach (var pad in pads)
-                if (pad.parked == null && pad.appointment == null && AllowedAt(pad, player) && PlanarDistance(body.position, pad.at) < 1.3f * 1.3f &&
+                if (pad.parked == null && pad.appointment == null && AllowedAt(pad, player) && PlanarDistance(body.position, pad.at) < Mathf.Pow(pad.manualSkyport ? 3f : 1.3f, 2) &&
                     body.position.y - pad.at.y < 3.6f && body.position.y >= pad.at.y + 1.5f &&
                     flightVelocity.magnitude < 3f) { landing = pad; break; }
             if (landing != null && ((input && GameInput.Vehicle.WasPressedThisFrame()) ||
@@ -1014,6 +1030,11 @@ namespace ScallywagNights.Traffic
                 return;
             }
             var origin = departure.connection;
+            if (origin == null)
+            {
+                GameState.ShowBanner("SKYPORT · Use manual flight from this pad", 3f);
+                return;
+            }
             var destinations = new List<Pad>(pads);
             destinations.Sort((a, b) =>
             {
@@ -1022,7 +1043,7 @@ namespace ScallywagNights.Traffic
             });
             foreach (var destination in destinations)
             {
-                if (destination == departure || destination.parked != null || destination.appointment != null || destination.zone == 6 ||
+                if (destination.connection == null || destination == departure || destination.parked != null || destination.appointment != null || destination.zone == 6 ||
                     destination.tower != null && destination.tower.landmark) continue;
                 var legs = FindRoute(origin, destination.connection, Role.Taxi, 180);
                 if (legs == null) continue;
@@ -1116,10 +1137,21 @@ namespace ScallywagNights.Traffic
 
         void Land(PlayerController player, Pad pad)
         {
-            var at = pad.at - piloted.body.right * 2.5f + Vector3.up * 0.12f;
-            if (Physics.CheckCapsule(at + Vector3.up * 0.35f, at + Vector3.up * 1.4f, 0.3f,
-                PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore)) return;
-            piloted.body.SetPositionAndRotation(pad.at + Vector3.up * 2f, Quaternion.Euler(0, yaw, 0));
+            var rotation = Quaternion.Euler(0, yaw, 0);
+            var touchdown = pad.at + Vector3.up * 2f;
+            if (!Loaded(pad.at) || !Physics.Raycast(pad.at + Vector3.up * .2f, Vector3.down, out var floor, .4f,
+                    PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) || floor.normal.y < .7f ||
+                !ClearHull(piloted.body.position, touchdown, rotation) ||
+                !PlayerVehicle.TryDismount(pad.at, rotation, 2.5f, 3.3f, out var at))
+            {
+                if (Time.time >= noticeAfter)
+                {
+                    noticeAfter = Time.time + 2f;
+                    GameState.ShowBanner("Landing area or exit blocked", 2f);
+                }
+                return;
+            }
+            piloted.body.SetPositionAndRotation(touchdown, rotation);
             pad.parked = piloted;
             StopTaxi();
             piloted = null;

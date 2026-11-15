@@ -23,6 +23,19 @@ namespace ScallywagNights.World
             return Mathf.Abs(Mathf.Abs(local.x) - 10.5f) <= 6f && Mathf.Abs(local.z - 43.4f) <= 7f;
         }
 
+        internal static bool TryLandingPad(int index, out Vector3 point)
+        {
+            point = default;
+            if (!active || index < 0 || index > 1) return false;
+            var center = active.transform.TransformPoint(new Vector3(index == 0 ? -10.5f : 10.5f, Deck, 43.4f));
+            if (!Physics.Raycast(center + Vector3.up, Vector3.down, out var hit, 1.25f,
+                    Player.PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) ||
+                !hit.collider.transform.IsChildOf(active.transform) || hit.normal.y < .95f ||
+                Mathf.Abs(hit.point.y - center.y) > .1f) return false;
+            point = hit.point;
+            return true;
+        }
+
         void OnEnable() => active = this;
 
         internal static void Build(Megacity.Tower site, Transform parent, WorldAssets art,

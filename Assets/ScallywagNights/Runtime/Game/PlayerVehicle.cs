@@ -195,15 +195,29 @@ namespace ScallywagNights.Game
         }
         bool ExitSpot(float floor, out Vector3 spot)
         {
-            float halfWidth = box ? box.size.x * .5f * car.lossyScale.x : 1f;
-            var right = Quaternion.Euler(0, yawCar, 0) * Vector3.right;
-            for (int side = -1; side <= 1; side += 2)
+            var rotation = Quaternion.Euler(0, yawCar, 0);
+            var half = box ? Vector3.Scale(box.size, car.lossyScale) * .5f : Vector3.one;
+            return TryDismount(new Vector3(car.position.x, floor, car.position.z), rotation,
+                half.x + .9f, half.z + .9f, out spot);
+        }
+
+        internal static bool TryDismount(Vector3 floor, Quaternion rotation, float sideOffset, float endOffset, out Vector3 spot)
+        {
+            for (int door = 0; door < 4; door++)
             {
-                var candidate = car.position + right * (halfWidth + .9f) * side;
-                float ground = Ground(candidate, out bool water, out var normal, probeAbove: .02f);
-                if (water || normal.y < .7f || Mathf.Abs(ground - floor) > .75f) continue;
-                candidate.y = ground + .2f;
-                if (Physics.CheckCapsule(candidate + Vector3.up * .5f, candidate + Vector3.up * 1.6f, .35f,
+                var offset = door switch
+                {
+                    0 => Vector3.left * sideOffset,
+                    1 => Vector3.right * sideOffset,
+                    2 => Vector3.back * endOffset,
+                    _ => Vector3.forward * endOffset
+                };
+                var probe = floor + rotation * offset;
+                if (!Physics.Raycast(probe + Vector3.up * .75f, Vector3.down, out var hit, 1.5f,
+                        PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) || hit.normal.y < .7f ||
+                    hit.point.y < WorldData.Load().waterLevels.bay + .05f) continue;
+                var candidate = hit.point + Vector3.up * .12f;
+                if (Physics.CheckCapsule(candidate + Vector3.up * .36f, candidate + Vector3.up * 1.4f, .35f,
                     PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore)) continue;
                 spot = candidate;
                 return true;
@@ -212,11 +226,19 @@ namespace ScallywagNights.Game
             return false;
         }
 
+        bool CanTouchDown()
+        {
+            float surface = Ground(car.position, out bool water, out var normal, probeAbove: .02f);
+            float gap = car.position.y - surface;
+            return !water && normal.y > .7f && gap >= 0 && gap <= Hover + .55f &&
+                GameBootstrap.Instance.City.HasGroundNear(car.position);
+        }
+
         // Parked: the hover field powers down and the car lowers onto the road.
         void Settle(float dt)
         {
             if (settle >= 1) return; settle = Mathf.Min(1, settle + dt / 1.2f);
-            float g = Ground(parked.position, out _, out _, parked.GetComponent<BoxCollider>()); var p = parked.position; p.y = Mathf.Lerp(p.y, g + 0.05f, settle);
+            float g = Ground(parked.position, out _, out _, parked.GetComponent<BoxCollider>(), probeAbove: .02f); var p = parked.position; p.y = Mathf.Lerp(p.y, g + 0.05f, settle);
             var e = parked.eulerAngles; parked.SetPositionAndRotation(p, Quaternion.Euler(0, e.y, 0));
         }
 
@@ -241,8 +263,8 @@ namespace ScallywagNights.Game
             bool input = !pc.LookLocked && Cursor.lockState == CursorLockMode.Locked;
             if (input && Pressed() && !sinking)
             {
-                if (airborne) GameState.ShowBanner("Descend to land before getting out", 2f);
-                else if (Mathf.Abs(speed) > 7f) GameState.ShowBanner("Slow down to get out", 1.5f);
+                if (Mathf.Abs(speed) > 7f) GameState.ShowBanner("Slow down to get out", 1.5f);
+                else if (airborne && !CanTouchDown()) GameState.ShowBanner("Descend to a solid surface to land", 2f);
                 else { Exit(); return; }
             }
             if (input && !sinking && (!wrecked || airborne) && GameInput.Fly.WasPressedThisFrame())
@@ -254,8 +276,7 @@ namespace ScallywagNights.Game
                 }
                 else
                 {
-                    float surface = Ground(car.position, out bool waterBelow, out var surfaceNormal, probeAbove: .02f);
-                    if (!waterBelow && surfaceNormal.y > .7f && car.position.y - surface <= Hover + .35f)
+                    if (CanTouchDown())
                     {
                         airborne = false;
                         liftSpeed = 0;
@@ -338,17 +359,17 @@ namespace ScallywagNights.Game
             }
             if (!airborne && !sinking && step.sqrMagnitude > 0f)
             {
-                Ground(pos + step, out bool unsupported, out _);
+                Ground(pos + step, out bool unsupported, out _, probeAbove: pos.y > 10f ? .02f : 3f);
                 if (unsupported)
                 {
-                    Ground(pos, out bool alreadyUnsupported, out _);
+                    Ground(pos, out bool alreadyUnsupported, out _, probeAbove: pos.y > 10f ? .02f : 3f);
                     if (!alreadyUnsupported) { step = Vector3.zero; vel = Vector3.zero; speed = 0f; braking = true; }
                 }
             }
             pos += step;
 
             // hover suspension over the ground; no lift over water
-            float g = Ground(pos, out bool water, out var n, probeAbove: airborne ? .02f : 3f); OverWater = water;
+            float g = Ground(pos, out bool water, out var n, probeAbove: airborne || pos.y > 10f ? .02f : 3f); OverWater = water;
             if (!airborne && water && !sinking) { sinking = true; sinkT = 0; GameState.ShowBanner("NO GROUND · hover cars can't run on water", 3); }
             if (sinking)
             {
