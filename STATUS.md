@@ -1,5 +1,7 @@
 # Scallywag Nights (Unity): development status and continuation checkpoint
 
+The latest vertical-city work and remaining acceptance tests are recorded in [Vertical City implementation checkpoint](docs/VERTICAL_CITY_STATUS.md). The older entries below describe the original Unity migration.
+
 The owner's full brief is in `docs/MASTER_DIRECTIVE.md`. This file is the persistent backlog and checkpoint it
 asks for (§30): what is done, what was tested, what is blocked, and what comes next. Update it at the end of
 every session. Section numbers (§) refer to the directive.
