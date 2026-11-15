@@ -278,7 +278,10 @@ namespace ScallywagNights.Game
             float thr = mv.y;
             braking = hand || speed * thr < -0.01f;
             float top = profile.top * (boost ? 1.22f : 1f);
-            speed = StepSpeed(speed, thr, top, profile.accel * (boost ? 1.25f : 1f), profile.brake, hand, dt);
+            if (airborne && lift < 0f && Mathf.Abs(thr) < .05f && SkyportTower.OverLandingPad(car.position))
+                speed = Mathf.MoveTowards(speed, 0f, profile.brake * dt);
+            else
+                speed = StepSpeed(speed, thr, top, profile.accel * (boost ? 1.25f : 1f), profile.brake, hand, dt);
 
             steer = Mathf.MoveTowards(steer, mv.x, (Mathf.Abs(mv.x) > 0.05f ? 4f : 5f) * dt);
             float turn = Mathf.Lerp(76f, 25f, Mathf.Clamp01(Mathf.Abs(speed) / top)) * profile.turn;

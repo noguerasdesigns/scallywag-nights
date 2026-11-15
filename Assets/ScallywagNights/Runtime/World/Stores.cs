@@ -127,11 +127,15 @@ namespace ScallywagNights.World
                     }
                     return;
                 }
-                var (label, price) = Offer(current.d.category);
+                bool skyport = current.d.id.StartsWith(SkyportTower.StorePrefix, System.StringComparison.Ordinal);
+                string category = current.d.category;
+                if (skyport && category == "boutique") category = "vibes";
+                if (skyport && category == "electronics") category = "cyberclinic";
+                var (label, price) = Offer(category);
                 GameState.Prompt = label == null ? $"{Label(current.d.category)} · just browsing" : $"G · {label} · ${price}";
                 if (label != null && (Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame ||
                     elevated.ContainsKey(current.d.id) && !gb.Player.InputLocked && Player.GameInput.Interact.WasPressedThisFrame()))
-                    Buy(current.d.category, label, price, gb);
+                    Buy(category, label, price, gb);
             }
             else if (GameState.Prompt.Contains("browsing") || GameState.Prompt.Contains(" · $") ||
                 GameState.Prompt == "E / Y · Override skyline campaigns") GameState.Prompt = "";
@@ -141,6 +145,7 @@ namespace ScallywagNights.World
 
         static (string, int) Offer(string cat) => cat switch
         {
+            "vibes" => ("Buy the VIBES amber colorway", 20),
             "gun" or "pawn" => ("Buy ammo for every gun", 40),
             "pharmacy" or "clinic" => ("Patch up (full health)", 25),
             "cyberclinic" => ("Cyber-repair (full health)", 45),
@@ -158,6 +163,10 @@ namespace ScallywagNights.World
             GameState.Cash -= price; var actor = gb.Player.GetComponent<Actor>(); var wp = gb.Player.GetComponent<PlayerWeapons>();
             switch (cat)
             {
+                case "vibes":
+                    GameState.SetFlag(SkyportTower.ApparelFlag);
+                    CustomCharacters.ApplyTint(gb.Player.gameObject, 4);
+                    break;
                 case "gun": case "pawn": if (wp) for (int i = 1; i < wp.reserve.Length; i++) wp.reserve[i] = PlayerWeapons.Defs[i].mag * 6; break;
                 case "pharmacy": case "clinic": case "cyberclinic": if (actor) actor.health = actor.maxHealth; break;
                 case "cafeteria": case "bakery": case "fastfood": case "restaurant": if (actor) actor.health = Mathf.Min(actor.maxHealth, actor.health + 40); break;
@@ -182,7 +191,7 @@ namespace ScallywagNights.World
             // shell
             Box(R, new Vector3(0, 0.01f, D / 2), new Vector3(W, 0.06f, D), a.storeFloor, true);
             Box(R, new Vector3(0, H + 0.05f, D / 2), new Vector3(W, 0.1f, D), d.category == "nightclub" ? a.storeWalls[9] : a.storeCeiling, false);
-            Box(R, new Vector3(-W / 2 + 0.06f, H / 2, D / 2), new Vector3(0.12f, H, D), wall, true);
+            Box(R, new Vector3(-W / 2 + 0.06f, H / 2, D / 2), new Vector3(0.12f, H, D), d.id == SkyportTower.StorePrefix + "3" ? a.storeGlass : wall, true);
             Box(R, new Vector3(W / 2 - 0.06f, H / 2, D / 2), new Vector3(0.12f, H, D), wall, true);
             Box(R, new Vector3(0, H / 2, D - 0.06f), new Vector3(W, H, 0.12f), wall, true);
             // ceiling light panels
@@ -190,6 +199,9 @@ namespace ScallywagNights.World
             // fascia and sign above the shopfront, up to the building's ground-floor line
             Box(R, new Vector3(0, (H + top) / 2, -0.05f), new Vector3(W, top - H + 0.02f, 0.3f), a.storeTrim, true);
             var col = SignColour.TryGetValue(d.category, out var sc) ? sc : Color.HSVToRGB((d.seed % 360) / 360f, 0.55f, 1);
+            if (d.id == SkyportTower.StorePrefix + "0") col = new Color(1f, .18f, .76f);
+            if (d.id == SkyportTower.StorePrefix + "2") col = new Color(1f, .75f, .27f);
+            if (d.id == SkyportTower.StorePrefix + "3") col = new Color(1f, .28f, .67f);
             if (d.category == "nightclub") col = ClubVenue.SignColour(d.zone);   // clubs wear their district's territory colour
             var tex = PixelFont.CreateTexture(d.name, col, new Color(0.02f, 0.02f, 0.025f));
             float sh = Mathf.Min(top - H - 0.1f, 0.75f), sw = Mathf.Min(W * 0.86f, sh * tex.width / tex.height); sh = sw * tex.height / tex.width;

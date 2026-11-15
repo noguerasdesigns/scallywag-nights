@@ -105,6 +105,7 @@ namespace ScallywagNights.Game
             Completed = d.completed ?? new List<string>(); Flags = d.flags ?? new List<string>(); Tags = d.tags ?? new List<TagData>(); Damage = d.damage ?? new List<TagData>(); BuildingDamage.Restore();
             Reputation.Clear(); if (d.rep != null) foreach (var kv in d.rep) Reputation[kv.k] = kv.v; Fish.Clear(); if (d.fish != null) foreach (var kv in d.fish) Fish[kv.k] = kv.v;
             gb.Player.Teleport(new Vector3(d.x, d.y + 0.2f, d.z), d.yaw);
+            if (Flag(ScallywagNights.World.SkyportTower.ApparelFlag)) Characters.CustomCharacters.ApplyTint(gb.Player.gameObject, 4);
             var a = gb.Player.GetComponent<Actor>(); if (a) a.health = Mathf.Max(10, d.health);
             var w = gb.Player.GetComponent<PlayerWeapons>(); if (w && d.ammo != null && d.ammo.Length == w.ammo.Length) { w.ammo = d.ammo; w.reserve = d.reserve; w.owned = d.owned; w.Select(d.weapon); }
             Police.Heat = d.heat; Police.LastKnown = d.hasLastKnown ? new Vector3(d.lkx, 0, d.lkz) : (Vector3?)null; Police.LastSeen = d.heat > 0 ? Time.time - 30 : -99;

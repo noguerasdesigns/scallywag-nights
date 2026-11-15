@@ -342,6 +342,12 @@ namespace ScallywagNights.Game
                 GUI.color = new Color(0, 0, 0, 0.7f); GUI.DrawTexture(new Rect(c.x + 10, c.y - 10, 260, 20), white); GUI.color = Color.white;
                 GUI.Label(new Rect(c.x + 14, c.y - 10, 260, 20), (!j.story ? "JOB · " : j.lead == null ? "STORY · " : "PLAY AS " + j.who.ToUpperInvariant() + " · ") + j.title + (string.IsNullOrEmpty(j.who) || j.lead != null ? "" : "  (" + j.who + ")"), jl);
             }
+            if (Megacity.Data != null && Megacity.Data.All.Find(t => t.id == SkyportTower.Site) is { } skyport)
+            {
+                var point = M(skyport.At(SkyportTower.Deck));
+                MapPip(point, new Color(.27f, .94f, 1f), 9);
+                GUI.Label(new Rect(point.x + 8, point.y - 10, 220, 20), "SKYPORT TOWER · 210 M", jl);
+            }
             if (ms && ms.Marker.HasValue) { var c = M(ms.Marker.Value); GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 9, c.y - 9, 18, 18), white); GUI.color = new Color(1f, 0.8f, 0.1f); GUI.DrawTexture(new Rect(c.x - 7, c.y - 7, 14, 14), white); GUI.color = Color.white; GUI.Label(new Rect(c.x + 12, c.y - 10, 300, 20), "OBJECTIVE · " + (ms.Current != null ? ms.Current.title : ""), jl); }
             GUI.color = new Color(0f, 0.95f, 1f); GUI.DrawTexture(new Rect(r.x + (p.x - mx0) * kx - 5, r.y + s - (p.z - mz0) * kx - 5, 10, 10), white); GUI.color = Color.white;
             GUI.Label(new Rect(W - 420, H - 34, 400, 24), "Gold = story start · Cyan = side job · Yellow = current objective", small);

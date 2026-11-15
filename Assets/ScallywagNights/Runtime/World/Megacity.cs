@@ -105,7 +105,7 @@ namespace ScallywagNights.World
                 foreach (var t in list)
                 {
                     if (rejectedCells.Contains(t.cell)) continue;
-                    float cap = t.top + (t.commerce == 0 ? 20f : 8f);
+                    float cap = t.id == SkyportTower.Site ? SkyportTower.Crown : t.top + (t.commerce == 0 ? 20f : 8f);
                     if (Mathf.Max(a.y, b.y) + radius < t.baseY || Mathf.Min(a.y, b.y) - radius > cap) continue;
                     var inv = Quaternion.Inverse(t.Rotation);
                     Vector3 origin = t.At(0);
@@ -140,6 +140,8 @@ namespace ScallywagNights.World
             {
                 BuildTower(t, assets, high, low, section, collisions, windows);
                 bounds.Encapsulate(t.At(t.top + 20));
+                if (t.id == SkyportTower.Site)
+                    SkyportTower.Build(t, section, assets, high, low, collisions, ref bounds);
             }
             windows.bounds = bounds;
             windowCells[key] = windows;
