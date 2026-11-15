@@ -57,9 +57,9 @@ namespace ScallywagNights.Player
             }
             if (!weapons) TryGetComponent(out weapons);
             // Never fall through the world: hold still while the streamed ground here has no collider yet.
-            if (!Flying && CityStreamer.Instance != null && transform.position.y < 3 && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
+            if (!SecureSites.SecureSiteManager.Inside && !Flying && CityStreamer.Instance != null && transform.position.y < 3 && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
             Vector2 move = InputLocked ? Vector2.zero : GameInput.Move.ReadValue<Vector2>();
-            if (!InputLocked && GameInput.Fly.WasPressedThisFrame()) SetFlying(!Flying);
+            if (!SecureSites.SecureSiteManager.Inside && !InputLocked && GameInput.Fly.WasPressedThisFrame()) SetFlying(!Flying);
             if (!InputLocked && GameInput.Crouch.WasPressedThisFrame() && !Flying) Crouching = !Crouching;
             bool sprintHeld = !InputLocked && GameInput.Sprint.IsPressed();
             var kbd = UnityEngine.InputSystem.Keyboard.current;
@@ -108,7 +108,7 @@ namespace ScallywagNights.Player
             cc.Move(velocity * dt);
 
             // Fell into the bay or off the map: back to the nearest safe ground (the original respawns at the kerb).
-            if (transform.position.y < -12) { cc.enabled = false; transform.position = WorldData.Load().StreetSpawn + Vector3.up; cc.enabled = true; velocity = Vector3.zero; }
+            if (!SecureSites.SecureSiteManager.Inside && transform.position.y < -12) { cc.enabled = false; transform.position = WorldData.Load().StreetSpawn + Vector3.up; cc.enabled = true; velocity = Vector3.zero; }
 
             if (animator)
             {

@@ -16,16 +16,18 @@ namespace ScallywagNights.World
         float height, goal, position, velocity;
         string prompt;
         PlayerController rider;
+        bool requiresStreamedGround = true;
         Vector3 riderOffset;
 
         internal static void Create(Transform parent, Vector3 lower, float travel, Quaternion rotation,
-            string floorA, string floorB)
+            string floorA, string floorB, bool requiresStreamedGround = true)
         {
             var root = new GameObject("Two-stop elevator");
             root.transform.SetParent(parent, false);
             root.transform.SetPositionAndRotation(lower, rotation);
             var lift = root.AddComponent<VerticalLift>();
             lift.bottom = lower;
+            lift.requiresStreamedGround = requiresStreamedGround;
             lift.heading = rotation;
             lift.height = travel;
             lift.labels[0] = floorA;
@@ -61,7 +63,7 @@ namespace ScallywagNights.World
         void Update()
         {
             var gb = GameBootstrap.Instance;
-            if (!gb || !gb.Player || !gb.City || !gb.City.HasGroundNear(bottom)) return;
+            if (!gb || !gb.Player || !gb.City || (requiresStreamedGround && !gb.City.HasGroundNear(bottom))) return;
             var player = gb.Player;
             bool moving = Mathf.Abs(goal - position) > 0.015f;
             if (moving)

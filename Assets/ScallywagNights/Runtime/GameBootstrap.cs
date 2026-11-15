@@ -29,6 +29,7 @@ namespace ScallywagNights
             { var cc = Story.Canon.Character(CharacterId); if (cc == null || !cc.playable) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // stale or unknown id → default
             Player = SpawnPlayer(CharacterId, world.StreetSpawn, 180f);
             City.focus = Player.transform;
+            gameObject.AddComponent<SecureSites.SecureSiteManager>();
             new GameObject("Street Lights").AddComponent<StreetLights>();
             new GameObject("Landmarks").AddComponent<Landmarks>();
             new GameObject("Street Props").AddComponent<StreetProps>();

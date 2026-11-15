@@ -155,7 +155,7 @@ namespace ScallywagNights.Game
                 }
                 GUI.color = Color.white; GUI.Label(new Rect(mr.xMax - 18, mr.y + 2, 20, 20), "N", mid);
             }
-            GUI.Label(new Rect(20, 246, 400, 30), ocean?.Name ?? district, big);
+            GUI.Label(new Rect(20, 246, 400, 30), ocean?.Name ?? SecureSites.SecureSiteManager.Location ?? district, big);
             if (ocean != null) GUI.Label(new Rect(20, 272, 400, 22), $"{-p.y:F0} m deep · {ocean.Region}", small);
             else if (Time.unscaledTime > nextStreet) { nextStreet = Time.unscaledTime + 0.5f; street = StreetNames.Nearest(p); }
             if (ocean == null && !string.IsNullOrEmpty(street)) GUI.Label(new Rect(20, 272, 400, 22), street, small);
