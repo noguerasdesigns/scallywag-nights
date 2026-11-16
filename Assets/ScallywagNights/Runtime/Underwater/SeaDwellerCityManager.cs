@@ -22,6 +22,7 @@ namespace ScallywagNights.Underwater
         SeaSettlement site;
         GameObject city, access;
         SeaCityLife life;
+        SouthBeach drownedDistrict;
         ConcordSecurityGate security;
         PlayerController swimmer;
         Vector3 shore, arrivalRecovery;
@@ -43,6 +44,7 @@ namespace ScallywagNights.Underwater
                 return;
             }
             if(site==null) DiscoverAccess(player,game.City);
+            if (drownedDistrict) drownedDistrict.Focus(player.transform.position);
             if(player.Frozen || player.InputLocked || Cursor.lockState!=CursorLockMode.Locked)
             {
                 Offer(null);
@@ -61,6 +63,17 @@ namespace ScallywagNights.Underwater
                     }
                 }
                 else Offer(null);
+                return;
+            }
+
+            if (site.IsSouthBeach)
+            {
+                var dock = SouthBeach.Dock(site);
+                bool near = (p - dock).sqrMagnitude < 4.5f * 4.5f;
+                var service = !near && life ? life.Interact(p,GameInput.Interact.WasPressedThisFrame()) : null;
+                Offer(near ? "E / Y · Board submarine to Rivermouth" : service);
+                if (near && GameInput.Interact.WasPressedThisFrame())
+                    StartCoroutine(Travel(player, SeaSettlement.Chart[0]));
                 return;
             }
 
@@ -125,6 +138,13 @@ namespace ScallywagNights.Underwater
         internal Vector3 Confine(Vector3 point)
         {
             var horizontal=Vector3.ProjectOnPlane(point-site.Floor,Vector3.up);
+            if (site.IsSouthBeach)
+            {
+                var b = SouthBeach.Data.bounds;
+                horizontal.x = Mathf.Clamp(horizontal.x,b[0]+1,b[2]-1);
+                horizontal.z = Mathf.Clamp(horizontal.z,b[1]+1,b[3]-1);
+                return site.Floor + horizontal + Vector3.up * Mathf.Clamp(point.y-site.Floor.y,-1.65f,site.Depth-6f);
+            }
             horizontal.x=Mathf.Clamp(horizontal.x,-site.Radius*1.06f,site.Radius*1.06f);
             horizontal.z=Mathf.Clamp(horizontal.z,-site.Radius*1.06f,site.Radius*1.06f);
             return site.Floor+horizontal+Vector3.up*Mathf.Clamp(point.y-site.Floor.y,.04f,Mathf.Min(150,site.Depth-20));
@@ -169,25 +189,46 @@ namespace ScallywagNights.Underwater
             }
 
             GameState.ShowBanner("Pressure transfer · "+destination.Name,3f);
+            var incoming = new GameObject("SeaDweller · " + destination.Name);
+            incoming.transform.SetParent(transform,false);
+            incoming.transform.position=destination.Floor;
+            var south = destination.IsSouthBeach ? incoming.AddComponent<SouthBeach>() : null;
+            if (south)
+            {
+                yield return south.Build(destination);
+                if (!south.Ready)
+                {
+                    Destroy(incoming);
+                    transferring = false;
+                    if (player) player.Frozen = false;
+                    GameState.ShowBanner("South Beach docking route unavailable", 4f);
+                    yield break;
+                }
+            }
             if(city)
             {
                 city.SetActive(false);
                 Destroy(city);
             }
+            city=incoming;
             site=destination;
-            city=new GameObject("SeaDweller · "+site.Name);
-            city.transform.SetParent(transform,false);
-            city.transform.position=site.Floor;
-            var builder=city.AddComponent<SeaCityBuilder>();
-            yield return builder.Build(site);
-            security=builder.Security;
+            drownedDistrict=south;
+            life=null;
+            security=null;
+            if (!south)
+            {
+                var builder=city.AddComponent<SeaCityBuilder>();
+                yield return builder.Build(site);
+                security=builder.Security;
+            }
             Physics.SyncTransforms();
             if(!player) { Retire(); transferring=false; yield break; }
             arrivalRecovery=site.Arrival;
             var environment=city.AddComponent<SeaEnvironment>();
             environment.Setup(site,player.transform);
             life=city.AddComponent<SeaCityLife>();
-            life.Setup(site);
+            if (south) life.SetupHistoric(site,south);
+            else life.Setup(site);
             player.Teleport(arrivalRecovery,0);
             player.Frozen=false;
             transferring=false;
@@ -211,6 +252,7 @@ namespace ScallywagNights.Underwater
             city=null;
             site=null;
             life=null;
+            drownedDistrict=null;
             security=null;
             swimmer=null;
             Offer(null);

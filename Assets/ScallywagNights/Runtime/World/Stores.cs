@@ -36,6 +36,7 @@ namespace ScallywagNights.World
         public int ShopperCount { get; private set; }
         readonly Dictionary<string, (StoreData store, float elevation)> elevated = new();
         readonly Dictionary<string, Live> live = new Dictionary<string, Live>();
+        MirrorCity realm;
         WorldData w; WorldAssets a; float nextScan; Live current;
         public int Built => live.Count;
         public int Total => w != null && w.stores != null ? w.stores.Length : 0;
@@ -86,27 +87,40 @@ namespace ScallywagNights.World
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null || w?.stores == null || a == null || a.cube == null) return;
             var p = gb.Player.transform.position;
+            var activeRealm = MirrorCity.ActiveStreet;
+            if (realm != activeRealm)
+            {
+                foreach (var room in new List<Live>(live.Values)) Unload(room);
+                current = null;
+                realm = activeRealm;
+                nextScan = 0;
+            }
+            var source = realm ? realm.SourcePosition(p) : p;
+            bool GroundReady(Vector3 at) => realm ? realm.GroundReady(at) : CityStreamer.Instance == null || CityStreamer.Instance.HasGroundNear(at);
             bool scan = Time.time > nextScan;
             if (scan)
             {
                 nextScan = Time.time + 0.5f; int budget = 3;
                 foreach (var s in w.stores)
                 {
-                    float dx = s.origin[0] - p.x, dz = s.origin[1] - p.z, d2 = dx * dx + dz * dz;
+                    float dx = s.origin[0] - source.x, dz = s.origin[1] - source.z, d2 = dx * dx + dz * dz;
                     bool has = live.TryGetValue(s.id, out var l);
-                    if (!has && d2 < buildRadius * buildRadius && budget-- > 0 && (CityStreamer.Instance == null || CityStreamer.Instance.HasGroundNear(new Vector3(s.origin[0], 0, s.origin[1])))) live[s.id] = Build(s);
+                    var at = new Vector3(s.origin[0],0,s.origin[1]);
+                    if (!has && d2 < buildRadius * buildRadius && budget-- > 0 &&
+                        GroundReady(realm ? realm.StreetPosition(at) : at)) live[s.id] = Build(s);
                     else if (has && d2 > keepRadius * keepRadius) Unload(l);
                 }
                 int deckBudget = 2;
                 foreach (var (store, elevation) in elevated.Values)
                 {
                     var at = new Vector3(store.origin[0], elevation, store.origin[1]);
+                    if (realm) at = realm.StreetPosition(at);
                     float distance = (p - at).sqrMagnitude;
                     if (live.TryGetValue(store.id, out var room))
                     {
                         if (distance > keepRadius * keepRadius) Unload(room);
                     }
-                    else if (distance < 60f * 60f && deckBudget > 0 && CityStreamer.Instance.HasGroundNear(at))
+                    else if (distance < 60f * 60f && deckBudget > 0 && GroundReady(at))
                     {
                         live[store.id] = Build(store, elevation);
                         deckBudget--;
@@ -342,7 +356,13 @@ namespace ScallywagNights.World
         {
             var root = new GameObject("Store · " + d.name); root.transform.SetParent(transform, false);
             var fwd = new Vector3(d.inward[0], 0, d.inward[1]).normalized;
-            root.transform.SetPositionAndRotation(new Vector3(d.origin[0], elevation, d.origin[1]), Quaternion.LookRotation(fwd));
+            var at = new Vector3(d.origin[0],elevation,d.origin[1]);
+            if (realm)
+            {
+                at = realm.StreetPosition(at);
+                fwd = MirrorCity.ReflectDirection(fwd);
+            }
+            root.transform.SetPositionAndRotation(at,Quaternion.LookRotation(fwd));
             var l = new Live { d = d, root = root };
             bool brickellFrontage = d.zone == 1 && elevation < 2f;
             float W = d.width, D = Mathf.Max(6, d.depth), H = Mathf.Clamp(d.height, 3.1f, 4.1f), top = 4.2f;

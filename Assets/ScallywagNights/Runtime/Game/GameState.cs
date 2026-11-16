@@ -65,7 +65,7 @@ namespace ScallywagNights.Game
         public static SaveData Snapshot()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return null;
-            var p = Underwater.SeaDwellerCityManager.SavePosition(SecureSites.SecureSiteManager.SavePosition(gb.Player.transform.position)); var w = gb.Player.GetComponent<PlayerWeapons>(); var a = gb.Player.GetComponent<Actor>();
+            var p = ScallywagNights.World.MirrorCity.SavePosition(Underwater.SeaDwellerCityManager.SavePosition(SecureSites.SecureSiteManager.SavePosition(gb.Player.transform.position))); var w = gb.Player.GetComponent<PlayerWeapons>(); var a = gb.Player.GetComponent<Actor>();
             var d = new SaveData { character = gb.CharacterId, campaign = Campaign, x = p.x, y = p.y, z = p.z, yaw = gb.Player.Yaw, cash = Cash, health = a ? a.health : 100, savedAt = DateTime.Now.ToString("s"), completed = new List<string>(Completed), flags = new List<string>(Flags), tags = new List<TagData>(Tags), damage = new List<TagData>(Damage) };
             foreach (var kv in Reputation) d.rep.Add(new KV { k = kv.Key, v = kv.Value }); foreach (var kv in Fish) d.fish.Add(new KV { k = kv.Key, v = kv.Value });
             if (w) { d.weapon = w.Current; d.ammo = (int[])w.ammo.Clone(); d.reserve = (int[])w.reserve.Clone(); d.owned = (bool[])w.owned.Clone(); }
@@ -77,7 +77,7 @@ namespace ScallywagNights.Game
         {
             if (TestMode) { if (!quiet) ShowBanner("Play-test mode · saving is off"); return false; }
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return false;
-            var p = Underwater.SeaDwellerCityManager.SavePosition(SecureSites.SecureSiteManager.SavePosition(gb.Player.transform.position)); var w = gb.Player.GetComponent<PlayerWeapons>(); var a = gb.Player.GetComponent<Actor>();
+            var p = ScallywagNights.World.MirrorCity.SavePosition(Underwater.SeaDwellerCityManager.SavePosition(SecureSites.SecureSiteManager.SavePosition(gb.Player.transform.position))); var w = gb.Player.GetComponent<PlayerWeapons>(); var a = gb.Player.GetComponent<Actor>();
             var d = new SaveData { character = gb.CharacterId, campaign = Campaign, x = p.x, y = p.y, z = p.z, yaw = gb.Player.Yaw, cash = Cash, health = a ? a.health : 100, savedAt = DateTime.Now.ToString("s"), completed = new List<string>(Completed), flags = new List<string>(Flags), tags = new List<TagData>(Tags), damage = new List<TagData>(Damage) };
             foreach (var kv in Reputation) d.rep.Add(new KV { k = kv.Key, v = kv.Value }); foreach (var kv in Fish) d.fish.Add(new KV { k = kv.Key, v = kv.Value });
             if (w) { d.weapon = w.Current; d.ammo = w.ammo; d.reserve = w.reserve; d.owned = w.owned; }

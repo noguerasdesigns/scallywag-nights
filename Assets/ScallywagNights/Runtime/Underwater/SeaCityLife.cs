@@ -16,6 +16,7 @@ namespace ScallywagNights.Underwater
             internal Transform body, tail;
             internal Vector3[] route;
             internal int next;
+            internal string routeId;
             internal float phase, pause;
         }
 
@@ -32,22 +33,22 @@ namespace ScallywagNights.Underwater
         SeaSettlement site;
         Transform merchant, envoy;
         Transform shuttle, distantAnimal, distantTail;
+        SouthBeach historic;
+        Material historicSkin;
+        Material[] historicColors;
+        float nextPatrol;
+        int rotationSeed;
         float nextTick, lastTick;
         const string Cargo = "abyssal_concord_cargo_in_transit";
         const string Delivered = "abyssal_concord_first_delivery";
-        internal int Population => residents.Count+2;
+        internal int Population => residents.Count+(merchant ? 1 : 0)+(envoy ? 1 : 0);
         internal int Vessels => traffic.Count;
 
         internal void Setup(SeaSettlement settlement)
         {
             site=settlement;
-            ellipsoid=CreateEllipsoid();
-            var skin=Pigment(WorldAssets.Instance.metalDark,new Color(.12f,.31f,.32f),new Color(.026f,.12f,.13f));
+            PrepareAppearance(out var skin,out var variants);
             var hull=Pigment(WorldAssets.Instance.metalDark,new Color(.10f,.18f,.27f),new Color(.05f,.14f,.2f));
-            Color[] colors={new(.19f,.84f,1),new(.21f,1,.76f),new(.91f,.52f,.20f),new(.38f,.21f,1),
-                new(.85f,.35f,.65f),new(.14f,.91f,.60f),new(.98f,.72f,.30f)};
-            var variants=new Material[colors.Length];
-            for(int i=0;i<variants.Length;i++) variants[i]=Pigment(WorldAssets.Instance.neonCyan,colors[i],colors[i]*1.28f);
 
             merchant=Swimmer("Nereid trade liaison",Breed.Nereid,site.Floor+new Vector3(-5,1,-23),skin,variants[1],out _);
             envoy=Swimmer(site.Style==SeaArchitecture.Royal ? "King Thalor Vex" : "Abyssal Concord envoy",
@@ -80,6 +81,81 @@ namespace ScallywagNights.Underwater
                 traffic.Add(new Vessel{body=root,radius=42+i*8,phase=i*1.35f,speed=.11f+i*.022f,elevation=site.Style==SeaArchitecture.Royal?92+i*5:68+i*5});
             }
             Tick(0,0);
+        }
+
+        void PrepareAppearance(out Material skin,out Material[] variants)
+        {
+            ellipsoid=CreateEllipsoid();
+            skin=Pigment(WorldAssets.Instance.metalDark,new Color(.12f,.31f,.32f),new Color(.026f,.12f,.13f));
+            Color[] colors={new(.19f,.84f,1),new(.21f,1,.76f),new(.91f,.52f,.20f),new(.38f,.21f,1),
+                new(.85f,.35f,.65f),new(.14f,.91f,.60f),new(.98f,.72f,.30f)};
+            variants=new Material[colors.Length];
+            for(int i=0;i<variants.Length;i++) variants[i]=Pigment(WorldAssets.Instance.neonCyan,colors[i],colors[i]*1.28f);
+
+        }
+
+        internal void SetupHistoric(SeaSettlement settlement,SouthBeach district)
+        {
+            site=settlement;
+            historic=district;
+            PrepareAppearance(out historicSkin,out historicColors);
+            var dock=SouthBeach.Dock(site);
+            merchant=Swimmer("Ocean Drive SeaDweller medic",Breed.Nereid,
+                dock+new Vector3(-.6f,.42f,6.4f),historicSkin,historicColors[1],out _);
+            envoy=Swimmer("South Beach SeaDweller guide",Breed.Sirenth,
+                dock+new Vector3(1f,.48f,-6.9f),historicSkin,historicColors[6],out _);
+            var hull=Pigment(WorldAssets.Instance.metalDark,new Color(.10f,.19f,.24f),new Color(.04f,.16f,.18f));
+            shuttle=Submersible("Ocean Drive ferry",6.4f,hull,historicColors[1]);
+            shuttle.SetPositionAndRotation(dock+new Vector3(0,5.1f,-2.8f),Quaternion.identity);
+        }
+
+        void HistoricPatrols(Vector3 player,float now)
+        {
+            if(now<nextPatrol)return;
+            nextPatrol=now+.42f;
+            for(int i=residents.Count-1;i>=0;i--)
+            {
+                var unit=residents[i];
+                if(unit.body && (unit.body.position-player).sqrMagnitude<205f*205f && historic.Supports(unit.body.position))continue;
+                if(unit.body)Destroy(unit.body.gameObject);
+                residents.RemoveAt(i);
+            }
+            if (residents.Count>=14)return;
+            var roads=SouthBeach.Data.roads;
+            RoadData candidate=null;
+            Vector3 start=default,end=default;
+            int seen=0;
+            foreach(var road in roads)
+            {
+                if(road.highway is "footway" or "service" or "path" or "cycleway")continue;
+                var pts=road.pts;
+                for(int i=2;i<pts.Length;i+=2)
+                {
+                    var a=site.Floor+new Vector3(pts[i-2],3.6f,pts[i-1]);
+                    var b=site.Floor+new Vector3(pts[i],3.6f,pts[i+1]);
+                    float length=Vector3.Distance(a,b);
+                    if(length<14)continue;
+                    var center=(a+b)*.5f;
+                    float distance=(center-player).sqrMagnitude;
+                    if(distance>125f*125f || distance<7f*7f || !historic.Supports(center))continue;
+                    bool reserved=false;
+                    foreach(var unit in residents)
+                        if(unit.routeId==road.id || (unit.body.position-center).sqrMagnitude<7f*7f) { reserved=true;break; }
+                    if(reserved || Random.Range(0,++seen)!=0)continue;
+                    candidate=road;
+                    start=Vector3.Lerp(a,b,.2f);
+                    end=Vector3.Lerp(a,b,.8f);
+                }
+            }
+            if(candidate==null)return;
+            var delta=end-start;
+            if(Physics.CheckSphere(start,.8f,Player.PlayerCamera.WorldMask,QueryTriggerInteraction.Ignore) ||
+                Physics.SphereCast(start,.8f,delta.normalized,out _,delta.magnitude,Player.PlayerCamera.WorldMask,
+                    QueryTriggerInteraction.Ignore))return;
+            var breed=(Breed)(rotationSeed++%historicColors.Length);
+            var model=Swimmer("South Beach "+breed,breed,start,historicSkin,historicColors[(int)breed],out var tail);
+            model.rotation=Quaternion.LookRotation(delta.normalized);
+            residents.Add(new Resident {body=model,tail=tail,route=new[]{start,end},routeId=candidate.id,next=1,phase=rotationSeed*.7f});
         }
 
         Transform Submersible(string name,float size,Material hull,Material glow)
@@ -191,12 +267,15 @@ namespace ScallywagNights.Underwater
 
         void Tick(float now,float dt)
         {
-            var player=GameBootstrap.Instance.Player.transform.position;
+            var game=GameBootstrap.Instance;
+            if(!game || !game.Player)return;
+            var player=game.Player.transform.position;
+            if(historic)HistoricPatrols(player,now);
             foreach(var unit in residents)
             {
                 if((player-unit.body.position).sqrMagnitude>160*160) continue;
                 unit.tail.localRotation=Quaternion.Euler(0,Mathf.Sin(now*4.7f+unit.phase)*26f,0);
-                if(now<unit.pause) continue;
+                if(now<unit.pause || historic && (unit.body.position-player).sqrMagnitude<1.7f*1.7f) continue;
                 var delta=unit.route[unit.next]-unit.body.position;
                 if(delta.sqrMagnitude<.36f)
                 {
@@ -218,6 +297,7 @@ namespace ScallywagNights.Underwater
                 unit.body.rotation=Quaternion.Slerp(unit.body.rotation,Quaternion.LookRotation(direction),dt*3);
             }
 
+            if (!distantAnimal) return;
             float phase=now*.035f+.66f;
             var migration=new Vector3(Mathf.Sin(phase)*98,74+Mathf.Sin(phase*2)*5,Mathf.Cos(phase)*98);
             distantAnimal.SetPositionAndRotation(site.Floor+migration,
@@ -235,7 +315,7 @@ namespace ScallywagNights.Underwater
 
         internal string Interact(Vector3 position,bool pressed)
         {
-            if((merchant.position-position).sqrMagnitude<3.1f*3.1f)
+            if(merchant && (merchant.position-position).sqrMagnitude<3.1f*3.1f)
             {
                 if(site.Style==SeaArchitecture.Trade && !GameState.Flags.Contains(Cargo) && !GameState.Done(Delivered))
                 {
@@ -261,7 +341,7 @@ namespace ScallywagNights.Underwater
                 return "E / Y · Nereid merchant · pressure tonic $12";
             }
 
-            if((envoy.position-position).sqrMagnitude>=3.4f*3.4f) return null;
+            if(!envoy || (envoy.position-position).sqrMagnitude>=3.4f*3.4f) return null;
             bool royal=site.Style==SeaArchitecture.Royal;
             if(pressed)
             {
@@ -271,10 +351,12 @@ namespace ScallywagNights.Underwater
                     GameState.Cash+=70;
                     GameState.ShowBanner("Thalor Vex · Cargo received under the Accord. $70 paid.",6);
                 }
+                else if(historic) GameState.ShowBanner("South Beach guide · The marked swim lanes follow Ocean Drive and the old streets.",5);
                 else GameState.ShowBanner(royal ? "Thalor Vex · The Accord stands. Be welcome in Nerevath."
                     : "Abyssal Concord · We are at peace with Scallywag Industries.",5);
             }
-            return royal ? "E / Y · Speak with King Thalor Vex" : "E / Y · Speak with the Accord envoy";
+            return historic ? "E / Y · Speak with the South Beach guide" :
+                royal ? "E / Y · Speak with King Thalor Vex" : "E / Y · Speak with the Accord envoy";
         }
 
         static Mesh CreateEllipsoid()

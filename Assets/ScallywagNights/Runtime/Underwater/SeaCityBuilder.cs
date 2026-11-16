@@ -34,7 +34,7 @@ namespace ScallywagNights.Underwater
             alternate = Tint(art.neonPink, Color.Lerp(site.Glow,new Color(.8f,.27f,.69f),.55f), new Color(.7f,.2f,.4f) * 1.5f);
             Begin("Arrival docks and central avenue", site.Floor);
             Box(site.Floor + Vector3.down * 1.6f, new Vector3(site.Radius * 2.2f,3,site.Radius * 2.2f), floor, true);
-            Box(site.Floor + new Vector3(0,.2f,-34), new Vector3(30,.6f,15), shell, true, true);
+            Box(site.Floor + new Vector3(0,.2f,-34), new Vector3(34,.6f,15), shell, true, true);
             Box(site.Floor + new Vector3(0,.18f,-5), new Vector3(8,.5f,47), edge, true, true);
             for(int i=0;i<SeaSettlement.Chart.Length;i++)
             {

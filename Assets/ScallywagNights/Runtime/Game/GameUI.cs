@@ -14,7 +14,7 @@ namespace ScallywagNights.Game
         enum Panel { None, Phone, Pause, Map, Creator }
         CharacterCreator creator;
         Panel panel; int phoneTab; Vector2 scroll; bool help = true;
-        GUIStyle big, small, mid, box, streetMini, streetMap; string street; float nextStreet; Texture2D map, white; WorldData world; string district = ""; float nextZone;
+        GUIStyle big, small, mid, box, streetMini, streetMap; string street; float nextStreet; Texture2D map, white, southChart, mirrorChart; WorldData world; string district = ""; float nextZone;
         float mx0, mz0, mScale;   // map: pixels per metre
         const int MiniPx = 220; const float MiniScale = 0.62f;   // minimap pixels per metre
         Texture2D mini; Color32[] miniPx; float nextMini; float[] roadBox;
@@ -125,11 +125,14 @@ namespace ScallywagNights.Game
             if (Time.unscaledTime > nextZone) { nextZone = Time.unscaledTime + 0.5f; district = world.ZoneName(p.x, p.z); }
 
             var ocean = Underwater.SeaDwellerCityManager.CurrentSite;
+            var mirror = MirrorCity.ActiveStreet;
             // ---- minimap (north up; the arrow turns with the character) ----
             var mr = new Rect(20, 20, 220, 220); GUI.color = new Color(0, 0, 0, 0.8f); GUI.DrawTexture(new Rect(mr.x - 4, mr.y - 4, mr.width + 8, mr.height + 8), white); GUI.color = Color.white;
-            if (ocean != null) UnderwaterChart(mr, p, ocean, false);
+            if (mirror) DistrictChart(mr, p, null, mirror, false);
+            else if (ocean?.IsSouthBeach == true) DistrictChart(mr, p, ocean, null, false);
+            else if (ocean != null) UnderwaterChart(mr, p, ocean, false);
             else if (Time.unscaledTime > nextMini) { nextMini = Time.unscaledTime + 0.15f; DrawMini(p); }
-            if (ocean == null && mini)
+            if (ocean == null && !mirror && mini)
             {
                 GUI.DrawTexture(mr, mini);
                 { var pp = p; var c0 = mr.center; GUI.BeginGroup(mr); StreetNames.DrawLabels(new Rect(8, 8, mr.width - 16, mr.height - 16), q => new Vector2(mr.width / 2 + (q.x - pp.x) * MiniScale, mr.height / 2 - (q.y - pp.z) * MiniScale), 5, false, streetMini); GUI.EndGroup(); }
@@ -161,10 +164,10 @@ namespace ScallywagNights.Game
                 }
                 GUI.color = Color.white; GUI.Label(new Rect(mr.xMax - 18, mr.y + 2, 20, 20), "N", mid);
             }
-            GUI.Label(new Rect(20, 246, 400, 30), ocean?.Name ?? SecureSites.SecureSiteManager.Location ?? district, big);
+            GUI.Label(new Rect(20, 246, 400, 30), mirror ? "Mirror City" : ocean?.Name ?? SecureSites.SecureSiteManager.Location ?? district, big);
             if (ocean != null) GUI.Label(new Rect(20, 272, 400, 22), $"{-p.y:F0} m deep · {ocean.Region}", small);
-            else if (Time.unscaledTime > nextStreet) { nextStreet = Time.unscaledTime + 0.5f; street = StreetNames.Nearest(p); }
-            if (ocean == null && !string.IsNullOrEmpty(street)) GUI.Label(new Rect(20, 272, 400, 22), street, small);
+            else if (!mirror && Time.unscaledTime > nextStreet) { nextStreet = Time.unscaledTime + 0.5f; street = StreetNames.Nearest(p); }
+            if (ocean == null && !mirror && !string.IsNullOrEmpty(street)) GUI.Label(new Rect(20, 272, 400, 22), street, small);
 
             // ---- vitals ----
             if (actor) Bar(new Rect(20, H - 46, 240, 18), actor.health / actor.maxHealth, new Color(0.2f, 0.9f, 0.4f));
@@ -314,9 +317,93 @@ namespace ScallywagNights.Game
             GUI.Label(new Rect(area.x+16,area.yMax-45,area.width-32,24), "Gold · You    White · Landmark    Green · Transit berths", small);
         }
 
+        void DistrictChart(Rect area, Vector3 player, Underwater.SeaSettlement ocean, MirrorCity mirror, bool full)
+        {
+            bool reflection = mirror;
+            var info = reflection ? null : Underwater.SouthBeach.Data;
+            var bounds = reflection ? world.bounds : info.bounds;
+            var roads = reflection ? world.roads : info.roads;
+            const int pixels = 1024;
+            float span = Mathf.Max(bounds[2]-bounds[0],bounds[3]-bounds[1]);
+            float px = pixels/span;
+            float left = reflection ? -bounds[2] : bounds[0];
+            float bottom = bounds[1];
+            Vector2 Project(float x, float z) => new(((reflection ? -x : x)-left)*px,(z-bottom)*px);
+            var chart = reflection ? mirrorChart : southChart;
+            if (!chart)
+            {
+                var data = new Color32[pixels*pixels];
+                System.Array.Fill(data, reflection ? new Color32(11,9,28,255) : new Color32(7,27,39,255));
+                foreach (var road in roads)
+                {
+                    bool main = road.highway is "primary" or "secondary" or "trunk" or "tertiary" or "motorway";
+                    var tint = main ? new Color32(104,224,233,255) : new Color32(75,112,139,255);
+                    for (int i=2;i<road.pts.Length;i+=2)
+                    {
+                        var a=Project(road.pts[i-2],road.pts[i-1]);
+                        var b=Project(road.pts[i],road.pts[i+1]);
+                        Line(data,pixels,a.x,a.y,b.x,b.y,tint,main);
+                    }
+                }
+                if (info != null)
+                    for (int i=2;i<info.shoreline.Length;i+=2)
+                    {
+                        var a=Project(info.shoreline[i-2],info.shoreline[i-1]);
+                        var b=Project(info.shoreline[i],info.shoreline[i+1]);
+                        Line(data,pixels,a.x,a.y,b.x,b.y,new Color32(42,137,132,255),false);
+                    }
+                chart=new Texture2D(pixels,pixels,TextureFormat.RGBA32,false) { wrapMode=TextureWrapMode.Clamp };
+                chart.SetPixels32(data);
+                chart.Apply(false,true);
+                if (reflection) mirrorChart=chart; else southChart=chart;
+            }
+            Vector3 Source(Vector3 at) => reflection ? mirror.SourcePosition(at) : at-ocean.Floor;
+            var current=Source(player);
+            var pos=Project(current.x,current.z)/pixels;
+            var radius=full ? .5f : Mathf.Min(.5f,240f/span);
+            var centre=full ? Vector2.one*.5f : pos;
+            var uv=new Rect(centre.x-radius,centre.y-radius,radius*2,radius*2);
+            GUI.color=Color.white;
+            GUI.DrawTextureWithTexCoords(area,chart,uv);
+            Vector2 ScreenPoint(Vector2 source) => new(area.x+(source.x-uv.xMin)/uv.width*area.width,
+                area.yMax-(source.y-uv.yMin)/uv.height*area.height);
+            var dock=Source(reflection ? mirror.ReturnMarker : Underwater.SouthBeach.Dock(ocean));
+            var stop=ScreenPoint(Project(dock.x,dock.z)/pixels);
+            if (area.Contains(stop)) MapPip(stop,new Color(.28f,1,.66f),full ? 9:6);
+            var me=ScreenPoint(pos);
+            MapPip(me,new Color(1,.72f,.24f),full ? 10:6);
+            if (!full) return;
+            if (info != null && info.landmarks != null)
+                foreach (var landmark in info.landmarks)
+                {
+                    var point=ScreenPoint(Project(landmark.x,landmark.z)/pixels);
+                    if (!area.Contains(point)) continue;
+                    MapPip(point,Color.white,5);
+                    GUI.Label(new Rect(point.x+6,point.y-10,150,20),landmark.name,small);
+                }
+            GUI.Label(new Rect(area.x+16,area.y+12,area.width-32,35),reflection ? "Mirror City" : "South Beach · Submerged",big);
+            GUI.Label(new Rect(area.x+16,area.yMax-31,area.width-32,22),
+                reflection ? "Green · Mothership gate    Gold · You" : "Green · Submarine    Gold · You    © OpenStreetMap contributors",small);
+        }
+
+        void OnDestroy()
+        {
+            if (map) Destroy(map);
+            if (mini) Destroy(mini);
+            if (southChart) Destroy(southChart);
+            if (mirrorChart) Destroy(mirrorChart);
+        }
+
         void FullMap(float W, float H, Vector3 p)
         {
             var ocean = Underwater.SeaDwellerCityManager.CurrentSite;
+            var mirror = MirrorCity.ActiveStreet;
+            if (mirror || ocean?.IsSouthBeach == true)
+            {
+                float size = Mathf.Min(W, H) - 80f;
+                DistrictChart(new Rect((W-size)/2f,40,size,size),p,ocean,mirror,true);
+                return;
+            }
             if (ocean != null)
             {
                 float span = Mathf.Min(W,H)-80;

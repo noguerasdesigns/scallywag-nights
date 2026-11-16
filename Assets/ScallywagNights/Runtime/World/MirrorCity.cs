@@ -4,6 +4,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using ScallywagNights.Game;
+using ScallywagNights.Player;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
@@ -18,10 +19,23 @@ namespace ScallywagNights.World
         const int CellsPerBatch = 32;
         readonly List<Mesh> meshes = new();
         readonly List<Material> materials = new();
+        readonly Dictionary<(int kind,int source),Material> streetSkins = new();
+        readonly Dictionary<int,Material> cityWindows = new();
         readonly CancellationTokenSource lifetime = new();
         Transform gallery, model, galleryLights;
         WorldAssets assets;
         bool started, failed;
+        Transform streetTerminal;
+        GeographicDistrict street;
+        Vector3 streetArrival;
+        bool crossing;
+        string streetPrompt;
+        internal static MirrorCity ActiveStreet { get; private set; }
+        internal Vector3 ReturnMarker => streetArrival;
+        internal Vector3 SourcePosition(Vector3 at) => street ? street.ToSource(at) : at;
+        internal Vector3 StreetPosition(Vector3 source) => street ? street.ToWorld(source) : source;
+        internal static Vector3 ReflectDirection(Vector3 direction) => new(-direction.x, direction.y, direction.z);
+        internal bool GroundReady(Vector3 at) => street && street.HasCell(at);
         internal bool Ready { get; private set; }
         Material[] palette;
         Material[] windows;
@@ -72,6 +86,12 @@ namespace ScallywagNights.World
             }
             Part("Far gallery bulkhead", new(0, 5, GalleryDepth * .5f), new(GalleryWidth, GalleryHeight, .32f), shell);
             Part("Entry lintel", new(0, 7, -GalleryDepth * .5f), new(6f, 6f, .32f), shell);
+            streetTerminal = new GameObject("Mirror City access gate").transform;
+            streetTerminal.SetParent(gallery, false);
+            streetTerminal.localPosition = new(7f, .06f, -GalleryDepth * .5f + 4f);
+            for (int side = -1; side <= 1; side += 2)
+                SkydeckDestinations.Box(streetTerminal, "Street gate pylon", new(side * 1.6f, 1.5f, 0), new(.15f, 3f, .2f), light, art);
+            SkydeckDestinations.Box(streetTerminal, "Street gate header", new(0, 3, 0), new(3.3f, .16f, .2f), rail, art, false);
             Part("Gallery ceiling", new(0, GalleryHeight, 0), new(GalleryWidth, .24f, GalleryDepth), shell);
             Part("Exhibit foundation", new(0, ModelBase - .48f, 0), new(ExhibitWidth, .36f, ExhibitDepth), shell);
             var sign = Unlit("Mirror City sign", Color.white);
@@ -131,13 +151,164 @@ namespace ScallywagNights.World
         {
             var game = GameBootstrap.Instance;
             if (!game || !game.Player) return;
-            var local = transform.InverseTransformPoint(game.Player.transform.position);
+            var player = game.Player;
+            if (streetPrompt != null && GameState.Prompt == streetPrompt) GameState.Prompt = "";
+            streetPrompt = null;
+            if (crossing) return;
+            if (ActiveStreet == this)
+            {
+                var point = player.transform.position;
+                if (street && point.x > 23000)
+                {
+                    street.Focus(point);
+                    if (CanTransfer(player) && (point - streetArrival).sqrMagnitude < 4.3f * 4.3f)
+                        OfferStreet("Return to the mothership gallery", () => ExitStreet(player));
+                    return;
+                }
+                ExitStreet(null);
+            }
+            var local = transform.InverseTransformPoint(player.transform.position);
             bool inside = Mathf.Abs(local.x) <= GalleryWidth * .5f && local.y > ModelBase - 1f
                 && local.y < GalleryHeight && local.z >= -11f && local.z <= GalleryStart + GalleryDepth;
             if (inside) Prepare();
             if (galleryLights.gameObject.activeSelf != inside) galleryLights.gameObject.SetActive(inside);
             bool showModel = inside && !failed;
             if (model.gameObject.activeSelf != showModel) model.gameObject.SetActive(showModel);
+            if (inside && Ready && CanTransfer(player) && (player.transform.position - streetTerminal.position).sqrMagnitude < 3.4f * 3.4f)
+                OfferStreet("Explore Mirror City streets", () => StartCoroutine(EnterStreet(player)));
+        }
+
+        static bool CanTransfer(PlayerController player) =>
+            !Story.MainMenu.Open && !Story.Cinematics.Playing && !Story.Dialogue.Active &&
+            !player.InputLocked && !player.Frozen && !player.Flying && Cursor.lockState == CursorLockMode.Locked;
+
+        void OfferStreet(string destination, System.Action action)
+        {
+            if (!string.IsNullOrEmpty(GameState.Prompt)) return;
+            GameState.Prompt = streetPrompt = "E / Y · " + destination;
+            if (GameInput.Interact.WasPressedThisFrame()) action();
+        }
+
+        IEnumerator EnterStreet(PlayerController player)
+        {
+            crossing = true;
+            player.Frozen = true;
+            GameState.ShowBanner("Opening Mirror City", 3f);
+            var world = WorldData.Load();
+            var district = new GameObject("Mirror City street realm");
+            district.transform.SetParent(transform, true);
+            district.transform.position = new Vector3(32000, 0, 500);
+            street = district.AddComponent<GeographicDistrict>();
+            street.Configure(world.cells, Path.Combine(WorldData.CityFolder, "cells"), world.cellSize,
+                palette, true, StreetWindows, skyline: true, style: StreetSkin);
+            var target = street.ToWorld(world.StreetSpawn);
+            street.Focus(target);
+            float until = Time.unscaledTime + 12;
+            while (player && !street.HasCell(target) && Time.unscaledTime < until) yield return null;
+            Physics.SyncTransforms();
+            if (!player || !Physics.Raycast(target + Vector3.up * 2f, Vector3.down, out var floor, 4f,
+                    PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore))
+            {
+                Destroy(district);
+                street = null;
+                if (player) player.Frozen = false;
+                crossing = false;
+                GameState.ShowBanner("Mirror City streets unavailable", 3);
+                yield break;
+            }
+            streetArrival = floor.point + Vector3.up * .12f;
+            var portal = new GameObject("Mirror City return gate").transform;
+            portal.SetParent(district.transform, true);
+            portal.position = streetArrival + Vector3.back * 3f;
+            SkydeckDestinations.Box(portal, "Return beacon", new(0, 1.5f, 0), new(.3f, 3f, .3f), palette[8], assets, false);
+            ActiveStreet = this;
+            model.gameObject.SetActive(false);
+            galleryLights.gameObject.SetActive(false);
+            player.Teleport(streetArrival, 180);
+            player.Frozen = false;
+            crossing = false;
+            GameState.ShowBanner("Mirror City · Brickell", 4);
+        }
+
+        Material StreetSkin(int kind,int variant)
+        {
+            if (kind is not (0 or 1 or 2 or 3 or 4 or 5 or 6 or 7 or 9)) return null;
+            if (streetSkins.TryGetValue((kind,variant),out var material)) return material;
+            var source=CityMaterials.Instance.For(kind,variant);
+            if (!source || !source.HasProperty("_BaseColor")) return null;
+            material=new Material(source) {name="Mirror City alloy · "+source.name};
+            var tint=kind switch
+            {
+                0 or 1 => new Color(.024f,.092f,.14f),
+                2 => new Color(.25f,.29f,.37f),
+                3 => new Color(.56f,.68f,.82f),
+                4 => new Color(.37f,.52f,.66f),
+                5 => new Color(.36f,.90f,1f),
+                6 => new Color(.42f,.57f,.74f),
+                7 => new Color(.21f,.30f,.44f),
+                _ => new Color(.54f,.62f,.77f)
+            };
+            material.SetColor("_BaseColor",tint);
+            if (kind is 6 or 7 or 9)
+            {
+                material.SetFloat("_Metallic",.68f);
+                material.SetFloat("_Smoothness",.74f);
+                if (material.HasProperty("_EmissiveColor"))
+                    material.SetColor("_EmissiveColor",kind==9 ? new Color(.036f,.07f,.12f) : new Color(.018f,.027f,.065f));
+            }
+            materials.Add(material);
+            streetSkins.Add((kind,variant),material);
+            return material;
+        }
+
+        Material StreetWindows(int style)
+        {
+            if (cityWindows.TryGetValue(style,out var material)) return material;
+            if (style<0 || style>=windows.Length || !windows[style]) return null;
+            material=new Material(windows[style]) {name="Reconstructed district facade lights"};
+            material.SetColor("_Tint",style%2==0 ? new Color(.39f,.87f,1f) : new Color(.77f,.46f,1f));
+            material.SetFloat("_Gain",2.15f);
+            cityWindows.Add(style,material);
+            materials.Add(material);
+            return material;
+        }
+
+        void ExitStreet(PlayerController player)
+        {
+            if (player) player.Teleport(streetTerminal.position + Vector3.right * 4f, 90);
+            ActiveStreet = null;
+            if (street)
+            {
+                street.gameObject.SetActive(false);
+                Destroy(street.gameObject);
+            }
+            street = null;
+        }
+
+        internal static Vector3 SavePosition(Vector3 normal) => ActiveStreet && normal.x > 23000
+            ? ActiveStreet.streetTerminal.position + Vector3.right * 4f : normal;
+
+        internal static bool Recover(PlayerController player)
+        {
+            if (!ActiveStreet || player.transform.position.x <= 23000) return false;
+            if (!ActiveStreet.crossing) ActiveStreet.StartCoroutine(ActiveStreet.RecoverStreet(player));
+            return true;
+        }
+
+        IEnumerator RecoverStreet(PlayerController player)
+        {
+            crossing = true;
+            player.Frozen = true;
+            street.Focus(streetArrival);
+            float until = Time.unscaledTime + 10f;
+            while (player && street && !street.HasCell(streetArrival) && Time.unscaledTime < until) yield return null;
+            if (player)
+            {
+                if (street && street.HasCell(streetArrival)) player.Teleport(streetArrival, 180);
+                else ExitStreet(player);
+                player.Frozen = false;
+            }
+            crossing = false;
         }
 
         internal void Prepare()
@@ -314,6 +485,7 @@ namespace ScallywagNights.World
 
         void OnDestroy()
         {
+            if (ActiveStreet == this) ActiveStreet = null;
             lifetime.Cancel();
             lifetime.Dispose();
             foreach (var mesh in meshes) Destroy(mesh);

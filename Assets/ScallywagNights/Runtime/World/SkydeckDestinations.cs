@@ -10,6 +10,7 @@ namespace ScallywagNights.World
     internal sealed class SkydeckDestinations : MonoBehaviour
     {
         Transform office, chamber;
+        internal Transform ArrivalChamber => chamber;
         MirrorCity mirror;
         Vector3 officeLobby, portalLobby;
         string ownPrompt;
@@ -37,6 +38,7 @@ namespace ScallywagNights.World
             portalLobby = landmark.TowerLocal(170, 110.1f, 14f);
             office = BuildRoom("Scallywag Executive Office", landmark.TowerLocal(174, 119f, 2f), 21, 16, 5.8f, assets, true);
             chamber = BuildRoom("Black Slab · Arrival Chamber", ship + Vector3.up * 3f, 28, 22, 7f, assets, false);
+            chamber.gameObject.AddComponent<MothershipLaboratory>().Build(assets);
             mirror = chamber.gameObject.AddComponent<MirrorCity>();
             mirror.Build(assets);
             Terminal(transform, officeLobby, assets.storeTrim, assets, "Executive lift");
@@ -96,8 +98,18 @@ namespace ScallywagNights.World
             }
             for (int side = -1; side <= 1; side += 2)
             {
-                Part("Side wall", new(side * width / 2f, height / 2f, 0), new(.24f, height, depth),
-                    vip ? a.storeGlass : wall);
+                if (vip || side > 0)
+                    Part("Side wall", new(side * width / 2f, height / 2f, 0), new(.24f, height, depth),
+                        vip ? a.storeGlass : wall);
+                else
+                {
+                    float section = (depth - 6f) / 2f;
+                    for (int edge = -1; edge <= 1; edge += 2)
+                        Part("Laboratory entrance wall", new(-width / 2f, height / 2f, edge * (3f + section / 2f)),
+                            new(.24f, height, section), wall);
+                    Part("Laboratory entrance header", new(-width / 2f, 5.3f, 0),
+                        new(.24f, 3.4f, 6f), wall);
+                }
                 Part("Ceiling inlay", new(side * (width / 2f - .7f), height - .18f, 0),
                     new(.12f, .11f, depth - 1), trim, false);
                 for (int bay = -2; bay <= 2; bay++)

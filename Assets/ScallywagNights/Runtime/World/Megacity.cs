@@ -456,7 +456,7 @@ namespace ScallywagNights.World
                 }
             }
 
-            internal Renderer[] Build()
+            internal Renderer[] Build(bool keepReadable = false)
             {
                 var result = new List<Renderer>(buffers.Count);
                 foreach (var entry in buffers)
@@ -470,7 +470,7 @@ namespace ScallywagNights.World
                     mesh.SetTriangles(b.indices, 0);
                     mesh.RecalculateBounds();
                     // Streamed colliders own their own box shapes. These buffers are render-only.
-                    mesh.UploadMeshData(true);
+                    if (!keepReadable) mesh.UploadMeshData(true);
                     ownedMeshes.Add(mesh);
                     var go = new GameObject(label + " · " + entry.Key.name);
                     go.transform.SetParent(parent, false);

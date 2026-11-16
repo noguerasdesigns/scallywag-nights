@@ -285,8 +285,31 @@ namespace ScallywagNights.Traffic
 
         public float StopLine(Lane lane) => Mathf.Max(0f, lane.length - Mathf.Min(5f, lane.length * 0.35f) - 3f);
 
+        MirrorCity realm;
+
+        Vector3 RoadPoint(Vector3 source) => realm ? realm.StreetPosition(source) : source;
+        Vector3 RoadDirection(Vector3 direction) => realm ? MirrorCity.ReflectDirection(direction) : direction;
+        void LivePointAt(Lane lane,float distance,out Vector3 point,out Vector3 forward)
+        {
+            PointAt(lane,distance,out point,out forward);
+            point=RoadPoint(point);
+            forward=RoadDirection(forward);
+        }
+
         void Update()
         {
+            var activeRealm=MirrorCity.ActiveStreet;
+            if(realm!=activeRealm)
+            {
+                for(int i=cars.Count-1;i>=0;i--)
+                {
+                    var car=cars[i];
+                    if(car.active)Despawn(car);
+                    if(car.cab)cars.RemoveAt(i);
+                }
+                pursuit=null;
+                realm=activeRealm;
+            }
             var cam = Camera.main;
             if (!cam || lanes.Count == 0) return;
             var gb = GameBootstrap.Instance;
@@ -392,7 +415,7 @@ namespace ScallywagNights.Traffic
                 c.v = Mathf.MoveTowards(c.v, target, (target < c.v ? profile.brake * 0.38f : profile.accel * 0.28f) * dt);
                 if (c.v < 0.07f) c.wait += dt; else c.wait = 0;
                 float next = Mathf.Max(c.s, Mathf.Min(limit, c.s + c.v * dt));
-                PointAt(lane, next, out var position, out var forward);
+                LivePointAt(lane, next, out var position, out var forward);
                 if (next > c.s && !RoadStepClear(c, position, forward))
                 {
                     c.v = 0f;
@@ -433,8 +456,8 @@ namespace ScallywagNights.Traffic
             if (i < 0) i = ~i;
             i = Mathf.Clamp(i, 1, link.points.Length - 1);
             float delta = link.distances[i] - link.distances[i - 1];
-            var position = Vector3.Lerp(link.points[i - 1], link.points[i], delta > 0 ? (next - link.distances[i - 1]) / delta : 0);
-            var forward = (link.points[i] - link.points[i - 1]).normalized;
+            var position = RoadPoint(Vector3.Lerp(link.points[i - 1], link.points[i], delta > 0 ? (next - link.distances[i - 1]) / delta : 0));
+            var forward = RoadDirection((link.points[i] - link.points[i - 1]).normalized);
             bool Crosses(Vector3 person) => (person - position).sqrMagnitude < 3.5f * 3.5f &&
                 Vector3.Dot(person - c.pos, forward) > 0f;
             bool blocked = playerObstacle.HasValue && Crosses(playerObstacle.Value);
@@ -447,7 +470,7 @@ namespace ScallywagNights.Traffic
             }
             c.wait = 0;
             c.turnS = next;
-            Place(c, position, (link.points[i] - link.points[i - 1]).normalized, dt);
+            Place(c, position, forward, dt);
             if (next < link.Length - 0.01f) return;
             c.s = link.exit;
             c.previous = c.lane;
@@ -471,7 +494,7 @@ namespace ScallywagNights.Traffic
 
         bool IntersectionClear(Car self, Link link)
         {
-            var center = link.points[link.points.Length / 2];
+            var center = RoadPoint(link.points[link.points.Length / 2]);
             foreach (var car in cars)
                 if (car != self && car.active && Mathf.Abs(car.pos.y - center.y) < 3f &&
                     (car.pos - center).sqrMagnitude < 14f * 14f &&
@@ -509,7 +532,7 @@ namespace ScallywagNights.Traffic
         {
             float step = Mathf.Min(c.recoveryLeft, 1.3f * dt);
             float next = Mathf.Max(0, c.s - step);
-            PointAt(lane, next, out var p, out var f);
+            LivePointAt(lane, next, out var p, out var f);
             if (next >= c.s || !RoadStepClear(c, p, f))
             {
                 c.recoveryLeft = 0;
@@ -527,7 +550,7 @@ namespace ScallywagNights.Traffic
 
         bool ExitClear(Car self, Link link)
         {
-            var end = link.points[link.points.Length - 1];
+            var end = RoadPoint(link.points[link.points.Length - 1]);
             foreach (var car in cars)
                 if (car != self && car.active && (car.pos - end).sqrMagnitude < 7f * 7f) return false;
             return true;
@@ -537,7 +560,7 @@ namespace ScallywagNights.Traffic
         {
             // Short, streamed lane connectors may not cut across water or missing decks.
             for (int i = 1; i < link.points.Length; i += 2)
-                if (!RoadSurface(link.points[i], out _, body)) return false;
+                if (!RoadSurface(RoadPoint(link.points[i]), out _, body)) return false;
             return true;
         }
 
@@ -704,11 +727,12 @@ namespace ScallywagNights.Traffic
                 budget--;
                 float distance = Mathf.Lerp(65f, simRadius, Mathf.Pow((float)rnd.NextDouble(), 1.5f));
                 float angle = (float)rnd.NextDouble() * Mathf.PI * 2f;
-                var cell = LaneCell(focus + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance);
+                var sourceFocus = realm ? realm.SourcePosition(focus) : focus;
+                var cell = LaneCell(sourceFocus + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance);
                 if (!laneCells.TryGetValue(cell, out var nearby)) continue;
                 var lane = lanes[nearby[rnd.Next(nearby.Count)]];
                 float s = (float)rnd.NextDouble() * lane.length;
-                PointAt(lane, s, out var p, out var f);
+                LivePointAt(lane, s, out var p, out var f);
                 float d = (p - focus).magnitude;
                 if (d > simRadius || d < 60 || s > StopLine(lane) || !RoadSurface(p, out var ground)) continue;
                 if (d < 180f)
@@ -876,6 +900,7 @@ namespace ScallywagNights.Traffic
         // ---------- routed cars (Uzer) ----------
         public int NearestLane(Vector3 p, out float s, bool allowPolice = true)
         {
+            if (realm && p.x > 23000) p = realm.SourcePosition(p);
             int best = -1; float bd = 1e12f; s = 0;
             foreach (var l in lanes)
             {
@@ -945,7 +970,7 @@ namespace ScallywagNights.Traffic
         public Car AddRouted(List<int> route, float startS, float stopS, bool cab)
         {
             var c = new Car { route = route, routeAt = 0, lane = route[0], s = startS, stopS = stopS, cab = cab, active = true, v = 0 };
-            PointAt(lanes[c.lane], c.s, out c.pos, out c.fwd); c.t = Take(false, cab); c.hull = c.t.GetComponent<BoxCollider>(); c.len = c.hull.size.z; c.ground = RoadSurface(c.pos, out var height) ? height : c.pos.y; Place(c, c.pos, c.fwd, 1f); cars.Add(c); return c;
+            LivePointAt(lanes[c.lane], c.s, out c.pos, out c.fwd); c.t = Take(false, cab); c.hull = c.t.GetComponent<BoxCollider>(); c.len = c.hull.size.z; c.ground = RoadSurface(c.pos, out var height) ? height : c.pos.y; Place(c, c.pos, c.fwd, 1f); cars.Add(c); return c;
         }
 
         public void Reroute(Car c, List<int> route, float stopS) { ReleaseJunction(c); c.route = route; c.routeAt = 0; c.stopS = stopS; c.arrived = false; if (route[0] != c.lane) { c.lane = route[0]; c.s = 0; } }

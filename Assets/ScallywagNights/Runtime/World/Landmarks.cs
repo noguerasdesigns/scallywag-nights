@@ -33,6 +33,7 @@ namespace ScallywagNights.World
         const float TowerCentreX = 156f, DeckY = 110f;
         public const float PlaygroundLift = 403f;
         bool raisedTower;
+        const float KeelCenterY = -20f, KeelHeight = 8f;
         Material mothershipHull, mothershipRibs, cloudMaterial;
         Texture2D cloudTexture;
         Mesh cloudMesh;
@@ -100,7 +101,13 @@ namespace ScallywagNights.World
                 if (sd != null && sd.bar != null) { Staff("blondie", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1]); Staff("coco", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1] - 3.2f); }
                 else { Staff("blondie", 156 - 11, 156 - 0, -14); Staff("coco", 156, 156, -19); }
                 gameObject.AddComponent<Skydeck>().Build(this);
-                if (mothership) gameObject.AddComponent<SkydeckDestinations>().Build(this, mothership.position, a);
+                if (mothership)
+                {
+                    var destinations = gameObject.AddComponent<SkydeckDestinations>();
+                    destinations.Build(this, mothership.position, a);
+                    gameObject.AddComponent<MothershipAbductions>().Build(mothership, destinations.ArrivalChamber, w.bounds,
+                        mothership.position.y + KeelCenterY - KeelHeight * .5f, a);
+                }
                 if (raisedTower) gameObject.AddComponent<TwinTowers>().Build(this, Megacity.Data.Empire);
             }
         }
@@ -138,7 +145,22 @@ namespace ScallywagNights.World
             }
 
             Panel("Slab hull", Vector3.zero, new Vector3(HullWidth, 34f, HullDepth), mothershipHull);
-            Panel("Inset keel", new Vector3(0, -20f, 0), new Vector3(548f, 8f, 184f), mothershipHull);
+            Panel("Inset keel", new Vector3(0, KeelCenterY, 0), new Vector3(548f, KeelHeight, 184f), mothershipHull);
+
+            // Separate faces make a closed exterior without blocking the rooms inside it.
+            void HullSurface(Vector3 center, Vector3 size)
+            {
+                var collider = ship.gameObject.AddComponent<BoxCollider>();
+                collider.center = center;
+                collider.size = size;
+            }
+            for (int side = -1; side <= 1; side += 2)
+            {
+                HullSurface(new Vector3(0, side * 16.5f, 0), new Vector3(HullWidth, 1f, HullDepth));
+                HullSurface(new Vector3(side * (HullWidth * .5f - .14f), 0, 0), new Vector3(.28f, 34f, HullDepth));
+                HullSurface(new Vector3(0, 0, side * (HullDepth * .5f - .14f)), new Vector3(HullWidth, 34f, .28f));
+            }
+            HullSurface(new Vector3(0, KeelCenterY, 0), new Vector3(548f, KeelHeight, 184f));
 
             // Low-profile armor gives the city-scale slab a readable underside without moving its silhouette.
             for (int bay = -3; bay <= 3; bay++)

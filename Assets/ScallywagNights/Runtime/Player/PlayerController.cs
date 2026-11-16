@@ -57,7 +57,13 @@ namespace ScallywagNights.Player
             }
             if (!weapons) TryGetComponent(out weapons);
             // Never fall through the world: hold still while the streamed ground here has no collider yet.
-            if (!SecureSites.SecureSiteManager.Inside && !Flying && CityStreamer.Instance != null && transform.position.y < 3 && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
+            var mirror = World.MirrorCity.ActiveStreet;
+            if (mirror && transform.position.y < -12 && World.MirrorCity.Recover(this)) return;
+            if (!SecureSites.SecureSiteManager.Inside && !Flying && transform.position.y < 3)
+            {
+                if (mirror && !mirror.GroundReady(transform.position)) return;
+                if (!mirror && CityStreamer.Instance != null && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
+            }
             Vector2 move = InputLocked ? Vector2.zero : GameInput.Move.ReadValue<Vector2>();
             if (!SecureSites.SecureSiteManager.Inside && !InputLocked && GameInput.Fly.WasPressedThisFrame()) SetFlying(!Flying);
             if (!InputLocked && GameInput.Crouch.WasPressedThisFrame() && !Flying) Crouching = !Crouching;
@@ -117,7 +123,7 @@ namespace ScallywagNights.Player
             cc.Move(velocity * dt);
 
             // Fell into the bay or off the map: back to the nearest safe ground (the original respawns at the kerb).
-            if (!SecureSites.SecureSiteManager.Inside && transform.position.y < -12) { cc.enabled = false; transform.position = WorldData.Load().StreetSpawn + Vector3.up; cc.enabled = true; velocity = Vector3.zero; }
+            if (!SecureSites.SecureSiteManager.Inside && transform.position.y < -12 && !World.MirrorCity.Recover(this)) { cc.enabled = false; transform.position = WorldData.Load().StreetSpawn + Vector3.up; cc.enabled = true; velocity = Vector3.zero; }
 
             if (animator)
             {
@@ -203,9 +209,13 @@ namespace ScallywagNights.Player
 
         public void Teleport(Vector3 p, float yaw)
         {
+            var move = p - transform.position;
             cc.enabled = false; transform.position = p; transform.rotation = Quaternion.Euler(0, yaw, 0); cc.enabled = true;
             Yaw = yaw; velocity = Vector3.zero; Flying = false; waitForGround = 6f;
             ApplyLook();
+            var camera = PlayerCamera.Instance;
+            if (move.sqrMagnitude > 45f * 45f && camera && camera.player == this)
+                camera.ResetAfterTransfer(move);
         }
     }
 }

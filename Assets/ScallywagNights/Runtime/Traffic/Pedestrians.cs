@@ -46,6 +46,7 @@ namespace ScallywagNights.Traffic
         static float NoticeRange(PlayerController pc) => 24f * (pc.Crouching ? 0.55f : 1f) * Mathf.Clamp(Story.Canon.Stealth(GameBootstrap.Instance.CharacterId), 0.3f, 1.2f);
         readonly List<Walker> walkers = new List<Walker>(), crewNow = new List<Walker>();
         readonly HashSet<string> inUse = new HashSet<string>();
+        MirrorCity realm;
         WorldData world; CharacterCatalog cast; System.Random rnd = new System.Random(5);
         Vector3[][] paths; float[][] cums;
         readonly Dictionary<long, List<int>> pathCells = new Dictionary<long, List<int>>();
@@ -104,6 +105,12 @@ namespace ScallywagNights.Traffic
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null || paths == null) return;
             var focus = gb.Player.transform.position; float dt = Time.deltaTime; var player = gb.Player.GetComponent<Actor>();
+            var activeRealm = MirrorCity.ActiveStreet;
+            if (realm != activeRealm)
+            {
+                foreach (var walker in walkers) if (walker.active) Release(walker);
+                realm = activeRealm;
+            }
             int budget = 6;
             foreach (var w in walkers)
             {
@@ -115,7 +122,7 @@ namespace ScallywagNights.Traffic
                 {
                     float d2 = (w.pos - focus).sqrMagnitude;
                     float range = NoticeRange(gb.Player); int rep = GameState.Rep(w.actor.faction); var gf = w.actor.faction;
-                    bool hostile = Factions.AttacksIntruder(gf, world.Zone(w.pos.x, w.pos.z), player.faction) || rep <= -40 && Factions.IsGang(gf);
+                    bool hostile = Factions.AttacksIntruder(gf, District(w.pos), player.faction) || rep <= -40 && Factions.IsGang(gf);
                     if (hostile && rep >= 30 && !Factions.Rivals(gf, player.faction)) hostile = false;   // earned respect: they let you through
                     if (d2 < range * range && hostile && !gb.Player.InputLocked && !Story.Cinematics.Playing)
                     {
@@ -202,7 +209,16 @@ namespace ScallywagNights.Traffic
             int i = System.Array.BinarySearch(c, s); if (i < 0) i = ~i; i = Mathf.Clamp(i, 1, p.Length - 1);
             float seg = c[i] - c[i - 1], t = seg > 0 ? (s - c[i - 1]) / seg : 0;
             f = (p[i] - p[i - 1]).normalized;
-            return Vector3.Lerp(p[i - 1], p[i], t);
+            var point = Vector3.Lerp(p[i - 1], p[i], t);
+            if (!realm) return point;
+            f = MirrorCity.ReflectDirection(f);
+            return realm.StreetPosition(point);
+        }
+
+        int District(Vector3 at)
+        {
+            var source = realm ? realm.SourcePosition(at) : at;
+            return world.Zone(source.x, source.z);
         }
 
         void TrySpawn(Walker w, Vector3 focus)
@@ -210,13 +226,16 @@ namespace ScallywagNights.Traffic
             // Choose a footway from the grid cells around the player, so walkers appear where the player is.
             // Most people appear within a block or two (30–110 m) so the street you're on feels lived in; the rest fill the wider ring.
             float ang = (float)rnd.NextDouble() * Mathf.PI * 2, rr = rnd.NextDouble() < 0.7 ? 30 + (float)rnd.NextDouble() * 80 : 30 + (float)rnd.NextDouble() * (radius - 30);
-            if (!pathCells.TryGetValue(CellKey(focus.x + Mathf.Cos(ang) * rr, focus.z + Mathf.Sin(ang) * rr), out var near) || near.Count == 0) return;
+            var sourceFocus = realm ? realm.SourcePosition(focus) : focus;
+            if (!pathCells.TryGetValue(CellKey(sourceFocus.x + Mathf.Cos(ang) * rr, sourceFocus.z + Mathf.Sin(ang) * rr), out var near) || near.Count == 0) return;
             int pi = near[rnd.Next(near.Count)]; var p = paths[pi]; if (p.Length < 2) return;
             float len = cums[pi][cums[pi].Length - 1]; if (len < 10) return;
             float s = (float)rnd.NextDouble() * len; var pos = At(pi, s, out _);
             float d = (pos - focus).magnitude; if (d > radius || d < 30) return;
-            if (CityStreamer.Instance && !CityStreamer.Instance.HasGroundNear(pos)) return;
-            var id = Pick(world.Zone(pos.x, pos.z), out bool unique);
+            if (realm ? !realm.GroundReady(pos) : CityStreamer.Instance && !CityStreamer.Instance.HasGroundNear(pos)) return;
+            if (realm && (!Physics.Raycast(pos + Vector3.up * .6f, Vector3.down, out var ground, 1.25f,
+                PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) || ground.normal.y < .75f)) return;
+            var id = Pick(District(pos), out bool unique);
             var go = cast ? cast.Spawn(id, pos, Quaternion.identity, transform) : null; if (go == null) return;
             foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var col = go.AddComponent<CapsuleCollider>(); col.height = 1.8f; col.radius = 0.3f; col.center = new Vector3(0, 0.9f, 0);
@@ -242,7 +261,7 @@ namespace ScallywagNights.Traffic
             w.hurtByPlayer = false; w.idleUntil = 0; w.nextIdle = Time.time + 10 + (float)rnd.NextDouble() * 30; w.nextScan = Time.time + 1;
             if (id == "bodyguard") w.actor.faction = Factions.Scallywags;   // Scallywag Industries security
             // gangs move in crews of two or three, walking together
-            if (Factions.IsGang(w.actor.faction) && !unique && Turf.TryGetValue(world.Zone(pos.x, pos.z), out var crew))
+            if (Factions.IsGang(w.actor.faction) && !unique && Turf.TryGetValue(District(pos), out var crew))
             {
                 int buddies = 1 + rnd.Next(2);
                 foreach (var b in walkers)
@@ -288,6 +307,40 @@ namespace ScallywagNights.Traffic
             w.mode = Mode.Fight; w.target = target;
             if (!callCrew) return;
             foreach (var o in walkers) if (o != w && o.active && o.mode == Mode.Walk && o.actor && o.actor.faction == w.actor.faction && (o.pos - w.pos).sqrMagnitude < 25 * 25) { o.mode = Mode.Fight; o.target = target; }
+        }
+
+        internal static Actor TakeForAbduction(Vector3 observer, float beamMouth, float[] hull, out System.Action retire)
+        {
+            retire = null;
+            if (!instance || hull == null || hull.Length != 4) return null;
+            Walker selected = null;
+            int candidates = 0;
+            foreach (var walker in instance.walkers)
+            {
+                if (!walker.active || walker.mode is not (Mode.Walk or Mode.Flee) || !walker.actor ||
+                    walker.actor.dead || walker.actor.invincible || walker.actor.isPlayer) continue;
+                var point = walker.go.transform.position;
+                if (point.x < hull[0]+3 || point.x > hull[2]-3 || point.z < hull[1]+3 || point.z > hull[3]-3 ||
+                    point.y > beamMouth-8 || (observer-point).sqrMagnitude > 140f*140f) continue;
+                float distance = beamMouth - point.y - 2.25f;
+                if (Physics.Raycast(point + Vector3.up * 2.2f, Vector3.up, distance,
+                    PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore)) continue;
+                if (Random.Range(0, ++candidates) == 0) selected = walker;
+            }
+            if (selected == null) return null;
+            var owner = instance;
+            var actor = selected.actor;
+            string id = selected.id;
+            bool unique = selected.unique;
+            selected.active = false;
+            selected.go = null;
+            selected.actor = null;
+            retire = () =>
+            {
+                if (owner && unique) owner.inUse.Remove(id);
+                if (actor) Destroy(actor.gameObject);
+            };
+            return actor;
         }
 
         void Release(Walker w) { w.active = false; if (w.unique) inUse.Remove(w.id); if (w.go) Destroy(w.go); w.go = null; }

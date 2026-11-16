@@ -118,6 +118,20 @@ namespace ScallywagNights.Player
             else RestoreBody();
         }
 
+        internal void ResetAfterTransfer(Vector3 targetDelta)
+        {
+            Reset(thirdPerson);
+            Reset(aim);
+            Reset(firstPerson);
+
+            void Reset(CinemachineCamera mode)
+            {
+                if (!mode) return;
+                mode.OnTargetObjectWarped(player.cameraTarget, targetDelta);
+                mode.PreviousStateIsValid = false;
+            }
+        }
+
         internal void RefreshBodyVisibility()
         {
             if (!FirstPerson) return;
