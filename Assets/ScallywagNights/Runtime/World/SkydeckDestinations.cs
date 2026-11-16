@@ -10,6 +10,7 @@ namespace ScallywagNights.World
     internal sealed class SkydeckDestinations : MonoBehaviour
     {
         Transform office, chamber;
+        MirrorCity mirror;
         Vector3 officeLobby, portalLobby;
         string ownPrompt;
         float nextTransfer;
@@ -36,13 +37,15 @@ namespace ScallywagNights.World
             portalLobby = landmark.TowerLocal(170, 110.1f, 14f);
             office = BuildRoom("Scallywag Executive Office", landmark.TowerLocal(174, 119f, 2f), 21, 16, 5.8f, assets, true);
             chamber = BuildRoom("Black Slab · Arrival Chamber", ship + Vector3.up * 3f, 28, 22, 7f, assets, false);
+            mirror = chamber.gameObject.AddComponent<MirrorCity>();
+            mirror.Build(assets);
             Terminal(transform, officeLobby, assets.storeTrim, assets, "Executive lift");
             Terminal(transform, portalLobby, assets.neonCyan, assets, "Mothership portal");
             Terminal(office, office.position + new Vector3(0, .06f, -6.3f), assets.storeTrim, assets, "Skydeck lift return");
             Terminal(chamber, chamber.position + new Vector3(0, .06f, -8.5f), assets.neonCyan, assets, "Skydeck return portal");
         }
 
-        static void Box(Transform parent, string label, Vector3 at, Vector3 size, Material material, WorldAssets assets, bool solid = true)
+        internal static void Box(Transform parent, string label, Vector3 at, Vector3 size, Material material, WorldAssets assets, bool solid = true)
         {
             var part = new GameObject(label);
             part.transform.SetParent(parent, false);
@@ -82,7 +85,15 @@ namespace ScallywagNights.World
             Part("Floor", new(0, -.18f, 0), new(width, .36f, depth), a.storeFloor);
             Part("Ceiling", new(0, height, 0), new(width, .28f, depth), wall);
             Part("Entrance wall", new(0, height / 2f, -depth / 2f), new(width, height, .32f), wall);
-            Part("Far wall", new(0, height / 2f, depth / 2f), new(width, height, .32f), vip ? a.storeGlass : wall);
+            if (vip) Part("Far wall", new(0, height / 2f, depth / 2f), new(width, height, .32f), a.storeGlass);
+            else
+            {
+                float shoulder = (width - 6f) / 2f;
+                for (int side = -1; side <= 1; side += 2)
+                    Part("Gallery entry wall", new(side * (3f + shoulder / 2f), height / 2f, depth / 2f),
+                        new(shoulder, height, .32f), wall);
+                Part("Gallery entry lintel", new(0, 5.5f, depth / 2f), new(6f, 3f, .32f), wall);
+            }
             for (int side = -1; side <= 1; side += 2)
             {
                 Part("Side wall", new(side * width / 2f, height / 2f, 0), new(.24f, height, depth),
@@ -138,8 +149,8 @@ namespace ScallywagNights.World
             }
             else
             {
-                Part("Arrival console", new(0, .65f, 5f), new(7f, 1.3f, 1.6f), wall);
-                Part("Console display", new(0, 1.32f, 5f), new(6.6f, .06f, 1.35f), a.neonCyan, false);
+                Part("Arrival console", new(-5.5f, .65f, 5f), new(3.5f, 1.3f, 1.6f), wall);
+                Part("Console display", new(-5.5f, 1.32f, 5f), new(3.2f, .06f, 1.35f), a.neonCyan, false);
                 for (int side = -1; side <= 1; side += 2)
                     Part("Power bank", new(side * 9f, 1.6f, 5f), new(2.2f, 3.2f, 4f), wall);
             }
@@ -197,6 +208,7 @@ namespace ScallywagNights.World
             }
             nextTransfer = Time.time + 1f;
             player.Teleport(at, yaw);
+            if (Near(at, chamber.position + Vector3.back * 5.5f)) mirror.Prepare();
             Sfx.Ui(1040);
             GameState.ShowBanner(destination, 2.5f);
         }

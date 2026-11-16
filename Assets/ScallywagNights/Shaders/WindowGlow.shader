@@ -11,6 +11,7 @@ Shader "ScallywagNights/WindowGlow"
         _Win ("Window x0 x1 y0 y1 (m)", Vector) = (0.8, 2.2, 0.95, 2.4)
         _Room ("Bays per room", Float) = 1
         _Gain ("Brightness (nits)", Float) = 2.4
+        _Tint ("Window tint", Color) = (1, 1, 1, 1)
     }
     SubShader
     {
@@ -34,7 +35,7 @@ Shader "ScallywagNights/WindowGlow"
             #include "Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl"
 
             float _Bay, _Room, _Gain;
-            float4 _Win;
+            float4 _Win, _Tint;
 
             struct Attributes { float3 positionOS : POSITION; float2 uv : TEXCOORD0; float2 uv2 : TEXCOORD1; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float2 bld : TEXCOORD1; };
@@ -118,7 +119,7 @@ Shader "ScallywagNights/WindowGlow"
 
                 float3 near = col * level * shade * inWin;
                 float3 far = lerp(tint, float3(1.0, 0.86, 0.66), 0.35) * occ * cover * 0.55;
-                float3 rgb = lerp(near, far, lod) * _Gain * GetCurrentExposureMultiplier();
+                float3 rgb = lerp(near, far, lod) * _Tint.rgb * _Gain * GetCurrentExposureMultiplier();
                 return float4(rgb, 1);
             }
             ENDHLSL

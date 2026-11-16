@@ -201,9 +201,15 @@ namespace ScallywagNights.World
         static void BuildTower(Tower t, WorldAssets a, Batches high, Batches low, Transform parent, List<BoxCollider> collisions, WindowInstances windows)
         {
             var rng = new System.Random(t.seed);
-            var root = new GameObject("Tower · " + t.id).transform;
-            root.SetParent(parent, false);
-            root.SetPositionAndRotation(t.At(t.baseY), t.Rotation);
+            Transform root = null;
+            if (collisions != null)
+            {
+                root = new GameObject("Tower · " + t.id).transform;
+                root.SetParent(parent, false);
+                root.SetPositionAndRotation(t.At(t.baseY), t.Rotation);
+            }
+            var rotationAtSite = t.Rotation;
+            Vector3 AtSite(Vector3 local) => t.At(t.baseY) + rotationAtSite * local;
             float height = t.top - t.baseY;
             float w = t.hw * 2f, d = t.hd * 2f;
             var stone = t.zone == 6 ? a.portWall : t.zone is 3 or 5 ? a.concrete : a.metalDark;
@@ -212,10 +218,10 @@ namespace ScallywagNights.World
 
             void Box(Vector3 at, Vector3 size, Material material, bool solid = false, bool detail = false, float pitch = 0f)
             {
-                var rotation = root.rotation * Quaternion.Euler(pitch, 0, 0);
-                high.Box(root.TransformPoint(at), rotation, size, material);
-                if (!detail) low.Box(root.TransformPoint(at), rotation, size, material);
-                if (!solid) return;
+                var rotation = rotationAtSite * Quaternion.Euler(pitch, 0, 0);
+                high?.Box(AtSite(at), rotation, size, material);
+                if (!detail) low.Box(AtSite(at), rotation, size, material);
+                if (!solid || !root) return;
                 BoxCollider col;
                 if (pitch == 0)
                 {
@@ -263,15 +269,15 @@ namespace ScallywagNights.World
                             float bayWidth = width / Mathf.Clamp(Mathf.RoundToInt(width / 4f), 2, 9);
                             int bay = rng.Next(Mathf.Max(1, Mathf.FloorToInt(width / bayWidth)));
                             float x = offset - width * .5f + (bay + .5f) * bayWidth;
-                            windows.Add(glow, root.TransformPoint(new Vector3(x, y, side * (depth * .5f + .025f))),
-                                root.rotation, new Vector3(bayWidth * .69f, 1.25f, .04f));
+                            windows?.Add(glow, AtSite(new Vector3(x, y, side * (depth * .5f + .025f))),
+                                rotationAtSite, new Vector3(bayWidth * .69f, 1.25f, .04f));
                         }
                         else
-                            windows.Add(glow, root.TransformPoint(new Vector3(offset + shift, y, side * (depth * 0.5f + 0.021f))),
-                                root.rotation, new Vector3(widthLit, t.style == 3 ? 0.52f : 0.22f, 0.04f));
+                            windows?.Add(glow, AtSite(new Vector3(offset + shift, y, side * (depth * 0.5f + 0.021f))),
+                                rotationAtSite, new Vector3(widthLit, t.style == 3 ? 0.52f : 0.22f, 0.04f));
                         if ((row + side) % 3 != 0) continue;
-                        windows.Add(glow, root.TransformPoint(new Vector3(offset + side * (width * 0.5f + 0.021f), y, shift * 0.5f)),
-                            root.rotation, new Vector3(0.04f, 0.2f, depth * 0.6f));
+                        windows?.Add(glow, AtSite(new Vector3(offset + side * (width * 0.5f + 0.021f), y, shift * 0.5f)),
+                            rotationAtSite, new Vector3(0.04f, 0.2f, depth * 0.6f));
                     }
                 }
             }
@@ -347,7 +353,7 @@ namespace ScallywagNights.World
                     Box(new Vector3((t.hw - 4.15f + 0.8f) * 0.5f, level + 0.52f, 11.98f),
                         new Vector3(t.hw - 4.95f, 1f, 0.13f), stone, true);
                     var liftBottom = t.Deck + t.Rotation * new Vector3(t.hw - 2.55f, 0f, 13.45f);
-                    VerticalLift.Create(root, liftBottom, Tower.GalleryRise, t.Rotation,
+                    if (root) VerticalLift.Create(root, liftBottom, Tower.GalleryRise, t.Rotation,
                         "Commercial deck", "Upper gallery");
                     Box(new Vector3(0.82f, level + 0.52f, 2.75f),
                         new Vector3(0.13f, 1f, 11.5f), stone, true);
@@ -368,6 +374,18 @@ namespace ScallywagNights.World
                 }
                 if (t.zone == 6 || t.style == 3)
                     Box(new Vector3(0, height + 1.45f, d * 0.19f), new Vector3(w * 0.34f, 2.9f, 2.2f), a.metalDark, true);
+            }
+        }
+
+        internal void AddMirrorShells(string key, WorldAssets assets, Batches batch)
+        {
+            if (!cells.TryGetValue(key, out var towers)) return;
+            foreach (var tower in towers)
+            {
+                BuildTower(tower, assets, null, batch, null, null, null);
+                if (tower.id != SkyportTower.Site) continue;
+                var ignoredBounds = new Bounds();
+                SkyportTower.Build(tower, null, assets, null, batch, null, ref ignoredBounds);
             }
         }
 
@@ -392,6 +410,8 @@ namespace ScallywagNights.World
             readonly Transform parent;
             readonly string label;
             readonly List<Mesh> ownedMeshes;
+            readonly Func<Vector3, Vector3> reflect;
+            readonly Func<Material, Material> recolor;
             readonly Dictionary<Material, Buffer> buffers = new();
             static readonly Vector3[] Normals = { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back };
             sealed class Buffer
@@ -404,9 +424,17 @@ namespace ScallywagNights.World
             internal Batches(Transform parent, string label, List<Mesh> ownedMeshes)
             { this.parent = parent; this.label = label; this.ownedMeshes = ownedMeshes; }
 
+            internal Batches(Transform parent, string label, List<Mesh> ownedMeshes,
+                Func<Vector3, Vector3> reflect, Func<Material, Material> recolor) : this(parent, label, ownedMeshes)
+            {
+                this.reflect = reflect;
+                this.recolor = recolor;
+            }
+
             internal void Box(Vector3 center, Quaternion rotation, Vector3 size, Material material)
             {
                 if (!material) return;
+                if (recolor != null) material = recolor(material);
                 if (!buffers.TryGetValue(material, out var b)) buffers[material] = b = new Buffer();
                 foreach (var normal in Normals)
                 {
@@ -417,12 +445,14 @@ namespace ScallywagNights.World
                     {
                         float u = (corner == 1 || corner == 2) ? 1 : -1;
                         float v = corner >= 2 ? 1 : -1;
-                        b.vertices.Add(center + rotation * Vector3.Scale((normal + horizontal * u + vertical * v) * 0.5f, size) - parent.position);
-                        b.normals.Add(rotation * normal);
+                        var vertex = center + rotation * Vector3.Scale((normal + horizontal * u + vertical * v) * 0.5f, size);
+                        var direction = rotation * normal;
+                        b.vertices.Add(reflect == null ? vertex - parent.position : reflect(vertex));
+                        b.normals.Add(reflect == null ? direction : new Vector3(-direction.x, direction.y, direction.z));
                         b.uv.Add(new Vector2(u * 0.5f + 0.5f, v * 0.5f + 0.5f));
                     }
-                    b.indices.Add(start); b.indices.Add(start + 1); b.indices.Add(start + 2);
-                    b.indices.Add(start); b.indices.Add(start + 2); b.indices.Add(start + 3);
+                    b.indices.Add(start); b.indices.Add(start + (reflect == null ? 1 : 2)); b.indices.Add(start + (reflect == null ? 2 : 1));
+                    b.indices.Add(start); b.indices.Add(start + (reflect == null ? 2 : 3)); b.indices.Add(start + (reflect == null ? 3 : 2));
                 }
             }
 

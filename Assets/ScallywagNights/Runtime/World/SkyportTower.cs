@@ -41,18 +41,24 @@ namespace ScallywagNights.World
         internal static void Build(Megacity.Tower site, Transform parent, WorldAssets art,
             Megacity.Batches near, Megacity.Batches distant, List<BoxCollider> colliders, ref Bounds bounds)
         {
-            var tower = new GameObject("Skyport Tower").AddComponent<SkyportTower>();
-            var root = tower.transform;
-            root.SetParent(parent, false);
-            root.SetPositionAndRotation(site.At(0), Quaternion.Euler(0, 90, 0));
+            SkyportTower tower = null;
+            var positionAtSite = site.At(0);
+            var bearing = Quaternion.Euler(0, 90, 0);
+            if (colliders != null)
+            {
+                tower = new GameObject("Skyport Tower").AddComponent<SkyportTower>();
+                tower.transform.SetParent(parent, false);
+                tower.transform.SetPositionAndRotation(positionAtSite, bearing);
+            }
+            Vector3 AtSite(Vector3 local) => positionAtSite + bearing * local;
             void Part(Vector3 at, Vector3 size, Material material, bool solid = false, bool detail = false, float angle = 0, float yaw = 0)
             {
-                var rotation = root.rotation * Quaternion.Euler(angle, yaw, 0);
-                near.Box(root.TransformPoint(at), rotation, size, material);
-                if (!detail) distant.Box(root.TransformPoint(at), rotation, size, material);
-                if (!solid) return;
+                var rotation = bearing * Quaternion.Euler(angle, yaw, 0);
+                near?.Box(AtSite(at), rotation, size, material);
+                if (!detail) distant.Box(AtSite(at), rotation, size, material);
+                if (!solid || !tower) return;
                 var fixture = new GameObject("Skyport structure").transform;
-                fixture.SetParent(root, false);
+                fixture.SetParent(tower.transform, false);
                 fixture.localPosition = at;
                 fixture.localRotation = Quaternion.Euler(angle, yaw, 0);
                 var collider = fixture.gameObject.AddComponent<BoxCollider>();
@@ -108,11 +114,12 @@ namespace ScallywagNights.World
                 for (int side = -1; side <= 1; side += 2)
                     Part(new(0, y, side * depth), new(rowWidth, .38f, .07f), art.signalAmber, detail: floor % 3 != 0);
             }
+            if (!tower) return;
             tower.Billboard(art, "SKYPORT", "NIGHT MARKET", new(0, 284, 18.85f), 25, Color.cyan);
             tower.Billboard(art, "VIBES", "AFTER DARK", new(-18.15f, 255, 0), 25, new Color(1f, .18f, .76f), 90);
-            bounds.Encapsulate(root.TransformPoint(new Vector3(-22, Crown + 2, 54)));
-            bounds.Encapsulate(root.TransformPoint(new Vector3(22, bottom, 54)));
-            bounds.Encapsulate(root.TransformPoint(new Vector3(22, Crown + 2, -19)));
+            bounds.Encapsulate(AtSite(new Vector3(-22, Crown + 2, 54)));
+            bounds.Encapsulate(AtSite(new Vector3(22, bottom, 54)));
+            bounds.Encapsulate(AtSite(new Vector3(22, Crown + 2, -19)));
         }
 
         void Billboard(WorldAssets art, string title, string subtitle, Vector3 position, float width, Color color, float yaw = 180)

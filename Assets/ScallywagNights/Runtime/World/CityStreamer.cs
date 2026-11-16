@@ -22,7 +22,7 @@ namespace ScallywagNights.World
         public int buildsPerFrame = 2;
         public static CityStreamer Instance { get; private set; }
 
-        class Layer { public byte kind, sub; public bool lines; public Vector3[] p; public Vector2[] uv, uv2; public int[] i; }
+        internal class Layer { public byte kind, sub; public bool lines; public Vector3[] p; public Vector2[] uv, uv2; public int[] i; }
         class Cell { public string key; public int x, z; public GameObject root; public bool loading; public List<Layer> data; public MeshCollider[] colliders; public BoxCollider[] towerColliders; public List<Mesh> ownedMeshes; public bool hasColliders, towerPlanValid, scarsBuilt; public Bounds bounds; }
 
         readonly Dictionary<string, Cell> cells = new Dictionary<string, Cell>();
@@ -93,7 +93,7 @@ namespace ScallywagNights.World
             });
         }
 
-        static List<Layer> Parse(byte[] b)
+        internal static List<Layer> Parse(byte[] b)
         {
             var list = new List<Layer>();
             using var r = new BinaryReader(new MemoryStream(b));
