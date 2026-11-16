@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.HighDefinition;
 using ScallywagNights.Traffic;
 
 namespace ScallywagNights.World
@@ -15,7 +16,9 @@ namespace ScallywagNights.World
         readonly List<(Vector3 position, Matrix4x4 transform)> stopLines = new(), signs = new(), signPosts = new();
         readonly List<Matrix4x4> nearbyLines = new(), nearbySigns = new(), nearbyPosts = new();
         Mesh stopSign;
-        Material lineMaterial;
+        Material lineMaterial, signMaterial;
+        Texture2D signTexture, frondTexture;
+        Material frondMaterial;
         WorldAssets a; bool mastsBuilt;
         static readonly HashSet<string> Main = new HashSet<string> { "trunk", "primary", "secondary", "tertiary" };
         public int PalmCount { get; private set; }
@@ -72,8 +75,8 @@ namespace ScallywagNights.World
                 {
                     var post = p + right * 2.15f + Vector3.up * 1.35f;
                     signPosts.Add((post, Matrix4x4.TRS(post, rotation, new Vector3(0.07f, 2.5f, 0.07f))));
-                    var face = post + Vector3.up * 1.05f;
-                    signs.Add((face, Matrix4x4.TRS(face, rotation, Vector3.one * 0.48f)));
+                    var face = post + Vector3.up * 1.05f - f * .055f;
+                    signs.Add((face, Matrix4x4.TRS(face, rotation, Vector3.one * 0.87f)));
                     continue;
                 }
                 var basePos = p + Vector3.up * 0.16f + right * 3.4f; var rot = Quaternion.LookRotation(-right);
@@ -87,23 +90,33 @@ namespace ScallywagNights.World
             if (stopSign == null)
             {
                 stopSign = new Mesh { name = "Traffic stop sign" };
-                var vertices = new Vector3[9];
+                var vertices = new Vector3[18];
+                var uv = new Vector2[18];
                 var indices = new int[48];
-                for (int i = 0; i < 8; i++)
+                for (int side = 0; side < 2; side++)
                 {
-                    float angle = (i + 0.5f) * Mathf.PI * 0.25f;
-                    vertices[i + 1] = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
-                    int current = i + 1, next = (i + 1) % 8 + 1;
-                    indices[i * 6 + 1] = current;
-                    indices[i * 6 + 2] = next;
-                    indices[i * 6 + 4] = next;
-                    indices[i * 6 + 5] = current;
+                    int first = side * 9;
+                    uv[first] = new Vector2(side * .5f + .25f, .5f);
+                    for (int i = 0; i < 8; i++)
+                    {
+                        float angle = (i + .5f) * Mathf.PI * .25f;
+                        var point = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * .5f;
+                        vertices[first + i + 1] = point;
+                        uv[first + i + 1] = new Vector2(side * .5f + .25f + point.x * .485f, .5f + point.y * .97f);
+                        int offset = side * 24 + i * 3;
+                        int current = first + i + 1, next = first + (i + 1) % 8 + 1;
+                        indices[offset] = first;
+                        indices[offset + 1] = side == 0 ? next : current;
+                        indices[offset + 2] = side == 0 ? current : next;
+                    }
                 }
                 stopSign.vertices = vertices;
+                stopSign.uv = uv;
                 stopSign.triangles = indices;
-                // The front and rear share the existing red street-signal material.
                 stopSign.RecalculateNormals();
+                stopSign.RecalculateTangents();
                 stopSign.RecalculateBounds();
+                signMaterial = BuildSignMaterial();
                 var paint = a.storeTrim ? a.storeTrim : a.signalOff;
                 if (paint) lineMaterial = new Material(paint) { enableInstancing = true, name = "Traffic stop-line paint" };
             }
@@ -112,7 +125,7 @@ namespace ScallywagNights.World
             Filter(signPosts, nearbyPosts);
             Draw(a.cube, lineMaterial, nearbyLines, viewer);
             Draw(a.cube, a.lampPoleMat, nearbyPosts, viewer);
-            Draw(stopSign, a.signalRed, nearbySigns, viewer);
+            Draw(stopSign, signMaterial, nearbySigns, viewer);
             void Filter(List<(Vector3 position, Matrix4x4 transform)> entries, List<Matrix4x4> visible)
             {
                 visible.Clear();
@@ -121,7 +134,71 @@ namespace ScallywagNights.World
             }
         }
 
-        void OnDestroy() { if (stopSign) Destroy(stopSign); if (lineMaterial) Destroy(lineMaterial); }
+        Material BuildSignMaterial()
+        {
+            const int size = 128;
+            var colors = new Color[size * size * 2];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float edgeX = Mathf.Abs((x + .5f) / size - .5f), edgeY = Mathf.Abs((y + .5f) / size - .5f);
+                bool border = Mathf.Max(edgeX, edgeY) > .405f || edgeX + edgeY > .595f;
+                colors[y * size * 2 + x] = border ? new Color(.78f, .79f, .75f) : new Color(.59f, .045f, .027f);
+                colors[y * size * 2 + x + size] = new Color(.32f, .34f, .36f);
+            }
+            PixelFont.Draw(colors, size * 2, size, "STOP", 18, 50, 4, new Color(.88f, .88f, .83f));
+            signTexture = new Texture2D(size * 2, size, TextureFormat.RGBA32, true)
+                { name = "Stop sign paint", wrapMode = TextureWrapMode.Clamp };
+            signTexture.SetPixels(colors);
+            signTexture.Apply(true, true);
+            var material = new Material(a.storeTrim) { name = "Reflective stop sign paint", enableInstancing = true };
+            material.SetColor("_BaseColor", Color.white);
+            material.SetTexture("_BaseColorMap", signTexture);
+            material.SetFloat("_Metallic", .12f);
+            material.SetFloat("_Smoothness", .43f);
+            HDMaterial.ValidateMaterial(material);
+            return material;
+        }
+
+        internal static Material BuildFrondMaterial(Material source, out Texture2D frondTexture)
+        {
+            const int width = 128, height = 256;
+            var pixels = new Color32[width * height];
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                float u = (x + .5f) / width;
+                float v = (y + .5f) / height;
+                float distance = Mathf.Abs(u - .5f) * 2f;
+                float leaflet = Mathf.Repeat((v + distance * .105f) * 24f, 1f);
+                float outline = .96f - .12f * distance;
+                float blade = Mathf.Lerp(.8f, .28f, distance);
+                float alpha = distance < .032f || (distance < outline && Mathf.Abs(leaflet - .47f) < blade * .5f) ? 1f : 0f;
+                float green = .26f + .115f * Mathf.Sin(v * 3.14f) + .065f * (1f - distance);
+                pixels[y * width + x] = new Color(green * .45f, green, green * .35f, alpha);
+            }
+            frondTexture = new Texture2D(width, height, TextureFormat.RGBA32, true)
+                { name = "Palm leaflets", wrapMode = TextureWrapMode.Clamp, anisoLevel = 8 };
+            frondTexture.SetPixels32(pixels);
+            frondTexture.Apply(true, true);
+            var material = new Material(source) { name = "Palm leaflets · near", enableInstancing = true };
+            material.SetColor("_BaseColor", Color.white);
+            material.SetTexture("_BaseColorMap", frondTexture);
+            material.SetFloat("_AlphaCutoffEnable", 1);
+            material.SetFloat("_AlphaCutoff", .32f);
+            HDMaterial.ValidateMaterial(material);
+            return material;
+        }
+
+        void OnDestroy()
+        {
+            if (stopSign) Destroy(stopSign);
+            if (lineMaterial) Destroy(lineMaterial);
+            if (signMaterial) Destroy(signMaterial);
+            if (signTexture) Destroy(signTexture);
+            if (frondMaterial) Destroy(frondMaterial);
+            if (frondTexture) Destroy(frondTexture);
+        }
 
         void Update()
         {
@@ -129,11 +206,14 @@ namespace ScallywagNights.World
             if (a.palm && a.palmTrunk && a.palmFrond)
             {
                 var rpT = new RenderParams(a.palmTrunk) { shadowCastingMode = ShadowCastingMode.On, worldBounds = new Bounds(c, Vector3.one * 2000) };
+                if (!frondMaterial) frondMaterial = BuildFrondMaterial(a.palmFrond, out frondTexture);
                 var rpF = new RenderParams(a.palmFrond) { shadowCastingMode = ShadowCastingMode.On, worldBounds = new Bounds(c, Vector3.one * 2000) };
                 int cx = Mathf.FloorToInt(c.x / 125f), cz = Mathf.FloorToInt(c.z / 125f);
                 for (int x = cx - 4; x <= cx + 4; x++) for (int z = cz - 4; z <= cz + 4; z++)
                 {
                     if (!palms.TryGetValue(((long)x << 32) ^ (uint)z, out var list)) continue;
+                    bool near = Mathf.Abs(x - cx) <= 1 && Mathf.Abs(z - cz) <= 1;
+                    rpF.material = near ? frondMaterial : a.palmFrond;
                     for (int i = 0; i < list.Count; i += 1023) { int n = Mathf.Min(1023, list.Count - i); Graphics.RenderMeshInstanced(rpT, a.palm, 0, list, n, i); Graphics.RenderMeshInstanced(rpF, a.palm, 1, list, n, i); }
                 }
             }

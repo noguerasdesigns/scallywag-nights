@@ -38,6 +38,9 @@ namespace ScallywagNights.World
         Mesh cloudMesh;
         readonly System.Collections.Generic.List<Mesh> towerMeshes = new();
         Vector3 root;
+        readonly BrickellFinishes deckFinishes = new();
+        Material poolSurface, deckFronds;
+        Texture2D deckFrondTexture;
         Transform mothership;
 
         void Awake() { Instance = this; }
@@ -81,10 +84,14 @@ namespace ScallywagNights.World
                         RaiseShaft(mf);
                     // The tower's curtain wall is dark reflective glass (the kit's flat coloured-squares texture reads as a toy).
                     if (n.StartsWith("TW_GLASS") && a.towerGlass) mf.GetComponent<Renderer>().sharedMaterial = a.towerGlass;
+                    var surface = deckFinishes.Deck(n, a);
+                    var collisionMesh = surface ? ApplyDeckFinish(mf, surface) : null;
+                    if (n == "POOL_WATER") poolSurface = surface;
                     if (n.StartsWith("NEON") || n.StartsWith("DANCE") || n.Contains("WATER")) continue;   // light strips and water are not solid
-                    mf.gameObject.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
+                    mf.gameObject.AddComponent<MeshCollider>().sharedMesh = collisionMesh ? collisionMesh : mf.sharedMesh;
                 }
                 Tower = go.transform;
+                RefineDeckPalms(a);
                 // Proph's mega yacht replaces the model's small one (which sat half on the quay).
                 ProphYacht.HideGlbYacht(go.transform);
                 new GameObject("Slice of Life (Proph's mega yacht)").AddComponent<ProphYacht>().Build();
@@ -205,6 +212,69 @@ namespace ScallywagNights.World
             }
         }
 
+        void RefineDeckPalms(WorldAssets art)
+        {
+            var old = Tower.Find("TW_LEAF");
+            if (!old || !art.palm || !art.palm.isReadable || art.palm.subMeshCount < 2 || !art.palmFrond) return;
+            var crown = Instantiate(art.palm);
+            crown.name = "Skydeck royal palm crown";
+            var triangles = crown.GetTriangles(1);
+            crown.subMeshCount = 1;
+            crown.SetTriangles(triangles, 0);
+            towerMeshes.Add(crown);
+            deckFronds = StreetProps.BuildFrondMaterial(art.palmFrond, out deckFrondTexture);
+
+            // These are the trunk centres in the imported tower model's local survey.
+            Vector2[] pairs = { new(147.31f, 15), new(166.98f, 17), new(138.87f, 18), new(170.98f, 6), new(158.39f, 19) };
+            for (int i = 0; i < pairs.Length; i++)
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var tree = new GameObject("Royal palm canopy");
+                tree.transform.SetParent(Tower, true);
+                var rotation = Quaternion.Euler(0, i * 67f + side * 31f, 0);
+                var scale = new Vector3(.74f + i * .028f, .61f, .78f);
+                var tipOffset = rotation * Vector3.Scale(new Vector3(.466f, 9f, 0), scale);
+                tree.transform.SetPositionAndRotation(TowerLocal(pairs[i].x, 116.2f, pairs[i].y * side) - tipOffset, rotation);
+                tree.transform.localScale = scale;
+                tree.AddComponent<MeshFilter>().sharedMesh = crown;
+                tree.AddComponent<MeshRenderer>().sharedMaterial = deckFronds;
+            }
+            var original = old.GetComponent<Renderer>();
+            if (original) original.enabled = false;
+        }
+
+        // Texture scale is measured in world metres even on the raised version of the deck.
+        Mesh ApplyDeckFinish(MeshFilter filter, Material surface)
+        {
+            var collisionMesh = filter.sharedMesh;
+            if (!collisionMesh || !collisionMesh.isReadable) return null;
+            var mesh = Instantiate(collisionMesh);
+            var points = mesh.vertices;
+            var normals = mesh.normals;
+            var uv = new Vector2[points.Length];
+            for (int i = 0; i < points.Length; i++)
+            {
+                Vector3 position = filter.transform.TransformPoint(points[i]);
+                Vector3 normal = filter.transform.TransformDirection(normals[i]);
+                uv[i] = Mathf.Abs(normal.y) > .55f ? new Vector2(position.x, position.z) :
+                    Mathf.Abs(normal.x) > Mathf.Abs(normal.z) ? new Vector2(position.z, position.y) :
+                    new Vector2(position.x, position.y);
+            }
+            mesh.uv = uv;
+            mesh.RecalculateTangents();
+            filter.sharedMesh = mesh;
+            filter.GetComponent<Renderer>().sharedMaterial = surface;
+            towerMeshes.Add(mesh);
+            return collisionMesh;
+        }
+
+        void Update()
+        {
+            if (!poolSurface) return;
+            float time = Time.time;
+            poolSurface.SetTextureOffset("_BaseColorMap", new Vector2(Mathf.Repeat(time * .014f, 1), Mathf.Repeat(time * .009f, 1)));
+        }
+
         void RaiseShaft(MeshFilter filter)
         {
             if (!filter.sharedMesh || !filter.sharedMesh.isReadable) return;
@@ -225,6 +295,9 @@ namespace ScallywagNights.World
 
         void OnDestroy()
         {
+            deckFinishes.Dispose();
+            if (deckFronds) Destroy(deckFronds);
+            if (deckFrondTexture) Destroy(deckFrondTexture);
             foreach (var mesh in towerMeshes) Destroy(mesh);
             if (mothershipHull) Destroy(mothershipHull);
             if (cloudMaterial) Destroy(cloudMaterial);

@@ -344,6 +344,7 @@ namespace ScallywagNights.World
             var fwd = new Vector3(d.inward[0], 0, d.inward[1]).normalized;
             root.transform.SetPositionAndRotation(new Vector3(d.origin[0], elevation, d.origin[1]), Quaternion.LookRotation(fwd));
             var l = new Live { d = d, root = root };
+            bool brickellFrontage = d.zone == 1 && elevation < 2f;
             float W = d.width, D = Mathf.Max(6, d.depth), H = Mathf.Clamp(d.height, 3.1f, 4.1f), top = 4.2f;
             var rnd = new System.Random(d.seed + 7);
             var wall = a.storeWalls[rnd.Next(a.storeWalls.Length)];
@@ -377,6 +378,17 @@ namespace ScallywagNights.World
             foreach (float x in new[] { -W / 2 + 0.04f, -1.03f, 1.03f, W / 2 - 0.04f }) Box(R, new Vector3(x, H / 2, 0), new Vector3(0.07f, H, 0.12f), a.storeTrim, true);
             Box(R, new Vector3(0, 0.05f, 0), new Vector3(W, 0.1f, 0.14f), a.storeTrim, false);
             l.doorL = Door(R, -0.5f, dh); l.doorR = Door(R, 0.5f, dh);
+            if (brickellFrontage && W >= 3.6f)
+            {
+                float displayWidth = (W - 2.14f) * .5f;
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    float x = side * (1.07f + displayWidth * .5f);
+                    Box(R, new Vector3(x, .19f, -.043f), new Vector3(displayWidth, .23f, .075f), a.metalDark, false);
+                    Box(R, new Vector3(x, .32f, -.048f), new Vector3(displayWidth, .055f, .10f), a.storeTrim, false);
+                    Box(R, new Vector3(x, dh + .17f, -.048f), new Vector3(displayWidth, .07f, .12f), a.storeTrim, false);
+                }
+            }
             if (d.category == "nightclub")
             {
                 // A full venue instead of a shop: its own lighting, crowd and music. Rope line and door security outside.
@@ -403,6 +415,20 @@ namespace ScallywagNights.World
                 var lg = new GameObject("Store Light"); lg.transform.SetParent(R, false); lg.transform.localPosition = new Vector3((k == 0 ? -1 : 1) * W * 0.22f, H - 0.3f, D * (k == 0 ? 0.3f : 0.65f));
                 var li = lg.AddComponent<Light>(); li.type = LightType.Point; li.range = Mathf.Max(W, D) * 0.8f; li.lightUnit = LightUnit.Lumen; li.intensity = club ? 450 : 650; li.shadows = LightShadows.None;
                 li.color = club ? (k == 0 ? new Color(1f, 0.2f, 0.8f) : new Color(0.2f, 0.6f, 1f)) : warm ? new Color(1f, 0.78f, 0.55f) : new Color(1f, 0.95f, 0.88f);
+                if (brickellFrontage)
+                {
+                    li.range = Mathf.Clamp(li.range, 4.5f, 11f);
+                    if (k == 0)
+                    {
+                        // Aim the display light toward the glass and merchandise. Leave softer fill at the rear.
+                        li.type = LightType.Spot;
+                        li.spotAngle = 105f;
+                        li.innerSpotAngle = 58f;
+                        lg.transform.localRotation = Quaternion.LookRotation(new Vector3(0, -1f, -.47f));
+                        li.intensity = 325f;
+                    }
+                    else li.intensity = 400f;
+                }
                 lg.AddComponent<HDAdditionalLightData>(); lights.Add(li);
             }
             l.lights = lights.ToArray();

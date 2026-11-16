@@ -13,7 +13,7 @@ namespace ScallywagNights.World
     {
         public int realLights = 36;
         public float lumen = 9000;
-        struct Lamp { public Vector3 pos; public float yaw; public bool main, cool, dead; public Matrix4x4 m; }
+        struct Lamp { public Vector3 pos; public float yaw; public bool main, cool, dead, brickell; public Matrix4x4 m; }
         readonly List<Lamp> lamps = new List<Lamp>();
         readonly List<Light> pool = new List<Light>();
         Matrix4x4[] batch = new Matrix4x4[1023];
@@ -94,7 +94,7 @@ namespace ScallywagNights.World
                         // Unity is left-handed: the right-hand normal of (dx, dz) is (dz, -dx).
                         float x = ax + dx * carry + dz * off * side, z = az + dz * carry - dx * off * side;
                         var dir = new Vector3(-dz * side, 0, dx * side);                    // from the lamp toward the road centre
-                        var lamp = new Lamp { pos = new Vector3(x, 0, z), main = main, cool = rnd.NextDouble() < CoolShare[zone], dead = zone == 3 && rnd.NextDouble() < 0.28 };
+                        var lamp = new Lamp { pos = new Vector3(x, 0, z), main = main, brickell = zone == 1, cool = rnd.NextDouble() < CoolShare[zone], dead = zone == 3 && rnd.NextDouble() < 0.28 };
                         lamp.yaw = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
                         lamp.m = Matrix4x4.TRS(lamp.pos, Quaternion.Euler(0, lamp.yaw, 0), Vector3.one);
                         if (!InTravelLane(lamp.pos)) lamps.Add(lamp);
@@ -144,7 +144,8 @@ namespace ScallywagNights.World
                 var l = lamps[i]; if (l.dead) continue;
                 var li = pool[k++];
                 li.transform.position = l.pos + Quaternion.Euler(0, l.yaw, 0) * new Vector3(0, 7.9f, 1.9f);
-                li.colorTemperature = l.cool ? 6200 : 2300;
+                li.intensity = l.brickell ? lumen * (l.main ? .72f : .55f) : lumen;
+                li.colorTemperature = l.cool ? (l.brickell ? 5100f : 6200f) : 2300f;
                 li.color = l.cool ? new Color(0.85f, 0.93f, 1f) : new Color(1f, 0.7f, 0.38f);
                 li.gameObject.SetActive(true);
             }

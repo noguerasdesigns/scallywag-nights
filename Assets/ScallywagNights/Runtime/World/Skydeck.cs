@@ -8,6 +8,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 using ScallywagNights.Characters;
 using ScallywagNights.Game;
@@ -29,14 +30,33 @@ namespace ScallywagNights.World
             float Y = d.deck;
             Vector3 P(float x, float z, float up = 0) => lm.TowerLocal(x, Y + up, z);
             // ---- lighting ----
-            Lamp(P(d.bar[0] + 1.5f, d.bar[1], 3.2f), new Color(1f, 0.72f, 0.42f), 14, 700);
-            Lamp(P(d.bar[0] + 1.5f, d.bar[1] - 5, 3.0f), new Color(1f, 0.3f, 0.75f), 12, 500); Lamp(P(d.bar[0] + 1.5f, d.bar[1] + 5, 3.0f), new Color(0.2f, 0.9f, 1f), 12, 500);
-            float px = (d.pool[0] + d.pool[1]) / 2, pz = (d.pool[2] + d.pool[3]) / 2;
-            for (int i = -1; i <= 1; i++) Lamp(P(px + i * 6, pz, 0.6f), new Color(0.15f, 0.8f, 1f), 11, 700);
-            for (int i = 0; i + 2 < d.lounge.Length; i += 6) Lamp(P(d.lounge[i], d.lounge[i + 1], 2.6f), new Color(1f, 0.8f, 0.55f), 9, 450);
+            Lamp(P(d.bar[0] + 1.5f, d.bar[1], 3.2f), new Color(1f, 0.84f, 0.67f), 12, 1050);
+            Lamp(P(d.bar[0] + 1.5f, d.bar[1] - 5, 3.0f), new Color(1f, 0.62f, 0.74f), 10, 280); Lamp(P(d.bar[0] + 1.5f, d.bar[1] + 5, 3.0f), new Color(0.50f, 0.81f, 1f), 10, 330);
+            float px = (d.pool[0] + d.pool[1]) / 2;
+            var art = WorldAssets.Instance;
+            for (int i = -1; i <= 1; i++)
+            {
+                var position = P(px + i * 5f, d.pool[3] + .18f, .045f);
+                Lamp(position + Vector3.up * .40f, new Color(.52f, .88f, 1f), 6f, 210);
+                if (art && art.cube)
+                {
+                    var strip = new GameObject("Recessed pool light");
+                    strip.transform.SetParent(transform, false);
+                    strip.transform.position = position;
+                    strip.transform.localScale = new Vector3(.88f, .06f, .085f);
+                    strip.AddComponent<MeshFilter>().sharedMesh = art.cube;
+                    var renderer = strip.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterial = art.neonCyan;
+                    renderer.shadowCastingMode = ShadowCastingMode.Off;
+                }
+            }
+            var barKey = Lamp(P(d.bar[0] + 4.6f, d.bar[1] + 1f, 4.8f),
+                new Color(1f, .88f, .75f), 12, 1300, true);
+            barKey.shadows = LightShadows.Soft;
+            for (int i = 0; i + 2 < d.lounge.Length; i += 6) Lamp(P(d.lounge[i], d.lounge[i + 1], 2.6f), new Color(1f, 0.87f, 0.72f), 5.2f, 125);
             float dx = (d.dance[0] + d.dance[1]) / 2, dz = (d.dance[2] + d.dance[3]) / 2;
-            for (int i = 0; i < 4; i++) { var l = Lamp(P(dx + (i % 2 == 0 ? -4 : 4), dz + (i < 2 ? -2 : 2), 4.2f), Color.magenta, 13, 1600, true); disco.Add(l); }
-            Lamp(P(d.helipad[0], d.helipad[2], 3.5f), new Color(1f, 0.25f, 0.2f), 18, 1500);
+            for (int i = 0; i < 4; i++) { var l = Lamp(P(dx + (i % 2 == 0 ? -4 : 4), dz + (i < 2 ? -2 : 2), 4.2f), Color.magenta, 11, 850, true); disco.Add(l); }
+            Lamp(P(d.helipad[0], d.helipad[2], 3.5f), new Color(1f, 0.48f, 0.36f), 13, 650);
             // ---- the crew ----
             var cast = CharacterCatalog.Instance; var rnd = new System.Random(110);
             var centre = P(d.centre[0], d.centre[1]);

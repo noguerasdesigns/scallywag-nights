@@ -25,8 +25,17 @@ namespace ScallywagNights.World
             volume.weight = 0;
             profile = ScriptableObject.CreateInstance<VolumeProfile>();
             volume.sharedProfile = profile;
+            var sky = profile.Add<GradientSky>();
+            sky.top.Override(new Color(.012f, .017f, .04f));
+            sky.middle.Override(new Color(.105f, .091f, .134f));
+            sky.bottom.Override(new Color(.045f, .043f, .065f));
+            sky.gradientDiffusion.Override(1.6f);
+            sky.exposure.Override(1.55f);
+            var bloom = profile.Add<Bloom>();
+            bloom.intensity.Override(.135f);
+            bloom.scatter.Override(.57f);
             var color = profile.Add<ColorAdjustments>();
-            color.contrast.Override(17f);
+            color.contrast.Override(12f);
             color.saturation.Override(-9f);
             var tones = profile.Add<ShadowsMidtonesHighlights>();
             tones.shadows.Override(new Vector4(.86f, .94f, 1.14f, 0));

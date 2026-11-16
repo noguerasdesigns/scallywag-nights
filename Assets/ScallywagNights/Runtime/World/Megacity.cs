@@ -144,6 +144,7 @@ namespace ScallywagNights.World
                     SkyportTower.Build(t, section, assets, high, low, collisions, ref bounds);
             }
             windows.bounds = bounds;
+            windows.brickell = list.Exists(t => t.zone == 1);
             windowCells[key] = windows;
             var lod = section.gameObject.AddComponent<LODGroup>();
             lod.SetLODs(new[] { new LOD(0.14f, high.Build()), new LOD(0.002f, low.Build()) });
@@ -159,7 +160,8 @@ namespace ScallywagNights.World
             var mesh = WorldAssets.Instance.cube;
             foreach (var group in windowCells.Values)
             {
-                if (group.bounds.SqrDistance(position) > 340f * 340f || !GeometryUtility.TestPlanesAABB(frustum, group.bounds)) continue;
+                float range = group.brickell ? 780f : 340f;
+                if (group.bounds.SqrDistance(position) > range * range || !GeometryUtility.TestPlanesAABB(frustum, group.bounds)) continue;
                 foreach (var pair in group.matrices)
                 {
                     if (!instancedMaterials.TryGetValue(pair.Key, out var material))
@@ -186,6 +188,7 @@ namespace ScallywagNights.World
         sealed class WindowInstances
         {
             internal Bounds bounds;
+            internal bool brickell;
             internal readonly Dictionary<Material, List<Matrix4x4>> matrices = new();
             internal void Add(Material material, Vector3 at, Quaternion rotation, Vector3 size)
             {
@@ -254,8 +257,18 @@ namespace ScallywagNights.World
                         if (rng.NextDouble() > (t.zone == 3 ? 0.35 : 0.7)) continue;
                         float widthLit = width * (0.2f + (float)rng.NextDouble() * 0.43f);
                         float shift = (float)(rng.NextDouble() - 0.5) * width * 0.26f;
-                        windows.Add(glow, root.TransformPoint(new Vector3(offset + shift, y, side * (depth * 0.5f + 0.021f))),
-                            root.rotation, new Vector3(widthLit, t.style == 3 ? 0.52f : 0.22f, 0.04f));
+                        if (t.zone == 1)
+                        {
+                            // Leave dark mullions and empty rooms between lit windows.
+                            float bayWidth = width / Mathf.Clamp(Mathf.RoundToInt(width / 4f), 2, 9);
+                            int bay = rng.Next(Mathf.Max(1, Mathf.FloorToInt(width / bayWidth)));
+                            float x = offset - width * .5f + (bay + .5f) * bayWidth;
+                            windows.Add(glow, root.TransformPoint(new Vector3(x, y, side * (depth * .5f + .025f))),
+                                root.rotation, new Vector3(bayWidth * .69f, 1.25f, .04f));
+                        }
+                        else
+                            windows.Add(glow, root.TransformPoint(new Vector3(offset + shift, y, side * (depth * 0.5f + 0.021f))),
+                                root.rotation, new Vector3(widthLit, t.style == 3 ? 0.52f : 0.22f, 0.04f));
                         if ((row + side) % 3 != 0) continue;
                         windows.Add(glow, root.TransformPoint(new Vector3(offset + side * (width * 0.5f + 0.021f), y, shift * 0.5f)),
                             root.rotation, new Vector3(0.04f, 0.2f, depth * 0.6f));

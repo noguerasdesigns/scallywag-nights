@@ -112,6 +112,8 @@ namespace ScallywagNights.EditorTools
             wa.signalGreen = Inst(Unlit("SignalGreen", new Color(0.1f, 1f, 0.45f) * 6f)); wa.signalOff = Inst(Lit("SignalOff", new Color(0.03f, 0.03f, 0.03f), null, null, 0.4f, 0, 1, 0));
             wa.palm = Palm(); wa.palmTrunk = Inst(Lit("PalmTrunk", new Color(0.22f, 0.17f, 0.12f), null, null, 0.15f, 0, 1, 0));
             wa.palmFrond = Inst(Lit("PalmFrond", new Color(0.06f, 0.16f, 0.05f), null, null, 0.35f, 0, 1, 0, null, null, true));
+            wa.palmFrond.SetFloat("_AlphaCutoffEnable", 1f);
+            HDMaterial.ValidateMaterial(wa.palmFrond);
             Color[] paints = { Hex(0xe8e8ea), Hex(0x15171c), Hex(0x1d5fbf), Hex(0xb3122e), Hex(0xf07a14), Hex(0x15a050), Hex(0x6b2fb3), Hex(0x8a8d93), Hex(0x0a8f8f), Hex(0x3a3d44) };
             wa.carLiveries = new Material[paints.Length];
             for (int i = 0; i < paints.Length; i++) wa.carLiveries[i] = Coat(Lit("CarPaint_" + i, paints[i], null, null, 0.88f, 0.6f, 1, 0));

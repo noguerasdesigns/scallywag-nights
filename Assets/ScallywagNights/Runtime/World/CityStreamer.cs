@@ -29,6 +29,7 @@ namespace ScallywagNights.World
         readonly ConcurrentQueue<Cell> ready = new ConcurrentQueue<Cell>();
         WorldData world;
         CityMaterials mats;
+        readonly BrickellFinishes finishes = new();
         StreetScars streetScars;
         public int LoadedCells { get; private set; }
         public bool InitialAreaReady { get; private set; }
@@ -47,7 +48,11 @@ namespace ScallywagNights.World
         }
 
         void LateUpdate() => Megacity.Data?.DrawWindows(Camera.main);
-        void OnDestroy() => Megacity.Data?.Dispose();
+        void OnDestroy()
+        {
+            Megacity.Data?.Dispose();
+            finishes.Dispose();
+        }
 
         void Scan()
         {
@@ -131,7 +136,7 @@ namespace ScallywagNights.World
                 go.transform.SetParent(c.root.transform, false);
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var mr = go.AddComponent<MeshRenderer>();
-                mr.sharedMaterial = mats != null ? mats.For(l.kind, l.sub) : null;
+                mr.sharedMaterial = mats != null ? finishes.Street(mats.For(l.kind, l.sub), l.kind, l.sub) : null;
                 // Walls get the lit-window overlay for their style as a second material on the same mesh.
                 if (l.kind == 6 && mats != null && mats.wallGlow != null && mats.wallGlow.Length == 4 && mats.wallGlow[l.sub / 16] != null) mr.sharedMaterials = new[] { mr.sharedMaterial, mats.wallGlow[l.sub / 16] };
                 mr.shadowCastingMode = l.kind == 6 || l.kind == 7 || l.kind == 9 ? ShadowCastingMode.On : ShadowCastingMode.Off;
