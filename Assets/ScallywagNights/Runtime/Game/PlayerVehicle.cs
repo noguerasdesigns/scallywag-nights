@@ -6,6 +6,7 @@
 // stays parked there for you. Chase camera with mouse orbit and collision; V switches to the cockpit view.
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.HighDefinition;
 using ScallywagNights.Player;
 using ScallywagNights.Story;
 using ScallywagNights.World;
@@ -32,6 +33,7 @@ namespace ScallywagNights.Game
         readonly RaycastHit[] cameraHits = new RaycastHit[12];
         readonly List<Renderer> hidden = new List<Renderer>(); readonly List<Renderer> tails = new List<Renderer>();
         Material tailOff, tailOn; AudioSource hum;
+        readonly Light[] headlamps = new Light[2];
 
         internal enum Handling { Luxury, Lowrider, Sport, Military, Police, Heavy, Utility, Bike, Board }
 
@@ -150,6 +152,7 @@ namespace ScallywagNights.Game
             foreach (var r in t.GetComponentsInChildren<Renderer>()) if (tailOff && r.sharedMaterial == tailOff) tails.Add(r);
             if (hum == null) { hum = gameObject.AddComponent<AudioSource>(); hum.clip = HumClip(); hum.loop = true; hum.spatialBlend = 0; }
             hum.volume = 0.28f * GameState.Volume; hum.Play();
+            UpdateHeadlamps(true);
             lastSafe = t.position; lastSafeYaw = yawCar;
             GameState.ShowBanner("W/S forward & reverse · X / D-pad Down fly · Space brake · F get out", 5);
         }
@@ -173,6 +176,7 @@ namespace ScallywagNights.Game
             inside = false;
             if (hum) hum.Stop();
             SetBrake(false);
+            UpdateHeadlamps(false);
             bool wasBike = bike && car == bike;
             if (wasBike) bikeHealth = health;
             airborne = false;
@@ -264,7 +268,7 @@ namespace ScallywagNights.Game
 
         void Drive(PlayerController pc, float dt)
         {
-            if (car == null) { inside = false; return; }
+            if (!car) { inside = false; UpdateHeadlamps(false); return; }
             bool input = !pc.LookLocked && Cursor.lockState == CursorLockMode.Locked;
             if (input && Pressed() && !sinking)
             {
@@ -400,8 +404,45 @@ namespace ScallywagNights.Game
             // the driver rides along (traffic and pedestrians see the player where the car is)
             pc.transform.SetPositionAndRotation(pos + Vector3.up * (RidingBoard ? .29f : .2f), Quaternion.Euler(0, yawCar + (RidingBoard ? 65f : 0), 0)); pc.Yaw = yawCar;
             SetBrake(braking);
+            UpdateHeadlamps(!wrecked && !sinking);
             if (hum) { float k = Mathf.Abs(speed) / MaxFwd; hum.pitch = 0.55f + k * 1.25f + (boost ? 0.15f : 0); hum.volume = (0.18f + k * 0.22f) * GameState.Volume * (sinking ? 0.3f : 1); }
             Camera(dt, pc.LookLocked);
+        }
+
+        void UpdateHeadlamps(bool powered)
+        {
+            for (int i = 0; i < headlamps.Length; i++)
+            {
+                bool active = powered && car && box && (!RidingSmall || i == 0);
+                var lamp = headlamps[i];
+                if (!active)
+                {
+                    if (lamp && lamp.enabled) lamp.enabled = false;
+                    continue;
+                }
+
+                if (!lamp)
+                {
+                    var source = new GameObject("Vehicle headlamp beam");
+                    source.transform.SetParent(transform, false);
+                    lamp = headlamps[i] = source.AddComponent<Light>();
+                    lamp.type = LightType.Spot;
+                    lamp.spotAngle = 56f;
+                    lamp.innerSpotAngle = 23f;
+                    lamp.color = new Color(.90f, .95f, 1f);
+                    lamp.lightUnit = UnityEngine.Rendering.LightUnit.Lumen;
+                    lamp.shadows = LightShadows.None;
+                    source.AddComponent<HDAdditionalLightData>();
+                }
+
+                float spread = RidingSmall ? 0f : (i == 0 ? -1f : 1f) * box.size.x * .33f;
+                var lens = box.center + new Vector3(spread, box.size.y * .03f, box.size.z * .5f + .04f);
+                var rotation = Quaternion.Euler(11f, yawCar + spread * 2.2f, 0f);
+                lamp.transform.SetPositionAndRotation(car.TransformPoint(lens), rotation);
+                lamp.range = RidingBoard ? 12f : RidingBike ? 22f : 31f;
+                lamp.intensity = RidingBoard ? 185f : RidingBike ? 680f : 850f;
+                if (!lamp.enabled) lamp.enabled = true;
+            }
         }
 
         void SetBrake(bool on) { if (tailOn == null) return; foreach (var r in tails) if (r) r.sharedMaterial = on ? tailOn : tailOff; }

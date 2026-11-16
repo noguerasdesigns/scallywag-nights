@@ -33,12 +33,12 @@ namespace ScallywagNights.World
         const float TowerCentreX = 156f, DeckY = 110f;
         public const float PlaygroundLift = 403f;
         bool raisedTower;
-        Material mothershipHull, cloudMaterial;
+        Material mothershipHull, mothershipRibs, cloudMaterial;
         Texture2D cloudTexture;
         Mesh cloudMesh;
         readonly System.Collections.Generic.List<Mesh> towerMeshes = new();
         Vector3 root;
-        readonly BrickellFinishes deckFinishes = new();
+        readonly CityFinishes deckFinishes = new();
         Material poolSurface, deckFronds;
         Texture2D deckFrondTexture;
         Transform mothership;
@@ -121,6 +121,10 @@ namespace ScallywagNights.World
             mothershipHull.SetColor("_BaseColor", new Color(.017f, .018f, .023f));
             mothershipHull.SetFloat("_Metallic", .45f);
 
+            mothershipRibs = new Material(mothershipHull) { name = "Mothership graphite armor" };
+            mothershipRibs.SetColor("_BaseColor", new Color(.026f, .032f, .043f));
+            mothershipRibs.SetFloat("_Smoothness", .36f);
+
             void Panel(string name, Vector3 position, Vector3 size, Material material)
             {
                 var panel = new GameObject(name);
@@ -135,6 +139,18 @@ namespace ScallywagNights.World
 
             Panel("Slab hull", Vector3.zero, new Vector3(HullWidth, 34f, HullDepth), mothershipHull);
             Panel("Inset keel", new Vector3(0, -20f, 0), new Vector3(548f, 8f, 184f), mothershipHull);
+
+            // Low-profile armor gives the city-scale slab a readable underside without moving its silhouette.
+            for (int bay = -3; bay <= 3; bay++)
+                Panel("Crosswise armor rib", new Vector3(bay * 83f + 28f, -19f, 0),
+                    new Vector3(7f, 5f, 232f), mothershipRibs);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Panel("Recessed belly shoulder", new Vector3(0, -19.5f, side * 98f),
+                    new Vector3(616f, 6f, 16f), mothershipRibs);
+                Panel("Keel edge armor", new Vector3(0, -24f, side * 79f),
+                    new Vector3(526f, 2f, 10f), mothershipRibs);
+            }
 
             // Interior running lights keep the underside legible from streets far from the perimeter.
             for (int bay = -3; bay <= 3; bay++)
@@ -300,6 +316,7 @@ namespace ScallywagNights.World
             if (deckFrondTexture) Destroy(deckFrondTexture);
             foreach (var mesh in towerMeshes) Destroy(mesh);
             if (mothershipHull) Destroy(mothershipHull);
+            if (mothershipRibs) Destroy(mothershipRibs);
             if (cloudMaterial) Destroy(cloudMaterial);
             if (cloudTexture) Destroy(cloudTexture);
             if (cloudMesh) Destroy(cloudMesh);

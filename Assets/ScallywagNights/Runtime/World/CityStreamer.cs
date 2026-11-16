@@ -29,7 +29,7 @@ namespace ScallywagNights.World
         readonly ConcurrentQueue<Cell> ready = new ConcurrentQueue<Cell>();
         WorldData world;
         CityMaterials mats;
-        readonly BrickellFinishes finishes = new();
+        readonly CityFinishes finishes = new();
         StreetScars streetScars;
         public int LoadedCells { get; private set; }
         public bool InitialAreaReady { get; private set; }

@@ -6,9 +6,9 @@ using UnityEngine.Rendering.HighDefinition;
 namespace ScallywagNights.World
 {
     // Shared finishes owned by one scene. Existing colliders retain their source mesh.
-    internal sealed class BrickellFinishes : IDisposable
+    internal sealed class CityFinishes : IDisposable
     {
-        enum Finish { Asphalt, Silver, Stone, Marble, Water, Textile, Turf }
+        enum Finish { Asphalt, Silver, Stone, Marble, Water, Textile, Turf, Sidewalk, Apron }
         readonly Dictionary<Finish, Maps> textures = new();
         readonly Dictionary<(Material, Finish), Material> materials = new();
         readonly struct Maps
@@ -21,9 +21,20 @@ namespace ScallywagNights.World
         internal Material Street(Material source, int kind, int sub)
         {
             if (!source) return source;
-            if (sub == 1 && kind == 2) return Apply(source, Finish.Turf);
-            if (sub == 1 && kind == 3) return Apply(source, Finish.Asphalt);
-            if (sub == 1 && kind == 4) return Apply(source, Finish.Silver);
+            if (sub == 1)
+            {
+                if (kind == 2) return Apply(source, Finish.Turf);
+                if (kind == 3) return Apply(source, Finish.Asphalt);
+                if (kind == 4) return Apply(source, Finish.Silver);
+            }
+
+            if (sub is 2 or 3 or 4 or 5 or 6)
+            {
+                if (kind == 2 && sub == 6) return Apply(source, Finish.Apron);
+                if (kind == 2 && sub == 4) return Apply(source, Finish.Turf);
+                if (kind == 3) return Apply(source, Finish.Asphalt);
+                if (kind == 4) return Apply(source, Finish.Sidewalk);
+            }
             return source;
         }
 
@@ -45,8 +56,8 @@ namespace ScallywagNights.World
             if (!source || !source.HasProperty("_NormalMap")) return source;
             if (materials.TryGetValue((source, finish), out var material)) return material;
             if (!textures.TryGetValue(finish, out var maps)) textures[finish] = maps = Generate(finish);
-            material = new Material(source) { name = source.name + " · Brickell " + finish };
-            float tiling = finish switch { Finish.Marble => .48f, Finish.Stone => .75f, Finish.Water => .28f, Finish.Textile => 1.35f, Finish.Turf => .17f, _ => .32f };
+            material = new Material(source) { name = source.name + " · " + finish };
+            float tiling = finish switch { Finish.Marble => .48f, Finish.Stone => .75f, Finish.Water => .28f, Finish.Textile => 1.35f, Finish.Turf => .17f, Finish.Apron => .12f, _ => .32f };
             material.SetTexture("_BaseColorMap", maps.color);
             material.SetTextureScale("_BaseColorMap", Vector2.one * tiling);
             material.SetTexture("_NormalMap", maps.normal);
@@ -56,7 +67,16 @@ namespace ScallywagNights.World
             material.SetFloat("_MetallicRemapMax", 1);
             material.SetFloat("_SmoothnessRemapMin", 0);
             material.SetFloat("_SmoothnessRemapMax", 1);
-            material.SetColor("_BaseColor", finish == Finish.Water ? new Color(.19f, .49f, .57f, .38f) : Color.white);
+            var tint = finish switch
+            {
+                Finish.Water => new Color(.19f, .49f, .57f, .38f),
+                Finish.Asphalt => source.GetColor("_BaseColor"),
+                Finish.Sidewalk when source.name.EndsWith("z3") => new Color(.87f, .83f, .76f),
+                Finish.Sidewalk when source.name.EndsWith("z5") => new Color(.98f, .91f, .82f),
+                Finish.Sidewalk when source.name.EndsWith("z6") => new Color(.82f, .88f, .89f),
+                _ => Color.white
+            };
+            material.SetColor("_BaseColor", tint);
             HDMaterial.ValidateMaterial(material);
             materials.Add((source, finish), material);
             return material;
@@ -115,6 +135,17 @@ namespace ScallywagNights.World
                         tint = .15f + broad * .085f + grit * .065f;
                         roughness = .88f - broad * .08f;
                         heights[i] = grit * .17f + pores * .16f;
+                        break;
+                    case Finish.Sidewalk:
+                        tint = .42f + broad * .16f + grit * .085f;
+                        roughness = .73f + grit * .14f;
+                        heights[i] = grit * .13f + pores * .13f;
+                        break;
+                    case Finish.Apron:
+                        float wear = Noise(x, y, 16, size, 207) * .6f + broad * .4f;
+                        tint = .30f + wear * .24f + grit * .07f;
+                        roughness = .68f + wear * .16f;
+                        heights[i] = grit * .13f + pores * .08f;
                         break;
                     default:
                         tint = .38f + broad * .14f + grit * .15f;

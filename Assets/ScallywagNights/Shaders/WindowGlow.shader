@@ -100,7 +100,7 @@ Shader "ScallywagNights/WindowGlow"
                 if (wu < curtain || wu > 1.0 - curtain * 0.7) shade *= 0.35;
                 if (h1(a2 * 43.0) < 0.25) shade *= 0.6 + 0.4 * step(0.5, frac(fy * 9.0));
                 float level = on * (0.45 + 0.55 * a);
-                if (zone == 1)
+                if (zone == 1 || zone == 2 || zone == 4)
                 {
                     // Vary the illumination within each room so a lit facade reads as interiors
                     // behind glass. Fade small features into the existing distant average.
@@ -112,7 +112,8 @@ Shader "ScallywagNights/WindowGlow"
                     float furniture = (1.0 - smoothstep(furnitureHeight, furnitureHeight + 0.045, wv)) *
                         (1.0 - smoothstep(furnitureWidth, furnitureWidth + 0.065, abs(wu - fixtureX)));
                     shade *= (0.54 + fixture * 0.48) * (1.0 - furniture * 0.44);
-                    col = lerp(col, float3(1.0, 0.87, 0.70), 0.26);
+                    float3 ceilingColor = zone == 2 ? float3(0.86, 0.92, 1.0) : float3(1.0, 0.87, 0.70);
+                    col = lerp(col, ceilingColor, 0.26);
                 }
 
                 float3 near = col * level * shade * inWin;
