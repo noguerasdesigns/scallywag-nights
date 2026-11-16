@@ -77,6 +77,7 @@ namespace ScallywagNights.World
                     continue;
                 }
                 var basePos = p + Vector3.up * 0.16f + right * 3.4f; var rot = Quaternion.LookRotation(-right);
+                if (StreetLights.InTravelLane(basePos) && lane.deck < 2f) continue;
                 masts.Add((Matrix4x4.TRS(basePos, rot, Vector3.one), basePos + rot * new Vector3(0, 5.55f, 4.9f) - f * 0.18f, Quaternion.LookRotation(f), s, li));
             }
         }

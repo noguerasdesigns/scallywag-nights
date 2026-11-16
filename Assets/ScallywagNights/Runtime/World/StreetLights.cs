@@ -24,6 +24,55 @@ namespace ScallywagNights.World
         static readonly float[] StepScale = { 1, 0.85f, 1, 1.45f, 0.95f, 0.9f, 1.5f };
         static readonly float[] CoolShare = { 0.15f, 0.88f, 0.4f, 0, 0.6f, 0.04f, 1 };
 
+        const float RoadCellSize = 48f;
+        static Dictionary<Vector2Int, List<(Vector2 start, Vector2 end, float width)>> roadCells;
+
+        static Vector2Int RoadCell(Vector2 p) =>
+            new(Mathf.FloorToInt(p.x / RoadCellSize), Mathf.FloorToInt(p.y / RoadCellSize));
+
+        internal static bool InTravelLane(Vector3 point)
+        {
+            if (roadCells == null)
+            {
+                roadCells = new();
+                var world = WorldData.Load();
+                foreach (var road in world.roads)
+                    if (!road.tunnel && Mathf.Abs(road.deck) < 2f) AddRoad(road.pts, road.width);
+                if (world.portRoads != null)
+                    foreach (var road in world.portRoads) AddRoad(road.pts, road.width);
+            }
+
+            var position = new Vector2(point.x, point.z);
+            if (!roadCells.TryGetValue(RoadCell(position), out var segments)) return false;
+            foreach (var (start, end, width) in segments)
+            {
+                Vector2 edge = end - start;
+                float t = Mathf.Clamp01(Vector2.Dot(position - start, edge) / edge.sqrMagnitude);
+                if ((position - (start + edge * t)).sqrMagnitude < width * width) return true;
+            }
+            return false;
+        }
+
+        static void AddRoad(float[] points, float width)
+        {
+            float clearance = (width > 0f ? width : 6.6f) * .5f + .55f;
+            for (int i = 0; i + 3 < points.Length; i += 2)
+            {
+                var start = new Vector2(points[i], points[i + 1]);
+                var end = new Vector2(points[i + 2], points[i + 3]);
+                if ((end - start).sqrMagnitude < .0001f) continue;
+                var lo = RoadCell(Vector2.Min(start, end) - Vector2.one * clearance);
+                var hi = RoadCell(Vector2.Max(start, end) + Vector2.one * clearance);
+                for (int x = lo.x; x <= hi.x; x++)
+                for (int z = lo.y; z <= hi.y; z++)
+                {
+                    var key = new Vector2Int(x, z);
+                    if (!roadCells.TryGetValue(key, out var list)) roadCells[key] = list = new();
+                    list.Add((start, end, clearance));
+                }
+            }
+        }
+
         void Start()
         {
             var w = WorldData.Load(); assets = WorldAssets.Instance;
@@ -48,7 +97,7 @@ namespace ScallywagNights.World
                         var lamp = new Lamp { pos = new Vector3(x, 0, z), main = main, cool = rnd.NextDouble() < CoolShare[zone], dead = zone == 3 && rnd.NextDouble() < 0.28 };
                         lamp.yaw = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
                         lamp.m = Matrix4x4.TRS(lamp.pos, Quaternion.Euler(0, lamp.yaw, 0), Vector3.one);
-                        lamps.Add(lamp);
+                        if (!InTravelLane(lamp.pos)) lamps.Add(lamp);
                         carry += step;
                     }
                     carry -= l;

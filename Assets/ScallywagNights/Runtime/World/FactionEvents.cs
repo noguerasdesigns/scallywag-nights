@@ -24,7 +24,7 @@ namespace ScallywagNights.World
             public readonly HashSet<string> playerHit = new HashSet<string>();
         }
 
-        void Awake() { Instance = this; nextEvent = Time.time + 45f; }
+        void Awake() { Instance = this; nextEvent = Time.time + 30f; }
 
         public string Status()
         {
@@ -41,7 +41,7 @@ namespace ScallywagNights.World
             bool calm = (Missions.Instance == null || Missions.Instance.Current == null) && !Cinematics.Playing && !Dialogue.Active && Police.Wanted == 0;
             if (TestForce != null || calm && Time.time > nextEvent && CityStreamer.Instance && CityStreamer.Instance.InitialAreaReady)
             {
-                var k = TestForce; TestForce = null; nextEvent = Time.time + Random.Range(110f, 210f);
+                var k = TestForce; TestForce = null; nextEvent = Time.time + Random.Range(75f, 140f);
                 Begin(k ?? Pick(WorldData.Load().Zone(pp.x, pp.z)), pp, gb.Player.Yaw);
             }
         }

@@ -14,7 +14,7 @@ namespace ScallywagNights.Traffic
 {
     public class Pedestrians : MonoBehaviour
     {
-        public int maxWalkers = 46;
+        public int maxWalkers = 58;
         public float radius = 170;
         static Pedestrians instance;
         static readonly List<Vector3> positions = new List<Vector3>();
@@ -26,6 +26,7 @@ namespace ScallywagNights.Traffic
             [2] = new[] { "dog1", "dog2", "dog3", "dog4" }, [3] = new[] { "otboy1", "otboy4", "otgirl2", "otgirl3" },
             [4] = new[] { "dragon1", "dragon2", "dragon3", "dragon4" }, [5] = new[] { "ochoking1", "ochoking2", "ochoking3", "ochoking4" },
         };
+        static readonly string[] Civilians = { "bigmama", "ingrid", "twerker" };
         static readonly string[] Roamers = { "outlander1", "outlander2", "outlander3", "outlander4" };
 
         enum Mode { Walk, Fight, Flee, Dead }
@@ -96,7 +97,7 @@ namespace ScallywagNights.Traffic
             if (r > 0.9) return Roamers[rnd.Next(Roamers.Length)];
             // Named characters are unique: never two of the same person on the street.
             for (int k = 0; k < 6; k++) { var id = Anywhere[rnd.Next(Anywhere.Length)]; if (!inUse.Contains(id) && id != GameBootstrap.Instance.CharacterId) { unique = true; return id; } }
-            return Roamers[rnd.Next(Roamers.Length)];
+            return Civilians[rnd.Next(Civilians.Length)];
         }
 
         void Update()

@@ -18,7 +18,22 @@ namespace ScallywagNights.World
     {
         public static Stores Instance { get; private set; }
         public float buildRadius = 95, keepRadius = 130;
-        class Live { public StoreData d; public GameObject root; public Transform doorL, doorR; public float open; public Vector3 counter, clerk; public Light[] lights; public bool inside; public Material signMaterial; public Texture2D signTexture; }
+        class Live { public StoreData d; public GameObject root; public Transform doorL, doorR; public float open; public Vector3 counter, clerk; public Light[] lights; public bool inside; public Material signMaterial; public Texture2D signTexture; public Shopper shopper; public float nextShopper; }
+        sealed class Shopper
+        {
+            public GameObject model;
+            public Animator animator;
+            public Vector3[] route;
+            public int target = 1;
+            public bool leaving;
+            public float browseUntil, blockedFor, speed;
+        }
+
+        const int MaxShoppers = 12;
+        const float ShopperRadius = .32f;
+        static readonly int SpeedId = Animator.StringToHash("Speed");
+        readonly System.Random shopperRandom = new();
+        public int ShopperCount { get; private set; }
         readonly Dictionary<string, (StoreData store, float elevation)> elevated = new();
         readonly Dictionary<string, Live> live = new Dictionary<string, Live>();
         WorldData w; WorldAssets a; float nextScan; Live current;
@@ -51,6 +66,7 @@ namespace ScallywagNights.World
         void Unload(Live room)
         {
             if (current == room) current = null;
+            RemoveShopper(room);
             live.Remove(room.d.id);
             Destroy(room.root);
             if (room.signMaterial) Destroy(room.signMaterial);
@@ -70,7 +86,8 @@ namespace ScallywagNights.World
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null || w?.stores == null || a == null || a.cube == null) return;
             var p = gb.Player.transform.position;
-            if (Time.time > nextScan)
+            bool scan = Time.time > nextScan;
+            if (scan)
             {
                 nextScan = Time.time + 0.5f; int budget = 3;
                 foreach (var s in w.stores)
@@ -99,13 +116,24 @@ namespace ScallywagNights.World
             // Doors open for anyone close; lights only for stores near the player.
             var people = Traffic.Pedestrians.Walkers();
             Live inside = null;
+            int shopperBudget = 2;
             foreach (var l in live.Values)
             {
-                var t = l.root.transform; bool near = false;
-                foreach (var q in people) { var lp = t.InverseTransformPoint(q); if (Mathf.Abs(lp.x) < 2.6f && lp.z > -3.2f && lp.z < 2.4f && Mathf.Abs(lp.y) < 3) { near = true; break; } }
+                var t = l.root.transform;
+                float distance = (t.position - p).sqrMagnitude;
+                if (scan && shopperBudget > 0 && ShopperCount < MaxShoppers && l.shopper == null &&
+                    distance < 65f * 65f && l.d.category != "nightclub" && Time.time >= l.nextShopper)
+                {
+                    shopperBudget--;
+                    l.nextShopper = Time.time + Random.Range(3f, 8f);
+                    TryCreateShopper(l, people);
+                }
+                bool near = l.shopper != null && AtDoor(t, l.shopper.model.transform.position);
+                if (!near) foreach (var q in people) { if (AtDoor(t, q)) { near = true; break; } }
                 l.open = Mathf.MoveTowards(l.open, near ? 1 : 0, Time.deltaTime * 2.2f);
                 float slide = Mathf.SmoothStep(0, 1, l.open) * 1.0f;
                 if (l.doorL) { l.doorL.localPosition = new Vector3(-0.5f - slide, l.doorL.localPosition.y, l.doorL.localPosition.z); l.doorR.localPosition = new Vector3(0.5f + slide, l.doorR.localPosition.y, l.doorR.localPosition.z); }
+                if (l.shopper != null) UpdateShopper(l, people, distance);
                 var pl = t.InverseTransformPoint(p); bool inL = pl.z > 0.3f && pl.z < l.d.depth && Mathf.Abs(pl.x) < l.d.width / 2 && pl.y >= -0.5f && pl.y < 3;
                 if (inL) inside = l;
                 bool lit = (t.position - p).sqrMagnitude < 45 * 45;
@@ -139,6 +167,138 @@ namespace ScallywagNights.World
             }
             else if (GameState.Prompt.Contains("browsing") || GameState.Prompt.Contains(" · $") ||
                 GameState.Prompt == "E / Y · Override skyline campaigns") GameState.Prompt = "";
+        }
+
+        static bool AtDoor(Transform store, Vector3 point)
+        {
+            var local = store.InverseTransformPoint(point);
+            return Mathf.Abs(local.x) < 2.6f && local.z > -3.2f && local.z < 2.4f && Mathf.Abs(local.y) < 3f;
+        }
+
+        static bool ShopperFloor(ref Vector3 feet)
+        {
+            if (!Physics.Raycast(feet + Vector3.up * .35f, Vector3.down, out var hit, .65f,
+                    Player.PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) || hit.normal.y < .8f) return false;
+            feet.y = hit.point.y;
+            return true;
+        }
+
+        static bool ShopperClear(Vector3 from, Vector3 to)
+        {
+            var lower = from + Vector3.up * (ShopperRadius + .12f);
+            var upper = from + Vector3.up * 1.40f;
+            var delta = to - from;
+            int mask = Player.PlayerCamera.WorldMask;
+            return !Physics.CheckCapsule(lower, upper, ShopperRadius, mask, QueryTriggerInteraction.Ignore) &&
+                (delta.sqrMagnitude < .00001f || !Physics.CapsuleCast(lower, upper, ShopperRadius,
+                    delta.normalized, delta.magnitude, mask, QueryTriggerInteraction.Ignore));
+        }
+
+        void TryCreateShopper(Live room, List<Vector3> people)
+        {
+            var store = room.root.transform;
+            var outside = store.TransformPoint(new Vector3(0, .04f, -1.7f));
+            var inside = store.TransformPoint(new Vector3(0, .04f, .85f));
+            if ((outside.y < 12f && StreetLights.InTravelLane(outside)) ||
+                !ShopperFloor(ref outside) || !ShopperFloor(ref inside) || !ShopperClear(outside, outside)) return;
+
+            foreach (var person in people)
+                if ((person - outside).sqrMagnitude < 2.25f) return;
+
+            var browse = store.TransformPoint(new Vector3(0, .04f, 3.2f));
+            if (!ShopperFloor(ref browse) || !ShopperClear(inside, browse)) return;
+
+            var catalog = CharacterCatalog.Instance;
+            var id = catalog?.PickCivilianStaff(shopperRandom);
+            if (id == null) return;
+            var model = catalog.Spawn(id, outside, store.rotation, store);
+            if (!model) return;
+            var animator = model.GetComponentInChildren<Animator>();
+            if (!animator || !animator.runtimeAnimatorController)
+            {
+                Destroy(model);
+                return;
+            }
+            model.name = "Shopper · " + model.name;
+            foreach (var renderer in model.GetComponentsInChildren<SkinnedMeshRenderer>())
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+            room.shopper = new Shopper { model = model, animator = animator, route = new[] { outside, inside, browse } };
+            ShopperCount++;
+        }
+
+        void UpdateShopper(Live room, List<Vector3> people, float distance)
+        {
+            var visitor = room.shopper;
+            if (distance > 82f * 82f)
+            {
+                RemoveShopper(room);
+                return;
+            }
+
+            var model = visitor.model.transform;
+            var feet = model.position;
+            var goal = visitor.route[visitor.target];
+            if ((goal - feet).sqrMagnitude < .0025f)
+            {
+                if (visitor.target == 2 && !visitor.leaving)
+                {
+                    visitor.animator.SetFloat(SpeedId, 0);
+                    visitor.speed = 0;
+                    var counter = room.root.transform.TransformPoint(room.counter) - feet;
+                    counter.y = 0f;
+                    if (counter.sqrMagnitude > .01f)
+                        model.rotation = Quaternion.RotateTowards(model.rotation, Quaternion.LookRotation(counter), 240f * Time.deltaTime);
+                    if (visitor.browseUntil == 0f) visitor.browseUntil = Time.time + Random.Range(6f, 14f);
+                    if (Time.time < visitor.browseUntil) return;
+                    visitor.leaving = true;
+                }
+                if (visitor.target == 0)
+                {
+                    RemoveShopper(room);
+                    return;
+                }
+                visitor.target += visitor.leaving ? -1 : 1;
+                goal = visitor.route[visitor.target];
+            }
+
+            float dt = Time.deltaTime;
+            var facing = goal - feet;
+            facing.y = 0;
+            var desired = Quaternion.LookRotation(facing);
+            model.rotation = Quaternion.RotateTowards(model.rotation, desired, 330f * dt);
+            float speed = Mathf.MoveTowards(visitor.speed, 1.35f, 4f * dt);
+            var next = Vector3.MoveTowards(feet, goal, speed * dt);
+            bool blocked = Quaternion.Angle(model.rotation, desired) > 40f;
+            foreach (var person in people)
+            {
+                var offset = person - next;
+                if (Mathf.Abs(offset.y) < 1.6f && offset.x * offset.x + offset.z * offset.z < .72f * .72f)
+                {
+                    blocked = true;
+                    break;
+                }
+            }
+            if (blocked || !ShopperFloor(ref next) || !ShopperClear(feet, next))
+            {
+                visitor.speed = 0;
+                visitor.animator.SetFloat(SpeedId, 0);
+                visitor.blockedFor += dt;
+                if (visitor.blockedFor > 18f && distance > 16f * 16f) RemoveShopper(room);
+                return;
+            }
+            visitor.speed = speed;
+            visitor.blockedFor = 0;
+            model.position = next;
+            visitor.animator.SetFloat(SpeedId, speed, .12f, dt);
+        }
+
+        void RemoveShopper(Live room)
+        {
+            if (room.shopper == null) return;
+            Destroy(room.shopper.model);
+            room.shopper = null;
+            room.nextShopper = Time.time + Random.Range(12f, 35f);
+            ShopperCount--;
         }
 
         string Label(string cat) { if (w.storeCatalog != null) foreach (var c in w.storeCatalog) if (c.id == cat) return c.label; return cat; }

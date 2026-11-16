@@ -15,7 +15,7 @@ namespace ScallywagNights.Traffic
     public class TrafficSystem : MonoBehaviour
     {
         public int maxCars = 105;
-        bool legacyStreetTraffic;
+        bool civilianTraffic;
         const int PolicePatrolCap = 12;
         public int OrdinaryStreetCars
         {
@@ -78,9 +78,11 @@ namespace ScallywagNights.Traffic
         void Start()
         {
             world = WorldData.Load(); assets = WorldAssets.Instance;
-            legacyStreetTraffic = System.Environment.GetEnvironmentVariable("SCALLYWAG_ROAD_TRAFFIC") == "legacy";
+            string trafficMode = System.Environment.GetEnvironmentVariable("SCALLYWAG_ROAD_TRAFFIC");
+            civilianTraffic = trafficMode != "police-only";
+            int fleetSize = trafficMode == "legacy" ? maxCars : Mathf.Min(maxCars, 64);
             BuildGraph();
-            for (int i = 0; i < (legacyStreetTraffic ? maxCars : PolicePatrolCap); i++) cars.Add(new Car());
+            for (int i = 0; i < (civilianTraffic ? fleetSize : PolicePatrolCap); i++) cars.Add(new Car());
             Debug.Log($"[traffic] {lanes.Count} lanes, {SignalCount} signals, {signals.Count - SignalCount} stop-controlled nodes");
         }
 
@@ -178,7 +180,7 @@ namespace ScallywagNights.Traffic
                 if (l.next.Count == 0 && reverse != null && l.length > 12f && reverse.length > 12f) Connect(l, reverse);
             }
 
-            if (!legacyStreetTraffic) return;
+            if (!civilianTraffic) return;
             foreach (var pair in byEnd)
             {
                 if (!byStart.TryGetValue(pair.Key, out var exits)) continue;
@@ -684,7 +686,7 @@ namespace ScallywagNights.Traffic
             {
                 if (c.active || budget <= 0) continue;
                 budget--;
-                float distance = Mathf.Lerp(65f, simRadius, (float)rnd.NextDouble());
+                float distance = Mathf.Lerp(65f, simRadius, Mathf.Pow((float)rnd.NextDouble(), 1.5f));
                 float angle = (float)rnd.NextDouble() * Mathf.PI * 2f;
                 var cell = LaneCell(focus + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance);
                 if (!laneCells.TryGetValue(cell, out var nearby)) continue;
@@ -703,7 +705,7 @@ namespace ScallywagNights.Traffic
                 bool clear = true;
                 foreach (var o in cars) if (o.active && (o.pos - p).sqrMagnitude < 12 * 12) { clear = false; break; }
                 if (!clear) continue;
-                c.police = !legacyStreetTraffic || lane.police || rnd.Next(7) == 0;
+                c.police = !civilianTraffic || lane.police || rnd.Next(7) == 0;
                 c.handling = c.police ? Game.PlayerVehicle.Handling.Police : lane.zone switch
                 {
                     1 => Game.PlayerVehicle.Handling.Luxury,
