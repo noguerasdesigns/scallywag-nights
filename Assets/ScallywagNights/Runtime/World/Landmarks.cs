@@ -38,6 +38,7 @@ namespace ScallywagNights.World
         Mesh cloudMesh;
         readonly System.Collections.Generic.List<Mesh> towerMeshes = new();
         Vector3 root;
+        Transform mothership;
 
         void Awake() { Instance = this; }
 
@@ -92,6 +93,7 @@ namespace ScallywagNights.World
                 if (sd != null && sd.bar != null) { Staff("blondie", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1]); Staff("coco", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1] - 3.2f); }
                 else { Staff("blondie", 156 - 11, 156 - 0, -14); Staff("coco", 156, 156, -19); }
                 gameObject.AddComponent<Skydeck>().Build(this);
+                if (mothership) gameObject.AddComponent<SkydeckDestinations>().Build(this, mothership.position, a);
                 if (raisedTower) gameObject.AddComponent<TwinTowers>().Build(this, Megacity.Data.Empire);
             }
         }
@@ -102,6 +104,7 @@ namespace ScallywagNights.World
 
             const float HullWidth = 660f, HullDepth = 252f;
             var ship = new GameObject("Black Slab Mothership").transform;
+            mothership = ship;
             ship.SetParent(transform, false);
             // The underside clears the city's 585 m flight ceiling.
             ship.position = new Vector3((bounds[0] + bounds[2]) * .5f, 900f, (bounds[1] + bounds[3]) * .5f);

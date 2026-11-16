@@ -24,17 +24,20 @@ namespace ScallywagNights.Game
         Handling handling, parkedHandling;
         bool airborne;
         float liftSpeed, nextBikeSearch, bikeHealth = 100;
-        bool RidingBike => bike && car == bike;
+        bool RidingBike => handling == Handling.Bike;
+        bool RidingBoard => handling == Handling.Board;
+        bool RidingSmall => RidingBike || RidingBoard;
         float speed, steer, yawCar, y, health = 100, sinkT, settle, camYaw, camPitch = 8, nextSafe, roll, pitch;
         Vector3 vel, lastSafe; float lastSafeYaw, cameraDistance; string myPrompt;
         readonly RaycastHit[] cameraHits = new RaycastHit[12];
         readonly List<Renderer> hidden = new List<Renderer>(); readonly List<Renderer> tails = new List<Renderer>();
         Material tailOff, tailOn; AudioSource hum;
 
-        internal enum Handling { Luxury, Lowrider, Sport, Military, Police, Heavy, Utility, Bike }
+        internal enum Handling { Luxury, Lowrider, Sport, Military, Police, Heavy, Utility, Bike, Board }
 
         internal static (float top, float accel, float brake, float grip, float turn) Profile(Handling type) => type switch
         {
+            Handling.Board => (25, 13, 24, 9, 1.4f),
             Handling.Bike => (39, 15, 25, 9, 1.26f),
             Handling.Sport => (43, 14, 25, 7, 1.10f),
             Handling.Military => (32, 10, 24, 6, 0.88f),
@@ -121,7 +124,9 @@ namespace ScallywagNights.Game
             }
             if (!mine && ts) tc = ts.NearestCar(p, 4.5f);
             if (!mine && tc == null) { SetPrompt(null); return; }
-            SetPrompt(mine ? "F · Get in" : tc.police ? "F · Steal the police cruiser" : "F · Take this hover car");
+            SetPrompt(mine ? "F · Get in" : tc.police ? "F · Steal the police cruiser" :
+                tc.handling == Handling.Bike ? "F / D-pad Right · Ride the hover motorcycle" :
+                tc.handling == Handling.Board ? "F / D-pad Right · Ride the hover board" : "F · Take this hover car");
             if (!Pressed()) return;
             SetPrompt(null);
             if (mine) { handling = parkedHandling; Enter(parked, police); parked = null; return; }
@@ -136,8 +141,8 @@ namespace ScallywagNights.Game
             var pc = GameBootstrap.Instance.Player; car = t; box = t.GetComponent<BoxCollider>(); inside = true; police = isPolice; settle = 0;
             airborne = false; liftSpeed = 0;
             yawCar = t.eulerAngles.y; y = t.position.y; speed = 0; vel = Vector3.zero; steer = 0; camYaw = 0; sinking = false; cockpit = false;
-            camPitch = 8f; cameraDistance = RidingBike ? 4.8f : 7.5f;
-            hidden.Clear(); foreach (var r in pc.GetComponentsInChildren<Renderer>()) if (r.enabled) { r.enabled = false; hidden.Add(r); }
+            camPitch = 8f; cameraDistance = RidingSmall ? 4.8f : 7.5f;
+            hidden.Clear(); foreach (var r in pc.GetComponentsInChildren<Renderer>()) if (r.enabled && !RidingBoard) { r.enabled = false; hidden.Add(r); }
             var cc = pc.GetComponent<CharacterController>(); if (cc) cc.enabled = false; pc.Frozen = true;
             if (PlayerCamera.Instance) PlayerCamera.Instance.Override = true;
             // brake lights: the car's tail-light pieces
@@ -168,7 +173,7 @@ namespace ScallywagNights.Game
             inside = false;
             if (hum) hum.Stop();
             SetBrake(false);
-            bool wasBike = RidingBike;
+            bool wasBike = bike && car == bike;
             if (wasBike) bikeHealth = health;
             airborne = false;
             liftSpeed = 0;
@@ -388,12 +393,12 @@ namespace ScallywagNights.Game
 
             // body: bank into turns, nose lifts under throttle and dips under braking, follows the road's slope
             float slope = airborne ? 0f : Mathf.Asin(Mathf.Clamp(Vector3.Dot(n, -fwd), -0.5f, 0.5f)) * Mathf.Rad2Deg;
-            roll = Mathf.Lerp(roll, -steer * Mathf.Clamp01(Mathf.Abs(speed) / 14f) * (RidingBike ? 25f : 12f), 1 - Mathf.Exp(-5 * dt));
+            roll = Mathf.Lerp(roll, -steer * Mathf.Clamp01(Mathf.Abs(speed) / 14f) * (RidingSmall ? 25f : 12f), 1 - Mathf.Exp(-5 * dt));
             pitch = Mathf.Lerp(pitch, slope + (braking ? 3.5f : thr > 0.05f ? -2f : 0) + (sinking ? 10f : 0), 1 - Mathf.Exp(-4 * dt));
             car.SetPositionAndRotation(pos, Quaternion.Euler(pitch, yawCar, roll));
 
             // the driver rides along (traffic and pedestrians see the player where the car is)
-            pc.transform.SetPositionAndRotation(pos + Vector3.up * 0.2f, Quaternion.Euler(0, yawCar, 0)); pc.Yaw = yawCar;
+            pc.transform.SetPositionAndRotation(pos + Vector3.up * (RidingBoard ? .29f : .2f), Quaternion.Euler(0, yawCar + (RidingBoard ? 65f : 0), 0)); pc.Yaw = yawCar;
             SetBrake(braking);
             if (hum) { float k = Mathf.Abs(speed) / MaxFwd; hum.pitch = 0.55f + k * 1.25f + (boost ? 0.15f : 0); hum.volume = (0.18f + k * 0.22f) * GameState.Volume * (sinking ? 0.3f : 1); }
             Camera(dt, pc.LookLocked);
@@ -412,10 +417,11 @@ namespace ScallywagNights.Game
             if (cockpit && box)
             {
                 var seat = car.TransformPoint(new Vector3(box.center.x - box.size.x * (RidingBike ? 0 : 0.18f), box.center.y + box.size.y * 0.32f, box.center.z + box.size.z * 0.05f));
+                if (RidingBoard) seat = car.position + Vector3.up * 1.98f + car.forward * .35f;
                 cam.transform.SetPositionAndRotation(seat, Quaternion.Euler(camPitch, yawCar + camYaw, roll * 0.5f)); cam.fieldOfView = 70; return;
             }
-            var rot = Quaternion.Euler(camPitch, yawCar + camYaw, 0); var pivot = car.position + Vector3.up * (RidingBike ? 1f : 1.4f);
-            float distance = RidingBike ? 4.8f : 7.5f;
+            var rot = Quaternion.Euler(camPitch, yawCar + camYaw, 0); var pivot = car.position + Vector3.up * (RidingSmall ? 1f : 1.4f);
+            float distance = RidingSmall ? 4.8f : 7.5f;
             var back = rot * Vector3.back;
             int count = Physics.SphereCastNonAlloc(pivot, 0.3f, back, cameraHits, distance, PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore);
             var hits = cameraHits;

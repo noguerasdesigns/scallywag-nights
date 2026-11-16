@@ -38,7 +38,7 @@ namespace ScallywagNights.World
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null || MainMenu.Open) return; var pp = gb.Player.transform.position;
             if (active != null) { Tick(active, pp); return; }
-            bool calm = (Missions.Instance == null || Missions.Instance.Current == null) && !Cinematics.Playing && !Dialogue.Active && Police.Wanted == 0;
+            bool calm = (Missions.Instance == null || Missions.Instance.Current == null) && !Cinematics.Playing && !Dialogue.Active && Police.Wanted == 0 && pp.y < 25f;
             if (TestForce != null || calm && Time.time > nextEvent && CityStreamer.Instance && CityStreamer.Instance.InitialAreaReady)
             {
                 var k = TestForce; TestForce = null; nextEvent = Time.time + Random.Range(75f, 140f);
@@ -267,6 +267,7 @@ namespace ScallywagNights.World
             bool lands = Random.value < Mathf.Lerp(0.5f, 0.12f, dist / 40f);
             Fx.Tracer(muzzle, lands ? t.Chest : t.Chest + Random.insideUnitSphere * 1.5f, true); Sfx.At(Sfx.Shot(1.15f, 0.28f), muzzle, 0.6f, 160);
             Traffic.Pedestrians.Alarm(muzzle, 35);
+            if (!t.isPlayer) Police.Investigate(muzzle);
             if (lands) t.Damage(t.isPlayer ? 4 : 12, actor);
         }
     }

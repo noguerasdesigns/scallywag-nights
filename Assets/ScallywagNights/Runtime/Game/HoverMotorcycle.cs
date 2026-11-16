@@ -5,6 +5,33 @@ namespace ScallywagNights.Game
 {
     internal static class HoverMotorcycle
     {
+        internal static Transform BuildBoard(WorldAssets assets)
+        {
+            var root = new GameObject("Hover board").transform;
+            var hull = root.gameObject.AddComponent<BoxCollider>();
+            hull.center = new Vector3(0, .13f, 0);
+            hull.size = new Vector3(.62f, .26f, 1.82f);
+            void Part(string name, Vector3 at, Vector3 size, Material material)
+            {
+                var part = new GameObject(name);
+                part.transform.SetParent(root, false);
+                part.transform.localPosition = at;
+                part.transform.localScale = size;
+                part.AddComponent<MeshFilter>().sharedMesh = assets.cube;
+                part.AddComponent<MeshRenderer>().sharedMaterial = material;
+            }
+            Part("Carbon deck", new(0, .22f, 0), new(.54f, .1f, 1.8f), assets.metalDark);
+            Part("Grip pad", new(0, .278f, 0), new(.44f, .018f, 1.33f), assets.storeWalls[9]);
+            Part("Front running light", new(0, .21f, .91f), new(.40f, .065f, .035f), assets.headlight);
+            Part("Brake light", new(0, .21f, -.91f), new(.40f, .065f, .035f), assets.taillight);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Part("Lift rail", new(side * .25f, .11f, 0), new(.12f, .13f, 1.52f), assets.metalDark);
+                Part("Lift emitter", new(side * .25f, .037f, 0), new(.09f, .025f, 1.44f), assets.hoverGlow);
+            }
+            return root;
+        }
+
         internal static Transform Build(Vector3 position, Quaternion facing, WorldAssets assets)
         {
             var root = new GameObject("Hover motorcycle");

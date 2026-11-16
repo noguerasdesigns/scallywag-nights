@@ -19,7 +19,7 @@ namespace ScallywagNights.Game
         public static int Wanted => Mathf.Clamp(Mathf.FloorToInt(Heat + 0.001f), 0, 5);
 
         enum Kind { Cyborg, Drone, Mech }
-        class Unit { public Kind kind; public GameObject go; public Actor actor; public CharacterController cc; public float nextShot, bob, until; public bool patrol; public Vector3 post; }
+        class Unit { public Kind kind; public GameObject go; public Actor actor; public CharacterController cc; public float nextShot, bob, until; public bool patrol, sentry; public Vector3 post; }
         public static Vector3? LastKnown; public static float LastSeen = -99;
         public static bool Searching => Wanted > 0 && Time.time - LastSeen > 4f;
         public static void Spotted(Vector3 at) { LastKnown = at; LastSeen = Time.time; }
@@ -27,7 +27,7 @@ namespace ScallywagNights.Game
         readonly List<Cam> cams = new List<Cam>(); float nextCamPlace, nextCamScan, nextPatrol; public int CameraCount => cams.Count;
         static float lastInvestigate = -99;
         // Gunfire between gangs: a patrol drone goes to have a look (one at a time, and not constantly).
-        public static void Investigate(Vector3 at) { if (Instance == null || Time.time - lastInvestigate < 25f) return; lastInvestigate = Time.time; Instance.SpawnPatrol(at, 30f); }
+        public static void Investigate(Vector3 at) { if (Instance == null || Instance.PatrolCount >= 3 || Time.time - lastInvestigate < 25f) return; lastInvestigate = Time.time; Instance.SpawnPatrol(at, 30f); }
         public static string Status() => $"heat {Heat:F2} wanted {Wanted} searching {Searching} lastKnown {(LastKnown.HasValue ? LastKnown.Value.ToString() : "-")} seenAgo {Time.time - LastSeen:F1} units {(Instance ? Instance.units.Count : 0)} patrols {(Instance ? Instance.PatrolCount : 0)} cams {(Instance ? Instance.cams.Count : 0)}";
         public int PatrolCount { get { int n = 0; foreach (var u in units) if (u.patrol) n++; return n; } }
         readonly List<Unit> units = new List<Unit>();
@@ -64,7 +64,18 @@ namespace ScallywagNights.Game
             if (Time.time - lastCrime > 14 && Time.time - LastSeen > 10) Heat = Mathf.Max(0, Heat - Time.deltaTime * 0.06f * (scally ? 2f : 1f) * (Searching ? 0.6f : 1f));   // an active search keeps the heat on longer
             if (Wanted == 0) LastKnown = null;
             UpdateCameras(pp, w, scally);
-            if (Wanted == 0 && Time.time > nextPatrol) { nextPatrol = Time.time + Random.Range(60f, 120f); int z = w.Zone(pp.x, pp.z); if ((z == 2 || z == 6 || z == 3) && PatrolCount == 0) SpawnPatrol(pp + Random.insideUnitSphere.normalized * 50f, 40f); }
+            if (!Story.MainMenu.Open && pp.y < 30f && Time.time > nextPatrol)
+            {
+                nextPatrol = Time.time + Random.Range(8f, 15f);
+                int zone = w.Zone(pp.x, pp.z);
+                if (Wanted < 4 && PatrolCount < 2)
+                {
+                    var heading = Random.insideUnitCircle.normalized * 70f;
+                    var post = Story.Anchors.Footway(pp + new Vector3(heading.x, 0, heading.y));
+                    if (CityStreamer.Instance && CityStreamer.Instance.HasGroundNear(post)) SpawnPatrol(post, 50f);
+                }
+                if (zone == 6 && Wanted < 4) TryPortSentry(pp);
+            }
             int level = Wanted;
             int wantCy = level == 0 ? 0 : 1 + level * 3 / 2, wantDr = level >= 2 ? level - 1 : 0, wantMe = level >= 4 ? 1 : 0;
             if (Time.time > nextSpawn && !player.dead)
@@ -75,12 +86,19 @@ namespace ScallywagNights.Game
             for (int i = units.Count - 1; i >= 0; i--)
             {
                 var u = units[i]; var pos = u.go.transform.position; var to = pp - pos; float dist = to.magnitude; to.y = 0;
+                if (u.sentry)
+                {
+                    if (u.actor.dead || dist > 205f || level >= 4) { Destroy(u.go); units.RemoveAt(i); }
+                    continue;
+                }
                 if (u.patrol)
                 {
                     // a patrol drone: fly to its post, circle and scan; anyone wanted it sees is reported
                     if (u.actor.dead || Time.time > u.until || dist > 260) { Destroy(u.go, u.actor.dead ? 4 : 0); units.RemoveAt(i); continue; }
                     u.bob += Time.deltaTime; var orbit = u.post + new Vector3(Mathf.Cos(u.bob * 0.4f), 0, Mathf.Sin(u.bob * 0.4f)) * 10f; orbit.y = u.post.y + 12 + Mathf.Sin(u.bob * 1.3f);
-                    u.go.transform.position = Vector3.MoveTowards(pos, orbit, 10f * Time.deltaTime);
+                    var next = Vector3.MoveTowards(pos, orbit, 10f * Time.deltaTime);
+                    if (!Physics.SphereCast(pos, .8f, (next - pos).normalized, out _, (next - pos).magnitude,
+                        Player.PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore)) u.go.transform.position = next;
                     var fw = orbit - pos; fw.y = 0; if (fw.sqrMagnitude > 0.01f) u.go.transform.rotation = Quaternion.Slerp(u.go.transform.rotation, Quaternion.LookRotation(fw), 3 * Time.deltaTime);
                     if (dist < 40 && Sees(u.actor.Chest, player)) { if (level > 0) Spotted(pp); else if (gb.Player.GetComponent<PlayerWeapons>() is PlayerWeapons pw && pw.Current != 0 && pw.Firing) { Add(0.6f); Spotted(pp); } }
                     continue;
@@ -95,7 +113,7 @@ namespace ScallywagNights.Game
                 Vector3 move = level > 0 ? (dist > keep ? dir : dist < keep * 0.6f ? -dir : Vector3.zero) * speed : -dir * speed;
                 if (u.kind == Kind.Drone) { u.bob += Time.deltaTime; var target = new Vector3(pos.x + move.x * Time.deltaTime, pp.y + 9 + Mathf.Sin(u.bob * 1.3f), pos.z + move.z * Time.deltaTime); u.go.transform.position = Vector3.Lerp(pos, target, 0.9f); }
                 else if (u.cc) u.cc.Move((move + Vector3.down * 9f) * Time.deltaTime);
-                if (level > 0 && sees && !player.dead && Time.time > u.nextShot && dist < (u.kind == Kind.Mech ? 55 : 36))
+                if (level > 0 && sees && !player.dead && (u.kind != Kind.Mech || !scally) && Time.time > u.nextShot && dist < (u.kind == Kind.Mech ? 55 : 36))
                 {
                     float rate = u.kind == Kind.Mech ? 1.1f : u.kind == Kind.Drone ? 0.45f : 0.75f; u.nextShot = Time.time + rate * Random.Range(0.8f, 1.3f);
                     var muzzle = u.actor.Chest + (u.kind == Kind.Mech ? Vector3.up * 1.6f : Vector3.zero);
@@ -108,7 +126,7 @@ namespace ScallywagNights.Game
             }
         }
 
-        int Count(Kind k) { int n = 0; foreach (var u in units) if (u.kind == k && !u.patrol) n++; return n; }
+        int Count(Kind k) { int n = 0; foreach (var u in units) if (u.kind == k && !u.patrol && !u.sentry) n++; return n; }
 
         static bool Sees(Vector3 eye, Actor target)
         {
@@ -127,8 +145,54 @@ namespace ScallywagNights.Game
 
         public void SpawnPatrol(Vector3 at, float seconds)
         {
-            at.y = 0; Spawn(Kind.Drone, at); if (units.Count == 0) return; var u = units[units.Count - 1];
-            u.patrol = true; u.post = at; u.until = Time.time + seconds; u.go.name = "Patrol Drone";
+            if (PatrolCount >= 3 || !Physics.Raycast(at + Vector3.up * 1.5f, Vector3.down,
+                    out var floor, 4f, Player.PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore)) return;
+            var home = floor.point + Vector3.up * 12f;
+            if (Physics.CheckSphere(home, 1.4f, Player.PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore)) return;
+            var u = Spawn(Kind.Drone, home, true);
+            u.patrol = true;
+            u.post = floor.point;
+            u.until = Time.time + seconds;
+            u.go.name = "Patrol Drone";
+        }
+
+        void TryPortSentry(Vector3 focus)
+        {
+            int cyborgs = 0;
+            bool mech = false;
+            foreach (var unit in units)
+            {
+                if (!unit.sentry) continue;
+                if (unit.kind == Kind.Mech) mech = true;
+                else cyborgs++;
+            }
+            if (mech && cyborgs >= 2) return;
+            var kind = mech ? Kind.Cyborg : Kind.Mech;
+            float radius = kind == Kind.Mech ? 2.2f : .45f;
+            float halfHeight = kind == Kind.Mech ? 2.6f : .95f;
+            var traffic = Traffic.TrafficSystem.Instance;
+            if (!traffic || !CityStreamer.Instance) return;
+            for (int i = 0; i < 8; i++)
+            {
+                var offset = Random.insideUnitCircle.normalized * Random.Range(40f, 115f);
+                var sample = focus + new Vector3(offset.x, 0, offset.y);
+                int id = traffic.NearestLane(sample, out float s);
+                if (id < 0 || !traffic.GetLane(id).police) continue;
+                traffic.PointAt(traffic.GetLane(id), s, out var road, out var forward);
+                var site = road + Vector3.Cross(Vector3.up, forward).normalized * 8f;
+                if (!CityStreamer.Instance.HasGroundNear(site) || StreetLights.InTravelLane(site) ||
+                    !Physics.Raycast(site + Vector3.up * 1.5f, Vector3.down, out var floor, 3f,
+                        Player.PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) || floor.normal.y < .85f ||
+                    floor.point.y <= WorldData.Load().waterLevels.bay) continue;
+                site = floor.point + Vector3.up * .06f;
+                if (Physics.CheckBox(site + Vector3.up * (halfHeight + .05f), new Vector3(radius, halfHeight, radius),
+                    Quaternion.identity, Player.PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore)) continue;
+                var sentry = Spawn(kind, site, true);
+                sentry.sentry = true;
+                sentry.go.name = kind == Kind.Mech ? "Port security mech" : "Port cyborg sentry";
+                sentry.go.transform.rotation = Quaternion.LookRotation(forward);
+                break;
+            }
         }
 
         // Fixed surveillance cameras on junction poles in Downtown, Overtown and around the Port (and Brickell, which the
@@ -186,12 +250,13 @@ namespace ScallywagNights.Game
             return c;
         }
 
-        void Spawn(Kind kind, Vector3 pp)
+        Unit Spawn(Kind kind, Vector3 pp, bool exact = false)
         {
             var ts = Traffic.TrafficSystem.Instance; var a = Random.insideUnitCircle.normalized * Random.Range(42f, 60f); var at = pp + new Vector3(a.x, 0, a.y);
             if (ts != null && ts.LaneTotal > 0) { int li = ts.NearestLane(at, out float s); if (li >= 0) { ts.PointAt(ts.GetLane(li), s, out var p, out _); if ((p - pp).magnitude > 25) at = p; } }
-            at.y = Mathf.Max(0.3f, at.y + 0.3f);
-            var root = new GameObject(kind == Kind.Mech ? "Police Mech" : kind == Kind.Drone ? "Police Drone" : "Cyborg Unit"); root.transform.position = kind == Kind.Drone ? at + Vector3.up * 10 : at;
+            if (exact) at = pp;
+            else at.y = Mathf.Max(.3f, at.y + .3f);
+            var root = new GameObject(kind == Kind.Mech ? "Police Mech" : kind == Kind.Drone ? "Police Drone" : "Cyborg Unit"); root.transform.position = !exact && kind == Kind.Drone ? at + Vector3.up * 10 : at;
             var wa = WorldAssets.Instance; GameObject model = null;
             if (kind == Kind.Cyborg) model = CharacterCatalog.Instance ? CharacterCatalog.Instance.Spawn("cyborg", root.transform.position, Quaternion.identity, root.transform) : null;
             else { var prefab = kind == Kind.Mech ? wa?.policeMech : wa?.policeDrone; if (prefab) model = Instantiate(prefab, root.transform); }
@@ -202,11 +267,12 @@ namespace ScallywagNights.Game
             if (any) model.transform.position += new Vector3(root.transform.position.x - b.center.x, root.transform.position.y - b.min.y, root.transform.position.z - b.center.z);
             var u = new Unit { kind = kind, go = root, actor = root.AddComponent<Actor>() };
             u.actor.Setup(kind == Kind.Mech ? "police-mech" : kind == Kind.Drone ? "police-drone" : "cyborg", Factions.Police, kind == Kind.Mech ? 900 : kind == Kind.Drone ? 60 : 120);
+            if (kind == Kind.Mech) u.actor.invincible = true;
             if (kind == Kind.Drone) { var sc = root.AddComponent<SphereCollider>(); sc.radius = Mathf.Max(0.5f, b.extents.magnitude * 0.6f); sc.center = Vector3.up * height * 0.5f; }
             else { u.cc = root.AddComponent<CharacterController>(); u.cc.height = height; u.cc.radius = Mathf.Clamp(Mathf.Max(b.extents.x, b.extents.z) * 0.7f, 0.3f, 1.6f); u.cc.center = Vector3.up * height * 0.5f; u.cc.stepOffset = Mathf.Min(0.5f, height * 0.3f); }
             var lightGo = new GameObject("Beacon"); lightGo.transform.SetParent(root.transform, false); lightGo.transform.localPosition = Vector3.up * (height + 0.2f);
             var l = lightGo.AddComponent<Light>(); l.type = LightType.Point; l.color = new Color(0.2f, 0.4f, 1f); l.range = 10; l.intensity = 600; lightGo.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
-            u.nextShot = Time.time + 2.5f; units.Add(u);
+            u.nextShot = Time.time + 2.5f; units.Add(u); return u;
         }
     }
 }

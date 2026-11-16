@@ -35,12 +35,13 @@ namespace ScallywagNights.Activities
         public static Fishing Instance { get; private set; }
         void Awake() { Instance = this; }
         enum State { Idle, Waiting, Bite, Reeling }
+        const float MaxCastDrop = 28f;
         State state; float timer; Vector3 bobberAt; GameObject bobber; LineRenderer line; Fish hooked; string water;
 
         void Update()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var pc = gb.Player;
-            if (pc.Flying || pc.Frozen || Story.Dialogue.Active || Story.Cinematics.Playing) { if (state != State.Idle) Stop(""); if (GameState.Prompt != null && GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = ""; return; }   // not from a car seat
+            if (pc.Flying || pc.Frozen || pc.transform.position.y > WorldData.Load().waterLevels.bay + MaxCastDrop || Story.Dialogue.Active || Story.Cinematics.Playing) { if (state != State.Idle) Stop(""); if (GameState.Prompt != null && GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = ""; return; }   // not from a car seat
             bool interact = GameInput.Interact.WasPressedThisFrame() || TestPress; TestPress = false;
             switch (state)
             {
@@ -109,6 +110,7 @@ namespace ScallywagNights.Activities
         public static bool WaterAhead(Vector3 pos, Vector3 fwd, out Vector3 at, out string kind)
         {
             at = Vector3.zero; kind = "bay"; var w = WorldData.Load(); float sea = w.waterLevels.bay;
+            if (pos.y > sea + MaxCastDrop) return false;
             fwd.y = 0; fwd.Normalize();
             for (float d = 4; d <= 9; d += 2.5f)
             {
