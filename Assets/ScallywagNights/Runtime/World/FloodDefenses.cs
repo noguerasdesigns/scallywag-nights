@@ -132,29 +132,29 @@ namespace ScallywagNights.World
             }
         }
 
-        // A full game day lasts 24 minutes. Begin before the first midnight alert.
-        const float CycleSeconds = 24f * 60f, StartSeconds = 23.5f * 60f, TravelSeconds = 5f;
+        // The midnight barrier schedule follows the Miami wall clock.
+        const float CycleSeconds = 86400f, HighTideSeconds = 3600f, TravelSeconds = 5f;
         bool alert;
 
         internal static float DeploymentAt(float seconds)
         {
-            float clock = Mathf.Repeat(seconds + StartSeconds, CycleSeconds);
+            float clock = Mathf.Repeat(seconds, CycleSeconds);
             if (clock < TravelSeconds) return Mathf.SmoothStep(0f, 1f, clock / TravelSeconds);
-            if (clock < 60f) return 1f;
-            return Mathf.SmoothStep(1f, 0f, Mathf.Clamp01((clock - 60f) / TravelSeconds));
+            if (clock < HighTideSeconds) return 1f;
+            return Mathf.SmoothStep(1f, 0f, Mathf.Clamp01((clock - HighTideSeconds) / TravelSeconds));
         }
 
         internal void UpdateTide()
         {
             if (PerimeterCount == 0) return;
-            bool highTide = Mathf.Repeat(Time.timeSinceLevelLoad + StartSeconds, CycleSeconds) < 60f;
+            bool highTide = WorldTimeManager.MiamiNow.Hour == 0;
             if (highTide == alert) return;
             alert = highTide;
             GameState.ShowBanner(alert ? "HIGH TIDE ALERT · Flood barrier rising" : "HIGH TIDE ENDED · Flood barrier retracting", 6f);
         }
 
         internal const float RetractDistance = WallTop + 4f;
-        internal static float Deployment => DeploymentAt(Time.timeSinceLevelLoad);
+        internal static float Deployment => DeploymentAt((float)WorldTimeManager.MiamiNow.TimeOfDay.TotalSeconds);
 
         static string CellKey(Vector3 p, float size) => $"{Mathf.FloorToInt(p.x / size)}_{Mathf.FloorToInt(-p.z / size)}";
         static Vector2Int AirKey(float x, float z) => new(Mathf.FloorToInt(x / 90f), Mathf.FloorToInt(z / 90f));

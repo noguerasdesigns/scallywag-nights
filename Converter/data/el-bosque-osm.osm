@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (1606497 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="4152561191" visible="true" version="2" timestamp="2021-06-30T17:17:24Z" lat="25.7660840" lon="-80.2086194" />
+ <node id="4152561192" visible="true" version="2" timestamp="2021-06-30T17:17:24Z" lat="25.7664060" lon="-80.2086693" />
+ <node id="4152561193" visible="true" version="2" timestamp="2021-06-30T17:17:24Z" lat="25.7664010" lon="-80.2088620" />
+ <node id="4152561194" visible="true" version="2" timestamp="2021-06-30T17:17:24Z" lat="25.7668013" lon="-80.2087893" />
+ <node id="4152561195" visible="true" version="2" timestamp="2021-06-30T17:17:24Z" lat="25.7667953" lon="-80.2090221" />
+ <node id="8880682463" visible="true" version="1" timestamp="2021-06-30T17:17:24Z" lat="25.7666760" lon="-80.2087853" />
+ <node id="8880682464" visible="true" version="1" timestamp="2021-06-30T17:17:24Z" lat="25.7666738" lon="-80.2088706" />
+ <node id="8880682465" visible="true" version="1" timestamp="2021-06-30T17:17:24Z" lat="25.7662036" lon="-80.2086629" />
+ <node id="8880682466" visible="true" version="1" timestamp="2021-06-30T17:17:24Z" lat="25.7662046" lon="-80.2086233" />
+ <node id="8880682467" visible="true" version="1" timestamp="2021-06-30T17:17:24Z" lat="25.7660746" lon="-80.2089831" />
+ <node id="8880682468" visible="true" version="1" timestamp="2021-06-30T17:17:24Z" lat="25.7666947" lon="-80.2090028" />
+ <node id="8880682469" visible="true" version="1" timestamp="2021-06-30T17:17:24Z" lat="25.7666943" lon="-80.2090188" />
+ <way id="414051391" visible="true" version="2" timestamp="2021-06-30T17:17:24Z">
+  <nd ref="4152561191" />
+  <nd ref="8880682466" />
+  <nd ref="8880682465" />
+  <nd ref="4152561192" />
+  <nd ref="4152561193" />
+  <nd ref="8880682464" />
+  <nd ref="8880682463" />
+  <nd ref="4152561194" />
+  <nd ref="4152561195" />
+  <nd ref="8880682469" />
+  <nd ref="8880682468" />
+  <nd ref="8880682467" />
+  <nd ref="4152561191" />
+  <tag k="addr:city" v="Miami" />
+  <tag k="addr:housenumber" v="777" />
+  <tag k="addr:postcode" v="33130" />
+  <tag k="addr:state" v="FL" />
+  <tag k="addr:street" v="Southwest 9th Avenue" />
+  <tag k="building" v="apartments" />
+  <tag k="building:levels" v="5" />
+  <tag k="name" v="El Bosque Condiminium" />
+ </way>
+</osm>

@@ -39,15 +39,16 @@ namespace ScallywagNights.Game
 
         internal static (float top, float accel, float brake, float grip, float turn) Profile(Handling type) => type switch
         {
-            Handling.Board => (25, 13, 24, 9, 1.4f),
-            Handling.Bike => (39, 15, 25, 9, 1.26f),
-            Handling.Sport => (43, 14, 25, 7, 1.10f),
-            Handling.Military => (32, 10, 24, 6, 0.88f),
-            Handling.Police => (40, 13, 27, 8, 1.04f),
-            Handling.Heavy => (27, 8, 20, 5, 0.75f),
-            Handling.Lowrider => (34, 11, 22, 6, 1.06f),
-            Handling.Utility => (31, 10, 21, 5, 0.92f),
-            _ => (MaxFwd, 11, 24, 7, 1)
+            // GTA-style speeds (m/s; ×2.237 for mph): sports cars reach about 180 mph, everything accelerates and brakes harder.
+            Handling.Board => (40, 22, 34, 9, 1.4f),
+            Handling.Bike => (72, 30, 38, 9, 1.26f),
+            Handling.Sport => (80, 30, 40, 8, 1.10f),
+            Handling.Military => (54, 18, 34, 6, 0.88f),
+            Handling.Police => (74, 27, 40, 9, 1.04f),
+            Handling.Heavy => (44, 13, 28, 5, 0.75f),
+            Handling.Lowrider => (58, 20, 32, 6, 1.06f),
+            Handling.Utility => (52, 18, 30, 5, 0.92f),
+            _ => (66, 24, 36, 8, 1)
         };
 
         internal static float StepSpeed(float current, float input, float limit, float accel, float brake, bool handbrake, float dt)
@@ -59,11 +60,30 @@ namespace ScallywagNights.Game
             return Mathf.MoveTowards(current, desired, (input > 0 ? accel : 7f) * dt);
         }
 
+        internal Transform DrivenVehicle=>car;
+        internal bool BrakeLights=>braking;
         public bool Airborne => airborne;
         public float Speed => speed; public float Health => health; public bool OverWater { get; private set; }
         public string Info() => car == null && parked == null ? "on foot" : $"{(inside ? "driving" : "parked")} speed {speed:F1} m/s ({speed * 2.237f:F0} mph) flight {airborne} hover {(car ? car.position.y - Ground(car.position, out _, out _) : 0):F2} m health {health:F0} water {OverWater} sinking {sinking} braking {braking} cockpit {cockpit} pos {(car ? car.position : parked ? parked.position : Vector3.zero)}";
 
         void Awake() { Instance = this; }
+        // A mission hands the player a vehicle of their own (Joshua's box truck): parked, theirs, F to get in.
+        public void GiveVehicle(Transform t, bool heavy) { if (parked && parked != bike && parked != t) Destroy(parked.gameObject); parked = t; parkedHandling = heavy ? Handling.Heavy : Handling.Utility; police = false; settle = 0; }
+        internal bool BoardMarine(Transform vehicle)
+        {
+            var marker=vehicle?vehicle.GetComponent<MarinaPhantom>():null;
+            if(inside||!marker||!marker.CanBoard(GameBootstrap.Instance.Player.GetComponent<Actor>()))return false;
+            handling=Handling.Luxury;health=100;wrecked=false;Enter(vehicle,false);return true;
+        }
+        internal void SettleMarine(Transform vehicle,ref float progress,float dt)
+        {
+            if(!vehicle)return;
+            progress=Mathf.Min(1,progress+dt*.7f);
+            float ground=Ground(vehicle.position,out bool unsupported,out _,vehicle.GetComponent<BoxCollider>(),probeAbove:.12f);
+            if(unsupported||Mathf.Abs(ground-vehicle.position.y)>2)return;
+            var p=vehicle.position;p.y=Mathf.Lerp(p.y,ground+.05f,progress);
+            vehicle.SetPositionAndRotation(p,Quaternion.Euler(0,vehicle.eulerAngles.y,0));
+        }
         public void TestPlace(Vector3 p, float yaw) { if (!inside || car == null) return; yawCar = yaw; y = p.y + Hover; speed = 0; vel = Vector3.zero; car.SetPositionAndRotation(new Vector3(p.x, y, p.z), Quaternion.Euler(0, yaw, 0)); sinking = false; }
 
         void Update()
@@ -188,6 +208,7 @@ namespace ScallywagNights.Game
                 {
                     car.SetPositionAndRotation(new Vector3(car.position.x, g + .05f, car.position.z), Quaternion.Euler(0, yawCar, 0));
                 }
+                else if(car.GetComponent<MarinaPhantom>() is MarinaPhantom marine) marine.Parked();
                 else
                 {
                     if (parked && parked != car) Destroy(parked.gameObject);
@@ -405,7 +426,7 @@ namespace ScallywagNights.Game
             pc.transform.SetPositionAndRotation(pos + Vector3.up * (RidingBoard ? .29f : .2f), Quaternion.Euler(0, yawCar + (RidingBoard ? 65f : 0), 0)); pc.Yaw = yawCar;
             SetBrake(braking);
             UpdateHeadlamps(!wrecked && !sinking);
-            if (hum) { float k = Mathf.Abs(speed) / MaxFwd; hum.pitch = 0.55f + k * 1.25f + (boost ? 0.15f : 0); hum.volume = (0.18f + k * 0.22f) * GameState.Volume * (sinking ? 0.3f : 1); }
+            if (hum) { float k = Mathf.Min(1.35f, Mathf.Abs(speed) / MaxFwd); hum.pitch = 0.55f + k * 1.25f + (boost ? 0.15f : 0); hum.volume = (0.18f + k * 0.22f) * GameState.Volume * (sinking ? 0.3f : 1); }
             Camera(dt, pc.LookLocked);
         }
 

@@ -1,0 +1,27 @@
+[
+  {
+    "osmId": 435587983,
+    "name": "E11EVEN Miami",
+    "address": "29 NE 11th Street, Miami, FL 33132",
+    "category": "nightclub",
+    "source": "https://www.11miami.com/",
+    "verifiedOn": "2026-11-24"
+  },
+  {
+    "osmId": 960715591,
+    "name": "Club Space",
+    "address": "34 NE 11th Street, Miami, FL 33132",
+    "category": "nightclub",
+    "source": "https://www.clubspace.com/info",
+    "verifiedOn": "2026-11-24"
+  },
+  {
+    "osmId": 435808774,
+    "osmPoiNode": 1576341770,
+    "name": "Versailles Restaurant",
+    "address": "3555 Southwest 8th Street, Miami, FL 33135",
+    "category": "restaurant",
+    "source": "https://www.versaillesrestaurant.com/contact",
+    "verifiedOn": "2026-11-24"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "replicas": [
+    {
+      "templateId": "calle-ocho-3",
+      "allowLayoutVariant": true,
+      "store": {
+        "id": "brickell-se9-tacos",
+        "name": "TACOS",
+        "category": "restaurant",
+        "buildingId": "frontage-1.45318",
+        "street": "Southeast 9th Street",
+        "origin": [
+          2701.083,
+          -35.238
+        ],
+        "u": [
+          -0.999465,
+          -0.032719
+        ],
+        "inward": [
+          0.032719,
+          -0.999465
+        ],
+        "width": 7.64,
+        "depth": 12,
+        "height": 3.4,
+        "seed": 28158,
+        "layoutVariation": 1,
+        "zone": 1,
+        "doorOffset": 2.51
+      }
+    },
+    {
+      "templateId": "city-business-w435519861-0",
+      "allowLayoutVariant": true,
+      "store": {
+        "id": "brickell-se9-pawn",
+        "name": "PAWN",
+        "category": "pawn",
+        "buildingId": "frontage-1.45318",
+        "street": "Southeast 9th Street",
+        "origin": [
+          2693.206,
+          -35.496
+        ],
+        "u": [
+          -0.999465,
+          -0.032719
+        ],
+        "inward": [
+          0.032719,
+          -0.999465
+        ],
+        "width": 7.64,
+        "depth": 8,
+        "height": 3.4,
+        "seed": 18645,
+        "layoutVariation": 0,
+        "zone": 1,
+        "doorOffset": 2.51
+      }
+    }
+  ]
+}

@@ -58,7 +58,7 @@ namespace ScallywagNights.EditorTools
             foreach (var c in cast.characters)
             {
                 var entry = new CharacterEntry { id = c.id, displayName = c.displayName, realName = c.realName, group = c.group, faction = c.faction, sex = c.sex, playable = c.playable, stationary = c.stationary };
-                var glb = new[] { $"{ModelDir}/{c.id}.glb", $"{Root}/Models/Units/{c.id}.glb" }.FirstOrDefault(File.Exists);
+                var glb = new[] { $"{ModelDir}/{c.id}.glb", $"{ModelDir}/{c.id}.fbx", $"{Root}/Models/Units/{c.id}.glb" }.FirstOrDefault(File.Exists);
                 if (glb == null) { report.Add($"{c.id}: no model"); catalog.characters.Add(entry); continue; }
                 try { entry.prefab = MakePrefab(c.id, glb, controller, out var info); entry.avatar = AssetDatabase.LoadAssetAtPath<Avatar>($"{AvatarDir}/{c.id}.asset"); report.Add($"{c.id}: {info}"); }
                 catch (Exception e) { report.Add($"{c.id}: FAILED {e.Message}"); }
@@ -68,6 +68,60 @@ namespace ScallywagNights.EditorTools
             var text = string.Join("\n", report);
             File.WriteAllText(Path.Combine(Application.dataPath, "../Bridge/characters.txt"), text);
             return text;
+        }
+
+        // Add or rebuild one character (e.g. a new rigged FBX dropped into Models/Characters) without touching the rest.
+        public static string BuildOne(string id)
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<CharacterCatalog>(Root + "/Resources/CharacterCatalog.asset");
+            var cast = JsonUtility.FromJson<CastFile>(File.ReadAllText(Root + "/Data/cast.json")); var c = cast.characters.FirstOrDefault(x => x.id == id);
+            if (catalog == null || c == null) return "no catalog or no cast entry for " + id;
+            var path = new[] { $"{ModelDir}/{id}.fbx", $"{ModelDir}/{id}.glb" }.FirstOrDefault(File.Exists); if (path == null) return "no model file";
+            if (AssetImporter.GetAtPath(path) is ModelImporter mi)
+            {   // a rigged FBX from Tripo/Mixamo: generic import (the avatar is built from the skeleton below), materials kept from the file
+                mi.animationType = ModelImporterAnimationType.Generic; mi.importAnimation = false; mi.materialImportMode = ModelImporterMaterialImportMode.ImportStandard; mi.SaveAndReimport();
+            }
+            Directory.CreateDirectory(AvatarDir); Directory.CreateDirectory(PrefabDir);
+            var entry = new CharacterEntry { id = c.id, displayName = c.displayName, realName = c.realName, group = c.group, faction = c.faction, sex = c.sex, playable = c.playable, stationary = c.stationary };
+            entry.prefab = MakePrefab(id, path, catalog.locomotion, out var info); entry.avatar = AssetDatabase.LoadAssetAtPath<Avatar>($"{AvatarDir}/{id}.asset");
+            // Tripo exports come out about a metre tall: scale the prefab to a person's height (1.8 m)
+            var pp = $"{PrefabDir}/{id}.prefab"; var contents = PrefabUtility.LoadPrefabContents(pp);
+            // textures beside the model become HDRP Lit materials: <id>_tex/<id>_<material>_BaseColor|Normal|Emission.png per
+            // material slot, or <id>_tex/<id>_BaseColor.png (+ _Normal) for a single-material model
+            var texDir = $"{ModelDir}/{id}_tex";
+            Material Make(string key)
+            {
+                string bp = $"{texDir}/{key}_BaseColor.png"; if (!File.Exists(bp)) return null;
+                string np = $"{texDir}/{key}_Normal.png", ep = $"{texDir}/{key}_Emission.png";
+                if (File.Exists(np) && AssetImporter.GetAtPath(np) is TextureImporter ti && ti.textureType != TextureImporterType.NormalMap) { ti.textureType = TextureImporterType.NormalMap; ti.SaveAndReimport(); }
+                if (AssetImporter.GetAtPath(bp) is TextureImporter bi && bi.maxTextureSize < 4096) { bi.maxTextureSize = 4096; bi.SaveAndReimport(); }
+                var matPath = $"{texDir}/{key}.mat"; var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+                if (mat == null) { mat = new Material(Shader.Find("HDRP/Lit")); AssetDatabase.CreateAsset(mat, matPath); }
+                mat.SetTexture("_BaseColorMap", AssetDatabase.LoadAssetAtPath<Texture2D>(bp)); mat.SetColor("_BaseColor", Color.white); mat.SetFloat("_Smoothness", .4f); mat.SetFloat("_Metallic", 0);
+                var nrm = AssetDatabase.LoadAssetAtPath<Texture2D>(np); if (nrm) { mat.SetTexture("_NormalMap", nrm); mat.SetFloat("_NormalScale", 1f); mat.EnableKeyword("_NORMALMAP"); }
+                var lk = key.ToLowerInvariant();
+                if (lk.Contains("hair") || lk.Contains("lash"))
+                {   // hair cards and lashes: alpha-cut, two-sided
+                    if (AssetImporter.GetAtPath(bp) is TextureImporter ai && !ai.alphaIsTransparency) { ai.alphaIsTransparency = true; ai.SaveAndReimport(); }
+                    mat.SetFloat("_AlphaCutoffEnable", 1); mat.SetFloat("_AlphaCutoff", .4f); mat.EnableKeyword("_ALPHATEST_ON");
+                    mat.SetFloat("_DoubleSidedEnable", 1); mat.EnableKeyword("_DOUBLESIDED_ON"); mat.SetFloat("_CullMode", 0); mat.SetFloat("_CullModeForward", 0);
+                }
+                var em = AssetDatabase.LoadAssetAtPath<Texture2D>(ep); if (em) { mat.SetTexture("_EmissiveColorMap", em); mat.SetColor("_EmissiveColor", Color.white * 6f); mat.EnableKeyword("_EMISSIVE_COLOR_MAP"); }
+                UnityEngine.Rendering.HighDefinition.HDMaterial.ValidateMaterial(mat); EditorUtility.SetDirty(mat); return mat;
+            }
+            int textured = 0; var single = Make(id);
+            foreach (var r in contents.GetComponentsInChildren<Renderer>())
+            {
+                var ms = r.sharedMaterials;
+                for (int i = 0; i < ms.Length; i++) { var name = ms[i] ? ms[i].name.Replace(" (Instance)", "") : ""; var m = Make($"{id}_{name}") ?? single; if (m) { ms[i] = m; textured++; } }
+                r.sharedMaterials = ms;
+            }
+            AssetDatabase.SaveAssets(); if (textured > 0) info += $", textured ({textured} slots)";
+            PrefabUtility.SaveAsPrefabAsset(contents, pp); PrefabUtility.UnloadPrefabContents(contents);
+            entry.prefab = AssetDatabase.LoadAssetAtPath<GameObject>(pp);
+            int at = catalog.characters.FindIndex(x => x.id == id); if (at >= 0) catalog.characters[at] = entry; else catalog.characters.Add(entry);
+            EditorUtility.SetDirty(catalog); AssetDatabase.SaveAssets();
+            return id + ": " + info + " | " + Check(id);
         }
 
         public static string Check(string id)
@@ -89,6 +143,10 @@ namespace ScallywagNights.EditorTools
             var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
             try
             {
+                // Some exports (Tripo) centre the model on the origin: lift everything so the feet are on y = 0 before the
+                // avatar is built, or the humanoid puts the hips at ground level and the character walks waist-deep.
+                { var gb = new Bounds(); bool g = false; foreach (var r in inst.GetComponentsInChildren<Renderer>()) { if (!g) { gb = r.bounds; g = true; } else gb.Encapsulate(r.bounds); }
+                  if (g && gb.min.y < -0.05f) foreach (Transform ch in inst.transform) ch.position += Vector3.up * -gb.min.y; }
                 var all = inst.GetComponentsInChildren<Transform>(true);
                 string Strip(string n) => n.Contains(":") ? n.Substring(n.LastIndexOf(':') + 1) : n;
                 var human = new List<HumanBone>();
@@ -114,6 +172,10 @@ namespace ScallywagNights.EditorTools
                     Aim(side + "UpLeg", side + "Leg", Vector3.down); Aim(side + "Leg", side + "Foot", Vector3.down);
                     if (arm) { var outward = arm.position.x > hips.position.x ? Vector3.right : Vector3.left; Aim(side + "Arm", side + "ForeArm", outward); Aim(side + "ForeArm", side + "Hand", outward); }
                 }
+                // Upright: some models are sculpted with the spine and neck curled forward; the avatar takes its rest pose as
+                // "standing straight", so that slouch would stay in every animation. Stack spine, neck and head vertically.
+                Aim("Spine", "Spine1", Vector3.up); Aim("Spine1", "Spine2", Vector3.up); Aim("Spine2", "Neck", Vector3.up);
+                Aim("Neck", "Head", Vector3.up); Aim("Head", "HeadTop_End", Vector3.up);
                 var desc = Description(inst.transform, human);
                 var avatar = AvatarBuilder.BuildHumanAvatar(inst, desc);
                 if (!avatar.isValid || !avatar.isHuman) throw new Exception("avatar invalid");

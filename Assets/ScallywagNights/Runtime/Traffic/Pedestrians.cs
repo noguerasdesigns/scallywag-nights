@@ -26,7 +26,7 @@ namespace ScallywagNights.Traffic
             [2] = new[] { "dog1", "dog2", "dog3", "dog4" }, [3] = new[] { "otboy1", "otboy4", "otgirl2", "otgirl3" },
             [4] = new[] { "dragon1", "dragon2", "dragon3", "dragon4" }, [5] = new[] { "ochoking1", "ochoking2", "ochoking3", "ochoking4" },
         };
-        static readonly string[] Civilians = { "bigmama", "ingrid", "twerker" };
+        static string[] Civilians => CharacterCatalog.StreetCivilians;
         static readonly string[] Roamers = { "outlander1", "outlander2", "outlander3", "outlander4" };
 
         enum Mode { Walk, Fight, Flee, Dead }
@@ -43,7 +43,9 @@ namespace ScallywagNights.Traffic
         public static int Fleeing { get { int n = 0; if (instance != null) foreach (var w in instance.walkers) if (w.active && w.mode == Mode.Flee) n++; return n; } }
         public static string Census() { if (instance == null) return "none"; var d = new Dictionary<string, int>(); foreach (var w in instance.walkers) if (w.active && w.actor) { var k = w.actor.faction + ":" + w.mode; d[k] = d.TryGetValue(k, out var v) ? v + 1 : 1; } var sb = new System.Text.StringBuilder(); foreach (var kv in d) sb.Append(kv.Key + "=" + kv.Value + " "); return sb.ToString(); }
         // How far away a gang notices the player: crouching and stealthy characters (Ninja) get much closer.
-        static float NoticeRange(PlayerController pc) => 24f * (pc.Crouching ? 0.55f : 1f) * Mathf.Clamp(Story.Canon.Stealth(GameBootstrap.Instance.CharacterId), 0.3f, 1.2f);
+        static float NoticeRange(PlayerController pc) => 24f * (pc.Crouching ? 0.55f : 1f)
+            * Mathf.Clamp(Story.Canon.Stealth(GameBootstrap.Instance.CharacterId), 0.3f, 1.2f)
+            * CharacterClasses.Visibility(pc.GetComponent<Actor>());
         readonly List<Walker> walkers = new List<Walker>(), crewNow = new List<Walker>();
         readonly HashSet<string> inUse = new HashSet<string>();
         MirrorCity realm;
@@ -96,10 +98,13 @@ namespace ScallywagNights.Traffic
             // Gang leaders stay on their own turf: Big Bro only ever walks Overtown.
             if (zone == 3 && r < 0.2 && !inUse.Contains("bigbro") && GameBootstrap.Instance.CharacterId != "bigbro") { unique = true; return "bigbro"; }
             if (r > 0.9) return Roamers[rnd.Next(Roamers.Length)];
-            // Named characters are unique: never two of the same person on the street.
-            for (int k = 0; k < 6; k++) { var id = Anywhere[rnd.Next(Anywhere.Length)]; if (!inUse.Contains(id) && id != GameBootstrap.Instance.CharacterId) { unique = true; return id; } }
-            return Civilians[rnd.Next(Civilians.Length)];
+            // Everyone else on the street is an ordinary citizen, picked at random; the same face twice in one block is avoided where possible.
+            string pick = Civilians[rnd.Next(Civilians.Length)];
+            for (int k = 0; k < 4 && Visible(pick); k++) pick = Civilians[rnd.Next(Civilians.Length)];
+            return pick;
         }
+
+        bool Visible(string id) { foreach (var w in walkers) if (w.active && w.id == id) return true; return false; }
 
         void Update()
         {
@@ -112,17 +117,18 @@ namespace ScallywagNights.Traffic
                 realm = activeRealm;
             }
             int budget = 6;
+            bool lateNight = WorldTimeManager.MiamiNow.Hour < 5;
             foreach (var w in walkers)
             {
                 if (w.active && (w.pos - focus).sqrMagnitude > (radius + 40) * (radius + 40)) Release(w);
-                if (!w.active) { if (budget-- > 0) TrySpawn(w, focus); continue; }
-                if (w.mode == Mode.Dead) { if (Time.time > w.until) Release(w); else w.go.transform.rotation = Quaternion.Slerp(w.go.transform.rotation, Quaternion.Euler(-88, w.go.transform.eulerAngles.y, 0), 6 * dt); continue; }
+                if (!w.active) { if (budget-- > 0) TrySpawn(w, focus, lateNight); continue; }
+                if (w.mode == Mode.Dead) { if (Time.time > w.until) Release(w); else if (!w.actor.ragdolled) w.go.transform.rotation = Quaternion.Slerp(w.go.transform.rotation, Quaternion.Euler(-88, w.go.transform.eulerAngles.y, 0), 6 * dt); continue; }
                 // Turf rule and retaliation.
                 if (w.mode == Mode.Walk && player && !player.dead && w.actor.faction != Factions.Civilian && w.actor.faction != Factions.Police)
                 {
                     float d2 = (w.pos - focus).sqrMagnitude;
                     float range = NoticeRange(gb.Player); int rep = GameState.Rep(w.actor.faction); var gf = w.actor.faction;
-                    bool hostile = Factions.AttacksIntruder(gf, District(w.pos), player.faction) || rep <= -40 && Factions.IsGang(gf);
+                    bool hostile = !Factions.Neutral(gb.CharacterId) && (Factions.AttacksIntruder(gf, District(w.pos), player.faction) || rep <= -40 && Factions.IsGang(gf));
                     if (hostile && rep >= 30 && !Factions.Rivals(gf, player.faction)) hostile = false;   // earned respect: they let you through
                     if (d2 < range * range && hostile && !gb.Player.InputLocked && !Story.Cinematics.Playing)
                     {
@@ -197,7 +203,14 @@ namespace ScallywagNights.Traffic
             w.nextShot = Time.time + Random.Range(0.55f, 1.2f);
             var muzzle = w.actor.Chest + w.go.transform.forward * 0.5f;
             if (Physics.Linecast(muzzle, t.Chest, out var hit, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore) && hit.distance < dist - 1.5f && hit.collider.GetComponentInParent<Actor>() != w.actor) return;
-            bool lands = Random.value < Mathf.Lerp(0.6f, 0.15f, dist / 45f);
+            if (w.actor.faction != Factions.Civilian && CharacterClasses.TryAbility(w.actor, t)) return;
+            if (dist < 1.7f && w.actor.Class == CharacterClass.Brawler)
+            {
+                t.Damage(11, w.actor);
+                return;
+            }
+            float accuracy = w.actor.Class == CharacterClass.Shooter ? 1.2f : 1f;
+            bool lands = Random.value < accuracy * Mathf.Lerp(0.6f, 0.15f, dist / 45f);
             Fx.Tracer(muzzle, lands ? t.Chest : t.Chest + Random.insideUnitSphere * 1.5f, true); Sfx.At(Sfx.Shot(1.2f, 0.28f), muzzle, 0.6f, 160);
             Alarm(muzzle, 35); if (!t.isPlayer) Police.Investigate(muzzle);
             if (lands) t.Damage(5, w.actor);
@@ -221,7 +234,7 @@ namespace ScallywagNights.Traffic
             return world.Zone(source.x, source.z);
         }
 
-        void TrySpawn(Walker w, Vector3 focus)
+        void TrySpawn(Walker w, Vector3 focus, bool lateNight)
         {
             // Choose a footway from the grid cells around the player, so walkers appear where the player is.
             // Most people appear within a block or two (30–110 m) so the street you're on feels lived in; the rest fill the wider ring.
@@ -235,7 +248,9 @@ namespace ScallywagNights.Traffic
             if (realm ? !realm.GroundReady(pos) : CityStreamer.Instance && !CityStreamer.Instance.HasGroundNear(pos)) return;
             if (realm && (!Physics.Raycast(pos + Vector3.up * .6f, Vector3.down, out var ground, 1.25f,
                 PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) || ground.normal.y < .75f)) return;
-            var id = Pick(District(pos), out bool unique);
+            int district = District(pos);
+            if (lateNight && (district == 0 || district == 3 || district == 5) && rnd.NextDouble() < .6) return;
+            var id = Pick(district, out bool unique);
             var go = cast ? cast.Spawn(id, pos, Quaternion.identity, transform) : null; if (go == null) return;
             foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var col = go.AddComponent<CapsuleCollider>(); col.height = 1.8f; col.radius = 0.3f; col.center = new Vector3(0, 0.9f, 0);
@@ -249,7 +264,7 @@ namespace ScallywagNights.Traffic
             };
             w.actor.onDied = from =>
             {
-                me.mode = Mode.Dead; me.until = Time.time + 12; if (me.anim) me.anim.enabled = false; col.enabled = false;
+                me.mode = Mode.Dead; me.until = Time.time + 30; if (me.anim) me.anim.enabled = false; col.enabled = false;
                 if (from != null && from.isPlayer)
                 {
                     GameState.Cash += 5 + rnd.Next(30);
@@ -292,7 +307,7 @@ namespace ScallywagNights.Traffic
             var entry = cast.Get(id); w.actor = go.AddComponent<Actor>(); w.actor.Setup(id, entry != null ? entry.faction : Factions.Civilian, 100);
             var me = w;
             w.actor.onDamaged = (from, amt) => { if (me.mode == Mode.Dead) return; if (from != null && from.isPlayer && !me.hurtByPlayer && Factions.IsGang(me.actor.faction)) { me.hurtByPlayer = true; GameState.AddRep(me.actor.faction, -3); } if (from != null) Engage(me, from, true); };
-            w.actor.onDied = from => { me.mode = Mode.Dead; me.until = Time.time + 12; if (me.anim) me.anim.enabled = false; col.enabled = false; if (from != null && from.isPlayer) { GameState.Cash += 5 + rnd.Next(30); if (Factions.IsGang(me.actor.faction)) GameState.AddRep(me.actor.faction, -10); } };
+            w.actor.onDied = from => { me.mode = Mode.Dead; me.until = Time.time + 30; if (me.anim) me.anim.enabled = false; col.enabled = false; if (from != null && from.isPlayer) { GameState.Cash += 5 + rnd.Next(30); if (Factions.IsGang(me.actor.faction)) GameState.AddRep(me.actor.faction, -10); } };
             w.id = id; w.unique = unique; w.go = go; w.anim = go.GetComponentInChildren<Animator>(); w.active = true; w.mode = Mode.Walk; w.target = null; w.wait = 0; w.hurtByPlayer = false;
             w.idleUntil = 0; w.nextIdle = Time.time + 10 + (float)rnd.NextDouble() * 30; w.nextScan = Time.time + 1;
         }

@@ -24,10 +24,13 @@ namespace ScallywagNights.Characters
 
         public CharacterEntry Get(string id) => characters.Find(c => c.id == id) ?? CustomCharacters.Resolve(id, this);
 
-        static readonly string[] CivilianStaff = { "bigmama", "ingrid", "twerker" };
+        // the city's ordinary people: every street-level civilian (walkers, bus riders, shop staff) is one of these, at random
+        public static readonly string[] StreetCivilians = { "civ_ch01", "civ_ch02", "civ_ch13", "civ_ch17", "civ_ch18", "civ_ch23", "civ_ch26", "civ_ch27", "civ_ch28", "civ_ch33", "civ_ch37", "civ_ch38", "civ_ch41", "civ_ch42", "civ_npc2", "civ_npc3", "civ_npc4", "civ_npc5" };
+        public static readonly string[] UpperCityCivilians = { "civ_ch33", "civ_ch13", "civ_ch23", "civ_ch27", "civ_ch41", "civ_npc2", "civ_ch28", "civ_npc5" };
 
-        internal string PickCivilianStaff(System.Random random)
+        internal string PickCivilianStaff(System.Random random, bool executive = false)
         {
+            var CivilianStaff = executive ? UpperCityCivilians : StreetCivilians;
             int start = random.Next(CivilianStaff.Length);
             for (int i = 0; i < CivilianStaff.Length; i++)
             {
@@ -58,6 +61,7 @@ namespace ScallywagNights.Characters
             if (anim && e.avatar && anim.avatar != e.avatar) { anim.avatar = e.avatar; anim.Rebind(); }
             if (anim && anim.runtimeAnimatorController == null) anim.runtimeAnimatorController = locomotion;
             if (anim) anim.applyRootMotion = false;
+            go.AddComponent<FootGrounder>().id = id;   // soles on the ground, whatever the model's pivot
             return go;
         }
     }

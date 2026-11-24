@@ -2,6 +2,7 @@
 // Three.js repo. All coordinates are already in Unity space (x east, z north, metres).
 using System;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 
 namespace ScallywagNights.World
@@ -9,8 +10,13 @@ namespace ScallywagNights.World
     [Serializable] public class WaterLevels { public float bay = -0.08f, river = -0.35f; }
     [Serializable] public class Territory { public string id; public int zone; public float[] ring; }
     [Serializable] public class TowerPlacement { public string source, lot, referenceName; public float x, z, yaw, yawUnity, scale = 1; public float[] siteOffsetMetres; }
-    [Serializable] public class CellInfo { public string key; public int x, z, zone, buildings; }
-    [Serializable] public class RoadData { public string id, highway, name; public float[] pts; public int oneway, lanes, layer; public float width, deck; public bool bridge, tunnel; }
+    [Serializable] public class CellInfo
+    {
+        public string key;
+        public int x, z, zone, buildings;
+        public int shard, offset, length, rawLength;  // Optional packed regional geometry slice.
+    }
+    [Serializable] public class RoadData { public string id, highway, name; public float[] pts,elevations; public int oneway, lanes, layer; public float width, deck; public bool bridge, tunnel; }
     [Serializable] public class PathData { public string id; public float[] pts; }
     [Serializable] public class Junction { public float x, z; public string[] names; }
     [Serializable] public class Landmark { public string name; public float x, z, yaw, width, depth; }
@@ -18,7 +24,7 @@ namespace ScallywagNights.World
     [Serializable] public class PortRoad { public float[] pts; public float width; }
     [Serializable] public class PortBuilding { public string id; public float[] footprint; }
     [Serializable] public class SkydeckData { public float deck = 110; public float[] centre, bar, pool, dance, helipad, elevator, lobbyDoor, tattooDoor, spots, lounge; }
-    [Serializable] public class StoreData { public string id, name, category, buildingId, street; public float[] origin, u, inward; public float width, depth, height; public int seed, layoutVariation, zone; }
+    [Serializable] public class StoreData { public string id, name, category, buildingId, street; public float[] origin, u, inward; public float width, depth, height, doorOffset; public bool panoramaRear, panoramaSides; public int seed, layoutVariation, zone; }
     [Serializable] public class StoreSlot { public string fixture; public int side; public float depth, width; }
     [Serializable] public class StoreLayout { public string id; public bool rearPartition; public int displayStyle; public StoreSlot[] slots; }
     [Serializable] public class StoreCategory { public string id, label; public string[] fixtures; public StoreLayout[] layouts; }
@@ -52,6 +58,26 @@ namespace ScallywagNights.World
         public StoreCategory[] storeCatalog;            // x, z, variety (0-1) for landscaping on open land
 
         static WorldData cached;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCache() => cached = null;
+        [NonSerialized] RoadData[] chartRoads;
+        // Cartography includes pedestrian/local beach routes without admitting them to traffic.
+        public RoadData[] ChartRoads => chartRoads ??= roads
+            .Concat(SurfaceBeach.Data?.roads ?? Array.Empty<RoadData>())
+            .Concat(MiamiRegions.Data?.roads ?? Array.Empty<RoadData>()).ToArray();
+
+        [NonSerialized] ChartRoadIndex chartRoadIndex;
+        internal ChartRoadIndex RoadIndex => chartRoadIndex ??= new ChartRoadIndex(ChartRoads);
+        [NonSerialized] float[] chartBounds;
+        internal float[] ChartBounds => chartBounds ??= ExpandedChartBounds();
+
+        float[] ExpandedChartBounds()
+        {
+            var region = MiamiRegions.Data?.bounds;
+            if (region == null) return bounds;
+            return new[] { Mathf.Min(bounds[0], region[0]), Mathf.Min(bounds[1], region[1]),
+                Mathf.Max(bounds[2], region[2]), Mathf.Max(bounds[3], region[3]) };
+        }
         public static string CityFolder => Path.Combine(Application.streamingAssetsPath, "City");
 
         public static WorldData Load()
@@ -59,6 +85,10 @@ namespace ScallywagNights.World
             if (cached != null) return cached;
             var text = File.ReadAllText(Path.Combine(CityFolder, "world.json"));
             cached = JsonUtility.FromJson<WorldData>(text);
+            StorefrontReplication.Install(cached);
+            CoastalInfrastructure.Install(cached);
+            var beachBounds=SurfaceBeach.Data?.bounds;
+            if(beachBounds?.Length==4)cached.bounds=new[]{Mathf.Min(cached.bounds[0],beachBounds[0]),Mathf.Min(cached.bounds[1],beachBounds[1]),Mathf.Max(cached.bounds[2],beachBounds[2]),Mathf.Max(cached.bounds[3],beachBounds[3])};
             return cached;
         }
 
@@ -97,7 +127,14 @@ namespace ScallywagNights.World
             return SpawnPoint;
         }
 
-        public string ZoneName(float x, float z) => districts != null ? districts[Zone(x, z)] : "Miami";
+        public string ZoneName(float x, float z)
+        {
+            if (SurfaceBeach.ContainsLand(x, z)) return "South Beach";
+            var municipality = MiamiRegions.MunicipalityAt(x, z);
+            if (municipality != null && municipality != "Miami") return municipality;
+            int zone = Zone(x, z);
+            return districts != null && zone > 0 ? districts[zone] : municipality ?? (districts?[0] ?? "Miami");
+        }
 
         // Three.js chunk key for a Unity position (chunk z index counts south in the original data).
         public static Vector2Int CellOf(float x, float z, float size = 250) => new Vector2Int(Mathf.FloorToInt(x / size), Mathf.FloorToInt(-z / size));

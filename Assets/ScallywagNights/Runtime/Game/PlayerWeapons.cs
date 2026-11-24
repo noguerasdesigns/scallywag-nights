@@ -47,6 +47,8 @@ namespace ScallywagNights.Game
         bool poseApplied, shotRequested;
         float poseWeight, poseRecoil;
         readonly FirstPersonWeapon firstPersonWeapon = new FirstPersonWeapon();
+        readonly WeaponGrip.Holder held = new WeaponGrip.Holder();   // third person: the real weapon in both hands
+        internal string GripDebug => $"armed {CanUseWeapons && Current > 0} current {Current} held {held.Active} {held.Debug}";
         static readonly int[] Punch = { Animator.StringToHash("Jab"), Animator.StringToHash("Cross"), Animator.StringToHash("Hook") };
         // Original gun keys: 2 pistol, 4 Uzi, 5 M4, 6 AK, 7 SAW, 8 AA-12, 9 sniper (1 and 3 switch the view).
         static readonly (Key key, int slot)[] GunKeys = { (Key.Digit2, 1), (Key.Digit4, 2), (Key.Digit5, 3), (Key.Digit6, 4), (Key.Digit7, 5), (Key.Digit8, 6), (Key.Digit9, 7) };
@@ -77,7 +79,7 @@ namespace ScallywagNights.Game
         }
 
         bool CanUseWeapons => !pc.InputLocked && !pc.Frozen && !me.dead &&
-            Cursor.lockState == CursorLockMode.Locked && !PlayerVehicle.Driving;
+            Cursor.lockState == CursorLockMode.Locked && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon;
 
         void Update()
         {
@@ -89,6 +91,15 @@ namespace ScallywagNights.Game
             if (kb != null)
             {
                 foreach (var (key, slot) in GunKeys) if (kb[key].wasPressedThisFrame) Select(slot);
+                if (kb.vKey.wasPressedThisFrame)
+                {
+                    Actor target = null;
+                    var camera = Camera.main;
+                    if (camera && Physics.Raycast(camera.ViewportPointToRay(new Vector3(.5f, .5f)),
+                        out var aim, 16, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore))
+                        target = aim.collider.GetComponentInParent<Actor>();
+                    CharacterClasses.TryAbility(me, target);
+                }
                 if (kb.qKey.wasPressedThisFrame) Select(Current == 0 ? lastGun : 0);          // draw / holster
                 if (kb.jKey.wasPressedThisFrame && Time.time >= nextShot) { nextShot = Time.time + Defs[0].rate; Melee(Defs[0]); }
                 if (kb.kKey.wasPressedThisFrame && Time.time >= nextShot) { nextShot = Time.time + 0.7f; Melee(Defs[0], true); }
@@ -116,7 +127,11 @@ namespace ScallywagNights.Game
             float weight = armed && !Reloading ? (pc.Aiming || fire || Time.time - lastShotAt < 0.22f ? 1f : 0.25f) : 0f;
             poseWeight = Mathf.MoveTowards(poseWeight, weight, Time.deltaTime * (weight > poseWeight ? 15f : 9f));
             poseRecoil = Mathf.MoveTowards(poseRecoil, 0, Time.deltaTime * 48f);
-            if (armed) ApplyWeaponPose(camera.transform, fire ? 1f : poseWeight);
+            // The gun stays in the hands whenever one is selected (not only while the mouse is captured); firing still needs `armed`.
+            bool show = Current > 0 && !me.dead && !pc.Frozen && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && (!rig || !rig.Override) && camera;
+            bool holding = show && held.Hold(pc.animator, transform, camera.transform.forward, Current, fire ? 1f : Mathf.Max(poseWeight, .25f), gun, rig && rig.FirstPerson);
+            if (!show) held.Hide();
+            if (armed && !holding) { ApplyWeaponPose(camera.transform, fire ? 1f : poseWeight); var gr = gun ? gun.GetComponent<Renderer>() : null; if (gr) gr.enabled = true; }
             firstPersonWeapon.Tick(camera, Current, armed && rig && rig.FirstPerson &&
                 !Story.Dialogue.Active && !Story.Cinematics.Playing,
                 pc.Aiming, Reloading ? 1 - (reloadUntil - Time.time) / Def.reload : 0, poseRecoil, pc.Velocity.magnitude);
@@ -150,11 +165,11 @@ namespace ScallywagNights.Game
             poseApplied = false;
         }
 
-        void OnDestroy() => firstPersonWeapon.Dispose();
+        void OnDestroy() { firstPersonWeapon.Dispose(); held.Dispose(); }
 
         void OnDisable()
         {
-            firstPersonWeapon.Hide();
+            firstPersonWeapon.Hide(); held.Hide();
             RestorePose();
             shotRequested = false;
             if (flash) flash.enabled = false;
@@ -169,7 +184,7 @@ namespace ScallywagNights.Game
             foreach (var a in Actor.All)
             {
                 if (a == me || a.dead) continue; var to = a.transform.position - transform.position; to.y = 0;
-                if (to.magnitude < d.range && Vector3.Dot(to.normalized, transform.forward) > 0.35f) { a.Damage(kick ? d.dmg * 1.6f : d.dmg, me); Police.Crime(a, false); Sfx.At(Sfx.Shot(0.5f, 0.08f), a.Chest, 0.5f, 30); break; }
+                if (to.magnitude < d.range && Vector3.Dot(to.normalized, transform.forward) > 0.35f) { a.Damage(d.dmg * (kick ? 1.6f : 1f) * (me.Class == CharacterClass.Brawler ? 1.35f : 1f), me); Police.Crime(a, false); Sfx.At(Sfx.Shot(0.5f, 0.08f), a.Chest, 0.5f, 30); break; }
             }
         }
 
@@ -178,9 +193,11 @@ namespace ScallywagNights.Game
             var cam = camera.transform;
             var center = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
             float spread = pc.Aiming ? d.ads : d.spread;
+            if (me.Class == CharacterClass.Shooter) spread *= .72f;
             var body = transform.position + Vector3.up * (pc.Crouching ? 0.94f : 1.37f);
             var breech = gun ? gun.TransformPoint(Vector3.back * 0.5f) : body + cam.right * 0.15f;
             var muzzle = gun ? gun.TransformPoint(Vector3.forward * 0.5f) : breech + center.direction * 0.38f;
+            if (held.MuzzlePoints(out var heldMuzzle, out var heldBreech)) { breech = heldBreech; muzzle = heldMuzzle; }   // the bore of the weapon in the hands
             var tracerStart = muzzle;
             // Check the path from the player to the weapon and then through the barrel.
             // A muzzle that already protrudes through cover must still hit that cover.
@@ -219,15 +236,15 @@ namespace ScallywagNights.Game
                     if (a != null && !a.dead)
                     {
                         float healthBefore = a.health;
-                        a.Damage(d.dmg, me);
+                        a.Hit(d.dmg, me, hit.point, (hit.point - tracerStart).normalized);
                         if (a.health < healthBefore) hitUntil = Time.time + 0.15f;
                         Police.Crime(a, a.dead);
                     }
                     else { Fx.Spark(hit.point, hit.normal); BuildingDamage.Mark(hit); }
                 }
-                Fx.Tracer(tracerStart, end);
+                Fx.Tracer(!covered && firstPersonWeapon.ViewMuzzle(out var viewMuzzle) ? viewMuzzle : tracerStart, end);   // first person: from the barrel on screen
             }
-            var flashPosition = covered ? obstruction.point + obstruction.normal * 0.03f : muzzle;
+            var flashPosition = covered ? obstruction.point + obstruction.normal * 0.03f : firstPersonWeapon.ViewMuzzle(out var viewFlash) ? viewFlash : muzzle;
             flash.transform.position = flashPosition;
             flash.enabled = true; flashOff = Time.time + 0.045f;
             Sfx.At(Sfx.Shot(d.pitch, 0.32f), flashPosition, 0.9f, 220);

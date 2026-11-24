@@ -34,63 +34,233 @@ namespace ScallywagNights.Activities
         public static string TestState => Instance ? Instance.state.ToString() : "none";
         public static Fishing Instance { get; private set; }
         void Awake() { Instance = this; }
-        enum State { Idle, Waiting, Bite, Reeling }
+        enum State { Idle, Casting, Waiting, Bite, Reeling, Landing }
         const float MaxCastDrop = 28f;
-        State state; float timer; Vector3 bobberAt; GameObject bobber; LineRenderer line; Fish hooked; string water;
+        State state; float timer, t0; Vector3 bobberAt, castFrom, castTo; GameObject bobber; LineRenderer line; Fish hooked; string water;
+        float crank, idleRod = -99, lineLen; GameObject drop; GameObject caughtFish; Vector3 landFrom;
+        // The cartel drop: bales floating where the plane let them go. Casting at one snags it; reeling drags it to the boat.
+        readonly List<GameObject> drops = new List<GameObject>(); GameObject snagged;
+        public static bool DropAt(out Vector3 at) { at = Vector3.zero; if (!Instance) return false; foreach (var d in Instance.drops) if (d) { at = d.transform.position; return true; } return false; }
 
         void Update()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var pc = gb.Player;
-            if (pc.Flying || pc.Frozen || pc.transform.position.y > WorldData.Load().waterLevels.bay + MaxCastDrop || Story.Dialogue.Active || Story.Cinematics.Playing) { if (state != State.Idle) Stop(""); if (GameState.Prompt != null && GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = ""; return; }   // not from a car seat
+            if (pc.Flying || pc.Frozen || pc.transform.position.y > WorldData.Load().waterLevels.bay + MaxCastDrop || Story.Dialogue.Active || Story.Cinematics.Playing) { if (state != State.Idle) Stop(""); if (GameState.Prompt != null && GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = ""; return; }
+            PlayerActions.For(pc);
+            if (PackageDue) KeepDrops(pc); else ClearDrops();
+            FloatDrops();
             bool interact = GameInput.Interact.WasPressedThisFrame() || TestPress; TestPress = false;
+            float pitch = 32, load = 0; var lineTo = bobber ? bobber.transform.position : pc.transform.position + pc.transform.forward * 10;
             switch (state)
             {
                 case State.Idle:
-                    if (WaterAhead(pc.transform, out bobberAt, out water))
+                {
+                    bool aimDrop = NearestDrop(pc, out var dropAt);
+                    // aboard the yacht he fishes over the stern: open water astern, whichever way he happens to be standing
+                    var boat = ProphYacht.Instance; bool aboard = boat && boat.OnBoard(pc.transform.position);
+                    var castDir = aboard ? -boat.transform.forward : pc.transform.forward; castDir.y = 0; castDir.Normalize();
+                    if (aimDrop || WaterAhead(pc.transform.position, castDir, out bobberAt, out water))
                     {
-                        if (string.IsNullOrEmpty(GameState.Prompt) || GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = $"E · Cast a line ({water})";
-                        if (interact && !pc.InputLocked) Cast(pc);
+                        if (string.IsNullOrEmpty(GameState.Prompt) || GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = aimDrop ? "E · Cast at the package" : $"E · Cast a line ({water})";
+                        idleRod = Time.time;   // rod out while standing at the water
+                        if (interact && !pc.InputLocked) { if (!aimDrop) pc.Yaw = Quaternion.LookRotation(castDir).eulerAngles.y; Cast(pc, aimDrop ? (Vector3?)dropAt : null); }
                     }
                     else if (GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = "";
                     break;
+                }
+                case State.Casting:
+                {
+                    // back over the shoulder, a hard forward stroke, the line goes out from the tip as the rod comes down
+                    float k = (Time.time - t0) / .75f;
+                    pitch = k < .4f ? Mathf.Lerp(32, 112, Mathf.SmoothStep(0, 1, k / .4f)) : Mathf.Lerp(112, 12, Mathf.SmoothStep(0, 1, (k - .4f) / .25f));
+                    if (k >= .55f)
+                    {
+                        if (!bobber) MakeBobber(); float f = Mathf.Clamp01((k - .55f) / .9f);   // flight
+                        var p = Vector3.Lerp(castFrom, castTo, f) + Vector3.up * Mathf.Sin(f * Mathf.PI) * (2.5f + (castTo - castFrom).magnitude * .12f);
+                        bobber.transform.position = p;
+                        if (f >= 1) { bobberAt = castTo; lineLen = FlatTo(castTo); Splash(castTo, .5f); state = State.Waiting; timer = snagged ? Random.Range(1f, 2f) : Random.Range(3f, 9f); }
+                    }
+                    if (bobber) lineTo = bobber.transform.position;
+                    break;
+                }
                 case State.Waiting:
-                    GameState.Prompt = "Waiting for a bite…   (E to reel in)"; timer -= Time.deltaTime; Bob(0.03f);
-                    if (interact) { Stop("Reeled in. Nothing."); break; }
-                    if (timer <= 0) { state = State.Bite; timer = 1.1f; Sfx.Ui(1500); GameState.ShowBanner("BITE!  Press E", 1.2f); }
+                    GameState.Prompt = snagged ? "Line's over the package…   (E to reel in)" : "Waiting for a bite…   (E to reel in)"; timer -= Time.deltaTime; Tow(); Bob(0.03f);
+                    pitch = 28 + Mathf.Sin(Time.time * .7f) * 2;
+                    if (interact) { StartReel(null, true); break; }
+                    if (timer <= 0) { state = State.Bite; timer = snagged ? 2.5f : 1.1f; Sfx.Ui(1500); GameState.ShowBanner(snagged ? "SNAGGED IT!  Press E" : "BITE!  Press E", 1.2f); }
                     break;
                 case State.Bite:
-                    GameState.Prompt = "BITE!  E to strike"; timer -= Time.deltaTime; Bob(0.18f);
-                    if (interact || AutoStrike) { hooked = Roll(water); state = State.Reeling; timer = 1.2f + hooked.rarity * 0.6f; }
-                    else if (timer <= 0) Stop("It got away.");
+                    GameState.Prompt = snagged ? "Hook's in the netting!  E to set it" : "BITE!  E to strike"; timer -= Time.deltaTime; Tow(); Bob(snagged ? 0.06f : 0.18f);
+                    pitch = 26 + Mathf.Sin(Time.time * 20) * 3; load = .2f;
+                    if (interact || AutoStrike) { pitch = 75; StartReel(snagged ? null : Roll(water), false); }
+                    else if (timer <= 0) { if (snagged) snagged = null; Stop("It got away."); }
                     break;
                 case State.Reeling:
-                    GameState.Prompt = $"Reeling in…"; timer -= Time.deltaTime; bobberAt = Vector3.MoveTowards(bobberAt, pc.transform.position + pc.transform.forward * 1.2f, Time.deltaTime * 4); Bob(0.08f);
-                    if (timer <= 0)
-                    {
-                        if (PackageDue) { PackageDue = false; Packages++; Stop("Sealed package on the line · stow it before anyone looks"); Sfx.Ui(900); break; }
-                        float lb = Mathf.Round(Random.Range(hooked.minLb, hooked.maxLb) * 10) / 10f; bool first = !GameState.Fish.ContainsKey(hooked.name);
-                        GameState.Fish[hooked.name] = (GameState.Fish.TryGetValue(hooked.name, out var n) ? n : 0) + 1; GameState.Cash += hooked.value;
-                        Stop($"{hooked.name} · {lb} lb  +${hooked.value}" + (first ? "  · NEW SPECIES" : "")); Sfx.Ui(first ? 1700 : 1300);
-                    }
+                {
+                    GameState.Prompt = "Reeling in…";
+                    crank += Time.deltaTime * (hooked != null || snagged ? 540f : 900f);
+                    // the fish fights: runs left and right, the rod bends hard; a bale just drags heavy and straight
+                    // every turn of the crank takes in line; whatever is on the end comes with it (and the boat tows it too)
+                    float speed = hooked != null ? 2.2f / (1 + hooked.rarity * .25f) : snagged ? 3.2f : 6f;
+                    lineLen = Mathf.Max(0, lineLen - speed * Time.deltaTime);
+                    var anchor = TipOnWater(); var off = bobberAt - anchor; off.y = 0;
+                    var sideways = Vector3.Cross(Vector3.up, off.normalized) * (hooked != null ? Mathf.Sin(Time.time * 2.3f) * 1.6f : 0);
+                    off += sideways * Time.deltaTime; if (off.magnitude > lineLen) off = off.normalized * lineLen;
+                    bobberAt = anchor + off; bobberAt.y = WaterY(); var to = -off;
+                    if (bobber) bobber.transform.position = bobberAt + Vector3.up * Mathf.Sin(Time.time * 9) * (hooked != null ? .06f : .02f);
+                    if (snagged) { snagged.transform.position = bobberAt + (bobberAt - pc.transform.position).normalized * .9f; snagged.transform.rotation = Quaternion.LookRotation(to.sqrMagnitude > .01f ? -to : Vector3.forward); }
+                    if (hooked != null && Random.value < Time.deltaTime * 3) Splash(bobberAt, .35f);
+                    pitch = 62 + Mathf.Sin(Time.time * 3.1f) * (hooked != null ? 8 : 2); load = hooked != null ? .7f + Mathf.Sin(Time.time * 5) * .2f : snagged ? .85f : .15f;
+                    if (lineLen < 2.6f) { state = State.Landing; t0 = Time.time; landFrom = bobber ? bobber.transform.position : bobberAt; if (hooked != null) { caughtFish = Story.MissionProps.Fish(Mathf.Lerp(.35f, 1.4f, (hooked.rarity - 1) / 4f), (int)hooked.rarity); } }
                     break;
+                }
+                case State.Landing:
+                {
+                    // lift it out of the water up to the tip, swing it aboard
+                    float k = Mathf.Clamp01((Time.time - t0) / 1.1f); pitch = Mathf.Lerp(62, 85, k); load = (hooked != null || snagged) ? .5f * (1 - k) + .2f : 0;
+                    var tip = PlayerActions.RodTip; var hang = tip + Vector3.down * Mathf.Lerp(Mathf.Max(.6f, tip.y - landFrom.y), .6f, k);
+                    var deck = pc.transform.position + pc.transform.right * .9f + pc.transform.forward * .5f + Vector3.up * .15f;
+                    var p = k < .6f ? Vector3.Lerp(landFrom, hang, k / .6f) : Vector3.Lerp(hang, deck, (k - .6f) / .4f);
+                    if (bobber) bobber.transform.position = p + Vector3.up * .25f;
+                    if (caughtFish) { caughtFish.transform.position = p + Vector3.up * .2f; caughtFish.transform.rotation = Quaternion.Euler(0, Time.time * 90, Mathf.Sin(Time.time * 25) * 25 * (1 - k)); }
+                    if (snagged) { snagged.transform.position = p; }
+                    if (k >= 1) Land(pc);
+                    break;
+                }
             }
-            if (line && bobber) { line.SetPosition(0, pc.transform.position + Vector3.up * 1.4f + pc.transform.forward * 0.6f); line.SetPosition(1, bobber.transform.position); }
+            if (bobber && state != State.Casting && state != State.Idle)
+            {   // he turns with the line: if the boat swings, he keeps facing where it runs out
+                var d = bobber.transform.position - pc.transform.position; d.y = 0;
+                if (d.sqrMagnitude > 1) pc.Yaw = Mathf.MoveTowardsAngle(pc.Yaw, Quaternion.LookRotation(d).eulerAngles.y, 90f * Time.deltaTime);
+            }
+            bool rodOut = state != State.Idle || Time.time - idleRod < .3f;
+            if (rodOut) { var tip = PlayerActions.Rod(pitch, state == State.Reeling ? crank : 0, load, lineTo); DrawLine(tip, load); }
+            else if (line) line.enabled = false;
         }
 
-        void Cast(PlayerController pc)
+        float WaterY() => WorldData.Load().waterLevels.bay + 0.02f;
+        Vector3 TipOnWater() { var t = PlayerActions.RodTip; if (t == Vector3.zero && GameBootstrap.Instance) t = GameBootstrap.Instance.Player.transform.position; t.y = WaterY(); return t; }
+        float FlatTo(Vector3 p) { var d = p - TipOnWater(); d.y = 0; return d.magnitude; }
+        // the line has a length: if the boat moves on, the float is towed along behind at that length
+        void Tow() { var a = TipOnWater(); var off = bobberAt - a; off.y = 0; if (off.magnitude > lineLen && lineLen > 0) { bobberAt = a + off.normalized * lineLen; bobberAt.y = WaterY(); } }
+        Vector3 ReelTarget(PlayerController pc) { var p = pc.transform.position + pc.transform.forward * 1.2f; p.y = WaterY(); return p; }
+
+        void Cast(PlayerController pc, Vector3? at)
         {
-            state = State.Waiting; timer = Random.Range(3f, 9f);
-            bobber = GameObject.CreatePrimitive(PrimitiveType.Sphere); Destroy(bobber.GetComponent<Collider>()); bobber.transform.localScale = Vector3.one * 0.18f;
-            var wa = WorldAssets.Instance; if (wa) bobber.GetComponent<Renderer>().sharedMaterial = wa.signalRed;
-            line = bobber.AddComponent<LineRenderer>(); line.positionCount = 2; line.startWidth = line.endWidth = 0.01f; if (wa) line.sharedMaterial = wa.storeTrim;
+            state = State.Casting; t0 = Time.time; snagged = null; hooked = null;
+            if (at.HasValue)
+            {
+                var to = at.Value - pc.transform.position; to.y = 0; pc.Yaw = Quaternion.LookRotation(to).eulerAngles.y;
+                foreach (var d in drops) if (d && (d.transform.position - at.Value).sqrMagnitude < 1) snagged = d;
+                castTo = at.Value + Vector3.Cross(Vector3.up, to.normalized) * .5f; castTo.y = WaterY();
+            }
+            else { var fwd = pc.transform.forward; fwd.y = 0; fwd.Normalize(); float d = FarWater(pc.transform.position + Vector3.up * .9f, fwd); castTo = pc.transform.position + fwd * d; castTo.y = WaterY(); bobberAt = castTo; }
+            castFrom = PlayerActions.RodTip != Vector3.zero ? PlayerActions.RodTip : pc.transform.position + Vector3.up * 2;
             Sfx.Ui(500);
+        }
+
+        // as far out as the water goes, up to a good cast (14-22 m)
+        static float FarWater(Vector3 pos, Vector3 fwd)
+        {
+            float sea = WorldData.Load().waterLevels.bay; float best = 8;
+            for (float d = 6; d <= 22; d += 2)
+            {
+                var p = pos + fwd * d;
+                if (Physics.Raycast(p + Vector3.up * 4, Vector3.down, out var h, 30, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore) && h.point.y > sea + .6f) { if (d > 8) break; continue; }
+                best = d;
+            }
+            return best;
+        }
+
+        void StartReel(Fish fish, bool empty)
+        {
+            hooked = empty ? null : fish; state = State.Reeling; crank = 0;
+            if (empty && !snagged) { hooked = null; }
+        }
+
+        void Land(PlayerController pc)
+        {
+            if (caughtFish) Destroy(caughtFish);
+            if (snagged)
+            {   // the bale comes aboard and is stowed by the angler's feet
+                drops.Remove(snagged); var s = snagged; snagged = null; Stack(pc, s);
+                Packages++; Stop($"Bale aboard · {stacked.Count} on the pallet"); Sfx.Ui(900); return;
+            }
+            if (hooked == null) { Stop("Reeled in. Nothing."); return; }
+            float lb = Mathf.Round(Random.Range(hooked.minLb, hooked.maxLb) * 10) / 10f; bool first = !GameState.Fish.ContainsKey(hooked.name);
+            GameState.Fish[hooked.name] = (GameState.Fish.TryGetValue(hooked.name, out var n) ? n : 0) + 1; GameState.Cash += hooked.value;
+            Stop($"{hooked.name} · {lb} lb  +${hooked.value}" + (first ? "  · NEW SPECIES" : "")); Sfx.Ui(first ? 1700 : 1300);
+        }
+
+        void MakeBobber()
+        {
+            bobber = GameObject.CreatePrimitive(PrimitiveType.Sphere); Destroy(bobber.GetComponent<Collider>()); bobber.transform.localScale = Vector3.one * 0.07f;
+            var wa = WorldAssets.Instance; if (wa) bobber.GetComponent<Renderer>().sharedMaterial = wa.signalRed;
+        }
+
+        void DrawLine(Vector3 tip, float tension)
+        {
+            if (!line) { var g = new GameObject("Fishing Line"); line = g.AddComponent<LineRenderer>(); line.positionCount = 24; line.startWidth = .006f; line.endWidth = .004f; var wa = WorldAssets.Instance; if (wa) line.sharedMaterial = wa.storeTrim; line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; }
+            line.enabled = bobber != null;
+            if (!bobber) return;
+            var end = bobber.transform.position; float len = (end - tip).magnitude; float sag = (1 - Mathf.Clamp01(tension)) * Mathf.Min(3f, len * .12f);
+            for (int i = 0; i < 24; i++) { float u = i / 23f; line.SetPosition(i, Vector3.Lerp(tip, end, u) + Vector3.down * sag * 4 * u * (1 - u)); }
+        }
+
+        void Splash(Vector3 at, float size)
+        {
+            var g = GameObject.CreatePrimitive(PrimitiveType.Sphere); Destroy(g.GetComponent<Collider>()); g.transform.position = at; g.transform.localScale = new Vector3(size, .05f, size);
+            var wa = WorldAssets.Instance; if (wa && wa.storeGlass) g.GetComponent<Renderer>().sharedMaterial = wa.storeGlass; Destroy(g, .35f);
         }
 
         void Bob(float amp) { if (bobber) bobber.transform.position = bobberAt + Vector3.up * Mathf.Sin(Time.time * (amp > 0.1f ? 18 : 3)) * amp; }
 
         void Stop(string msg)
         {
-            state = State.Idle; if (bobber) Destroy(bobber); bobber = null; line = null; GameState.Prompt = ""; if (!string.IsNullOrEmpty(msg)) GameState.ShowBanner(msg, 3.5f);
+            state = State.Idle; if (bobber) Destroy(bobber); bobber = null; if (line) line.enabled = false; if (caughtFish) Destroy(caughtFish); snagged = null;
+            GameState.Prompt = ""; if (!string.IsNullOrEmpty(msg)) GameState.ShowBanner(msg, 3.5f); idleRod = Time.time;
+        }
+
+        // ---- the deck stack: bales go onto a pallet by the stern, two across, three deep, layer on layer
+        readonly List<GameObject> stacked = new List<GameObject>(); GameObject pallet;
+        void Stack(PlayerController pc, GameObject bale)
+        {
+            var boat = ProphYacht.Instance; bool aboard = boat && boat.OnBoard(pc.transform.position);
+            var origin = aboard ? boat.Local(3.4f, 0, -38.5f) : pc.transform.position + pc.transform.right * 1.6f; float yaw = aboard ? boat.transform.eulerAngles.y : pc.Yaw;
+            if (!pallet) { pallet = Story.MissionProps.Pallet(); pallet.transform.SetPositionAndRotation(Story.Anchors.Ground(origin + Vector3.up * 1.5f), Quaternion.Euler(0, yaw, 0)); if (aboard) pallet.transform.SetParent(boat.transform, true); }
+            int n = stacked.Count, layer = n / 6, k = n % 6;
+            var pos = pallet.transform.TransformPoint(new Vector3((k % 2) * .66f - .33f, .14f + layer * .44f, (k / 2) * .46f - .46f));
+            bale.transform.SetPositionAndRotation(pos, pallet.transform.rotation * Quaternion.Euler(0, 90 + (n * 13 % 7) - 3, 0)); bale.transform.localScale = Vector3.one;
+            bale.transform.SetParent(pallet.transform, true); stacked.Add(bale);
+        }
+        public static void ClearStack() { if (!Instance) return; foreach (var b in Instance.stacked) if (b) Destroy(b); Instance.stacked.Clear(); if (Instance.pallet) Destroy(Instance.pallet); }
+
+        // ---- the drop
+        void KeepDrops(PlayerController pc)
+        {
+            if (drops.Count >= 4) return;
+            var y = ProphYacht.Instance; if (y && y.OnBoard(pc.transform.position) && !y.Stationary) return;   // wait until the boat has come to a stop over the drop
+            var pos = pc.transform.position; float sea = WorldData.Load().waterLevels.bay; var fwd = pc.transform.forward; fwd.y = 0; fwd.Normalize();
+            // two bales in open water 16-24 m out, preferring the way the angler is already facing
+            for (int pass = 0; pass < 3 && drops.Count < 4; pass++)
+                for (int a = 0; a <= 180 && drops.Count < 4; a += 20)
+                    foreach (float sgn in new[] { 1f, -1f })
+                    {
+                        if (drops.Count >= 4) break;
+                        var dir = Quaternion.Euler(0, a * sgn + drops.Count * 23, 0) * fwd; float dist = 11 + (drops.Count * 4 + Random.Range(0, 5)) + pass * 5;
+                        var p = pos + dir * dist; bool wet = !Physics.Raycast(new Vector3(p.x, sea + 12, p.z), Vector3.down, out var h, 14, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore) || h.point.y < sea + .3f;
+                        if (!wet || (y && y.OnBoard(new Vector3(p.x, y.transform.position.y + 2, p.z)))) continue;
+                        bool clash = false; foreach (var d in drops) if (d && (d.transform.position - p).sqrMagnitude < 12) clash = true; if (clash) continue;
+                        var g = Story.MissionProps.FloatingPackage(); g.transform.position = new Vector3(p.x, sea, p.z); g.transform.rotation = Quaternion.Euler(0, Random.Range(0, 360), 0); drops.Add(g);
+                    }
+        }
+        void FloatDrops() { float sea = WorldData.Load().waterLevels.bay; foreach (var d in drops) if (d && d != snagged) { var p = d.transform.position; p.y = sea - .14f + Mathf.Sin(Time.time * 1.3f + p.x) * .06f; d.transform.position = p; d.transform.rotation = Quaternion.Euler(Mathf.Sin(Time.time * 1.1f + p.z) * 4, d.transform.eulerAngles.y + Time.deltaTime * 3, Mathf.Sin(Time.time * .9f) * 5); } }
+        void ClearDrops() { foreach (var d in drops) if (d && d != snagged) Destroy(d); drops.RemoveAll(d => !d || d != snagged); }
+        bool NearestDrop(PlayerController pc, out Vector3 at)
+        {
+            at = Vector3.zero; float best = 40 * 40; bool found = false; var f = pc.transform.forward; f.y = 0;
+            foreach (var d in drops) { if (!d) continue; var to = d.transform.position - pc.transform.position; to.y = 0; if (to.sqrMagnitude < best && Vector3.Dot(to.normalized, f.normalized) > 0) { best = to.sqrMagnitude; at = d.transform.position; found = true; } }
+            return found;
         }
 
         Fish Roll(string where)
@@ -112,15 +282,20 @@ namespace ScallywagNights.Activities
             at = Vector3.zero; kind = "bay"; var w = WorldData.Load(); float sea = w.waterLevels.bay;
             if (pos.y > sea + MaxCastDrop) return false;
             fwd.y = 0; fwd.Normalize();
-            for (float d = 4; d <= 9; d += 2.5f)
+            // the first open water within 16 m (past a deck rail or a quay edge), with at least 4 m of it
+            float first = -1;
+            for (float d = 2; d <= 16; d += 1f)
             {
                 var p = pos + fwd * d;
-                if (Physics.Raycast(p + Vector3.up * 2, Vector3.down, out var h, 30, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore) && h.point.y > sea + 0.6f) return false;
+                bool solid = Physics.Raycast(p + Vector3.up * 2, Vector3.down, out var h, 30, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore) && h.point.y > sea + 0.6f;
+                if (!solid && first < 0) first = d; else if (solid && first >= 0 && d - first < 4) first = -1;
+                if (first >= 0 && d - first >= 4) break;
             }
-            var q = pos + fwd * 6;
+            if (first < 0) return false;
+            var q = pos + fwd * (first + 2);
             at = new Vector3(q.x, sea + 0.05f, q.z);
             int zone = w.Zone(q.x, q.z); kind = zone == 6 ? "port" : (Mathf.Abs(q.z - (-300)) < 400 && q.x < 2800) ? "river" : "bay";
-            return pos.y > sea + 0.4f && (CityStreamer.Instance == null || CityStreamer.Instance.HasGroundNear(pos));
+            return pos.y > sea + 0.4f && (CityStreamer.Instance == null || CityStreamer.Instance.HasGroundNear(pos) || (ProphYacht.Instance && ProphYacht.Instance.OnBoard(pos)));
         }
 
         // The closest place within `radius` where someone can stand and cast; used for the mission marker.

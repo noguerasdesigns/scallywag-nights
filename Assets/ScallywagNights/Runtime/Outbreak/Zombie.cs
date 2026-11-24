@@ -226,7 +226,7 @@ namespace ScallywagNights.Outbreak
 
         void DeadUpdate()
         {
-            if (!(anim && anim.enabled) && Time.time - deadAt < 1) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(-88, transform.eulerAngles.y, 0), 5 * Time.deltaTime);
+            if (!(anim && anim.enabled) && Time.time - deadAt < 1 && !actor.ragdolled) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(-88, transform.eulerAngles.y, 0), 5 * Time.deltaTime);
             // bodies stay a while, then go back to the pool when nobody's looking
             if (Time.time - deadAt > 10 && (Time.time - deadAt > 40 || !OutbreakManager.InView(transform.position))) OutbreakManager.Instance?.Recycle(this);
         }

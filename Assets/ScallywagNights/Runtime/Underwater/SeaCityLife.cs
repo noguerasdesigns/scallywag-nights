@@ -207,6 +207,18 @@ namespace ScallywagNights.Underwater
             root.SetParent(transform,false);
             root.position=at;
             float size=breed switch { Breed.Krakenid=>1.6f,Breed.Leviathan=>2.8f,Breed.Reefborn=>1.22f,_=>1 };
+            if(breed!=Breed.Krakenid && breed!=Breed.Leviathan && Characters.CharacterCatalog.Instance?.Get("seadweller")?.prefab)
+            {   // a SeaDweller: the rigged model laid out face down along the swimming direction, kicking
+                var model=Characters.CharacterCatalog.Instance.Spawn("seadweller",at,Quaternion.identity,root);
+                if(model)
+                {
+                    var fg=model.GetComponent<Characters.FootGrounder>(); if(fg) Destroy(fg);
+                    model.transform.localRotation=Quaternion.Euler(90,0,0); model.transform.localPosition=new Vector3(0,0,-.95f*size); model.transform.localScale*=size;
+                    Characters.SwimPose.Apply(model);
+                    tail=new GameObject("Swimming tail joint").transform; tail.SetParent(root,false);   // callers sway this; the body kicks on its own
+                    return root;
+                }
+            }
             var shape=new GameObject("SeaDweller articulated body").transform;
             shape.SetParent(root,false);
             shape.localScale=Vector3.one*size;

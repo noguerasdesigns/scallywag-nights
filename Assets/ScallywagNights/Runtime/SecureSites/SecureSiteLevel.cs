@@ -275,6 +275,7 @@ namespace ScallywagNights.SecureSites
                 AddWorker(c+new Vector3(0,0,-8.5f),"cyborg","Maintenance Borg",true,3);
             }
             Core(new Vector3(0,6.2f,24),4.25f,"SCALLYWAG NEXUS");
+            Console(new(4.5f,0,13),"PRIVATE TRANSIT",UndergroundTransit.FromNexus,4);
             Console(new(0,0,13),"NEXUS TELEMETRY",()=>GameState.ShowBanner("Scallywag Nexus · Subordinate to Bobby · All data banks online",5),4);
             for(int side=-1;side<=1;side+=2)
             {

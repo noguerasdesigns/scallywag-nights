@@ -21,21 +21,31 @@ namespace ScallywagNights
         void Awake()
         {
             Instance = this;
+            gameObject.AddComponent<WorldTimeManager>();
             Application.targetFrameRate = -1;
             Application.runInBackground = true;
             var world = WorldData.Load();
             City = new GameObject("City").AddComponent<CityStreamer>();
             CharacterId = PlayerPrefs.GetString("playAs", defaultCharacter);
-            { var cc = Story.Canon.Character(CharacterId); if (cc?.playable != true && (CustomCharacters.Find(CharacterId) == null || CharacterCatalog.Instance?.Get(CharacterId)?.playable != true)) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // stale or unknown id → default
+            if (!PlayerPrefs.HasKey("bobDefaultApplied")) { PlayerPrefs.SetInt("bobDefaultApplied", 1); CharacterId = "bob_tripo"; PlayerPrefs.SetString("playAs", CharacterId); }   // Bob (the new rigged model) is the default for now
+            { var cc = Story.Canon.Character(CharacterId); if ((cc != null ? !cc.playable : CharacterCatalog.Instance?.Get(CharacterId)?.playable != true)) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // stale or unknown id → default
             Player = SpawnPlayer(CharacterId, world.StreetSpawn, 180f);
             City.focus = Player.transform;
+            new GameObject("Surveyed coastal infrastructure").AddComponent<CoastalInfrastructure>();
+            new GameObject("Miami Beach surface terrain").AddComponent<SurfaceBeach>();
+            new GameObject("Greater Miami geography").AddComponent<MiamiRegions>();
             new GameObject("Miami Noir Grade").AddComponent<MiamiNoir>();
+            new GameObject("Realistic Atmosphere").AddComponent<Realism>();
             gameObject.AddComponent<SecureSites.SecureSiteManager>();
+            gameObject.AddComponent<SecureSites.UndergroundTransit>();
             new GameObject("Street Lights").AddComponent<StreetLights>();
             new GameObject("Landmarks").AddComponent<Landmarks>();
+            new GameObject(BullyMonument.PlaceName).AddComponent<BullyMonument>();
+            new GameObject("Biscayne Grand Marina").AddComponent<LuxuryMarina>();
             new GameObject("Street Props").AddComponent<StreetProps>();
             new GameObject("Traffic").AddComponent<Traffic.TrafficSystem>();
             new GameObject("Air Traffic").AddComponent<Traffic.AerialTraffic>();
+            new GameObject("Hover Tours").AddComponent<Traffic.HoverTour>();
             if (System.Environment.GetEnvironmentVariable("SCALLYWAG_SEADWELLERS") != "off")
                 gameObject.AddComponent<Underwater.SeaDwellerCityManager>();
             new GameObject("Sky Advertising").AddComponent<HologramNetwork>();
@@ -103,7 +113,7 @@ namespace ScallywagNights
             cc.center *= characterScale;
             var pc = root.AddComponent<PlayerController>();
             var entry = CharacterCatalog.Instance ? CharacterCatalog.Instance.Get(id) : null;
-            var actor = root.AddComponent<Actor>(); actor.Setup(id, entry != null ? entry.faction : Factions.Scallywags, 100); actor.isPlayer = true; actor.onDied = OnPlayerDied;
+            var actor = root.AddComponent<Actor>(); actor.Setup(id, entry != null ? entry.faction : Factions.Scallywags, 100); actor.isPlayer = true; if (Factions.Neutral(id)) actor.faction = Factions.Rogue;   // a mover, not a soldier: no gang treats him as a rival actor.onDied = OnPlayerDied;
             var pivot = new GameObject("Camera Target").transform; pivot.SetParent(root.transform, false); pivot.localPosition = new Vector3(0, 1.55f * characterScale, 0);
             pc.cameraTarget = pivot;
             var model = CharacterCatalog.Instance ? CharacterCatalog.Instance.Spawn(id, at, root.transform.rotation, root.transform) : null;

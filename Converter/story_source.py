@@ -151,7 +151,7 @@ C.append(cine("gone_fishing", [
     shot("yacht", (40, 25, 40), (18, 8, 16), (0, 2, 0), 6, 50, [
         sub(N, "Proph: retired, rich, and always fishing.", 0.6, 3.0)], title="GONE FISHING", fadeIn=True),
     close("me", [sub("Proph", "Best part of the day. The water doesn't talk back.", 0.3, 3.2)], 4),
-    close("josh", [sub("Joshua", "Plane went over low at the marker twenty minutes ago. Something splashed.", 0.3, 3.8),
+    close("josh", [sub("Robert", "Plane went over low at the marker twenty minutes ago. Something splashed.", 0.3, 3.8),
                    sub("Proph", "Then let's go see what's biting.", 4.4, 2.4)], 7.5, -1, fadeOut=True),
 ]))
 
@@ -161,7 +161,7 @@ C.append(cine("special_delivery", [
 ], [
     shot("yacht", (-30, 12, 30), (-14, 5, 14), (0, 2, 0), 5, 50, [], title="SPECIAL DELIVERY", fadeIn=True),
     close("proph", [sub("Proph", "Sealed, dry, and nobody saw a thing. It's yours from here.", 0.3, 3.4)], 4.5),
-    close("me", [sub("Joshua", "Moving company, Proph. We move things. Says so right on the truck.", 0.3, 3.8)], 5, -1, fadeOut=True),
+    close("me", [sub("Robert", "Moving company, Proph. We move things. Says so right on the truck.", 0.3, 3.8)], 5, -1, fadeOut=True),
 ]))
 
 # 9 · The King of Overtown
@@ -231,7 +231,7 @@ C.append(cine("brickell_bay_butcher", [actor("me", "$player", "player")], [
                  sub("Damien Morgan", "Everyone has a routine. You learn it, you wait, and the routine does the rest.", 2.9, 4.0)], 7.5, -1, fadeOut=True),
 ]))
 
-# 15 · Federal Eyes  (world event: after Proph's drop and Joshua's delivery)
+# 15 · Federal Eyes  (world event: after Proph's drop and Robert's delivery)
 C.append(cine("federal_eyes", [
     actor("fbi", "fbi", "~port", (-30, 0, 20), 60, "talk"), actor("dea", "dea", "~port", (-28.6, 0, 20.8), 240, "talk"),
 ], [
@@ -279,9 +279,9 @@ C.append(cine("th_01_end", [actor("me", "$player", "player")], [close("me", [
     sub("ThaiKy", "Send word to Bobby: OT Boys are moving on Scallywag routes.", 4.3, 3.2)], 8, fadeOut=True)]))
 C.append(cine("pr_01_end", [actor("me", "$player", "player")], [
     shot("skydeck", (30, 25, 30), (12, 10, 12), (0, 1, 0), 6, 50, [
-        sub("Proph", "Two snapper for the kitchen, one package for Joshua. Good day on the water.", 0.5, 4.5)], fadeOut=True)]))
+        sub("Robert", "Twenty bales on the quay, one box truck, four neighbourhoods. Moving company. We move things.", 0.5, 4.5)], fadeOut=True)]))
 C.append(cine("jo_01_end", [actor("me", "$player", "player")], [close("me", [
-    sub("Joshua", "Delivered, signed for, forgotten. Best moving company in Miami.", 0.3, 3.6)], 4.5, fadeOut=True)]))
+    sub("Robert", "Twenty bales, four neighbourhoods, one empty truck, and Big Bro still doesn't have any of it. Delivered, signed for, forgotten.", 0.3, 4.6)], 4.5, fadeOut=True)]))
 C.append(cine("we_01_end", [actor("me", "$player", "player"), actor("holo", "cyborg", "player", (2.2, 0, 2.2), 225, hologram=True)], [
     shot(None, (-1.5, 1.9, -2.5), (-1.2, 1.8, -1.8), (0, 1.6, 0), 9, 40, [
         sub("AI Police Commissioner", "Citizen Weston. Your removal of unlicensed weapons has been logged.", 0.3, 3.6),
@@ -354,30 +354,54 @@ V = [
         line("ThaiKy", "Tell who? I'm just a tattoo artist."),
     ]),
     conv("pr_josh", [
-        line("Joshua", "Rods are rigged. Cooler's empty. Marker buoy's out past the stern."),
+        line("Robert", "Rods are rigged. Cooler's empty. The plane dropped twenty bales off the channel an hour ago."),
         line("Proph", "Then we fish like we mean it. If a federal drone is watching, it sees a rich man catching snapper."),
-        line("Joshua", "And if it's watching closely?", choices=[
+        line("Robert", "And if it's watching closely?", choices=[
             choice("\"It sees a rich man catching a lot of snapper.\"", None, "pr_cover"),
             choice("\"Then it gets bored first. We're patient.\"", None, "pr_patient", {"scallywags": 5})]),
-        line("Joshua", "Face the water, cast with E, strike when it bites. I'll have the truck at the quay."),
+        line("Robert", "I'll take the helm and run us out. You fish off the stern: E to cast, strike when it bites. When we're over the drop, cast at the bales and reel them in."),
     ]),
     conv("pr_handoff", [
-        line("Proph", "Two for the kitchen. One for you."),
-        line("Joshua", "Overtown by dinner. Nobody looks twice at a moving truck."),
+        line("Proph", "Twenty bales, two snapper, and not a grey boat on the horizon. Another good day on the water."),
+        line("Robert", "Best haul this month. Dry, tagged and stacked like a Coast Guard photo, except nobody's taking the photo."),
+        line("Proph", "Same split as always. Bully's people first, then the neighbourhoods."),
+        line("Robert", "Then I'll deliver them. Truck's on the quay. Overtown, Little Havana, Downtown, Edgewater: five bales a stop, home by sunrise."),
+        line("Proph", "Drive like your grandmother. I'm going back out, I'm still two species short of the list."),
     ]),
     conv("jo_proph", [
         line("Proph", "It came up dry. Feels like it's worth more than the yacht."),
-        line("Joshua", "Who's buying?"),
+        line("Robert", "Who's buying?"),
         line("Proph", "Big Bro's people, at the bar on {at:~store:Cobalt Quarter Neighborhood Bar 014}. Cash on the counter. Scallywags get their cut either way."),
-        line("Joshua", "And the cops?", choices=[
+        line("Robert", "And the cops?", choices=[
             choice("\"Cops don't stop a Scallywag truck.\"", None, "jo_bold"),
             choice("\"I'll drive like my grandmother.\"", None, "jo_careful")]),
-        line("Proph", "It's not the cops I'm worried about. Stay off the radar anyway, no heat, Joshua."),
+        line("Proph", "It's not the cops I'm worried about. Stay off the radar anyway, no heat, Robert."),
     ]),
     conv("jo_buyer", [
         line("OT buyer", "Moving company?"),
-        line("Joshua", "Sign here, here, and here."),
-        line("OT buyer", "You're funny. Cash is in the box. Tell Proph thanks."),
+        line("Robert", "Five boxes of Thursday. Sign here, here, and here."),
+        line("OT buyer", "Five. And how many more in the back of that truck?"),
+        line("Robert", "Enough for everybody who paid for them.", choices=[
+            choice("\"(Smile. Close the roll door.)\"", None, "jo_closed"),
+            choice("\"Tell Big Bro the rest is spoken for.\"", None, "jo_spoken", {"ot-boys": -5})]),
+        line("OT buyer", "Big Bro's gonna love that. Drive safe, mover."),
+    ]),
+    conv("jo_ocho", [
+        line("Lalo", "Robert. ThaiKy said you'd come by with the truck."),
+        line("Robert", "Five, tagged pink, dry as a church."),
+        line("Lalo", "Calle Ocho thanks the Scallywags. And Robert: a black OT car came in right behind you. Four of them, sitting on the corner, looking at your truck."),
+        line("Robert", "I'm a moving company. Nobody fights the moving company."),
+        line("Lalo", "Big Bro doesn't want a fight. He wants the whole load. Watch your truck."),
+    ]),
+    conv("jo_dj", [
+        line("The DJ", "You're early. I like early."),
+        line("Robert", "Five for the clubs. The rest is spoken for."),
+        line("The DJ", "Everything in this city is spoken for. Leave them by the booth door."),
+    ]),
+    conv("jo_bodega", [
+        line("Bodega owner", "In the back, behind the plantains. Nobody counts plantains."),
+        line("Robert", "That's the last five. Truck's empty, I'm going home."),
+        line("Bodega owner", "Drive safe. Edgewater sleeps light."),
     ]),
     conv("we_witness", [
         line("Fi", "Two Dogs by the van at {at:~store:Club Space} are talking about tonight. Get close. Don't get seen."),
@@ -476,8 +500,8 @@ campaigns = [
      "bio": "Leader of the Ocho Kings and a Scallywag. His tattoo shop in Little Havana is the best intelligence operation in the city.", "missions": ["th_01"]},
     {"id": "proph", "title": "King of the Water", "lead": "proph", "tagline": "Fishing is the cover. The water is the business.", "startAnchor": "yacht", "intro": "gone_fishing",
      "bio": "Retired Scallywag with a mega yacht and a life list of fish. The cartel planes drop their cargo into his water, and Proph is always out fishing.", "missions": ["pr_01"]},
-    {"id": "joshua", "title": "Special Delivery", "lead": "joshua", "tagline": "Moving company. We move things.", "startAnchor": "yacht", "intro": "special_delivery",
-     "bio": "Proph's partner on land. Whatever comes out of the water leaves the quay in Joshua's moving truck.", "missions": ["jo_01"]},
+    {"id": "joshua", "title": "Special Delivery", "lead": "joshua", "tagline": "Moving company. We move things.", "startAnchor": "~yacht", "intro": "special_delivery",
+     "bio": "Proph's partner on land. Whatever comes out of the water leaves the quay in Robert's moving truck.", "missions": ["jo_01"]},
     {"id": "weston", "title": "Burned in Miami", "lead": "spy", "tagline": "No backup. No allegiance. Just the job.", "startAnchor": "~zone:5", "intro": "burned_operatives", "companions": ["fi", "finley"],
      "bio": "A disavowed operative working for whoever needs him, with Fi and Finley at his side. No faction owns them.", "missions": ["we_01"]},
     {"id": "damien", "title": "The Brickell Bay Butcher", "lead": "damien", "tagline": "Learn the routine. The routine does the rest.", "startAnchor": "~zone:1", "intro": "brickell_bay_butcher",
@@ -522,20 +546,32 @@ missions = [
         obj("kill", "Stop the OT Boys raid", anchor="~store:Calle Eight Market", faction="ot-boys", chars=["otboy1", "otgirl2", "otboy4", "otgirl3"], count=5),
         obj("goto", "Back to the shop", anchor="~store:Ink Circuit", radius=6)]},
     # ---- Proph ----
-    {"id": "pr_01", "campaign": "proph", "category": "maritime", "title": "Gone Fishing", "description": "Fish like a retiree. Pull up the cartel's package like a Scallywag. Hand it to Joshua.", "rewardCash": 600,
-     "rep": [{"faction": "scallywags", "delta": 5}], "onComplete": "pr_01_end", "objectives": [
-        obj("talk", "Talk to Joshua on deck", anchor="yacht", npc="joshua", npcName="Joshua", conversation="pr_josh"),
+    {"id": "pr_01", "campaign": "proph", "category": "maritime", "title": "Gone Fishing", "description": "Robert pilots the yacht out into the bay. Fish like a retiree, then reel in the cartel's twenty floating bales like a Scallywag.", "rewardCash": 600,
+     "rep": [{"faction": "scallywags", "delta": 5}], "onComplete": "pr_01_end", "playAs": "joshua", "objectives": [
+        obj("talk", "Talk to Robert on deck", anchor="yacht", npc="joshua", npcName="Robert", conversation="pr_josh"),
         obj("fish", "Catch two fish for the cover story (face the water, E to cast)", count=2),
-        obj("retrieve", "Cast again over the drop and reel in the package"),
-        obj("talk", "Hand the package to Joshua", anchor="yacht", npc="joshua", npcName="Joshua", conversation="pr_handoff"),
-        obj("goto", "Take the fish up to the Skydeck kitchen (G at the lobby door)", anchor="skydeck:bar", radius=8)]},
-    # ---- Joshua ----
-    {"id": "jo_01", "campaign": "joshua", "category": "delivery", "title": "Moving Day", "description": "Collect Proph's package at the yacht and deliver it to Big Bro's people in Overtown without drawing police heat.", "rewardCash": 550,
-     "rep": [{"faction": "scallywags", "delta": 5}, {"faction": "ot-boys", "delta": 5}], "onComplete": "jo_01_end", "objectives": [
-        obj("talk", "Get the package from Proph", anchor="yacht", npc="proph", npcName="Proph", conversation="jo_proph"),
-        obj("collect", "Load the package", anchor="~yacht", label="the package"),
-        obj("goto", "Deliver to the bar in Overtown, no police heat", anchor=OT_BAR, radius=12, undetected=True),
-        obj("talk", "Hand it over", anchor=OT_BAR, npc="otboy4", npcName="OT buyer", conversation="jo_buyer", undetected=True)]},
+        obj("retrieve", "Robert has stopped over the drop: cast at the floating bales and reel in all 20", count=20),
+        obj("dock", "Robert brings her back to the HQ marina"),
+        obj("talk", "Step off onto the dock with Robert", anchor="~yacht", npc="joshua", npcName="Robert", conversation="pr_handoff")]},
+    # ---- Robert ----
+    {"id": "jo_01", "campaign": "joshua", "category": "delivery", "title": "Moving Day", "description": "Twenty bales off Proph's boat, one box truck, four neighbourhoods. Nobody shoots the mover, but the OT Boys want the whole load.", "rewardCash": 1200,
+     "rep": [{"faction": "scallywags", "delta": 10}, {"faction": "ot-boys", "delta": 5}, {"faction": "ocho-kings", "delta": 5}], "onComplete": "jo_01_end", "objectives": [
+        obj("truck", "Your box truck is on the quay", anchor="~yacht"),
+        obj("load", "Load the twenty bales into the truck, five at a time", anchor="~yacht", count=4),
+        obj("goto", "Drive the truck to Overtown (F to get in)", anchor=OT_BAR, radius=30, item="drive"),
+        obj("collect", "Take five bales off the back of the truck", anchor="truck", label="five bales"),
+        obj("talk", "Deliver them to Big Bro's man", anchor=OT_BAR, npc="otboy4", npcName="OT buyer", conversation="jo_buyer"),
+        obj("goto", "Drive to Little Havana", anchor="~store:Calle Eight Market", radius=30, item="drive"),
+        obj("collect", "Take five bales off the back of the truck", anchor="truck", label="five bales"),
+        obj("talk", "Deliver them to the Ocho Kings", anchor="~store:Calle Eight Market", npc="ochoking1", npcName="Lalo", conversation="jo_ocho"),
+        obj("rob", "The OT Boys followed you from Overtown and they're going for the truck. Stop them, or get in and drive off with the load", anchor="truck", faction="ot-boys", chars=["otboy1", "otgirl2", "otboy4", "otgirl3"], count=5),
+        obj("goto", "Drive Downtown to Club Space", anchor="~store:Club Space", radius=30, item="drive"),
+        obj("collect", "Take five bales off the back of the truck", anchor="truck", label="five bales"),
+        obj("talk", "Deliver them to the DJ", anchor="~store:Club Space", npc="dj", npcName="The DJ", conversation="jo_dj"),
+        obj("goto", "Drive to Edgewater", anchor="~store:Nova Orbit Bodega 182", radius=30, item="drive"),
+        obj("collect", "Take the last five bales off the truck", anchor="truck", label="five bales"),
+        obj("talk", "Deliver them to the bodega", anchor="~store:Nova Orbit Bodega 182", npc="scallywag", npcName="Bodega owner", conversation="jo_bodega"),
+        obj("goto", "Bring the empty truck back to the marina", anchor="~yacht", radius=30, item="drive")]},
     # ---- Weston ----
     {"id": "we_01", "campaign": "weston", "category": "investigation", "title": "Burned", "description": "A client's brother is held by the Dogs in a warehouse full of stolen police rifles. Find out where, then get him out.", "rewardCash": 650,
      "rep": [{"faction": "the-dogs", "delta": -15}, {"faction": "police", "delta": 5}], "onComplete": "we_01_end", "objectives": [
@@ -671,6 +707,9 @@ events = [
     {"id": "dogs_raid_fallout", "requires": ["dg_01"], "cinematic": "dogs_raid_fallout", "banner": "EDGEWATER · Ben wants a name"},
     {"id": "ochos_answer", "requires": ["bb_02"], "cinematic": "ochos_answer", "banner": "LITTLE HAVANA · ThaiKy heard about the trucks"},
 ]
+
+# every campaign told through to its ending (story_arcs.py extends the lists above)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "story_arcs.py"), encoding="utf-8").read())
 
 out = {"campaigns": campaigns, "missions": missions, "conversations": V, "cinematics": C, "barks": barks, "events": events}
 

@@ -17,7 +17,7 @@ namespace ScallywagNights.Story
     {
         public enum Role { Neutral, Hostile, Guard, Target, Companion }
         public Role role; public string displayName, faction; public Actor actor; public Animator anim;
-        public float detection; public bool alerted, sedated, takenDown; public System.Action<MissionNPC> onAlarm;
+        public float detection; public bool alerted, sedated, takenDown, held; public Vector3? runTo; public System.Action<MissionNPC> onAlarm;   // held: in someone's grip, not moving   // runTo: a robber heading for the loot rather than the fight
         public static readonly List<MissionNPC> All = new List<MissionNPC>();
         public bool stationary;
         float homeYaw, fidgetYaw, nextFidget; CharacterController cc; Vector3 home; float nextShot, strafe, nextThink, barkAt, deadAt, patrolAngle; Vector3 goal; Actor enemy;
@@ -44,6 +44,7 @@ namespace ScallywagNights.Story
         void OnDisable() { All.Remove(this); }
 
         public bool Dead => actor != null && actor.dead;
+        public void Rehome() { home = transform.position; homeYaw = fidgetYaw = transform.eulerAngles.y; }
         public void Alarm() { if (alerted || sedated || Dead) return; alerted = true; detection = 1; onAlarm?.Invoke(this); Bark("alarm"); }
 
         void Bark(string set)
@@ -55,19 +56,22 @@ namespace ScallywagNights.Story
         public void Sedate()
         {
             sedated = true; actor.dead = true; if (anim) anim.enabled = false; cc.enabled = false; deadAt = Time.time;
-            transform.rotation = Quaternion.Euler(-85, transform.eulerAngles.y, 0); transform.position += Vector3.up * 0.25f;
+            // they go limp and fold down where they stand
+            if (Ragdoll.Kill(actor, actor.Chest, -transform.forward * .3f, 0)) actor.ragdolled = true;
+            else { transform.rotation = Quaternion.Euler(-85, transform.eulerAngles.y, 0); transform.position += Vector3.up * 0.25f; }
         }
 
         // A silent takedown from behind: the target drops without a shot fired, so nobody calls the police.
-        public void Takedown() { if (Factions.Invincible(actor.characterId)) return; takenDown = true; actor.invincible = false; actor.health = 0; actor.dead = true; if (anim) anim.enabled = false; cc.enabled = false; deadAt = Time.time; transform.rotation = Quaternion.Euler(-85, transform.eulerAngles.y, 0); transform.position += Vector3.up * 0.25f; }
+        public void Takedown() { if (Factions.Invincible(actor.characterId)) return; takenDown = true; actor.invincible = false; actor.health = 0; actor.dead = true; if (anim) anim.enabled = false; cc.enabled = false; deadAt = Time.time; if (Ragdoll.Kill(actor, transform.position + Vector3.up * 1.3f, -transform.forward * 0.8f, 0)) actor.ragdolled = true; else { transform.rotation = Quaternion.Euler(-85, transform.eulerAngles.y, 0); transform.position += Vector3.up * 0.25f; } }
 
         void Update()
         {
             if (Dead || sedated)
             {
-                if (!sedated && Time.time - deadAt < 1) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(-88, transform.eulerAngles.y, 0), 5 * Time.deltaTime);
+                if (!sedated && Time.time - deadAt < 1 && !actor.ragdolled) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(-88, transform.eulerAngles.y, 0), 5 * Time.deltaTime);
                 return;
             }
+            if (held) { detection = 0; return; }
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var player = gb.Player.GetComponent<Actor>(); var pp = gb.Player.transform.position;
             float dt = Time.deltaTime; Vector3 move = Vector3.zero; var pos = transform.position;
             if (Time.time > nextThink) { nextThink = Time.time + 0.2f; Think(player, pp); }
@@ -89,6 +93,12 @@ namespace ScallywagNights.Story
                     if ((pp - pos).sqrMagnitude > 60 * 60) { cc.enabled = false; transform.position = pp - gb.Player.transform.forward * 2; cc.enabled = true; }   // catch up after a ride
                     break;
                 case Role.Hostile:
+                    if (runTo.HasValue && (enemy == null || enemy.dead || (enemy.transform.position - pos).magnitude > 14f))
+                    {   // going for the goods: run to them, ignore anyone who isn't in the way
+                        var d = runTo.Value - pos; d.y = 0;
+                        if (d.magnitude > 1.2f) { move = d.normalized * 5.6f; Face(runTo.Value); } else Face(runTo.Value + d.normalized);
+                        break;
+                    }
                     if (enemy != null && !enemy.dead)
                     {
                         Face(enemy.transform.position); float hp = actor.health / actor.maxHealth;
@@ -109,7 +119,11 @@ namespace ScallywagNights.Story
                     break;
             }
             var beforeMove = transform.position;
-            if (cc.enabled) cc.Move((move + Vector3.down * 9f) * dt);
+            // Never fall through the city: when the cell under us has no colliders (streamed out, or not in yet), hold height,
+            // and anyone who already dropped below the street goes back to where they were placed once the ground is there.
+            bool ground = Physics.Raycast(transform.position + Vector3.up * 1.2f, Vector3.down, 6f, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore);
+            if (role != Role.Companion && transform.position.y < home.y - 4f && Physics.Raycast(home + Vector3.up * 3f, Vector3.down, 8f, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore)) { cc.enabled = false; transform.position = Anchors.Ground(home) + Vector3.up * 0.05f; cc.enabled = true; }
+            if (cc.enabled) cc.Move((move + (ground ? Vector3.down * 9f : Vector3.zero)) * dt);
             if (anim)
             {
                 var displacement = transform.position - beforeMove;
@@ -140,11 +154,11 @@ namespace ScallywagNights.Story
                 var to = player.Chest - (transform.position + Vector3.up * 1.6f); float dist = to.magnitude;
                 bool inCone = dist < 22 && Vector3.Angle(transform.forward, new Vector3(to.x, 0, to.z)) < 55 && Visible(player.Chest, 22);
                 var gbp = GameBootstrap.Instance; bool silent = Canon.Silent(gbp.CharacterId);
-                bool heard = dist < 2.2f && !gbp.Player.Crouching && !silent;   // Ninja makes no sound
+                bool heard = dist < 2.2f * CharacterClasses.Visibility(player) && !gbp.Player.Crouching && !silent;   // Ninja makes no sound
                 if (inCone || heard)
                 {
                     // Meter per second: about 1.5 s to fill standing right in front of them, ~3 s crouched, ~6-12 s at the edge of sight.
-                    float rate = (heard ? 2 : 1) * Mathf.Lerp(0.7f, 0.16f, dist / 22f) * (gbp.Player.Crouching ? 0.5f : 1f) * Canon.Stealth(gbp.CharacterId);   // per-character stealth from the canon registry
+                    float rate = (heard ? 2 : 1) * Mathf.Lerp(0.7f, 0.16f, dist / 22f) * (gbp.Player.Crouching ? 0.5f : 1f) * Canon.Stealth(gbp.CharacterId) * CharacterClasses.Visibility(player);   // per-character stealth from the canon registry
                     detection = Mathf.Min(1, detection + rate * 0.2f); if (detection >= 1) Alarm();
                     else if (detection > 0.3f) Face(player.transform.position);
                 }

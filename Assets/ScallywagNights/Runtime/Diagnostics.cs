@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // Test hooks used by automated play-mode checks (called through the editor bridge's "exec" command).
 using System.Linq;
 using UnityEngine;
@@ -28,6 +29,22 @@ namespace ScallywagNights
             gb.Player.Teleport(new Vector3(x, 1, z), yaw);
             return "ok";
         }
+
+        public static string HavanaLook(int n, int shops)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing";
+            if (!World.HavanaArchitecture.Spot(gb.Player.transform.position, n, shops != 0, out var at, out var yaw)) return "no facades";
+            gb.Player.Teleport(at, yaw); return "ok " + at + " cells detailed " + World.HavanaArchitecture.CellsDetailed;
+        }
+
+        public static string Mirror(int enter)
+        {
+            var gb = GameBootstrap.Instance; var mc = Object.FindFirstObjectByType<World.MirrorCity>(); if (gb == null || mc == null) return "no mirror city";
+            if (enter == 0) { mc.TestLeave(gb.Player); return "left -> " + gb.Player.transform.position; }
+            if (!mc.Ready) { mc.Prepare(); return "preparing"; }
+            mc.TestEnter(gb.Player); return "entering";
+        }
+        public static string MirrorWhere() { var gb = GameBootstrap.Instance; return gb ? gb.Player.transform.position + " prompt '" + Game.GameState.Prompt + "' mirror " + (World.MirrorCity.ActiveStreet != null) : "none"; }
 
         public static string Skydeck()
         {
@@ -61,6 +78,86 @@ namespace ScallywagNights
             var gb = GameBootstrap.Instance; var st = World.Stores.Instance; if (gb == null || st == null) return "not playing";
             if (!st.Front(n, out var pos, out var yaw)) return "no stores"; gb.Player.Teleport(pos, yaw); gb.Player.Pitch = 4; return $"ok {World.WorldData.Load().stores[n].name} ({World.WorldData.Load().stores[n].category}) at {pos}";
         }
+        // stand inside store n at a point given in the store's own frame (x across, z from the shopfront), facing yaw (0 = towards the back)
+        public static string StoreInside(int n, float x, float z, float yaw)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var d = World.WorldData.Load().stores[n];
+            var fwd = new Vector3(d.inward[0], 0, d.inward[1]).normalized; var right = Vector3.Cross(Vector3.up, fwd);
+            var p = new Vector3(d.origin[0], 0.3f, d.origin[1]) + right * x + fwd * z;
+            gb.Player.Teleport(p, Mathf.Atan2(fwd.x, fwd.z) * Mathf.Rad2Deg + yaw); gb.Player.Pitch = 2; return "ok " + d.name + " zone " + d.zone + " " + d.width + "x" + d.depth;
+        }
+        public static string MatInfo(string part)
+        {
+            var p = World.BodegaInterior.Get(part); if (p == null) return "no part";
+            var sb = new System.Text.StringBuilder();
+            foreach (var m in p.mats) { sb.Append(m.name + " [" + m.shader.name + "] "); var sh = m.shader; for (int i = 0; i < sh.GetPropertyCount(); i++) { var n = sh.GetPropertyName(i); if (n.ToLower().Contains("emis")) sb.Append(n + "=" + (sh.GetPropertyType(i) == UnityEngine.Rendering.ShaderPropertyType.Color ? m.GetColor(n).ToString() : sh.GetPropertyType(i) == UnityEngine.Rendering.ShaderPropertyType.Float || sh.GetPropertyType(i) == UnityEngine.Rendering.ShaderPropertyType.Range ? m.GetFloat(n).ToString() : "tex") + " "); } sb.Append(" | "); }
+            return sb.ToString();
+        }
+        public static string BodegaDebug(int lights, int fog)
+        {
+            int n = 0; foreach (var l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None)) if (l.name == "bodega light") { l.gameObject.SetActive(lights != 0); n++; }
+            int v = 0; foreach (var vol in Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsSortMode.None))
+                if (vol.profile && vol.profile.TryGet<UnityEngine.Rendering.HighDefinition.Fog>(out var f)) { f.active = fog != 0; v++; }
+            return $"lights {n} fog volumes {v}";
+        }
+        public static string BodegaLook(float ev, float gain)
+        {
+            World.BodegaInterior.SetEV(ev);
+            
+            World.BodegaInterior.LightGain = gain; return "ok";
+        }
+        // what stands inside store n: colliders/renderers not belonging to the store itself
+        public static string StoreIntruders(int n)
+        {
+            var d = World.WorldData.Load().stores[n]; var fwd = new Vector3(d.inward[0], 0, d.inward[1]).normalized;
+            var c = new Vector3(d.origin[0], 2f, d.origin[1]) + fwd * d.depth / 2;
+            var rot = Quaternion.LookRotation(fwd); var half = new Vector3(d.width / 2 - .2f, 1.8f, d.depth / 2 - .2f);
+            var sb = new System.Text.StringBuilder();
+            foreach (var col in Physics.OverlapBox(c, half, rot, ~0, QueryTriggerInteraction.Ignore))
+            {
+                var t = col.transform; bool mine = false; for (var p = t; p; p = p.parent) if (p.name.StartsWith("Store · ")) { mine = true; break; }
+                if (!mine) { string path = t.name; for (var p = t.parent; p && path.Length < 160; p = p.parent) path = p.name + "/" + path; sb.Append(path + " @" + col.bounds.center + " size " + col.bounds.size + " | "); }
+            }
+            return sb.Length == 0 ? "none" : sb.ToString();
+        }
+        public static string TallThings(int n)
+        {
+            var d = World.WorldData.Load().stores[n]; var fwd = new Vector3(d.inward[0], 0, d.inward[1]).normalized;
+            var c = new Vector3(d.origin[0], 2f, d.origin[1]) + fwd * d.depth / 2; var b = new Bounds(c, new Vector3(d.width + d.depth, 4, d.width + d.depth));
+            var sb = new System.Text.StringBuilder();
+            foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || !r.bounds.Intersects(b) || r.bounds.size.y < 2.5f || r.bounds.size.x > 4 && r.bounds.size.z > 4) continue;
+                string path = r.name; for (var p = r.transform.parent; p && path.Length < 120; p = p.parent) path = p.name + "/" + path;
+                sb.Append(path + " " + r.bounds.center + " " + r.bounds.size + " | ");
+            }
+            return sb.ToString();
+        }
+        public static string Hide(string name, int on)
+        {
+            int n = 0; foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)) if (t.name == name || t.name.StartsWith(name)) { t.gameObject.SetActive(on != 0); n++; }
+            return "toggled " + n;
+        }
+        public static string Pick(float u, float v)
+        {
+            var cam = Camera.main; var ray = cam.ViewportPointToRay(new Vector3(u, 1 - v, 0)); var hits = new List<(float, string)>();
+            foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || !r.gameObject.activeInHierarchy || !r.bounds.IntersectRay(ray, out float d) || d > 30) continue;
+                var b = r.bounds; if (b.size.x > 400 || b.size.z > 400) continue;
+                string path = r.name; for (var t = r.transform.parent; t && path.Length < 100; t = t.parent) path = t.name + "/" + path;
+                hits.Add((d, $"{d:0.0}m {path} size {b.size}"));
+            }
+            hits.Sort((x, y) => x.Item1.CompareTo(y.Item1)); var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < hits.Count && i < 12; i++) sb.Append(hits[i].Item2 + " | ");
+            return sb.ToString();
+        }
+        public static string BodegaStatus()
+        {
+            var parts = World.BodegaInterior.PartCount; var sb = new System.Text.StringBuilder("parts " + parts);
+            foreach (var c in Object.FindObjectsByType<World.BodegaContents>(FindObjectsSortMode.None)) sb.Append($" | {c.transform.parent.name}: items {c.Items} build {c.BuildMs:0}ms gain {c.Gain:0.0} lights {c.LightCount} on {c.GetComponentsInChildren<Light>().Length}");
+            return sb.ToString();
+        }
         public static string StoreFind(string name) { var s = World.WorldData.Load().stores; for (int i = 0; i < s.Length; i++) if (s[i].name.ToLowerInvariant().Contains(name.ToLowerInvariant())) return i.ToString(); return "-1"; }
         public static string Walk(float metres) { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var t = gb.Player.transform; gb.Player.InputLocked = true; gb.Player.AutoTarget = t.position + Quaternion.Euler(0, gb.Player.Yaw, 0) * Vector3.forward * metres; return "walking"; }
         public static string Release() { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; gb.Player.AutoTarget = null; gb.Player.InputLocked = false; return "ok"; }
@@ -93,6 +190,24 @@ namespace ScallywagNights
             return sb.ToString();
         }
 
+        public static string ClubLifeReport() { var sb = new System.Text.StringBuilder(); foreach (var c in World.ClubLife.All) sb.Append(c.Report()); return sb.Length > 0 ? sb.ToString() : "no club life"; }
+        // shoots the nearest living actor of a faction in the head with a weak (10) shot: reports whether it died
+        public static string HeadshotNearest(string faction)
+        {
+            var gb = GameBootstrap.Instance; var me = gb.Player.GetComponent<ScallywagNights.Game.Actor>(); ScallywagNights.Game.Actor best = null; float bd = 1e9f;
+            foreach (var a in ScallywagNights.Game.Actor.All) { if (a == me || a.dead || (faction != "any" && a.faction != faction)) continue; float d = (a.transform.position - gb.Player.transform.position).sqrMagnitude; if (d < bd) { bd = d; best = a; } }
+            if (best == null) return "none";
+            var an = best.GetComponentInChildren<Animator>(); var head = an && an.isHuman ? an.GetBoneTransform(HumanBodyBones.Head) : null;
+            var p = head ? head.position + Vector3.up * .08f : best.transform.position + Vector3.up * 1.62f; float before = best.health; bool inv = best.invincible;
+            best.Hit(10, me, p, (p - gb.Player.transform.position).normalized);
+            var chest = best.Chest; bool chestHead = best.IsHeadshot(chest);
+            return $"{best.characterId} ({best.faction}) {Mathf.Sqrt(bd):0}m invincible {inv} health {before:0} -> {best.health:0} dead {best.dead} | chest counts as head: {chestHead}";
+        }
+        public static string ClubTalk() { World.ClubLife.TestInteract = true; return "ok"; }
+        public static string PlayerFaction(string f) { var a = GameBootstrap.Instance.Player.GetComponent<ScallywagNights.Game.Actor>(); var was = a.faction; a.faction = f; return was + " -> " + f; }
+        public static string ClubEV(float ev) { World.BodegaInterior.SetClubEV(ev); return "club EV " + ev; }
+        public static string ReduceFlashing(int on) { ScallywagNights.Game.GameState.ReduceFlashing = on == 1; return "reduce flashing " + (on == 1); }
+        public static string ClubMusic() { foreach (var c in World.ClubVenue.All) if (c.data != null && c.data.id == "calle-ocho-7") { var m = c.MusicSource; return m == null ? "no source yet" : $"clip {(m.clip ? m.clip.name : "none")} playing {m.isPlaying} time {m.time:0.0} vol {m.volume:0.00} loop {m.loop} spatial {m.spatialBlend} min {m.minDistance:0.0} max {m.maxDistance}"; } return "club not built"; }
         public static string ClubInfo() { var sb = new System.Text.StringBuilder(); foreach (var c in World.ClubVenue.All) sb.Append($"{c.data.name} (zone {c.data.zone}) crowd {c.Crowd} bpm {c.bpm} playlist {c.HasPlaylist} inside {c.PlayerInside}; "); return sb.Length == 0 ? "no clubs built nearby" : sb.ToString(); }
         public static string DanceFloor() { var gb = GameBootstrap.Instance; ScallywagNights.World.ClubVenue best = null; float bd = 1e9f; foreach (var c in World.ClubVenue.All) { float d = (c.transform.position - gb.Player.transform.position).sqrMagnitude; if (d < bd) { bd = d; best = c; } } if (best == null) return "none"; var p = best.DanceFloorCentre; var back = best.transform.forward; gb.Player.Teleport(p - back * 3.5f + Vector3.up * 0.2f, best.transform.eulerAngles.y); gb.Player.Pitch = 8; return "ok " + best.data.name; }
 
@@ -100,7 +215,7 @@ namespace ScallywagNights
         public static string Menu() => $"menu {Story.MainMenu.Open} cinematic {(Story.Cinematics.Playing ? Story.Cinematics.Instance.Current + " | " + Story.Cinematics.Instance.Speaker + ": " + Story.Cinematics.Instance.Subtitle : "none")} dialogue {Story.Dialogue.Active}";
         public static string SkipCinematic() { if (Story.Cinematics.Instance) Story.Cinematics.Instance.Skip(); return "ok"; }
         public static string Mission() { var m = Story.Missions.Instance; if (m == null) return "none"; return $"campaign {ScallywagNights.Game.GameState.Campaign} mission {(m.Current != null ? m.Current.id + " step " + m.Step + " '" + m.ObjectiveText + "'" : "none")} marker {(m.Marker.HasValue ? m.Marker.Value.ToString() : "-")} failed {m.Failed ?? "no"} npcs {Story.MissionNPC.All.Count} completed {string.Join(",", ScallywagNights.Game.GameState.Completed)}"; }
-        public static string FishSpot() { var gb = GameBootstrap.Instance; if (!Activities.Fishing.NearestSpot(gb.Player.transform.position, 60, out var p, out var yaw)) return "no spot"; gb.Player.Teleport(p + Vector3.up * 0.1f, yaw); gb.Player.Yaw = yaw; return "ok " + p + " yaw " + yaw; }
+        public static string FishSpot() { var gb = GameBootstrap.Instance; var boat = World.ProphYacht.Instance; if (boat && boat.OnBoard(gb.Player.transform.position)) { var st = boat.SternRail; float yw = Quaternion.LookRotation(-boat.transform.forward).eulerAngles.y; gb.Player.Teleport(st + Vector3.up * .1f, yw); gb.Player.Yaw = yw; return "ok stern " + st; } if (!Activities.Fishing.NearestSpot(gb.Player.transform.position, 60, out var p, out var yaw)) return "no spot"; gb.Player.Teleport(p + Vector3.up * 0.1f, yaw); gb.Player.Yaw = yaw; return "ok " + p + " yaw " + yaw; }
         // Stand 1.4 m from the nearest wall within `range` metres, facing it (for testing tags).
         public static string WallSpot(float range, float skipMetres)
         {
@@ -180,6 +295,89 @@ namespace ScallywagNights
         public static string CineHold(int on) { Story.Cinematics.TestHold = on != 0; return "hold " + Story.Cinematics.TestHold; }
         public static string AnchorInfo(string a) { var w = WorldData.Load(); if (!Story.Anchors.Resolve(a, out var p, out _)) return "unresolved"; return $"{a} -> {p} zone {w.Zone(p.x, p.z)}"; }
         // Combat test: draw a gun and actually shoot mission hostiles through the normal weapon code, aiming the camera at each in turn.
+        // Shooting test against whoever is on the street: aims at the nearest living, killable character (not mission NPCs only) and fires.
+        static ScallywagNights.Game.Actor testTarget; static float testTargetHp0;
+        // Crossing fix check for one city cell (works outside play mode): how much sidewalk sits on roads now, and how many zebra bars.
+        public static string Crossings(string key)
+        {
+            try {
+            var path = System.IO.Path.Combine(Application.streamingAssetsPath, "City", "cells", key + ".bin"); if (!System.IO.File.Exists(path)) return "no cell " + path;
+            var layers = World.CityStreamer.Parse(System.IO.File.ReadAllBytes(path)); int flat = 0, bars = 0, kerb = 0;
+            foreach (var l in layers) { if (l.kind == 3 && l.p.Length > 0 && Mathf.Abs(l.p[0].y - .046f) < .001f) flat += l.i.Length / 3; if (l.kind == 5 && l.p.Length > 0 && Mathf.Abs(l.p[0].y - .052f) < .001f) bars += l.i.Length / 12; if (l.kind == 4) kerb += l.i.Length / 3; }
+            return $"cell {key}: crossing triangles lowered {flat}, zebra bars {bars}, sidewalk triangles left {kerb}";
+            } catch (System.Exception e) { return e.ToString().Substring(0, Mathf.Min(900, e.ToString().Length)); }
+        }
+        public static string GripInfo() { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var w = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); return w ? w.GripDebug : "no weapons"; }
+        // A close look at the player from beside (side = +1 right, -1 left), rendered by a temporary camera into Bridge/<file>.
+        public static string SideShot(string file, float side, float dist, float height)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var t = gb.Player.transform;
+            var go = new GameObject("side shot camera"); var cam = go.AddComponent<Camera>(); go.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData>();
+            var chest = t.position + Vector3.up * 1.3f; go.transform.position = chest + t.right * side * dist + t.forward * dist * .55f + Vector3.up * (height - 1.3f); go.transform.LookAt(chest + t.forward * .25f);
+            cam.fieldOfView = 40; cam.nearClipPlane = .05f; var rt = new RenderTexture(1280, 720, 24); cam.targetTexture = rt; cam.Render(); cam.Render();
+            RenderTexture.active = rt; var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); tex.Apply(); RenderTexture.active = null;
+            var path = System.IO.Path.Combine(Application.dataPath, "../Bridge", file); System.IO.File.WriteAllBytes(path, tex.EncodeToPNG());
+            cam.targetTexture = null; Object.Destroy(rt); Object.Destroy(tex); Object.Destroy(go); return path;
+        }
+        // A test person standing `dist` m in front of the player, facing them (for shooting, ragdoll and blood checks).
+        public static string Dummy(string character, float dist)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var f = Quaternion.Euler(0, gb.Player.Yaw, 0) * Vector3.forward;
+            var p = Story.Anchors.Ground(gb.Player.transform.position + f * dist);
+            var n = Story.MissionNPC.Spawn(character, p, gb.Player.Yaw + 180, Story.MissionNPC.Role.Neutral, ScallywagNights.Game.Factions.Civilian, "Dummy", null);
+            if (n == null) return "spawn failed"; n.stationary = true; n.actor.invincible = false; testTarget = n.actor; testTargetHp0 = n.actor.health; return "dummy at " + p;
+        }
+        // Kill the test person: a rifle round to the chest (blast 0) or an explosion `blast` m/s strong 2 m in front of them.
+        public static string KillDummy(float dmg, float blast)
+        {
+            var a = testTarget; if (a == null) return "no dummy"; var gb = GameBootstrap.Instance; var dir = (a.Chest - gb.Player.transform.position - Vector3.up * 1.4f).normalized;
+            if (blast > 0) a.Hit(dmg, gb.Player.GetComponent<ScallywagNights.Game.Actor>(), a.transform.position - dir * 2f, dir, blast);
+            else a.Hit(dmg, gb.Player.GetComponent<ScallywagNights.Game.Actor>(), a.Chest, dir);
+            return $"hp {a.health:F0} dead {a.dead} ragdolled {a.ragdolled} live ragdolls {ScallywagNights.Game.Ragdoll.Live}";
+        }
+        // A camera that keeps framing the player from (right, up, back) metres in their own frame, for screenshots on moving things.
+        public static string Chase(float right, float up, float back)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var brain = Camera.main.GetComponent<Unity.Cinemachine.CinemachineBrain>();
+            var c = Camera.main.GetComponent<ChaseCam>();
+            if (back == 0 && right == 0 && up == 0) { if (c) Object.Destroy(c); if (brain) brain.enabled = true; return "off"; }
+            if (!c) c = Camera.main.gameObject.AddComponent<ChaseCam>(); if (brain) brain.enabled = false; c.offset = new Vector3(right, up, -back); return "on";
+        }
+        public class ChaseCam : MonoBehaviour
+        {
+            public Vector3 offset;
+            void LateUpdate() { var gb = GameBootstrap.Instance; if (!gb || !gb.Player) return; var t = gb.Player.transform; var f = Quaternion.Euler(0, gb.Player.Yaw, 0); var target = t.position + Vector3.up * 1.2f; transform.position = target + f * offset; transform.rotation = Quaternion.LookRotation(target - transform.position); }
+        }
+        // Play as someone (sets the saved character and reloads the scene into free roam).
+        public static string PlayAs(string id) { PlayerPrefs.SetString("playAs", id); PlayerPrefs.Save(); ScallywagNights.Game.Session.Started = true; ScallywagNights.Game.Session.StartCampaign = null; UnityEngine.SceneManagement.SceneManager.LoadScene(0); return "playing as " + id; }
+        public static string Feet()
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var an = gb.Player.animator; var root = gb.Player.transform.position;
+            Physics.Raycast(root + Vector3.up * .3f, Vector3.down, out var g, 3f, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore);
+            string B(HumanBodyBones b) { var t = an ? an.GetBoneTransform(b) : null; return t ? (t.position.y - g.point.y).ToString("F3") : "-"; }
+            return $"root-ground {root.y - g.point.y:F3} lfoot {B(HumanBodyBones.LeftFoot)} rfoot {B(HumanBodyBones.RightFoot)} ltoe {B(HumanBodyBones.LeftToes)} rtoe {B(HumanBodyBones.RightToes)} offsets {ScallywagNights.Characters.FootGrounder.Report()}";
+        }
+        public static string ShootNearest(int weapon, float seconds)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var pp = gb.Player.transform.position; ScallywagNights.Game.Actor best = null; float bd = 60 * 60;
+            foreach (var a in ScallywagNights.Game.Actor.All) if (a && !a.dead && !a.isPlayer && !a.invincible && a.characterId != "police-camera" && a.gameObject.activeInHierarchy) { float d = (a.transform.position - pp).sqrMagnitude; if (d < bd) { bd = d; best = a; } }
+            if (best == null) return "nothing killable within 60 m";
+            var w = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); w.Select(weapon); testTarget = best; testTargetHp0 = best.health; gb.StartCoroutine(AimAtActor(best, seconds));
+            var cols = best.GetComponentsInChildren<Collider>(); string layers = ""; foreach (var c in cols) layers += c.gameObject.layer + (c.enabled ? "" : "(off)") + " ";
+            return $"target {best.characterId} [{best.faction}] hp {best.health:F0} at {Mathf.Sqrt(bd):F1} m, colliders {cols.Length} on layers {layers}, cursor {Cursor.lockState}, weapon {w.Def.name}";
+        }
+        public static string TargetInfo() => testTarget ? $"{testTarget.characterId} hp {testTargetHp0:F0} -> {testTarget.health:F0} dead {testTarget.dead}; player hp {GameBootstrap.Instance.Player.GetComponent<ScallywagNights.Game.Actor>().health:F0}" : "no target";
+        static System.Collections.IEnumerator AimAtActor(ScallywagNights.Game.Actor target, float seconds)
+        {
+            var gb = GameBootstrap.Instance; float end = Time.time + seconds;
+            while (Time.time < end && target && !target.dead)
+            {
+                var cam = Camera.main.transform; var to = target.Chest - cam.position;
+                gb.Player.Yaw = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg; gb.Player.Pitch = -Mathf.Asin(to.normalized.y) * Mathf.Rad2Deg;
+                ScallywagNights.Game.PlayerWeapons.TestFireUntil = Time.time + 0.2f; yield return null;
+            }
+            ScallywagNights.Game.PlayerWeapons.TestFireUntil = 0;
+        }
         public static string FireAt(int weapon, float seconds) { var gb = GameBootstrap.Instance; var w = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); if (w == null) return "no weapons"; w.Select(weapon); gb.StartCoroutine(AimLoop(seconds)); return "firing " + w.Def.name; }
         static System.Collections.IEnumerator AimLoop(float seconds)
         {

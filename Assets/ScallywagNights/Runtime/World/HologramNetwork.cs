@@ -106,7 +106,7 @@ namespace ScallywagNights.World
                     Mathf.SmoothStep(0.42f, 1f, Mathf.Abs(Mathf.Sin(Mathf.PI * (t % 8f) / 8f)));
                 block.Clear();
                 block.SetTexture("_UnlitColorMap", Texture(message));
-                block.SetColor("_UnlitColor", Palettes[zone] * power);
+                block.SetColor("_UnlitColor", Palettes[zone] * (power * Mathf.Lerp(.4f, 1f, WorldTimeManager.NightWeight)));
                 projection.panel.SetPropertyBlock(block);
                 projection.scan.transform.localPosition = new Vector3(Mathf.Sin(t * 2.5f) * noise * 0.25f,
                     (Mathf.Repeat(t * 0.3f, 1f) - 0.5f) * projection.size * 0.34f, -0.025f);

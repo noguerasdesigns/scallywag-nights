@@ -523,12 +523,15 @@ namespace ScallywagNights.Traffic
             holder.SetParent(transform, false);
             if (art && art.hoverCar)
             {
-                var body = Instantiate(art.hoverCar, holder).transform;
-                body.localScale = role == Role.Cargo ? new Vector3(1.25f, 1.15f, 1.35f) : Vector3.one * 0.91f;
+                string kind=role==Role.Cargo?"van":role==Role.Luxury||role==Role.Security?"executive":role==Role.Police?"suv":role==Role.Taxi?"sedan":"coupe";
+                var body = RetroCoupeVisual.Create(holder,kind,true)??Instantiate(art.hoverCar, holder).transform;
+                bool modern=holder.GetComponent<RetroCoupeVisual>();
+                if(!modern)body.localScale = role == Role.Cargo ? new Vector3(1.25f, 1.15f, 1.35f) : Vector3.one * 0.91f;
                 foreach (var collider in body.GetComponentsInChildren<Collider>()) collider.enabled = false;
                 foreach (var renderer in body.GetComponentsInChildren<Renderer>())
                 {
                     renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    if(modern)continue;
                     var materials = renderer.sharedMaterials;
                     for (int i = 0; i < materials.Length; i++)
                     {
@@ -548,15 +551,16 @@ namespace ScallywagNights.Traffic
                 }
             }
             else Part(holder, "Hull", Vector3.zero, new Vector3(2.2f, 1.3f, 4.4f), art ? art.metalDark : null);
-            for (int side = -1; side <= 1; side += 2)
+            if(!holder.GetComponent<RetroCoupeVisual>())for (int side = -1; side <= 1; side += 2)
             {
                 Part(holder, "Lift nacelle", new Vector3(side * 1.25f, -0.18f, -0.36f),
                     new Vector3(0.48f, 0.36f, role == Role.Cargo ? 3.0f : 2.25f), art ? art.metalDark : null);
                 Part(holder, "Air navigation lamp", new Vector3(side * 1.47f, -0.3f, -0.5f),
                     new Vector3(0.15f, 0.10f, 0.58f), art ? side < 0 ? art.signalRed : art.signalGreen : null);
             }
-            Part(holder, "Rear propulsion", new Vector3(0, -0.35f, -1.55f),
+            if(!holder.GetComponent<RetroCoupeVisual>())Part(holder, "Rear propulsion", new Vector3(0, -0.35f, -1.55f),
                 new Vector3(0.85f, 0.16f, 0.36f), art ? art.hoverGlow : null);
+            if(holder.TryGetComponent<RetroCoupeVisual>(out var visual))visual.ApplyFaction(role==Role.Police?Factions.Police:role==Role.Security?Factions.Scallywags:Factions.Civilian,role==Role.Taxi);
             return new Plane { role = role, body = holder };
         }
 
@@ -699,7 +703,7 @@ namespace ScallywagNights.Traffic
             var pad = new Pad { zone = zone, at = point, deck = deck, connection = connection, tower = tower };
             if (tower != null)
             {
-                if (tower.id != "scallywag-playground") RegisterShops(pad);
+                if (tower.id != "scallywag-playground" && tower.id != SkyCity.PortId) RegisterShops(pad);
                 pads.Add(pad);
                 return true;
             }
@@ -719,6 +723,7 @@ namespace ScallywagNights.Traffic
             if (Megacity.Data == null || !Stores.Instance) return;
             var privateGarage = TwinTowers.Instance ? TwinTowers.Instance.PlaygroundGarage : null;
             if (privateGarage != null && TryCommercialPad(privateGarage, focus)) return;
+            if (SkyCity.Port != null && TryCommercialPad(SkyCity.Port, focus)) return;
             foreach (var tower in Megacity.Data.Commerce)
                 if (TryCommercialPad(tower, focus)) return;
         }

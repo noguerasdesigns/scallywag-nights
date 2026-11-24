@@ -35,7 +35,7 @@ namespace ScallywagNights.World
         public bool InitialAreaReady { get; private set; }
         float nextScan;
 
-        void Awake() { Instance = this; world = WorldData.Load(); mats = CityMaterials.Instance; Megacity.Load(); FloodDefenses.Load(world); streetScars = new StreetScars(world); }
+        void Awake() { Instance = this; world = WorldData.Load(); mats = CityMaterials.Instance; Megacity.Load(); FloodDefenses.Load(world); streetScars = new StreetScars(world); HavanaArchitecture.Reset(); gameObject.AddComponent<HavanaDetail>(); }
 
         public Vector3 FocusPosition => focus ? focus.position : (Camera.main ? Camera.main.transform.position : world.SpawnPoint);
 
@@ -80,12 +80,13 @@ namespace ScallywagNights.World
             c.loading = true;
             var path = Path.Combine(WorldData.CityFolder, "cells", c.key + ".bin");
             var vertical = Megacity.Data;
+            var coastalOverride = CoastalRoadOverrides.ForCell(c.key);
             Task.Run(() =>
             {
                 try
                 {
                     var bytes = File.ReadAllBytes(path);
-                    c.data = Parse(bytes);
+                    c.data = Parse(coastalOverride != null ? coastalOverride.Apply(bytes) : bytes);
                     c.towerPlanValid = vertical.MatchesCell(c.key, bytes);
                 }
                 catch (Exception e) { Debug.LogWarning($"[city] cell {c.key}: {e.Message}"); c.data = new List<Layer>(); }
@@ -93,7 +94,7 @@ namespace ScallywagNights.World
             });
         }
 
-        internal static List<Layer> Parse(byte[] b)
+        internal static List<Layer> Parse(byte[] b, bool mainlandAdaptations = true)
         {
             var list = new List<Layer>();
             using var r = new BinaryReader(new MemoryStream(b));
@@ -110,7 +111,103 @@ namespace ScallywagNights.World
                 for (int i = 0; i < ni; i++) l.i[i] = (int)r.ReadUInt32();
                 list.Add(l);
             }
+            if(mainlandAdaptations)
+            {
+                StorefrontReplication.OpenFrontages(list);
+                FixCrossings(list);
+            }
             return list;
+        }
+
+        // Crossings. The source data draws footways straight across the carriageway as part of the sidewalk polygons,
+        // so they came out as raised kerb slabs that read as pavement and stop traffic. Any sidewalk triangle lying on a
+        // road drops to the road surface with the road's finish, kerb faces standing on the road go, and the crossing
+        // gets painted zebra bars. Runs on the loader thread (plain maths only).
+        static void FixCrossings(List<Layer> list)
+        {
+            const float G = 5f; var grid = new Dictionary<long, List<int>>(); var roadTris = new List<(Vector3 a, Vector3 b, Vector3 c)>();
+            long K(int x, int z) => ((long)x << 32) ^ (uint)z;
+            foreach (var l in list)
+            {
+                if (l.kind != 3 || l.lines) continue;
+                for (int t = 0; t + 2 < l.i.Length; t += 3)
+                {
+                    Vector3 a = l.p[l.i[t]], b = l.p[l.i[t + 1]], c = l.p[l.i[t + 2]]; int id = roadTris.Count; roadTris.Add((a, b, c));
+                    int x0 = Mathf.FloorToInt(Mathf.Min(a.x, Mathf.Min(b.x, c.x)) / G), x1 = Mathf.FloorToInt(Mathf.Max(a.x, Mathf.Max(b.x, c.x)) / G);
+                    int z0 = Mathf.FloorToInt(Mathf.Min(a.z, Mathf.Min(b.z, c.z)) / G), z1 = Mathf.FloorToInt(Mathf.Max(a.z, Mathf.Max(b.z, c.z)) / G);
+                    if ((x1 - x0) * (z1 - z0) > 400) continue;
+                    for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) { if (!grid.TryGetValue(K(x, z), out var ls)) grid[K(x, z)] = ls = new List<int>(); ls.Add(id); }
+                }
+            }
+            if (roadTris.Count == 0) return;
+            bool OnRoad(float px, float pz)
+            {
+                if (!grid.TryGetValue(K(Mathf.FloorToInt(px / G), Mathf.FloorToInt(pz / G)), out var ls)) return false;
+                foreach (var id in ls) { var (a, b, c) = roadTris[id]; float d1 = (px - b.x) * (a.z - b.z) - (a.x - b.x) * (pz - b.z), d2 = (px - c.x) * (b.z - c.z) - (b.x - c.x) * (pz - c.z), d3 = (px - a.x) * (c.z - a.z) - (c.x - a.x) * (pz - a.z); bool neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0; if (!(neg && pos)) return true; }
+                return false;
+            }
+            var added = new List<Layer>();
+            foreach (var l in list)
+            {
+                if (l.kind != 4 || l.lines) continue;
+                var keep = new List<int>(l.i.Length); var flatP = new List<Vector3>(); var flatUv = new List<Vector2>(); var flatUv2 = new List<Vector2>(); var flatI = new List<int>(); var dropped = new List<int>();
+                for (int t = 0; t + 2 < l.i.Length; t += 3)
+                {
+                    int ia = l.i[t], ib = l.i[t + 1], ic = l.i[t + 2]; Vector3 a = l.p[ia], b = l.p[ib], c = l.p[ic];
+                    float ymin = Mathf.Min(a.y, Mathf.Min(b.y, c.y)), ymax = Mathf.Max(a.y, Mathf.Max(b.y, c.y));
+                    float cx = (a.x + b.x + c.x) / 3, cz = (a.z + b.z + c.z) / 3;
+                    if (ymax - ymin > .08f)
+                    {   // a kerb face: drop it where it stands on the carriageway (both its ends and its middle are on the road)
+                        if (OnRoad(cx, cz) && OnRoad((a.x + b.x) * .5f, (a.z + b.z) * .5f) && OnRoad((b.x + c.x) * .5f, (b.z + c.z) * .5f)) continue;
+                        keep.Add(ia); keep.Add(ib); keep.Add(ic); continue;
+                    }
+                    if (ymin > .1f && OnRoad(cx, cz))
+                    {   // the top of a crossing: down to the road, with the road's finish
+                        foreach (var v in new[] { ia, ib, ic }) { flatI.Add(flatP.Count); flatP.Add(new Vector3(l.p[v].x, .046f, l.p[v].z)); flatUv.Add(l.uv[v]); flatUv2.Add(l.uv2[v]); }
+                        dropped.Add(ia); dropped.Add(ib); dropped.Add(ic); continue;
+                    }
+                    keep.Add(ia); keep.Add(ib); keep.Add(ic);
+                }
+                if (flatI.Count == 0 && keep.Count == l.i.Length) continue;
+                l.i = keep.ToArray();
+                if (flatI.Count > 0) added.Add(new Layer { kind = 3, sub = l.sub, p = flatP.ToArray(), uv = flatUv.ToArray(), uv2 = flatUv2.ToArray(), i = flatI.ToArray() });
+                var bars = ZebraBars(l.p, dropped); if (bars != null) added.Add(bars);
+            }
+            list.AddRange(added);
+        }
+
+        // White bars across each crossing: group the lowered triangles that touch, find each group's long axis (across the road)
+        // and paint 0.5 m bars every metre along it, running with the traffic.
+        static Layer ZebraBars(Vector3[] p, List<int> tri)
+        {
+            if (tri.Count == 0) return null;
+            var parent = new Dictionary<int, int>(); int Find(int x) { while (parent.TryGetValue(x, out var q) && q != x) { parent[x] = parent.TryGetValue(q, out var r) ? r : q; x = q; } return x; }
+            void Union(int x, int y) { x = Find(x); y = Find(y); if (x != y) parent[x] = y; }
+            for (int t = 0; t + 2 < tri.Count; t += 3) { foreach (var v in new[] { tri[t], tri[t + 1], tri[t + 2] }) if (!parent.ContainsKey(v)) parent[v] = v; Union(tri[t], tri[t + 1]); Union(tri[t + 1], tri[t + 2]); }
+            var groups = new Dictionary<int, HashSet<int>>(); foreach (var v in new List<int>(parent.Keys)) { int r = Find(v); if (!groups.TryGetValue(r, out var g)) groups[r] = g = new HashSet<int>(); g.Add(v); }
+            var P = new List<Vector3>(); var I = new List<int>();
+            foreach (var g in groups.Values)
+            {
+                if (g.Count < 3) continue;
+                float mx = 0, mz = 0; foreach (var v in g) { mx += p[v].x; mz += p[v].z; } mx /= g.Count; mz /= g.Count;
+                float sxx = 0, szz = 0, sxz = 0; foreach (var v in g) { float dx = p[v].x - mx, dz = p[v].z - mz; sxx += dx * dx; szz += dz * dz; sxz += dx * dz; }
+                float ang = .5f * Mathf.Atan2(2 * sxz, sxx - szz); var u = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)); var w = new Vector2(-u.y, u.x);
+                float u0 = 1e9f, u1 = -1e9f, w0 = 1e9f, w1 = -1e9f;
+                foreach (var v in g) { float du = (p[v].x - mx) * u.x + (p[v].z - mz) * u.y, dw = (p[v].x - mx) * w.x + (p[v].z - mz) * w.y; u0 = Mathf.Min(u0, du); u1 = Mathf.Max(u1, du); w0 = Mathf.Min(w0, dw); w1 = Mathf.Max(w1, dw); }
+                u0 += .4f; u1 -= .4f; w0 += .3f; w1 -= .3f;
+                if (u1 - u0 < 4 || w1 - w0 < 1.2f || w1 - w0 > 7f) continue;                  // not a crossing-shaped strip
+                for (float s = u0; s + .5f <= u1; s += 1f)
+                {
+                    Vector3 Q(float du, float dw) => new Vector3(mx + u.x * du + w.x * dw, .052f, mz + u.y * du + w.y * dw);
+                    int b = P.Count; P.Add(Q(s, w0)); P.Add(Q(s + .5f, w0)); P.Add(Q(s + .5f, w1)); P.Add(Q(s, w1));
+                    I.Add(b); I.Add(b + 2); I.Add(b + 1); I.Add(b); I.Add(b + 3); I.Add(b + 2);
+                }
+            }
+            if (I.Count == 0) return null;
+            // both windings, so the bars show whichever way the strip's axes came out
+            int n = I.Count; for (int k = 0; k < n; k += 3) { I.Add(I[k]); I.Add(I[k + 2]); I.Add(I[k + 1]); }
+            var uv = new Vector2[P.Count]; for (int k = 0; k < uv.Length; k++) uv[k] = new Vector2(P[k].x, P[k].z);
+            return new Layer { kind = 5, sub = 0, p = P.ToArray(), uv = uv, uv2 = uv, i = I.ToArray() };
         }
 
         void Build(Cell c)
@@ -140,6 +237,7 @@ namespace ScallywagNights.World
                 // Walls get the lit-window overlay for their style as a second material on the same mesh.
                 if (l.kind == 6 && mats != null && mats.wallGlow != null && mats.wallGlow.Length == 4 && mats.wallGlow[l.sub / 16] != null) mr.sharedMaterials = new[] { mr.sharedMaterial, mats.wallGlow[l.sub / 16] };
                 mr.shadowCastingMode = l.kind == 6 || l.kind == 7 || l.kind == 9 ? ShadowCastingMode.On : ShadowCastingMode.Off;
+                if (HavanaArchitecture.Owns(l.kind, l.sub)) mr.enabled = false;   // Little Havana's facades are rebuilt below; the collider stays
                 // Ground, roads, sidewalks and buildings are solid; water is not (you fall in).
                 if (!l.lines && (l.kind >= 2 && l.kind <= 4 || l.kind == 6 || l.kind == 7 || l.kind == 9))
                 {
@@ -147,6 +245,7 @@ namespace ScallywagNights.World
                 }
                 if (first) { bounds = mr.bounds; first = false; } else bounds.Encapsulate(mr.bounds);
             }
+            HavanaArchitecture.Build(c.key, c.data, c.root.transform, c.ownedMeshes);
             if (!c.towerPlanValid) Megacity.Data.RejectCell(c.key);
             c.towerColliders = c.towerPlanValid
                 ? Megacity.Data.BuildCell(c.key, c.root.transform, ref bounds, c.ownedMeshes) : Array.Empty<BoxCollider>();
@@ -181,7 +280,7 @@ namespace ScallywagNights.World
 
         void Unload(Cell c)
         {
-            Megacity.Data.ForgetCell(c.key);
+            Megacity.Data.ForgetCell(c.key); HavanaArchitecture.Drop(c.key);
             foreach (var mesh in c.ownedMeshes) Destroy(mesh);
             c.ownedMeshes.Clear();
             Destroy(c.root); c.root = null; c.colliders = null; cells.Remove(c.key); LoadedCells--;
@@ -190,6 +289,9 @@ namespace ScallywagNights.World
         // True once the physics ground near a point exists, so the player is not dropped before it is ready.
         public bool HasGroundNear(Vector3 p)
         {
+            if(CoastalInfrastructure.Instance&&CoastalInfrastructure.Instance.HasGroundNear(p))return true;
+            if(SurfaceBeach.Instance&&SurfaceBeach.Instance.HasGroundNear(p))return true;
+            if (MiamiRegions.Instance && MiamiRegions.Instance.HasGroundNear(p)) return true;
             foreach (var c in cells.Values) if (c.hasColliders && c.bounds.Contains(new Vector3(p.x, c.bounds.center.y, p.z))) return true;
             return false;
         }

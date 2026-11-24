@@ -5,6 +5,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.HighDefinition;
+using ScallywagNights.Game;
 
 namespace ScallywagNights.World
 {
@@ -20,6 +21,7 @@ namespace ScallywagNights.World
         public Vector3 Local(float x, float y, float z) => transform.TransformPoint(new Vector3(x, y, z));
         public Vector3 AftDeck => Local(0, ClubTop + 0.05f, -41.5f);       // beach-club deck: boarding / fishing spot
         public Vector3 Helipad => Local(0, 16.2f, 6f);
+        public Vector3 SternRail => Local(0, ClubTop + 0.05f, Stern + 1.6f);   // where the angler stands to fish over the stern
 
         // ---------- hull profile (local: +z bow, y up, waterline 0) ----------
         static float HalfW(float z)
@@ -276,7 +278,7 @@ namespace ScallywagNights.World
             foreach (var s in new[] { -1f, 1f }) { var r = Box("Gangway Rail", Vector3.zero, Vector3.one, mGold, false); r.position = (transform.TransformPoint(pier + new Vector3(s, 1.3f, 0)) + transform.TransformPoint(top + new Vector3(s, 1.05f, 0))) / 2; r.rotation = ramp.rotation; r.localScale = new Vector3(0.06f, 0.06f, ramp.localScale.z); }
 
             // Gold underwater/hull glow and deck lights so it reads at night like the render.
-            foreach (var (p, range, inten) in new[] { (new Vector3(-8.5f, 0.6f, -20f), 16f, 3000f), (new Vector3(8.5f, 0.6f, -20f), 16f, 3000f), (new Vector3(-8.5f, 0.6f, 15f), 16f, 3000f), (new Vector3(8.5f, 0.6f, 15f), 16f, 3000f), (new Vector3(0, 9f, -32f), 14f, 500f), (new Vector3(0, 3.5f, -48f), 12f, 700f) })
+            foreach (var (p, range, inten) in new[] { (new Vector3(0, 9f, -32f), 12f, 300f), (new Vector3(0, 3.6f, -42f), 8f, 260f) })   // deck lights only: no hull glow on the water at night
             {
                 var lg = new GameObject("Yacht Light"); lg.transform.SetParent(transform, false); lg.transform.localPosition = p;
                 var l = lg.AddComponent<Light>(); l.type = LightType.Point; l.color = new Color(1f, 0.72f, 0.35f); l.range = range; l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; l.intensity = inten; l.shadows = LightShadows.None; lg.AddComponent<HDAdditionalLightData>();
@@ -318,6 +320,133 @@ namespace ScallywagNights.World
 
         // Hide tower.glb's small yacht: its own hull/glass objects, plus the yacht's share of the merged deck/rail/steel meshes
         // (everything east of the quay edge and below the Skydeck).
+        // ---------- at sea ----------
+        // Proph fishes from a moving boat: she slips the berth, runs out east past the island into Biscayne Bay, trolls a
+        // slow loop while he fishes, comes to a stop over the cartel drop, then runs home. Everyone standing on her rides
+        // along (the player, Joshua, anyone a mission put aboard). The gangway and pier stay at the quay.
+        // Route probed from the city's water polygons with at least ~40 m of open water either side.
+        static readonly Vector2[] OutRoute = { new Vector2(3208, 470), new Vector2(3250, 455), new Vector2(3330, 500), new Vector2(3450, 525), new Vector2(3620, 525), new Vector2(3715, 455), new Vector2(3800, 360), new Vector2(3820, 150), new Vector2(3815, -100), new Vector2(3762, -250) };
+        static readonly Vector2[] Loop = { new Vector2(3762, -376), new Vector2(3853, -483), new Vector2(3989, -555), new Vector2(4150, -580), new Vector2(4311, -555), new Vector2(4447, -483), new Vector2(4538, -376), new Vector2(4570, -250), new Vector2(4538, -124), new Vector2(4447, -17), new Vector2(4311, 55), new Vector2(4150, 80), new Vector2(3989, 55), new Vector2(3853, -17), new Vector2(3762, -124), new Vector2(3730, -250) };
+        public enum Sea { Berthed, Waiting, Outbound, Trolling, Holding, Returning }
+        public Sea State { get; private set; } = Sea.Berthed;
+        public bool Stationary => speed < .25f && (State == Sea.Holding || State == Sea.Berthed);
+        readonly List<Vector3> route = new List<Vector3>(); int wp; float speed, heading; bool wantHold; Transform gangway;
+        const float Cruise = 7f, Troll = 2.2f, Turn = 5f;   // m/s, m/s, deg/s
+
+        // Joshua at the wheel: an open helm on the flybridge roof, ahead of the upper saloon. Whoever is Pilot stands there
+        // (riding with the boat) for as long as she is under way.
+        public Story.MissionNPC Pilot { get => pilot; set { pilot = value; placed = false; } }
+        Story.MissionNPC pilot; bool placed; Transform helm;
+        public Vector3 HelmSpot => Local(0, 9.85f, 17.2f);
+        void Helm()
+        {
+            if (helm) return; var root = new GameObject("Helm").transform; root.SetParent(transform, false); root.localPosition = new Vector3(0, 9.8f, 18.4f); helm = root;
+            var dark = Lit(WorldAssets.Instance.metalDark, new Color(.03f, .03f, .035f), .3f, .7f); var gold = Lit(WorldAssets.Instance.metalDark, new Color(.85f, .65f, .25f), 1f, .85f);
+            Box("Helm Console", new Vector3(0, .55f, 0), new Vector3(1.6f, 1.1f, .6f), dark, true, root);
+            Box("Helm Screen", new Vector3(-.4f, 1.12f, -.22f), new Vector3(.55f, .3f, .03f), Lit(WorldAssets.Instance.metalDark, new Color(.05f, .2f, .35f), 0, .95f), false, root).localRotation = Quaternion.Euler(-25, 0, 0);
+            var wheel = Box("Helm Wheel", new Vector3(.25f, 1.15f, -.36f), new Vector3(.5f, .5f, .04f), gold, false, root, PrimitiveType.Cylinder); wheel.localRotation = Quaternion.Euler(-65, 0, 0); wheel.localScale = new Vector3(.5f, .02f, .5f);
+            Box("Helm Seat", new Vector3(.25f, .45f, -1.0f), new Vector3(.6f, .9f, .55f), Lit(WorldAssets.Instance.metalDark, new Color(.9f, .88f, .82f), 0, .4f), true, root);
+        }
+        void KeepPilot()
+        {
+            if (!pilot) return;
+            if (State == Sea.Berthed || State == Sea.Waiting) { placed = false; return; }
+            if (!placed)
+            {
+                Helm(); var cc = pilot.GetComponent<CharacterController>(); if (cc) cc.enabled = false;
+                pilot.transform.SetPositionAndRotation(HelmSpot, Quaternion.Euler(0, transform.eulerAngles.y, 0)); pilot.stationary = true; pilot.Rehome();
+                if (cc) cc.enabled = true; placed = true;
+                var an = pilot.GetComponentInChildren<Animator>(); if (an) an.SetBool("Talk", false);
+            }
+            else pilot.transform.rotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);   // eyes on the water ahead
+        }
+
+        public bool OnBoard(Vector3 p) { var l = transform.InverseTransformPoint(p); return Mathf.Abs(l.x) < 9f && l.z > Stern - 3 && l.z < Bow + 2 && l.y > -1.5f && l.y < 24f; }
+
+        // Missions: a fishing objective puts to sea (trolling), a drop retrieval holds station; anything else heads home.
+        public void Sail(bool holdForDrop)
+        {
+            wantHold = holdForDrop;
+            if (State == Sea.Berthed) State = Sea.Waiting;                       // casts off once the angler is aboard
+            else if (State == Sea.Returning) { BuildRoute(false); State = Sea.Outbound; }
+            if (holdForDrop && State == Sea.Trolling) State = Sea.Holding;   // over the drop: bring her to a stop (outbound, she stops when she gets there)
+        }
+        public void ReturnToBerth() { if (State == Sea.Berthed || State == Sea.Returning) return; if (State == Sea.Waiting) { State = Sea.Berthed; return; } BuildRoute(true); State = Sea.Returning; }
+
+        void BuildRoute(bool home)
+        {
+            route.Clear(); wp = 0;
+            if (!home) { foreach (var v in OutRoute) route.Add(new Vector3(v.x, 0, v.y)); return; }
+            // nearest loop point, back up the channel route, into the berth
+            int near = 0; float best = float.MaxValue; for (int i = 0; i < Loop.Length; i++) { float d = (new Vector3(Loop[i].x, 0, Loop[i].y) - transform.position).sqrMagnitude; if (d < best) { best = d; near = i; } }
+            bool atSea = (new Vector3(OutRoute[OutRoute.Length - 1].x, 0, OutRoute[OutRoute.Length - 1].y) - transform.position).magnitude > 60 && transform.position.z < 300;
+            if (atSea) route.Add(new Vector3(Loop[near].x, 0, Loop[near].y));
+            // walk the outbound route backwards, starting from the leg closest to us
+            int start = OutRoute.Length - 1; best = float.MaxValue; for (int i = 0; i < OutRoute.Length; i++) { float d = (new Vector3(OutRoute[i].x, 0, OutRoute[i].y) - transform.position).sqrMagnitude; if (d < best) { best = d; start = i; } }
+            for (int i = start; i >= 0; i--) route.Add(new Vector3(OutRoute[i].x, 0, OutRoute[i].y));
+            route.Add(new Vector3(Berth.x, 0, Berth.z));
+        }
+
+        void Update()
+        {
+            if (gangway == null) DetachGangway();
+            KeepPilot();
+            var gb = GameBootstrap.Instance; var player = gb && gb.Player ? gb.Player : null;
+            if (State == Sea.Berthed) return;
+            if (State == Sea.Waiting) { if (player && OnBoard(player.transform.position)) { BuildRoute(false); State = Sea.Outbound; heading = transform.eulerAngles.y; GameState.ShowBanner("Slice of Life · casting off", 2.5f); } return; }
+
+            // where to steer
+            float want = Cruise; Vector3 goal;
+            if (State == Sea.Trolling || State == Sea.Holding)
+            {
+                if (route.Count == 0 || wp >= route.Count) { route.Clear(); foreach (var v in Loop) route.Add(new Vector3(v.x, 0, v.y)); wp = 0; }
+                want = State == Sea.Holding ? 0 : Troll;
+            }
+            if (wp >= route.Count) { if (State == Sea.Outbound) { State = wantHold ? Sea.Holding : Sea.Trolling; route.Clear(); } else if (State == Sea.Returning) Dock(); return; }
+            goal = route[wp]; var to = goal - transform.position; to.y = 0;
+            bool last = State == Sea.Returning && wp == route.Count - 1;
+            if (last) want = Mathf.Min(want, Mathf.Max(.6f, to.magnitude * .12f));
+            if (State == Sea.Outbound && wp < 2) want = Mathf.Min(want, 3f);   // easy out of the berth
+            if (State == Sea.Outbound && !wantHold && Activities.Fishing.TestState != "Idle") want = Mathf.Min(want, 3.5f);   // line out: slow to a troll
+            if (to.magnitude < (last ? 3f : 30f)) { wp++; if (State == Sea.Trolling && wp >= route.Count) wp = 0; }
+            if (State == Sea.Holding && wantHold == false) State = Sea.Trolling;
+
+            speed = Mathf.MoveTowards(speed, want, Time.deltaTime * (want < speed ? 1.2f : .6f));
+            float aim = to.sqrMagnitude > .01f ? Quaternion.LookRotation(to).eulerAngles.y : heading;
+            if (last && to.magnitude < 12f) aim = 180f;                    // swing onto the berth heading
+            heading = Mathf.MoveTowardsAngle(heading, aim, Turn * Mathf.Clamp(speed / 2f, .25f, 1f) * Time.deltaTime);
+            float roll = Mathf.Sin(Time.time * .55f) * .6f, pitchA = Mathf.Sin(Time.time * .37f + 1) * .35f;
+            Move(transform.position + Quaternion.Euler(0, heading, 0) * Vector3.forward * speed * Time.deltaTime, Quaternion.Euler(pitchA, heading, roll), player);
+        }
+
+        void Dock() { Move(Berth, Quaternion.Euler(0, 180, 0), GameBootstrap.Instance ? GameBootstrap.Instance.Player : null); speed = 0; State = Sea.Berthed; route.Clear(); GameState.ShowBanner("Slice of Life · alongside", 2.5f); }
+
+        // Move the boat and carry everyone aboard with her.
+        void Move(Vector3 pos, Quaternion rot, ScallywagNights.Player.PlayerController player)
+        {
+            var riders = new List<(Transform t, Vector3 local, float yaw, CharacterController cc)>();
+            if (player && OnBoard(player.transform.position)) riders.Add((player.transform, transform.InverseTransformPoint(player.transform.position), 0, player.GetComponent<CharacterController>()));
+            foreach (var n in Story.MissionNPC.All) if (n && OnBoard(n.transform.position)) riders.Add((n.transform, transform.InverseTransformPoint(n.transform.position), 0, n.GetComponent<CharacterController>()));
+            float oldYaw = transform.eulerAngles.y;
+            transform.SetPositionAndRotation(pos, rot);
+            float dy = Mathf.DeltaAngle(oldYaw, transform.eulerAngles.y);
+            foreach (var r in riders)
+            {
+                bool was = r.cc && r.cc.enabled; if (r.cc) r.cc.enabled = false;
+                r.t.position = transform.TransformPoint(r.local); r.t.rotation = Quaternion.Euler(0, r.t.eulerAngles.y + dy, 0) ;
+                if (r.cc) r.cc.enabled = was;
+                if (player && r.t == player.transform) player.Yaw += dy;
+            }
+        }
+
+        // The pier, gangway ramp and its rails belong to the quay, not the boat.
+        void DetachGangway()
+        {
+            gangway = new GameObject("Slice of Life Gangway").transform;
+            foreach (Transform c in new List<Transform>(GetComponentsInChildren<Transform>(true)))
+                if (c && c.parent == transform && (c.name == "Pier" || c.name == "Ramp" || c.name == "Gangway Rail")) c.SetParent(gangway, true);
+        }
+
         public static void HideGlbYacht(Transform tower)
         {
             int cut = 0;

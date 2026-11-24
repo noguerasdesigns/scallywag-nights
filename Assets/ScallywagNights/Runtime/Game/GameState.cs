@@ -26,6 +26,9 @@ namespace ScallywagNights.Game
     {
         public static int Cash = 60;
         public static float Volume = 0.8f, Sensitivity = 0.16f; public static bool InvertY;
+        public static bool ReduceFlashing;      // Options: calmer club lighting (no strobes or hard flashes)
+        public static bool Gore = true;         // Options: blood and gore
+        public static bool Invincible = true;   // Options: the player takes no damage (on by default while missions are being play-tested)
         public static string Banner = "", Prompt = ""; static float bannerUntil;
         public static string Campaign;
         public static List<string> Completed = new List<string>(), Flags = new List<string>();
@@ -57,15 +60,15 @@ namespace ScallywagNights.Game
         public static void SetFlag(string f) { if (!Flags.Contains(f)) Flags.Add(f); }
         public static bool Flag(string f) => Flags.Contains(f);
 
-        public static void LoadSettings() { Volume = PlayerPrefs.GetFloat("volume", 0.8f); Sensitivity = PlayerPrefs.GetFloat("sensitivity", 0.16f); InvertY = PlayerPrefs.GetInt("invertY", 0) == 1; AudioListener.volume = Volume; }
-        public static void SaveSettings() { PlayerPrefs.SetFloat("volume", Volume); PlayerPrefs.SetFloat("sensitivity", Sensitivity); PlayerPrefs.SetInt("invertY", InvertY ? 1 : 0); PlayerPrefs.Save(); AudioListener.volume = Volume; }
+        public static void LoadSettings() { ReduceFlashing = PlayerPrefs.GetInt("reduceFlashing", 0) == 1; Gore = PlayerPrefs.GetInt("gore", 1) == 1; Volume = PlayerPrefs.GetFloat("volume", 0.8f); Sensitivity = PlayerPrefs.GetFloat("sensitivity", 0.16f); InvertY = PlayerPrefs.GetInt("invertY", 0) == 1; Invincible = PlayerPrefs.GetInt("invinciblePlayer", 1) == 1; AudioListener.volume = Volume; }
+        public static void SaveSettings() { PlayerPrefs.SetInt("reduceFlashing", ReduceFlashing ? 1 : 0); PlayerPrefs.SetFloat("volume", Volume); PlayerPrefs.SetFloat("sensitivity", Sensitivity); PlayerPrefs.SetInt("invertY", InvertY ? 1 : 0); PlayerPrefs.SetInt("gore", Gore ? 1 : 0); PlayerPrefs.SetInt("invinciblePlayer", Invincible ? 1 : 0); PlayerPrefs.Save(); AudioListener.volume = Volume; }
 
         // Play-test mode (dev only): nothing is written to save slots or the city history while it's on.
         public static bool TestMode;
         public static SaveData Snapshot()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return null;
-            var p = ScallywagNights.World.MirrorCity.SavePosition(Underwater.SeaDwellerCityManager.SavePosition(SecureSites.SecureSiteManager.SavePosition(gb.Player.transform.position))); var w = gb.Player.GetComponent<PlayerWeapons>(); var a = gb.Player.GetComponent<Actor>();
+            var p = ScallywagNights.World.MirrorCity.SavePosition(Underwater.SeaDwellerCityManager.SavePosition(SecureSites.SecureSiteManager.SavePosition(SecureSites.UndergroundTransit.SavePosition(Traffic.HoverTour.SavePosition(gb.Player.transform.position))))); var w = gb.Player.GetComponent<PlayerWeapons>(); var a = gb.Player.GetComponent<Actor>();
             var d = new SaveData { character = gb.CharacterId, campaign = Campaign, x = p.x, y = p.y, z = p.z, yaw = gb.Player.Yaw, cash = Cash, health = a ? a.health : 100, savedAt = DateTime.Now.ToString("s"), completed = new List<string>(Completed), flags = new List<string>(Flags), tags = new List<TagData>(Tags), damage = new List<TagData>(Damage) };
             foreach (var kv in Reputation) d.rep.Add(new KV { k = kv.Key, v = kv.Value }); foreach (var kv in Fish) d.fish.Add(new KV { k = kv.Key, v = kv.Value });
             if (w) { d.weapon = w.Current; d.ammo = (int[])w.ammo.Clone(); d.reserve = (int[])w.reserve.Clone(); d.owned = (bool[])w.owned.Clone(); }
@@ -77,7 +80,7 @@ namespace ScallywagNights.Game
         {
             if (TestMode) { if (!quiet) ShowBanner("Play-test mode · saving is off"); return false; }
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return false;
-            var p = ScallywagNights.World.MirrorCity.SavePosition(Underwater.SeaDwellerCityManager.SavePosition(SecureSites.SecureSiteManager.SavePosition(gb.Player.transform.position))); var w = gb.Player.GetComponent<PlayerWeapons>(); var a = gb.Player.GetComponent<Actor>();
+            var p = ScallywagNights.World.MirrorCity.SavePosition(Underwater.SeaDwellerCityManager.SavePosition(SecureSites.SecureSiteManager.SavePosition(SecureSites.UndergroundTransit.SavePosition(Traffic.HoverTour.SavePosition(gb.Player.transform.position))))); var w = gb.Player.GetComponent<PlayerWeapons>(); var a = gb.Player.GetComponent<Actor>();
             var d = new SaveData { character = gb.CharacterId, campaign = Campaign, x = p.x, y = p.y, z = p.z, yaw = gb.Player.Yaw, cash = Cash, health = a ? a.health : 100, savedAt = DateTime.Now.ToString("s"), completed = new List<string>(Completed), flags = new List<string>(Flags), tags = new List<TagData>(Tags), damage = new List<TagData>(Damage) };
             foreach (var kv in Reputation) d.rep.Add(new KV { k = kv.Key, v = kv.Value }); foreach (var kv in Fish) d.fish.Add(new KV { k = kv.Key, v = kv.Value });
             if (w) { d.weapon = w.Current; d.ammo = w.ammo; d.reserve = w.reserve; d.owned = w.owned; }
@@ -116,15 +119,13 @@ namespace ScallywagNights.Game
     // What survives a scene reload within one run (menu choices, a save being loaded).
     public static class Session
     {
-        public static bool Started; public static SaveData Pending; public static string StartCampaign; public static bool Opening = true, QuickStarted;
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() { Started = false; Pending = null; StartCampaign = null; Opening = true; QuickStarted = false; }
-        // Pressing Play in the editor goes straight to the street in Brickell (after the opening has been seen once). The main
-        // menu, its aerial orbit and the campaigns stay one step away: pause (P / Esc) → Main menu. Set PlayerPrefs
-        // "editorQuickStart" to 0 to get the menu on Play again.
+        public static bool Started; public static SaveData Pending; public static string StartCampaign; public static bool QuickStarted;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() { Started = false; Pending = null; StartCampaign = null; QuickStarted = false; }
+        // Optional developer shortcut for entering the street directly from Unity.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] static void EditorQuickStart()
         {
-            if (!Application.isEditor || PlayerPrefs.GetInt("seenOpening", 0) != 1 || PlayerPrefs.GetInt("editorQuickStart", 1) != 1) return;
-            Started = true; Opening = false; QuickStarted = true;
+            if (!Application.isEditor || PlayerPrefs.GetInt("seenOpening", 0) != 1 || PlayerPrefs.GetInt("editorQuickStart", 0) != 1) return;
+            Started = true; QuickStarted = true;
         }
     }
 }

@@ -1,0 +1,58 @@
+{
+  "license": "CC0 1.0",
+  "licenseURL": "https://polyhaven.com/license",
+  "files": [
+    {
+      "asset": "sand_03",
+      "map": "diff",
+      "file": "sand_03_diff.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sand_03/sand_03_diff_2k.jpg",
+      "bytes": 3353581,
+      "sha256": "538453033d28a64c671b89389a6ee904184af18d365adb5a15d5ea9e1eb5705b",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/sand_03",
+      "resource": "Assets/ScallywagNights/Resources/Beach/Surfaces/sand_03_color.jpg"
+    },
+    {
+      "asset": "sand_03",
+      "map": "nor_gl",
+      "file": "sand_03_nor_gl.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/sand_03/sand_03_nor_gl_2k.png",
+      "bytes": 22273220,
+      "sha256": "43b8179110e6ac28e230c931216fbdf1923f93f62502df4255c0b68525adf628",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/sand_03",
+      "resource": "Assets/ScallywagNights/Resources/Beach/Surfaces/sand_03_normal.png",
+      "pixelDimensions": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "asset": "grass_path_2",
+      "map": "diff",
+      "file": "grass_path_2_diff.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_diff_2k.jpg",
+      "bytes": 2788295,
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/grass_path_2",
+      "resource": "Assets/ScallywagNights/Resources/Beach/Surfaces/grass_path_2_color.jpg"
+    },
+    {
+      "asset": "grass_path_2",
+      "map": "nor_gl",
+      "file": "grass_path_2_nor_gl.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/grass_path_2/grass_path_2_nor_gl_2k.png",
+      "bytes": 7614639,
+      "sha256": "9f3a023ec4752bd941208f88ac6926f7496b179d4185e1dfd232cba600af0153",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/grass_path_2",
+      "resource": "Assets/ScallywagNights/Resources/Beach/Surfaces/grass_path_2_normal.png",
+      "pixelDimensions": [
+        2048,
+        2048
+      ]
+    }
+  ]
+}

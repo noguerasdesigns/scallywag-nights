@@ -215,7 +215,7 @@ namespace ScallywagNights.World
 
         void Update()
         {
-            if (Dead) { if (Time.time - deadAt < 1) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(-88, transform.eulerAngles.y, 0), 5 * Time.deltaTime); return; }
+            if (Dead) { if (Time.time - deadAt < 1 && !actor.ragdolled) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(-88, transform.eulerAngles.y, 0), 5 * Time.deltaTime); return; }
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; float dt = Time.deltaTime; var pos = transform.position;
             if ((gb.Player.transform.position - pos).sqrMagnitude > 200 * 200) return;   // nobody near: don't simulate
             if (Time.time > nextThink) { nextThink = Time.time + 0.4f; Think(gb); }

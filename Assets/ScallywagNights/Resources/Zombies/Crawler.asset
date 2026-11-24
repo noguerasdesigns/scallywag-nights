@@ -30,9 +30,9 @@ MonoBehaviour:
   ambush: 0
   advancedPursuit: 0
   modelIds:
-  - outlander2
+  - zombie_m
   - ingrid
-  - dex
+  - zombie_m
   tint: {r: 0.45, g: 0.5, b: 0.45, a: 1}
   scale: 1
   groans: []

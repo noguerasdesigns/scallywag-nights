@@ -137,6 +137,12 @@ namespace ScallywagNights.World
             }
             if (Time.unscaledTime < nextAssign) return;
             nextAssign = Time.unscaledTime + 0.3f;
+            float night = WorldTimeManager.NightWeight;
+            if (night < .02f)
+            {
+                foreach (var light in pool) if (light.gameObject.activeSelf) light.gameObject.SetActive(false);
+                return;
+            }
             lamps.Sort((a, b) => (a.pos - c).sqrMagnitude.CompareTo((b.pos - c).sqrMagnitude));
             int k = 0;
             for (int i = 0; i < lamps.Count && k < pool.Count; i++)
@@ -144,7 +150,7 @@ namespace ScallywagNights.World
                 var l = lamps[i]; if (l.dead) continue;
                 var li = pool[k++];
                 li.transform.position = l.pos + Quaternion.Euler(0, l.yaw, 0) * new Vector3(0, 7.9f, 1.9f);
-                li.intensity = l.brickell ? lumen * (l.main ? .72f : .55f) : lumen;
+                li.intensity = night * (l.brickell ? lumen * (l.main ? .72f : .55f) : lumen);
                 li.colorTemperature = l.cool ? (l.brickell ? 5100f : 6200f) : 2300f;
                 li.color = l.cool ? new Color(0.85f, 0.93f, 1f) : new Color(1f, 0.7f, 0.38f);
                 li.gameObject.SetActive(true);

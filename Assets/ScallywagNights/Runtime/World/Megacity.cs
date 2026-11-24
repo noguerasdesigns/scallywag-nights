@@ -104,7 +104,7 @@ namespace ScallywagNights.World
                 if (!airCells.TryGetValue(new Vector2Int(x, z), out var list)) continue;
                 foreach (var t in list)
                 {
-                    if (rejectedCells.Contains(t.cell)) continue;
+                    if (rejectedCells.Contains(t.cell) || SkyCity.InOpening(t, a, b, radius)) continue;
                     float cap = t.id == SkyportTower.Site ? SkyportTower.Crown : t.top + (t.commerce == 0 ? 20f : 8f);
                     if (Mathf.Max(a.y, b.y) + radius < t.baseY || Mathf.Min(a.y, b.y) - radius > cap) continue;
                     var inv = Quaternion.Inverse(t.Rotation);
@@ -139,6 +139,7 @@ namespace ScallywagNights.World
             foreach (var t in list)
             {
                 BuildTower(t, assets, high, low, section, collisions, windows);
+                SkyCity.Build(t, section, assets, high, low, collisions);
                 bounds.Encapsulate(t.At(t.top + 20));
                 if (t.id == SkyportTower.Site)
                     SkyportTower.Build(t, section, assets, high, low, collisions, ref bounds);
@@ -218,6 +219,20 @@ namespace ScallywagNights.World
 
             void Box(Vector3 at, Vector3 size, Material material, bool solid = false, bool detail = false, float pitch = 0f)
             {
+                if (high != null && SkyCity.Applies(t) && pitch == 0)
+                {
+                    float bottom = at.y - size.y * .5f, top = at.y + size.y * .5f;
+                    if (top > SkyCity.Bottom && bottom < SkyCity.Top)
+                    {
+                        if (bottom < SkyCity.Bottom) RawBox(new Vector3(at.x, (bottom + SkyCity.Bottom) * .5f, at.z), new Vector3(size.x, SkyCity.Bottom - bottom, size.z), material, solid, detail);
+                        if (top > SkyCity.Top) RawBox(new Vector3(at.x, (top + SkyCity.Top) * .5f, at.z), new Vector3(size.x, top - SkyCity.Top, size.z), material, solid, detail);
+                        return;
+                    }
+                }
+                RawBox(at, size, material, solid, detail, pitch);
+            }
+            void RawBox(Vector3 at, Vector3 size, Material material, bool solid = false, bool detail = false, float pitch = 0f)
+            {
                 var rotation = rotationAtSite * Quaternion.Euler(pitch, 0, 0);
                 high?.Box(AtSite(at), rotation, size, material);
                 if (!detail) low.Box(AtSite(at), rotation, size, material);
@@ -258,6 +273,7 @@ namespace ScallywagNights.World
                 for (int row = 0; row < rows; row++)
                 {
                     float y = bottom + (row + 0.5f) * span / rows;
+                    if (SkyCity.Applies(t) && y > SkyCity.Bottom - 1 && y < SkyCity.Top + 1) continue;
                     for (int side = -1; side <= 1; side += 2)
                     {
                         if (rng.NextDouble() > (t.zone == 3 ? 0.35 : 0.7)) continue;

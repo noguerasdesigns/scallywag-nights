@@ -30,12 +30,12 @@ MonoBehaviour:
   ambush: 0
   advancedPursuit: 0
   modelIds:
-  - otboy4
+  - zombie_m
   - otgirl2
-  - ochoking2
+  - zombie_m
   - twerker
-  - dex
-  - scallywag
+  - zombie_m
+  - zombie_m
   tint: {r: 0.55, g: 0.6, b: 0.52, a: 1}
   scale: 1
   groans: []

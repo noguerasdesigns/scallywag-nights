@@ -56,8 +56,9 @@ namespace ScallywagNights.Game
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return;
             if (player == null) player = gb.Player.GetComponent<Actor>(); if (player == null) return;
+            if (SecureSites.UndergroundTransit.Inside) return;
             var pp = gb.Player.transform.position; var w = WorldData.Load();
-            bool port = w.Zone(pp.x, pp.z) == 6 && player.faction != Factions.Police;
+            bool port = w.Zone(pp.x, pp.z) == 6 && player.faction != Factions.Police && !World.CoastalInfrastructure.PublicCauseway(pp) && !World.SurfaceBeach.ContainsLand(pp.x,pp.z);
             if (port && !inPort) GameState.ShowBanner("RESTRICTED · POLICE TERRITORY", 4);
             inPort = port; if (port) { Heat = Mathf.Max(Heat, 3.2f); lastCrime = Time.time; }
             bool scally = player.faction == Factions.Scallywags;
@@ -74,7 +75,7 @@ namespace ScallywagNights.Game
                     var post = Story.Anchors.Footway(pp + new Vector3(heading.x, 0, heading.y));
                     if (CityStreamer.Instance && CityStreamer.Instance.HasGroundNear(post)) SpawnPatrol(post, 50f);
                 }
-                if (zone == 6 && Wanted < 4) TryPortSentry(pp);
+                if (port && Wanted < 4) TryPortSentry(pp);
             }
             int level = Wanted;
             int wantCy = level == 0 ? 0 : 1 + level * 3 / 2, wantDr = level >= 2 ? level - 1 : 0, wantMe = level >= 4 ? 1 : 0;

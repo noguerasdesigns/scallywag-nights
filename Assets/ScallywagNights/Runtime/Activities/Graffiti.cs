@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // Graffiti (§6 The Artist, §19): face a wall, hold E to spray the signature "VIBES". Every tag must be at least
 // 15 m from the last ones; tags stay on the city (saved) and count toward 100. Tagging in sight of people adds
 // police heat (vandalism).
@@ -61,16 +62,45 @@ namespace ScallywagNights.Activities
             if (GameInput.Interact.IsPressed() || Time.time < TestHoldUntil)
             {
                 spray += Time.deltaTime; if (!hiss.isPlaying) hiss.Play();
+                // the can in a raised hand, paint mist hitting the wall, the letters coming up as it goes on
+                var nozzle = PlayerActions.Spray(hit.point, hit.normal);
+                Mist(nozzle, hit.point + Vector3.up * Random.Range(-.3f, .3f) + Vector3.Cross(hit.normal, Vector3.up) * Random.Range(-1.1f, 1.1f));
+                Preview(hit.point, hit.normal, spray / 1.6f);
                 if (spray >= 1.6f)
                 {
-                    spray = 0; hiss.Stop();
+                    spray = 0; hiss.Stop(); Preview(Vector3.zero, Vector3.up, 0);
                     GameState.Tags.Add(new TagData { x = hit.point.x, y = hit.point.y, z = hit.point.z, nx = hit.normal.x, ny = hit.normal.y, nz = hit.normal.z });
                     int n = GameState.Tags.Count; GameState.ShowBanner(n >= 100 ? "100 / 100 · VIBES ALL OVER NEW MIAMI" : $"VIBES  {n}/100", 2.5f); Sfx.Ui(1400);
                     // vandalism draws police heat if anyone is watching
                     foreach (var a in Actor.All) if (!a.isPlayer && !a.dead && (a.transform.position - hit.point).sqrMagnitude < 25 * 25) { Police.Heat = Mathf.Min(5.99f, Police.Heat + 0.55f); break; }
                 }
             }
-            else { spray = 0; hiss.Stop(); }
+            else { spray = 0; hiss.Stop(); Preview(Vector3.zero, Vector3.up, 0); }
+        }
+
+        GameObject wip; MaterialPropertyBlock wipBlock; readonly List<(Transform t, Vector3 v, float until)> mist = new List<(Transform, Vector3, float)>();
+        // The tag being painted: same artwork, fading in with the spraying (hidden when k <= 0).
+        void Preview(Vector3 at, Vector3 n, float k)
+        {
+            if (k <= 0) { if (wip) wip.SetActive(false); return; }
+            if (!wip) { wip = GameObject.CreatePrimitive(PrimitiveType.Quad); Destroy(wip.GetComponent<Collider>()); wip.layer = 2; wip.name = "Tag in progress"; wipBlock = new MaterialPropertyBlock(); wip.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; }
+            wip.SetActive(true); var r = wip.GetComponent<Renderer>(); r.sharedMaterial = paints[GameState.Tags.Count % paints.Length];
+            wipBlock.SetColor("_BaseColor", new Color(1, 1, 1, Mathf.Clamp01(k))); r.SetPropertyBlock(wipBlock);
+            wip.transform.SetPositionAndRotation(at + n * 0.045f, Quaternion.LookRotation(-n) * Quaternion.Euler(0, 0, (GameState.Tags.Count * 37 % 15) - 7)); wip.transform.localScale = new Vector3(2.6f * Mathf.Lerp(.55f, 1f, k), 1f * Mathf.Lerp(.7f, 1f, k), 1);
+        }
+        void Mist(Vector3 from, Vector3 to)
+        {
+            if (mist.Count < 60)
+            {
+                var g = GameObject.CreatePrimitive(PrimitiveType.Sphere); Destroy(g.GetComponent<Collider>()); g.layer = 2; g.transform.position = from; g.transform.localScale = Vector3.one * .03f;
+                var r = g.GetComponent<Renderer>(); r.sharedMaterial = paints[GameState.Tags.Count % paints.Length]; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                mist.Add((g.transform, (to - from) / .18f, Time.time + .18f));
+            }
+            for (int i = mist.Count - 1; i >= 0; i--)
+            {
+                var m = mist[i]; if (!m.t || Time.time > m.until) { if (m.t) Destroy(m.t.gameObject); mist.RemoveAt(i); continue; }
+                m.t.position += m.v * Time.deltaTime; m.t.localScale *= 1f + Time.deltaTime * 6f;
+            }
         }
 
         // Tags within 150 m are drawn as decals on the walls.

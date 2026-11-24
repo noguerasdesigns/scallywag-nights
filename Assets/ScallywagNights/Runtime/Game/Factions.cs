@@ -26,6 +26,8 @@ namespace ScallywagNights.Game
         public static Color Colour(string f) => f != null && Colours.TryGetValue(f, out var c) ? c : Color.white;
         public static string Name(string f) => f switch { Scallywags => "Scallywags", OchoKings => "Ocho Kings", Dogs => "The Dogs", OTBoys => "OT Boys", Dragons => "Dragons", Police => "Police", Outlanders => "Outlanders", Rogue => "Rogue", Federal => "Federal task force", Undead => "The dead", _ => "Civilian" };
 
+        // Characters with no rivalries: they work for everyone, so no gang starts on them for walking through its turf.
+        public static bool Neutral(string characterId) => characterId == "joshua";   // Robert, the mover
         // Does a member of `turfGang`, standing on its own turf (`zone`), attack `intruder` on sight?
         public static bool AttacksIntruder(string turfGang, int zone, string intruder)
         {

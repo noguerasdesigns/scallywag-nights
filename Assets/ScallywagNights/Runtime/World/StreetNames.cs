@@ -30,12 +30,14 @@ namespace ScallywagNights.World
         // Per named road: the midpoint and direction of its longest segment, for map labels.
         public struct Label { public string name; public Vector2 at; public float angle, length; public bool main; }
         static List<Label> labels;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetLabels(){labels=null;shortCache.Clear();}
         public static List<Label> Labels
         {
             get
             {
                 if (labels != null) return labels; labels = new List<Label>(); var w = WorldData.Load(); if (w?.roads == null) return labels;
-                foreach (var r in w.roads)
+                foreach (var r in w.ChartRoads)
                 {
                     if (string.IsNullOrEmpty(r.name) || r.pts == null || r.pts.Length < 4) continue;
                     float best = 0; Vector2 a = default, b = default, total = Vector2.zero; float len = 0;
@@ -50,11 +52,14 @@ namespace ScallywagNights.World
             }
         }
 
+        static readonly HashSet<RoadData> nearestCandidates = new();
+
         // Nearest named road within `range` metres (for "you are on ..." in the HUD).
         public static string Nearest(Vector3 p, float range = 18)
         {
             var w = WorldData.Load(); if (w?.roads == null) return null; string best = null; float bd = range * range;
-            foreach (var r in w.roads)
+            w.RoadIndex.Collect(p, range, nearestCandidates);
+            foreach (var r in nearestCandidates)
             {
                 if (string.IsNullOrEmpty(r.name) || r.pts == null) continue;
                 for (int i = 2; i < r.pts.Length; i += 2)
@@ -119,7 +124,7 @@ namespace ScallywagNights.World
             // Stand the pole on a corner: the nearest spot around the junction that is clear of every road's
             // carriageway (road half-width + a kerb margin), never on a crosswalk or in a lane.
             var c = new Vector3(j.x, 0, j.z); var at = c; bool found = false;
-            var near = new List<RoadData>(); foreach (var r in w.roads) { if (r.pts == null) continue; for (int i = 0; i < r.pts.Length; i += 2) { float dx = r.pts[i] - j.x, dz = r.pts[i + 1] - j.z; if (dx * dx + dz * dz < 80 * 80) { near.Add(r); break; } } }
+            var near = new List<RoadData>(); foreach (var r in w.ChartRoads) { if (r.pts == null) continue; for (int i = 0; i < r.pts.Length; i += 2) { float dx = r.pts[i] - j.x, dz = r.pts[i + 1] - j.z; if (dx * dx + dz * dz < 80 * 80) { near.Add(r); break; } } }
             for (float rad = 5; rad <= 22 && !found; rad += 1.5f)
                 for (int a = 0; a < 16 && !found; a++)
                 {
@@ -168,7 +173,7 @@ namespace ScallywagNights.World
         static float RoadYaw(WorldData w, string name, Vector3 near)
         {
             float bd = 1e9f, yaw = 0;
-            foreach (var r in w.roads)
+            foreach (var r in w.ChartRoads)
             {
                 if (r.name != name || r.pts == null) continue;
                 for (int i = 2; i < r.pts.Length; i += 2)

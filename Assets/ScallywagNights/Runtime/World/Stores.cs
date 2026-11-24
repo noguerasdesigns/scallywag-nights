@@ -18,7 +18,7 @@ namespace ScallywagNights.World
     {
         public static Stores Instance { get; private set; }
         public float buildRadius = 95, keepRadius = 130;
-        class Live { public StoreData d; public GameObject root; public Transform doorL, doorR; public float open; public Vector3 counter, clerk; public Light[] lights; public bool inside; public Material signMaterial; public Texture2D signTexture; public Shopper shopper; public float nextShopper; }
+        class Live { public float clerkYaw = 180; public List<Mesh> owned; public StoreData d; public GameObject root; public Transform doorL, doorR; public float open; public Vector3 counter, clerk; public Light[] lights; public bool inside; public Material signMaterial; public Texture2D signTexture; public Shopper shopper; public float nextShopper; }
         sealed class Shopper
         {
             public GameObject model;
@@ -46,7 +46,7 @@ namespace ScallywagNights.World
             ["bank"] = new Color(0.4f, 0.8f, 1f), ["clinic"] = new Color(0.3f, 1f, 0.6f), ["pharmacy"] = new Color(0.3f, 1f, 0.5f), ["cyberclinic"] = new Color(0f, 0.94f, 1f), ["gun"] = new Color(1f, 0.25f, 0.25f),
             ["tattoo"] = new Color(0.8f, 0.3f, 1f), ["barber"] = new Color(0.3f, 0.6f, 1f), ["robotics"] = new Color(0f, 1f, 0.9f), ["vr"] = new Color(0.6f, 0.4f, 1f), ["electronics"] = new Color(0.3f, 0.9f, 1f) };
 
-        void Awake() { Instance = this; }
+        void Awake() { Instance = this; BodegaInterior.Reset(); }
         void Start() { w = WorldData.Load(); a = WorldAssets.Instance; Clubs.EnsureEveryDistrict(w); Debug.Log($"[stores] {Total} walk-in businesses, {(w.storeCatalog != null ? w.storeCatalog.Length : 0)} business types"); }
 
         public StoreData Nearest(Vector3 p, out float dist)
@@ -54,6 +54,26 @@ namespace ScallywagNights.World
             StoreData best = null; dist = 1e9f; if (w?.stores == null) return null;
             foreach (var s in w.stores) { float d = (new Vector3(s.origin[0], 0, s.origin[1]) - p).magnitude; if (d < dist) { dist = d; best = s; } }
             return best;
+        }
+
+        internal int SkyNavigationRevision { get; private set; }
+        internal IEnumerable<Collider> SkyColliders(string building)
+        {
+            foreach(var room in live.Values)
+                if(room.d.buildingId==building && room.d.id.StartsWith("skycity/",System.StringComparison.Ordinal))
+                    foreach(var collider in room.root.GetComponentsInChildren<Collider>())yield return collider;
+        }
+        internal Seat[] SkySeats(string building,int choice)
+        {
+            string id="skycity/"+building+"/"+(choice%3+3);
+            return live.TryGetValue(id,out var room)?room.root.GetComponentsInChildren<Seat>():System.Array.Empty<Seat>();
+        }
+        internal bool TrySkyVisit(string building,int choice,out Vector3 point,out int floor)
+        {
+            string id="skycity/"+building+"/"+(choice%3+3);
+            if(live.TryGetValue(id,out var room))
+            {point=room.root.transform.TransformPoint(new Vector3(room.d.doorOffset,.04f,3.2f));floor=choice%3==2?1:0;return true;}
+            point=default;floor=0;return false;
         }
 
         internal bool RegisterElevated(StoreData d, float elevation) => elevated.TryAdd(d.id, (d, elevation));
@@ -69,9 +89,11 @@ namespace ScallywagNights.World
             if (current == room) current = null;
             RemoveShopper(room);
             live.Remove(room.d.id);
+            if(room.d.id.StartsWith("skycity/",System.StringComparison.Ordinal))SkyNavigationRevision++;
             Destroy(room.root);
             if (room.signMaterial) Destroy(room.signMaterial);
             if (room.signTexture) Destroy(room.signTexture);
+            if (room.owned != null) foreach (var m in room.owned) if (m) Destroy(m);
         }
 
         void OnDestroy()
@@ -142,11 +164,13 @@ namespace ScallywagNights.World
                     l.nextShopper = Time.time + Random.Range(3f, 8f);
                     TryCreateShopper(l, people);
                 }
-                bool near = l.shopper != null && AtDoor(t, l.shopper.model.transform.position);
-                if (!near) foreach (var q in people) { if (AtDoor(t, q)) { near = true; break; } }
+                bool near = l.shopper != null && AtDoor(t, l.shopper.model.transform.position,l.d.doorOffset);
+                if (!near) foreach (var q in people) { if (AtDoor(t, q,l.d.doorOffset)) { near = true; break; } }
+                if (!near && l.d.id.StartsWith("skycity/",System.StringComparison.Ordinal)) foreach(var q in SkyResidences.Walkers()) { if(AtDoor(t,q,l.d.doorOffset)){near=true;break;} }
+                if (!near && l.d.category == "nightclub") foreach (var q in ClubLife.Walkers()) { if (AtDoor(t, q,l.d.doorOffset)) { near = true; break; } }
                 l.open = Mathf.MoveTowards(l.open, near ? 1 : 0, Time.deltaTime * 2.2f);
                 float slide = Mathf.SmoothStep(0, 1, l.open) * 1.0f;
-                if (l.doorL) { l.doorL.localPosition = new Vector3(-0.5f - slide, l.doorL.localPosition.y, l.doorL.localPosition.z); l.doorR.localPosition = new Vector3(0.5f + slide, l.doorR.localPosition.y, l.doorR.localPosition.z); }
+                if (l.doorL) { l.doorL.localPosition = new Vector3(l.d.doorOffset -0.5f - slide, l.doorL.localPosition.y, l.doorL.localPosition.z); l.doorR.localPosition = new Vector3(l.d.doorOffset +0.5f + slide, l.doorR.localPosition.y, l.doorR.localPosition.z); }
                 if (l.shopper != null) UpdateShopper(l, people, distance);
                 var pl = t.InverseTransformPoint(p); bool inL = pl.z > 0.3f && pl.z < l.d.depth && Mathf.Abs(pl.x) < l.d.width / 2 && pl.y >= -0.5f && pl.y < 3;
                 if (inL) inside = l;
@@ -183,10 +207,10 @@ namespace ScallywagNights.World
                 GameState.Prompt == "E / Y · Override skyline campaigns") GameState.Prompt = "";
         }
 
-        static bool AtDoor(Transform store, Vector3 point)
+        static bool AtDoor(Transform store, Vector3 point,float doorOffset=0)
         {
             var local = store.InverseTransformPoint(point);
-            return Mathf.Abs(local.x) < 2.6f && local.z > -3.2f && local.z < 2.4f && Mathf.Abs(local.y) < 3f;
+            return Mathf.Abs(local.x-doorOffset) < 2.6f && local.z > -3.2f && local.z < 2.4f && Mathf.Abs(local.y) < 3f;
         }
 
         static bool ShopperFloor(ref Vector3 feet)
@@ -211,19 +235,19 @@ namespace ScallywagNights.World
         void TryCreateShopper(Live room, List<Vector3> people)
         {
             var store = room.root.transform;
-            var outside = store.TransformPoint(new Vector3(0, .04f, -1.7f));
-            var inside = store.TransformPoint(new Vector3(0, .04f, .85f));
+            var outside = store.TransformPoint(new Vector3(room.d.doorOffset, .04f, -1.7f));
+            var inside = store.TransformPoint(new Vector3(room.d.doorOffset, .04f, .85f));
             if ((outside.y < 12f && StreetLights.InTravelLane(outside)) ||
                 !ShopperFloor(ref outside) || !ShopperFloor(ref inside) || !ShopperClear(outside, outside)) return;
 
             foreach (var person in people)
                 if ((person - outside).sqrMagnitude < 2.25f) return;
 
-            var browse = store.TransformPoint(new Vector3(0, .04f, 3.2f));
+            var browse = store.TransformPoint(new Vector3(room.d.doorOffset, .04f, 3.2f));
             if (!ShopperFloor(ref browse) || !ShopperClear(inside, browse)) return;
 
             var catalog = CharacterCatalog.Instance;
-            var id = catalog?.PickCivilianStaff(shopperRandom);
+            var id = catalog?.PickCivilianStaff(shopperRandom, room.d.id.StartsWith("skycity/", System.StringComparison.Ordinal));
             if (id == null) return;
             var model = catalog.Spawn(id, outside, store.rotation, store);
             if (!model) return;
@@ -252,7 +276,8 @@ namespace ScallywagNights.World
             var model = visitor.model.transform;
             var feet = model.position;
             var goal = visitor.route[visitor.target];
-            if ((goal - feet).sqrMagnitude < .0025f)
+            var arrival = goal - feet;
+            if (arrival.x * arrival.x + arrival.z * arrival.z < .0025f && Mathf.Abs(arrival.y) < .5f)
             {
                 if (visitor.target == 2 && !visitor.leaving)
                 {
@@ -278,7 +303,7 @@ namespace ScallywagNights.World
             float dt = Time.deltaTime;
             var facing = goal - feet;
             facing.y = 0;
-            var desired = Quaternion.LookRotation(facing);
+            var desired = facing.sqrMagnitude > .000001f ? Quaternion.LookRotation(facing) : model.rotation;
             model.rotation = Quaternion.RotateTowards(model.rotation, desired, 330f * dt);
             float speed = Mathf.MoveTowards(visitor.speed, 1.35f, 4f * dt);
             var next = Vector3.MoveTowards(feet, goal, speed * dt);
@@ -365,18 +390,21 @@ namespace ScallywagNights.World
             root.transform.SetPositionAndRotation(at,Quaternion.LookRotation(fwd));
             var l = new Live { d = d, root = root };
             bool brickellFrontage = d.zone == 1 && elevation < 2f;
-            float W = d.width, D = Mathf.Max(6, d.depth), H = Mathf.Clamp(d.height, 3.1f, 4.1f), top = 4.2f;
+            bool skyCity = d.id.StartsWith("skycity/", System.StringComparison.Ordinal);
+            float W = d.width, D = Mathf.Max(6, d.depth), H = Mathf.Clamp(d.height, 3.1f, skyCity ? 7.5f : 4.1f), top = skyCity ? H + .4f : 4.2f;
             var rnd = new System.Random(d.seed + 7);
             var wall = a.storeWalls[rnd.Next(a.storeWalls.Length)];
             Transform R = root.transform;
             // shell
-            Box(R, new Vector3(0, 0.01f, D / 2), new Vector3(W, 0.06f, D), a.storeFloor, true);
+            var floorSurface=Box(R, new Vector3(0, 0.01f, D / 2), new Vector3(W, 0.06f, D), a.storeFloor, true);
+            if(skyCity){floorSurface.AddComponent<SkyWalkable>();SkyNavigationRevision++;}
             Box(R, new Vector3(0, H + 0.05f, D / 2), new Vector3(W, 0.1f, D), d.category == "nightclub" ? a.storeWalls[9] : a.storeCeiling, false);
-            Box(R, new Vector3(-W / 2 + 0.06f, H / 2, D / 2), new Vector3(0.12f, H, D), d.id == SkyportTower.StorePrefix + "3" ? a.storeGlass : wall, true);
-            Box(R, new Vector3(W / 2 - 0.06f, H / 2, D / 2), new Vector3(0.12f, H, D), wall, true);
-            Box(R, new Vector3(0, H / 2, D - 0.06f), new Vector3(W, H, 0.12f), wall, true);
+            Box(R, new Vector3(-W / 2 + 0.06f, H / 2, D / 2), new Vector3(0.12f, H, D), d.panoramaSides || d.id == SkyportTower.StorePrefix + "3" ? a.storeGlass : wall, true);
+            Box(R, new Vector3(W / 2 - 0.06f, H / 2, D / 2), new Vector3(0.12f, H, D), d.panoramaSides ? a.storeGlass : wall, true);
+            Box(R, new Vector3(0, H / 2, D - 0.06f), new Vector3(W, H, 0.12f), d.panoramaRear ? a.storeGlass : wall, true);
+            bool bodega = (d.category == "convenience" || BodegaInterior.Fits(d.category)) && BodegaInterior.Ready;   // fitted out from the modelled kit
             // ceiling light panels
-            if (d.category != "nightclub") for (float z = 2.2f; z < D - 1; z += 3.2f) for (float x = -W / 2 + 2.2f; x < W / 2 - 1.2f; x += 3.6f) Box(R, new Vector3(x, H - 0.02f, z), new Vector3(1.2f, 0.04f, 0.6f), a.storePanel, false);
+            if (d.category != "nightclub" && !bodega) for (float z = 2.2f; z < D - 1; z += 3.2f) for (float x = -W / 2 + 2.2f; x < W / 2 - 1.2f; x += 3.6f) Box(R, new Vector3(x, H - 0.02f, z), new Vector3(1.2f, 0.04f, 0.6f), a.storePanel, false);
             // fascia and sign above the shopfront, up to the building's ground-floor line
             Box(R, new Vector3(0, (H + top) / 2, -0.05f), new Vector3(W, top - H + 0.02f, 0.3f), a.storeTrim, true);
             var col = SignColour.TryGetValue(d.category, out var sc) ? sc : Color.HSVToRGB((d.seed % 360) / 360f, 0.55f, 1);
@@ -384,26 +412,33 @@ namespace ScallywagNights.World
             if (d.id == SkyportTower.StorePrefix + "2") col = new Color(1f, .75f, .27f);
             if (d.id == SkyportTower.StorePrefix + "3") col = new Color(1f, .28f, .67f);
             if (d.category == "nightclub") col = ClubVenue.SignColour(d.zone);   // clubs wear their district's territory colour
-            var tex = PixelFont.CreateTexture(d.name, col, new Color(0.02f, 0.02f, 0.025f));
-            float sh = Mathf.Min(top - H - 0.1f, 0.75f), sw = Mathf.Min(W * 0.86f, sh * tex.width / tex.height); sh = sw * tex.height / tex.width;
-            var sign = GameObject.CreatePrimitive(PrimitiveType.Quad); Destroy(sign.GetComponent<Collider>()); sign.name = "Sign";
-            sign.transform.SetParent(R, false); sign.transform.localPosition = new Vector3(0, (H + top) / 2, -0.21f); sign.transform.localRotation = Quaternion.identity; sign.transform.localScale = new Vector3(sw, sh, 1);
-            var sm = new Material(a.portBlue); sm.SetTexture("_UnlitColorMap", tex); sm.SetColor("_UnlitColor", Color.white * 2.6f); sign.GetComponent<Renderer>().sharedMaterial = sm; sign.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
-            l.signMaterial = sm; l.signTexture = tex;
+            if(skyCity || BusinessSignage.PilotEligible(d))BusinessSignage.Build(R,d,W,H,top);
+            else
+            {
+                var tex = PixelFont.CreateTexture(d.name, col, new Color(0.02f, 0.02f, 0.025f));
+                float sh = Mathf.Min(top - H - 0.1f, 0.75f), sw = Mathf.Min(W * 0.86f, sh * tex.width / tex.height); sh = sw * tex.height / tex.width;
+                var sign = GameObject.CreatePrimitive(PrimitiveType.Quad); Destroy(sign.GetComponent<Collider>()); sign.name = "Sign";
+                sign.transform.SetParent(R, false); sign.transform.localPosition = new Vector3(0, (H + top) / 2, -0.21f); sign.transform.localRotation = Quaternion.identity; sign.transform.localScale = new Vector3(sw, sh, 1);
+                var sm = new Material(a.portBlue); sm.SetTexture("_UnlitColorMap", tex); sm.SetColor("_UnlitColor", Color.white * 2.6f); sign.GetComponent<Renderer>().sharedMaterial = sm; sign.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+                l.signMaterial = sm; l.signTexture = tex;
+            }
             // shopfront: glass either side of a 2 m sliding door, slim frames
             float dh = Mathf.Min(2.4f, H - 0.2f);
-            Glass(R, -W / 2, -1.0f, H); Glass(R, 1.0f, W / 2, H);
-            Box(R, new Vector3(0, (dh + H) / 2, 0), new Vector3(2.0f, H - dh, 0.08f), a.storeGlass, false);
-            Box(R, new Vector3(0, dh + 0.03f, 0), new Vector3(2.1f, 0.07f, 0.12f), a.storeTrim, false);
-            foreach (float x in new[] { -W / 2 + 0.04f, -1.03f, 1.03f, W / 2 - 0.04f }) Box(R, new Vector3(x, H / 2, 0), new Vector3(0.07f, H, 0.12f), a.storeTrim, true);
+            Glass(R, -W / 2, d.doorOffset-1.0f, H); Glass(R, d.doorOffset+1.0f, W / 2, H);
+            Box(R, new Vector3(d.doorOffset, (dh + H) / 2, 0), new Vector3(2.0f, H - dh, 0.08f), a.storeGlass, false);
+            Box(R, new Vector3(d.doorOffset, dh + 0.03f, 0), new Vector3(2.1f, 0.07f, 0.12f), a.storeTrim, false);
+            foreach (float x in new[] { -W / 2 + 0.04f, d.doorOffset-1.03f, d.doorOffset+1.03f, W / 2 - 0.04f }) Box(R, new Vector3(x, H / 2, 0), new Vector3(0.07f, H, 0.12f), a.storeTrim, true);
             Box(R, new Vector3(0, 0.05f, 0), new Vector3(W, 0.1f, 0.14f), a.storeTrim, false);
-            l.doorL = Door(R, -0.5f, dh); l.doorR = Door(R, 0.5f, dh);
+            l.doorL = Door(R, d.doorOffset-0.5f, dh,true); l.doorR = Door(R, d.doorOffset+0.5f, dh,false);
+            if(skyCity){l.doorL.gameObject.AddComponent<SkyDynamicDoor>();l.doorR.gameObject.AddComponent<SkyDynamicDoor>();}
             if (brickellFrontage && W >= 3.6f)
             {
-                float displayWidth = (W - 2.14f) * .5f;
                 for (int side = -1; side <= 1; side += 2)
                 {
-                    float x = side * (1.07f + displayWidth * .5f);
+                    float left=side<0?-W/2:d.doorOffset+1.07f;
+                    float right=side<0?d.doorOffset-1.07f:W/2;
+                    float displayWidth=right-left;if(displayWidth<.1f)continue;
+                    float x=(left+right)/2;
                     Box(R, new Vector3(x, .19f, -.043f), new Vector3(displayWidth, .23f, .075f), a.metalDark, false);
                     Box(R, new Vector3(x, .32f, -.048f), new Vector3(displayWidth, .055f, .10f), a.storeTrim, false);
                     Box(R, new Vector3(x, dh + .17f, -.048f), new Vector3(displayWidth, .07f, .12f), a.storeTrim, false);
@@ -412,9 +447,10 @@ namespace ScallywagNights.World
             if (d.category == "nightclub")
             {
                 // A full venue instead of a shop: its own lighting, crowd and music. Rope line and door security outside.
-                ClubVenue.Build(R, d, W, D, H, a, rnd);
-                foreach (float x in new[] { -2.4f, -4.2f, 2.4f, 4.2f }) if (Mathf.Abs(x) < W / 2) Box(R, new Vector3(x, 0.5f, -1.4f), new Vector3(0.1f, 1.0f, 0.1f), a.storeTrim, true);
-                Box(R, new Vector3(-3.3f, 0.85f, -1.4f), new Vector3(1.8f, 0.05f, 0.05f), a.signalRed, false); Box(R, new Vector3(3.3f, 0.85f, -1.4f), new Vector3(1.8f, 0.05f, 0.05f), a.signalRed, false);
+                var venue = ClubVenue.Build(R, d, W, D, H, a, rnd);
+                if (venue.CounterLocal.HasValue) l.counter = venue.CounterLocal.Value;
+                if (!BodegaInterior.IsOchoNights(d)) foreach (float x in new[] { -2.4f, -4.2f, 2.4f, 4.2f }) if (Mathf.Abs(x) < W / 2) Box(R, new Vector3(x, 0.5f, -1.4f), new Vector3(0.1f, 1.0f, 0.1f), a.storeTrim, true);
+                if (!BodegaInterior.IsOchoNights(d)) { Box(R, new Vector3(-3.3f, 0.85f, -1.4f), new Vector3(1.8f, 0.05f, 0.05f), a.signalRed, false); Box(R, new Vector3(3.3f, 0.85f, -1.4f), new Vector3(1.8f, 0.05f, 0.05f), a.signalRed, false); }
                 var cc = CharacterCatalog.Instance;
                 var security = cc?.PickCivilianStaff(rnd);
                 if (security != null)
@@ -424,13 +460,20 @@ namespace ScallywagNights.World
                 }
                 return l;
             }
-            // interior fit-out from the original business catalog
-            Furnish(R, d, W, D, H, rnd, l);
+            // interior fit-out: bodegas from the modelled kit, everything else from the original business catalog
+            if (bodega)
+            {
+                var fit = d.category == "convenience" ? BodegaInterior.Build(R, d, W, D, H, d.zone) : BodegaInterior.BuildShop(R, d, W, D, H, d.zone);
+                l.counter = fit.counter; l.clerk = fit.clerk; l.clerkYaw = fit.clerkYaw; l.owned = fit.owned;
+                l.lights = fit.lights.ToArray();
+            }
+            else Furnish(R, d, W, D, H, rnd, l);
             // lights
             var lights = new List<Light>();
+            if (bodega) lights.AddRange(l.lights);
             var warm = d.category == "bar" || d.category == "restaurant" || d.category == "cigar" || d.category == "cafeteria" || d.category == "bakery";
             var club = d.category == "nightclub";
-            for (int k = 0; k < 2; k++)
+            for (int k = 0; k < (bodega ? 0 : 2); k++)
             {
                 var lg = new GameObject("Store Light"); lg.transform.SetParent(R, false); lg.transform.localPosition = new Vector3((k == 0 ? -1 : 1) * W * 0.22f, H - 0.3f, D * (k == 0 ? 0.3f : 0.65f));
                 var li = lg.AddComponent<Light>(); li.type = LightType.Point; li.range = Mathf.Max(W, D) * 0.8f; li.lightUnit = LightUnit.Lumen; li.intensity = club ? 450 : 650; li.shadows = LightShadows.None;
@@ -456,8 +499,8 @@ namespace ScallywagNights.World
             var cast = CharacterCatalog.Instance;
             if (cast != null)
             {
-                var clerk = cast.PickCivilianStaff(rnd);
-                var go = clerk == null ? null : cast.Spawn(clerk, R.TransformPoint(l.clerk), R.rotation * Quaternion.Euler(0, 180, 0), R);
+                var clerk = cast.PickCivilianStaff(rnd, d.id.StartsWith("skycity/", System.StringComparison.Ordinal));
+                var go = clerk == null ? null : cast.Spawn(clerk, R.TransformPoint(l.clerk), R.rotation * Quaternion.Euler(0, l.clerkYaw, 0), R);
                 if (go) { foreach (var smr in go.GetComponentsInChildren<SkinnedMeshRenderer>()) smr.shadowCastingMode = ShadowCastingMode.Off; var an = go.GetComponentInChildren<Animator>(); if (an) an.SetBool("Talk", rnd.Next(2) == 0); }
                 if (go && elevation > 40f) go.name = d.id.StartsWith("sky/scallywag-empire/")
                     ? "Executive attendant" : "Sky Commerce attendant";
@@ -479,11 +522,11 @@ namespace ScallywagNights.World
             for (float x = x0 + 2.4f; x < x1 - 0.5f; x += 2.4f) Box(R, new Vector3(x, H / 2, 0), new Vector3(0.05f, H, 0.08f), a.storeTrim, false);   // mullions
         }
 
-        Transform Door(Transform R, float x, float h)
+        Transform Door(Transform R, float x, float h,bool left)
         {
             var g = new GameObject("Door"); g.transform.SetParent(R, false); g.transform.localPosition = new Vector3(x, h / 2, 0.05f);
             var pane = Box(g.transform, Vector3.zero, new Vector3(1.0f, h, 0.04f), a.storeGlass, true); pane.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
-            Box(g.transform, new Vector3(x < 0 ? 0.47f : -0.47f, 0, 0), new Vector3(0.05f, h, 0.07f), a.storeTrim, false);
+            Box(g.transform, new Vector3(left ? 0.47f : -0.47f, 0, 0), new Vector3(0.05f, h, 0.07f), a.storeTrim, false);
             Box(g.transform, new Vector3(0, 0.1f * 0, 0.03f), new Vector3(0.04f, 0.5f, 0.03f), a.storeTrim, false);
             var rb = g.AddComponent<Rigidbody>(); rb.isKinematic = true;
             return g.transform;

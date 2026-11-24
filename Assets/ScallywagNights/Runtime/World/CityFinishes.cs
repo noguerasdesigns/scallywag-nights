@@ -25,13 +25,14 @@ namespace ScallywagNights.World
             {
                 if (kind == 2) return Apply(source, Finish.Turf);
                 if (kind == 3) return Apply(source, Finish.Asphalt);
-                if (kind == 4) return Apply(source, Finish.Silver);
+                if (kind == 4) return Apply(source, Finish.Sidewalk);   // Brickell: real concrete flags, not brushed metal
             }
 
             if (sub is 2 or 3 or 4 or 5 or 6)
             {
                 if (kind == 2 && sub == 6) return Apply(source, Finish.Apron);
                 if (kind == 2 && sub == 4) return Apply(source, Finish.Turf);
+                if (kind == 2) return Apply(source, Finish.Apron);      // vacant lots and yards: broken concrete and dirt, not a flat colour
                 if (kind == 3) return Apply(source, Finish.Asphalt);
                 if (kind == 4) return Apply(source, Finish.Sidewalk);
             }
@@ -57,12 +58,12 @@ namespace ScallywagNights.World
             if (materials.TryGetValue((source, finish), out var material)) return material;
             if (!textures.TryGetValue(finish, out var maps)) textures[finish] = maps = Generate(finish);
             material = new Material(source) { name = source.name + " · " + finish };
-            float tiling = finish switch { Finish.Marble => .48f, Finish.Stone => .75f, Finish.Water => .28f, Finish.Textile => 1.35f, Finish.Turf => .17f, Finish.Apron => .12f, _ => .32f };
+            float tiling = finish switch { Finish.Marble => .48f, Finish.Stone => .75f, Finish.Water => .28f, Finish.Textile => 1.35f, Finish.Turf => .07f, Finish.Apron => .05f, Finish.Asphalt => .085f, Finish.Sidewalk => .25f, _ => .32f };   // metres: asphalt 12 m, flags 4 m
             material.SetTexture("_BaseColorMap", maps.color);
             material.SetTextureScale("_BaseColorMap", Vector2.one * tiling);
             material.SetTexture("_NormalMap", maps.normal);
             material.SetTexture("_MaskMap", maps.mask);
-            material.SetFloat("_NormalScale", finish == Finish.Water ? .48f : finish == Finish.Marble ? .29f : .6f);
+            material.SetFloat("_NormalScale", finish == Finish.Water ? .48f : finish == Finish.Marble ? .29f : finish is Finish.Asphalt or Finish.Sidewalk ? 1f : .6f);
             material.SetFloat("_MetallicRemapMin", 0);
             material.SetFloat("_MetallicRemapMax", 1);
             material.SetFloat("_SmoothnessRemapMin", 0);
@@ -74,6 +75,8 @@ namespace ScallywagNights.World
                 Finish.Sidewalk when source.name.EndsWith("z3") => new Color(.87f, .83f, .76f),
                 Finish.Sidewalk when source.name.EndsWith("z5") => new Color(.98f, .91f, .82f),
                 Finish.Sidewalk when source.name.EndsWith("z6") => new Color(.82f, .88f, .89f),
+                Finish.Sidewalk when source.name.EndsWith("z1") => new Color(.95f, .94f, .92f),
+                Finish.Apron => new Color(.78f, .74f, .70f),
                 _ => Color.white
             };
             material.SetColor("_BaseColor", tint);
@@ -82,97 +85,122 @@ namespace ScallywagNights.World
             return material;
         }
 
+        // Street surfaces at 512 px over several metres, so the repeat is not visible from the street:
+        // asphalt with aggregate, patched seams, cracks, oil stains and standing water after rain (mirror-smooth puddles,
+        // darker wet ground around them); concrete sidewalk flags with joints, per-slab colour, chewing-gum spots and damp.
         static Maps Generate(Finish finish)
         {
-            const int size = 128;
+            int size = finish is Finish.Asphalt or Finish.Sidewalk or Finish.Turf or Finish.Apron ? 512 : 256;
             var heights = new float[size * size];
             var colors = new Color32[heights.Length];
             var masks = new Color32[heights.Length];
             var normals = new Color32[heights.Length];
+            float Fbm(int x, int y, int step, int oct, uint seed) { float s = 0, a = .5f, n = 0; for (int o = 0; o < oct && step >= 1; o++) { s += Noise(x, y, step, size, seed + (uint)o * 101) * a; n += a; a *= .5f; step /= 2; } return s / n; }
             for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
             {
                 int i = y * size + x;
                 float u = (float)x / size, v = (float)y / size;
-                float broad = Noise(x, y, 32, size, 11);
-                float grit = Noise(x, y, 2, size, 31);
+                float broad = Fbm(x, y, size / 4, 3, 11);
+                float grit = Noise(x, y, 2, size, 31) * .6f + Noise(x, y, 1, size, 37) * .4f;
                 float pores = Noise(x, y, 1, size, 71);
-                float tint, roughness, metal = 0;
+                float tint, roughness, metal = 0; float r = 1, g = 1, b = 1;
                 switch (finish)
                 {
                     case Finish.Asphalt:
-                        tint = .115f + grit * .10f + broad * .085f;
-                        roughness = .69f - Mathf.SmoothStep(0, .32f, broad) * .58f;
-                        heights[i] = grit * .18f + pores * .13f;
+                    {
+                        float stones = Mathf.Pow(Noise(x, y, 3, size, 91), 3f);                     // light aggregate chips
+                        float puddleField = Fbm(x, y, size / 4, 4, 404);
+                        float puddle = Mathf.SmoothStep(.60f, .66f, puddleField);                    // standing water
+                        float damp = Mathf.SmoothStep(.46f, .62f, puddleField);                      // wet halo round it
+                        float crackField = Fbm(x, y, size / 8, 3, 515);
+                        float crack = Mathf.Clamp01(1f - Mathf.Abs(crackField - .5f) / .006f) * Mathf.SmoothStep(.45f, .7f, Fbm(x, y, size / 4, 2, 77));
+                        float oil = Mathf.SmoothStep(.70f, .78f, Fbm(x, y, size / 16, 3, 616));
+                        float patch = Mathf.SmoothStep(.72f, .74f, Noise(x, y, size / 8, size, 818));  // patched repair squares
+                        tint = .085f + grit * .06f + stones * .09f + broad * .05f + patch * .025f;
+                        tint *= 1f - .45f * damp - .25f * oil; tint *= 1f - .65f * crack;
+                        roughness = Mathf.Lerp(.78f - broad * .12f, .32f, damp);
+                        roughness = Mathf.Lerp(roughness, .03f, puddle); roughness = Mathf.Lerp(roughness, .25f, oil * (1 - puddle)); roughness = Mathf.Max(roughness, crack * .9f);
+                        heights[i] = (grit * .22f + stones * .25f + pores * .1f) * (1f - puddle * .9f) - crack * .6f;
+                        r = .98f; b = 1.03f;
                         break;
+                    }
                     case Finish.Silver:
+                    {
                         float brush = Noise(x, y, 1, size, 53) * .22f + Noise(0, y, 1, size, 13) * .78f;
-                        tint = .46f + broad * .11f + brush * .075f;
-                        roughness = .54f + brush * .12f;
-                        metal = .21f;
-                        heights[i] = brush * .09f;
+                        tint = .46f + broad * .11f + brush * .075f; roughness = .54f + brush * .12f; metal = .21f; heights[i] = brush * .09f;
                         break;
+                    }
                     case Finish.Marble:
+                    {
                         float vein = Mathf.Pow(1f - Mathf.Abs(Mathf.Sin(2f * Mathf.PI * (u + v * 2f + broad * .38f))), 7f);
-                        tint = .82f - vein * .28f + grit * .04f;
-                        roughness = .18f + vein * .13f;
-                        heights[i] = grit * .025f;
+                        tint = .82f - vein * .28f + grit * .04f; roughness = .18f + vein * .13f; heights[i] = grit * .025f;
                         break;
+                    }
                     case Finish.Water:
-                        float a = 2f * Mathf.PI * (u * 3f + v * 2f);
-                        float b = 2f * Mathf.PI * (u * -2f + v * 5f);
-                        heights[i] = Mathf.Sin(a + 1.8f * Mathf.Sin(b) + broad * 3f) * .56f + Mathf.Sin(b + broad * 2f) * .25f;
-                        tint = .91f + broad * .09f;
-                        roughness = .16f + broad * .10f;
+                    {
+                        float a = 2f * Mathf.PI * (u * 3f + v * 2f), c = 2f * Mathf.PI * (u * -2f + v * 5f);
+                        heights[i] = Mathf.Sin(a + 1.8f * Mathf.Sin(c) + broad * 3f) * .56f + Mathf.Sin(c + broad * 2f) * .25f;
+                        tint = .91f + broad * .09f; roughness = .16f + broad * .10f;
                         break;
+                    }
                     case Finish.Textile:
+                    {
                         float weave = (1f + Mathf.Cos(u * Mathf.PI * 80f) * Mathf.Cos(v * Mathf.PI * 80f)) * .5f;
-                        tint = .48f + grit * .07f + weave * .035f;
-                        roughness = .86f;
-                        heights[i] = weave * .04f + pores * .02f;
+                        tint = .48f + grit * .07f + weave * .035f; roughness = .86f; heights[i] = weave * .04f + pores * .02f;
+                        r = 1; g = .91f; b = .75f;
                         break;
+                    }
                     case Finish.Turf:
-                        tint = .15f + broad * .085f + grit * .065f;
-                        roughness = .88f - broad * .08f;
-                        heights[i] = grit * .17f + pores * .16f;
+                    {
+                        float blades = Noise(x, y, 1, size, 141) * .5f + Noise(x, y, 2, size, 151) * .5f;
+                        float bare = Mathf.SmoothStep(.62f, .74f, Fbm(x, y, size / 8, 3, 161));      // worn, muddy patches
+                        tint = .12f + broad * .07f + blades * .09f;
+                        roughness = Mathf.Lerp(.86f, .55f, bare * .6f);
+                        heights[i] = blades * .3f + pores * .1f;
+                        r = Mathf.Lerp(.62f, 1.25f, bare); g = Mathf.Lerp(1f, .95f, bare); b = Mathf.Lerp(.45f, .78f, bare);
                         break;
+                    }
                     case Finish.Sidewalk:
-                        tint = .42f + broad * .16f + grit * .085f;
-                        roughness = .73f + grit * .14f;
-                        heights[i] = grit * .13f + pores * .13f;
+                    {
+                        const int slabs = 4;                                                     // 4 x 4 flags per tile (1 m flags at 4 m tiling)
+                        float fu = u * slabs, fv = v * slabs; int su = (int)fu, sv = (int)fv;
+                        float du = Mathf.Min(fu - su, 1 - (fu - su)), dv = Mathf.Min(fv - sv, 1 - (fv - sv));
+                        float joint = 1f - Mathf.SmoothStep(.008f, .022f, Mathf.Min(du, dv));
+                        float slab = Noise(su * 7, sv * 13, 1, 4096, 222);                      // each flag its own pour
+                        float gum = Mathf.Pow(Noise(x, y, 2, size, 333), 14f) > .35f ? 1f : 0f;
+                        float damp = Mathf.SmoothStep(.6f, .7f, Fbm(x, y, size / 4, 3, 444));
+                        tint = (.40f + slab * .09f + broad * .10f + grit * .06f) * (1f - joint * .45f) * (1f - gum * .35f) * (1f - damp * .3f);
+                        roughness = Mathf.Lerp(.78f + grit * .1f, .4f, damp); roughness = Mathf.Max(roughness, joint * .9f);
+                        heights[i] = grit * .12f + pores * .1f - joint * .5f + gum * .1f;
+                        b = 1.02f;
                         break;
+                    }
                     case Finish.Apron:
+                    {
                         float wear = Noise(x, y, 16, size, 207) * .6f + broad * .4f;
-                        tint = .30f + wear * .24f + grit * .07f;
-                        roughness = .68f + wear * .16f;
-                        heights[i] = grit * .13f + pores * .08f;
+                        tint = .30f + wear * .24f + grit * .07f; roughness = .68f + wear * .16f; heights[i] = grit * .13f + pores * .08f;
                         break;
+                    }
                     default:
-                        tint = .38f + broad * .14f + grit * .15f;
-                        roughness = .46f + grit * .19f;
-                        heights[i] = grit * .15f + pores * .11f;
+                        tint = .38f + broad * .14f + grit * .15f; roughness = .46f + grit * .19f; heights[i] = grit * .15f + pores * .11f;
                         break;
                 }
-                colors[i] = finish switch
-                {
-                    Finish.Textile => new Color(tint, tint * .91f, tint * .75f, 1),
-                    Finish.Turf => new Color(tint * .65f, tint, tint * .47f, 1),
-                    _ => new Color(tint * .98f, tint, tint * 1.035f, 1)
-                };
-                masks[i] = new Color(metal, 1, 1, 1 - roughness);
+                colors[i] = new Color(Mathf.Clamp01(tint * r), Mathf.Clamp01(tint * g), Mathf.Clamp01(tint * b), 1);
+                masks[i] = new Color(metal, 1, 1, 1 - Mathf.Clamp01(roughness));
             }
-            float Height(int x, int y) => heights[(y & (size - 1)) * size + (x & (size - 1))];
+            float Height(int x, int y) => heights[((y % size + size) % size) * size + ((x % size + size) % size)];
+            float strength = size >= 512 ? 2.2f : 1f;
             for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
             {
-                var n = new Vector3(Height(x - 1, y) - Height(x + 1, y),
-                    Height(x, y - 1) - Height(x, y + 1), 1f).normalized;
+                var n = new Vector3((Height(x - 1, y) - Height(x + 1, y)) * strength, (Height(x, y - 1) - Height(x, y + 1)) * strength, 1f).normalized;
                 normals[y * size + x] = new Color(n.x * .5f + .5f, n.y * .5f + .5f, n.z * .5f + .5f, 1);
             }
             Texture2D Upload(string label, Color32[] values, bool linear)
             {
                 var texture = new Texture2D(size, size, TextureFormat.RGBA32, true, linear)
-                { name = finish + " " + label, wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Trilinear, anisoLevel = 8 };
+                { name = finish + " " + label, wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Trilinear, anisoLevel = 16 };
                 texture.SetPixels32(values);
                 texture.Apply(true, true);
                 return texture;

@@ -10,6 +10,8 @@ namespace ScallywagNights.World
     internal sealed class SkydeckDestinations : MonoBehaviour
     {
         Transform office, chamber;
+        SkydeckOfficeGathering gathering;
+        static readonly Vector3 PreviousTrack = new(3.1f, 0, -4.35f), NextTrack = new(6.5f, 0, -4.35f);
         internal Transform ArrivalChamber => chamber;
         MirrorCity mirror;
         Vector3 officeLobby, portalLobby;
@@ -37,6 +39,12 @@ namespace ScallywagNights.World
             officeLobby = landmark.TowerLocal(151, 110.1f, 18f);
             portalLobby = landmark.TowerLocal(170, 110.1f, 14f);
             office = BuildRoom("Scallywag Executive Office", landmark.TowerLocal(174, 119f, 2f), 21, 16, 5.8f, assets, true);
+            gathering = office.gameObject.AddComponent<SkydeckOfficeGathering>();
+            gathering.Build(assets);
+            Box(office, "Previous track console", PreviousTrack + Vector3.up * .48f, new(.85f, .96f, .57f), assets.metalDark, assets);
+            Box(office, "Previous track light", PreviousTrack + Vector3.up * .98f, new(.31f, .05f, .32f), assets.neonPink, assets, false);
+            Box(office, "Next track console", NextTrack + Vector3.up * .48f, new(.85f, .96f, .57f), assets.metalDark, assets);
+            Box(office, "Next track light", NextTrack + Vector3.up * .98f, new(.31f, .05f, .32f), assets.neonCyan, assets, false);
             chamber = BuildRoom("Black Slab · Arrival Chamber", ship + Vector3.up * 3f, 28, 22, 7f, assets, false);
             chamber.gameObject.AddComponent<MothershipLaboratory>().Build(assets);
             mirror = chamber.gameObject.AddComponent<MirrorCity>();
@@ -82,12 +90,14 @@ namespace ScallywagNights.World
             room.position = origin;
             var trim = vip ? OfficeMaterial(a.concrete, "Brushed champagne brass", new(.55f, .38f, .21f), .76f, .54f) : a.neonCyan;
             var wall = vip ? OfficeMaterial(a.concrete, "Dark walnut", new(.16f, .077f, .038f), 0, .37f) : a.metalDark;
+            Material glazing = vip ? OfficeMaterial(a.storeGlass, "Clear panoramic skyline glazing",
+                new Color(.93f, .98f, 1f, .075f), 0, .92f) : a.storeGlass;
             void Part(string label, Vector3 at, Vector3 size, Material material, bool solid = true) =>
                 Box(room, label, at, size, material, a, solid);
             Part("Floor", new(0, -.18f, 0), new(width, .36f, depth), a.storeFloor);
             Part("Ceiling", new(0, height, 0), new(width, .28f, depth), wall);
             Part("Entrance wall", new(0, height / 2f, -depth / 2f), new(width, height, .32f), wall);
-            if (vip) Part("Far wall", new(0, height / 2f, depth / 2f), new(width, height, .32f), a.storeGlass);
+            if (vip) Part("Far wall", new(0, height / 2f, depth / 2f), new(width, height, .12f), glazing);
             else
             {
                 float shoulder = (width - 6f) / 2f;
@@ -100,7 +110,7 @@ namespace ScallywagNights.World
             {
                 if (vip || side > 0)
                     Part("Side wall", new(side * width / 2f, height / 2f, 0), new(.24f, height, depth),
-                        vip ? a.storeGlass : wall);
+                        vip ? glazing : wall);
                 else
                 {
                     float section = (depth - 6f) / 2f;
@@ -156,6 +166,12 @@ namespace ScallywagNights.World
                         Part("Leather sofa arm", new(6f + end * 1.92f, .8f, side * 2f),
                             new(.28f, .35f, 1.20f), upholstery, false);
                     Part("Upholstered back", new(6f, .81f, side * 2.56f), new(4f, .62f, .25f), upholstery);
+                    var anchor = new GameObject("Executive shared sofa seats").transform;
+                    anchor.SetParent(room, false);
+                    var seating = anchor.gameObject.AddComponent<Seat>();seating.pose=SeatPose.Sofa;
+                    seating.facing=side>0?180:0;
+                    seating.positions=new[]{new Vector3(4.78f,.7275f,side*1.55f),new Vector3(6,.7275f,side*1.55f),new Vector3(7.22f,.7275f,side*1.55f)};
+                    seating.entry=seating.exit=new Vector3(6,0,side*.9f);
                 }
                 Part("Lounge table", new(6f, .32f, 0), new(2.1f, .64f, 1f), trim);
             }
@@ -200,6 +216,20 @@ namespace ScallywagNights.World
             }
             else if (Near(at, portalLobby)) Offer(player, "Enter the Black Slab mothership", chamberReturn + Vector3.forward * 3f, 0);
             else if (Near(at, officeReturn)) Offer(player, "Return to the Skydeck", officeLobby + Vector3.right * 2.5f, 90);
+            else if (gathering && ExecutiveAccess(player.GetComponent<Actor>()))
+            {
+                if (Near(at, office.TransformPoint(PreviousTrack)) || Near(at, office.TransformPoint(NextTrack)))
+                {
+                    bool previous = (at - office.TransformPoint(PreviousTrack)).sqrMagnitude <
+                        (at - office.TransformPoint(NextTrack)).sqrMagnitude;
+                    if (gathering.TrackCount == 0) { ShowPrompt("Office music library is empty"); return; }
+                    ShowPrompt("E / Y · " + (previous ? "Previous track" : "Next track") +
+                        (string.IsNullOrEmpty(gathering.NowPlaying) ? "" : " · " + gathering.NowPlaying));
+                    if (GameInput.Interact.WasPressedThisFrame()) gathering.ChangeTrack(previous ? -1 : 1);
+                    return;
+                }
+                if (Near(at, chamberReturn)) Offer(player, "Return to the Skydeck", portalLobby + Vector3.left * 2.5f, 270);
+            }
             else if (Near(at, chamberReturn)) Offer(player, "Return to the Skydeck", portalLobby + Vector3.left * 2.5f, 270);
         }
 

@@ -24,8 +24,8 @@ namespace ScallywagNights.Traffic
         public float simRadius = 380, hover = 1.5f;
         public static TrafficSystem Instance { get; private set; }
 
-        public class Lane { public int id; public Vector3[] pts; public float[] cum; public float length, speed; public int startNode, endNode; public List<int> next = new List<int>(); public bool police, main; public int zone; public float heading, deck; public int layer; public string road; }
-        public class Car { public List<int> route; public int routeAt; public float stopS = -1; public bool arrived, cab, hold; public int lane; public float s, v, wait; public Transform t; public GameObject rider; public bool police, active; public Vector3 pos, fwd; public float len = 4.6f;
+        public class Lane { public int id; public Vector3[] pts; public float[] cum; public float length, speed; public int startNode, endNode; public List<int> next = new List<int>(); public bool police, main, surveyed; public int zone; public float heading, deck; public int layer; public string road; }
+        public class Car { public string faction=Game.Factions.Civilian; public List<int> route; public int routeAt; public float stopS = -1; public bool arrived, cab, hold; public int lane; public float s, v, wait; public Transform t; public GameObject rider; public bool police, active; public Vector3 pos, fwd; public float len = 4.6f;
             internal int planned = -1;
             internal float turnS, stoppedAt = -1, recoveryLeft, nextRecovery, parkedAt, pendingTime, ground;
             internal bool emergency, parking;
@@ -124,12 +124,12 @@ namespace ScallywagNights.Traffic
                 int first = 0, last = r.pts.Length / 2 - 1;
                 for (int i = 1; i <= last; i++)
                 {
-                    if (i != last && shared[(Key(r.pts[i * 2], r.pts[i * 2 + 1]), r.layer)] < 2) continue;
+                    if (i != last && shared[(Key(r.pts[i * 2], r.pts[i * 2 + 1]), r.layer)] < 2 && !CoastalInfrastructure.MappedJunction(r.pts[i*2],r.pts[i*2+1])) continue;
                     var pts = new Vector3[i - first + 1];
                     // The Unity converter writes all drivable road surfaces at 0.04 m.
                     // Preserve the source deck and layer separately for topology.
                     for (int j = first; j <= i; j++)
-                        pts[j - first] = new Vector3(r.pts[j * 2], 0.04f, r.pts[j * 2 + 1]);
+                        pts[j - first] = new Vector3(r.pts[j * 2], r.elevations!=null&&j<r.elevations.Length?r.elevations[j]:.04f, r.pts[j * 2 + 1]);
                     first = i;
                     int a = NodeOf(pts[0]), b = NodeOf(pts[pts.Length - 1]);
                     bool main = MainRoads.Contains(r.highway);
@@ -175,7 +175,8 @@ namespace ScallywagNights.Traffic
                     // continuations or mapped ramps may connect different elevations.
                     bool ramp = l.road.EndsWith("_link") || exit.road.EndsWith("_link") ||
                         l.road.Length > 0 && l.road == exit.road && exits.Count <= 2;
-                    if (step > 0.5f && (!ramp || step > 7f) || step <= 0.5f && l.layer != exit.layer) continue;
+                    if(l.surveyed||exit.surveyed) { if(Mathf.Abs(l.pts[l.pts.Length-1].y-exit.pts[0].y)>.5f)continue; }
+                    else if (step > 0.5f && (!ramp || step > 7f) || step <= 0.5f && l.layer != exit.layer) continue;
                     if (exit.endNode == l.startNode) { if (exit.id != l.id) reverse = exit; continue; }
                     if (exit.id != l.id) Connect(l, exit);
                 }
@@ -232,7 +233,7 @@ namespace ScallywagNights.Traffic
             if (cum[cum.Length - 1] < 1f) return;
             var dir = pts[pts.Length - 1] - pts[pts.Length - 2];
             lanes.Add(new Lane { id = lanes.Count, pts = pts, cum = cum, length = cum[cum.Length - 1], speed = speed,
-                startNode = a, endNode = b, main = main, zone = zone, police = zone == 6, layer = road.layer, deck = road.deck,
+                startNode = a, endNode = b, main = main, zone = zone, police = zone == 6, layer = road.layer, deck = road.deck, surveyed=road.elevations!=null,
                 road = road.highway.EndsWith("_link") ? road.highway : road.name ?? "", heading = Mathf.Atan2(dir.x, dir.z) });
         }
 
@@ -721,9 +722,13 @@ namespace ScallywagNights.Traffic
                 if (c.active && (c.route == null || c.emergency) && (c.pos - focus).sqrMagnitude > (simRadius + 60) * (simRadius + 60)) Despawn(c);
             }
             int budget = 4;
+            int ambient = 0;
+            foreach (var car in cars)
+                if (car.active && !car.emergency && car.route == null) ambient++;
+            int target = Mathf.CeilToInt(cars.Count * WorldTimeManager.TrafficShare);
             foreach (var c in cars)
             {
-                if (c.active || budget <= 0) continue;
+                if (c.active || budget <= 0 || ambient >= target) continue;
                 budget--;
                 float distance = Mathf.Lerp(65f, simRadius, Mathf.Pow((float)rnd.NextDouble(), 1.5f));
                 float angle = (float)rnd.NextDouble() * Mathf.PI * 2f;
@@ -755,6 +760,7 @@ namespace ScallywagNights.Traffic
                     5 => Game.PlayerVehicle.Handling.Lowrider,
                     _ => rnd.Next(3) == 0 ? Game.PlayerVehicle.Handling.Heavy : Game.PlayerVehicle.Handling.Utility
                 };
+                ambient++;
                 c.lane = lane.id; c.s = s; c.v = lane.speed * 0.6f; c.pos = p; c.fwd = f; c.wait = 0; c.active = true; c.pendingTime = 0; c.ground = ground; c.parking = false; c.recoveryLeft = 0; c.nextRecovery = 0; c.previous = -1;
                 if (!c.police && assets && lane.deck < 2f && lane.speed < 17f)
                 {
@@ -763,6 +769,8 @@ namespace ScallywagNights.Traffic
                     else if (choice == 2) c.handling = Game.PlayerVehicle.Handling.Board;
                 }
                 c.t = SmallPool(c.handling) != null ? TakeSmall(c) : Take(c.police, false);
+                c.faction=c.police?Game.Factions.Police:rnd.Next(7)==0&&Game.Factions.Owner(lane.zone)!=Game.Factions.Police?Game.Factions.Owner(lane.zone)??Game.Factions.Civilian:Game.Factions.Civilian;
+                if(c.t.TryGetComponent<RetroCoupeVisual>(out var modern))modern.ApplyFaction(c.faction);
                 c.hull = c.t.GetComponent<BoxCollider>(); c.len = c.hull.size.z;
                 Place(c, p, f, 1f);
             }
@@ -824,13 +832,13 @@ namespace ScallywagNights.Traffic
         {
             var pool = police ? poolPolice : poolCivil;
             Transform t;
-            if (!cab && pool.Count > 0) { t = pool[pool.Count - 1]; pool.RemoveAt(pool.Count - 1); t.gameObject.SetActive(true); return t; }
+            if (!cab && pool.Count > 0) { t = pool[pool.Count - 1]; pool.RemoveAt(pool.Count - 1); t.gameObject.SetActive(true);if(t.TryGetComponent<RetroCoupeVisual>(out var recycled))recycled.RejoinTraffic(); return t; }
             // A unit-scale holder whose origin is the bottom centre of the hull, with the nose along +z.
             t = new GameObject("car").transform; Bounds hull = new Bounds(new Vector3(0, 0.6f, 0), new Vector3(2, 1.2f, 4.6f));
             if (assets == null || assets.hoverCar == null) { var g = GameObject.CreatePrimitive(PrimitiveType.Cube); Destroy(g.GetComponent<Collider>()); g.transform.SetParent(t, false); g.transform.localScale = hull.size; g.transform.localPosition = hull.center; }
             else
             {
-                var model = Instantiate(assets.hoverCar, t).transform;
+                var model = (police ? RetroCoupeVisual.Create(t,"suv") : cab ? RetroCoupeVisual.Create(t,"sedan") : RetroCoupeVisual.CreateShowcase(t)) ?? Instantiate(assets.hoverCar, t).transform;
                 for (int pass = 0; pass < 2; pass++)
                 {
                     var b = new Bounds(); bool any = false; foreach (var r in model.GetComponentsInChildren<Renderer>()) { if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds); }
@@ -842,6 +850,7 @@ namespace ScallywagNights.Traffic
             { var bc = t.gameObject.AddComponent<BoxCollider>(); bc.center = hull.center; bc.size = hull.size; var rb = t.gameObject.AddComponent<Rigidbody>(); rb.isKinematic = true; }
             t.SetParent(transform, true);
             t.name = cab ? "Uzer" : police ? "Police Cruiser" : "Hover Car";
+            if(t.TryGetComponent<RetroCoupeVisual>(out var modern)) { if(!police&&!cab)t.name="Scallywag Motors · "+modern.VehicleClass;modern.ApplyFaction(police?Game.Factions.Police:Game.Factions.Civilian,cab);return t; }
             var paint = cab ? assets?.cabLivery : police ? assets?.policeLivery : assets != null && assets.carLiveries != null && assets.carLiveries.Length > 0 ? assets.carLiveries[rnd.Next(assets.carLiveries.Length)] : null;
             foreach (var r in t.GetComponentsInChildren<Renderer>())
             {

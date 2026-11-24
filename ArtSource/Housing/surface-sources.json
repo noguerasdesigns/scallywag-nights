@@ -1,0 +1,40 @@
+[
+  {
+    "asset": "marble_01",
+    "source": "https://polyhaven.com/a/marble_01",
+    "license": "CC0-1.0",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "credit": "Powered by Poly Haven",
+    "files": {
+      "marble_01_color.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg",
+        "md5": "4eeefea16242cecb3b429ac0c8f88740"
+      },
+      "marble_01_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_nor_gl_2k.jpg",
+        "md5": "f25efb0b61ec7ac183b3b0f4d032ed17"
+      }
+    }
+  },
+  {
+    "asset": "oak_veneer_01",
+    "source": "https://polyhaven.com/a/oak_veneer_01",
+    "license": "CC0-1.0",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "credit": "Powered by Poly Haven",
+    "files": {
+      "oak_veneer_01_color.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_diff_2k.jpg",
+        "md5": "0ad13b8daf8dc00318a437f56e54c484"
+      },
+      "oak_veneer_01_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_nor_gl_2k.jpg",
+        "md5": "a6b8dd99a4407aa5dd24d5eee25492d3"
+      }
+    }
+  }
+]

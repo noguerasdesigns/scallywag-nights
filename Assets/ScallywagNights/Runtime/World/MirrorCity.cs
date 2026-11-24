@@ -30,6 +30,9 @@ namespace ScallywagNights.World
         Vector3 streetArrival;
         bool crossing;
         string streetPrompt;
+        Vector3 miamiGate;
+        float leaveHold;
+        const float LeaveSeconds = 1.5f;
         internal static MirrorCity ActiveStreet { get; private set; }
         internal Vector3 ReturnMarker => streetArrival;
         internal Vector3 SourcePosition(Vector3 at) => street ? street.ToSource(at) : at;
@@ -161,8 +164,13 @@ namespace ScallywagNights.World
                 if (street && point.x > 23000)
                 {
                     street.Focus(point);
-                    if (CanTransfer(player) && (point - streetArrival).sqrMagnitude < 4.3f * 4.3f)
-                        OfferStreet("Return to the mothership gallery", () => ExitStreet(player));
+                    if (CanTransfer(player))
+                    {
+                        if ((point - streetArrival).sqrMagnitude < 4.3f * 4.3f) { leaveHold = 0; OfferStreet("Return to the mothership gallery", () => ExitStreet(player)); }
+                        else if ((point - miamiGate).sqrMagnitude < 3.2f * 3.2f) { leaveHold = 0; OfferStreet("Exit to Miami", () => ExitToMiami(player)); }
+                        else HoldToLeave(player);
+                    }
+                    else leaveHold = 0;
                     return;
                 }
                 ExitStreet(null);
@@ -221,13 +229,21 @@ namespace ScallywagNights.World
             portal.SetParent(district.transform, true);
             portal.position = streetArrival + Vector3.back * 3f;
             SkydeckDestinations.Box(portal, "Return beacon", new(0, 1.5f, 0), new(.3f, 3f, .3f), palette[8], assets, false);
+            // a second gate beside the arrival beacon goes straight back to the real city
+            miamiGate = streetArrival + Vector3.right * 4.5f;
+            var exit = new GameObject("Mirror City exit to Miami").transform;
+            exit.SetParent(district.transform, true);
+            exit.position = miamiGate + Vector3.back * 1.5f;
+            SkydeckDestinations.Box(exit, "Miami exit post", new(-1.1f, 1.5f, 0), new(.25f, 3f, .25f), palette[3], assets, false);
+            SkydeckDestinations.Box(exit, "Miami exit post", new(1.1f, 1.5f, 0), new(.25f, 3f, .25f), palette[3], assets, false);
+            SkydeckDestinations.Box(exit, "Miami exit lintel", new(0, 3.1f, 0), new(2.5f, .22f, .25f), palette[3], assets, false);
             ActiveStreet = this;
             model.gameObject.SetActive(false);
             galleryLights.gameObject.SetActive(false);
             player.Teleport(streetArrival, 180);
             player.Frozen = false;
             crossing = false;
-            GameState.ShowBanner("Mirror City · Brickell", 4);
+            GameState.ShowBanner("Mirror City · Brickell   (hold E anywhere to return to Miami)", 5);
         }
 
         Material StreetSkin(int kind,int variant)
@@ -283,6 +299,50 @@ namespace ScallywagNights.World
                 Destroy(street.gameObject);
             }
             street = null;
+        }
+
+        // Leaving from anywhere: hold Interact. The player comes out at the same place in the real city, on the nearest footway.
+        void HoldToLeave(PlayerController player)
+        {
+            if (!string.IsNullOrEmpty(GameState.Prompt) && GameState.Prompt != streetPrompt) { leaveHold = 0; return; }
+            if (GameInput.Interact.IsPressed())
+            {
+                leaveHold += Time.unscaledDeltaTime;
+                GameState.Prompt = streetPrompt = $"Leaving Mirror City… {Mathf.Clamp01(leaveHold / LeaveSeconds) * 100:0}%";
+                if (leaveHold >= LeaveSeconds) { leaveHold = 0; ExitToMiami(player); }
+            }
+            else
+            {
+                leaveHold = 0;
+                GameState.Prompt = streetPrompt = "Hold E / Y · Return to Miami";
+            }
+        }
+
+        internal void TestEnter(PlayerController player) { if (!crossing) StartCoroutine(EnterStreet(player)); }
+        internal void TestLeave(PlayerController player) => ExitToMiami(player);
+
+        void ExitToMiami(PlayerController player)
+        {
+            if (!player) return;
+            var here = player.transform.position;
+            var source = SourcePosition(here);
+            var facing = ReflectDirection(player.transform.forward); facing.y = 0;
+            float yaw = facing.sqrMagnitude > .01f ? Quaternion.LookRotation(facing).eulerAngles.y : 0;
+            // land on the nearest footway so nobody comes out inside a building or in the bay
+            var world = WorldData.Load(); var at = new Vector3(source.x, 0, source.z); float best = float.MaxValue;
+            if (world.paths != null)
+                foreach (var path in world.paths)
+                    for (int i = 0; i + 1 < path.pts.Length; i += 2)
+                    {
+                        float dx = path.pts[i] - source.x, dz = path.pts[i + 1] - source.z, d = dx * dx + dz * dz;
+                        if (d < best) { best = d; at = new Vector3(path.pts[i], 0, path.pts[i + 1]); }
+                    }
+            ExitStreet(null);
+            model.gameObject.SetActive(false);
+            galleryLights.gameObject.SetActive(false);
+            player.Teleport(at + Vector3.up, yaw);
+            GameState.Prompt = ""; streetPrompt = null;
+            GameState.ShowBanner("Back in Miami · " + world.ZoneName(at.x, at.z), 3.5f);
         }
 
         internal static Vector3 SavePosition(Vector3 normal) => ActiveStreet && normal.x > 23000

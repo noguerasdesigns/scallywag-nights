@@ -192,8 +192,8 @@
   },
   {
    "id": "joshua",
-   "displayName": "Joshua",
-   "realName": "Joshua",
+   "displayName": "Robert",
+   "realName": "Robert",
    "group": "Transport specialist",
    "faction": "scallywags",
    "sex": "m",
@@ -515,6 +515,256 @@
    "displayName": "Hired muscle",
    "realName": "Hired muscle",
    "group": "Bodyguard",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "bob_tripo",
+   "displayName": "Bob",
+   "realName": "Bob",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": true
+  },
+  {
+   "id": "alien_worker",
+   "displayName": "Mothership alien",
+   "realName": "Alien",
+   "group": "Mothership",
+   "faction": "rogue",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "hazmat_worker",
+   "displayName": "Hazmat technician",
+   "realName": "Hazmat technician",
+   "group": "Mothership",
+   "faction": "rogue",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "capsule_human",
+   "displayName": "Abductee",
+   "realName": "Abductee",
+   "group": "Mothership",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "zombie_m",
+   "displayName": "The dead",
+   "realName": "The dead",
+   "group": "Undead",
+   "faction": "undead",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "seadweller",
+   "displayName": "SeaDweller",
+   "realName": "SeaDweller",
+   "group": "SeaDwellers",
+   "faction": "rogue",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch01",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch02",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch13",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch17",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch18",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch23",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch26",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch27",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch28",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch33",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch37",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch38",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch41",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_ch42",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_npc1",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_npc2",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_npc3",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "m",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_npc4",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
+   "faction": "civilian",
+   "sex": "f",
+   "stationary": false,
+   "playable": false
+  },
+  {
+   "id": "civ_npc5",
+   "displayName": "Citizen",
+   "realName": "Citizen",
+   "group": "Civilian",
    "faction": "civilian",
    "sex": "m",
    "stationary": false,

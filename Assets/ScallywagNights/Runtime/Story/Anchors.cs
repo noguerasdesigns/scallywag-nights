@@ -64,6 +64,7 @@ namespace ScallywagNights.Story
                 for (int i = 0; i < 600; i++) { int z = w.Zone(pos.x, pos.z); if (z >= 1 && z <= 5) break; pos += toward * 5; }   // across the water to the first city district
                 pos += toward * 25; frame = Quaternion.LookRotation(-toward);
             }
+            else if (anchor == "truck" && BoxTruck.Instance) { pos = BoxTruck.Instance.Tailgate; frame = BoxTruck.Instance.transform.rotation; return true; }
             else if (anchor == "outskirts") pos = new Vector3(w.bounds[0] + 320, 0, w.SpawnPoint.z + 120);
             else if (anchor.StartsWith("xz:")) { var p = anchor.Substring(3).Split(','); pos = new Vector3(float.Parse(p[0], System.Globalization.CultureInfo.InvariantCulture), 0, float.Parse(p[1], System.Globalization.CultureInfo.InvariantCulture)); }
             else return false;
@@ -98,7 +99,12 @@ namespace ScallywagNights.Story
         // Ground height under a point once its cell has colliders (else the given y).
         public static Vector3 Ground(Vector3 p)
         {
-            if (Physics.Raycast(p + Vector3.up * 3f, Vector3.down, out var hit, 8f, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore)) return hit.point;
+            if (Physics.Raycast(p + Vector3.up * 3f, Vector3.down, out var hit, 8f, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore))
+            {
+                // an awning, planter or ledge above street level: look again from just above the street, so people stand on the pavement
+                if (hit.point.y - p.y > 1.0f && Physics.Raycast(p + Vector3.up * 0.9f, Vector3.down, out var low, 4f, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore)) return low.point;
+                return hit.point;
+            }
             return p;
         }
     }

@@ -46,7 +46,7 @@ namespace ScallywagNights.World
         void LateUpdate()
         {
             bool requested = Enabled && !Underwater.SeaDwellerCityManager.Away && !SecureSites.SecureSiteManager.Inside;
-            volume.weight = Mathf.MoveTowards(volume.weight, requested ? 1f : 0f, Time.unscaledDeltaTime * 3f);
+            volume.weight = Mathf.MoveTowards(volume.weight, requested ? WorldTimeManager.NightWeight : 0f, Time.unscaledDeltaTime * 3f);
         }
 
         void OnDestroy()

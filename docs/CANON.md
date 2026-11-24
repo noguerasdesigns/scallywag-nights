@@ -28,6 +28,12 @@ The city is dominated by criminal organizations, private military forces, corpor
 
 There is no conventional democratic government exercising meaningful control over the city.
 
+## The Ascension
+
+During the nuclear devastation of World War IV, the Veyr Dominion revealed itself to humanity and endowed selected individuals with supernatural abilities. Those individuals became the Scallywags. Each person's choices determine how they use their gift.
+
+Eligible Scallywags retain one permanent specialization: Shooter, Brawler, Necro, Caster, Shape Shifter, or Healer. Ordinary humans rely on weapons, training, and technology. The Dogs and Ninja alone receive the Stealthy specialization, with Ninja remaining the most capable. Bully and Papo retain their God Tier standing. The Veyr Dominion, Abyssal Concord, and Outlanders retain their existing abilities and biology. Outlander resurrection remains a separate technological process.
+
 ## The Founding Brothers: Bob and Omar
 
 Bob and Omar are brothers who founded the Scallywag Brotherhood and Organization.

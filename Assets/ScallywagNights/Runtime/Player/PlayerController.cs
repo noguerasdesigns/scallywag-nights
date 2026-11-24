@@ -24,7 +24,8 @@ namespace ScallywagNights.Player
         public bool Aiming { get; private set; }
         public bool InputLocked { get; set; }
         public bool LookLocked { get; set; }
-        public bool Frozen { get; set; }      // no movement at all (riding as a passenger)
+        public bool Frozen { get; set; }
+        public bool FaceLook { get; set; }   // an action (fishing, hacking, a takedown) wants the body turned to the look direction even standing still      // no movement at all (riding as a passenger)
         public Vector3 Velocity => velocity;
         public float TestSpeed = -1;     // test hook: forces the animator's speed
         public Vector3? AutoTarget;
@@ -47,7 +48,7 @@ namespace ScallywagNights.Player
         void Update()
         {
             float dt = Time.deltaTime;
-            if (!Frozen) Look(dt);
+            if (!Frozen || SeatInteraction.IsSeated(this)) Look(dt);
             Aiming = !Frozen && !InputLocked && Cursor.lockState == CursorLockMode.Locked && GameInput.Aim.IsPressed();
             if (Frozen) return;
             if (Underwater.SeaDwellerCityManager.ControlsSwimming(this))
@@ -62,7 +63,7 @@ namespace ScallywagNights.Player
             if (!SecureSites.SecureSiteManager.Inside && !Flying && transform.position.y < 3)
             {
                 if (mirror && !mirror.GroundReady(transform.position)) return;
-                if (!mirror && CityStreamer.Instance != null && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
+                if (!mirror && !LuxuryMarina.OnVessel(transform.position) && CityStreamer.Instance != null && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
             }
             Vector2 move = InputLocked ? Vector2.zero : GameInput.Move.ReadValue<Vector2>();
             if (!SecureSites.SecureSiteManager.Inside && !InputLocked && GameInput.Fly.WasPressedThisFrame()) SetFlying(!Flying);
@@ -89,7 +90,7 @@ namespace ScallywagNights.Player
             // Limit changes to the velocity vector so reversals brake through zero.
             var horizontal = Vector3.MoveTowards(previousHorizontal, desiredHorizontal, rate * scale * dt);
 
-            bool strafe = Aiming || (weapons && !InputLocked && weapons.FiringStance) ||
+            bool strafe = Aiming || FaceLook || (weapons && !InputLocked && weapons.FiringStance) ||
                 (PlayerCamera.Instance && PlayerCamera.Instance.FirstPerson);
             var facing = Flying && horizontal.sqrMagnitude > .25f ? horizontal : wish;
             if (strafe || facing.sqrMagnitude > .001f)
@@ -207,8 +208,17 @@ namespace ScallywagNights.Player
 
         void ApplyLook() { if (cameraTarget) cameraTarget.rotation = Quaternion.Euler(Pitch, Yaw, 0); }
 
+        internal void SetSeated(bool value)
+        {
+            Frozen = value; velocity = Vector3.zero;
+            if (!value) return;
+            Flying = Crouching = Dancing = Aiming = false; AutoTarget = null;
+            if (animator) { animator.SetFloat(SpeedId, 0); animator.SetBool(CrouchId, false); animator.SetBool(FlyId, false); animator.SetBool("Dance", false); animator.SetBool(AimId, false); animator.transform.localRotation = Quaternion.identity; }
+        }
+
         public void Teleport(Vector3 p, float yaw)
         {
+            SeatInteraction.BeforeTransfer(this);
             var move = p - transform.position;
             cc.enabled = false; transform.position = p; transform.rotation = Quaternion.Euler(0, yaw, 0); cc.enabled = true;
             Yaw = yaw; velocity = Vector3.zero; Flying = false; waitForGround = 6f;

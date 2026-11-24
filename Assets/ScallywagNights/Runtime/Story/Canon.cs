@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace ScallywagNights.Story
 {
-    [Serializable] public class CanonCharacter { public string id, name, faction, role, rank, bio, motivation, model, placeholderModel; public bool playable, godTier, silent; public float stealth = 1; public string[] aliases; }
+    [Serializable] public class CanonCharacter { public string id, name, faction, role, rank, bio, motivation, model, placeholderModel; public bool playable, godTier, silent, ascended; public float stealth = 1; public string[] aliases; }
     [Serializable] public class CanonDistrict { public int zone, tier; public string name, wealth, note; }
     [Serializable] public class CanonFaction { public string id, name, territory, leader, note; public int zone; public string[] allies, rivals; public bool gang; }
 
@@ -17,6 +17,8 @@ namespace ScallywagNights.Story
         public CanonCharacter[] characters; public CanonFaction[] factions; public CanonDistrict[] districts; public string[] rules;
 
         static Canon cached;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset() => cached = null;
         public static Canon Load()
         {
             if (cached != null) return cached;

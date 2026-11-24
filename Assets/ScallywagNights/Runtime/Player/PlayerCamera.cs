@@ -19,16 +19,22 @@ namespace ScallywagNights.Player
         static readonly Vector3 WalkingDamping = new(.07f, .12f, .09f);
         internal const float VerticalLookLimit = 90f;
         float standingHeight;
+        [SerializeField, Min(.08f)] float collisionRadius=.24f;
+        [SerializeField, Min(.005f)] float collisionSurfaceOffset=.035f;
+        [SerializeField, Min(.05f)] float collisionRecoveryTime=.45f;
+        CameraObstruction obstruction;
         readonly System.Collections.Generic.Dictionary<Renderer, UnityEngine.Rendering.ShadowCastingMode> hidden = new();
         internal const int WorldMask = ~(1 << 2 | 1 << 4);
         public Camera Main { get; private set; }
 
         void Awake() { Instance = this; }
+        void OnDestroy() { obstruction?.Dispose(); if(Instance==this)Instance=null; }
         void OnEnable() => CinemachineCore.CameraUpdatedEvent.AddListener(ConstrainOutput);
         void OnDisable()
         {
             CinemachineCore.CameraUpdatedEvent.RemoveListener(ConstrainOutput);
             RestoreBody();
+            obstruction?.Reset();
         }
 
         public static PlayerCamera Create(PlayerController player, Transform eyes)
@@ -87,7 +93,7 @@ namespace ScallywagNights.Player
             if (Override || !brain || !brain.enabled) return;
             var pivot = player.cameraTarget;
             var offset = pivot.localPosition;
-            offset.y = Mathf.Lerp(offset.y, player.Crouching ? standingHeight - 0.55f : standingHeight, 1 - Mathf.Exp(-18 * Time.deltaTime));
+            offset.y = Mathf.Lerp(offset.y, ScallywagNights.World.SeatInteraction.IsSeated(player) ? ScallywagNights.World.SeatInteraction.EyeHeight(player, standingHeight) : player.Crouching ? standingHeight - 0.55f : standingHeight, 1 - Mathf.Exp(-18 * Time.deltaTime));
             pivot.localPosition = offset;
             if (GameInput.ToggleView != null && GameInput.ToggleView.WasPressedThisFrame() && !player.InputLocked) SetFirstPerson(!FirstPerson);
             var kb = UnityEngine.InputSystem.Keyboard.current;
@@ -113,6 +119,7 @@ namespace ScallywagNights.Player
         public void SetFirstPerson(bool fp)
         {
             FirstPerson = fp;
+            obstruction?.Reset();
             if (firstPerson) firstPerson.gameObject.SetActive(fp);
             if (fp) RefreshBodyVisibility();
             else RestoreBody();
@@ -120,6 +127,7 @@ namespace ScallywagNights.Player
 
         internal void ResetAfterTransfer(Vector3 targetDelta)
         {
+            obstruction?.Reset();
             Reset(thirdPerson);
             Reset(aim);
             Reset(firstPerson);
@@ -150,13 +158,14 @@ namespace ScallywagNights.Player
         void ConstrainOutput(CinemachineBrain updated)
         {
             if (updated != brain || Override || !Main || !player || !player.cameraTarget) return;
-            // Cinemachine constrains each follow camera. Also check the blended output between them.
-            var pivot = player.cameraTarget.position;
-            var offset = Main.transform.position - pivot;
-            float distance = offset.magnitude;
-            if (distance > 0.001f && Physics.SphereCast(pivot, 0.19f, offset / distance, out var hit,
-                    distance, WorldMask, QueryTriggerInteraction.Ignore))
-                Main.transform.position = pivot + offset / distance * Mathf.Max(0, hit.distance - 0.03f);
+            if(FirstPerson) { obstruction?.Reset(); return; }
+            obstruction ??=new CameraObstruction(player.transform);
+            // Protect the near plane as well as the optical centre at both walking and aim FOVs.
+            float halfHeight=Main.nearClipPlane*Mathf.Tan(Main.fieldOfView*Mathf.Deg2Rad*.5f);
+            float nearRadius=Mathf.Sqrt(halfHeight*halfHeight*(1+Main.aspect*Main.aspect)+Main.nearClipPlane*Main.nearClipPlane);
+            float radius=Mathf.Max(collisionRadius,nearRadius+collisionSurfaceOffset);
+            Main.transform.position=obstruction.Solve(player.cameraTarget.position,Main.transform.position,
+                radius,collisionSurfaceOffset,collisionRecoveryTime,Time.deltaTime);
         }
     }
 }

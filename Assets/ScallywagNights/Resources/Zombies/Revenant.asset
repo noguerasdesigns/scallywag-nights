@@ -30,10 +30,10 @@ MonoBehaviour:
   ambush: 0
   advancedPursuit: 1
   modelIds:
-  - dog1
-  - dog2
-  - dog3
-  - dog4
+  - zombie_m
+  - zombie_m
+  - zombie_m
+  - zombie_m
   tint: {r: 0.5, g: 0.5, b: 0.55, a: 1}
   scale: 1
   groans: []

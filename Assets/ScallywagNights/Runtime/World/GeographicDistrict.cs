@@ -10,9 +10,15 @@ namespace ScallywagNights.World
     // Owns an independently streamed district, its render meshes and its collision surfaces.
     internal sealed class GeographicDistrict : MonoBehaviour
     {
-        const float LoadRadius = 420f, RetainRadius = 645f;
+        float loadRadius = 420f, retainRadius = 645f, detailRadius = float.PositiveInfinity,colliderRadius=float.PositiveInfinity;
+        const float DetailHysteresis = 100f;
+        readonly Dictionary<Vector2Int, CellInfo> sourceGrid = new();
+        readonly Dictionary<string, CellInfo> detailedSources = new(), proxySources = new();
+        readonly HashSet<string> detailedFailures = new(), proxyFailures = new();
+        string proxyFolder;
+        bool useLod;
+        Func<string, bool, List<CityStreamer.Layer>> cellReader;
         readonly Dictionary<string, Cell> loaded = new();
-        readonly HashSet<string> failed = new();
         readonly List<string> expired = new();
         CellInfo[] sources;
         float cellSize, deadline;
@@ -22,20 +28,49 @@ namespace ScallywagNights.World
         Vector3 focus;
         Task<(List<CityStreamer.Layer> layers, bool skyline)> read;
         CellInfo pending;
+        bool pendingDetailed;
+        internal int LastScanLookups { get; private set; }
         Func<int, Material> windowMaterial;
         Func<int,int,Material> surfaceMaterial;
-        bool mirrorSkyline;
+        bool mirrorSkyline,castShadows;
 
         sealed class Cell
         {
             internal GameObject root;
+            internal CellInfo info;
+            internal bool detailed,collisionActive;
+            internal readonly List<CollisionPart> collision=new();
+            internal readonly List<SupportTriangle> support=new();
             internal List<Mesh> meshes = new();
         }
 
-        internal void Configure(CellInfo[] cells, string path, float size, Material[] materials, bool reflected,
-            Func<int, Material> windows = null, bool skyline = false, Func<int,int,Material> style = null)
+        readonly struct SupportTriangle
         {
-            sources = cells;
+            readonly Vector2 a,b,c,min,max;
+            internal SupportTriangle(Vector3 first,Vector3 second,Vector3 third)
+            {
+                a=new Vector2(first.x,first.z);b=new Vector2(second.x,second.z);c=new Vector2(third.x,third.z);
+                min=Vector2.Min(a,Vector2.Min(b,c));max=Vector2.Max(a,Vector2.Max(b,c));
+            }
+            internal bool Contains(Vector2 p)
+            {
+                if(p.x<min.x-.001f||p.y<min.y-.001f||p.x>max.x+.001f||p.y>max.y+.001f)return false;
+                float Cross(Vector2 first,Vector2 second)=>(second.x-first.x)*(p.y-first.y)-(second.y-first.y)*(p.x-first.x);
+                float first=Cross(a,b),second=Cross(b,c),third=Cross(c,a);
+                return !((first<-.001f||second<-.001f||third<-.001f)&&(first>.001f||second>.001f||third>.001f));
+            }
+        }
+        sealed class CollisionPart { internal GameObject item;internal Mesh mesh;internal MeshCollider collider; }
+
+        internal void Configure(CellInfo[] cells, string path, float size, Material[] materials, bool reflected,
+            Func<int, Material> windows = null, bool skyline = false, Func<int,int,Material> style = null, bool shadows = false)
+        {
+            foreach(var cell in loaded.Values)Release(cell);loaded.Clear();read=null;pending=null;deadline=0;
+            sources = cells ?? Array.Empty<CellInfo>();
+            detailedSources.Clear(); proxySources.Clear(); sourceGrid.Clear();
+            detailedFailures.Clear(); proxyFailures.Clear();
+            foreach(var info in sources){detailedSources[info.key]=info;sourceGrid[new Vector2Int(info.x,info.z)]=info;}
+            loadRadius=420f;retainRadius=645f;detailRadius=float.PositiveInfinity;colliderRadius=float.PositiveInfinity;useLod=false;cellReader=null;proxyFolder=null;
             folder = path;
             cellSize = size;
             palette = materials;
@@ -43,6 +78,48 @@ namespace ScallywagNights.World
             windowMaterial = windows;
             surfaceMaterial = style;
             mirrorSkyline = skyline;
+            castShadows = shadows;
+        }
+
+        // Optional LOD is explicit so original Mirror/SeaDweller behavior stays unchanged.
+        // Detailed cells replace proxies atomically; both levels retain solid collision.
+        internal void ConfigureLod(CellInfo[] proxyCells,string path,float nearRadius=260f,float farRadius=1100f,float keepRadius=1350f)
+        {
+            if(cellSize<=0)throw new InvalidOperationException("Configure the district before its LOD sources.");
+            proxySources.Clear();
+            foreach(var info in proxyCells??Array.Empty<CellInfo>())
+            {
+                proxySources[info.key]=info;
+                if(!sourceGrid.ContainsKey(new Vector2Int(info.x,info.z)))sourceGrid[new Vector2Int(info.x,info.z)]=info;
+            }
+            proxyFolder=path;detailRadius=Mathf.Max(cellSize*.5f,nearRadius);
+            loadRadius=Mathf.Max(detailRadius+DetailHysteresis,farRadius);
+            retainRadius=Mathf.Max(loadRadius+cellSize*.5f,keepRadius);useLod=true;
+        }
+
+        // Regional datasets keep lightweight footprints on disk. Only the local cells are
+        // expanded into window/floor meshes, on the worker, instead of global fine geometry.
+        internal void ConfigureFootprints(CellInfo[] cells,string path,float size,Material[] materials,
+            Func<int,int,Material> style=null,Func<Vector2,bool> exclude=null,float nearRadius=260f,float farRadius=1100f,float keepRadius=1350f,Func<string,string> cellText=null,SurveyedEnvelopes surveys=null)
+        {
+            Configure(cells,path,size,materials,false,style:style,shadows:true);
+            ConfigureLod(cells,path,nearRadius,farRadius,keepRadius);
+            cellReader = (file, detailed) => RegionalBuildingGeometry.Parse(
+                cellText == null ? File.ReadAllText(file) : cellText(file), file, detailed, exclude, surveys);
+            colliderRadius=Mathf.Max(420f,nearRadius+DetailHysteresis);
+        }
+        // Terrain/road collision remains active. Optional distance cooking applies only
+        // to building walls, roofs/floors and glass; defaults preserve existing realms.
+        internal void ConfigureColliderRadius(float radius)=>colliderRadius=Mathf.Max(cellSize*.5f,radius);
+        void UpdateCollision(Cell cell)
+        {
+            bool want=Distance(cell.info)<colliderRadius+(cell.collisionActive?DetailHysteresis:0);
+            if(want==cell.collisionActive)return;cell.collisionActive=want;
+            foreach(var part in cell.collision)
+            {
+                if(want){part.collider=part.item.AddComponent<MeshCollider>();part.collider.sharedMesh=part.mesh;}
+                else if(part.collider){part.collider.enabled=false;Destroy(part.collider);part.collider=null;}
+            }
         }
 
         internal Vector3 ToWorld(Vector3 source) => transform.position + new Vector3(reflect ? -source.x : source.x, source.y, source.z);
@@ -55,11 +132,23 @@ namespace ScallywagNights.World
 
         internal void Focus(Vector3 at) => focus = ToSource(at);
         internal int Loaded => loaded.Count;
+        internal int DetailedLoaded { get { int count=0;foreach(var cell in loaded.Values)if(cell.detailed)count++;return count; } }
+        internal int ProxyLoaded => Loaded-DetailedLoaded;
         internal bool HasCell(Vector3 at)
         {
             var source = ToSource(at);
             var key = WorldData.CellOf(source.x, source.z, cellSize);
-            return loaded.ContainsKey(key.x + "_" + key.y);
+            return sourceGrid.TryGetValue(key,out var info)&&loaded.TryGetValue(info.key,out var cell)&&cell.root;
+        }
+
+        // A loaded empty/building-only cell is not ground. Water holes and clipped
+        // authored areas remain unsupported even when another part of the cell is loaded.
+        internal bool HasGround(Vector3 at)
+        {
+            var source=ToSource(at);var key=WorldData.CellOf(source.x,source.z,cellSize);
+            if(!sourceGrid.TryGetValue(key,out var info)||!loaded.TryGetValue(info.key,out var cell)||!cell.root)return false;
+            var local=at-transform.position;var point=new Vector2(local.x,local.z);
+            foreach(var triangle in cell.support)if(triangle.Contains(point))return true;return false;
         }
 
         float Distance(CellInfo info)
@@ -68,60 +157,68 @@ namespace ScallywagNights.World
             return Mathf.Max(Mathf.Abs(x - focus.x), Mathf.Abs(z - focus.z));
         }
 
+        bool WantsDetail(CellInfo info,float distance)
+        {
+            if(!useLod)return true;
+            if(!detailedSources.ContainsKey(info.key)||detailedFailures.Contains(info.key))return false;
+            if(!proxySources.ContainsKey(info.key)||proxyFailures.Contains(info.key))return true;
+            return distance < detailRadius+(loaded.TryGetValue(info.key,out var cell)&&cell.detailed?DetailHysteresis:0);
+        }
+
         void Update()
         {
-            if (sources == null) return;
-            if (read != null && read.IsCompleted)
+            if(sources==null)return;
+            if(read!=null&&read.IsCompleted)
             {
-                if (read.IsFaulted)
+                if(read.IsFaulted)
                 {
-                    failed.Add(pending.key);
-                    Debug.LogWarning($"[{name}] cell {pending.key}: {read.Exception?.GetBaseException().Message}");
+                    (pendingDetailed?detailedFailures:proxyFailures).Add(pending.key);
+                    Debug.LogWarning($"[{name}] {(pendingDetailed?"detail":"proxy")} cell {pending.key}: {read.Exception?.GetBaseException().Message}");
                 }
-                else if (Distance(pending) < RetainRadius)
-                    Build(pending, read.Result.layers, read.Result.skyline);
-                read = null;
+                else if(Distance(pending)<retainRadius)
+                    Build(pending,read.Result.layers,read.Result.skyline,pendingDetailed);
+                read=null;
             }
-            if (Time.unscaledTime < deadline && read != null) return;
-            deadline = Time.unscaledTime + .2f;
-
+            if(Time.unscaledTime<deadline)return;deadline=Time.unscaledTime+.15f;
             expired.Clear();
-            foreach (var info in sources)
-                if (loaded.ContainsKey(info.key) && Distance(info) > RetainRadius) expired.Add(info.key);
-            foreach (var key in expired)
+            foreach(var pair in loaded)if(Distance(pair.Value.info)>retainRadius)expired.Add(pair.Key);
+            foreach(var key in expired){Release(loaded[key]);loaded.Remove(key);}
+            foreach(var cell in loaded.Values)UpdateCollision(cell);
+            if(read!=null)return;
+            CellInfo nearest=null;bool detailed=true;float best=float.PositiveInfinity;
+            // Lookup cost depends on the active radius, not on every city cell in the dataset.
+            var centre=WorldData.CellOf(focus.x,focus.z,cellSize);int reach=Mathf.CeilToInt(loadRadius/cellSize)+1;LastScanLookups=0;
+            for(int x=centre.x-reach;x<=centre.x+reach;x++)for(int z=centre.y-reach;z<=centre.y+reach;z++)
             {
-                Release(loaded[key]);
-                loaded.Remove(key);
+                LastScanLookups++;
+                if(!sourceGrid.TryGetValue(new Vector2Int(x,z),out var info))continue;
+                float distance=Distance(info);if(distance>=loadRadius)continue;
+                bool want=WantsDetail(info,distance);
+                if((want?detailedFailures:proxyFailures).Contains(info.key))continue;
+                if(loaded.TryGetValue(info.key,out var current)&&current.detailed==want)continue;
+                // Fill an empty nearby cell before cosmetic LOD changes further away.
+                float priority=distance+(current!=null?cellSize*.35f:0);
+                if(priority>=best)continue;nearest=info;detailed=want;best=priority;
             }
-
-            if (read != null) return;
-            CellInfo nearest = null;
-            float best = LoadRadius;
-            foreach (var info in sources)
+            if(nearest==null)return;
+            pending=nearest;pendingDetailed=detailed;
+            string baseFolder=detailed?folder:proxyFolder;
+            string path=Path.Combine(baseFolder,nearest.key+(cellReader!=null?".json":".bin"));
+            var plan=mirrorSkyline?Megacity.Data:null;
+            string keyForRead=nearest.key;bool adaptMainland=mirrorSkyline;var reader=cellReader;
+            read=Task.Run(()=>
             {
-                if (loaded.ContainsKey(info.key) || failed.Contains(info.key)) continue;
-                float distance = Distance(info);
-                if (distance >= best) continue;
-                nearest = info;
-                best = distance;
-            }
-            if (nearest == null) return;
-            pending = nearest;
-            string path = Path.Combine(folder, nearest.key + ".bin");
-            var plan = mirrorSkyline ? Megacity.Data : null;
-            string sourceKey = nearest.key;
-            read = Task.Run(() =>
-            {
-                var bytes = File.ReadAllBytes(path);
-                return (CityStreamer.Parse(bytes), plan != null && plan.MatchesCell(sourceKey, bytes));
+                if(reader!=null)return (reader(path,detailed),false);
+                var bytes=File.ReadAllBytes(path);
+                return (CityStreamer.Parse(bytes,adaptMainland),plan!=null&&plan.MatchesCell(keyForRead,bytes));
             });
         }
 
-        void Build(CellInfo info, List<CityStreamer.Layer> layers, bool skyline)
+        void Build(CellInfo info, List<CityStreamer.Layer> layers, bool skyline, bool detailed)
         {
-            var cell = new Cell { root = new GameObject("District cell " + info.key) };
+            var cell = new Cell { root = new GameObject("District cell " + info.key),info=info,detailed=detailed };
             cell.root.transform.SetParent(transform, false);
-            loaded.Add(info.key, cell);
+            loaded.TryGetValue(info.key,out var previous);
             if (skyline && Megacity.Data != null && WorldAssets.Instance)
             {
                 Vector3 Reflect(Vector3 p) => new(-p.x, p.y, p.z);
@@ -141,6 +238,8 @@ namespace ScallywagNights.World
                         for (int i = 0; i < layer.i.Length; i += 3)
                             (layer.i[i + 1], layer.i[i + 2]) = (layer.i[i + 2], layer.i[i + 1]);
                 }
+                if(!layer.lines&&(layer.kind is 2 or 3 or 4 || !reflect&&layer.kind==0))
+                    for(int i=0;i+2<layer.i.Length;i+=3)cell.support.Add(new SupportTriangle(layer.p[layer.i[i]],layer.p[layer.i[i+1]],layer.p[layer.i[i+2]]));
                 var mesh = new Mesh { name = $"District {info.key}:{layer.kind}", indexFormat = IndexFormat.UInt32 };
                 cell.meshes.Add(mesh);
                 mesh.vertices = layer.p;
@@ -148,40 +247,39 @@ namespace ScallywagNights.World
                 mesh.uv2 = layer.uv2;
                 mesh.SetIndices(layer.i, layer.lines ? MeshTopology.Lines : MeshTopology.Triangles, 0);
                 var skin = surfaceMaterial?.Invoke(layer.kind,layer.sub);
+                var resolvedMaterial=skin?skin:palette[layer.kind];
                 if (!layer.lines)
                 {
                     mesh.RecalculateNormals();
-                    if (skin && skin.HasProperty("_NormalMap")) mesh.RecalculateTangents();
+                    if (resolvedMaterial&&resolvedMaterial.HasProperty("_NormalMap")&&resolvedMaterial.GetTexture("_NormalMap")) mesh.RecalculateTangents();
                 }
                 var label = reflect && layer.kind == 3 ? "Roads " + layer.sub : palette[layer.kind].name;
                 var item = new GameObject(label);
                 item.transform.SetParent(cell.root.transform, false);
                 item.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var draw = item.AddComponent<MeshRenderer>();
-                draw.sharedMaterial = skin ? skin : palette[layer.kind];
-                draw.shadowCastingMode = ShadowCastingMode.Off;
+                draw.sharedMaterial = resolvedMaterial;
+                draw.shadowCastingMode = castShadows && (layer.kind is 6 or 7) ? ShadowCastingMode.On : ShadowCastingMode.Off;
                 var windows = layer.kind == 6 ? windowMaterial?.Invoke(layer.sub / 16) : null;
                 if (windows) draw.sharedMaterials = new[] { draw.sharedMaterial, windows };
-                if (!layer.lines && (layer.kind is 2 or 3 or 4 or 6 or 7 or 9 || !reflect && layer.kind == 0))
-                    item.AddComponent<MeshCollider>().sharedMesh = mesh;
+                if(!layer.lines&&(layer.kind is 6 or 7 or 9))cell.collision.Add(new CollisionPart{item=item,mesh=mesh});
+                else if(!layer.lines&&(layer.kind is 2 or 3 or 4 || !reflect&&layer.kind==0))item.AddComponent<MeshCollider>().sharedMesh=mesh;
                 else mesh.UploadMeshData(true);
             }
+            UpdateCollision(cell);
+            loaded[info.key]=cell;
+            if(previous!=null)Release(previous);
         }
 
         static void Release(Cell cell)
         {
-            cell.root.SetActive(false);
-            Destroy(cell.root);
+            if(cell.root){cell.root.SetActive(false);Destroy(cell.root);}
             foreach (var mesh in cell.meshes) Destroy(mesh);
         }
 
         void OnDestroy()
         {
-            foreach (var entry in loaded.Values)
-            {
-                if (entry.root) entry.root.SetActive(false);
-                foreach (var mesh in entry.meshes) Destroy(mesh);
-            }
+            foreach(var cell in loaded.Values)Release(cell);loaded.Clear();
         }
     }
 }

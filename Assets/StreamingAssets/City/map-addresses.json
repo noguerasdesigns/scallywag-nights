@@ -1,0 +1,46 @@
+{
+  "source": "https://gis.miamidade.gov/arcgis/rest/services/AddressSearchMap_PropertiesWithZip/MapServer/0",
+  "source_sha256": "1ae63587d1c8eedd63f619cb6d0449d67e1079c4fed2e1e4cc103735f84885a2",
+  "addresses": [
+    {
+      "id": 210101,
+      "address": "1200 OCEAN DR",
+      "municipality": "MIAMI BEACH",
+      "zip": "33139",
+      "x": 8946.871,
+      "z": 1901.212
+    },
+    {
+      "id": 495528,
+      "address": "777 SW 9TH AVE",
+      "municipality": "MIAMI",
+      "zip": "33130",
+      "x": 1060.085,
+      "z": 82.603
+    },
+    {
+      "id": 829416,
+      "address": "3555 SW 8TH ST",
+      "municipality": "MIAMI",
+      "zip": "33135",
+      "x": -3343.41,
+      "z": -84.719
+    },
+    {
+      "id": 896792,
+      "address": "401 BISCAYNE BLVD",
+      "municipality": "MIAMI",
+      "zip": "33132",
+      "x": 3205.299,
+      "z": 1377.63
+    },
+    {
+      "id": 919745,
+      "address": "3251 S MIAMI AVE",
+      "municipality": "MIAMI",
+      "zip": "33129",
+      "x": 906.167,
+      "z": -2379.731
+    }
+  ]
+}

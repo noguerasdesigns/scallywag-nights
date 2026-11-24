@@ -21,6 +21,7 @@ namespace ScallywagNights.World
         Landmarks lm; SkydeckData d; readonly List<Light> disco = new List<Light>(); AudioSource music;
         public int Residents { get; private set; }
         Vector3 lobby, lift;
+        public Vector3 LobbyDoor => lobby; public static bool TestRide;   // test hook: one press of G at the elevator   // street-level elevator door (missions point here when the target is up on the deck)
 
         void Awake() { Instance = this; }
 
@@ -111,11 +112,17 @@ namespace ScallywagNights.World
 
         // Skydeck music: every club mix (StreamingAssets/Music/Clubs/*/), plus anything in Music/Skydeck/ and the old
         // Music/skydeck.mp3, shuffled and played back to back. Each track streams from disk when its turn comes.
+        internal static List<string> PlaylistFiles()
+        {
+            var root=Path.Combine(Application.streamingAssetsPath,"Music");var files=new List<string>();
+            var legacy=Path.Combine(root,"skydeck.mp3");if(File.Exists(legacy))files.Add(legacy);
+            foreach(var sub in new[]{"Skydeck","Clubs"})
+            {var dir=Path.Combine(root,sub);if(Directory.Exists(dir))files.AddRange(Directory.GetFiles(dir,"*.mp3",SearchOption.AllDirectories));}
+            return files;
+        }
         IEnumerator LoadMusic(Vector3 at)
         {
-            var root = Path.Combine(Application.streamingAssetsPath, "Music"); var files = new List<string>();
-            if (File.Exists(Path.Combine(root, "skydeck.mp3"))) files.Add(Path.Combine(root, "skydeck.mp3"));
-            foreach (var sub in new[] { "Skydeck", "Clubs" }) { var dir = Path.Combine(root, sub); if (Directory.Exists(dir)) files.AddRange(Directory.GetFiles(dir, "*.mp3", SearchOption.AllDirectories)); }
+            var files = PlaylistFiles();
             if (files.Count == 0) yield break;
             var go = new GameObject("Skydeck Music"); go.transform.SetParent(transform, false); go.transform.position = at;
             music = go.AddComponent<AudioSource>(); music.spatialBlend = 1; music.rolloffMode = AudioRolloffMode.Linear; music.minDistance = 8; music.maxDistance = 70; music.dopplerLevel = 0;
@@ -146,9 +153,9 @@ namespace ScallywagNights.World
             bool atLobby = (p - lobby).sqrMagnitude < 4.5f * 4.5f, atLift = (p - lift).sqrMagnitude < 3.5f * 3.5f;
             var want = pc.InputLocked ? null : atLobby ? "G · Elevator to the Skydeck" : atLift ? "G · Elevator to the lobby" : null;
             if (want != null) GameState.Prompt = want; else if (GameState.Prompt.StartsWith("G · Elevator")) GameState.Prompt = "";   // only clear our own prompt
-            if ((atLobby || atLift) && !pc.InputLocked && Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame)
+            if ((atLobby || atLift) && !pc.InputLocked && (TestRide || Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame))
             {
-                pc.Teleport(atLobby ? lift : lobby, pc.Yaw); Sfx.Ui(1040); GameState.ShowBanner(atLobby ? "SKYDECK" : "Scallywag Tower lobby", 2.5f);
+                TestRide = false; pc.Teleport(atLobby ? lift : lobby, pc.Yaw); Sfx.Ui(1040); GameState.ShowBanner(atLobby ? "SKYDECK" : "Scallywag Tower lobby", 2.5f);
             }
         }
     }

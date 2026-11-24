@@ -13,11 +13,10 @@ namespace ScallywagNights.World
         readonly Dictionary<long, List<Matrix4x4>> palms = new Dictionary<long, List<Matrix4x4>>();
         readonly List<(Matrix4x4 pole, Vector3 head, Quaternion rot, TrafficSystem.Signal sig, int lane)> masts = new List<(Matrix4x4, Vector3, Quaternion, TrafficSystem.Signal, int)>();
         readonly List<Matrix4x4> buf = new List<Matrix4x4>(), red = new List<Matrix4x4>(), amber = new List<Matrix4x4>(), green = new List<Matrix4x4>(), off = new List<Matrix4x4>(), poles = new List<Matrix4x4>();
-        readonly List<(Vector3 position, Matrix4x4 transform)> stopLines = new(), signs = new(), signPosts = new();
-        readonly List<Matrix4x4> nearbyLines = new(), nearbySigns = new(), nearbyPosts = new();
-        Mesh stopSign;
-        Material lineMaterial, signMaterial;
-        Texture2D signTexture, frondTexture;
+        readonly List<(Vector3 position, Matrix4x4 transform)> stopLines = new();
+        readonly List<Matrix4x4> nearbyLines = new();
+        Material lineMaterial;
+        Texture2D frondTexture;
         Material frondMaterial;
         WorldAssets a; bool mastsBuilt;
         static readonly HashSet<string> Main = new HashSet<string> { "trunk", "primary", "secondary", "tertiary" };
@@ -42,6 +41,7 @@ namespace ScallywagNights.World
                         int side = k++ % 2 == 0 ? 1 : -1; float o = (r.width > 0 ? r.width : 6.6f) / 2 + 2.3f;
                         var pos = new Vector3(ax + dx * carry + dz * o * side, 0.16f, az + dz * carry - dx * o * side);
                         float sc = 0.8f + (float)rnd.NextDouble() * 0.45f;
+                        if (InStore(w, pos)) { carry += step[zone]; continue; }   // never inside a walk-in shop
                         long key = Cell(pos); if (!palms.TryGetValue(key, out var list)) palms[key] = list = new List<Matrix4x4>();
                         list.Add(Matrix4x4.TRS(pos, Quaternion.Euler(0, (float)rnd.NextDouble() * 360, 0), new Vector3(sc, sc, sc))); PalmCount++;
                         carry += step[zone] * (0.8f + (float)rnd.NextDouble() * 0.4f);
@@ -50,10 +50,25 @@ namespace ScallywagNights.World
                 }
             }
             // Landscaping across open land (from the converter): palms of varied height in clusters.
-            if (w.trees != null) for (int i = 0; i + 2 < w.trees.Length; i += 3) AddTree(new Vector3(w.trees[i], 0.02f, w.trees[i + 1]), 0.7f + w.trees[i + 2] * 0.7f, w.trees[i + 2] * 720f);
+            if (w.trees != null) for (int i = 0; i + 2 < w.trees.Length; i += 3) if (!InStore(w, new Vector3(w.trees[i], 0, w.trees[i + 1]))) AddTree(new Vector3(w.trees[i], 0.02f, w.trees[i + 1]), 0.7f + w.trees[i + 2] * 0.7f, w.trees[i + 2] * 720f);
         }
 
         void AddTree(Vector3 pos, float sc, float yaw) { long key = Cell(pos); if (!palms.TryGetValue(key, out var list)) palms[key] = list = new List<Matrix4x4>(); list.Add(Matrix4x4.TRS(pos, Quaternion.Euler(0, yaw, 0), Vector3.one * sc)); PalmCount++; }
+
+        // a palm planted where a shop has been built would stand in the middle of its aisles
+        static bool InStore(WorldData w, Vector3 p)
+        {
+            if (w.stores == null) return false;
+            foreach (var d in w.stores)
+            {
+                float ox = p.x - d.origin[0], oz = p.z - d.origin[1], depth = Mathf.Max(6, d.depth), reach = d.width / 2 + depth + 1;
+                if (ox * ox + oz * oz > reach * reach) continue;
+                var f = new Vector2(d.inward[0], d.inward[1]).normalized;
+                float z = ox * f.x + oz * f.y, x = ox * f.y - oz * f.x;
+                if (Mathf.Abs(x) < d.width / 2 + .8f && z > -.6f && z < depth + .8f) return true;
+            }
+            return false;
+        }
 
         static long Cell(Vector3 p) => ((long)Mathf.FloorToInt(p.x / 125f) << 32) ^ (uint)Mathf.FloorToInt(p.z / 125f);
 
@@ -71,14 +86,7 @@ namespace ScallywagNights.World
                 var rotation = Quaternion.LookRotation(f);
                 var line = p + Vector3.up * 0.125f;
                 stopLines.Add((line, Matrix4x4.TRS(line, rotation, new Vector3(2.6f, 0.018f, 0.22f))));
-                if (s.stop)
-                {
-                    var post = p + right * 2.15f + Vector3.up * 1.35f;
-                    signPosts.Add((post, Matrix4x4.TRS(post, rotation, new Vector3(0.07f, 2.5f, 0.07f))));
-                    var face = post + Vector3.up * 1.05f - f * .055f;
-                    signs.Add((face, Matrix4x4.TRS(face, rotation, Vector3.one * 0.87f)));
-                    continue;
-                }
+                if (s.stop) continue;
                 var basePos = p + Vector3.up * 0.16f + right * 3.4f; var rot = Quaternion.LookRotation(-right);
                 if (StreetLights.InTravelLane(basePos) && lane.deck < 2f) continue;
                 masts.Add((Matrix4x4.TRS(basePos, rot, Vector3.one), basePos + rot * new Vector3(0, 5.55f, 4.9f) - f * 0.18f, Quaternion.LookRotation(f), s, li));
@@ -87,77 +95,15 @@ namespace ScallywagNights.World
 
         void DrawRoadControls(Vector3 viewer)
         {
-            if (stopSign == null)
+            if (!lineMaterial)
             {
-                stopSign = new Mesh { name = "Traffic stop sign" };
-                var vertices = new Vector3[18];
-                var uv = new Vector2[18];
-                var indices = new int[48];
-                for (int side = 0; side < 2; side++)
-                {
-                    int first = side * 9;
-                    uv[first] = new Vector2(side * .5f + .25f, .5f);
-                    for (int i = 0; i < 8; i++)
-                    {
-                        float angle = (i + .5f) * Mathf.PI * .25f;
-                        var point = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * .5f;
-                        vertices[first + i + 1] = point;
-                        uv[first + i + 1] = new Vector2(side * .5f + .25f + point.x * .485f, .5f + point.y * .97f);
-                        int offset = side * 24 + i * 3;
-                        int current = first + i + 1, next = first + (i + 1) % 8 + 1;
-                        indices[offset] = first;
-                        indices[offset + 1] = side == 0 ? next : current;
-                        indices[offset + 2] = side == 0 ? current : next;
-                    }
-                }
-                stopSign.vertices = vertices;
-                stopSign.uv = uv;
-                stopSign.triangles = indices;
-                stopSign.RecalculateNormals();
-                stopSign.RecalculateTangents();
-                stopSign.RecalculateBounds();
-                signMaterial = BuildSignMaterial();
                 var paint = a.storeTrim ? a.storeTrim : a.signalOff;
                 if (paint) lineMaterial = new Material(paint) { enableInstancing = true, name = "Traffic stop-line paint" };
             }
-            Filter(stopLines, nearbyLines);
-            Filter(signs, nearbySigns);
-            Filter(signPosts, nearbyPosts);
+            nearbyLines.Clear();
+            foreach (var entry in stopLines)
+                if ((entry.position - viewer).sqrMagnitude < 230f * 230f) nearbyLines.Add(entry.transform);
             Draw(a.cube, lineMaterial, nearbyLines, viewer);
-            Draw(a.cube, a.lampPoleMat, nearbyPosts, viewer);
-            Draw(stopSign, signMaterial, nearbySigns, viewer);
-            void Filter(List<(Vector3 position, Matrix4x4 transform)> entries, List<Matrix4x4> visible)
-            {
-                visible.Clear();
-                foreach (var entry in entries)
-                    if ((entry.position - viewer).sqrMagnitude < 230f * 230f) visible.Add(entry.transform);
-            }
-        }
-
-        Material BuildSignMaterial()
-        {
-            const int size = 128;
-            var colors = new Color[size * size * 2];
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                float edgeX = Mathf.Abs((x + .5f) / size - .5f), edgeY = Mathf.Abs((y + .5f) / size - .5f);
-                bool border = Mathf.Max(edgeX, edgeY) > .405f || edgeX + edgeY > .595f;
-                colors[y * size * 2 + x] = border ? new Color(.78f, .79f, .75f) : new Color(.59f, .045f, .027f);
-                colors[y * size * 2 + x + size] = new Color(.32f, .34f, .36f);
-            }
-            PixelFont.Draw(colors, size * 2, size, "STOP", 18, 50, 4, new Color(.88f, .88f, .83f));
-            signTexture = new Texture2D(size * 2, size, TextureFormat.RGBA32, true)
-                { name = "Stop sign paint", wrapMode = TextureWrapMode.Clamp };
-            signTexture.SetPixels(colors);
-            signTexture.Apply(true, true);
-            var material = new Material(a.storeTrim) { name = "Reflective stop sign paint", enableInstancing = true };
-            material.SetColor("_BaseColor", Color.white);
-            material.SetTexture("_BaseColorMap", signTexture);
-            material.SetFloat("_Metallic", .12f);
-            material.SetFloat("_Smoothness", .43f);
-            HDMaterial.ValidateMaterial(material);
-            return material;
         }
 
         internal static Material BuildFrondMaterial(Material source, out Texture2D frondTexture)
@@ -192,10 +138,7 @@ namespace ScallywagNights.World
 
         void OnDestroy()
         {
-            if (stopSign) Destroy(stopSign);
             if (lineMaterial) Destroy(lineMaterial);
-            if (signMaterial) Destroy(signMaterial);
-            if (signTexture) Destroy(signTexture);
             if (frondMaterial) Destroy(frondMaterial);
             if (frondTexture) Destroy(frondTexture);
         }

@@ -25,6 +25,9 @@ namespace ScallywagNights.World
         public bool PlayerInside { get; private set; }
         public int Crowd { get; private set; }
         public bool HasPlaylist { get; private set; }
+        public AudioSource MusicSource => music;   // read-only access for music-reactive lighting
+        public Vector3? CounterLocal { get; internal set; }
+        internal void SetCrowd(int n) => Crowd = n;
 
         Vector3 floorCentre, floorSize; Color[] palette; readonly List<Light> movers = new List<Light>(); readonly List<Renderer> tiles = new List<Renderer>();
         Material[] tileMats; AudioSource music; float W, D, H; readonly List<AudioClip> playlist = new List<AudioClip>(); int track;
@@ -44,10 +47,20 @@ namespace ScallywagNights.World
         public static ClubVenue Build(Transform R, StoreData d, float W, float D, float H, WorldAssets a, System.Random rnd)
         {
             var v = R.gameObject.AddComponent<ClubVenue>(); v.data = d; v.W = W; v.D = D; v.H = H;
+            v.marine = d.id.StartsWith("skycity/", System.StringComparison.Ordinal);
             v.slug = d.id; v.palette = Palettes[Mathf.Clamp(d.zone, 0, 5)]; v.bpm = 118 + (d.seed % 11);
             v.Construct(a, rnd); All.Add(v); return v;
         }
 
+        // A separate marine venue reuses the show and original house loop, with its own playlist directory.
+        internal static ClubVenue BuildMarine(Transform root, StoreData data, ClubLayout layout)
+        {
+            var v=root.gameObject.AddComponent<ClubVenue>();v.data=data;v.W=layout.W;v.D=layout.D;v.H=layout.H;
+            v.slug="scallywag-afterdark";v.palette=Palettes[1];v.bpm=122;
+            v.floorCentre=layout.floorCentre;v.floorSize=layout.floorSize;v.CounterLocal=layout.counter;
+            v.marine=true;All.Add(v);v.StartCoroutine(v.Music());return v;
+        }
+        bool marine;
         void OnDestroy() { All.Remove(this); }
 
         GameObject Box(Vector3 pos, Vector3 size, Material m, bool solid, Transform parent = null)
@@ -60,6 +73,16 @@ namespace ScallywagNights.World
 
         void Construct(WorldAssets a, System.Random rnd)
         {
+            // Ocho Nights (Little Havana): the fully fitted showcase club; its music below is loaded and played exactly as for every club
+            if (BodegaInterior.IsOchoNights(data) && BodegaInterior.Ready)
+            {
+                var res = new BodegaInterior.Result();
+                var layout = BodegaInterior.BuildOchoNights(transform, data, W, D, H, res);
+                floorCentre = layout.floorCentre; floorSize = layout.floorSize;
+                gameObject.AddComponent<ClubLife>().Setup(this, layout, res);
+                StartCoroutine(Music());
+                return;
+            }
             bool mirror = (data.seed & 1) == 1; float sx = mirror ? -1 : 1;   // bar on the left or the right
             var dark = a.storeWalls[9]; var trim = a.storeTrim;
             // dark shell finish over the store walls, neon strips along the top and floor of every wall
@@ -154,8 +177,28 @@ namespace ScallywagNights.World
         }
 
         // ---------------- music ----------------
+        IEnumerator MarineMusic()
+        {
+            var files=Skydeck.PlaylistFiles();HasPlaylist=files.Count>0;
+            var go=new GameObject(data.name + " · shared approved MP3 library");go.transform.SetParent(transform,false);go.transform.localPosition=new Vector3(0,2,D/2);
+            music=go.AddComponent<AudioSource>();music.spatialBlend=1;music.rolloffMode=AudioRolloffMode.Linear;music.minDistance=6;music.maxDistance=32;music.dopplerLevel=0;
+            var order=new List<string>();string last=null;
+            while(this&&files.Count>0)
+            {
+                if(order.Count==0){order.AddRange(files);for(int i=order.Count-1;i>0;i--){int j=Random.Range(0,i+1);(order[i],order[j])=(order[j],order[i]);}if(order.Count>1&&order[0]==last)order.Reverse();}
+                var file=order[0];order.RemoveAt(0);last=file;
+                using(var req=UnityWebRequestMultimedia.GetAudioClip(new System.Uri(file).AbsoluteUri,AudioType.MPEG))
+                {
+                    ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio=true;yield return req.SendWebRequest();
+                    if(req.result!=UnityWebRequest.Result.Success){yield return new WaitForSeconds(1);continue;}
+                    var old=music.clip;music.clip=DownloadHandlerAudioClip.GetContent(req);music.loop=false;music.Play();if(old)Destroy(old);
+                }
+                while(this&&music&&(music.isPlaying||AudioListener.pause))yield return new WaitForSeconds(.25f);
+            }
+        }
         IEnumerator Music()
         {
+            if(marine){yield return MarineMusic();yield break;}
             var dir = Path.Combine(Application.streamingAssetsPath, "Music", "Clubs", slug);
             if (Directory.Exists(dir))
             {
@@ -203,7 +246,7 @@ namespace ScallywagNights.World
         {
             var cam = Camera.main; if (cam == null) return;
             var gb = GameBootstrap.Instance; var p = gb && gb.Player ? gb.Player.transform.position : cam.transform.position;
-            var lp = transform.InverseTransformPoint(p); PlayerInside = lp.z > 0.3f && lp.z < D && Mathf.Abs(lp.x) < W / 2 && lp.y < 4;
+            var lp = transform.InverseTransformPoint(p); PlayerInside = lp.z > 0.3f && lp.z < D && Mathf.Abs(lp.x) < W / 2 && lp.y < 4 && (!marine || lp.y > -.4f);
             bool near = (transform.position - p).sqrMagnitude < 60 * 60;
             float t = music && music.isPlaying ? music.time : Time.time, beat = t * bpm / 60f, ph = beat - Mathf.Floor(beat);
             float pulse = Mathf.Exp(-ph * 5);
@@ -220,7 +263,7 @@ namespace ScallywagNights.World
                 int step = (int)beat;
                 for (int k = 0; k < 3; k++) tileMats[k].SetColor("_UnlitColor", palette[(k + step) % 3] * (0.4f + 2.6f * (k == step % 3 ? pulse : 0.15f)));
             }
-            if (music) { music.volume = 0.85f * Game.GameState.Volume; if (HasPlaylist && !music.isPlaying && playlist.Count > 1) { track = (track + 1) % playlist.Count; music.clip = playlist[track]; music.Play(); } }
+            if (music) { music.volume = 0.85f * Game.GameState.Volume * (marine ? Mathf.Clamp01(1-Mathf.Abs(lp.y-1.5f)/4) : 1); if (HasPlaylist && !music.isPlaying && playlist.Count > 1) { track = (track + 1) % playlist.Count; music.clip = playlist[track]; music.Play(); } }
             if (PlayerInside && music != null && !Clubs.CurrentlyAnnounced(this)) Game.GameState.ShowBanner(PixelFont.Plain(data.name) + (HasPlaylist ? "" : "  ·  house music"), 3);
         }
 
@@ -242,7 +285,7 @@ namespace ScallywagNights.World
                 bool has = false; foreach (var s in w.stores) if (s.zone == zone && s.category == "nightclub") { has = true; break; }
                 if (has) continue;
                 StoreData pick = null; float best = 0;
-                foreach (var s in w.stores) { if (s.zone != zone) continue; float score = s.width * s.depth * (s.category == "bar" ? 3 : s.category == "restaurant" ? 2 : 1); if (score > best) { best = score; pick = s; } }
+                foreach (var s in w.stores) { if (s.zone != zone || s.id.StartsWith("replica-",System.StringComparison.Ordinal)) continue; float score = s.width * s.depth * (s.category == "bar" ? 3 : s.category == "restaurant" ? 2 : 1); if (score > best) { best = score; pick = s; } }
                 if (pick == null) continue;
                 if (zone == 1) pick.name = "Scallywag Social Club";
                 pick.category = "nightclub";

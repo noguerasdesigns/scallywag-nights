@@ -1,0 +1,171 @@
+{
+  "buildingId": "w414051391:0",
+  "metadata": "https://www.fisheries.noaa.gov/inport/item/76028",
+  "datasetYear": 2021,
+  "horizontalCrs": "EPSG:6346",
+  "verticalCrs": "EPSG:5703",
+  "units": "metres",
+  "roofReturns": 102422,
+  "groundReturns": 38071,
+  "roofP95Metres": 18.87,
+  "groundMedianMetres": 3.97,
+  "estimatedRoofAboveGroundMetres": 14.9,
+  "roofP10P50P90Metres": [
+    15.98,
+    18.74,
+    18.82
+  ],
+  "scope": "Historical height evidence. No current roof shape, facade, or survey certification.",
+  "sourceTiles": [
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/5-28-19-15.laz",
+      "sha256": "bc02ffe357a2869f46c1c92a97ef74c4ed439798d16490745d448d66a7c3c49b",
+      "selectedReturns": 2
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/6-56-39-31.laz",
+      "sha256": "c4143f1f35aaa87d94d35a50bcac06629f73c066c45a2c52cc18b12ee5d293c1",
+      "selectedReturns": 40
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/7-112-79-63.laz",
+      "sha256": "ceec2ee74460c81b50eb4457bfc5c3952eee5027365e224758826c84ff30b3ca",
+      "selectedReturns": 162
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/8-225-158-127.laz",
+      "sha256": "8542e1411643c7a66be8f4a0bab23bd82a87ee34952c06d0b8c280a683f3152c",
+      "selectedReturns": 597
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/8-225-159-127.laz",
+      "sha256": "81969170b940ee02b86522f87e1ce6958c9f497ec6dc424229485c7734f02c02",
+      "selectedReturns": 39
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/9-450-317-254.laz",
+      "sha256": "153f2c7e98e7c77b39327aaefae49f672d044a89e146c2e92d06e0d25945e395",
+      "selectedReturns": 2414
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/9-450-318-254.laz",
+      "sha256": "41021faaba10d27ea6c855d21225498752005178fca1c1703423425d32b99dd3",
+      "selectedReturns": 249
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/10-899-636-508.laz",
+      "sha256": "cc7628e6d943de204486db85cf9312b52ce7d84d136620a5ca5b1aeb26dd16cc",
+      "selectedReturns": 2
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/10-900-634-508.laz",
+      "sha256": "0307f67bbf8c1b5eb1477b929f02a126ef78b5d5b6880ac29e5a171162e0d46b",
+      "selectedReturns": 750
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/10-900-635-508.laz",
+      "sha256": "627f258d0b4ea67043c087bb3f6b5f77f31937a8e00ca06f4ef38c89fd06694b",
+      "selectedReturns": 8958
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/10-900-636-508.laz",
+      "sha256": "f47f22d13cf57e90dc635c2d0bc9c718156039403d96f2ef9a3cec06ded6f504",
+      "selectedReturns": 1020
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1799-1271-1016.laz",
+      "sha256": "3f413e156b9228f8a7bace68c4ea4aacfb1898096859cdafe6612993a53221cd",
+      "selectedReturns": 12
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1799-1272-1016.laz",
+      "sha256": "5514e309c34e6de269243b8897afeb1b2c1d0d49810449dc7037e87d7f563f3d",
+      "selectedReturns": 40
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1800-1269-1016.laz",
+      "sha256": "a4a013e46bd9d67ba29a1dbe91d0b8c40d282aa43c0f57a30b11e3cb395113b8",
+      "selectedReturns": 3666
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1800-1270-1016.laz",
+      "sha256": "ca4af75f9217fc1476b1ae537223c3bc19b1f2b7af33fecddac99643c887d9b2",
+      "selectedReturns": 26760
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1800-1271-1016.laz",
+      "sha256": "1a0493f145fd57ad45fe2197605fbc1b574e000593b56d59375d268efb33f7e8",
+      "selectedReturns": 47038
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1800-1272-1016.laz",
+      "sha256": "8eb1bd07db7cb18d4578e2d92523e8e442644d5fcadd65deddc3222f6091ffd0",
+      "selectedReturns": 6041
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1801-1269-1016.laz",
+      "sha256": "7cd26430df207b4a5fde5694fb368368eb18203667cb6e2f8a4fdab262ecbb46",
+      "selectedReturns": 4006
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1801-1270-1016.laz",
+      "sha256": "62197c859dd3f08b301a7d6a3f8503c1bfc60c1965bb5a5c8e8d8e5f2be9386c",
+      "selectedReturns": 35839
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1801-1271-1016.laz",
+      "sha256": "18596cd58bfbe8b38e9903640dc1f84caef49ab128f57f653839f0b2f728f008",
+      "selectedReturns": 5377
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/11-1801-1272-1016.laz",
+      "sha256": "6b6a6483cd6537db8c72d115bb23b66dacea75257535f29f10172c0e89beb13b",
+      "selectedReturns": 1334
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/12-3600-2539-2032.laz",
+      "sha256": "8681c6505151061fa6cacfbdf494892fadc583b058d107235f41d450fe5278ae",
+      "selectedReturns": 1697
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/12-3600-2544-2032.laz",
+      "sha256": "dcd7977572a3386cc7645ec803d1309f00515133cbe0be323c13d3a8123f9365",
+      "selectedReturns": 3200
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/12-3600-2545-2032.laz",
+      "sha256": "d3fe2c1bad11143eaf72e13e6dcf06ce283bcb31604f5411f4255ce3b2c36a02",
+      "selectedReturns": 89
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/12-3601-2541-2033.laz",
+      "sha256": "7a8654022f8b58490420594d1320bbd1f428c065f92b8615c1b6b3cde4d3c745",
+      "selectedReturns": 14886
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/12-3602-2543-2032.laz",
+      "sha256": "639cc20fe1f4e7baad429c800c356b72b951ea502485e43b2570cc2efa3334a0",
+      "selectedReturns": 8066
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/12-3602-2544-2032.laz",
+      "sha256": "a39e45f651a7cc9fa81b76d55f4d4ecb9d4059189574e57c7cee6e7eb5063e62",
+      "selectedReturns": 4827
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/12-3603-2540-2032.laz",
+      "sha256": "f1245e30c46b40ba3f8bb6d54a63dbf98f028c621b56dbe63cfa8f355a9fba20",
+      "selectedReturns": 3472
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/12-3603-2541-2032.laz",
+      "sha256": "bf84929f4c00453880142b97bc5627279192fea12a9560d633a4c2fd9eb33cf2",
+      "selectedReturns": 5774
+    },
+    {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/10338/ept-data/12-3603-2542-2032.laz",
+      "sha256": "3375d6b982e2692da33778e2ef58fe5881bd8671942e4064c7aaac27e4f96c84",
+      "selectedReturns": 185
+    }
+  ]
+}

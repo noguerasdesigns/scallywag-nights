@@ -80,7 +80,8 @@
    "godTier": false,
    "stealth": 1.0,
    "silent": false,
-   "aliases": []
+   "aliases": [],
+   "ascended": true
   },
   {
    "id": "proph",
@@ -99,7 +100,7 @@
   },
   {
    "id": "joshua",
-   "name": "Joshua",
+   "name": "Robert",
    "faction": "scallywags",
    "role": "Transport specialist",
    "rank": "lieutenant",
@@ -587,6 +588,9 @@
   }
  ],
  "rules": [
+  "The Ascension: during the nuclear devastation of World War IV, the Veyr Dominion revealed itself to humanity and endowed selected individuals. The empowered Scallywags choose what to do with their gifts.",
+  "The six Ascension specializations belong to eligible Scallywags. Ordinary human factions rely on weapons, training and technology. Dogs and the Dragons assassin Ninja alone have the Stealthy specialization.",
+  "The Veyr Dominion, Abyssal Concord and Outlanders retain their established biology and powers. Outlander resurrection is a distinct technological process.",
   "Ocho Kings and Scallywags are permanent allies and cross each other's territory without hostility.",
   "OT Boys and Ocho Kings are rivals; Dragons and The Dogs are rivals. Rivals fight on sight anywhere.",
   "Any other gang member entering a gang's turf is attacked there.",

@@ -32,8 +32,8 @@ MonoBehaviour:
   modelIds:
   - bigmama
   - ingrid
-  - hale
-  - outlander2
+  - zombie_m
+  - zombie_m
   tint: {r: 0.5, g: 0.55, b: 0.5, a: 1}
   scale: 1
   groans: []

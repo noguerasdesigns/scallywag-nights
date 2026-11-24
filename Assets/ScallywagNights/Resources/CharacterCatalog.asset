@@ -86,8 +86,8 @@ MonoBehaviour:
     faction: police
     sex: m
     heightCm: 178
-    prefab: {fileID: 8911756480220617815, guid: 533e6ccf9768144c8aebd22ec32866f6, type: 3}
-    avatar: {fileID: 0}
+    prefab: {fileID: 8547742418853817739, guid: 533e6ccf9768144c8aebd22ec32866f6, type: 3}
+    avatar: {fileID: 9000000, guid: 0bd3798f906e3433a96c494a15d775aa, type: 2}
     playable: 0
     stationary: 0
   - id: dex
@@ -223,8 +223,8 @@ MonoBehaviour:
     playable: 1
     stationary: 0
   - id: joshua
-    displayName: Joshua
-    realName: Joshua
+    displayName: Robert
+    realName: Robert
     group: Transport specialist
     faction: scallywags
     sex: m
@@ -583,6 +583,281 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 6046278752795006291, guid: 4f388d9f5440149dfb7161c962a9e574, type: 3}
     avatar: {fileID: 9000000, guid: 07b24f244dce14028af536da2b3f302b, type: 2}
+    playable: 0
+    stationary: 0
+  - id: bob_tripo
+    displayName: Bob
+    realName: Bob
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 1588196471895341064, guid: 9f196650518964beaaa329f600e681fb, type: 3}
+    avatar: {fileID: 9000000, guid: fa9705d9c660145ed8e8e74e59bd3dca, type: 2}
+    playable: 1
+    stationary: 0
+  - id: zombie_m
+    displayName: The dead
+    realName: The dead
+    group: Undead
+    faction: undead
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 193374717559024822, guid: 22120440008a0410c87eca8595152061, type: 3}
+    avatar: {fileID: 9000000, guid: ca938c8933ebd41ea804fc2681202064, type: 2}
+    playable: 0
+    stationary: 0
+  - id: alien_worker
+    displayName: Mothership alien
+    realName: Alien
+    group: Mothership
+    faction: rogue
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 538256984873839003, guid: 84e671e1b739b428bac528d26b651aa1, type: 3}
+    avatar: {fileID: 9000000, guid: 089bbf52beb99492a9d2db799627122f, type: 2}
+    playable: 0
+    stationary: 0
+  - id: hazmat_worker
+    displayName: Hazmat technician
+    realName: Hazmat technician
+    group: Mothership
+    faction: rogue
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 9210545507402192281, guid: 6998d51c81b674d878e141113871957e, type: 3}
+    avatar: {fileID: 9000000, guid: 1a5848f777be9461da39a2d8eb502fe5, type: 2}
+    playable: 0
+    stationary: 0
+  - id: capsule_human
+    displayName: Abductee
+    realName: Abductee
+    group: Mothership
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 1507831682206250679, guid: 3cdd0ed918a20410399d89f5622bbb7d, type: 3}
+    avatar: {fileID: 9000000, guid: ba178890b502042c9837d9d7d1a82018, type: 2}
+    playable: 0
+    stationary: 0
+  - id: seadweller
+    displayName: SeaDweller
+    realName: SeaDweller
+    group: SeaDwellers
+    faction: rogue
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 7229731032981955105, guid: 15658728262684eb8912b39fa02fc867, type: 3}
+    avatar: {fileID: 9000000, guid: 6aba2ec32e2b94825966150461a3ce55, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch01
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 5134701542445516189, guid: f25b6559e8ae9411381124fc60237060, type: 3}
+    avatar: {fileID: 9000000, guid: 0361fe64754234c3092f068fb06eca9a, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch02
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 6234577564959256227, guid: eaaf52680bad349a1a695b2a9a3d2023, type: 3}
+    avatar: {fileID: 9000000, guid: b1080bcd89de947dca52452608523b43, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch13
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 892784995801077828, guid: e150eaccf1701468e9b4cdd68c7cf713, type: 3}
+    avatar: {fileID: 9000000, guid: 94e92db6189214d2e964e66e75462cce, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch17
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 8883942109269747518, guid: ef28bddd3701e438fa6088801e9eaa35, type: 3}
+    avatar: {fileID: 9000000, guid: 8f14fa87e95c74ccf911d75974e016bf, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch18
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6452404370510604735, guid: f1acead755c504df4aef6f5c92807b6a, type: 3}
+    avatar: {fileID: 9000000, guid: e2006fd5b90d1483189794b69a43e4a7, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch23
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 3916462403240045689, guid: 48d9be9db613f48e5b9b3d4e183f16a7, type: 3}
+    avatar: {fileID: 9000000, guid: 0cac4f390fa164b2e9ca14d2370688dc, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch26
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 9184987433160391790, guid: 142207fbe1e7c4d6685b8aa3938180ac, type: 3}
+    avatar: {fileID: 9000000, guid: 1410776674cf24d3493bfcec486bf64c, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch27
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 5268583029880825170, guid: 5500933278055419d85063bea1f0866e, type: 3}
+    avatar: {fileID: 9000000, guid: 3da178be05e0e40e5b2a72041245cef6, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch28
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 7688700728375076532, guid: 13029e9d885a848f58a5471b67d83978, type: 3}
+    avatar: {fileID: 9000000, guid: b75e38cb90897438cbc3996de8da1909, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch33
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 6582869043236919677, guid: 372ee40a0dff44dbd854617f400d5777, type: 3}
+    avatar: {fileID: 9000000, guid: 768c0c02429ae4f32a7bbacc6c0317c1, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch37
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 7111246296330073008, guid: dd0ff568454bb413792bcade2a801762, type: 3}
+    avatar: {fileID: 9000000, guid: aae7514abcaad4fe4b76f7cd183b74b0, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch38
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 8133034451147687837, guid: 782a24815b66645d988fa35488becf44, type: 3}
+    avatar: {fileID: 9000000, guid: b22956b6701ad45239bfb84d33ca0b4e, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch41
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 4334653010245643769, guid: 7e85164ac4433474d97dad2c0a694040, type: 3}
+    avatar: {fileID: 9000000, guid: 32c99e4514146432cb2eea87a9773c7f, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_ch42
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 2959176437087056055, guid: 2797976a1ca634edf937dbf8297bcd54, type: 3}
+    avatar: {fileID: 9000000, guid: a0e386b5cebaf4b05ada6bb402d99c7e, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_npc1
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 7166703742688366584, guid: 39351ac71f6e746ae8b7c732acbb93a0, type: 3}
+    avatar: {fileID: 9000000, guid: a8b1718451b3b46b9a68ce861853c61e, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_npc2
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 3913459240796961479, guid: 2d53f6e2883d74c1aae775dc320899d5, type: 3}
+    avatar: {fileID: 9000000, guid: 457f700702b414975b8c59fd31e7ca2d, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_npc3
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 238120406459755932, guid: 05805554c8b654770bd347de127aa2c8, type: 3}
+    avatar: {fileID: 9000000, guid: ea28bd37f8c4e4858bea0302aeb1a5b0, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_npc4
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: f
+    heightCm: 178
+    prefab: {fileID: 7070311069681031947, guid: 3b0b3be2c96a0446891b62fb418ddf3b, type: 3}
+    avatar: {fileID: 9000000, guid: 726b737a774004c7db7338ea0f990cca, type: 2}
+    playable: 0
+    stationary: 0
+  - id: civ_npc5
+    displayName: Citizen
+    realName: Citizen
+    group: Civilian
+    faction: civilian
+    sex: m
+    heightCm: 178
+    prefab: {fileID: 5454353991460625965, guid: 944ea250df1614f119c331f917ec4fb4, type: 3}
+    avatar: {fileID: 9000000, guid: 0ec50f96e2baf4bf2aef88aaa51933f1, type: 2}
     playable: 0
     stationary: 0
   locomotion: {fileID: 9100000, guid: 354eadef9d20d43cfaa6d45feb353236, type: 2}

@@ -14,7 +14,7 @@ namespace ScallywagNights.Story
         public string type, text, anchor, conversation, npc, npcName, cinematic, faction, label, item;
         public string[] chars, companions; public float radius = 6, seconds; public int count = 1, guards; public bool undetected, lethal;
     }
-    [Serializable] public class Mission { public string id, campaign, title, description, start, onComplete, next, category = "story", character, giver, giverName, giverAnchor, giverConversation; public string[] requires; public Objective[] objectives; public int rewardCash; public RepDelta[] rep; }
+    [Serializable] public class Mission { public string id, campaign, title, description, start, onComplete, next, playAs, category = "story", character, giver, giverName, giverAnchor, giverConversation; public string[] requires; public Objective[] objectives; public int rewardCash; public RepDelta[] rep; }
     [Serializable] public class Choice { public string text, next, flag; public RepDelta[] rep; }
     [Serializable] public class Line { public string id, speaker, text, next; public Choice[] choices; }
     [Serializable] public class Conversation { public string id; public Line[] lines; }

@@ -54,12 +54,17 @@ namespace ScallywagNights.World
             Illuminate(life,new(0,4.3f,3),new(.34f,.85f,1f));
             Illuminate(cryo,new(0,4.3f,-3),new(.43f,.51f,1f));
             Illuminate(capture,new(-1.5f,4.3f,0),new(.83f,.35f,.94f));
-            Capsule(life,new(-4.1f,0,3),art.neonCyan,"ingrid");
-            Capsule(life,new(4.1f,0,3),art.neonCyan,"bigmama");
-            Capsule(cryo,new(-4.3f,0,-3),art.portBlue,"twerker");
-            Capsule(cryo,new(4.3f,0,-3),art.portBlue,"ingrid");
+            Capsule(life,new(-4.1f,0,3),art.neonCyan,"capsule_human");
+            Capsule(life,new(4.1f,0,3),art.neonCyan,"capsule_human");
+            Capsule(cryo,new(-4.3f,0,-3),art.portBlue,"capsule_human");
+            Capsule(cryo,new(4.3f,0,-3),art.portBlue,"capsule_human");
             intake[0]=Capsule(capture,new(-3,0,-3),art.neonPink,null);
             intake[1]=Capsule(capture,new(-3,0,3),art.neonPink,null);
+            // the crew: aliens and hazmat technicians working the capsules in each laboratory
+            var lifeStations=new[]{new Vector3(-4.1f,0,3),new Vector3(4.1f,0,3)}; var cryoStations=new[]{new Vector3(-4.3f,0,-3),new Vector3(4.3f,0,-3)}; var intakeStations=new[]{new Vector3(-3,0,-3),new Vector3(-3,0,3)};
+            MothershipCrew.Spawn("alien_worker",life,new Vector2(16,18),lifeStations,11); MothershipCrew.Spawn("hazmat_worker",life,new Vector2(16,18),lifeStations,12);
+            MothershipCrew.Spawn("alien_worker",cryo,new Vector2(18,20),cryoStations,21); MothershipCrew.Spawn("alien_worker",cryo,new Vector2(18,20),cryoStations,22); MothershipCrew.Spawn("hazmat_worker",cryo,new Vector2(18,20),cryoStations,23);
+            MothershipCrew.Spawn("alien_worker",capture,new Vector2(20,18),intakeStations,31); MothershipCrew.Spawn("hazmat_worker",capture,new Vector2(20,18),intakeStations,32);
         }
 
         Transform Room(string name,float x,float z,float w,float d,float east=0,float west=0,
@@ -120,7 +125,11 @@ namespace ScallywagNights.World
             bed.SetParent(pod,false);
             bed.localPosition=new(0,.38f,0);
             if(!string.IsNullOrEmpty(subject) && CharacterCatalog.Instance)
-                CharacterCatalog.Instance.Spawn(subject,bed.position,room.localPosition.z>0?Quaternion.Euler(0,180,0):Quaternion.identity,bed);
+            {   // floating in stasis: the idle barely moving
+                var occ=CharacterCatalog.Instance.Spawn(subject,bed.position,room.localPosition.z>0?Quaternion.Euler(0,180,0):Quaternion.identity,bed);
+                var oa=occ?occ.GetComponentInChildren<Animator>():null; if(oa) oa.speed=.12f;
+                if(occ) { var fg=occ.GetComponent<FootGrounder>(); if(fg) Destroy(fg); }
+            }
             var lamp=new GameObject("Specimen light").transform;
             lamp.SetParent(pod,false);
             lamp.localPosition=new(0,2.46f,.39f);

@@ -30,7 +30,7 @@ MonoBehaviour:
   ambush: 0
   advancedPursuit: 0
   modelIds:
-  - bodyguard
+  - zombie_m
   tint: {r: 0.48, g: 0.52, b: 0.46, a: 1}
   scale: 1.18
   groans: []

@@ -30,7 +30,7 @@ characters = [
        "Protect Little Havana; feed the Scallywags what his chair hears.", rank="leader", playable=True),
     ch("proph", "Proph", "scallywags", "Retired Scallywag · maritime smuggler", "Officially a rich retiree who fishes all day from a mega yacht. Actually the man who pulls cartel drops out of the ocean for the Scallywags.",
        "Land every shipment, and every fish, without the feds noticing.", rank="lieutenant", playable=True),
-    ch("joshua", "Joshua", "scallywags", "Transport specialist", "Proph's partner on land. His moving company trucks take what Proph pulls from the water to whoever has paid for it.",
+    ch("joshua", "Robert", "scallywags", "Transport specialist", "Proph's partner on land. His moving company trucks take what Proph pulls from the water to whoever has paid for it.",
        "Deliver on time, untouched, unseen.", rank="lieutenant", playable=True),
     ch("blondie", "Blondie", "scallywags", "Skydeck regular", "Part of Bully and Papo's inner circle on the Skydeck.", "Stay close to the top.", rank="associate"),
     ch("coco", "Coco", "scallywags", "Skydeck regular", "Part of Bully and Papo's inner circle on the Skydeck.", "Stay close to the top.", rank="associate"),
@@ -93,6 +93,9 @@ districts = [
 ]
 
 rules = [
+    "The Ascension: during the nuclear devastation of World War IV, the Veyr Dominion revealed itself to humanity and endowed selected individuals. The empowered Scallywags choose what to do with their gifts.",
+    "The six Ascension specializations belong to eligible Scallywags. Ordinary human factions rely on weapons, training and technology. Dogs and the Dragons assassin Ninja alone have the Stealthy specialization.",
+    "The Veyr Dominion, Abyssal Concord and Outlanders retain their established biology and powers. Outlander resurrection is a distinct technological process.",
     "Ocho Kings and Scallywags are permanent allies and cross each other's territory without hostility.",
     "OT Boys and Ocho Kings are rivals; Dragons and The Dogs are rivals. Rivals fight on sight anywhere.",
     "Any other gang member entering a gang's turf is attacked there.",
@@ -108,6 +111,11 @@ rules = [
     "Road vehicles hover; they cannot cross water. Proph's yacht floats.",
     "Wealth, richest to poorest: Brickell, Edgewater, Downtown, Little Havana, Overtown.",
 ]
+
+# ThaiKy is an identified member of the Brotherhood and remains the leader of the Ocho Kings.
+for character in characters:
+    if character["id"] == "thaiky":
+        character["ascended"] = True
 
 out = dict(characters=characters, factions=factions, districts=districts, rules=rules)
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
