@@ -538,7 +538,7 @@
    "faction": "rogue",
    "sex": "m",
    "stationary": false,
-   "playable": false
+   "playable": true
   },
   {
    "id": "hazmat_worker",

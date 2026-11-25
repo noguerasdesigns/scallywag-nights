@@ -35,7 +35,9 @@ namespace ScallywagNights.Game
             dialogueEndedFrame = Time.frameCount;
             waitForTriggerRelease = GameInput.Fire != null && GameInput.Fire.IsPressed();
         }
+        public event System.Action Fired;   // each shot, after the muzzle flash and the sound (the default character's firing animation listens)
         public static float TestFireUntil;   // test hook: hold the trigger until this time
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetTestHooks() { TestFireUntil = 0; }   // never carried into the next Play session
         public WeaponDef Def => Defs[Current];
         public bool Reloading => reloadUntil > Time.time;
         public bool Firing => Time.time - lastShotAt < 0.8f; float lastShotAt = -99;
@@ -79,7 +81,7 @@ namespace ScallywagNights.Game
         }
 
         bool CanUseWeapons => !pc.InputLocked && !pc.Frozen && !me.dead &&
-            Cursor.lockState == CursorLockMode.Locked && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon;
+            (Cursor.lockState == CursorLockMode.Locked || Time.time < TestFireUntil || Time.time < PlayerController.TestAimUntil) && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon;
 
         void Update()
         {
@@ -129,6 +131,7 @@ namespace ScallywagNights.Game
             poseRecoil = Mathf.MoveTowards(poseRecoil, 0, Time.deltaTime * 48f);
             // The gun stays in the hands whenever one is selected (not only while the mouse is captured); firing still needs `armed`.
             bool show = Current > 0 && !me.dead && !pc.Frozen && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && (!rig || !rig.Override) && camera;
+            held.reload = Reloading ? 1 - (reloadUntil - Time.time) / Def.reload : 0; held.trigger = fire || Time.time - lastShotAt < .25f ? 1 : 0;
             bool holding = show && held.Hold(pc.animator, transform, camera.transform.forward, Current, fire ? 1f : Mathf.Max(poseWeight, .25f), gun, rig && rig.FirstPerson);
             if (!show) held.Hide();
             if (armed && !holding) { ApplyWeaponPose(camera.transform, fire ? 1f : poseWeight); var gr = gun ? gun.GetComponent<Renderer>() : null; if (gr) gr.enabled = true; }
@@ -251,6 +254,7 @@ namespace ScallywagNights.Game
             pc.Pitch -= d.kick * Mathf.Rad2Deg * (pc.Aiming ? 0.6f : 1f); pc.Yaw += Random.Range(-d.kick, d.kick) * 20f;
             poseRecoil = Mathf.Min(12f, poseRecoil + d.kick * 180f);
             lastShotAt = Time.time; Police.Gunfire(flashPosition); Traffic.Pedestrians.Alarm(flashPosition, 45);
+            Fired?.Invoke();
         }
 
         static bool CheckSegment(Vector3 from, Vector3 to, out RaycastHit hit)

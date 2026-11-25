@@ -63,14 +63,19 @@ namespace ScallywagNights.Game
             foreach (var business in VerifiedBusinesses.Entries)
                 destinations.Add(new MapDestination(business.name, business.address, new Vector3(business.x, 0, business.z), business.footprint));
             destinations.Add(new MapDestination(BullyMonument.PlaceName, "Brickell · 2099 landmark", BullyMonument.Position));
+            bool elBosque = ElBosqueExterior.TryMapProperty(out var propertyName, out var addressLabel, out var approach, out var footprint);
+            if (elBosque) destinations.Add(new MapDestination(propertyName, addressLabel, approach, footprint));
             var countyFile = Path.Combine(WorldData.CityFolder, "map-addresses.json");
             if (File.Exists(countyFile))
             {
                 var county = JsonUtility.FromJson<CountyAddressIndex>(File.ReadAllText(countyFile));
                 if (county?.addresses != null)
                     foreach (var address in county.addresses)
+                    {
+                        if (elBosque && address.address == "777 SW 9TH AVE") continue;
                         destinations.Add(new MapDestination(address.address,
                             address.municipality + " " + address.zip, new Vector3(address.x, 0, address.z)));
+                    }
             }
             foreach (var feature in LandmarkReferences.Features)
                 destinations.Add(new MapDestination(feature.name, "Landmark", new Vector3(feature.x, 0, feature.z),
@@ -919,7 +924,7 @@ namespace ScallywagNights.Game
         {
             var normalized = value.ToLowerInvariant().Replace(".", "").Replace(",", " ").Replace("’", "").Replace("'", "");
             return (" " + normalized.Trim() + " ").Replace(" boulevard ", " blvd ")
-                .Replace(" avenue ", " ave ").Replace(" street ", " st ").Replace(" drive ", " dr ");
+                .Replace(" southwest ", " sw ").Replace(" avenue ", " ave ").Replace(" street ", " st ").Replace(" drive ", " dr ");
         }
 
         void SetWaypoint(Vector3? position)

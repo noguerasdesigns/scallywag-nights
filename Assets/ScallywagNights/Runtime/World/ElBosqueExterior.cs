@@ -8,12 +8,12 @@ using UnityEngine.Rendering.HighDefinition;
 namespace ScallywagNights.World
 {
     // Surface artwork for the real El Bosque address. The source walls keep their collision.
-    internal static class ElBosqueExterior
+    public static class ElBosqueExterior
     {
         [Serializable] sealed class Reference
         {
-            public string cell;
-            public float[] footprint;
+            public string cell, name, address;
+            public float[] footprint, roofTriangles;
             public int stories;
         }
 
@@ -46,6 +46,17 @@ namespace ScallywagNights.World
                 Debug.LogWarning("[El Bosque] " + error.Message);
             }
             return reference;
+        }
+
+        internal static bool TryMapProperty(out string name, out string address, out Vector3 approach, out float[] footprint)
+        {
+            var model = Data();
+            name = model?.name;
+            address = model?.address;
+            footprint = model?.footprint;
+            // Public approach along the avenue, separate from the county's parcel point.
+            approach = new Vector3(1054.6f, 0, 77f);
+            return model != null;
         }
 
         static Vector3 Point(Reference model, int index) =>
@@ -93,6 +104,10 @@ namespace ScallywagNights.World
             {
                 stucco.SetTexture("_BaseColorMap", plaster);
                 stucco.SetTextureScale("_BaseColorMap", new Vector2(3, 3));
+                stucco.SetTexture("_NormalMap", Resources.Load<Texture2D>("Havana/stucco_normal"));
+                stucco.SetTexture("_MaskMap", Resources.Load<Texture2D>("Havana/stucco_mask"));
+                stucco.SetFloat("_NormalScale", .38f);
+                stucco.SetFloat("_SmoothnessRemapMax", .46f);
                 HDMaterial.ValidateMaterial(stucco);
             }
             trim = Finish("White painted balustrade and sills", new Color(.85f, .84f, .82f), .36f);
@@ -109,7 +124,72 @@ namespace ScallywagNights.World
         {
             var model = Data();
             if (model == null || model.cell != cell || !WorldAssets.Instance) return;
+            var prefab = Resources.Load<GameObject>("Architecture/El Bosque Condominium");
+            if (prefab)
+            {
+                var instance = UnityEngine.Object.Instantiate(prefab, parent);
+                instance.transform.position = Point(model, 0);
+                // The streamed source already supplies city collision.
+                foreach (var hit in instance.GetComponentsInChildren<Collider>(true)) hit.enabled = false;
+                var roof = instance.transform.Find("Standalone roof");
+                if (roof) roof.gameObject.SetActive(false);
+                return;
+            }
+            BuildGeometry(model, parent, meshes, false);
+        }
+
+        // Editor baking uses the same generator and address coordinates as streaming.
+        public static GameObject CreatePrefabSource()
+        {
+            var model = Data();
+            if (model == null || !WorldAssets.Instance) throw new InvalidOperationException("El Bosque reference data is missing.");
+            var root = new GameObject("El Bosque Condominium");
+            root.transform.position = Point(model, 0);
+            BuildGeometry(model, root.transform, new List<Mesh>(), true);
+            if (model.roofTriangles is { Length: > 0 } points)
+            {
+                var deck = new GameObject("Standalone roof");
+                deck.transform.SetParent(root.transform, false);
+                var mesh = new Mesh { name = "El Bosque flat roof" };
+                var positions = new Vector3[points.Length / 2];
+                var indices = new int[positions.Length];
+                for (int i = 0; i < positions.Length; i++)
+                {
+                    positions[i] = new Vector3(points[2 * i], 17f, points[2 * i + 1]) - root.transform.position;
+                    indices[i] = i;
+                }
+                // This source is XY in GIS, XZ in Unity. Force an upward-facing winding.
+                for (int i = 0; i < indices.Length; i += 3)
+                    if (Vector3.Cross(positions[i + 1] - positions[i], positions[i + 2] - positions[i]).y < 0)
+                        (indices[i + 1], indices[i + 2]) = (indices[i + 2], indices[i + 1]);
+                mesh.vertices = positions;
+                mesh.triangles = indices;
+                mesh.RecalculateNormals();
+                deck.AddComponent<MeshFilter>().sharedMesh = mesh;
+                deck.AddComponent<MeshRenderer>().sharedMaterial = recess;
+                deck.AddComponent<MeshCollider>().sharedMesh = mesh;
+            }
+            return root;
+        }
+
+        static void BuildGeometry(Reference model, Transform parent, List<Mesh> meshes, bool bake)
+        {
             Materials();
+            var near = new GameObject("El Bosque near").transform;
+            near.SetParent(parent, false);
+            var far = new GameObject("El Bosque distant").transform;
+            far.SetParent(parent, false);
+            var high = Elevations(model, near, meshes, true, bake);
+            var low = Elevations(model, far, meshes, false, bake);
+            var group = near.gameObject.AddComponent<LODGroup>();
+            // The LODGroup must own both sets of renderers.
+            far.SetParent(near, true);
+            group.SetLODs(new[] { new LOD(.24f, high), new LOD(.014f, low) });
+            group.RecalculateBounds();
+        }
+
+        static Renderer[] Elevations(Reference model, Transform parent, List<Mesh> meshes, bool detail, bool bake)
+        {
             var body = new Megacity.Batches(parent, "El Bosque · 777 SW 9th Avenue", meshes);
             for (int side = 0; side < model.footprint.Length / 2 - 1; side++)
             {
@@ -127,6 +207,13 @@ namespace ScallywagNights.World
                 // The public photos show the long street frontage and the perpendicular corner wing.
                 bool streetElevation = side == 10 || side == 11;
                 Box(width * .5f, 8.5f, -.02f, width, 17f, .16f, stucco);
+                if (bake && detail)
+                {
+                    var collider = new GameObject("Mapped exterior wall").AddComponent<BoxCollider>();
+                    collider.transform.SetParent(parent, false);
+                    collider.transform.SetPositionAndRotation(At(width / 2, 8.5f, -.1f), yaw);
+                    collider.size = new Vector3(width, 17f, .22f);
+                }
                 if (!streetElevation) continue;
 
                 // Wider loggias alternate with narrow projected balconies in the street photographs.
@@ -140,10 +227,11 @@ namespace ScallywagNights.World
                     float bay = width * widths[i];
                     float center = cursor + bay / 2;
                     cursor += bay;
-                    bool vaulted = side == 10 ? (i % 3 != 1) : (i % 3 != 0);
+                    bool vaulted = side == 10 ? (i == 0 || i == 3 || i == 4 || i == 6 || i == 7)
+                        : (i == 1 || i == 3);
                     float opening = bay * (vaulted ? .80f : .70f);
                     Box(center, 1.65f, .079f, opening, 2.48f, .16f, recess);
-                    for (float fence = center - opening / 2 + .12f; fence < center + opening / 2; fence += .15f)
+                    for (float fence = center - opening / 2 + .12f; fence < center + opening / 2; fence += detail ? .15f : .60f)
                         Box(fence, 1.05f, .185f, .023f, 1.15f, .035f, metal);
 
                     for (int floor = 0; floor < 4; floor++)
@@ -160,21 +248,23 @@ namespace ScallywagNights.World
                         var rail = (i + floor) % 3 == 1 ? trim : metal;
                         Box(center, slabY + 1.01f, balconyDepth, opening, .06f, .055f, rail);
                         Box(center, slabY + .13f, balconyDepth, opening, .075f, .055f, rail);
-                        for (float bar = center - opening / 2; bar <= center + opening / 2; bar += rail == trim ? .19f : .13f)
+                        for (float bar = center - opening / 2; bar <= center + opening / 2; bar += detail ? (rail == trim ? .19f : .13f) : .60f)
                             Box(bar, slabY + .56f, balconyDepth, rail == trim ? .06f : .025f, .87f, .045f, rail);
                         if (floor != 3 || !vaulted) continue;
 
-                        // Three curved arches across the top loggia.
-                        float space = opening / 3;
-                        for (int arch = 0; arch < 3; arch++)
+                        // The wider Calle Ocho loggias carry more arches than the avenue bays.
+                        int count = side == 11 ? 5 : 3;
+                        int curveSteps = detail ? 14 : 5;
+                        float space = opening / count;
+                        for (int arch = 0; arch < count; arch++)
                         {
                             float x = center - opening * .5f + (arch + .5f) * space;
                             float spring = slabY + 1.74f;
                             float radius = space * .45f;
                             Box(x - space * .5f, slabY + .92f, balconyDepth, .16f, 1.84f, .28f, stucco);
-                            for (int step = 0; step < 14; step++)
+                            for (int step = 0; step < curveSteps; step++)
                             {
-                                float angleA = Mathf.PI * step / 14, angleB = Mathf.PI * (step + 1) / 14;
+                                float angleA = Mathf.PI * step / curveSteps, angleB = Mathf.PI * (step + 1) / curveSteps;
                                 var p = At(x + Mathf.Cos(angleA) * radius, spring + Mathf.Sin(angleA) * radius, balconyDepth);
                                 var q = At(x + Mathf.Cos(angleB) * radius, spring + Mathf.Sin(angleB) * radius, balconyDepth);
                                 var spin = Quaternion.AngleAxis(Mathf.Atan2(q.y - p.y,
@@ -187,10 +277,22 @@ namespace ScallywagNights.World
 
                     // Alternating roof caps and the lower tiled canopy are visible in the aerial source.
                     if (vaulted)
-                        TiledSlope(body, At(center, 16.70f, -.45f), yaw, opening + .42f, 3.0f, 37f);
+                        TiledSlope(body, At(center, 16.70f, -.45f), yaw, opening + .42f, 3.0f, 37f, detail);
                 }
 
-                TiledSlope(body, At(width / 2, 3.56f, .71f), yaw, width, 1.85f, 19f);
+                if (side == 11)
+                {
+                    TiledSlope(body, At(width / 2, 3.46f, 1.05f), yaw, width, 2.45f, 19f, detail);
+                    Box(width / 2, .75f, 1.48f, width, .065f, .075f, metal);
+                    for (float u = .15f; u < width; u += detail ? .17f : .65f)
+                        Box(u, .42f, 1.48f, .028f, .69f, .04f, metal);
+                }
+                else
+                {
+                    float front = width * .42f;
+                    TiledSlope(body, At(front + (width - front) / 2, 3.46f, .83f), yaw,
+                        width - front, 2.05f, 19f, detail);
+                }
                 if (entry >= 0)
                 {
                     Box(entry, 1.23f, .285f, 2.15f, 2.46f, .19f, glass);
@@ -201,14 +303,21 @@ namespace ScallywagNights.World
                 }
             }
 
-            foreach (var renderer in body.Build())
+            var renderers = body.Build(bake || detail);
+            foreach (var renderer in renderers)
+            {
                 if (renderer.sharedMaterial != sign) renderer.shadowCastingMode = ShadowCastingMode.On;
+                var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
+                if (mesh.isReadable) mesh.RecalculateTangents();
+            }
+            return renderers;
         }
 
-        static void TiledSlope(Megacity.Batches body, Vector3 center, Quaternion yaw, float width, float depth, float slope)
+        static void TiledSlope(Megacity.Batches body, Vector3 center, Quaternion yaw, float width, float depth, float slope, bool detail)
         {
             var tilt = yaw * Quaternion.Euler(slope, 0, 0);
             body.Box(center, tilt, new Vector3(width, .135f, depth), tile);
+            if (!detail) return;
             for (float u = -width / 2 + .09f; u < width / 2; u += .17f)
             {
                 var ridge = center + tilt * new Vector3(u, .085f, 0);

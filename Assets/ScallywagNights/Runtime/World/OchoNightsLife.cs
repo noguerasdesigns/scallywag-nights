@@ -358,6 +358,7 @@ namespace ScallywagNights.World
         bool UpperCity => venue.data.id.StartsWith("skycity/", System.StringComparison.Ordinal);
         string DjName => UpperCity ? "DJ Nocturne" : "DJ Kandela";
         internal static bool TestInteract;   // the editor bridge's stand-in for pressing E
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetTestHooks() { TestInteract = false; }
 
         internal void Setup(ClubVenue v, ClubLayout layout, BodegaInterior.Result r)
         {

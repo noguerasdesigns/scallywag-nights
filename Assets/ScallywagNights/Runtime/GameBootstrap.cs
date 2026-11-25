@@ -12,7 +12,7 @@ namespace ScallywagNights
 {
     public class GameBootstrap : MonoBehaviour
     {
-        public string defaultCharacter = "proph";
+        public string defaultCharacter = "alien_worker";   // the Mothership alien is the default character for now (was "proph")
         public static GameBootstrap Instance { get; private set; }
         public PlayerController Player { get; private set; }
         public CityStreamer City { get; private set; }
@@ -28,6 +28,7 @@ namespace ScallywagNights
             City = new GameObject("City").AddComponent<CityStreamer>();
             CharacterId = PlayerPrefs.GetString("playAs", defaultCharacter);
             if (!PlayerPrefs.HasKey("bobDefaultApplied")) { PlayerPrefs.SetInt("bobDefaultApplied", 1); CharacterId = "bob_tripo"; PlayerPrefs.SetString("playAs", CharacterId); }   // Bob (the new rigged model) is the default for now
+            if (!PlayerPrefs.HasKey("alienDefaultApplied")) { PlayerPrefs.SetInt("alienDefaultApplied", 1); CharacterId = "alien_worker"; PlayerPrefs.SetString("playAs", CharacterId); }   // switch existing installs to the alien once; picking another character afterwards sticks
             { var cc = Story.Canon.Character(CharacterId); if ((cc != null ? !cc.playable : CharacterCatalog.Instance?.Get(CharacterId)?.playable != true)) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // stale or unknown id → default
             Player = SpawnPlayer(CharacterId, world.StreetSpawn, 180f);
             City.focus = Player.transform;
@@ -133,6 +134,7 @@ namespace ScallywagNights
             }
             PlayerCamera.Create(pc, eyes);
             root.AddComponent<PlayerWeapons>().Select(0);
+            if (id == "alien_worker") root.AddComponent<PlayerCombatAnimator>();   // the default character's Mixamo combat, jump, flight and death clips
             return pc;
         }
 

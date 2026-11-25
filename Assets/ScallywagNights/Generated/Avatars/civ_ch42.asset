@@ -7,7 +7,7 @@ Avatar:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: civ_ch42Avatar
-  m_AvatarSize: 12780
+  m_AvatarSize: 17692
   m_Avatar:
     serializedVersion: 3
     m_AvatarSkeleton:
@@ -642,19 +642,79 @@ Avatar:
               m_AxesId: 14
             - m_ParentId: 15
               m_AxesId: 15
-            - m_ParentId: 12
+            - m_ParentId: 16
               m_AxesId: 16
             - m_ParentId: 17
               m_AxesId: 17
-            - m_ParentId: 12
+            - m_ParentId: 18
               m_AxesId: 18
-            - m_ParentId: 19
+            - m_ParentId: 16
               m_AxesId: 19
             - m_ParentId: 20
               m_AxesId: 20
             - m_ParentId: 21
               m_AxesId: 21
-            m_ID: 0000000057f08b865954895b6797563ad71f9e023d0d75340ae139da3db85397c076a7563d04f0abae1febdf767dd62d00b76ea4e4715a4a4daf0563d087219ee04eecfc1750d1c0fc6004594f560b896f68a039897f51bcd7afb664u
+            - m_ParentId: 16
+              m_AxesId: 22
+            - m_ParentId: 23
+              m_AxesId: 23
+            - m_ParentId: 24
+              m_AxesId: 24
+            - m_ParentId: 16
+              m_AxesId: 25
+            - m_ParentId: 26
+              m_AxesId: 26
+            - m_ParentId: 27
+              m_AxesId: 27
+            - m_ParentId: 16
+              m_AxesId: 28
+            - m_ParentId: 29
+              m_AxesId: 29
+            - m_ParentId: 30
+              m_AxesId: 30
+            - m_ParentId: 12
+              m_AxesId: 31
+            - m_ParentId: 32
+              m_AxesId: 32
+            - m_ParentId: 12
+              m_AxesId: 33
+            - m_ParentId: 34
+              m_AxesId: 34
+            - m_ParentId: 35
+              m_AxesId: 35
+            - m_ParentId: 36
+              m_AxesId: 36
+            - m_ParentId: 37
+              m_AxesId: 37
+            - m_ParentId: 38
+              m_AxesId: 38
+            - m_ParentId: 39
+              m_AxesId: 39
+            - m_ParentId: 37
+              m_AxesId: 40
+            - m_ParentId: 41
+              m_AxesId: 41
+            - m_ParentId: 42
+              m_AxesId: 42
+            - m_ParentId: 37
+              m_AxesId: 43
+            - m_ParentId: 44
+              m_AxesId: 44
+            - m_ParentId: 45
+              m_AxesId: 45
+            - m_ParentId: 37
+              m_AxesId: 46
+            - m_ParentId: 47
+              m_AxesId: 47
+            - m_ParentId: 48
+              m_AxesId: 48
+            - m_ParentId: 37
+              m_AxesId: 49
+            - m_ParentId: 50
+              m_AxesId: 50
+            - m_ParentId: 51
+              m_AxesId: 51
+            m_ID: 0000000057f08b865954895b6797563ad71f9e023d0d75340ae139da3db85397c076a7563d04f0abae1febdf767dd62d00b76ea4e4715a4a4daf0563d087219ee04eecfcaf443a0bee4a87e37f79fccfb88bb051aaaa72cbcab35f43c337fbe1fe398e25dd6ecdee927eb754ca4178d385f83f58d33ba96d3b08e109f11f64361750d1c0fc6004594f560b896f68a039897f51bcd7afb66480962d98bcb63b63af6eeb4a33a1f2faaef343f8bced28c0ece5ec72c73065d0976699651fcc9a4ad109a6285e88c3e2fce9befeb1272eaa128cb2e6u
             m_AxesArray:
             - m_PreQ: {x: 0.523999, y: 0.4747895, z: -0.52399904, w: -0.4747895}
               m_PostQ: {x: 0.523999, y: 0.4747895, z: -0.52399904, w: -0.4747895}
@@ -784,6 +844,126 @@ Avatar:
                 m_Max: {x: 0, y: 0.6981317, z: 1.3962634}
               m_Length: 0.05764103
               m_Type: 1
+            - m_PreQ: {x: 0.74277085, y: 0.29395136, z: 0.48746517, w: 0.3525076}
+              m_PostQ: {x: 0.545483, y: 0.54848415, z: 0.44934237, w: 0.4468835}
+              m_Sgn: {x: -1, y: -1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.34906584, z: -0.87266463}
+                m_Max: {x: 0, y: 0.34906584, z: 0.87266463}
+              m_Length: 0.033077307
+              m_Type: 1
+            - m_PreQ: {x: 0.72307175, y: 0.3263209, z: 0.5672753, w: 0.22108988}
+              m_PostQ: {x: 0.55048805, y: 0.54951465, z: 0.44401354, w: 0.4448017}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.030354183
+              m_Type: 1
+            - m_PreQ: {x: 0.70702106, y: 0.3628103, z: 0.5446607, w: 0.26801994}
+              m_PostQ: {x: 0.53776157, y: 0.5617839, z: 0.42838442, w: 0.4601066}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.017074227
+              m_Type: 1
+            - m_PreQ: {x: 0.70264995, y: 0.3375251, z: 0.5377455, w: 0.32123145}
+              m_PostQ: {x: 0.5451035, y: 0.5475253, z: 0.44992492, w: 0.44793516}
+              m_Sgn: {x: -1, y: -1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.1308997, z: -0.87266463}
+                m_Max: {x: 0, y: 0.1308997, z: 0.87266463}
+              m_Length: 0.03486357
+              m_Type: 1
+            - m_PreQ: {x: 0.7123586, y: 0.29303578, z: 0.59658515, w: 0.22530317}
+              m_PostQ: {x: 0.5473524, y: 0.5456261, z: 0.44801012, w: 0.44942692}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.032601632
+              m_Type: 1
+            - m_PreQ: {x: 0.6893525, y: 0.34521985, z: 0.5679851, w: 0.28811345}
+              m_PostQ: {x: 0.55466986, y: 0.5381841, z: 0.45692313, w: 0.44036406}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.018338418
+              m_Type: 1
+            - m_PreQ: {x: 0.6519374, y: 0.38429153, z: 0.6132585, w: 0.22630024}
+              m_PostQ: {x: 0.54452527, y: 0.5472788, z: 0.45056355, w: 0.44829768}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.34906584, z: -0.87266463}
+                m_Max: {x: 0, y: 0.34906584, z: 0.87266463}
+              m_Length: 0.026750261
+              m_Type: 1
+            - m_PreQ: {x: 0.70273435, y: 0.28563002, z: 0.60676646, w: 0.23751698}
+              m_PostQ: {x: 0.544848, y: 0.54355377, z: 0.45095378, w: 0.45202938}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.023036318
+              m_Type: 1
+            - m_PreQ: {x: 0.6792879, y: 0.33756524, z: 0.5794823, w: 0.2980235}
+              m_PostQ: {x: 0.5428413, y: 0.5455451, z: 0.44854277, w: 0.45443743}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.012957929
+              m_Type: 1
+            - m_PreQ: {x: 0.6608206, y: 0.34225044, z: 0.63342273, w: 0.21202905}
+              m_PostQ: {x: 0.5431338, y: 0.5423722, z: 0.4529143, w: 0.45354888}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.1308997, z: -0.87266463}
+                m_Max: {x: 0, y: 0.1308997, z: 0.87266463}
+              m_Length: 0.02860792
+              m_Type: 1
+            - m_PreQ: {x: 0.6711723, y: 0.32642066, z: 0.5921808, w: 0.3038078}
+              m_PostQ: {x: 0.5429183, y: 0.5419537, z: 0.45320678, w: 0.4540149}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.027684448
+              m_Type: 1
+            - m_PreQ: {x: 0.66917795, y: 0.33027333, z: 0.59004074, w: 0.30817562}
+              m_PostQ: {x: 0.584726, y: 0.4950222, z: 0.5040468, w: 0.39872962}
+              m_Sgn: {x: -1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.015572503
+              m_Type: 1
+            - m_PreQ: {x: 0.93922824, y: 0.24234565, z: 0.18984048, w: -0.15191986}
+              m_PostQ: {x: 0.76611567, y: 0.6426872, z: -0.0028772652, w: -0.0034292787}
+              m_Sgn: {x: -1, y: -1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.43633232, z: -0.34906584}
+                m_Max: {x: 0, y: 0.43633232, z: 0.34906584}
+              m_Length: 0.03466128
+              m_Type: 1
+            - m_PreQ: {x: 0.5603394, y: 0.80931634, z: -0.07707059, w: -0.15838839}
+              m_PostQ: {x: 0.70023686, y: 0.71107244, z: -0.045313273, w: -0.044621874}
+              m_Sgn: {x: -1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.6981317}
+                m_Max: {x: 0, y: 0, z: 0.61086524}
+              m_Length: 0.033883575
+              m_Type: 1
+            - m_PreQ: {x: 0.56757826, y: 0.8044323, z: -0.117565125, w: -0.13008504}
+              m_PostQ: {x: 0.6991037, y: 0.7118883, z: -0.029872328, w: -0.05980657}
+              m_Sgn: {x: -1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.6981317}
+                m_Max: {x: 0, y: 0, z: 0.61086524}
+              m_Length: 0.01905951
+              m_Type: 1
             - m_PreQ: {x: 0.5000001, y: 0.49999988, z: -0.5000001, w: -0.49999988}
               m_PostQ: {x: 0.42692485, y: 0.5636801, z: -0.42692485, w: -0.5636801}
               m_Sgn: {x: 1, y: 1, z: 1}
@@ -831,6 +1011,126 @@ Avatar:
                 m_Min: {x: 0, y: -0.6981317, z: -1.3962634}
                 m_Max: {x: 0, y: 0.6981317, z: 1.3962634}
               m_Length: 0.05763661
+              m_Type: 1
+            - m_PreQ: {x: -0.2890144, y: -0.74464506, z: 0.34899715, w: 0.49007684}
+              m_PostQ: {x: 0.54816353, y: 0.5454121, z: -0.44722342, w: -0.44948146}
+              m_Sgn: {x: 1, y: -1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.34906584, z: -0.87266463}
+                m_Max: {x: 0, y: 0.34906584, z: 0.87266463}
+              m_Length: 0.03231577
+              m_Type: 1
+            - m_PreQ: {x: -0.3250206, y: -0.72406375, z: 0.22042394, w: 0.5670156}
+              m_PostQ: {x: 0.5486865, y: 0.55109143, z: -0.44551542, w: -0.44357336}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.0305746
+              m_Type: 1
+            - m_PreQ: {x: -0.36224005, y: -0.7076882, z: 0.26838857, w: 0.543992}
+              m_PostQ: {x: 0.5381884, y: 0.5613356, z: -0.43253684, w: -0.45625386}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.017198212
+              m_Type: 1
+            - m_PreQ: {x: -0.33421916, y: -0.70132357, z: 0.3157438, w: 0.54474634}
+              m_PostQ: {x: 0.5468704, y: 0.54463154, z: -0.44869316, w: -0.45053706}
+              m_Sgn: {x: 1, y: -1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.1308997, z: -0.87266463}
+                m_Max: {x: 0, y: 0.1308997, z: 0.87266463}
+              m_Length: 0.035109546
+              m_Type: 1
+            - m_PreQ: {x: -0.29411, y: -0.70940226, z: 0.23199336, w: 0.5970151}
+              m_PostQ: {x: 0.5441698, y: 0.5469077, z: -0.45100024, w: -0.4487428}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.033539273
+              m_Type: 1
+            - m_PreQ: {x: -0.34303993, y: -0.6874993, z: 0.2905464, w: 0.570308}
+              m_PostQ: {x: 0.5194493, y: 0.57019407, z: -0.42117447, w: -0.4771406}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.018865842
+              m_Type: 1
+            - m_PreQ: {x: -0.38498032, y: -0.6471292, z: 0.2235796, w: 0.6188911}
+              m_PostQ: {x: 0.54697937, y: 0.54326737, z: -0.44883877, w: -0.45190477}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.34906584, z: -0.87266463}
+                m_Max: {x: 0, y: 0.34906584, z: 0.87266463}
+              m_Length: 0.026490992
+              m_Type: 1
+            - m_PreQ: {x: -0.27987424, y: -0.700728, z: 0.23813461, w: 0.6115084}
+              m_PostQ: {x: 0.54189825, y: 0.5437463, z: -0.45391846, w: -0.45237628}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.022831429
+              m_Type: 1
+            - m_PreQ: {x: -0.3348009, y: -0.675923, z: 0.30142337, w: 0.58325}
+              m_PostQ: {x: 0.54613686, y: 0.5394449, z: -0.459022, w: -0.44724998}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.0128426775
+              m_Type: 1
+            - m_PreQ: {x: -0.3425581, y: -0.65946186, z: 0.21249896, w: 0.63451415}
+              m_PostQ: {x: 0.54149246, y: 0.54274565, z: -0.4545136, w: -0.45346498}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.1308997, z: -0.87266463}
+                m_Max: {x: 0, y: 0.1308997, z: 0.87266463}
+              m_Length: 0.028643921
+              m_Type: 1
+            - m_PreQ: {x: -0.315968, y: -0.67329705, z: 0.29695067, w: 0.5988786}
+              m_PostQ: {x: 0.5399986, y: 0.54217106, z: -0.45613363, w: -0.45430633}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.02783726
+              m_Type: 1
+            - m_PreQ: {x: -0.3280949, y: -0.66711193, z: 0.31059656, w: 0.5923218}
+              m_PostQ: {x: 0.46802205, y: 0.6028594, z: -0.37224713, w: -0.52815527}
+              m_Sgn: {x: 1, y: 1, z: 1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.7853982}
+                m_Max: {x: 0, y: 0, z: 0.7853982}
+              m_Length: 0.015658459
+              m_Type: 1
+            - m_PreQ: {x: -0.24401823, y: -0.93884486, z: -0.15276472, w: 0.1889138}
+              m_PostQ: {x: 0.6418875, y: 0.7667848, z: 0.0035528312, w: 0.0029736902}
+              m_Sgn: {x: 1, y: -1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: -0.43633232, z: -0.34906584}
+                m_Max: {x: 0, y: 0.43633232, z: 0.34906584}
+              m_Length: 0.035038255
+              m_Type: 1
+            - m_PreQ: {x: -0.81105137, y: -0.5560763, z: -0.16557759, w: -0.07455797}
+              m_PostQ: {x: 0.71358645, y: 0.697344, z: 0.046914093, w: 0.048007317}
+              m_Sgn: {x: 1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.6981317}
+                m_Max: {x: 0, y: 0, z: 0.61086524}
+              m_Length: 0.033895697
+              m_Type: 1
+            - m_PreQ: {x: -0.8054176, y: -0.56468225, z: -0.13330704, w: -0.12110171}
+              m_PostQ: {x: 0.7151832, y: 0.69323987, z: 0.088928364, w: 0.004839364}
+              m_Sgn: {x: 1, y: 1, z: -1}
+              m_Limit:
+                m_Min: {x: 0, y: 0, z: -0.6981317}
+                m_Max: {x: 0, y: 0, z: 0.61086524}
+              m_Length: 0.01906633
               m_Type: 1
         m_SkeletonPose:
           data:
@@ -886,6 +1186,51 @@ Avatar:
             - t: {x: 0.000000017229453, y: 0.23056412, z: 0.000000027444585}
               q: {x: 0.05855201, y: -0.096642986, z: -0.006366998, w: 0.993575}
               s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.035892937, y: 0.09817636, z: 0.0016079154}
+              q: {x: 0.008946687, y: -0.00054366887, z: -0.060652345, w: 0.99811876}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.00018149009, y: 0.03307681, z: 0.000000007916242}
+              q: {x: 0.06556164, y: -0.000000014901161, z: 0.000000029802322, w: 0.9978486}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.000053767115, y: 0.030354135, z: -0.000000053551048}
+              q: {x: 0.028122067, y: -0, z: -0, w: 0.9996046}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.010284727, y: 0.10135121, z: -0.0020450046}
+              q: {x: 0.008179069, y: -0.0000988096, z: -0.012078106, w: 0.99989367}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.00015454087, y: 0.034863226, z: -0.000000013038516}
+              q: {x: 0.08943987, y: -0.000000014901161, z: -0, w: 0.9959923}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.00010296889, y: 0.03260147, z: 0.00000002142042}
+              q: {x: -0.016446501, y: -0.000000014901161, z: -0, w: 0.9998648}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.034690503, y: 0.09014779, z: 0.0009002313}
+              q: {x: 0.03759645, y: 0.00026358664, z: 0.0070052147, w: 0.9992684}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.00013490277, y: 0.02674992, z: -0.000000030733645}
+              q: {x: 0.087394685, y: 0.000000014901161, z: 0.000000029802322, w: 0.99617374}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.000054826145, y: 0.023036253, z: -0.000000045634806}
+              q: {x: 0.004427612, y: -0, z: -0, w: 0.9999902}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.011487164, y: 0.1020777, z: -0.002810005}
+              q: {x: 0.08895697, y: 0.0033933371, z: 0.037967175, w: 0.99530584}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.00004010729, y: 0.028607894, z: 0.000000045634806}
+              q: {x: 0.0065175146, y: -0.000000044703484, z: -0, w: 0.9999787}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.00004926708, y: 0.027684405, z: -0.00000004284084}
+              q: {x: -0.09781928, y: -0, z: 0.000000059604645, w: 0.99520427}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.028729904, y: 0.029673873, z: 0.013086047}
+              q: {x: 0.14862514, y: -0.04482153, z: -0.28523025, w: 0.945804}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.006027246, y: 0.034133222, z: -0.00000002514571}
+              q: {x: 0.05015534, y: -0, z: -0, w: 0.99874145}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.00052026473, y: 0.033879586, z: -0.000000044703484}
+              q: {x: -0.021700025, y: -0.000000029802322, z: -0, w: 0.9997646}
+              s: {x: 1, y: 1, z: 1}
             - t: {x: 0, y: 0.15629601, z: -0.0000000033792438}
               q: {x: -0.1367555, y: -0, z: -0, w: 0.9906048}
               s: {x: 1, y: 1, z: 1}
@@ -904,13 +1249,58 @@ Avatar:
             - t: {x: -0.00000006848918, y: 0.2305465, z: 0.0000000986861}
               q: {x: 0.05712861, y: 0.09360969, z: 0.0065098703, w: 0.9939475}
               s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.035849363, y: 0.09874025, z: 0.0015652273}
+              q: {x: 0.015506059, y: 0.0009627342, z: 0.061961144, w: 0.99795794}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.00016265782, y: 0.032315373, z: 0.000000066589564}
+              q: {x: 0.06692612, y: -0, z: -0, w: 0.99775827}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.00013366947, y: 0.030574322, z: 0.000000066589564}
+              q: {x: -0.023330688, y: 0.000000029802322, z: 0.000000029802322, w: 0.9997282}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.010057071, y: 0.09994976, z: -0.0024217628}
+              q: {x: 0.01616159, y: 0.0001219362, z: 0.0075445175, w: 0.9998413}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.00014399807, y: 0.035109267, z: -0.00000002188608}
+              q: {x: 0.08368574, y: -0.000000044703484, z: -0, w: 0.99649256}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.0001683262, y: 0.033538863, z: 0.000000013969839}
+              q: {x: -0.053360492, y: -0.000000044703484, z: -0, w: 0.9985756}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.034517955, y: 0.09111096, z: 0.0011485554}
+              q: {x: 0.03976357, y: -0.00051519275, z: -0.012945205, w: 0.99912536}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.00018036028, y: 0.026490388, z: -0.000000022351742}
+              q: {x: 0.09175205, y: 0.000000014901161, z: -0, w: 0.99578226}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.000077723875, y: 0.02283131, z: 0.000000013969839}
+              q: {x: 0.009422854, y: -0.000000029802322, z: -0, w: 0.99995595}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.011388361, y: 0.10167273, z: -0.0031460673}
+              q: {x: 0.08843736, y: -0.0034994334, z: -0.03938365, w: 0.99529696}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.00006620237, y: 0.028643858, z: 0.000000026077032}
+              q: {x: 0.020358711, y: -0, z: -0, w: 0.99979305}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.00011176604, y: 0.027837045, z: 0.0000000121071935}
+              q: {x: -0.14574054, y: 0.000000029802322, z: 0.000000029802322, w: 0.98932314}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.028964149, y: 0.030095877, z: 0.0131745655}
+              q: {x: 0.14817274, y: 0.0442722, z: 0.2828381, w: 0.9466192}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: -0.006164752, y: 0.03449168, z: 0.000000014901161}
+              q: {x: 0.057539225, y: -0.000000007450581, z: -0, w: 0.9983436}
+              s: {x: 1, y: 1, z: 1}
+            - t: {x: 0.0007802956, y: 0.033886734, z: -0.000000027008355}
+              q: {x: -0.060371667, y: 0.000000029802322, z: -0.000000014901161, w: 0.99817634}
+              s: {x: 1, y: 1, z: 1}
         m_LeftHand:
           data:
-            m_HandBoneIndex: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffi
+            m_HandBoneIndex: 1d0000001e0000001f0000001100000012000000130000001400000015000000160000001a0000001b0000001c000000170000001800000019000000i
         m_RightHand:
           data:
-            m_HandBoneIndex: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffi
-        m_HumanBoneIndex: 010000000200000006000000030000000700000004000000080000000a0000000b0000000c00000011000000120000000d000000130000000e000000140000000f0000001500000010000000160000000500000009000000ffffffffffffffffffffffffi
+            m_HandBoneIndex: 320000003300000034000000260000002700000028000000290000002a0000002b0000002f00000030000000310000002c0000002d0000002e000000i
+        m_HumanBoneIndex: 010000000200000006000000030000000700000004000000080000000a0000000b0000000c00000020000000210000000d000000220000000e000000230000000f0000002400000010000000250000000500000009000000ffffffffffffffffffffffffi
         m_HumanBoneMass:
         - 0.14545456
         - 0.12121213
@@ -945,11 +1335,11 @@ Avatar:
         m_ArmStretch: 0.05
         m_LegStretch: 0.05
         m_FeetSpacing: 0
-        m_HasLeftHand: 0
-        m_HasRightHand: 0
+        m_HasLeftHand: 1
+        m_HasRightHand: 1
         m_HasTDoF: 0
-    m_HumanSkeletonIndexArray: 000000000700000008000000090000000a0000000b0000000d0000000e0000000f00000010000000120000001300000014000000150000001600000017000000180000002d0000002e00000030000000310000003200000033000000i
-    m_HumanSkeletonReverseIndexArray: 00000000ffffffffffffffffffffffffffffffffffffffffffffffff0100000002000000030000000400000005000000ffffffff06000000070000000800000009000000ffffffff0a0000000b0000000c0000000d0000000e0000000f00000010000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1100000012000000ffffffff13000000140000001500000016000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffi
+    m_HumanSkeletonIndexArray: 000000000700000008000000090000000a0000000b0000000d0000000e0000000f0000001000000012000000130000001400000015000000160000001700000018000000190000001a0000001b0000001d0000001e0000001f000000210000002200000023000000250000002600000027000000290000002a0000002b0000002d0000002e0000003000000031000000320000003300000034000000350000003600000038000000390000003a0000003c0000003d0000003e000000400000004100000042000000440000004500000046000000i
+    m_HumanSkeletonReverseIndexArray: 00000000ffffffffffffffffffffffffffffffffffffffffffffffff0100000002000000030000000400000005000000ffffffff06000000070000000800000009000000ffffffff0a0000000b0000000c0000000d0000000e0000000f00000010000000110000001200000013000000ffffffff140000001500000016000000ffffffff170000001800000019000000ffffffff1a0000001b0000001c000000ffffffff1d0000001e0000001f000000ffffffff2000000021000000ffffffff22000000230000002400000025000000260000002700000028000000ffffffff290000002a0000002b000000ffffffff2c0000002d0000002e000000ffffffff2f0000003000000031000000ffffffff320000003300000034000000ffffffffi
     m_RootMotionBoneIndex: -1
     m_RootMotionBoneX:
       t: {x: 0, y: 0, z: 0}
@@ -1210,6 +1600,246 @@ Avatar:
         m_Modified: 0
     - m_BoneName: mixamorig:RightHand
       m_HumanName: RightHand
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandThumb1
+      m_HumanName: Left Thumb Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandThumb2
+      m_HumanName: Left Thumb Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandThumb3
+      m_HumanName: Left Thumb Distal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandIndex1
+      m_HumanName: Left Index Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandIndex2
+      m_HumanName: Left Index Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandIndex3
+      m_HumanName: Left Index Distal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandMiddle1
+      m_HumanName: Left Middle Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandMiddle2
+      m_HumanName: Left Middle Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandMiddle3
+      m_HumanName: Left Middle Distal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandRing1
+      m_HumanName: Left Ring Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandRing2
+      m_HumanName: Left Ring Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandRing3
+      m_HumanName: Left Ring Distal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandPinky1
+      m_HumanName: Left Little Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandPinky2
+      m_HumanName: Left Little Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:LeftHandPinky3
+      m_HumanName: Left Little Distal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandThumb1
+      m_HumanName: Right Thumb Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandThumb2
+      m_HumanName: Right Thumb Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandThumb3
+      m_HumanName: Right Thumb Distal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandIndex1
+      m_HumanName: Right Index Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandIndex2
+      m_HumanName: Right Index Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandIndex3
+      m_HumanName: Right Index Distal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandMiddle1
+      m_HumanName: Right Middle Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandMiddle2
+      m_HumanName: Right Middle Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandMiddle3
+      m_HumanName: Right Middle Distal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandRing1
+      m_HumanName: Right Ring Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandRing2
+      m_HumanName: Right Ring Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandRing3
+      m_HumanName: Right Ring Distal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandPinky1
+      m_HumanName: Right Little Proximal
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandPinky2
+      m_HumanName: Right Little Intermediate
+      m_Limit:
+        m_Min: {x: 0, y: 0, z: 0}
+        m_Max: {x: 0, y: 0, z: 0}
+        m_Value: {x: 0, y: 0, z: 0}
+        m_Length: 0
+        m_Modified: 0
+    - m_BoneName: mixamorig:RightHandPinky3
+      m_HumanName: Right Little Distal
       m_Limit:
         m_Min: {x: 0, y: 0, z: 0}
         m_Max: {x: 0, y: 0, z: 0}

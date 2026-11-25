@@ -22,6 +22,8 @@ namespace ScallywagNights.Player
         public bool Crouching { get; private set; }
         public void SetCrouching(bool on) { Crouching = on && !Flying; }
         public bool Aiming { get; private set; }
+        public static float TestAimUntil;   // test hook (Diagnostics.Arm): hold the aim button until this time
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetTestHooks() { TestAimUntil = 0; }   // never carried into the next Play session
         public bool InputLocked { get; set; }
         public bool LookLocked { get; set; }
         public bool Frozen { get; set; }
@@ -49,7 +51,7 @@ namespace ScallywagNights.Player
         {
             float dt = Time.deltaTime;
             if (!Frozen || SeatInteraction.IsSeated(this)) Look(dt);
-            Aiming = !Frozen && !InputLocked && Cursor.lockState == CursorLockMode.Locked && GameInput.Aim.IsPressed();
+            Aiming = !Frozen && !InputLocked && (Cursor.lockState == CursorLockMode.Locked && GameInput.Aim.IsPressed() || Time.time < TestAimUntil);
             if (Frozen) return;
             if (Underwater.SeaDwellerCityManager.ControlsSwimming(this))
             {

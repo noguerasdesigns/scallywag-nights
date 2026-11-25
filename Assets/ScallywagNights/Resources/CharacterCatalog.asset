@@ -616,7 +616,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 538256984873839003, guid: 84e671e1b739b428bac528d26b651aa1, type: 3}
     avatar: {fileID: 9000000, guid: 089bbf52beb99492a9d2db799627122f, type: 2}
-    playable: 0
+    playable: 1
     stationary: 0
   - id: hazmat_worker
     displayName: Hazmat technician

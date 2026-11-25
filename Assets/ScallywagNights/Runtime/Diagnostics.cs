@@ -203,6 +203,20 @@ namespace ScallywagNights
             var chest = best.Chest; bool chestHead = best.IsHeadshot(chest);
             return $"{best.characterId} ({best.faction}) {Mathf.Sqrt(bd):0}m invincible {inv} health {before:0} -> {best.health:0} dead {best.dead} | chest counts as head: {chestHead}";
         }
+        public static string WeaponState() { var gb = GameBootstrap.Instance; var pc = gb.Player; var w = pc.GetComponent<ScallywagNights.Game.PlayerWeapons>(); var cam = ScallywagNights.Player.PlayerCamera.Instance; return $"inputLocked {pc.InputLocked} frozen {pc.Frozen} cursor {Cursor.lockState} driving {ScallywagNights.Game.PlayerVehicle.Driving} hides {ScallywagNights.Game.PlayerActions.HidesWeapon} override {(cam ? cam.Override : false)} ammo {w.ammo[w.Current]} reloading {w.Reloading} firing {w.Firing} | {w.GripDebug}"; }
+        public static string Aim(float seconds) { ScallywagNights.Player.PlayerController.TestAimUntil = Time.time + seconds; ScallywagNights.Game.PlayerWeapons.TestFireUntil = Mathf.Max(ScallywagNights.Game.PlayerWeapons.TestFireUntil, 0); GameBootstrap.Instance.Player.Pitch = 0; return "aiming"; }
+        public static string CombatAnim() { var c = GameBootstrap.Instance.Player.GetComponent<ScallywagNights.Game.PlayerCombatAnimator>(); return c ? c.Status : "no combat animator (not the default character)"; }
+        public static string Arm(int slot, float fireSeconds) { var w = GameBootstrap.Instance.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); Cursor.lockState = CursorLockMode.Locked; w.Select(slot); ScallywagNights.Game.PlayerWeapons.TestFireUntil = Time.time + fireSeconds; return "armed " + w.Def.name; }
+        // Test hooks are statics; with fast Enter Play Mode they would survive into the next session and play the game on
+        // their own (aiming, firing, driving, holding E). Every Play starts with all of them off.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ClearAllTestHooks()
+        {
+            ScallywagNights.Game.PlayerWeapons.TestFireUntil = 0; ScallywagNights.Player.PlayerController.TestAimUntil = 0;
+            ScallywagNights.Game.PlayerVehicle.TestToggle = false; ScallywagNights.Game.PlayerVehicle.TestInput = Vector2.zero; ScallywagNights.Game.PlayerVehicle.TestInputUntil = 0;
+            ScallywagNights.Activities.Graffiti.TestHoldUntil = 0; Story.Missions.TestInteract = false; Story.Missions.TestHoldUntil = 0;
+            World.Skydeck.TestRide = false; World.ClubLife.TestInteract = false; ScallywagNights.Activities.Fishing.TestPress = false;
+        }
         public static string ClubTalk() { World.ClubLife.TestInteract = true; return "ok"; }
         public static string PlayerFaction(string f) { var a = GameBootstrap.Instance.Player.GetComponent<ScallywagNights.Game.Actor>(); var was = a.faction; a.faction = f; return was + " -> " + f; }
         public static string ClubEV(float ev) { World.BodegaInterior.SetClubEV(ev); return "club EV " + ev; }
