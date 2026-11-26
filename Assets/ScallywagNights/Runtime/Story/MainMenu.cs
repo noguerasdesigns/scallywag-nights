@@ -29,7 +29,7 @@ namespace ScallywagNights.Story
         }
 
         void Awake() { Instance = this; }
-        void Start() { if (Session.Started) return; Show(); }
+        void Start() { if (Session.Started) { Open = false; return; } Show(); }   // Open is static: never carry it into a match
 
         public void Show()
         {

@@ -67,6 +67,7 @@ namespace ScallywagNights.Arena
             yield return new WaitForSeconds(.5f);
             prepStatus = "Mapping the streets…";
             yield return Bake();
+            prepStatus = "Ready";
             ChooseSpawns();
             BuildRing();
             SeatTeams();
@@ -152,8 +153,8 @@ namespace ScallywagNights.Arena
         void SeatTeams()
         {
             int size = (int)ArenaSetup.Format;
-            var home = ArenaSetup.Lineup(ArenaSetup.Home, size, true, rnd);
-            var away = ArenaSetup.Lineup(ArenaSetup.Away, size, false, rnd);
+            var home = ArenaSetup.Lineup(ArenaSetup.Home, size, true, rnd, null, ArenaSetup.Away.faction);
+            var away = ArenaSetup.Lineup(ArenaSetup.Away, size, false, rnd, home, ArenaSetup.Home.faction);
             var parent = new GameObject("Arena fighters").transform;
             for (int t = 0; t < 2; t++)
             {

@@ -379,7 +379,7 @@ namespace ScallywagNights.Game
             {
                 GUILayout.Label("Fast travel (testing)", small);
                 if (GUILayout.Button("Skydeck", GUILayout.Height(34))) { Diagnostics.Skydeck(); panel = Panel.None; }
-                for (int z = 1; z <= 6; z++) if (GUILayout.Button(world.districts[z], GUILayout.Height(34))) { Diagnostics.District(z); panel = Panel.None; }
+                for (int z = 1; z <= 2; z++) if (GUILayout.Button(world.districts[z], GUILayout.Height(34))) { Diagnostics.District(z); panel = Panel.None; }
             }
             else if (phoneTab == 2)
             {

@@ -91,7 +91,8 @@ namespace ScallywagNights
             cc.center *= characterScale;
             var pc = root.AddComponent<PlayerController>();
             var entry = CharacterCatalog.Instance ? CharacterCatalog.Instance.Get(id) : null;
-            var actor = root.AddComponent<Actor>(); actor.Setup(id, entry != null ? entry.faction : Factions.Scallywags, 100); actor.isPlayer = true; if (Factions.Neutral(id)) actor.faction = Factions.Rogue;   // a mover, not a soldier: no gang treats him as a rival actor.onDied = OnPlayerDied;
+            var actor = root.AddComponent<Actor>(); actor.Setup(id, entry != null ? entry.faction : Factions.Scallywags, 100); actor.isPlayer = true; if (Factions.Neutral(id)) actor.faction = Factions.Rogue;   // a mover, not a soldier: no gang treats him as a rival
+            actor.onDied = OnPlayerDied;
             var pivot = new GameObject("Camera Target").transform; pivot.SetParent(root.transform, false); pivot.localPosition = new Vector3(0, 1.55f * characterScale, 0);
             pc.cameraTarget = pivot;
             var model = CharacterCatalog.Instance ? CharacterCatalog.Instance.Spawn(id, at, root.transform.rotation, root.transform) : null;

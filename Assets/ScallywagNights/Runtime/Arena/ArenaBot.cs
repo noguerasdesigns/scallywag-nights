@@ -164,7 +164,7 @@ namespace ScallywagNights.Arena
             ammo--; lastShotAt = Time.time;
             Vector3 muzzle = held.MuzzlePoints(out var m, out _) ? m : actor.Chest + transform.forward * .6f;
             float baseHit = skill == BotSkill.Easy ? .28f : skill == BotSkill.Normal ? .42f : .6f;
-            float moving = target.GetComponent<CharacterController>() is { } cc ? Mathf.Clamp01(cc.velocity.magnitude / 7f) : 0;
+            float moving = Mathf.Clamp01((target.TryGetComponent<CharacterController>(out var cc) ? cc.velocity.magnitude : target.TryGetComponent<NavMeshAgent>(out var ag) ? ag.velocity.magnitude : 0) / 7f);
             float chance = baseHit * Mathf.Lerp(1.1f, .45f, dist / Mathf.Max(20, Def.range)) * (1 - moving * .35f);
             int pellets = Mathf.Max(1, Def.pellets);
             for (int p = 0; p < pellets; p++)

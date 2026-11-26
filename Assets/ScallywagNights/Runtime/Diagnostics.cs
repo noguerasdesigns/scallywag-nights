@@ -339,7 +339,35 @@ namespace ScallywagNights
             }
             ScallywagNights.Game.PlayerWeapons.TestFireUntil = 0;
         }
-        public static string GameInfo() { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var a = gb.Player.GetComponent<ScallywagNights.Game.Actor>(); var wp = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); return $"hp {a.health:F0} cash {ScallywagNights.Game.GameState.Cash} wanted {ScallywagNights.Game.Police.Wanted} heat {ScallywagNights.Game.Police.Heat:F1} police units {ScallywagNights.Game.Police.Instance.UnitCount} weapon {wp.Def.name} peds {Object.FindAnyObjectByType<Traffic.Pedestrians>().Active} port {(World.PortHQ.Instance ? World.PortHQ.Instance.Structures : 0)} palms {Object.FindAnyObjectByType<World.StreetProps>().PalmCount} actors {ScallywagNights.Game.Actor.All.Count}"; }
+        public static string GameInfo() { var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var a = gb.Player.GetComponent<ScallywagNights.Game.Actor>(); var wp = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); return $"hp {a.health:F0} cash {ScallywagNights.Game.GameState.Cash} wanted {ScallywagNights.Game.Police.Wanted} heat {ScallywagNights.Game.Police.Heat:F1} police units {ScallywagNights.Game.Police.Instance.UnitCount} weapon {wp.Def.name} peds {Object.FindAnyObjectByType<Traffic.Pedestrians>().Active} palms {Object.FindAnyObjectByType<World.StreetProps>().PalmCount} actors {ScallywagNights.Game.Actor.All.Count}"; }
+        public static string District(int zone)
+        {
+            var gb = GameBootstrap.Instance; if (gb == null) return "not playing"; var w = WorldData.Load(); var c = w.ZoneCentre(zone);
+            // Land on the nearest footway vertex so the player never starts inside a building.
+            float best = 1e12f; Vector3 at = c; foreach (var p in w.paths) for (int i = 0; i < p.pts.Length; i += 2) { float d = (p.pts[i] - c.x) * (p.pts[i] - c.x) + (p.pts[i + 1] - c.z) * (p.pts[i + 1] - c.z); if (d < best) { best = d; at = new Vector3(p.pts[i], 0, p.pts[i + 1]); } }
+            gb.Player.Teleport(at + Vector3.up, 0); return "ok " + at;
+        }
+        // Arena test hooks: start a match without the menu, and read its state.
+        public static string ArenaStart(string site, int format, string home, string away, string character)
+        {
+            Arena.ArenaSetup.Site = System.Array.Find(Arena.ArenaSetup.Sites, s => s.id == site) ?? Arena.ArenaSetup.Sites[0];
+            Arena.ArenaSetup.Format = (Arena.ArenaFormat)format;
+            Arena.ArenaSetup.Home = new Arena.TeamPick { faction = home == "free" ? null : home, character = character };
+            Arena.ArenaSetup.Away = new Arena.TeamPick { faction = away == "free" ? null : away };
+            PlayerPrefs.SetString("playAs", character); Arena.ArenaSetup.Pending = true; Game.Session.Started = true; Time.timeScale = 1;
+            UnityEngine.SceneManagement.SceneManager.LoadScene(0); return "loading arena";
+        }
+        public static string ArenaStatus() => Arena.ArenaMatch.Instance ? Arena.ArenaMatch.Instance.Status : "no match" + (Story.MainMenu.Open ? " (menu open)" : "");
+        public static string ArenaSlots()
+        {
+            var m = Arena.ArenaMatch.Instance; if (!m) return "no match"; var sb = new System.Text.StringBuilder();
+            foreach (var s in m.Slots)
+                sb.Append($"[{s.team}] {s.Name} {s.kind} hp {(s.actor ? s.actor.health : -1):F0} dead {(s.actor && s.actor.dead)} rag {(s.actor && s.actor.ragdolled)} K{s.kills} D{s.deaths} respawnAt {s.respawnAt:F1} now {Time.time:F1} pos {(s.actor ? s.actor.transform.position.ToString("F0") : "-")} " +
+                    (s.bot ? $"onMesh {s.bot.GetComponent<UnityEngine.AI.NavMeshAgent>().isOnNavMesh} w{s.bot.weapon}" : "") + " | ");
+            return sb.ToString();
+        }
+        public static string ArenaKillMe() { var gb = GameBootstrap.Instance; var a = gb ? gb.Player.GetComponent<Game.Actor>() : null; if (!a) return "no player"; a.Damage(999, null); return ArenaSlots(); }
+        public static string ArenaEnd() { if (Arena.ArenaMatch.Instance) Arena.ArenaMatch.Instance.TestEnd(); return ArenaStatus(); }
         public static string FireAt(int weapon, float seconds) { var gb = GameBootstrap.Instance; var w = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); if (w == null) return "no weapons"; w.Select(weapon); gb.StartCoroutine(AimLoop(seconds)); return "firing " + w.Def.name; }
         public static string SkydeckMusic() => "now playing: " + (World.Skydeck.NowPlaying ?? "nothing");
         public static string Die() { ScallywagNights.Game.Actor.TestGodPlayer = false; var a = GameBootstrap.Instance.Player.GetComponent<ScallywagNights.Game.Actor>(); a.invincible = false; a.Damage(99999, null); return "dead " + a.dead; }

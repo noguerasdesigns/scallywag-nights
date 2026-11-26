@@ -95,11 +95,12 @@ namespace ScallywagNights.Arena
 
         // The seats for a side: the human first (home side only), then bots drawn from the faction (repeating members when
         // the faction is smaller than the team) or, for a mixed side, from everyone.
-        public static List<string> Lineup(TeamPick pick, int size, bool home, System.Random rnd)
+        public static List<string> Lineup(TeamPick pick, int size, bool home, System.Random rnd, ICollection<string> avoid = null, string avoidFaction = null)
         {
             var ids = new List<string>();
             if (!string.IsNullOrEmpty(pick.character)) ids.Add(pick.character);
-            var pool = pick.Mixed ? AnyFighters() : Roster(pick.faction, false);
+            // free agents never include the other side's gang or anyone already fielded there
+            var pool = pick.Mixed ? AnyFighters().Where(c => c.faction != avoidFaction && (avoid == null || !avoid.Contains(c.id))).ToList() : Roster(pick.faction, false);
             if (pool.Count == 0) pool = AnyFighters();
             var order = pool.OrderBy(_ => rnd.Next()).Select(c => c.id).ToList();
             order.Remove(pick.character);

@@ -178,7 +178,7 @@ namespace ScallywagNights.World
         internal static bool ExecutiveAccess(Actor actor)
         {
             if (!actor || actor.dead || actor.faction != Factions.Scallywags) return false;
-            return Canon.Character(actor.characterId) is { faction: Factions.Scallywags,
+            return Story.Canon.Character(actor.characterId) is { faction: Factions.Scallywags,
                 rank: "founder" or "overlord" or "director" or "leader" or "lieutenant" };
         }
 
