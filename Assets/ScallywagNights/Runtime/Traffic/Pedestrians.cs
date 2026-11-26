@@ -69,7 +69,11 @@ namespace ScallywagNights.Traffic
         public static void Alarm(Vector3 at, float range)
         {
             if (instance == null) return;
-            foreach (var w in instance.walkers) if (w.active && w.mode == Mode.Walk && (w.pos - at).sqrMagnitude < range * range && w.actor.faction == Factions.Civilian) { w.mode = Mode.Flee; w.until = Time.time + 9; w.dir = Vector3.Dot(instance.Forward(w), w.pos - at) >= 0 ? w.dir : -w.dir; }
+            // gunshots carry: everyone within half again the given range runs, directly away from the shooting, for a good while
+            range *= 1.5f;
+            foreach (var w in instance.walkers)
+                if (w.active && (w.mode == Mode.Walk || w.mode == Mode.Flee) && (w.pos - at).sqrMagnitude < range * range && w.actor.faction == Factions.Civilian)
+                { w.mode = Mode.Flee; w.until = Time.time + 15; w.idleUntil = 0; w.dir = Vector3.Dot(instance.Forward(w), w.pos - at) >= 0 ? w.dir : -w.dir; }
         }
 
         void Start()
@@ -153,7 +157,7 @@ namespace ScallywagNights.Traffic
                     if (w.anim) w.anim.SetFloat(SpeedId, 0); continue;
                 }
                 var path = paths[w.path]; var cum = cums[w.path]; float len = cum[cum.Length - 1];
-                float target = w.mode == Mode.Flee ? 4.4f : w.speed;
+                float target = w.mode == Mode.Flee ? 5.4f : w.speed;
                 if (w.mode == Mode.Flee && Time.time > w.until) w.mode = Mode.Walk;
                 // Kerb check: if a car is close to the next few metres of the route, wait (at most 25 s).
                 var ahead = At(w.path, Mathf.Clamp(w.s + w.dir * 4, 0, len), out _);
@@ -164,7 +168,7 @@ namespace ScallywagNights.Traffic
                 var here = At(w.path, w.s, out var f0); var fwd = f0 * w.dir; fwd.y = 0; if (fwd.sqrMagnitude > 0.0001f) fwd.Normalize();
                 bool blocked = false;
                 if (player != null && !player.dead) { var d = gb.Player.transform.position - w.pos; d.y = 0; if (d.sqrMagnitude < 1.6f * 1.6f && Vector3.Dot(d, fwd) > 0.1f) blocked = true; }
-                if (!blocked) foreach (var o in walkers)
+                if (!blocked && w.mode != Mode.Flee) foreach (var o in walkers)   // people running for their lives don't queue
                 {
                     if (o == w || !o.active || o.mode == Mode.Dead) continue; var d = o.pos - w.pos; d.y = 0; float dd = d.sqrMagnitude;
                     if (dd > 1.3f * 1.3f) continue;

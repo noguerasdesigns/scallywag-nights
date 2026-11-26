@@ -21,7 +21,7 @@ namespace ScallywagNights.Game
             // people
             foreach (var a in new List<Actor>(Actor.All))
             {
-                if (!a || a.dead) continue;
+                if (!a || a.dead || World.SafeHavens.Contains(a.transform.position)) continue;   // blasts stop at a safe haven's line
                 var to = a.Chest - at; float d = to.magnitude; if (d > radius) continue;
                 float k = Mathf.Lerp(1f, .12f, Mathf.Pow(d / radius, 1.2f));
                 var from = at + Vector3.up * .4f;

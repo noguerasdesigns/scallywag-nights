@@ -55,6 +55,7 @@ namespace ScallywagNights.Game
         {
             if (dead) return;
             if (from != null && from != this && Shield != null && Shield(this, from)) return;
+            if (from != null && from != this && World.SafeHavens.Blocks(transform.position, from.transform.position)) return;   // neutral ground
             bool explicitLethalHit = hitFrame == Time.frameCount && amount > health && hitBlast <= 0 && IsHeadshot(hitPoint);
             if (!explicitLethalHit && Time.time < ClassShieldUntil) amount *= .55f;
             lastAttacker = from; lastHitTime = Time.time;

@@ -87,7 +87,7 @@ namespace ScallywagNights.Game
             Sfx.Ui(660);
         }
 
-        bool CanUseWeapons => !pc.InputLocked && !pc.Frozen && !me.dead &&
+        bool CanUseWeapons => !World.SafeHavens.Contains(transform.position) && !pc.InputLocked && !pc.Frozen && !me.dead &&
             (Cursor.lockState == CursorLockMode.Locked || Time.time < TestFireUntil || Time.time < PlayerController.TestAimUntil) && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon;
 
         void Update()

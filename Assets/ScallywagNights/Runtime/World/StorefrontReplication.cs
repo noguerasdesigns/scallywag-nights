@@ -16,7 +16,7 @@ namespace ScallywagNights.World
         internal static void Install(WorldData world)
         {
             var accepted=new List<Placement>();var stores=new List<StoreData>(world.stores);
-            foreach(var filename in new[]{"critical-storefronts.json","storefront-replication.json"})
+            foreach(var filename in new[]{"critical-storefronts.json","storefront-replication.json","district-storefronts.json"})
             {
                 var file=Path.Combine(WorldData.CityFolder,filename);if(!File.Exists(file))continue;
                 var manifest=JsonUtility.FromJson<Manifest>(File.ReadAllText(file));
@@ -72,7 +72,12 @@ namespace ScallywagNights.World
                         var middle=new Vector3(s.origin[0],a.y,s.origin[1]);var delta=middle-a;
                         float along=Vector3.Dot(delta,axis);float off=(delta-axis*along).magnitude;
                         var tangent=new Vector3(s.u[0],0,s.u[1]);
-                        if(off>.12f||Mathf.Abs(Vector3.Dot(tangent.normalized,axis))<.995f||along+s.width/2<0||along-s.width/2>length)continue;
+                        if(Mathf.Abs(Vector3.Dot(tangent.normalized,axis))<.995f||along+s.width/2<0||along-s.width/2>length)continue;
+                        if(off>.12f)
+                        {   // a nested shell (podium inside podium) crossing the room behind the shopfront: open it too
+                            var inward=new Vector3(s.inward[0],0,s.inward[1]).normalized;float behind=Vector3.Dot(a-middle,inward);
+                            if(behind<.3f||behind>s.depth-.05f)continue;
+                        }
                         cuts.Add(new Vector2(Mathf.Clamp(along-s.width/2-.02f,0,length),Mathf.Clamp(along+s.width/2+.02f,0,length)));
                     }
                     if(cuts.Count==0){for(int k=0;k<6;k++)indices.Add(layer.i[offset+k]);continue;}

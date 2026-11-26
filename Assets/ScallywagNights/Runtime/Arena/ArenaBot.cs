@@ -157,7 +157,7 @@ namespace ScallywagNights.Arena
             CanSeeCached = false; Actor best = null; float bd = float.MaxValue; Actor heard = null; float hd = 45 * 45;   // gunfire and footsteps carry ~45 m
             foreach (var s in match.Slots)
             {
-                if (s.team == slot.team || !s.actor || s.actor.dead || match.Protected(s)) continue;
+                if (s.team == slot.team || !s.actor || s.actor.dead || match.Protected(s) || World.SafeHavens.Contains(s.actor.transform.position)) continue;
                 float d = (s.actor.transform.position - transform.position).sqrMagnitude;
                 if (d < bd && d < 140 * 140 && CanSee(s.actor)) { bd = d; best = s.actor; }
                 if (d < hd) { hd = d; heard = s.actor; }
@@ -220,6 +220,7 @@ namespace ScallywagNights.Arena
         // A frag lobbed at the target, a little off by skill, fuse cut short so it doesn't get thrown back.
         void Lob()
         {
+            if (World.SafeHavens.Blocks(transform.position, target.transform.position)) { nextGrenade = Time.time + 5; return; }
             grenades--; nextGrenade = Time.time + Random.Range(9f, 18f);
             float miss = ArenaSetup.Skill == BotSkill.Hard ? 1.5f : ArenaSetup.Skill == BotSkill.Normal ? 3f : 5f;
             var at = target.transform.position + Random.insideUnitSphere * miss; at.y = target.transform.position.y;
@@ -230,6 +231,7 @@ namespace ScallywagNights.Arena
 
         void TryShoot(float dist)
         {
+            if (World.SafeHavens.Blocks(transform.position, target.transform.position)) return;   // neutral ground: no business here
             if (Def.melee)
             {   // a swing when in reach; damage lands if the target is still there
                 if (Time.time < nextShot || dist > Def.range) return;
