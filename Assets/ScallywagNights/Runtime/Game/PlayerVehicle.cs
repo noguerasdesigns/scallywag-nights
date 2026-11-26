@@ -127,7 +127,7 @@ namespace ScallywagNights.Game
 
         void OfferEntry(PlayerController pc)
         {
-            if (MainMenu.Open || Cinematics.Playing || Dialogue.Active || pc.InputLocked || pc.Frozen || pc.Flying) { SetPrompt(null); return; }
+            if (MainMenu.Open || pc.InputLocked || pc.Frozen || pc.Flying) { SetPrompt(null); return; }
             var p = pc.transform.position; var ts = Traffic.TrafficSystem.Instance;
             Traffic.TrafficSystem.Car tc = null;
             bool nearBike = bike && (bike.position - p).sqrMagnitude < 4.5f * 4.5f;

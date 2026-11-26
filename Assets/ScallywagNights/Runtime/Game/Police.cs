@@ -31,12 +31,12 @@ namespace ScallywagNights.Game
         public static string Status() => $"heat {Heat:F2} wanted {Wanted} searching {Searching} lastKnown {(LastKnown.HasValue ? LastKnown.Value.ToString() : "-")} seenAgo {Time.time - LastSeen:F1} units {(Instance ? Instance.units.Count : 0)} patrols {(Instance ? Instance.PatrolCount : 0)} cams {(Instance ? Instance.cams.Count : 0)}";
         public int PatrolCount { get { int n = 0; foreach (var u in units) if (u.patrol) n++; return n; } }
         readonly List<Unit> units = new List<Unit>();
-        Actor player; float nextSpawn; bool inPort;
+        Actor player; float nextSpawn;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() { Heat = 0; lastCrime = -99; }
         void Awake() { Instance = this; Heat = 0; lastCrime = -99; LastKnown = null; LastSeen = -99; lastInvestigate = -99; }   // statics survive play sessions when domain reload is off
 
-        public static void Gunfire(Vector3 at) { Add(ScallywagNights.Outbreak.OutbreakManager.DeadNear(at, 45) ? 0.01f : 0.12f);   // shooting at the dead is self-defence, not a crime spree
+        public static void Gunfire(Vector3 at) { if (Arena.ArenaMatch.Active) return; Add(0.12f);
             var gb = GameBootstrap.Instance; if (gb && gb.Player && Instance && Instance.Witnessed(gb.Player.transform.position)) Spotted(gb.Player.transform.position); }
         // Someone else's shooting near the player: the machines respond, but it never climbs past one star on its own.
         public static void Disturbance(Vector3 at) { if (Heat < 1f) { Heat = Mathf.Min(1f, Heat + 0.05f); lastCrime = Time.time; } }
@@ -48,7 +48,7 @@ namespace ScallywagNights.Game
         }
         // Stealing a hover car: a cruiser is a serious crime; a civilian car only matters if someone (or a camera) saw it.
         public static void Theft(Vector3 at, bool policeCar) { bool seen = Instance && Instance.Witnessed(at); if (policeCar) Add(1.5f); else if (seen) Add(0.4f); if (seen) Spotted(at); }
-        static void Add(float h) { Heat = Mathf.Min(5.99f, Heat + h); lastCrime = Time.time; }
+        static void Add(float h) { if (Arena.ArenaMatch.Active) return; Heat = Mathf.Min(5.99f, Heat + h); lastCrime = Time.time; }
         public static void Clear() { Heat = 0; LastKnown = null; }
         public int UnitCount => units.Count;
 
@@ -56,11 +56,8 @@ namespace ScallywagNights.Game
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return;
             if (player == null) player = gb.Player.GetComponent<Actor>(); if (player == null) return;
-            if (SecureSites.UndergroundTransit.Inside) return;
+            if (Arena.ArenaMatch.Active) { Heat = 0; LastKnown = null; return; }   // matches are sealed off: no heat, no patrols
             var pp = gb.Player.transform.position; var w = WorldData.Load();
-            bool port = w.Zone(pp.x, pp.z) == 6 && player.faction != Factions.Police && !World.CoastalInfrastructure.PublicCauseway(pp) && !World.SurfaceBeach.ContainsLand(pp.x,pp.z);
-            if (port && !inPort) GameState.ShowBanner("RESTRICTED · POLICE TERRITORY", 4);
-            inPort = port; if (port) { Heat = Mathf.Max(Heat, 3.2f); lastCrime = Time.time; }
             bool scally = player.faction == Factions.Scallywags;
             if (Time.time - lastCrime > 14 && Time.time - LastSeen > 10) Heat = Mathf.Max(0, Heat - Time.deltaTime * 0.06f * (scally ? 2f : 1f) * (Searching ? 0.6f : 1f));   // an active search keeps the heat on longer
             if (Wanted == 0) LastKnown = null;

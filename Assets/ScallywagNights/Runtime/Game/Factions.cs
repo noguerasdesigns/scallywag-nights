@@ -10,12 +10,13 @@ namespace ScallywagNights.Game
 {
     public static class Factions
     {
-        public const string Scallywags = "scallywags", OchoKings = "ocho-kings", Dogs = "the-dogs", OTBoys = "ot-boys", Dragons = "the-dragons", Police = "police", Outlanders = "outlanders", Civilian = "civilian", Rogue = "rogue", Federal = "federal", Undead = "undead";   // undead: the Outlanders' resurrected, hostile to everyone
+        public const string Scallywags = "scallywags", OchoKings = "ocho-kings", Dogs = "the-dogs", OTBoys = "ot-boys", Dragons = "the-dragons", Police = "police", Outlanders = "outlanders", Civilian = "civilian", Rogue = "rogue", Federal = "federal", Undead = "undead", Aliens = "aliens";   // undead: the Outlanders' resurrected, hostile to everyone
         static readonly string[] ZoneOwner = { null, Scallywags, Dogs, OTBoys, Dragons, OchoKings, Police };
         static readonly HashSet<string> Unkillable = new HashSet<string> { "bully", "papo" };
         static readonly Dictionary<string, Color> Colours = new Dictionary<string, Color> {
             [Scallywags] = new Color(0.78f, 0.75f, 0.2f), [OchoKings] = new Color(1f, 0.55f, 0.1f), [Dogs] = new Color(0.6f, 0.25f, 1f), [OTBoys] = new Color(0.2f, 0.85f, 0.3f),
-            [Dragons] = new Color(1f, 0.18f, 0.18f), [Police] = new Color(0.2f, 0.45f, 1f), [Outlanders] = new Color(0.8f, 0.8f, 0.8f), [Civilian] = new Color(0.7f, 0.7f, 0.7f) };
+            [Dragons] = new Color(1f, 0.18f, 0.18f), [Police] = new Color(0.2f, 0.45f, 1f), [Outlanders] = new Color(0.8f, 0.8f, 0.8f), [Civilian] = new Color(0.7f, 0.7f, 0.7f),
+            [Rogue] = new Color(0.95f, 0.3f, 0.75f), [Aliens] = new Color(0.25f, 1f, 0.75f) };
 
         public static string Owner(int zone) => zone >= 0 && zone < ZoneOwner.Length ? ZoneOwner[zone] : null;
         public static bool IsGang(string f) => f == Scallywags || f == OchoKings || f == Dogs || f == OTBoys || f == Dragons || f == Outlanders;
@@ -24,7 +25,11 @@ namespace ScallywagNights.Game
         public static bool Rivals(string a, string b) => a != null && b != null && (Story.Canon.Rivals(a, b) || Story.Canon.Rivals(b, a));
         public static bool Invincible(string characterId) => Unkillable.Contains(characterId) || Story.Canon.GodTier(characterId);
         public static Color Colour(string f) => f != null && Colours.TryGetValue(f, out var c) ? c : Color.white;
-        public static string Name(string f) => f switch { Scallywags => "Scallywags", OchoKings => "Ocho Kings", Dogs => "The Dogs", OTBoys => "OT Boys", Dragons => "Dragons", Police => "Police", Outlanders => "Outlanders", Rogue => "Rogue", Federal => "Federal task force", Undead => "The dead", _ => "Civilian" };
+        public static string Name(string f) => f switch { Scallywags => "Scallywags", OchoKings => "Ocho Kings", Dogs => "The Dogs", OTBoys => "OT Boys", Dragons => "Dragons", Police => "Police", Outlanders => "Outlanders", Rogue => "Rogues", Aliens => "Aliens", Federal => "Federal task force", Undead => "The dead", _ => "Civilian" };
+
+        // Only these sides are playable; everyone else (civilians, police, feds, the dead) is a pedestrian.
+        public static readonly string[] PlayableSides = { Scallywags, OTBoys, OchoKings, Dogs, Dragons, Outlanders, Aliens, Rogue };
+        public static bool Playable(string f) => System.Array.IndexOf(PlayableSides, f) >= 0;
 
         // Characters with no rivalries: they work for everyone, so no gang starts on them for walking through its turf.
         public static bool Neutral(string characterId) => characterId == "joshua";   // Robert, the mover

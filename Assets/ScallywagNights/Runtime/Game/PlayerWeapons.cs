@@ -135,8 +135,7 @@ namespace ScallywagNights.Game
             bool holding = show && held.Hold(pc.animator, transform, camera.transform.forward, Current, fire ? 1f : Mathf.Max(poseWeight, .25f), gun, rig && rig.FirstPerson);
             if (!show) held.Hide();
             if (armed && !holding) { ApplyWeaponPose(camera.transform, fire ? 1f : poseWeight); var gr = gun ? gun.GetComponent<Renderer>() : null; if (gr) gr.enabled = true; }
-            firstPersonWeapon.Tick(camera, Current, armed && rig && rig.FirstPerson &&
-                !Story.Dialogue.Active && !Story.Cinematics.Playing,
+            firstPersonWeapon.Tick(camera, Current, armed && rig && rig.FirstPerson,
                 pc.Aiming, Reloading ? 1 - (reloadUntil - Time.time) / Def.reload : 0, poseRecoil, pc.Velocity.magnitude);
             if (!fire) return;
             nextShot = Time.time + Def.rate;

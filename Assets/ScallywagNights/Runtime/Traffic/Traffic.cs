@@ -124,7 +124,7 @@ namespace ScallywagNights.Traffic
                 int first = 0, last = r.pts.Length / 2 - 1;
                 for (int i = 1; i <= last; i++)
                 {
-                    if (i != last && shared[(Key(r.pts[i * 2], r.pts[i * 2 + 1]), r.layer)] < 2 && !CoastalInfrastructure.MappedJunction(r.pts[i*2],r.pts[i*2+1])) continue;
+                    if (i != last && shared[(Key(r.pts[i * 2], r.pts[i * 2 + 1]), r.layer)] < 2) continue;
                     var pts = new Vector3[i - first + 1];
                     // The Unity converter writes all drivable road surfaces at 0.04 m.
                     // Preserve the source deck and layer separately for topology.
@@ -286,10 +286,9 @@ namespace ScallywagNights.Traffic
 
         public float StopLine(Lane lane) => Mathf.Max(0f, lane.length - Mathf.Min(5f, lane.length * 0.35f) - 3f);
 
-        MirrorCity realm;
 
-        Vector3 RoadPoint(Vector3 source) => realm ? realm.StreetPosition(source) : source;
-        Vector3 RoadDirection(Vector3 direction) => realm ? MirrorCity.ReflectDirection(direction) : direction;
+        Vector3 RoadPoint(Vector3 source) => source;
+        Vector3 RoadDirection(Vector3 direction) => direction;
         void LivePointAt(Lane lane,float distance,out Vector3 point,out Vector3 forward)
         {
             PointAt(lane,distance,out point,out forward);
@@ -299,18 +298,6 @@ namespace ScallywagNights.Traffic
 
         void Update()
         {
-            var activeRealm=MirrorCity.ActiveStreet;
-            if(realm!=activeRealm)
-            {
-                for(int i=cars.Count-1;i>=0;i--)
-                {
-                    var car=cars[i];
-                    if(car.active)Despawn(car);
-                    if(car.cab)cars.RemoveAt(i);
-                }
-                pursuit=null;
-                realm=activeRealm;
-            }
             var cam = Camera.main;
             if (!cam || lanes.Count == 0) return;
             var gb = GameBootstrap.Instance;
@@ -732,7 +719,7 @@ namespace ScallywagNights.Traffic
                 budget--;
                 float distance = Mathf.Lerp(65f, simRadius, Mathf.Pow((float)rnd.NextDouble(), 1.5f));
                 float angle = (float)rnd.NextDouble() * Mathf.PI * 2f;
-                var sourceFocus = realm ? realm.SourcePosition(focus) : focus;
+                var sourceFocus = focus;
                 var cell = LaneCell(sourceFocus + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance);
                 if (!laneCells.TryGetValue(cell, out var nearby)) continue;
                 var lane = lanes[nearby[rnd.Next(nearby.Count)]];
@@ -909,7 +896,6 @@ namespace ScallywagNights.Traffic
         // ---------- routed cars (Uzer) ----------
         public int NearestLane(Vector3 p, out float s, bool allowPolice = true)
         {
-            if (realm && p.x > 23000) p = realm.SourcePosition(p);
             int best = -1; float bd = 1e12f; s = 0;
             foreach (var l in lanes)
             {

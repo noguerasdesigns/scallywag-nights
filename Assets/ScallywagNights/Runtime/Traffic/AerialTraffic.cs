@@ -851,7 +851,7 @@ namespace ScallywagNights.Traffic
 
         void OfferAircraft(PlayerController player)
         {
-            if (player.Frozen || player.InputLocked || PlayerVehicle.Driving || Story.Cinematics.Playing || Story.Dialogue.Active)
+            if (player.Frozen || player.InputLocked || PlayerVehicle.Driving)
             {
                 SetPrompt(null);
                 return;

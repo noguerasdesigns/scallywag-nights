@@ -62,22 +62,14 @@ namespace ScallywagNights.World
         static void ResetCache() => cached = null;
         [NonSerialized] RoadData[] chartRoads;
         // Cartography includes pedestrian/local beach routes without admitting them to traffic.
-        public RoadData[] ChartRoads => chartRoads ??= roads
-            .Concat(SurfaceBeach.Data?.roads ?? Array.Empty<RoadData>())
-            .Concat(MiamiRegions.Data?.roads ?? Array.Empty<RoadData>()).ToArray();
+        public RoadData[] ChartRoads => chartRoads ??= roads;
 
         [NonSerialized] ChartRoadIndex chartRoadIndex;
         internal ChartRoadIndex RoadIndex => chartRoadIndex ??= new ChartRoadIndex(ChartRoads);
         [NonSerialized] float[] chartBounds;
         internal float[] ChartBounds => chartBounds ??= ExpandedChartBounds();
 
-        float[] ExpandedChartBounds()
-        {
-            var region = MiamiRegions.Data?.bounds;
-            if (region == null) return bounds;
-            return new[] { Mathf.Min(bounds[0], region[0]), Mathf.Min(bounds[1], region[1]),
-                Mathf.Max(bounds[2], region[2]), Mathf.Max(bounds[3], region[3]) };
-        }
+        float[] ExpandedChartBounds() => bounds;
         public static string CityFolder => Path.Combine(Application.streamingAssetsPath, "City");
 
         public static WorldData Load()
@@ -86,9 +78,6 @@ namespace ScallywagNights.World
             var text = File.ReadAllText(Path.Combine(CityFolder, "world.json"));
             cached = JsonUtility.FromJson<WorldData>(text);
             StorefrontReplication.Install(cached);
-            CoastalInfrastructure.Install(cached);
-            var beachBounds=SurfaceBeach.Data?.bounds;
-            if(beachBounds?.Length==4)cached.bounds=new[]{Mathf.Min(cached.bounds[0],beachBounds[0]),Mathf.Min(cached.bounds[1],beachBounds[1]),Mathf.Max(cached.bounds[2],beachBounds[2]),Mathf.Max(cached.bounds[3],beachBounds[3])};
             return cached;
         }
 
@@ -129,11 +118,8 @@ namespace ScallywagNights.World
 
         public string ZoneName(float x, float z)
         {
-            if (SurfaceBeach.ContainsLand(x, z)) return "South Beach";
-            var municipality = MiamiRegions.MunicipalityAt(x, z);
-            if (municipality != null && municipality != "Miami") return municipality;
             int zone = Zone(x, z);
-            return districts != null && zone > 0 ? districts[zone] : municipality ?? (districts?[0] ?? "Miami");
+            return districts != null && zone > 0 ? districts[zone] : (districts?[0] ?? "Miami");
         }
 
         // Three.js chunk key for a Unity position (chunk z index counts south in the original data).

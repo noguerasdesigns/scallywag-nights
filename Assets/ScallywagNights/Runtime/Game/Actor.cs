@@ -19,7 +19,7 @@ namespace ScallywagNights.Game
         {
             hitPoint = point; hitDir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector3.forward; hitBlast = blast; hitFrame = Time.frameCount;
             // a bullet to the head kills outright, police included (only the story's God Tier characters survive it)
-            if (!isPlayer && !dead && blast <= 0 && IsHeadshot(point))
+            if ((!isPlayer || Arena.ArenaMatch.Active) && !dead && blast <= 0 && IsHeadshot(point))
             {
                 LastHeadshot = Time.time;
                 if (!Factions.Invincible(characterId)) { invincible = false; amount = Mathf.Max(amount, health + 1); }
@@ -48,13 +48,16 @@ namespace ScallywagNights.Game
         public static bool TestGodPlayer;   // test hook (Diagnostics.God): survives scene reloads
         public void Setup(string id, string fac, float hp) { characterId = id; faction = fac; maxHealth = health = hp; dead = false; NextClassAbility = ClassShieldUntil = 0; invincible = Factions.Invincible(id); lastAttacker = null; if (ragdolled || GetComponent<Ragdoll>()) Ragdoll.Restore(gameObject); ragdolled = false; bleeds = -1; }
 
+        // Who may not hurt whom (arena teammates). Returns true to ignore the damage.
+        public static System.Func<Actor, Actor, bool> Shield;
         public void Damage(float amount, Actor from)
         {
             if (dead) return;
+            if (from != null && from != this && Shield != null && Shield(this, from)) return;
             bool explicitLethalHit = hitFrame == Time.frameCount && amount > health && hitBlast <= 0 && IsHeadshot(hitPoint);
             if (!explicitLethalHit && Time.time < ClassShieldUntil) amount *= .55f;
             lastAttacker = from; lastHitTime = Time.time;
-            bool playerSpared = isPlayer && GameState.Invincible;   // Options > Invincible
+            bool playerSpared = isPlayer && GameState.Invincible && !Arena.ArenaMatch.Active;   // Options > Invincible (never in a match)
             if (!invincible && !playerSpared && !(TestGodPlayer && GameBootstrap.Instance && GameBootstrap.Instance.Player && gameObject == GameBootstrap.Instance.Player.gameObject)) health -= amount;
             onDamaged?.Invoke(from, amount);
             // where it landed: the caller said (Hit), or centre mass, coming from the attacker

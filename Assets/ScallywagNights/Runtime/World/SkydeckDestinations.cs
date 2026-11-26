@@ -1,6 +1,5 @@
 using ScallywagNights.Game;
 using ScallywagNights.Player;
-using ScallywagNights.Story;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
@@ -9,12 +8,10 @@ namespace ScallywagNights.World
 {
     internal sealed class SkydeckDestinations : MonoBehaviour
     {
-        Transform office, chamber;
+        Transform office;
         SkydeckOfficeGathering gathering;
         static readonly Vector3 PreviousTrack = new(3.1f, 0, -4.35f), NextTrack = new(6.5f, 0, -4.35f);
-        internal Transform ArrivalChamber => chamber;
-        MirrorCity mirror;
-        Vector3 officeLobby, portalLobby;
+        Vector3 officeLobby;
         string ownPrompt;
         float nextTransfer;
         readonly System.Collections.Generic.List<Material> officeMaterials = new();
@@ -34,10 +31,9 @@ namespace ScallywagNights.World
             foreach (var material in officeMaterials) Destroy(material);
         }
 
-        internal void Build(Landmarks landmark, Vector3 ship, WorldAssets assets)
+        internal void Build(Landmarks landmark, WorldAssets assets)
         {
             officeLobby = landmark.TowerLocal(151, 110.1f, 18f);
-            portalLobby = landmark.TowerLocal(170, 110.1f, 14f);
             office = BuildRoom("Scallywag Executive Office", landmark.TowerLocal(174, 119f, 2f), 21, 16, 5.8f, assets, true);
             gathering = office.gameObject.AddComponent<SkydeckOfficeGathering>();
             gathering.Build(assets);
@@ -45,14 +41,8 @@ namespace ScallywagNights.World
             Box(office, "Previous track light", PreviousTrack + Vector3.up * .98f, new(.31f, .05f, .32f), assets.neonPink, assets, false);
             Box(office, "Next track console", NextTrack + Vector3.up * .48f, new(.85f, .96f, .57f), assets.metalDark, assets);
             Box(office, "Next track light", NextTrack + Vector3.up * .98f, new(.31f, .05f, .32f), assets.neonCyan, assets, false);
-            chamber = BuildRoom("Black Slab · Arrival Chamber", ship + Vector3.up * 3f, 28, 22, 7f, assets, false);
-            chamber.gameObject.AddComponent<MothershipLaboratory>().Build(assets);
-            mirror = chamber.gameObject.AddComponent<MirrorCity>();
-            mirror.Build(assets);
             Terminal(transform, officeLobby, assets.storeTrim, assets, "Executive lift");
-            Terminal(transform, portalLobby, assets.neonCyan, assets, "Mothership portal");
             Terminal(office, office.position + new Vector3(0, .06f, -6.3f), assets.storeTrim, assets, "Skydeck lift return");
-            Terminal(chamber, chamber.position + new Vector3(0, .06f, -8.5f), assets.neonCyan, assets, "Skydeck return portal");
         }
 
         internal static void Box(Transform parent, string label, Vector3 at, Vector3 size, Material material, WorldAssets assets, bool solid = true)
@@ -197,14 +187,13 @@ namespace ScallywagNights.World
             if (ownPrompt != null && GameState.Prompt == ownPrompt) GameState.Prompt = "";
             ownPrompt = null;
             var game = GameBootstrap.Instance;
-            if (!game || !game.Player || !office || !chamber || MainMenu.Open || Dialogue.Active || Cinematics.Playing) return;
+            if (!game || !game.Player || !office || Story.MainMenu.Open || Arena.ArenaMatch.Active) return;
             var player = game.Player;
             if (player.InputLocked || player.Frozen || player.Flying ||
                 Cursor.lockState != CursorLockMode.Locked || Time.time < nextTransfer) return;
 
             var at = player.transform.position;
             var officeReturn = office.position + new Vector3(0, .06f, -6.3f);
-            var chamberReturn = chamber.position + new Vector3(0, .06f, -8.5f);
             if (Near(at, officeLobby))
             {
                 if (!ExecutiveAccess(player.GetComponent<Actor>()))
@@ -214,7 +203,6 @@ namespace ScallywagNights.World
                 }
                 Offer(player, "Executive office", officeReturn + Vector3.forward * 3f, 0);
             }
-            else if (Near(at, portalLobby)) Offer(player, "Enter the Black Slab mothership", chamberReturn + Vector3.forward * 3f, 0);
             else if (Near(at, officeReturn)) Offer(player, "Return to the Skydeck", officeLobby + Vector3.right * 2.5f, 90);
             else if (gathering && ExecutiveAccess(player.GetComponent<Actor>()))
             {
@@ -228,9 +216,7 @@ namespace ScallywagNights.World
                     if (GameInput.Interact.WasPressedThisFrame()) gathering.ChangeTrack(previous ? -1 : 1);
                     return;
                 }
-                if (Near(at, chamberReturn)) Offer(player, "Return to the Skydeck", portalLobby + Vector3.left * 2.5f, 270);
             }
-            else if (Near(at, chamberReturn)) Offer(player, "Return to the Skydeck", portalLobby + Vector3.left * 2.5f, 270);
         }
 
         static bool Near(Vector3 a, Vector3 b) => (a - b).sqrMagnitude < 2.2f * 2.2f;
@@ -250,7 +236,6 @@ namespace ScallywagNights.World
             }
             nextTransfer = Time.time + 1f;
             player.Teleport(at, yaw);
-            if (Near(at, chamber.position + Vector3.back * 5.5f)) mirror.Prepare();
             Sfx.Ui(1040);
             GameState.ShowBanner(destination, 2.5f);
         }

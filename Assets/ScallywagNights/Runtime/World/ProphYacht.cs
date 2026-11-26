@@ -335,8 +335,7 @@ namespace ScallywagNights.World
 
         // Joshua at the wheel: an open helm on the flybridge roof, ahead of the upper saloon. Whoever is Pilot stands there
         // (riding with the boat) for as long as she is under way.
-        public Story.MissionNPC Pilot { get => pilot; set { pilot = value; placed = false; } }
-        Story.MissionNPC pilot; bool placed; Transform helm;
+        Transform helm;
         public Vector3 HelmSpot => Local(0, 9.85f, 17.2f);
         void Helm()
         {
@@ -346,19 +345,6 @@ namespace ScallywagNights.World
             Box("Helm Screen", new Vector3(-.4f, 1.12f, -.22f), new Vector3(.55f, .3f, .03f), Lit(WorldAssets.Instance.metalDark, new Color(.05f, .2f, .35f), 0, .95f), false, root).localRotation = Quaternion.Euler(-25, 0, 0);
             var wheel = Box("Helm Wheel", new Vector3(.25f, 1.15f, -.36f), new Vector3(.5f, .5f, .04f), gold, false, root, PrimitiveType.Cylinder); wheel.localRotation = Quaternion.Euler(-65, 0, 0); wheel.localScale = new Vector3(.5f, .02f, .5f);
             Box("Helm Seat", new Vector3(.25f, .45f, -1.0f), new Vector3(.6f, .9f, .55f), Lit(WorldAssets.Instance.metalDark, new Color(.9f, .88f, .82f), 0, .4f), true, root);
-        }
-        void KeepPilot()
-        {
-            if (!pilot) return;
-            if (State == Sea.Berthed || State == Sea.Waiting) { placed = false; return; }
-            if (!placed)
-            {
-                Helm(); var cc = pilot.GetComponent<CharacterController>(); if (cc) cc.enabled = false;
-                pilot.transform.SetPositionAndRotation(HelmSpot, Quaternion.Euler(0, transform.eulerAngles.y, 0)); pilot.stationary = true; pilot.Rehome();
-                if (cc) cc.enabled = true; placed = true;
-                var an = pilot.GetComponentInChildren<Animator>(); if (an) an.SetBool("Talk", false);
-            }
-            else pilot.transform.rotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);   // eyes on the water ahead
         }
 
         public bool OnBoard(Vector3 p) { var l = transform.InverseTransformPoint(p); return Mathf.Abs(l.x) < 9f && l.z > Stern - 3 && l.z < Bow + 2 && l.y > -1.5f && l.y < 24f; }
@@ -390,7 +376,6 @@ namespace ScallywagNights.World
         void Update()
         {
             if (gangway == null) DetachGangway();
-            KeepPilot();
             var gb = GameBootstrap.Instance; var player = gb && gb.Player ? gb.Player : null;
             if (State == Sea.Berthed) return;
             if (State == Sea.Waiting) { if (player && OnBoard(player.transform.position)) { BuildRoute(false); State = Sea.Outbound; heading = transform.eulerAngles.y; GameState.ShowBanner("Slice of Life · casting off", 2.5f); } return; }
@@ -426,7 +411,6 @@ namespace ScallywagNights.World
         {
             var riders = new List<(Transform t, Vector3 local, float yaw, CharacterController cc)>();
             if (player && OnBoard(player.transform.position)) riders.Add((player.transform, transform.InverseTransformPoint(player.transform.position), 0, player.GetComponent<CharacterController>()));
-            foreach (var n in Story.MissionNPC.All) if (n && OnBoard(n.transform.position)) riders.Add((n.transform, transform.InverseTransformPoint(n.transform.position), 0, n.GetComponent<CharacterController>()));
             float oldYaw = transform.eulerAngles.y;
             transform.SetPositionAndRotation(pos, rot);
             float dy = Mathf.DeltaAngle(oldYaw, transform.eulerAngles.y);

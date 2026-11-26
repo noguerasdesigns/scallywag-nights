@@ -33,7 +33,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 1359582495702730666, guid: a0d16343137754b9ab1cf6d60f2c7ddc, type: 3}
     avatar: {fileID: 9000000, guid: fd418e663a11d45b1b8b7d5851f48168, type: 2}
-    playable: 1
+    playable: 0
     stationary: 0
   - id: blondie
     displayName: Blondie
@@ -44,7 +44,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 8759446385753405662, guid: 19d19daadb6b041e3965ba3bbdba499b, type: 3}
     avatar: {fileID: 9000000, guid: acb7ebb87acfc4c50b6ff271b3e60bf2, type: 2}
-    playable: 0
+    playable: 1
     stationary: 1
   - id: bobbybeyond
     displayName: Bobby
@@ -66,7 +66,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 8229832209216772972, guid: 0e661296f2914449e8da2cb1f863247e, type: 3}
     avatar: {fileID: 9000000, guid: 7652e184c1d034b6c8888e208feeb73a, type: 2}
-    playable: 0
+    playable: 1
     stationary: 1
   - id: coco
     displayName: Coco
@@ -77,7 +77,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 2863515779619858016, guid: 0f4be3b96425a4df298f7ffeda19e52b, type: 3}
     avatar: {fileID: 9000000, guid: c0709919fd62640288f3cde81848b7c7, type: 2}
-    playable: 0
+    playable: 1
     stationary: 1
   - id: cyborg
     displayName: AI Police Commissioner
@@ -94,7 +94,7 @@ MonoBehaviour:
     displayName: Dex
     realName: "Rogue \xB7 Solo missions \xB7 Night wanderer"
     group: No group
-    faction: civilian
+    faction: rogue
     sex: m
     heightCm: 178
     prefab: {fileID: 6910196855636541657, guid: 4dec322c9bb5b4812ba12d704963a6a0, type: 3}
@@ -193,23 +193,23 @@ MonoBehaviour:
     displayName: Fi
     realName: Fi
     group: "Former operative \xB7 explosives"
-    faction: civilian
+    faction: rogue
     sex: f
     heightCm: 178
     prefab: {fileID: 5795637437068616029, guid: 45adc2e45633947819b44140d1b2a515, type: 3}
     avatar: {fileID: 9000000, guid: d4ddf99b456f14916aa8b60d75d75960, type: 2}
-    playable: 0
+    playable: 1
     stationary: 0
   - id: finley
     displayName: Finley
     realName: Finley
     group: Former military intelligence
-    faction: civilian
+    faction: rogue
     sex: m
     heightCm: 178
     prefab: {fileID: 7648642543504202475, guid: 710dc1a34149949a7a95a1b873ed33d5, type: 3}
     avatar: {fileID: 9000000, guid: 64c00cb2103ce40f3891c5a7001742e9, type: 2}
-    playable: 0
+    playable: 1
     stationary: 0
   - id: ingrid
     displayName: Ingrid
@@ -220,7 +220,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 8427727149144531991, guid: eb4aa4b2680ef4723b516aa4335913f2, type: 3}
     avatar: {fileID: 9000000, guid: bfc36591946724766aa9863d1895349a, type: 2}
-    playable: 1
+    playable: 0
     stationary: 0
   - id: joshua
     displayName: Robert
@@ -330,7 +330,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 1874271852894317846, guid: eafe991b9fd76408686bfd90010feea7, type: 3}
     avatar: {fileID: 9000000, guid: 95efae16a73be44e99c361695a3f2df5, type: 2}
-    playable: 0
+    playable: 1
     stationary: 0
   - id: outlander2
     displayName: Outlander 2
@@ -385,13 +385,13 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 3792149438452966801, guid: b9ea17c6d42314c6bbae7bbf3a5beefb, type: 3}
     avatar: {fileID: 9000000, guid: c4d83c82edc184012967e0936040e133, type: 2}
-    playable: 1
+    playable: 0
     stationary: 0
   - id: spy
     displayName: Weston
     realName: Weston
     group: Burned intelligence operative
-    faction: civilian
+    faction: rogue
     sex: m
     heightCm: 178
     prefab: {fileID: 6281591105756506333, guid: 441556364f26043bb9e0df4f937cff19, type: 3}
@@ -418,7 +418,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 5341975156208483935, guid: f8b95bdf36c7446b2a52d794ab9050f0, type: 3}
     avatar: {fileID: 9000000, guid: 5120fdbe554594140a952f457bd3bd28, type: 2}
-    playable: 1
+    playable: 0
     stationary: 0
   - id: police-mech
     displayName: Police Mech
@@ -446,18 +446,18 @@ MonoBehaviour:
     displayName: The DJ
     realName: Sofia Moretti
     group: Club drug trade
-    faction: civilian
+    faction: rogue
     sex: f
     heightCm: 178
     prefab: {fileID: 3678481900409064455, guid: 34e899d43d40144bf85d592c659b057c, type: 3}
     avatar: {fileID: 9000000, guid: 67c801ce25266442b8f4de91f8810928, type: 2}
-    playable: 0
+    playable: 1
     stationary: 1
   - id: artist
     displayName: The Artist
     realName: VibesOner
     group: "Graffiti artist \xB7 VIBES"
-    faction: civilian
+    faction: rogue
     sex: m
     heightCm: 178
     prefab: {fileID: 600684085392196493, guid: 03472568eefb942288a5ee6a4ce66749, type: 3}
@@ -468,7 +468,7 @@ MonoBehaviour:
     displayName: Damien Morgan
     realName: The Brickell Bay Butcher
     group: The Brickell Bay Butcher
-    faction: civilian
+    faction: rogue
     sex: m
     heightCm: 178
     prefab: {fileID: 5500338335588255195, guid: 36db96f59bc4d4aeabdfd248dc42c072, type: 3}
@@ -484,7 +484,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 6297966430373345364, guid: 3b3fc374a19b84327b8f87fb6623c135, type: 3}
     avatar: {fileID: 9000000, guid: 863035a36b332467682cb9e83d265b06, type: 2}
-    playable: 0
+    playable: 1
     stationary: 1
   - id: bob
     displayName: Bob
@@ -495,7 +495,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 551788112721837084, guid: 1d95ee7f0b0d74268863c3ed8848e943, type: 3}
     avatar: {fileID: 9000000, guid: ae2555c25cae64832b22c3b4045f9bd0, type: 2}
-    playable: 0
+    playable: 1
     stationary: 0
   - id: ben
     displayName: Ben
@@ -506,7 +506,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 8048382926833155873, guid: 3cd58e1b63a7941f784c483756ea9c65, type: 3}
     avatar: {fileID: 9000000, guid: 8b1a013e595c8411c9d86aba433bc3c1, type: 2}
-    playable: 0
+    playable: 1
     stationary: 0
   - id: chen
     displayName: Chen
@@ -556,7 +556,7 @@ MonoBehaviour:
     displayName: The Fugitive
     realName: The Fugitive
     group: Red Notice Crew lead
-    faction: civilian
+    faction: rogue
     sex: m
     heightCm: 178
     prefab: {fileID: 7079959760844658033, guid: 6a7f69121c8674940aec327c5e490f04, type: 3}
@@ -594,7 +594,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 1588196471895341064, guid: 9f196650518964beaaa329f600e681fb, type: 3}
     avatar: {fileID: 9000000, guid: fa9705d9c660145ed8e8e74e59bd3dca, type: 2}
-    playable: 1
+    playable: 0
     stationary: 0
   - id: zombie_m
     displayName: The dead
@@ -611,7 +611,7 @@ MonoBehaviour:
     displayName: Mothership alien
     realName: Alien
     group: Mothership
-    faction: rogue
+    faction: aliens
     sex: m
     heightCm: 178
     prefab: {fileID: 538256984873839003, guid: 84e671e1b739b428bac528d26b651aa1, type: 3}
@@ -622,12 +622,12 @@ MonoBehaviour:
     displayName: Hazmat technician
     realName: Hazmat technician
     group: Mothership
-    faction: rogue
+    faction: aliens
     sex: m
     heightCm: 178
     prefab: {fileID: 9210545507402192281, guid: 6998d51c81b674d878e141113871957e, type: 3}
     avatar: {fileID: 9000000, guid: 1a5848f777be9461da39a2d8eb502fe5, type: 2}
-    playable: 0
+    playable: 1
     stationary: 0
   - id: capsule_human
     displayName: Abductee
@@ -649,7 +649,7 @@ MonoBehaviour:
     heightCm: 178
     prefab: {fileID: 7229731032981955105, guid: 15658728262684eb8912b39fa02fc867, type: 3}
     avatar: {fileID: 9000000, guid: 6aba2ec32e2b94825966150461a3ce55, type: 2}
-    playable: 0
+    playable: 1
     stationary: 0
   - id: civ_ch01
     displayName: Citizen

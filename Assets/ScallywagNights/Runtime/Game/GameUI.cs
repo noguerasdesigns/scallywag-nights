@@ -19,7 +19,7 @@ namespace ScallywagNights.Game
         PausePage pausePage;
         CharacterCreator creator;
         Panel panel; int phoneTab; Vector2 scroll; bool help = true, helpTouched;
-        GUIStyle big, small, mid, box, streetMini, streetMap; string street; float nextStreet; Texture2D map, white, southChart, mirrorChart; WorldData world; string district = ""; float nextZone;
+        GUIStyle big, small, mid, box, streetMini, streetMap; string street; float nextStreet; Texture2D map, white; WorldData world; string district = ""; float nextZone;
         float mapZoom = 1f, targetMapZoom = 1f;
         Vector2 mapPan, targetMapPan;
         int mapMode;
@@ -63,8 +63,6 @@ namespace ScallywagNights.Game
             foreach (var business in VerifiedBusinesses.Entries)
                 destinations.Add(new MapDestination(business.name, business.address, new Vector3(business.x, 0, business.z), business.footprint));
             destinations.Add(new MapDestination(BullyMonument.PlaceName, "Brickell · 2099 landmark", BullyMonument.Position));
-            bool elBosque = ElBosqueExterior.TryMapProperty(out var propertyName, out var addressLabel, out var approach, out var footprint);
-            if (elBosque) destinations.Add(new MapDestination(propertyName, addressLabel, approach, footprint));
             var countyFile = Path.Combine(WorldData.CityFolder, "map-addresses.json");
             if (File.Exists(countyFile))
             {
@@ -72,7 +70,6 @@ namespace ScallywagNights.Game
                 if (county?.addresses != null)
                     foreach (var address in county.addresses)
                     {
-                        if (elBosque && address.address == "777 SW 9TH AVE") continue;
                         destinations.Add(new MapDestination(address.address,
                             address.municipality + " " + address.zip, new Vector3(address.x, 0, address.z)));
                     }
@@ -91,12 +88,10 @@ namespace ScallywagNights.Game
         void BuildWorldChart()
         {
             if (map) Destroy(map);
-            int S = MiamiRegions.Data == null ? 1024 : 2048; var b = world.ChartBounds; float w = b[2] - b[0], h = b[3] - b[1]; mScale = S / Mathf.Max(w, h); mx0 = b[0]; mz0 = b[1];
+            int S = 1024; var b = world.ChartBounds; float w = b[2] - b[0], h = b[3] - b[1]; mScale = S / Mathf.Max(w, h); mx0 = b[0]; mz0 = b[1];
             var px = new Color32[S * S];
             for (int y = 0; y < S; y += 2) for (int x = 0; x < S; x += 2) { int zone = mapMode == 2 ? world.Zone(mx0 + x / mScale, mz0 + y / mScale) : 0;
                 Color32 c = zone > 0 ? ZoneTint[zone] : AtlasWater; px[y * S + x] = px[y * S + x + 1] = px[(y + 1) * S + x] = px[(y + 1) * S + x + 1] = c; }
-            DrawRegionalLand(px, S, mx0, mz0, mScale, mapMode == 2, mapMode == 0, AtlasWater);
-            DrawBeachLand(px,S,mx0,mz0,mScale);
             DrawLandmarkReferences(px, S, mx0, mz0, mScale);
 
             foreach (var r in world.ChartRoads)
@@ -120,8 +115,6 @@ namespace ScallywagNights.Game
                 Color32 c = ZoneTint[world.Zone(p.x + (bx + B / 2 - MiniPx / 2) / MiniScale, p.z + (by + B / 2 - MiniPx / 2) / MiniScale)];
                 for (int y = by; y < by + B && y < MiniPx; y++) for (int x = bx; x < bx + B && x < MiniPx; x++) miniPx[y * MiniPx + x] = c;
             }
-            DrawRegionalLand(miniPx, MiniPx, p.x - half, p.z - half, MiniScale, false);
-            DrawBeachLand(miniPx,MiniPx,p.x-half,p.z-half,MiniScale);
             DrawLandmarkReferences(miniPx, MiniPx, p.x - half, p.z - half, MiniScale);
 
             var bc = new Color32(18, 20, 28, 255);
@@ -156,23 +149,6 @@ namespace ScallywagNights.Game
             mini.SetPixels32(miniPx); mini.Apply(false);
         }
 
-        static void DrawRegionalLand(Color32[] pixels, int size, float originX, float originZ, float scale, bool outlineCities, bool satellite = false, Color32? water = null)
-        {
-            var chart = MiamiRegions.Data;
-            if (chart == null) return;
-            var landColor = satellite ? new Color32(27, 54, 43, 255) : new Color32(27, 35, 42, 255);
-            var unclaimed = water ?? (Color32)ZoneTint[0];
-            var crossings = new List<float>();
-            foreach (var polygon in chart.land)
-                FillMapPolygon(pixels, size, originX, originZ, scale, polygon.points, polygon.holes,
-                    polygon.bounds, crossings, landColor, unclaimed);
-
-            if (!outlineCities || chart.municipalities == null) return;
-            foreach (var city in chart.municipalities)
-                if (city.parts != null)
-                    foreach (var part in city.parts)
-                        DrawMapOutline(pixels, size, originX, originZ, scale, part.points, new Color32(73, 127, 128, 255));
-        }
 
         static void DrawLandmarkReferences(Color32[] pixels, int size, float originX, float originZ, float scale)
         {
@@ -183,56 +159,8 @@ namespace ScallywagNights.Game
                         DrawMapOutline(pixels, size, originX, originZ, scale, outline.points, color);
         }
 
-        static void DrawBeachLand(Color32[] pixels, int size, float originX, float originZ, float scale)
-        {
-            var chart = SurfaceBeach.Data;
-            var ring = chart?.shoreline;
-            if (ring == null || ring.Length < 6) return;
-            FillMapPolygon(pixels, size, originX, originZ, scale, ring, null, chart.bounds,
-                new List<float>(), new Color32(62, 72, 69, 255));
-            DrawMapOutline(pixels, size, originX, originZ, scale, ring, new Color32(75, 181, 189, 255));
-        }
 
-        static void FillMapPolygon(Color32[] pixels, int size, float originX, float originZ, float scale,
-            float[] outline, MiamiRegions.Polygon[] holes, float[] bounds, List<float> crossings, Color32 color,
-            Color32? replaceOnly = null)
-        {
-            if (outline == null || outline.Length < 6 || bounds == null ||
-                bounds[2] < originX || bounds[0] > originX + size / scale) return;
-            int bottom = Mathf.Max(0, Mathf.FloorToInt((bounds[1] - originZ) * scale));
-            int top = Mathf.Min(size - 1, Mathf.CeilToInt((bounds[3] - originZ) * scale));
-            for (int y = bottom; y <= top; y++)
-            {
-                float z = originZ + (y + .5f) / scale;
-                crossings.Clear();
-                AddCrossings(outline, z, crossings);
-                if (holes != null)
-                    foreach (var hole in holes)
-                        if (hole.bounds != null && z >= hole.bounds[1] && z <= hole.bounds[3])
-                            AddCrossings(hole.points, z, crossings);
-                crossings.Sort();
-                for (int i = 0; i + 1 < crossings.Count; i += 2)
-                {
-                    int left = Mathf.Max(0, Mathf.CeilToInt((crossings[i] - originX) * scale - .5f));
-                    int right = Mathf.Min(size - 1, Mathf.FloorToInt((crossings[i + 1] - originX) * scale - .5f));
-                    for (int x = left; x <= right; x++)
-                    {
-                        int index = y * size + x;
-                        if (!replaceOnly.HasValue || pixels[index].Equals(replaceOnly.Value)) pixels[index] = color;
-                    }
-                }
-            }
-        }
 
-        static void AddCrossings(float[] ring, float z, List<float> crossings)
-        {
-            int count = ring.Length / 2;
-            for (int i = 0, j = count - 1; i < count; j = i++)
-            {
-                float ax = ring[i * 2], az = ring[i * 2 + 1], bx = ring[j * 2], bz = ring[j * 2 + 1];
-                if ((az > z) != (bz > z)) crossings.Add(ax + (bx - ax) * (z - az) / (bz - az));
-            }
-        }
 
         static void DrawMapOutline(Color32[] pixels, int size, float originX, float originZ, float scale,
             float[] ring, Color32 color)
@@ -257,7 +185,7 @@ namespace ScallywagNights.Game
         void Update()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var pc = gb.Player;
-            if (Story.MainMenu.Open || Story.Cinematics.Playing || Story.Dialogue.Active) { if (panel != Panel.None) panel = Panel.None; Time.timeScale = 1; return; }
+            if (Story.MainMenu.Open || Arena.ArenaMatch.Blocking) { if (panel != Panel.None) panel = Panel.None; Time.timeScale = 1; return; }
             bool riding = Uzer.Instance && (Uzer.Instance.phase == Uzer.Phase.Riding || Uzer.Instance.phase == Uzer.Phase.Walk || Uzer.Instance.phase == Uzer.Phase.Open || Uzer.Instance.phase == Uzer.Phase.Exit);
             if (panel == Panel.Creator)
             {
@@ -314,7 +242,7 @@ namespace ScallywagNights.Game
         void OnGUI()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var pc = gb.Player;
-            if (Story.MainMenu.Open || Story.Cinematics.Playing || Story.Dialogue.Active) return;   // dialogue draws its own box; keep the frame clean
+            if (Story.MainMenu.Open) return;
             if (big == null)
             {
                 big = new GUIStyle(GUI.skin.label) { fontSize = 24, fontStyle = FontStyle.Bold }; big.normal.textColor = new Color(1f, 0.85f, 0.2f);
@@ -330,19 +258,16 @@ namespace ScallywagNights.Game
             var p = pc.transform.position; var actor = pc.GetComponent<Actor>(); var wp = pc.GetComponent<PlayerWeapons>();
             if (Time.unscaledTime > nextZone) { nextZone = Time.unscaledTime + 0.5f; district = world.ZoneName(p.x, p.z); }
 
-            var ocean = Underwater.SeaDwellerCityManager.CurrentSite;
-            var mirror = MirrorCity.ActiveStreet;
+            bool arena = Arena.ArenaMatch.Active;   // matches: no city minimap, district or cash; the arena draws its own scoreboard
+            if (!arena) {
             // ---- minimap (north up; the arrow turns with the character) ----
             GUI.Label(new Rect(20, 3, 325, 18), WorldTimeManager.ClockLabel, small);
-            if (walkingRoute.Count > 1 && !mirror && ocean == null)
+            if (walkingRoute.Count > 1)
                 GUI.Label(new Rect(246, 26, 220, 22),
                     $"Walk · {routeDistance / 1609.344f:0.00} mi · {Mathf.CeilToInt(routeDistance / 84f)} min", small);
             var mr = new Rect(20, 24, 220, 220); GUI.color = new Color(0, 0, 0, 0.8f); GUI.DrawTexture(new Rect(mr.x - 4, mr.y - 4, mr.width + 8, mr.height + 8), white); GUI.color = Color.white;
-            if (mirror) DistrictChart(mr, p, null, mirror, false);
-            else if (ocean?.IsSouthBeach == true) DistrictChart(mr, p, ocean, null, false);
-            else if (ocean != null) UnderwaterChart(mr, p, ocean, false);
-            else if (Time.unscaledTime > nextMini) { nextMini = Time.unscaledTime + 0.15f; DrawMini(p); }
-            if (ocean == null && !mirror && mini)
+            if (Time.unscaledTime > nextMini) { nextMini = Time.unscaledTime + 0.15f; DrawMini(p); }
+            if (mini)
             {
                 GUI.DrawTexture(mr, mini);
                 { var pp = p; var c0 = mr.center; GUI.BeginGroup(mr); StreetNames.DrawLabels(new Rect(8, 8, mr.width - 16, mr.height - 16), q => new Vector2(mr.width / 2 + (q.x - pp.x) * MiniScale, mr.height / 2 - (q.y - pp.z) * MiniScale), 5, false, streetMini); GUI.EndGroup(); }
@@ -355,25 +280,8 @@ namespace ScallywagNights.Game
                     marker.y = Mathf.Clamp(marker.y, mr.y + 8, mr.yMax - 8);
                     MapPip(marker, WaypointColor, 9);
                 }
-                var mm = Story.Missions.Instance ? Story.Missions.Instance.Marker : null;
-                if (mm.HasValue) { var dd = (mm.Value - p) * MiniScale; var c = new Vector2(Mathf.Clamp(centre.x + dd.x, mr.x + 8, mr.xMax - 8), Mathf.Clamp(centre.y - dd.z, mr.y + 8, mr.yMax - 8)); GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 8, c.y - 8, 16, 16), white); GUI.color = new Color(1f, 0.8f, 0.1f); GUI.DrawTexture(new Rect(c.x - 6, c.y - 6, 12, 12), white); }
-                // jobs on offer: story starts (gold) clamp to the edge so you can always head for one; side jobs (cyan) show when in range
-                if (Story.Missions.Instance) foreach (var j in Story.Missions.Instance.Jobs)
-                {
-                    var dd = (j.at - p) * MiniScale; var raw = new Vector2(centre.x + dd.x, centre.y - dd.z);
-                    if ((!j.story || j.lead != null) && !mr.Contains(raw)) continue;   // only your own story clamps to the edge
-                    var c = new Vector2(Mathf.Clamp(raw.x, mr.x + 8, mr.xMax - 8), Mathf.Clamp(raw.y, mr.y + 8, mr.yMax - 8));
-                    GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 7, c.y - 7, 14, 14), white); GUI.color = !j.story ? new Color(0.3f, 0.95f, 1f) : j.lead == null ? new Color(1f, 0.75f, 0.1f) : new Color(1f, 0.5f, 0.85f); GUI.DrawTexture(new Rect(c.x - 5, c.y - 5, 10, 10), white);
-                    GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 1, c.y - 3, 2, 4), white); GUI.DrawTexture(new Rect(c.x - 1, c.y + 2, 2, 2), white);
-                }
                 var cabPos = Uzer.Instance ? Uzer.Instance.CabPosition : null;
                 if (cabPos.HasValue) { var dd = (cabPos.Value - p) * MiniScale; var c = new Vector2(Mathf.Clamp(centre.x + dd.x, mr.x + 7, mr.xMax - 7), Mathf.Clamp(centre.y - dd.z, mr.y + 7, mr.yMax - 7)); GUI.color = Color.black; GUI.DrawTexture(new Rect(c.x - 7, c.y - 6, 14, 12), white); GUI.color = new Color(1f, 0.83f, 0f); GUI.DrawTexture(new Rect(c.x - 5, c.y - 4, 10, 8), white); }
-                var airlock = Underwater.SeaDwellerCityManager.SurfaceAirlock;
-                if (airlock.HasValue)
-                {
-                    var access = centre + new Vector2(airlock.Value.x - p.x, p.z - airlock.Value.y) * MiniScale;
-                    if (mr.Contains(access)) MapPip(access, new Color(.18f, .94f, .78f), 8);
-                }
                 // Player arrow: a triangle built from rows, pointing where the character faces.
                 for (int pass = 0; pass < 2; pass++)
                 {
@@ -382,14 +290,14 @@ namespace ScallywagNights.Game
                 }
                 GUI.color = Color.white; GUI.Label(new Rect(mr.xMax - 18, mr.y + 2, 20, 20), "N", mid);
             }
-            GUI.Label(new Rect(20, 246, 400, 30), mirror ? "Mirror City" : ocean?.Name ?? SecureSites.SecureSiteManager.Location ?? district, big);
-            if (ocean != null) GUI.Label(new Rect(20, 272, 400, 22), $"{-p.y:F0} m deep · {ocean.Region}", small);
-            else if (!mirror && Time.unscaledTime > nextStreet) { nextStreet = Time.unscaledTime + 0.5f; street = StreetNames.Nearest(p); }
-            if (ocean == null && !mirror && !string.IsNullOrEmpty(street)) GUI.Label(new Rect(20, 272, 400, 22), street, small);
+            GUI.Label(new Rect(20, 246, 400, 30), district, big);
+            if (Time.unscaledTime > nextStreet) { nextStreet = Time.unscaledTime + 0.5f; street = StreetNames.Nearest(p); }
+            if (!string.IsNullOrEmpty(street)) GUI.Label(new Rect(20, 272, 400, 22), street, small);
 
+            }
             // ---- vitals ----
             if (actor) Bar(new Rect(20, H - 46, 240, 18), actor.health / actor.maxHealth, new Color(0.2f, 0.9f, 0.4f));
-            GUI.Label(new Rect(270, H - 52, 200, 30), "$" + GameState.Cash, big);
+            if (!arena) GUI.Label(new Rect(270, H - 52, 200, 30), "$" + GameState.Cash, big);
             if (wp)
             {
                 var d = wp.Def; string ammo = wp.Current == 0 ? "" : wp.Reloading ? "RELOADING" : $"{wp.ammo[wp.Current]} / {wp.reserve[wp.Current]}";
@@ -521,12 +429,6 @@ namespace ScallywagNights.Game
                 Open(Panel.Creator);
             }
             if (NeonMenu.Link(new Rect(330,785,218,27),"MAIN MENU")) Story.MainMenu.BackToMenu();
-            if (Story.Missions.Instance && Story.Missions.Instance.Current != null &&
-                NeonMenu.Link(new Rect(106,820,218,25),"ABANDON MISSION"))
-            {
-                Story.Missions.Instance.Abandon();
-                Open(Panel.None);
-            }
         }
 
         void MapPip(Vector2 point, Color color, float size)
@@ -536,100 +438,7 @@ namespace ScallywagNights.Game
             GUI.color = Color.white;
         }
 
-        void UnderwaterChart(Rect area, Vector3 player, Underwater.SeaSettlement ocean, bool full)
-        {
-            GUI.color = new Color(.021f, .12f, .16f, 1);
-            GUI.DrawTexture(area, white);
-            float scale = area.width / (ocean.Radius * 2.4f);
-            Vector2 Project(Vector3 at) => area.center + new Vector2(at.x - ocean.Floor.x, ocean.Floor.z - at.z) * scale;
-            for (int r = 1; r <= ocean.Rings; r++)
-            {
-                float radius = Mathf.Lerp(75, ocean.Radius * .85f, r / (float)ocean.Rings);
-                for (int j = 0; j < ocean.Spokes; j++)
-                {
-                    float angle = (j + (r - 1) * .28f) * Mathf.PI * 2 / ocean.Spokes;
-                    var tower = ocean.Floor + new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle)) * radius;
-                    MapPip(Project(tower), new Color(.19f,.44f,.48f), full ? 7 : 3);
-                }
-            }
-            MapPip(Project(ocean.Plaza), ocean.Glow, full ? 12 : 5);
-            MapPip(Project(ocean.Landmark), Color.white, full ? 8 : 4);
-            MapPip(Project(ocean.Berth(2)), new Color(.25f,1,.76f), full ? 9 : 5);
-            MapPip(Project(player), new Color(1,.72f,.24f), full ? 10 : 6);
-            if (!full) return;
-            GUI.Label(new Rect(area.x+16,area.y+12,area.width-32,32), ocean.Name, big);
-            GUI.Label(new Rect(area.x+16,area.y+48,area.width-32,22), ocean.Region + " · " + ocean.Depth + " m", small);
-            GUI.Label(new Rect(area.x+16,area.yMax-45,area.width-32,24), "Gold · You    White · Landmark    Green · Transit berths", small);
-        }
 
-        void DistrictChart(Rect area, Vector3 player, Underwater.SeaSettlement ocean, MirrorCity mirror, bool full)
-        {
-            bool reflection = mirror;
-            var info = reflection ? null : Underwater.SouthBeach.Data;
-            var bounds = reflection ? world.bounds : info.bounds;
-            var roads = reflection ? world.roads : info.roads;
-            const int pixels = 1024;
-            float span = Mathf.Max(bounds[2]-bounds[0],bounds[3]-bounds[1]);
-            float px = pixels/span;
-            float left = reflection ? -bounds[2] : bounds[0];
-            float bottom = bounds[1];
-            Vector2 Project(float x, float z) => new(((reflection ? -x : x)-left)*px,(z-bottom)*px);
-            var chart = reflection ? mirrorChart : southChart;
-            if (!chart)
-            {
-                var data = new Color32[pixels*pixels];
-                System.Array.Fill(data, reflection ? new Color32(11,9,28,255) : new Color32(7,27,39,255));
-                foreach (var road in roads)
-                {
-                    bool main = road.highway is "primary" or "secondary" or "trunk" or "tertiary" or "motorway";
-                    var tint = main ? new Color32(104,224,233,255) : new Color32(75,112,139,255);
-                    for (int i=2;i<road.pts.Length;i+=2)
-                    {
-                        var a=Project(road.pts[i-2],road.pts[i-1]);
-                        var b=Project(road.pts[i],road.pts[i+1]);
-                        Line(data,pixels,a.x,a.y,b.x,b.y,tint,main);
-                    }
-                }
-                if (info != null)
-                    for (int i=2;i<info.shoreline.Length;i+=2)
-                    {
-                        var a=Project(info.shoreline[i-2],info.shoreline[i-1]);
-                        var b=Project(info.shoreline[i],info.shoreline[i+1]);
-                        Line(data,pixels,a.x,a.y,b.x,b.y,new Color32(42,137,132,255),false);
-                    }
-                chart=new Texture2D(pixels,pixels,TextureFormat.RGBA32,false) { wrapMode=TextureWrapMode.Clamp };
-                chart.SetPixels32(data);
-                chart.Apply(false,true);
-                if (reflection) mirrorChart=chart; else southChart=chart;
-            }
-            Vector3 Source(Vector3 at) => reflection ? mirror.SourcePosition(at) : at-ocean.Floor;
-            var current=Source(player);
-            var pos=Project(current.x,current.z)/pixels;
-            var radius=full ? .5f : Mathf.Min(.5f,240f/span);
-            var centre=full ? Vector2.one*.5f : pos;
-            var uv=new Rect(centre.x-radius,centre.y-radius,radius*2,radius*2);
-            GUI.color=Color.white;
-            GUI.DrawTextureWithTexCoords(area,chart,uv);
-            Vector2 ScreenPoint(Vector2 source) => new(area.x+(source.x-uv.xMin)/uv.width*area.width,
-                area.yMax-(source.y-uv.yMin)/uv.height*area.height);
-            var dock=Source(reflection ? mirror.ReturnMarker : Underwater.SouthBeach.Dock(ocean));
-            var stop=ScreenPoint(Project(dock.x,dock.z)/pixels);
-            if (area.Contains(stop)) MapPip(stop,new Color(.28f,1,.66f),full ? 9:6);
-            var me=ScreenPoint(pos);
-            MapPip(me,new Color(1,.72f,.24f),full ? 10:6);
-            if (!full) return;
-            if (info != null && info.landmarks != null)
-                foreach (var landmark in info.landmarks)
-                {
-                    var point=ScreenPoint(Project(landmark.x,landmark.z)/pixels);
-                    if (!area.Contains(point)) continue;
-                    MapPip(point,Color.white,5);
-                    GUI.Label(new Rect(point.x+6,point.y-10,150,20),landmark.name,small);
-                }
-            GUI.Label(new Rect(area.x+16,area.y+12,area.width-32,35),reflection ? "Mirror City" : "South Beach · Submerged",big);
-            GUI.Label(new Rect(area.x+16,area.yMax-31,area.width-32,22),
-                reflection ? "Green · Mothership gate    Gold · You" : "Green · Submarine    Gold · You    © OpenStreetMap contributors",small);
-        }
 
         void OnDestroy()
         {
@@ -637,26 +446,10 @@ namespace ScallywagNights.Game
             if (mini) Destroy(mini);
             if (atlasDetail) Destroy(atlasDetail);
             if (aerialTexture) Destroy(aerialTexture);
-            if (southChart) Destroy(southChart);
-            if (mirrorChart) Destroy(mirrorChart);
         }
 
         void FullMap(float W, float H, Vector3 p)
         {
-            var ocean = Underwater.SeaDwellerCityManager.CurrentSite;
-            var mirror = MirrorCity.ActiveStreet;
-            if (mirror || ocean?.IsSouthBeach == true)
-            {
-                float size = Mathf.Min(W, H) - 80f;
-                DistrictChart(new Rect((W-size)/2f,40,size,size),p,ocean,mirror,true);
-                return;
-            }
-            if (ocean != null)
-            {
-                float span = Mathf.Min(W,H)-80;
-                UnderwaterChart(new Rect((W-span)/2,40,span,span),p,ocean,true);
-                return;
-            }
             if (!map) return;
             float fit = Mathf.Min((W - 24) / (world.ChartBounds[2] - mx0),
                 (H - 104) / (world.ChartBounds[3] - mz0));
@@ -683,12 +476,8 @@ namespace ScallywagNights.Game
                 if (ClipLine(viewport, ref first, ref last)) DrawMapStroke(first, last, WaypointColor, 3);
             }
             var labels = new List<Rect>();
-            if (MiamiRegions.Data?.municipalities is { } municipalities && mapZoom < 9)
-                foreach (var city in municipalities)
-                    if (city.label?.Length == 2)
-                        AtlasLabel(M(new Vector3(city.label[0], 0, city.label[1])), city.DisplayName, viewport, labels);
             if (mapZoom >= 2 && mapZoom < 14)
-                for (int i = 1; i <= 6 && i < world.districts.Length; i++)
+                for (int i = 1; i <= 2 && i < world.districts.Length; i++)
                     AtlasLabel(M(world.ZoneCentre(i)), world.districts[i], viewport, labels);
             foreach (var destination in destinations)
             {
@@ -698,20 +487,6 @@ namespace ScallywagNights.Game
                 if (!viewport.Contains(at)) continue;
                 if (MapButton(at, new Color(.61f, .84f, .82f))) selectedDestination = destination;
                 AtlasLabel(at + new Vector2(8, 0), destination.Name, viewport, labels);
-            }
-            if (Story.Missions.Instance is { } missions)
-            {
-                if (mapZoom >= 3)
-                    foreach (var job in missions.Jobs)
-                    {
-                        var at = M(job.at);
-                        if (!viewport.Contains(at)) continue;
-                        if (MapButton(at, job.story ? new Color(1f, .8f, .35f) : Color.cyan))
-                            selectedDestination = new MapDestination(job.title, "Mission", job.at);
-                    }
-                if (missions.Marker is { } objective && viewport.Contains(M(objective))
-                    && MapButton(M(objective), new Color(1f, .8f, .35f)))
-                    selectedDestination = new MapDestination("Current objective", "Mission", objective);
             }
             var tour = Traffic.HoverTour.Instance;
             if (tour && tour.Stops != null && mapZoom >= 3)
@@ -783,7 +558,7 @@ namespace ScallywagNights.Game
 
         void RefreshRoute(Vector3 player, bool riding)
         {
-            if (riding || MirrorCity.ActiveStreet || Underwater.SeaDwellerCityManager.CurrentSite != null)
+            if (riding)
             {
                 walkingRoute.Clear();
                 lastRouteStart = -2;

@@ -53,22 +53,14 @@ namespace ScallywagNights.Player
             if (!Frozen || SeatInteraction.IsSeated(this)) Look(dt);
             Aiming = !Frozen && !InputLocked && (Cursor.lockState == CursorLockMode.Locked && GameInput.Aim.IsPressed() || Time.time < TestAimUntil);
             if (Frozen) return;
-            if (Underwater.SeaDwellerCityManager.ControlsSwimming(this))
-            {
-                Swim(dt);
-                return;
-            }
             if (!weapons) TryGetComponent(out weapons);
             // Never fall through the world: hold still while the streamed ground here has no collider yet.
-            var mirror = World.MirrorCity.ActiveStreet;
-            if (mirror && transform.position.y < -12 && World.MirrorCity.Recover(this)) return;
-            if (!SecureSites.SecureSiteManager.Inside && !Flying && transform.position.y < 3)
+            if (!Flying && transform.position.y < 3)
             {
-                if (mirror && !mirror.GroundReady(transform.position)) return;
-                if (!mirror && !LuxuryMarina.OnVessel(transform.position) && CityStreamer.Instance != null && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
+                if (!LuxuryMarina.OnVessel(transform.position) && CityStreamer.Instance != null && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
             }
             Vector2 move = InputLocked ? Vector2.zero : GameInput.Move.ReadValue<Vector2>();
-            if (!SecureSites.SecureSiteManager.Inside && !InputLocked && GameInput.Fly.WasPressedThisFrame()) SetFlying(!Flying);
+            if (!InputLocked && GameInput.Fly.WasPressedThisFrame()) SetFlying(!Flying);
             if (!InputLocked && GameInput.Crouch.WasPressedThisFrame() && !Flying) Crouching = !Crouching;
             bool sprintHeld = !InputLocked && GameInput.Sprint.IsPressed();
             var kbd = UnityEngine.InputSystem.Keyboard.current;
@@ -126,7 +118,7 @@ namespace ScallywagNights.Player
             cc.Move(velocity * dt);
 
             // Fell into the bay or off the map: back to the nearest safe ground (the original respawns at the kerb).
-            if (!SecureSites.SecureSiteManager.Inside && transform.position.y < -12 && !World.MirrorCity.Recover(this)) { cc.enabled = false; transform.position = WorldData.Load().StreetSpawn + Vector3.up; cc.enabled = true; velocity = Vector3.zero; }
+            if (transform.position.y < -12) { cc.enabled = false; transform.position = WorldData.Load().StreetSpawn + Vector3.up; cc.enabled = true; velocity = Vector3.zero; }
 
             if (animator)
             {
@@ -148,41 +140,6 @@ namespace ScallywagNights.Player
             }
         }
 
-        void Swim(float dt)
-        {
-            Flying = false;
-            Crouching = false;
-            Dancing = false;
-            Vector2 input = InputLocked ? Vector2.zero : GameInput.Move.ReadValue<Vector2>();
-            float vertical = InputLocked ? 0 : (GameInput.Jump.IsPressed() ? 1 : 0) -
-                (GameInput.Descend.IsPressed() || GameInput.Crouch.IsPressed() ? 1 : 0);
-            var direction = Quaternion.Euler(Pitch * 0.65f, Yaw, 0) * new Vector3(input.x, 0, input.y);
-            direction = Vector3.ClampMagnitude(direction + Vector3.up * vertical, 1);
-            float speed = !InputLocked && GameInput.Sprint.IsPressed() ? 11f : 6.7f;
-            var target = direction * speed;
-            velocity = Vector3.MoveTowards(velocity, target, dt * (target.sqrMagnitude < .01f ? 9f : 6.5f));
-            var before = transform.position;
-            var next = Underwater.SeaDwellerCityManager.Instance.Confine(before + velocity * dt);
-            var flags = cc.Move(next - before);
-            if ((flags & (CollisionFlags.Above | CollisionFlags.Below)) != 0) velocity.y = 0;
-            if ((flags & CollisionFlags.Sides) != 0) velocity = (transform.position - before) / Mathf.Max(dt, .001f);
-            TurnBody(Yaw, turnSpeed, dt);
-            if (animator)
-            {
-                bool onDeck = cc.isGrounded && vertical <= 0;
-                animator.transform.localRotation = Quaternion.Slerp(animator.transform.localRotation,
-                    Quaternion.Euler(onDeck ? 0 : Mathf.Clamp(velocity.magnitude * 6, 0, 58), 0, 0), 1 - Mathf.Exp(-5 * dt));
-                var groundMotion = transform.position - before;
-                float groundSpeed = new Vector2(groundMotion.x, groundMotion.z).magnitude / Mathf.Max(dt, .001f);
-                if (!onDeck || groundSpeed < .025f) animator.SetFloat(SpeedId, 0);
-                else animator.SetFloat(SpeedId, groundSpeed, .12f, dt);
-                animator.SetBool(GroundedId, true);
-                animator.SetBool(FlyId, !onDeck);
-                animator.SetBool(CrouchId, false);
-                animator.SetBool("Dance", false);
-                animator.SetBool(AimId, Aiming);
-            }
-        }
 
         float takeoff;
         public void SetFlying(bool on) { Flying = on; velocity.y = on ? 8f : 0; takeoff = on ? 0.55f : 0; if (on) Crouching = false; Game.GameState.ShowBanner(on ? "FLYING · Space up · Ctrl down · X to land" : "Landed", 2.5f); }

@@ -93,7 +93,7 @@ namespace ScallywagNights.Traffic
             var game = GameBootstrap.Instance;
             if (!bus || !game || !game.Player) return;
             ClearPrompt();
-            if (MainMenu.Open || Cinematics.Playing || Dialogue.Active || !game.City.InitialAreaReady) return;
+            if (MainMenu.Open || !game.City.InitialAreaReady) return;
             var player = game.Player;
             if (rider && (rider != player || rider.GetComponent<Actor>().dead)) Release();
             float dt = Mathf.Min(Time.deltaTime,.1f);
@@ -188,7 +188,7 @@ namespace ScallywagNights.Traffic
 
         void LateUpdate()
         {
-            if (!rider || Cinematics.Playing) return;
+            if (!rider) return;
             var camera = PlayerCamera.Instance.Main;
             if (!camera) return;
             if (!rider.LookLocked && Cursor.lockState == CursorLockMode.Locked)

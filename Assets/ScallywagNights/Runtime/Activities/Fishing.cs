@@ -45,7 +45,7 @@ namespace ScallywagNights.Activities
         void Update()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var pc = gb.Player;
-            if (pc.Flying || pc.Frozen || pc.transform.position.y > WorldData.Load().waterLevels.bay + MaxCastDrop || Story.Dialogue.Active || Story.Cinematics.Playing) { if (state != State.Idle) Stop(""); if (GameState.Prompt != null && GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = ""; return; }
+            if (pc.Flying || pc.Frozen || pc.transform.position.y > WorldData.Load().waterLevels.bay + MaxCastDrop) { if (state != State.Idle) Stop(""); if (GameState.Prompt != null && GameState.Prompt.StartsWith("E · Cast")) GameState.Prompt = ""; return; }
             PlayerActions.For(pc);
             if (PackageDue) KeepDrops(pc); else ClearDrops();
             FloatDrops();

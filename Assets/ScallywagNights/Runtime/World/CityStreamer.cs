@@ -35,7 +35,7 @@ namespace ScallywagNights.World
         public bool InitialAreaReady { get; private set; }
         float nextScan;
 
-        void Awake() { Instance = this; world = WorldData.Load(); mats = CityMaterials.Instance; Megacity.Load(); FloodDefenses.Load(world); streetScars = new StreetScars(world); HavanaArchitecture.Reset(); gameObject.AddComponent<HavanaDetail>(); }
+        void Awake() { Instance = this; world = WorldData.Load(); mats = CityMaterials.Instance; Megacity.Load(); FloodDefenses.Load(world); streetScars = new StreetScars(world); }
 
         public Vector3 FocusPosition => focus ? focus.position : (Camera.main ? Camera.main.transform.position : world.SpawnPoint);
 
@@ -80,13 +80,12 @@ namespace ScallywagNights.World
             c.loading = true;
             var path = Path.Combine(WorldData.CityFolder, "cells", c.key + ".bin");
             var vertical = Megacity.Data;
-            var coastalOverride = CoastalRoadOverrides.ForCell(c.key);
             Task.Run(() =>
             {
                 try
                 {
                     var bytes = File.ReadAllBytes(path);
-                    c.data = Parse(coastalOverride != null ? coastalOverride.Apply(bytes) : bytes);
+                    c.data = Parse(bytes);
                     c.towerPlanValid = vertical.MatchesCell(c.key, bytes);
                 }
                 catch (Exception e) { Debug.LogWarning($"[city] cell {c.key}: {e.Message}"); c.data = new List<Layer>(); }
@@ -237,7 +236,6 @@ namespace ScallywagNights.World
                 // Walls get the lit-window overlay for their style as a second material on the same mesh.
                 if (l.kind == 6 && mats != null && mats.wallGlow != null && mats.wallGlow.Length == 4 && mats.wallGlow[l.sub / 16] != null) mr.sharedMaterials = new[] { mr.sharedMaterial, mats.wallGlow[l.sub / 16] };
                 mr.shadowCastingMode = l.kind == 6 || l.kind == 7 || l.kind == 9 ? ShadowCastingMode.On : ShadowCastingMode.Off;
-                if (HavanaArchitecture.Owns(l.kind, l.sub)) mr.enabled = false;   // Little Havana's facades are rebuilt below; the collider stays
                 // Ground, roads, sidewalks and buildings are solid; water is not (you fall in).
                 if (!l.lines && (l.kind >= 2 && l.kind <= 4 || l.kind == 6 || l.kind == 7 || l.kind == 9))
                 {
@@ -245,7 +243,6 @@ namespace ScallywagNights.World
                 }
                 if (first) { bounds = mr.bounds; first = false; } else bounds.Encapsulate(mr.bounds);
             }
-            HavanaArchitecture.Build(c.key, c.data, c.root.transform, c.ownedMeshes);
             if (!c.towerPlanValid) Megacity.Data.RejectCell(c.key);
             c.towerColliders = c.towerPlanValid
                 ? Megacity.Data.BuildCell(c.key, c.root.transform, ref bounds, c.ownedMeshes) : Array.Empty<BoxCollider>();
@@ -280,7 +277,7 @@ namespace ScallywagNights.World
 
         void Unload(Cell c)
         {
-            Megacity.Data.ForgetCell(c.key); HavanaArchitecture.Drop(c.key);
+            Megacity.Data.ForgetCell(c.key);
             foreach (var mesh in c.ownedMeshes) Destroy(mesh);
             c.ownedMeshes.Clear();
             Destroy(c.root); c.root = null; c.colliders = null; cells.Remove(c.key); LoadedCells--;
@@ -289,9 +286,6 @@ namespace ScallywagNights.World
         // True once the physics ground near a point exists, so the player is not dropped before it is ready.
         public bool HasGroundNear(Vector3 p)
         {
-            if(CoastalInfrastructure.Instance&&CoastalInfrastructure.Instance.HasGroundNear(p))return true;
-            if(SurfaceBeach.Instance&&SurfaceBeach.Instance.HasGroundNear(p))return true;
-            if (MiamiRegions.Instance && MiamiRegions.Instance.HasGroundNear(p)) return true;
             foreach (var c in cells.Values) if (c.hasColliders && c.bounds.Contains(new Vector3(p.x, c.bounds.center.y, p.z))) return true;
             return false;
         }

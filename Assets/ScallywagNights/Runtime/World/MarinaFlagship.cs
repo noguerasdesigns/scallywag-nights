@@ -103,7 +103,7 @@ namespace ScallywagNights.World
             for(int i=0;i<2;i++)
             {
                 var go=GuestAt(root,layout.holo+Vector3.right*i*1.4f,"Holographic performer",true,false,null);
-                ScallywagNights.Story.Cinematics.Hologram(go);
+                Hologram(go);
             }
         }
         GameObject GuestAt(Transform root,Vector3 p,string role,bool dance,bool dj,Vector3[] decks)
@@ -197,5 +197,11 @@ namespace ScallywagNights.World
             if(picture){picture.Release();Destroy(picture);}
             if(clubResources!=null)foreach(var mesh in clubResources.owned)if(mesh)Destroy(mesh);
         }
-    }
+    
+        static void Hologram(GameObject go)
+        {
+            var wa = World.WorldAssets.Instance; if (wa == null || wa.hologram == null) return;
+            foreach (var r in go.GetComponentsInChildren<Renderer>()) { var ms = r.sharedMaterials; for (int i = 0; i < ms.Length; i++) ms[i] = wa.hologram; r.sharedMaterials = ms; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; }
+        }
+}
 }

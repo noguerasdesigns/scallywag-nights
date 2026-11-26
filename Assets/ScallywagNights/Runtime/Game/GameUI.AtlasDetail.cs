@@ -57,10 +57,6 @@ namespace ScallywagNights.Game
             if (width < 3300 && mapMode != 3)
             {
                 CollectAtlasChunks(chunks, window, world.cells, world.cellSize, Path.Combine(WorldData.CityFolder, "cells"));
-                var beach = SurfaceBeach.Data;
-                if (beach != null)
-                    CollectAtlasChunks(chunks, window, beach.cells, beach.cellSize,
-                        Path.Combine(Application.streamingAssetsPath, "SurfaceBeach", "cells"));
             }
             requestedWorld = window;
             int mode = requestedMode = mapMode;
@@ -83,8 +79,6 @@ namespace ScallywagNights.Game
             float scale = size / window.width;
             var pixels = new Color32[size * size];
             Array.Fill(pixels, AtlasWater);
-            DrawRegionalLand(pixels, size, window.x, window.y, scale, mode == 2, mode == 0, AtlasWater);
-            DrawBeachLand(pixels, size, window.x, window.y, scale);
             var roofs = new List<CityStreamer.Layer>();
             foreach (string chunk in chunks)
             {

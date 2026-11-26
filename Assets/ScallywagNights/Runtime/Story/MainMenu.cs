@@ -1,6 +1,9 @@
-// Title menu and campaign, character and save selection.
+// Title menu and arena setup. Scallywag Nights is an arena shooter: pick Brickell or Downtown, 1v1, 2v2 or 4v4, then
+// a side (a whole faction, or free agents) and the character you play, the opposition, and the bots' skill.
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ScallywagNights.Arena;
 using ScallywagNights.Characters;
 using ScallywagNights.Game;
 
@@ -9,12 +12,14 @@ namespace ScallywagNights.Story
     public class MainMenu : MonoBehaviour
     {
         public static bool Open { get; private set; }
-        const string OpeningScene = "brothers_who_saved_miami";   // chains into kings_of_brickell
         public static MainMenu Instance { get; private set; }
-        enum Page { Main, NewGame, Settings, Campaigns, FreeRoam, Load, Creator }
+        enum Page { Main, Setup, Settings, Creator }
         readonly NeonMenu neon = new();
         CharacterCreator creator;
-        bool opening;
+        Page page; Vector2 scroll, scrollAway;
+        string opposition = "random";   // "random", a faction id, or "free"
+        GUIStyle chip, head, body, small; static readonly Color Cyan = new(.02f, .92f, 1), Ink = new(.0014f, .0032f, .006f);
+
         internal void OpenCreator()
         {
             Show();
@@ -23,149 +28,183 @@ namespace ScallywagNights.Story
             page = Page.Creator;
         }
 
-        Page page; Vector2 scroll; int pick;
-        GUIStyle title, big, body, small; Texture2D white;
-
         void Awake() { Instance = this; }
-
-        void Start()
-        {
-            if (Session.Started) return;
-            Show();
-        }
-
-        System.Collections.IEnumerator PlayOpening()
-        {
-            if (opening) yield break;
-            opening = true;
-            var gb = GameBootstrap.Instance; while (gb.City == null || !gb.City.InitialAreaReady) yield return null;
-            yield return new WaitForSeconds(1.5f);
-            Open = false; PlayerPrefs.SetInt("seenOpening", 1); PlayerPrefs.Save(); Cinematics.Instance.Play(OpeningScene, () => { opening = false; Show(); });
-        }
+        void Start() { if (Session.Started) return; Show(); }
 
         public void Show()
         {
             Open = true; page = Page.Main; var pc = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null; if (pc) { pc.InputLocked = true; pc.LookLocked = true; }
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+            if (string.IsNullOrEmpty(ArenaSetup.Home.character)) PickSide(ArenaSetup.Home.faction ?? Factions.Scallywags);
         }
 
         void Update()
         {
-            if (!Open || Cinematics.Playing) return;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            if (Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
-            if (page == Page.Settings || page == Page.Load) page = Page.Main;
-            else if (page == Page.NewGame) page = Page.Main;
-            else if (page == Page.Campaigns || page == Page.FreeRoam) page = Page.NewGame;
+            if (!Open) return;
+            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true && page != Page.Creator) page = Page.Main;
         }
 
-        public static void Launch(string character, string campaign)
+        // Play as a specific character (the character creator's "Play"): free agents, straight to the arena setup.
+        public static void Launch(string character, string unused)
         {
-            if (Canon.GodTier(character)) { Debug.LogWarning($"[canon] {character} is God Tier and can't be played"); return; }
-            var cc = Canon.Character(character); if ((cc != null ? !cc.playable : CharacterCatalog.Instance?.Get(character)?.playable != true)) { Debug.LogWarning($"[canon] no playable character '{character}'"); return; }   // Bully, Papo, Omar
-            PlayerPrefs.SetString("playAs", character); PlayerPrefs.Save();
-            Session.Started = true; Session.StartCampaign = campaign; Session.Pending = null; Open = false; Time.timeScale = 1;
-            GameState.Campaign = campaign; GameState.Completed.Clear(); GameState.Flags.Clear(); GameState.Reputation.Clear(); GameState.Cash = 60;
+            ArenaSetup.Home = new TeamPick { faction = null, character = character };
+            if (Instance) { Instance.Show(); Instance.page = Page.Setup; }
+        }
+
+        public static void StartMatch()
+        {
+            var home = ArenaSetup.Home; if (string.IsNullOrEmpty(home.character)) return;
+            if (Instance && Instance.opposition != null)
+            {
+                var o = Instance.opposition;
+                if (o == "free") ArenaSetup.Away = new TeamPick { faction = null };
+                else if (o == "random")
+                {
+                    var choices = ArenaSetup.TeamFactions.Where(f => f != home.faction && ArenaSetup.Roster(f, false).Count > 0).ToArray();
+                    ArenaSetup.Away = choices.Length > 0 ? new TeamPick { faction = choices[Random.Range(0, choices.Length)] } : new TeamPick();
+                }
+                else ArenaSetup.Away = new TeamPick { faction = o, character = ArenaSetup.Away.faction == o ? ArenaSetup.Away.character : null };
+            }
+            PlayerPrefs.SetString("playAs", home.character); PlayerPrefs.Save();
+            ArenaSetup.Pending = true; Session.Started = true; Session.Pending = null; Open = false; Time.timeScale = 1;
             UnityEngine.SceneManagement.SceneManager.LoadScene(0);
         }
 
-        public static void BackToMenu() { Session.Started = false; Session.StartCampaign = null; Time.timeScale = 1; UnityEngine.SceneManagement.SceneManager.LoadScene(0); }
+        public static void BackToMenu() { Session.Started = false; ArenaSetup.Pending = false; Time.timeScale = 1; UnityEngine.SceneManagement.SceneManager.LoadScene(0); }
 
-        // Test hook: start a campaign without clicking.
-        public static void TestLaunch(string campaign) { if (campaign.StartsWith("free:")) { Launch(campaign.Substring(5), null); return; } var c = StoryFile.Load().Campaign(campaign); if (c != null) Launch(c.lead, c.id); }   // "free:<character>" = free roam
+        static void PickSide(string faction)
+        {
+            var roster = faction == null ? ArenaSetup.AllPickable() : ArenaSetup.Roster(faction, true);
+            var keep = ArenaSetup.Home.character != null && roster.Any(c => c.id == ArenaSetup.Home.character) ? ArenaSetup.Home.character : roster.FirstOrDefault()?.id;
+            ArenaSetup.Home = new TeamPick { faction = faction, character = keep };
+        }
 
         void OnGUI()
         {
-            if (!Open || Cinematics.Playing) return;
-            if (title == null)
+            if (!Open) return;
+            if (page == Page.Creator) { creator.Draw(() => { creator.Close(); page = Page.Main; }); return; }
+            neon.Draw();
+            if (page == Page.Main)
             {
-                white = Texture2D.whiteTexture;
-                title = new GUIStyle(GUI.skin.label) { fontSize = 64, fontStyle = FontStyle.Bold }; title.normal.textColor = new Color(1f, 0.83f, 0.2f);
-                big = new GUIStyle(GUI.skin.button) { fontSize = 22, alignment = TextAnchor.MiddleLeft, padding = new RectOffset(18, 10, 6, 6) };
-                body = new GUIStyle(GUI.skin.label) { fontSize = 18, wordWrap = true, richText = true }; body.normal.textColor = Color.white;
-                small = new GUIStyle(GUI.skin.label) { fontSize = 15, wordWrap = true }; small.normal.textColor = new Color(0.75f, 0.85f, 0.95f);
-            }
-            float k = Screen.height / 900f; GUI.matrix = Matrix4x4.Scale(new Vector3(k, k, 1)); float W = Screen.width / k, H = 900;
-            if (page == Page.Creator)
-            {
-                creator.Draw(() => { creator.Close(); page = Page.NewGame; });
+                if (neon.Button(0, "PLAY ARENA", primary: true)) { page = Page.Setup; Sfx.Ui(); }
+                if (neon.Button(1, "CHARACTER CREATOR")) OpenCreator();
+                if (neon.Button(2, "SETTINGS")) { page = Page.Settings; Sfx.Ui(); }
+                if (neon.Button(3, "QUIT", danger: true)) { GameState.SaveSettings(); Application.Quit(); }
                 return;
             }
-            if (page is Page.Main or Page.NewGame or Page.Settings)
+            if (page == Page.Settings)
             {
-                neon.Draw();
-                if (page == Page.Main)
-                {
-                    int latest = GameState.Latest();
-                    if (neon.Button(0,"NEW GAME",primary:latest < 0)) { page = Page.NewGame; Sfx.Ui(); }
-                    if (neon.Button(1,"CONTINUE",latest >= 0,primary:latest >= 0)) GameState.Load(latest);
-                    if (neon.Button(2,"SETTINGS")) { page = Page.Settings; Sfx.Ui(); }
-                    if (neon.Button(3,"QUIT",danger:true)) { GameState.SaveSettings(); Application.Quit(); }
-                    if (NeonMenu.Link(new Rect(106,785,442,27),"LOAD A SAVE")) page = Page.Load;
-                }
-                else if (page == Page.NewGame)
-                {
-                    if (neon.Button(0,"STORY CAMPAIGNS",primary:true)) { page = Page.Campaigns; pick = 0; }
-                    if (neon.Button(1,"FREE ROAM")) page = Page.FreeRoam;
-                    if (neon.Button(2,"CHARACTER CREATOR")) OpenCreator();
-                    if (neon.Button(3,"WATCH THE OPENING")) StartCoroutine(PlayOpening());
-                    if (NeonMenu.Link(new Rect(106,785,442,27),"BACK")) page = Page.Main;
-                }
-                else
-                {
-                    NeonMenu.Title("SETTINGS");
-                    NeonMenu.Settings();
-                    if (NeonMenu.Link(new Rect(106,785,442,27),"BACK")) page = Page.Main;
-                }
+                NeonMenu.Title("SETTINGS"); NeonMenu.Settings();
+                if (NeonMenu.Link(new Rect(106, 785, 442, 27), "BACK")) page = Page.Main;
                 return;
             }
-            GUI.color = new Color(0, 0, 0, 0.75f); GUI.DrawTexture(new Rect(0, 0, 560, H), white); GUI.color = Color.white;
-            GUI.Label(new Rect(50, 60, 900, 80), "SCALLYWAG NIGHTS", title);
-            GUI.Label(new Rect(54, 138, 600, 30), "MIAMI 2099", new GUIStyle(small) { fontSize = 20 });
-            var story = StoryFile.Load();
-            if (page == Page.Campaigns && story.campaigns != null)
+            Setup();
+        }
+
+        // ---------- arena setup (in the 1672 × 941 artwork space) ----------
+        void Styles()
+        {
+            if (chip != null) return;
+            chip = new GUIStyle(GUI.skin.label) { fontSize = 15, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter, wordWrap = false, clipping = TextClipping.Clip };
+            head = new GUIStyle(GUI.skin.label) { fontSize = 15, fontStyle = FontStyle.Bold }; head.normal.textColor = Cyan;
+            body = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true, richText = true }; body.normal.textColor = Color.white;
+            small = new GUIStyle(GUI.skin.label) { fontSize = 13, wordWrap = true }; small.normal.textColor = new Color(.7f, .85f, .95f);
+        }
+
+        bool Chip(Rect r, string label, bool on, Color? accent = null, bool enabled = true)
+        {
+            var c = accent ?? Cyan; bool hover = enabled && r.Contains(Event.current.mousePosition);
+            NeonMenu.Fill(r, on ? new Color(c.r * .35f, c.g * .35f, c.b * .35f, .95f) : hover ? new Color(.05f, .12f, .15f, .95f) : new Color(.01f, .03f, .05f, .9f));
+            NeonMenu.Fill(new Rect(r.x, r.yMax - 2, r.width, 2), on ? c : new Color(c.r, c.g, c.b, hover ? .7f : .25f));
+            chip.normal.textColor = !enabled ? new Color(.35f, .45f, .5f) : on || hover ? Color.white : new Color(.75f, .88f, .95f);
+            GUI.Label(r, label, chip);
+            bool was = GUI.enabled; GUI.enabled = was && enabled; bool pressed = GUI.Button(r, GUIContent.none, GUIStyle.none); GUI.enabled = was;
+            if (pressed) Sfx.Ui(1100);
+            return pressed;
+        }
+
+        void Row(float y, string label) => GUI.Label(new Rect(92, y, 200, 24), label, head);
+
+        void Setup()
+        {
+            Styles();
+            NeonMenu.Fill(new Rect(60, 70, 1552, 820), new Color(Ink.r, Ink.g, Ink.b, .93f));
+            GUI.Label(new Rect(90, 84, 900, 40), "<size=30><b>ARENA</b></size>   <color=#7fe9ff>bots now · online play later</color>", body);
+            float x = 240, y = 140;
+
+            Row(y, "ARENA");
+            for (int i = 0; i < ArenaSetup.Sites.Length; i++) if (Chip(new Rect(x + i * 170, y - 4, 160, 32), ArenaSetup.Sites[i].name.ToUpper(), ArenaSetup.Site == ArenaSetup.Sites[i])) ArenaSetup.Site = ArenaSetup.Sites[i];
+            GUI.Label(new Rect(x + 350, y, 560, 24), ArenaSetup.Site.blurb, small);
+            y += 46; Row(y, "FORMAT");
+            var formats = new[] { ArenaFormat.OneVsOne, ArenaFormat.TwoVsTwo, ArenaFormat.FourVsFour }; var fl = new[] { "1 v 1", "2 v 2", "4 v 4" };
+            for (int i = 0; i < 3; i++) if (Chip(new Rect(x + i * 120, y - 4, 110, 32), fl[i], ArenaSetup.Format == formats[i])) ArenaSetup.Format = formats[i];
+            GUI.Label(new Rect(x + 380, y, 520, 24), $"Team deathmatch · first to {ArenaSetup.ScoreLimit} · {ArenaSetup.TimeLimit / 60:0} min", small);
+
+            y += 46; Row(y, "YOUR SIDE");
+            var sides = ArenaSetup.TeamFactions.Where(f => ArenaSetup.Roster(f, true).Count > 0).ToList();
+            float cx = x; int col = 0;
+            foreach (var f in sides)
             {
-                for (int i = 0; i < story.campaigns.Length; i++) { var c = story.campaigns[i]; GUI.color = i == pick ? new Color(1f, 0.85f, 0.3f) : Color.white; if (GUI.Button(new Rect(50, 190 + i * 48, 440, 42), c.title, big)) { pick = i; Sfx.Ui(); } }
-                GUI.color = Color.white; var sel = story.campaigns[pick];
-                var panel = new Rect(600, 210, Mathf.Min(760, W - 640), 470); GUI.color = new Color(0, 0, 0, 0.7f); GUI.DrawTexture(panel, white); GUI.color = Color.white;
-                var e = CharacterCatalog.Instance ? CharacterCatalog.Instance.Get(sel.lead) : null;
-                GUI.Label(new Rect(panel.x + 24, panel.y + 18, panel.width - 48, 40), $"<size=30><b>{sel.title}</b></size>", body);
-                GUI.Label(new Rect(panel.x + 24, panel.y + 62, panel.width - 48, 30), $"<color=#ffd740>{sel.tagline}</color>", body);
-                GUI.Label(new Rect(panel.x + 24, panel.y + 100, panel.width - 48, 260), sel.bio, body);
-                var characterClass = CharacterClasses.Assign(sel.lead, e?.faction ?? Canon.Character(sel.lead)?.faction);
-                GUI.Label(new Rect(panel.x + 24, panel.y + 341, panel.width - 48, 25),
-                    CharacterClasses.Display(characterClass), small);
-                GUI.Label(new Rect(panel.x + 24, panel.y + 370, panel.width - 48, 30), $"Playing as {(e != null ? e.displayName : sel.lead)}  ·  {sel.missions.Length} mission(s) written so far" + (sel.noDeath ? "  ·  NO-DEATH RUN" : ""), small);
-                GUI.enabled = e != null && e.prefab != null;
-                if (GUI.Button(new Rect(panel.x + 24, panel.yMax - 60, 260, 46), "Start this story", big)) Launch(sel.lead, sel.id);
-                GUI.enabled = true;
-                if (GUI.Button(new Rect(50, 190 + story.campaigns.Length * 48 + 14, 200, 42), "Back", big)) page = Page.NewGame;
+                if (Chip(new Rect(cx, y - 4, 132, 32), ArenaSetup.FactionName(f).ToUpper(), ArenaSetup.Home.faction == f, Factions.Colour(f))) PickSide(f);
+                cx += 138; if (++col == 5) { col = 0; cx = x; y += 38; }
             }
-            else if (page == Page.FreeRoam)
+            if (Chip(new Rect(cx, y - 4, 132, 32), "FREE AGENTS", ArenaSetup.Home.Mixed)) PickSide(null);
+            GUI.Label(new Rect(92, y + 34, 900, 22), ArenaSetup.Home.Mixed ? "Free agents: you pick anyone; your bot teammates come from any side." : $"Your team is drawn from the {ArenaSetup.FactionName(ArenaSetup.Home.faction)}.", small);
+
+            y += 64; Row(y, "YOU PLAY AS");
+            var roster = ArenaSetup.Home.Mixed ? ArenaSetup.AllPickable() : ArenaSetup.Roster(ArenaSetup.Home.faction, true);
+            var listRect = new Rect(x, y - 4, 690, 150);
+            NeonMenu.Fill(listRect, new Color(.01f, .03f, .05f, .8f));
+            int per = 4; float cw = 168, ch = 34;
+            scroll = GUI.BeginScrollView(listRect, scroll, new Rect(0, 0, listRect.width - 20, Mathf.CeilToInt(roster.Count / (float)per) * (ch + 4) + 4));
+            for (int i = 0; i < roster.Count; i++)
             {
-                var cat = CharacterCatalog.Instance; scroll = GUI.BeginScrollView(new Rect(50, 210, 470, 600), scroll, new Rect(0, 0, 440, ((cat ? cat.characters.Count : 0) + CustomCharacters.All.Count) * 44));
-                int row = 0; if (cat) foreach (var c in cat.characters) { if (!c.playable || c.prefab == null || Canon.GodTier(c.id)) continue; GUI.color = Factions.Colour(c.faction); if (GUI.Button(new Rect(0, row * 44, 440, 40), $"{c.displayName}   ·   {Factions.Name(c.faction)}", big)) Launch(c.id, null); row++; }
-                GUI.color = Color.white;
-                foreach (var profile in CustomCharacters.All)
-                {
-                    var custom = profile == null || !cat ? null : cat.Get(profile.id);
-                    if (custom == null) continue;
-                    if (GUI.Button(new Rect(0, row * 44, 440, 40), custom.displayName, big)) Launch(custom.id, null);
-                    row++;
-                }
+                var c = roster[i]; var r = new Rect(4 + (i % per) * (cw + 2), 4 + (i / per) * (ch + 4), cw - 4, ch);
+                string name = c.displayName + (ArenaSetup.GodTier(c.id) ? " ★" : "");
+                if (Chip(r, name, ArenaSetup.Home.character == c.id, Factions.Colour(c.faction))) ArenaSetup.Home.character = c.id;
+            }
+            GUI.EndScrollView();
+
+            y += 166; Row(y, "OPPONENTS");
+            cx = x; col = 0;
+            if (Chip(new Rect(cx, y - 4, 132, 32), "RANDOM GANG", opposition == "random")) opposition = "random"; cx += 138; col++;
+            foreach (var f in ArenaSetup.TeamFactions.Where(f => ArenaSetup.Roster(f, false).Count > 0))
+            {
+                if (Chip(new Rect(cx, y - 4, 132, 32), ArenaSetup.FactionName(f).ToUpper(), opposition == f, Factions.Colour(f))) { opposition = f; ArenaSetup.Away = new TeamPick { faction = f }; }
+                cx += 138; if (++col == 5) { col = 0; cx = x; y += 38; }
+            }
+            if (Chip(new Rect(cx, y - 4, 132, 32), "FREE AGENTS", opposition == "free")) opposition = "free";
+            if (opposition != "random" && opposition != "free")
+            {   // optionally name the opposing lead (in a 1v1, the one you face)
+                y += 44; Row(y, ArenaSetup.Format == ArenaFormat.OneVsOne ? "YOU FACE" : "THEIR LEAD");
+                var theirs = ArenaSetup.Roster(opposition, false);
+                if (Chip(new Rect(x, y - 4, 120, 30), "ANY", ArenaSetup.Away.character == null)) ArenaSetup.Away.character = null;
+                var r2 = new Rect(x + 128, y - 6, 560, 40);
+                scrollAway = GUI.BeginScrollView(r2, scrollAway, new Rect(0, 0, theirs.Count * 146 + 4, 30), true, false);
+                for (int i = 0; i < theirs.Count; i++) if (Chip(new Rect(i * 146, 0, 140, 28), theirs[i].displayName, ArenaSetup.Away.character == theirs[i].id, Factions.Colour(opposition))) ArenaSetup.Away.character = theirs[i].id;
                 GUI.EndScrollView();
-                if (GUI.Button(new Rect(50, 830, 200, 44), "Back", big)) page = Page.NewGame;
             }
-            else if (page == Page.Load)
-            {
-                for (int s = 0; s <= 3; s++)
-                {
-                    var d = GameState.Read(s); string label = d == null ? $"{(s == 0 ? "Autosave" : "Slot " + s)}  ·  empty" : $"{(s == 0 ? "Autosave" : "Slot " + s)}  ·  {d.character}  ·  {(d.campaign ?? "free roam")}  ·  ${d.cash}  ·  {d.savedAt}";
-                    GUI.enabled = d != null; if (GUI.Button(new Rect(50, 220 + s * 60, 680, 50), label, big)) GameState.Load(s); GUI.enabled = true;
-                }
-                if (GUI.Button(new Rect(50, 480, 200, 44), "Back", big)) page = Page.Main;
-            }
+
+            y += 50; Row(y, "BOTS");
+            var skills = new[] { BotSkill.Easy, BotSkill.Normal, BotSkill.Hard };
+            for (int i = 0; i < 3; i++) if (Chip(new Rect(x + i * 120, y - 4, 110, 32), skills[i].ToString().ToUpper(), ArenaSetup.Skill == skills[i])) ArenaSetup.Skill = skills[i];
+            Row(y + 44, "RULESET");
+            if (Chip(new Rect(x, y + 40, 140, 32), "STANDARD", !ArenaSetup.Unrestricted)) { ArenaSetup.Unrestricted = false; PickSide(ArenaSetup.Home.faction); }
+            if (Chip(new Rect(x + 146, y + 40, 200, 32), "UNRESTRICTED ★", ArenaSetup.Unrestricted, new Color(1f, .8f, .2f))) ArenaSetup.Unrestricted = true;
+            GUI.Label(new Rect(x + 360, y + 44, 520, 40), "Unrestricted lets the God Tier (★ Bully, Papo, Bob) fight. They are tough, but not immortal here.", small);
+
+            // summary + start
+            var me = CharacterCatalog.Instance?.Get(ArenaSetup.Home.character);
+            var sum = new Rect(1000, 140, 580, 300); NeonMenu.Fill(sum, new Color(.01f, .03f, .05f, .85f));
+            string theirSide = opposition == "random" ? "a random gang" : opposition == "free" ? "free agents" : ArenaSetup.FactionName(opposition);
+            GUI.Label(new Rect(sum.x + 20, sum.y + 16, sum.width - 40, 280),
+                $"<size=26><b>{ArenaSetup.Site.name} · {fl[System.Array.IndexOf(formats, ArenaSetup.Format)]}</b></size>\n\n" +
+                $"You: <b>{(me != null ? me.displayName : "pick a character")}</b>" + (ArenaSetup.Home.Mixed ? " with free agents" : $" with the {ArenaSetup.FactionName(ArenaSetup.Home.faction)}") +
+                $"\nAgainst: <b>{theirSide}</b>\nBots: {ArenaSetup.Skill}   ·   {(ArenaSetup.Unrestricted ? "Unrestricted" : "Standard")} rules\n\n" +
+                "<color=#9fdcf0>Tab shows the scoreboard. P pauses.</color>", body);
+            if (Chip(new Rect(1000, 470, 580, 64), "START MATCH", true, new Color(1f, .2f, .6f), me != null)) StartMatch();
+            if (NeonMenu.Link(new Rect(1000, 560, 200, 27), "BACK")) page = Page.Main;
         }
     }
 }

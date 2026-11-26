@@ -52,8 +52,8 @@ namespace ScallywagNights.Activities
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return; var pc = gb.Player;
             Redraw(pc.transform.position);
             // Only The Artist carries the paint (his campaign, or free roam as him).
-            bool artist = gb.CharacterId == "artist" || GameState.Campaign == "artist";
-            if (!artist || pc.InputLocked || pc.Flying || Story.Dialogue.Active) { spray = 0; hiss.Stop(); if (GameState.Prompt.StartsWith("Hold E · Tag") || GameState.Prompt.StartsWith("Already tagged")) GameState.Prompt = ""; return; }
+            bool artist = gb.CharacterId == "artist";
+            if (!artist || pc.InputLocked || pc.Flying) { spray = 0; hiss.Stop(); if (GameState.Prompt.StartsWith("Hold E · Tag") || GameState.Prompt.StartsWith("Already tagged")) GameState.Prompt = ""; return; }
             var cam = Camera.main; if (cam == null) return;
             var origin = pc.transform.position + Vector3.up * 1.4f; var dir = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized;
             if (!Physics.Raycast(origin, dir, out var hit, 2.6f, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore) || Mathf.Abs(hit.normal.y) > 0.3f || hit.collider.GetComponentInParent<Actor>() != null) { if (GameState.Prompt.StartsWith("Hold E · Tag") || GameState.Prompt.StartsWith("Already tagged")) GameState.Prompt = ""; spray = 0; hiss.Stop(); return; }

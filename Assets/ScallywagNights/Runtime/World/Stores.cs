@@ -36,7 +36,6 @@ namespace ScallywagNights.World
         public int ShopperCount { get; private set; }
         readonly Dictionary<string, (StoreData store, float elevation)> elevated = new();
         readonly Dictionary<string, Live> live = new Dictionary<string, Live>();
-        MirrorCity realm;
         WorldData w; WorldAssets a; float nextScan; Live current;
         public int Built => live.Count;
         public int Total => w != null && w.stores != null ? w.stores.Length : 0;
@@ -109,16 +108,8 @@ namespace ScallywagNights.World
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null || w?.stores == null || a == null || a.cube == null) return;
             var p = gb.Player.transform.position;
-            var activeRealm = MirrorCity.ActiveStreet;
-            if (realm != activeRealm)
-            {
-                foreach (var room in new List<Live>(live.Values)) Unload(room);
-                current = null;
-                realm = activeRealm;
-                nextScan = 0;
-            }
-            var source = realm ? realm.SourcePosition(p) : p;
-            bool GroundReady(Vector3 at) => realm ? realm.GroundReady(at) : CityStreamer.Instance == null || CityStreamer.Instance.HasGroundNear(at);
+            var source = p;
+            bool GroundReady(Vector3 at) => CityStreamer.Instance == null || CityStreamer.Instance.HasGroundNear(at);
             bool scan = Time.time > nextScan;
             if (scan)
             {
@@ -129,14 +120,13 @@ namespace ScallywagNights.World
                     bool has = live.TryGetValue(s.id, out var l);
                     var at = new Vector3(s.origin[0],0,s.origin[1]);
                     if (!has && d2 < buildRadius * buildRadius && budget-- > 0 &&
-                        GroundReady(realm ? realm.StreetPosition(at) : at)) live[s.id] = Build(s);
+                        GroundReady(at)) live[s.id] = Build(s);
                     else if (has && d2 > keepRadius * keepRadius) Unload(l);
                 }
                 int deckBudget = 2;
                 foreach (var (store, elevation) in elevated.Values)
                 {
                     var at = new Vector3(store.origin[0], elevation, store.origin[1]);
-                    if (realm) at = realm.StreetPosition(at);
                     float distance = (p - at).sqrMagnitude;
                     if (live.TryGetValue(store.id, out var room))
                     {
@@ -382,11 +372,6 @@ namespace ScallywagNights.World
             var root = new GameObject("Store · " + d.name); root.transform.SetParent(transform, false);
             var fwd = new Vector3(d.inward[0], 0, d.inward[1]).normalized;
             var at = new Vector3(d.origin[0],elevation,d.origin[1]);
-            if (realm)
-            {
-                at = realm.StreetPosition(at);
-                fwd = MirrorCity.ReflectDirection(fwd);
-            }
             root.transform.SetPositionAndRotation(at,Quaternion.LookRotation(fwd));
             var l = new Live { d = d, root = root };
             bool brickellFrontage = d.zone == 1 && elevation < 2f;

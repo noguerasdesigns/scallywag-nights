@@ -18,7 +18,7 @@
    "faction": "civilian",
    "sex": "f",
    "stationary": false,
-   "playable": true
+   "playable": false
   },
   {
    "id": "blondie",
@@ -28,7 +28,7 @@
    "faction": "scallywags",
    "sex": "f",
    "stationary": true,
-   "playable": false
+   "playable": true
   },
   {
    "id": "bobbybeyond",
@@ -48,7 +48,7 @@
    "faction": "scallywags",
    "sex": "m",
    "stationary": true,
-   "playable": false
+   "playable": true
   },
   {
    "id": "coco",
@@ -58,7 +58,7 @@
    "faction": "scallywags",
    "sex": "f",
    "stationary": true,
-   "playable": false
+   "playable": true
   },
   {
    "id": "cyborg",
@@ -75,7 +75,7 @@
    "displayName": "Dex",
    "realName": "Rogue \u00b7 Solo missions \u00b7 Night wanderer",
    "group": "No group",
-   "faction": "civilian",
+   "faction": "rogue",
    "sex": "m",
    "stationary": false,
    "playable": true
@@ -165,20 +165,20 @@
    "displayName": "Fi",
    "realName": "Fi",
    "group": "Former operative \u00b7 explosives",
-   "faction": "civilian",
+   "faction": "rogue",
    "sex": "f",
    "stationary": false,
-   "playable": false
+   "playable": true
   },
   {
    "id": "finley",
    "displayName": "Finley",
    "realName": "Finley",
    "group": "Former military intelligence",
-   "faction": "civilian",
+   "faction": "rogue",
    "sex": "m",
    "stationary": false,
-   "playable": false
+   "playable": true
   },
   {
    "id": "ingrid",
@@ -188,7 +188,7 @@
    "faction": "civilian",
    "sex": "f",
    "stationary": false,
-   "playable": true
+   "playable": false
   },
   {
    "id": "joshua",
@@ -288,7 +288,7 @@
    "faction": "outlanders",
    "sex": "m",
    "stationary": false,
-   "playable": false
+   "playable": true
   },
   {
    "id": "outlander2",
@@ -338,14 +338,14 @@
    "faction": "civilian",
    "sex": "m",
    "stationary": false,
-   "playable": true
+   "playable": false
   },
   {
    "id": "spy",
    "displayName": "Weston",
    "realName": "Weston",
    "group": "Burned intelligence operative",
-   "faction": "civilian",
+   "faction": "rogue",
    "sex": "m",
    "stationary": false,
    "playable": true
@@ -368,7 +368,7 @@
    "faction": "civilian",
    "sex": "f",
    "stationary": false,
-   "playable": true
+   "playable": false
   },
   {
    "id": "police-mech",
@@ -395,17 +395,17 @@
    "displayName": "The DJ",
    "realName": "Sofia Moretti",
    "group": "Club drug trade",
-   "faction": "civilian",
+   "faction": "rogue",
    "sex": "f",
    "stationary": true,
-   "playable": false
+   "playable": true
   },
   {
    "id": "artist",
    "displayName": "The Artist",
    "realName": "VibesOner",
    "group": "Graffiti artist \u00b7 VIBES",
-   "faction": "civilian",
+   "faction": "rogue",
    "sex": "m",
    "stationary": false,
    "playable": true
@@ -415,7 +415,7 @@
    "displayName": "Damien Morgan",
    "realName": "The Brickell Bay Butcher",
    "group": "The Brickell Bay Butcher",
-   "faction": "civilian",
+   "faction": "rogue",
    "sex": "m",
    "stationary": false,
    "playable": true
@@ -428,7 +428,7 @@
    "faction": "scallywags",
    "sex": "m",
    "stationary": true,
-   "playable": false
+   "playable": true
   },
   {
    "id": "bob",
@@ -438,7 +438,7 @@
    "faction": "scallywags",
    "sex": "m",
    "stationary": false,
-   "playable": false
+   "playable": true
   },
   {
    "id": "ben",
@@ -448,7 +448,7 @@
    "faction": "the-dragons",
    "sex": "m",
    "stationary": false,
-   "playable": false
+   "playable": true
   },
   {
    "id": "chen",
@@ -495,7 +495,7 @@
    "displayName": "The Fugitive",
    "realName": "The Fugitive",
    "group": "Red Notice Crew lead",
-   "faction": "civilian",
+   "faction": "rogue",
    "sex": "m",
    "stationary": false,
    "playable": true
@@ -528,14 +528,14 @@
    "faction": "civilian",
    "sex": "m",
    "stationary": false,
-   "playable": true
+   "playable": false
   },
   {
    "id": "alien_worker",
    "displayName": "Mothership alien",
    "realName": "Alien",
    "group": "Mothership",
-   "faction": "rogue",
+   "faction": "aliens",
    "sex": "m",
    "stationary": false,
    "playable": true
@@ -545,10 +545,10 @@
    "displayName": "Hazmat technician",
    "realName": "Hazmat technician",
    "group": "Mothership",
-   "faction": "rogue",
+   "faction": "aliens",
    "sex": "m",
    "stationary": false,
-   "playable": false
+   "playable": true
   },
   {
    "id": "capsule_human",
@@ -578,7 +578,7 @@
    "faction": "rogue",
    "sex": "m",
    "stationary": false,
-   "playable": false
+   "playable": true
   },
   {
    "id": "civ_ch01",

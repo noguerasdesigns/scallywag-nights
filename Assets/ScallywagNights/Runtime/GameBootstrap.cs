@@ -1,5 +1,5 @@
-// Entry point of the Miami 2099 scene: streams the city, spawns the chosen character at the original spawn
-// (or a saved position), builds the camera rig and the HUD. Everything else hangs off the systems it creates.
+// Entry point of the Miami 2099 scene: streams Brickell and Downtown, spawns the chosen character, builds the camera
+// rig and the HUD, and starts an arena match when one was set up in the main menu.
 using UnityEngine;
 using ScallywagNights.Characters;
 using ScallywagNights.Player;
@@ -29,16 +29,11 @@ namespace ScallywagNights
             CharacterId = PlayerPrefs.GetString("playAs", defaultCharacter);
             if (!PlayerPrefs.HasKey("bobDefaultApplied")) { PlayerPrefs.SetInt("bobDefaultApplied", 1); CharacterId = "bob_tripo"; PlayerPrefs.SetString("playAs", CharacterId); }   // Bob (the new rigged model) is the default for now
             if (!PlayerPrefs.HasKey("alienDefaultApplied")) { PlayerPrefs.SetInt("alienDefaultApplied", 1); CharacterId = "alien_worker"; PlayerPrefs.SetString("playAs", CharacterId); }   // switch existing installs to the alien once; picking another character afterwards sticks
-            { var cc = Story.Canon.Character(CharacterId); if ((cc != null ? !cc.playable : CharacterCatalog.Instance?.Get(CharacterId)?.playable != true)) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // stale or unknown id → default
+            { var e = CharacterCatalog.Instance?.Get(CharacterId); if (CustomCharacters.Find(CharacterId) == null && (e == null || !e.playable || !Factions.Playable(e.faction))) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // only the playable sides; everyone else is a pedestrian
             Player = SpawnPlayer(CharacterId, world.StreetSpawn, 180f);
             City.focus = Player.transform;
-            new GameObject("Surveyed coastal infrastructure").AddComponent<CoastalInfrastructure>();
-            new GameObject("Miami Beach surface terrain").AddComponent<SurfaceBeach>();
-            new GameObject("Greater Miami geography").AddComponent<MiamiRegions>();
             new GameObject("Miami Noir Grade").AddComponent<MiamiNoir>();
             new GameObject("Realistic Atmosphere").AddComponent<Realism>();
-            gameObject.AddComponent<SecureSites.SecureSiteManager>();
-            gameObject.AddComponent<SecureSites.UndergroundTransit>();
             new GameObject("Street Lights").AddComponent<StreetLights>();
             new GameObject("Landmarks").AddComponent<Landmarks>();
             new GameObject(BullyMonument.PlaceName).AddComponent<BullyMonument>();
@@ -47,41 +42,22 @@ namespace ScallywagNights
             new GameObject("Traffic").AddComponent<Traffic.TrafficSystem>();
             new GameObject("Air Traffic").AddComponent<Traffic.AerialTraffic>();
             new GameObject("Hover Tours").AddComponent<Traffic.HoverTour>();
-            if (System.Environment.GetEnvironmentVariable("SCALLYWAG_SEADWELLERS") != "off")
-                gameObject.AddComponent<Underwater.SeaDwellerCityManager>();
             new GameObject("Sky Advertising").AddComponent<HologramNetwork>();
             new GameObject("Pedestrians").AddComponent<Traffic.Pedestrians>();
-            new GameObject("Port HQ").AddComponent<PortHQ>();
             new GameObject("Stores").AddComponent<Stores>();
             new GameObject("Street Signs").AddComponent<StreetSigns>();
             new GameObject("NDBuilds Sign").AddComponent<NDBuildsSign>();
             new GameObject("Police").AddComponent<Police>();
-            new GameObject("Faction Events").AddComponent<FactionEvents>();
             new GameObject("Uzer").AddComponent<Uzer>();
             new GameObject("Player Vehicle").AddComponent<PlayerVehicle>();
-            new GameObject("Outbreaks").AddComponent<ScallywagNights.Outbreak.OutbreakManager>();
             gameObject.AddComponent<GameUI>();
-            gameObject.AddComponent<Cinematics>(); gameObject.AddComponent<Dialogue>(); gameObject.AddComponent<Missions>(); gameObject.AddComponent<MainMenu>();
+            gameObject.AddComponent<MainMenu>();
             gameObject.AddComponent<Fishing>(); gameObject.AddComponent<Graffiti>();
-            if (PlayTest.Allowed) gameObject.AddComponent<PlayTest>();
             ApplyRenderScale();
             Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
-            if (Session.Started) StartCoroutine(Resume());
+            if (Session.Started && Arena.ArenaSetup.Pending) new GameObject("Arena Match").AddComponent<Arena.ArenaMatch>();
         }
 
-        // After a menu choice or a load: wait for the city, then place the player and start their story.
-        System.Collections.IEnumerator Resume()
-        {
-            while (City == null || !City.InitialAreaReady || Landmarks.Instance == null || Landmarks.Instance.Tower == null) yield return null;
-            yield return null;
-            if (Session.Pending != null) { var d = Session.Pending; Session.Pending = null; GameState.Apply(d); if (!string.IsNullOrEmpty(d.campaign)) Missions.Instance.StartCampaign(d.campaign, false); yield break; }
-            var camp = Session.StartCampaign; Session.StartCampaign = null;
-            if (Session.QuickStarted) { Session.QuickStarted = false; GameState.ShowBanner("Brickell · story starts are gold on the map (M) · P pause → Main menu · F9 play-test tools", 7); }
-            if (string.IsNullOrEmpty(camp)) yield break;
-            var c = StoryFile.Load().Campaign(camp);
-            if (c != null && Anchors.Resolve(c.startAnchor, out var at, out var frame)) { City.focus = Player.transform; Player.Teleport(Anchors.Ground(at) + Vector3.up * 0.3f, frame.eulerAngles.y); for (int i = 0; i < 60 && !City.HasGroundNear(at); i++) yield return new WaitForSeconds(0.1f); }
-            Missions.Instance.StartCampaign(camp, true);
-        }
 
         // Dynamic resolution for slower GPUs (Settings ▸ Render scale).
         public static void ApplyRenderScale()
@@ -92,6 +68,7 @@ namespace ScallywagNights
 
         void OnPlayerDied(Actor by)
         {
+            if (Arena.ArenaMatch.Active) { Arena.ArenaMatch.Instance.PlayerDied(by); return; }   // the match runs its own respawns
             GameState.ShowBanner("WASTED", 4); Player.InputLocked = true; if (Player.animator) Player.animator.enabled = false; StartCoroutine(Respawn());
         }
 
@@ -134,7 +111,7 @@ namespace ScallywagNights
             }
             PlayerCamera.Create(pc, eyes);
             root.AddComponent<PlayerWeapons>().Select(0);
-            if (id == "alien_worker") root.AddComponent<PlayerCombatAnimator>();   // the default character's Mixamo combat, jump, flight and death clips
+            if (pc.animator && pc.animator.isHuman && entry != null && Factions.Playable(entry.faction)) root.AddComponent<PlayerCombatAnimator>();   // every playable character: the uploaded Mixamo combat, jump, flight and death clips
             return pc;
         }
 

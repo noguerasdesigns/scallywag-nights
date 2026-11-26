@@ -65,7 +65,7 @@ namespace ScallywagNights.World
 
         void LateUpdate()
         {
-            bool want = Enabled && !Underwater.SeaDwellerCityManager.Away && !SecureSites.SecureSiteManager.Inside && !SecureSites.UndergroundTransit.Inside;
+            bool want = Enabled;
             volume.weight = Mathf.MoveTowards(volume.weight, want ? 1f : 0f, Time.unscaledDeltaTime * 3f);
             // up in the sky (flying, the Skydeck) the haze thins so the skyline still reads
             var cam = Camera.main;

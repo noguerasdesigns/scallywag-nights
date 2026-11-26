@@ -48,7 +48,6 @@ namespace ScallywagNights.Traffic
             * CharacterClasses.Visibility(pc.GetComponent<Actor>());
         readonly List<Walker> walkers = new List<Walker>(), crewNow = new List<Walker>();
         readonly HashSet<string> inUse = new HashSet<string>();
-        MirrorCity realm;
         WorldData world; CharacterCatalog cast; System.Random rnd = new System.Random(5);
         Vector3[][] paths; float[][] cums;
         readonly Dictionary<long, List<int>> pathCells = new Dictionary<long, List<int>>();
@@ -94,7 +93,8 @@ namespace ScallywagNights.Traffic
             unique = false;
             if (zone == 6) return "cyborg";
             double r = rnd.NextDouble();
-            if (Turf.TryGetValue(zone, out var gang) && r < (zone == 1 ? 0.08 : 0.17)) return gang[rnd.Next(gang.Length)];   // crews add 1-2 more each, so this lands near a third
+            if (Arena.ArenaMatch.Active) r = 0.5;   // during a match only ordinary citizens walk the streets (no one mistaken for a fighter)
+            else if (Turf.TryGetValue(zone, out var gang) && r < (zone == 1 ? 0.08 : 0.17)) return gang[rnd.Next(gang.Length)];   // crews add 1-2 more each, so this lands near a third
             // Gang leaders stay on their own turf: Big Bro only ever walks Overtown.
             if (zone == 3 && r < 0.2 && !inUse.Contains("bigbro") && GameBootstrap.Instance.CharacterId != "bigbro") { unique = true; return "bigbro"; }
             if (r > 0.9) return Roamers[rnd.Next(Roamers.Length)];
@@ -110,12 +110,6 @@ namespace ScallywagNights.Traffic
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null || paths == null) return;
             var focus = gb.Player.transform.position; float dt = Time.deltaTime; var player = gb.Player.GetComponent<Actor>();
-            var activeRealm = MirrorCity.ActiveStreet;
-            if (realm != activeRealm)
-            {
-                foreach (var walker in walkers) if (walker.active) Release(walker);
-                realm = activeRealm;
-            }
             int budget = 6;
             bool lateNight = WorldTimeManager.MiamiNow.Hour < 5;
             foreach (var w in walkers)
@@ -124,20 +118,20 @@ namespace ScallywagNights.Traffic
                 if (!w.active) { if (budget-- > 0) TrySpawn(w, focus, lateNight); continue; }
                 if (w.mode == Mode.Dead) { if (Time.time > w.until) Release(w); else if (!w.actor.ragdolled) w.go.transform.rotation = Quaternion.Slerp(w.go.transform.rotation, Quaternion.Euler(-88, w.go.transform.eulerAngles.y, 0), 6 * dt); continue; }
                 // Turf rule and retaliation.
-                if (w.mode == Mode.Walk && player && !player.dead && w.actor.faction != Factions.Civilian && w.actor.faction != Factions.Police)
+                if (w.mode == Mode.Walk && player && !player.dead && !Arena.ArenaMatch.Active && w.actor.faction != Factions.Civilian && w.actor.faction != Factions.Police)
                 {
                     float d2 = (w.pos - focus).sqrMagnitude;
                     float range = NoticeRange(gb.Player); int rep = GameState.Rep(w.actor.faction); var gf = w.actor.faction;
                     bool hostile = !Factions.Neutral(gb.CharacterId) && (Factions.AttacksIntruder(gf, District(w.pos), player.faction) || rep <= -40 && Factions.IsGang(gf));
                     if (hostile && rep >= 30 && !Factions.Rivals(gf, player.faction)) hostile = false;   // earned respect: they let you through
-                    if (d2 < range * range && hostile && !gb.Player.InputLocked && !Story.Cinematics.Playing)
+                    if (d2 < range * range && hostile && !gb.Player.InputLocked)
                     {
                         bool sworn = Factions.Rivals(gf, player.faction) || rep <= -40;
                         if (sworn || warnedBy == gf && Time.time - warnedAt > 6f && Time.time - warnedAt < 90f) { Engage(w, player, true); }
                         else if (warnedBy != gf || Time.time - warnedAt > 90f)
                         {
                             warnedBy = gf; warnedAt = Time.time; w.idleUntil = Time.time + 6;
-                            if (Story.Missions.Instance) Story.Missions.Instance.ShowBark(Factions.Name(gf), Warn[rnd.Next(Warn.Length)]);
+                            GameState.ShowBanner(Factions.Name(gf) + ": " + Warn[rnd.Next(Warn.Length)], 2.5f);
                         }
                     }
                 }
@@ -223,14 +217,12 @@ namespace ScallywagNights.Traffic
             float seg = c[i] - c[i - 1], t = seg > 0 ? (s - c[i - 1]) / seg : 0;
             f = (p[i] - p[i - 1]).normalized;
             var point = Vector3.Lerp(p[i - 1], p[i], t);
-            if (!realm) return point;
-            f = MirrorCity.ReflectDirection(f);
-            return realm.StreetPosition(point);
+            return point;
         }
 
         int District(Vector3 at)
         {
-            var source = realm ? realm.SourcePosition(at) : at;
+            var source = at;
             return world.Zone(source.x, source.z);
         }
 
@@ -239,15 +231,13 @@ namespace ScallywagNights.Traffic
             // Choose a footway from the grid cells around the player, so walkers appear where the player is.
             // Most people appear within a block or two (30–110 m) so the street you're on feels lived in; the rest fill the wider ring.
             float ang = (float)rnd.NextDouble() * Mathf.PI * 2, rr = rnd.NextDouble() < 0.7 ? 30 + (float)rnd.NextDouble() * 80 : 30 + (float)rnd.NextDouble() * (radius - 30);
-            var sourceFocus = realm ? realm.SourcePosition(focus) : focus;
+            var sourceFocus = focus;
             if (!pathCells.TryGetValue(CellKey(sourceFocus.x + Mathf.Cos(ang) * rr, sourceFocus.z + Mathf.Sin(ang) * rr), out var near) || near.Count == 0) return;
             int pi = near[rnd.Next(near.Count)]; var p = paths[pi]; if (p.Length < 2) return;
             float len = cums[pi][cums[pi].Length - 1]; if (len < 10) return;
             float s = (float)rnd.NextDouble() * len; var pos = At(pi, s, out _);
             float d = (pos - focus).magnitude; if (d > radius || d < 30) return;
-            if (realm ? !realm.GroundReady(pos) : CityStreamer.Instance && !CityStreamer.Instance.HasGroundNear(pos)) return;
-            if (realm && (!Physics.Raycast(pos + Vector3.up * .6f, Vector3.down, out var ground, 1.25f,
-                PlayerCamera.WorldMask, QueryTriggerInteraction.Ignore) || ground.normal.y < .75f)) return;
+            if (CityStreamer.Instance && !CityStreamer.Instance.HasGroundNear(pos)) return;
             int district = District(pos);
             if (lateNight && (district == 0 || district == 3 || district == 5) && rnd.NextDouble() < .6) return;
             var id = Pick(district, out bool unique);
