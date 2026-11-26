@@ -258,7 +258,7 @@ namespace ScallywagNights.Game
             var p = pc.transform.position; var actor = pc.GetComponent<Actor>(); var wp = pc.GetComponent<PlayerWeapons>();
             if (Time.unscaledTime > nextZone) { nextZone = Time.unscaledTime + 0.5f; district = world.ZoneName(p.x, p.z); }
 
-            bool arena = Arena.ArenaMatch.Active;   // matches: no city minimap, district or cash; the arena draws its own scoreboard
+            bool arena = Arena.ArenaMatch.Active || Arena.ShootingRange.Active;   // matches: no city minimap, district or cash; the arena draws its own scoreboard
             if (!arena) {
             // ---- minimap (north up; the arrow turns with the character) ----
             GUI.Label(new Rect(20, 3, 325, 18), WorldTimeManager.ClockLabel, small);
@@ -296,6 +296,7 @@ namespace ScallywagNights.Game
 
             }
             // ---- vitals ----
+            if (!CombatHud.Draws) {   // the combat HUD draws vitals, weapon and crosshair in matches and on the range
             if (actor) Bar(new Rect(20, H - 46, 240, 18), actor.health / actor.maxHealth, new Color(0.2f, 0.9f, 0.4f));
             if (!arena) GUI.Label(new Rect(270, H - 52, 200, 30), "$" + GameState.Cash, big);
             if (wp)
@@ -319,6 +320,7 @@ namespace ScallywagNights.Game
                     }
                     GUI.color = Color.white;
                 }
+            }
             }
             if (Police.Wanted > 0)
             {

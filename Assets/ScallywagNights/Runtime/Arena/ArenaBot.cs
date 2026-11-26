@@ -52,7 +52,7 @@ namespace ScallywagNights.Arena
         void Kit()
         {
             cls ??= slot.cls ?? ArenaSetup.Classes[0]; slot.cls = cls;
-            grenades = cls.grenades; rockets = cls.rockets; nextGrenade = Time.time + Random.Range(4f, 10f);
+            grenades = cls.grenades; rockets = cls.rockets; actor.maxArmor = actor.armor = 50; nextGrenade = Time.time + Random.Range(4f, 10f);
             if (cls.health > 1) { actor.maxHealth *= cls.health; actor.health = actor.maxHealth; }
             Arm(cls.primary);
         }

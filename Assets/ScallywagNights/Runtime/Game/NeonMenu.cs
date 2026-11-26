@@ -10,7 +10,7 @@ namespace ScallywagNights.Game
         static readonly Color Ink = new(.0014f,.0032f,.006f);
         static Texture2D art, plate, outline, activeOutline;
         static GUIStyle action, link, heading;
-        readonly Rect[] rows = { new(106,340,443,72), new(106,448,443,72), new(106,557,443,72), new(106,665,443,72) };
+        readonly Rect[] rows = { new(106,340,443,72), new(106,448,443,72), new(106,557,443,72), new(106,665,443,72), new(106,773,443,72) };
 
         internal void Draw()
         {
@@ -131,9 +131,11 @@ namespace ScallywagNights.Game
             GUI.Label(r,value,style);
         }
 
+        static Vector2 settingsScroll;
         internal static void Settings()
         {
             GUILayout.BeginArea(new Rect(107,350,441,380));
+            settingsScroll = GUILayout.BeginScrollView(settingsScroll);
             var style = new GUIStyle(GUI.skin.label) { fontSize = 18 };
             style.normal.textColor = Cyan;
             GUILayout.Label($"Look sensitivity  {GameState.Sensitivity:F2}",style);
@@ -164,7 +166,10 @@ namespace ScallywagNights.Game
             }
             bool noir = GUILayout.Toggle(World.MiamiNoir.Enabled,"Miami Noir color grade");
             if (noir != World.MiamiNoir.Enabled) World.MiamiNoir.Enabled = noir;
+            GUILayout.Space(10);
+            CombatSettings.DrawSettings(style);
             if (GUI.changed) GameState.SaveSettings();
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
     }

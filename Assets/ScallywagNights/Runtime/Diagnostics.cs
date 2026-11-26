@@ -399,6 +399,13 @@ namespace ScallywagNights
         }
         public static string Estate() => World.ScallywagEstate.Instance ? World.ScallywagEstate.Instance.Status : "no estate";
         public static string Abduct() { var m = World.MothershipAbductions.Instance; if (!m) return "no mothership"; m.SweepNow(); return $"sweeping · lifting {m.Lifting} delivered {m.Delivered}"; }
+        public static string RangeStart(string character) { Arena.ShootingRange.Launch(character); return "loading range"; }
+        public static string Range() => Arena.ShootingRange.Instance ? Arena.ShootingRange.Instance.Status : "no range";
+        public static string Optic(int slot, int type) { var p = Game.FirstPersonPreset.For(slot); p.optic = (Game.OpticType)type; PlayerPrefs.SetInt("fp.optic" + slot, type); return Game.FirstPersonPreset.OpticName(p.optic); }
+        public static string AimFor(float seconds) { var gb = GameBootstrap.Instance; if (!gb) return "no player"; Player.PlayerController.TestAimUntil = Time.time + seconds; return "aiming"; }
+        public static string Letters() => World.Lettering.Dump(System.IO.Path.Combine(Application.dataPath, "../Bridge/atlas.png"));
+        public static string Where() { var gb = GameBootstrap.Instance; if (!gb) return "no player"; var c = Camera.main; return $"player {gb.Player.transform.position} yaw {gb.Player.Yaw:0} cam {(c ? c.transform.position + " fwd " + c.transform.forward : "none")}"; }
+        public static string HitPlayer(float amount, float yawFrom) { var gb = GameBootstrap.Instance; if (!gb) return "no"; var me = gb.Player.GetComponent<Game.Actor>(); var src = new GameObject("Test attacker").AddComponent<Game.Actor>(); src.transform.position = me.transform.position + Quaternion.Euler(0, yawFrom, 0) * Vector3.forward * 6; me.Damage(amount, src); Object.Destroy(src.gameObject, .1f); return $"hp {me.health:0} armor {me.armor:0}"; }
         public static string ArenaEnd() { if (Arena.ArenaMatch.Instance) Arena.ArenaMatch.Instance.TestEnd(); return ArenaStatus(); }
         public static string FireAt(int weapon, float seconds) { var gb = GameBootstrap.Instance; var w = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); if (w == null) return "no weapons"; w.Select(weapon); gb.StartCoroutine(AimLoop(seconds)); return "firing " + w.Def.name; }
         public static string SkydeckMusic() => "now playing: " + (World.Skydeck.NowPlaying ?? "nothing");

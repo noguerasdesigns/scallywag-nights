@@ -323,7 +323,7 @@ namespace ScallywagNights.Arena
                 var d = PlayerWeapons.Defs[i]; w.owned[i] = i == 0 || System.Array.IndexOf(c.Weapons, i) >= 0;
                 w.ammo[i] = w.owned[i] ? d.mag : 0; w.reserve[i] = !w.owned[i] ? 0 : d.rocket ? Mathf.Max(0, c.rockets - 1) : d.mag * 4;
             }
-            w.grenades = c.grenades; w.bladeDamage = c.bladeDamage;
+            w.grenades = c.grenades; w.bladeDamage = c.bladeDamage; me.maxArmor = me.armor = 50;
             if (c.health > 1) { me.maxHealth *= c.health; me.health = me.maxHealth; }
             w.Select(c.primary);
         }

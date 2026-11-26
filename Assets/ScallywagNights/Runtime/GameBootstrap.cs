@@ -53,11 +53,13 @@ namespace ScallywagNights
             new GameObject("Uzer").AddComponent<Uzer>();
             new GameObject("Player Vehicle").AddComponent<PlayerVehicle>();
             gameObject.AddComponent<GameUI>();
+            gameObject.AddComponent<CombatHud>();
             gameObject.AddComponent<MainMenu>();
             gameObject.AddComponent<Fishing>(); gameObject.AddComponent<Graffiti>();
             ApplyRenderScale();
             Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
             if (Session.Started && Arena.ArenaSetup.Pending) new GameObject("Arena Match").AddComponent<Arena.ArenaMatch>();
+            else if (Session.Started && Arena.ShootingRange.Pending) new GameObject("Shooting Range").AddComponent<Arena.ShootingRange>();
         }
 
 

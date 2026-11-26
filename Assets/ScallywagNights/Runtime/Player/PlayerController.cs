@@ -148,6 +148,11 @@ namespace ScallywagNights.Player
         {
             if (LookLocked || Cursor.lockState != CursorLockMode.Locked) { ApplyLook(); return; }
             var d = GameInput.ReadLookDelta(dt) * Game.GameState.Sensitivity; invertY = Game.GameState.InvertY;
+            if (Aiming)
+            {   // aiming sensitivity (a setting), and in first person scaled with the zoom so the sight picture moves at the same rate
+                var rig = PlayerCamera.Instance; float zoom = rig && rig.FirstPerson ? Game.FirstPersonWeapon.ViewFov / Mathf.Max(1, Game.CombatSettings.FieldOfView) : 1;
+                d *= Game.CombatSettings.AdsSensitivity * Mathf.Lerp(1, zoom, rig && rig.FirstPerson ? Game.FirstPersonWeapon.AimBlend : 0);
+            }
             Yaw = Mathf.Repeat(Yaw + d.x, 360f); Pitch = Mathf.Clamp(Pitch + (invertY ? d.y : -d.y), -PlayerCamera.VerticalLookLimit, PlayerCamera.VerticalLookLimit);
             ApplyLook();
         }

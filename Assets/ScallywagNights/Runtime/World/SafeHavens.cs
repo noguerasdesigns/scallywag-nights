@@ -132,7 +132,14 @@ namespace ScallywagNights.World
         static Font font; static Texture2D atlas;
         public static Transform Build(string text, float height, Material face, Material glow)
         {
-            if (!font) { font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); }
+            if (!font)
+            {   // a private font instance: nothing else draws with it, so its atlas is never reshuffled under the signs
+                var have = new HashSet<string>(Font.GetOSInstalledFontNames());
+                foreach (var n in new[] { "Helvetica Neue", "Arial", "Avenir Next" }) if (have.Contains(n)) { font = Font.CreateDynamicFontFromOSFont(n, 96); break; }
+                if (!font) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                var all = new System.Text.StringBuilder(); for (char c = ' '; c <= '~'; c++) all.Append(c); all.Append("·×°’—éñ");
+                font.RequestCharactersInTexture(all.ToString(), 96, FontStyle.Bold);
+            }
             font.RequestCharactersInTexture(text, 96, FontStyle.Bold);
             atlas = null;   // each sign keeps its own copy: the shared font texture may have been rebuilt since: take a fresh copy with these glyphs
             {   // the font texture is Alpha8; copy it into a colour texture HDRP can cut out with
@@ -160,6 +167,10 @@ namespace ScallywagNights.World
             {
                 var c = new Material(m); c.name = m.name + " lettering";
                 if (c.HasProperty("_BaseColorMap")) c.SetTexture("_BaseColorMap", atlas); if (c.HasProperty("_UnlitColorMap")) c.SetTexture("_UnlitColorMap", atlas);
+                // the glyph UVs address the atlas directly: drop any tiling or planar mapping the source material carries
+                foreach (var tp in new[] { "_BaseColorMap", "_UnlitColorMap", "_MaskMap", "_NormalMap", "_EmissiveColorMap" }) if (c.HasProperty(tp)) { c.SetTextureScale(tp, Vector2.one); c.SetTextureOffset(tp, Vector2.zero); }
+                if (c.HasProperty("_UVBase")) c.SetFloat("_UVBase", 0); c.DisableKeyword("_MAPPING_PLANAR"); c.DisableKeyword("_MAPPING_TRIPLANAR");
+                if (c.HasProperty("_MaskMap")) c.SetTexture("_MaskMap", null); if (c.HasProperty("_NormalMap")) c.SetTexture("_NormalMap", null);
                 c.SetFloat("_AlphaCutoffEnable", 1); c.SetFloat("_AlphaCutoff", .4f); c.EnableKeyword("_ALPHATEST_ON"); c.SetFloat("_DoubleSidedEnable", 1);
                 try { UnityEngine.Rendering.HighDefinition.HDMaterial.ValidateMaterial(c); } catch { }
                 return c;
@@ -171,7 +182,54 @@ namespace ScallywagNights.World
             }
             if (glow) Layer(glow, -.005f, 1.04f);
             Layer(face, .02f, 1f);
+            root.gameObject.AddComponent<Settle>().Init(text, mesh);
             return root;
+        }
+
+        internal static string Dump(string path)
+        {
+            Build("SW", 1, new Material(Shader.Find("HDRP/Unlit")), null);
+            var t = Copy(); System.IO.File.WriteAllBytes(path, t.EncodeToPNG());
+            font.GetCharacterInfo('S', out var g, 96, FontStyle.Bold); var src = font.material.mainTexture;
+            return $"font {font.name} tex {src.width}x{src.height} readable {src.isReadable} S uv BL {g.uvBottomLeft} TR {g.uvTopRight} flipped {g.uvBottomLeft.y > g.uvTopLeft.y} metalTop {SystemInfo.graphicsUVStartsAtTop}";
+        }
+
+        // Copies the font atlas into a colour texture HDRP can cut out with.
+        static Texture2D Copy()
+        {
+            var src = font.material.mainTexture as Texture2D;
+            var rt = RenderTexture.GetTemporary(src.width, src.height, 0); Graphics.Blit(src, rt);
+            var prev = RenderTexture.active; RenderTexture.active = rt;
+            var t = new Texture2D(src.width, src.height, TextureFormat.RGBA32, true); t.ReadPixels(new Rect(0, 0, src.width, src.height), 0, 0);
+            var px = t.GetPixels(); for (int i = 0; i < px.Length; i++) { float a = Mathf.Max(px[i].a, px[i].r); px[i] = new Color(1, 1, 1, a); }
+            t.SetPixels(px); t.Apply(true); RenderTexture.active = prev; RenderTexture.ReleaseTemporary(rt);
+            return t;
+        }
+
+        // Glyphs added to the font this frame reach its GPU texture only later, so a copy taken at once can hold stale
+        // glyphs. Two frames on, each sign re-reads its glyph rectangles and takes a fresh copy; if the font texture is
+        // rebuilt in between (other text at other sizes), it starts over.
+        sealed class Settle : MonoBehaviour
+        {
+            string text; Mesh mesh; int wait = 2; int tries;
+            internal void Init(string t, Mesh m) { text = t; mesh = m; Font.textureRebuilt += Rebuilt; }
+            void Rebuilt(Font f) { if (f == font) wait = 2; }
+            void OnDestroy() { Font.textureRebuilt -= Rebuilt; }
+            void LateUpdate()
+            {
+                if (wait == 2) font.RequestCharactersInTexture(text, 96, FontStyle.Bold);
+                if (--wait > 0) return;
+                var uv = new List<Vector2>();
+                foreach (var ch in text) { if (!font.GetCharacterInfo(ch, out var g, 96, FontStyle.Bold)) continue; uv.Add(g.uvBottomLeft); uv.Add(g.uvTopLeft); uv.Add(g.uvTopRight); uv.Add(g.uvBottomRight); }
+                if (uv.Count == mesh.vertexCount) mesh.SetUVs(0, uv);
+                var t = Copy();
+                foreach (var r in GetComponentsInChildren<Renderer>())
+                {
+                    var m = r.sharedMaterial;
+                    if (m.HasProperty("_BaseColorMap")) m.SetTexture("_BaseColorMap", t); if (m.HasProperty("_UnlitColorMap")) m.SetTexture("_UnlitColorMap", t);
+                }
+                if (wait <= 0 || ++tries > 4) { Font.textureRebuilt -= Rebuilt; enabled = false; }
+            }
         }
     }
 }

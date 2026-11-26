@@ -51,6 +51,12 @@ namespace ScallywagNights.Game
 
         // Who may not hurt whom (arena teammates). Returns true to ignore the damage.
         public static System.Func<Actor, Actor, bool> Shield;
+        // Every hit that landed, for the combat HUD (hit markers, kill confirms, damage direction).
+        public enum DamageKind { Kinetic, Blast, Blade, Headshot }
+        public struct DamageEvent { public Actor victim, from; public float amount, armorAbsorbed; public Vector3 point, dir; public DamageKind kind; public bool fatal; }
+        public static event System.Action<DamageEvent> Damaged;
+        // Body armour (arena): soaks 60% of each hit until it is gone.
+        public float armor, maxArmor;
         public void Damage(float amount, Actor from)
         {
             if (dead) return;
@@ -60,12 +66,16 @@ namespace ScallywagNights.Game
             if (!explicitLethalHit && Time.time < ClassShieldUntil) amount *= .55f;
             lastAttacker = from; lastHitTime = Time.time;
             bool playerSpared = isPlayer && GameState.Invincible && !Arena.ArenaMatch.Active;   // Options > Invincible (never in a match)
+            float absorbed = 0;
+            if (armor > 0 && !explicitLethalHit) { absorbed = Mathf.Min(armor, amount * .6f); armor -= absorbed; amount -= absorbed; }
+            DamageKind kind = hitFrame != Time.frameCount ? DamageKind.Blade : hitBlast > 0 ? DamageKind.Blast : Time.time - LastHeadshot < .001f ? DamageKind.Headshot : DamageKind.Kinetic;
             if (!invincible && !playerSpared && !(TestGodPlayer && GameBootstrap.Instance && GameBootstrap.Instance.Player && gameObject == GameBootstrap.Instance.Player.gameObject)) health -= amount;
             onDamaged?.Invoke(from, amount);
             // where it landed: the caller said (Hit), or centre mass, coming from the attacker
             bool known = hitFrame == Time.frameCount; var at = known ? hitPoint : Chest + Random.insideUnitSphere * 0.15f;
             var dir = known ? hitDir : (from != null && from != this ? (Chest - from.Chest).normalized : -transform.forward); float blast = known ? hitBlast : 0; hitFrame = -1;
             bool fatal = health <= 0;
+            Damaged?.Invoke(new DamageEvent { victim = this, from = from, amount = amount, armorAbsorbed = absorbed, point = at, dir = dir, kind = kind, fatal = fatal });
             if (!isPlayer && !(invincible && !fatal) && Bleeds && (health < maxHealth || fatal)) Gore.Hit(at, dir, amount, fatal);
             if (fatal)
             {

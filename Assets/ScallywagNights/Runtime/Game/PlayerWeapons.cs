@@ -33,6 +33,21 @@ namespace ScallywagNights.Game
         public int[] ammo, reserve; public bool[] owned;
         public int Current { get; private set; }
         public bool RecentHit => Time.time < hitUntil;
+        // Current cone (tangent of the half-angle): the weapon's hip or aimed spread, opened by moving and by recent
+        // shots (bloom), tightened by crouching. The crosshair draws exactly this.
+        float bloom;
+        public float SpreadNow
+        {
+            get
+            {
+                var d = Def; if (Current == 0 || d.melee) return 0;
+                float aim = pc && pc.Aiming ? FirstPersonWeapon.AimBlend : 0; if (pc && pc.Aiming && !(PlayerCamera.Instance && PlayerCamera.Instance.FirstPerson)) aim = 1;
+                float s = Mathf.Lerp(d.spread, d.ads, aim);
+                if (me && me.Class == CharacterClass.Shooter) s *= .72f;
+                float move = pc ? Mathf.Clamp01(pc.Velocity.magnitude / 5f) : 0;
+                return s * (1 + bloom * (1 - aim * .6f)) * (1 + move * (1 - aim * .7f) * .8f) * (pc && pc.Crouching ? .78f : 1);
+            }
+        }
         float hitUntil;
         int dialogueEndedFrame = -1;
         bool waitForTriggerRelease;
@@ -139,6 +154,7 @@ namespace ScallywagNights.Game
             float weight = armed && !Reloading ? (pc.Aiming || fire || Time.time - lastShotAt < 0.22f ? 1f : 0.25f) : 0f;
             poseWeight = Mathf.MoveTowards(poseWeight, weight, Time.deltaTime * (weight > poseWeight ? 15f : 9f));
             poseRecoil = Mathf.MoveTowards(poseRecoil, 0, Time.deltaTime * 48f);
+            bloom = Mathf.MoveTowards(bloom, 0, Time.deltaTime * (Def.auto ? 1.6f : 2.4f));
             // The gun stays in the hands whenever one is selected (not only while the mouse is captured); firing still needs `armed`.
             bool bladeOut = Current > 0 && Def.melee && !me.dead && !pc.Frozen && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && (!rig || !rig.Override) && camera && !(rig && rig.FirstPerson);
             if (bladeOut) blade.Show(pc.animator, Current); else blade.Hide();
@@ -214,6 +230,8 @@ namespace ScallywagNights.Game
             }
         }
 
+        internal FirstPersonWeapon FirstPersonView => firstPersonWeapon;
+        public void TestReload() { ammo[Current] = Mathf.Min(ammo[Current], Def.mag - 1); StartReload(); }
         public string TestThrow() { if (grenades <= 0) return "no frags"; ThrowGrenade(); return $"thrown, {grenades} left"; }
         public string TestEquip(int i) { owned[i] = true; ammo[i] = Defs[i].mag; reserve[i] = Defs[i].mag * 3; Select(i); return $"{Defs[i].name} in hand"; }
         // A frag lobbed where you look, carrying your own momentum.
@@ -230,8 +248,7 @@ namespace ScallywagNights.Game
         {
             var cam = camera.transform;
             var center = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-            float spread = pc.Aiming ? d.ads : d.spread;
-            if (me.Class == CharacterClass.Shooter) spread *= .72f;
+            float spread = SpreadNow; bloom = Mathf.Min(1.5f, bloom + (d.auto ? .18f : .35f));
             var body = transform.position + Vector3.up * (pc.Crouching ? 0.94f : 1.37f);
             var breech = gun ? gun.TransformPoint(Vector3.back * 0.5f) : body + cam.right * 0.15f;
             var muzzle = gun ? gun.TransformPoint(Vector3.forward * 0.5f) : breech + center.direction * 0.38f;

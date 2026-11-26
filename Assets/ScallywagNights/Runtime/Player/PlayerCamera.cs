@@ -106,7 +106,8 @@ namespace ScallywagNights.Player
             aimFollow.CameraDistance = Mathf.Lerp(aimFollow.CameraDistance, crouched ? 1.45f : 1.7f, blend);
             EaseFieldOfView(thirdPerson, crouched ? 56f : 62f, blend);
             EaseFieldOfView(aim, crouched ? 42f : 48f, blend);
-            EaseFieldOfView(firstPerson, crouched ? (player.Aiming ? 44f : 61f) : 70f, blend);
+            // first person: the weapon presentation decides (the player's FOV setting, eased to the sight's FOV when aiming)
+            if (firstPerson) { var lens = firstPerson.Lens; lens.FieldOfView = Game.FirstPersonWeapon.ViewFov - (crouched ? 3 : 0); firstPerson.Lens = lens; }
         }
 
         static void EaseFieldOfView(CinemachineCamera camera, float target, float blend)

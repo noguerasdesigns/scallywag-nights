@@ -329,7 +329,7 @@ namespace ScallywagNights.Game
         void OnGUI()
         {
             var gb = GameBootstrap.Instance; if (!gb || !gb.Player || Story.MainMenu.Open || player == null || player.dead) return;
-            if (Arena.ArenaMatch.Active && !Arena.ArenaMatch.Instance.Live) return;
+            if (Arena.ArenaMatch.Active && !Arena.ArenaMatch.Instance.Live || Arena.ShootingRange.Active) return;
             float k = Screen.height / 900f; GUI.matrix = Matrix4x4.Scale(new Vector3(k, k, 1)); float W = Screen.width / k;
             snitchStyle ??= new GUIStyle(GUI.skin.button) { fontSize = 15, fontStyle = FontStyle.Bold };
             var r = new Rect(W - 210, 900 - 150, 190, 38);
