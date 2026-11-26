@@ -367,6 +367,9 @@ namespace ScallywagNights
             return sb.ToString();
         }
         public static string ArenaKillMe() { var gb = GameBootstrap.Instance; var a = gb ? gb.Player.GetComponent<Game.Actor>() : null; if (!a) return "no player"; a.Damage(999, null); return ArenaSlots(); }
+        public static string Snitch() { var gb = GameBootstrap.Instance; return gb ? Game.Police.Snitch(gb.Player.GetComponent<Game.Actor>()) : "no player"; }
+        public static string PoliceUnits() => Game.Police.Status();
+        public static string HealthOf(string id) { foreach (var a in Game.Actor.All) if (a && a.characterId == id) return $"{id} hp {a.health:F0}/{a.maxHealth:F0} invincible {a.invincible} dead {a.dead}"; return "none " + id; }
         public static string ArenaEnd() { if (Arena.ArenaMatch.Instance) Arena.ArenaMatch.Instance.TestEnd(); return ArenaStatus(); }
         public static string FireAt(int weapon, float seconds) { var gb = GameBootstrap.Instance; var w = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); if (w == null) return "no weapons"; w.Select(weapon); gb.StartCoroutine(AimLoop(seconds)); return "firing " + w.Def.name; }
         public static string SkydeckMusic() => "now playing: " + (World.Skydeck.NowPlaying ?? "nothing");

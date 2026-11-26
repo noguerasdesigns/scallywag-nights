@@ -135,6 +135,7 @@ namespace ScallywagNights.Arena
         }
         float FacingCentre(Vector3 p) { var d = centre - p; return Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg; }
 
+        public int TeamOf(Actor a) => a && byActor.TryGetValue(a, out var s) ? s.team : -1;
         public bool Inside(Vector3 p, float margin = 0) { var d = p - centre; d.y = 0; return d.magnitude <= radius - margin; }
 
         public Vector3 RoamPoint(int team)
@@ -167,7 +168,7 @@ namespace ScallywagNights.Arena
                     if (s.kind == SeatKind.LocalHuman)
                     {
                         s.actor = me; s.character = GameBootstrap.Instance.CharacterId; mine = s;
-                        me.faction = faction; me.invincible = false; me.maxHealth = me.health = ArenaSetup.GodTier(s.character) ? 300 : 100;
+                        me.Setup(s.character, faction, 100); me.isPlayer = true;
                         pc.Teleport(at + Vector3.up * .2f, FacingCentre(at)); Refill();
                     }
                     else
@@ -216,7 +217,7 @@ namespace ScallywagNights.Arena
             var at = SpawnSpot(s.team, s.index);
             if (s.kind == SeatKind.LocalHuman)
             {
-                me.Setup(s.character, me.faction, ArenaSetup.GodTier(s.character) ? 300 : 100); me.isPlayer = true; me.invincible = false;
+                me.Setup(s.character, me.faction, 100); me.isPlayer = true;
                 if (pc.animator) pc.animator.enabled = true;
                 pc.Teleport(at + Vector3.up * .2f, FacingCentre(at)); pc.InputLocked = false; Refill();
             }

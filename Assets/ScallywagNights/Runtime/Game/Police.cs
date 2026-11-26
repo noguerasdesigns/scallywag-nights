@@ -1,4 +1,9 @@
-// The mechanised Miami police. A wanted level (0-5) rises with crimes and decays when the player lies low.
+// The mechanised Miami police. They never act on their own: crimes, gunfire and theft no longer bring them. They come
+// only when someone snitches (the Snitch button, H): a raid of cyborg units (and a drone for bigger crews) hunts the
+// people snitched on for 40 seconds, then withdraws. In a match that is the other team; on the street, the gang members
+// around you. The raid never turns on the snitch's own side. One snitch every 45 seconds.
+// The wanted-level machinery below (heat, cameras, search) is kept for a future "snitched on" case but stays at zero.
+// Original notes: a wanted level (0-5) rises with crimes and decays when the player lies low.
 // Responders scale with the level: cyborg units first, then drones (level 2+), then a mech (level 4+).
 // The Port of Miami is police territory: anyone who is not police is treated as wanted the moment they enter.
 // Police don't know where you are by magic: units, patrol drones and fixed surveillance cameras have to see you. When
@@ -19,7 +24,7 @@ namespace ScallywagNights.Game
         public static int Wanted => Mathf.Clamp(Mathf.FloorToInt(Heat + 0.001f), 0, 5);
 
         enum Kind { Cyborg, Drone, Mech }
-        class Unit { public Kind kind; public GameObject go; public Actor actor; public CharacterController cc; public float nextShot, bob, until; public bool patrol, sentry; public Vector3 post; }
+        class Unit { public Kind kind; public GameObject go; public Actor actor; public CharacterController cc; public float nextShot, bob, until; public bool patrol, sentry, raid; public Vector3 post; public Actor target; }
         public static Vector3? LastKnown; public static float LastSeen = -99;
         public static bool Searching => Wanted > 0 && Time.time - LastSeen > 4f;
         public static void Spotted(Vector3 at) { LastKnown = at; LastSeen = Time.time; }
@@ -39,7 +44,7 @@ namespace ScallywagNights.Game
         public static void Gunfire(Vector3 at) { if (Arena.ArenaMatch.Active) return; Add(0.12f);
             var gb = GameBootstrap.Instance; if (gb && gb.Player && Instance && Instance.Witnessed(gb.Player.transform.position)) Spotted(gb.Player.transform.position); }
         // Someone else's shooting near the player: the machines respond, but it never climbs past one star on its own.
-        public static void Disturbance(Vector3 at) { if (Heat < 1f) { Heat = Mathf.Min(1f, Heat + 0.05f); lastCrime = Time.time; } }
+        public static void Disturbance(Vector3 at) { }   // police only come when snitched to
         public static void Crime(Actor victim, bool killed)
         {
             if (victim == null || victim.isPlayer || victim.faction == Factions.Undead || victim.characterId == "resurrection-rig") return;   // putting down the dead is not a crime
@@ -48,15 +53,86 @@ namespace ScallywagNights.Game
         }
         // Stealing a hover car: a cruiser is a serious crime; a civilian car only matters if someone (or a camera) saw it.
         public static void Theft(Vector3 at, bool policeCar) { bool seen = Instance && Instance.Witnessed(at); if (policeCar) Add(1.5f); else if (seen) Add(0.4f); if (seen) Spotted(at); }
-        static void Add(float h) { if (Arena.ArenaMatch.Active) return; Heat = Mathf.Min(5.99f, Heat + h); lastCrime = Time.time; }
+        static void Add(float h) { }   // crimes no longer raise heat: police come only when someone snitches (Snitch)
         public static void Clear() { Heat = 0; LastKnown = null; }
         public int UnitCount => units.Count;
+
+        // ---------- snitching ----------
+        public const float SnitchCooldown = 45f, RaidLength = 40f;
+        public static float SnitchReadyAt;
+        public static bool CanSnitch => Time.time >= SnitchReadyAt;
+        static readonly List<Actor> raidTargets = new List<Actor>(); static Actor raidSnitch; static float raidUntil;
+        public static bool RaidActive => Time.time < raidUntil;
+
+        // Who a snitch gives up: in a match, the other team; on the street, gang members near the snitch who are not on
+        // the snitch's side (allies are spared too).
+        static List<Actor> GivenUp(Actor snitch)
+        {
+            var list = new List<Actor>();
+            var m = Arena.ArenaMatch.Instance;
+            if (m) { foreach (var s in m.Slots) if (s.actor && s.actor != snitch && s.team != m.TeamOf(snitch)) list.Add(s.actor); return list; }
+            foreach (var a in Actor.All)
+            {
+                if (!a || a == snitch || a.dead || a.isPlayer || !Factions.IsGang(a.faction) || a.faction == snitch.faction || Factions.Allied(a.faction, snitch.faction)) continue;
+                if ((a.transform.position - snitch.transform.position).sqrMagnitude < 80 * 80) list.Add(a);
+            }
+            return list;
+        }
+
+        public static string Snitch(Actor snitch)
+        {
+            if (!Instance || !snitch || snitch.dead) return "no police";
+            if (!CanSnitch) return $"wait {SnitchReadyAt - Time.time:F0}s";
+            var targets = GivenUp(snitch); if (targets.Count == 0) { GameState.ShowBanner("SNITCH · nobody around to give up", 2.5f); return "nobody to snitch on"; }
+            SnitchReadyAt = Time.time + SnitchCooldown; raidUntil = Time.time + RaidLength;
+            raidTargets.Clear(); raidTargets.AddRange(targets); raidSnitch = snitch;
+            var c = Vector3.zero; foreach (var t in targets) c += t.transform.position; c /= targets.Count;
+            int cyborgs = Mathf.Clamp(2 + targets.Count / 2, 2, 5);
+            for (int i = 0; i < cyborgs; i++) { var u = Instance.Spawn(Kind.Cyborg, c); u.raid = true; u.until = raidUntil; }
+            if (targets.Count >= 3) { var d = Instance.Spawn(Kind.Drone, c); d.raid = true; d.until = raidUntil; }
+            GameState.ShowBanner($"SNITCHED · police raid on {(Arena.ArenaMatch.Instance ? "the other team" : targets.Count + " gang members")}", 3);
+            Sfx.Ui(520);
+            return $"raid: {cyborgs} units on {targets.Count} targets";
+        }
+
+        // Raid units: hunt the nearest living person given up, shoot on sight, withdraw when the raid is over.
+        void UpdateRaid(Unit u, int i)
+        {
+            var pos = u.go.transform.position;
+            if (u.actor.dead || Time.time > u.until + 12) { Destroy(u.go, u.actor.dead ? 4 : 0); units.RemoveAt(i); return; }
+            bool on = Time.time < u.until;
+            if (on && (!u.target || u.target.dead || Time.frameCount % 30 == i % 30))
+            {
+                // the given-up list, refreshed in a match so respawned enemies are still wanted
+                if (Arena.ArenaMatch.Instance && raidSnitch) { var fresh = GivenUp(raidSnitch); raidTargets.Clear(); raidTargets.AddRange(fresh); }
+                Actor best = null; float bd = float.MaxValue;
+                foreach (var t in raidTargets) if (t && !t.dead) { float d = (t.transform.position - pos).sqrMagnitude; if (d < bd) { bd = d; best = t; } }
+                u.target = best;
+            }
+            var goal = on && u.target ? u.target.transform.position : pos + (pos - (raidSnitch ? raidSnitch.transform.position : pos)).normalized * 20;
+            var to = goal - pos; float dist = to.magnitude; to.y = 0;
+            var dir = to.sqrMagnitude > 0.01f ? to.normalized : u.go.transform.forward;
+            u.go.transform.rotation = Quaternion.Slerp(u.go.transform.rotation, Quaternion.LookRotation(dir), 1 - Mathf.Exp(-5 * Time.deltaTime));
+            float keep = u.kind == Kind.Drone ? 12 : 9, speed = u.kind == Kind.Drone ? 9 : 4.8f;
+            Vector3 move = on && u.target ? (dist > keep ? dir : dist < keep * .6f ? -dir : Vector3.zero) * speed : dir * speed;
+            if (u.kind == Kind.Drone) { u.bob += Time.deltaTime; var tgt = new Vector3(pos.x + move.x * Time.deltaTime, goal.y + 9 + Mathf.Sin(u.bob * 1.3f), pos.z + move.z * Time.deltaTime); u.go.transform.position = Vector3.Lerp(pos, tgt, .9f); }
+            else if (u.cc) u.cc.Move((move + Vector3.down * 9f) * Time.deltaTime);
+            if (!on || !u.target || u.target.dead || Time.time < u.nextShot || dist > 40 || !Sees(u.actor.Chest, u.target)) return;
+            u.nextShot = Time.time + (u.kind == Kind.Drone ? .45f : .7f) * Random.Range(.8f, 1.3f);
+            var muzzle = u.actor.Chest; bool lands = Random.value < Mathf.Lerp(.55f, .15f, dist / 40f);
+            var end = lands ? u.target.Chest : u.target.Chest + Random.insideUnitSphere * 1.4f;
+            Fx.Tracer(muzzle, end, true); Sfx.At(Sfx.Shot(1.3f, .25f), muzzle, .6f, 160);
+            if (lands) u.target.Damage(u.kind == Kind.Drone ? 4 : 7, u.actor);
+        }
 
         void Update()
         {
             var gb = GameBootstrap.Instance; if (gb == null || gb.Player == null) return;
             if (player == null) player = gb.Player.GetComponent<Actor>(); if (player == null) return;
-            if (Arena.ArenaMatch.Active) { Heat = 0; LastKnown = null; return; }   // matches are sealed off: no heat, no patrols
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb != null && kb.hKey.wasPressedThisFrame && !player.dead && !gb.Player.InputLocked && !Story.MainMenu.Open) Snitch(player);
+            for (int i = units.Count - 1; i >= 0; i--) if (units[i].raid) UpdateRaid(units[i], i);
+            if (Arena.ArenaMatch.Active) { Heat = 0; LastKnown = null; return; }   // matches: no heat or patrols, only snitch raids
             var pp = gb.Player.transform.position; var w = WorldData.Load();
             bool scally = player.faction == Factions.Scallywags;
             if (Time.time - lastCrime > 14 && Time.time - LastSeen > 10) Heat = Mathf.Max(0, Heat - Time.deltaTime * 0.06f * (scally ? 2f : 1f) * (Searching ? 0.6f : 1f));   // an active search keeps the heat on longer
@@ -75,14 +151,15 @@ namespace ScallywagNights.Game
             }
             int level = Wanted;
             int wantCy = level == 0 ? 0 : 1 + level * 3 / 2, wantDr = level >= 2 ? level - 1 : 0, wantMe = level >= 4 ? 1 : 0;
-            if (Time.time > nextSpawn && !player.dead)
+            if (Time.time > nextSpawn && !player.dead && level > 0)
             {
                 nextSpawn = Time.time + 1.6f;
                 if (Count(Kind.Cyborg) < wantCy) Spawn(Kind.Cyborg, pp); else if (Count(Kind.Drone) < wantDr) Spawn(Kind.Drone, pp); else if (Count(Kind.Mech) < wantMe) Spawn(Kind.Mech, pp);
             }
             for (int i = units.Count - 1; i >= 0; i--)
             {
-                var u = units[i]; var pos = u.go.transform.position; var to = pp - pos; float dist = to.magnitude; to.y = 0;
+                var u = units[i]; if (u.raid) continue;
+                var pos = u.go.transform.position; var to = pp - pos; float dist = to.magnitude; to.y = 0;
                 if (u.sentry)
                 {
                     if (u.actor.dead || dist > 205f || level >= 4) { Destroy(u.go); units.RemoveAt(i); }
@@ -245,6 +322,20 @@ namespace ScallywagNights.Game
             var c = new Cam { go = root, head = head, actor = act, lamp = l, baseYaw = yaw, pos = at };
             act.onDied = from => { if (from != null && from.isPlayer) Add(0.4f); l.enabled = false; head.localRotation = Quaternion.Euler(70, yaw, 0); };
             return c;
+        }
+
+        // The Snitch button: bottom right, above the weapon. H, or click it when the cursor is free (pause, scoreboard).
+        GUIStyle snitchStyle;
+        void OnGUI()
+        {
+            var gb = GameBootstrap.Instance; if (!gb || !gb.Player || Story.MainMenu.Open || player == null || player.dead) return;
+            if (Arena.ArenaMatch.Active && !Arena.ArenaMatch.Instance.Live) return;
+            float k = Screen.height / 900f; GUI.matrix = Matrix4x4.Scale(new Vector3(k, k, 1)); float W = Screen.width / k;
+            snitchStyle ??= new GUIStyle(GUI.skin.button) { fontSize = 15, fontStyle = FontStyle.Bold };
+            var r = new Rect(W - 210, 900 - 150, 190, 38);
+            bool ready = CanSnitch; string label = RaidActive ? $"POLICE RAID {raidUntil - Time.time:F0}s" : ready ? "[H]  SNITCH" : $"SNITCH  {SnitchReadyAt - Time.time:F0}s";
+            var was = GUI.color; GUI.color = RaidActive ? new Color(.45f, .65f, 1f) : ready ? new Color(1f, .85f, .3f) : new Color(.6f, .6f, .6f);
+            GUI.enabled = ready; if (GUI.Button(r, label, snitchStyle)) Snitch(player); GUI.enabled = true; GUI.color = was;
         }
 
         Unit Spawn(Kind kind, Vector3 pp, bool exact = false)

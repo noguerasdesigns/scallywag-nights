@@ -192,7 +192,7 @@ namespace ScallywagNights.Story
             Row(y + 44, "RULESET");
             if (Chip(new Rect(x, y + 40, 140, 32), "STANDARD", !ArenaSetup.Unrestricted)) { ArenaSetup.Unrestricted = false; PickSide(ArenaSetup.Home.faction); }
             if (Chip(new Rect(x + 146, y + 40, 200, 32), "UNRESTRICTED ★", ArenaSetup.Unrestricted, new Color(1f, .8f, .2f))) ArenaSetup.Unrestricted = true;
-            GUI.Label(new Rect(x + 360, y + 44, 520, 40), "Unrestricted lets the God Tier (★ Bully, Papo, Bob) fight. They are tough, but not immortal here.", small);
+            GUI.Label(new Rect(x + 360, y + 44, 520, 40), "Unrestricted lets the God Tier (★ Bully, Papo, Bob) fight. Like Bobby, they cannot be killed.", small);
 
             // summary + start
             var me = CharacterCatalog.Instance?.Get(ArenaSetup.Home.character);

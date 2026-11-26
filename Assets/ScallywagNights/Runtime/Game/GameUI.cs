@@ -343,7 +343,7 @@ namespace ScallywagNights.Game
             if (help && panel == Panel.None)
             {
                 GUI.color = new Color(0, 0, 0, 0.5f); GUI.DrawTexture(new Rect(W - 300, 70, 284, 250), white); GUI.color = Color.white;
-                GUI.Label(new Rect(W - 290, 74, 270, 228), "CONTROLS  (F1 hides)\nWASD move · Shift sprint · Space jump\nX fly (Space up, Ctrl down)\nB phone: Uzer taxi, travel, play as\nQ draw / holster · 2, 4-9 guns\nLeft click fire · Right click aim · R reload\nJ punch · K kick · C crouch · N dance · V class ability\n1 first person · 3 third person\nE talk / use · G elevator · T leave ride\nTab journal · O Skydeck · M map · P / Esc pause", small);
+                GUI.Label(new Rect(W - 290, 74, 270, 228), "CONTROLS  (F1 hides)\nWASD move · Shift sprint · Space jump\nX fly (Space up, Ctrl down)\nB phone: Uzer taxi, travel, play as\nQ draw / holster · 2, 4-9 guns\nLeft click fire · Right click aim · R reload\nJ punch · K kick · C crouch · N dance · V class ability\n1 first person · 3 third person\nE talk / use · G elevator · T leave ride\nH snitch (calls a police raid on your rivals)\nTab scoreboard · O Skydeck · M map · P / Esc pause", small);
             }
             string banner = GameState.CurrentBanner;
             if (banner != "")

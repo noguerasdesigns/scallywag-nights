@@ -67,7 +67,7 @@ namespace ScallywagNights.Arena
         // Only the playable sides fight (Scallywags, OT Boys, Ocho Kings, Dogs, Dragons, Outlanders, Aliens, Rogues), as the
         // human or as bots; everyone else is a pedestrian. God Tier (Bully, Papo, Bob) only under the unrestricted ruleset.
         static bool Fields(CharacterEntry c) => c != null && c.prefab && c.avatar && c.avatar.isHuman && Factions.Playable(c.faction);
-        public static bool GodTier(string id) => Story.Canon.GodTier(id) || Factions.Invincible(id);
+        public static bool GodTier(string id) => Story.Canon.GodTier(id) || id == "bully" || id == "papo";   // the Unrestricted-only picks (Bobby is unkillable but an ordinary pick)
         public static bool Pickable(CharacterEntry c) => Fields(c) && (Unrestricted || !GodTier(c.id));
 
         public static List<CharacterEntry> Roster(string faction, bool forHuman)

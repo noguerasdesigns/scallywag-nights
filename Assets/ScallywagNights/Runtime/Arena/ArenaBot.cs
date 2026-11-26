@@ -28,8 +28,7 @@ namespace ScallywagNights.Arena
             root.transform.SetPositionAndRotation(at, Quaternion.Euler(0, yaw, 0));
             var model = cast.Spawn(s.character, at, root.transform.rotation, root.transform); if (!model) { Destroy(root); return null; }
             var bot = root.AddComponent<ArenaBot>(); bot.slot = s; s.bot = bot;
-            bot.actor = root.AddComponent<Actor>(); bot.actor.Setup(s.character, faction, 100); bot.actor.invincible = false; s.actor = bot.actor;
-            if (ArenaSetup.GodTier(s.character)) { bot.actor.maxHealth = bot.actor.health = 300; }   // unrestricted ruleset: God Tier are tough, not immortal
+            bot.actor = root.AddComponent<Actor>(); bot.actor.Setup(s.character, faction, 100); s.actor = bot.actor;   // toughness and the unkillable few come from Factions
             var cap = root.AddComponent<CapsuleCollider>(); cap.height = 1.8f; cap.radius = .3f; cap.center = new Vector3(0, .9f, 0);
             bot.agent = root.AddComponent<NavMeshAgent>(); bot.agent.radius = .32f; bot.agent.height = 1.8f; bot.agent.speed = 4.6f; bot.agent.acceleration = 22; bot.agent.angularSpeed = 540;
             bot.agent.updateRotation = false; bot.agent.autoBraking = true; bot.agent.stoppingDistance = .4f; bot.agent.obstacleAvoidanceType = ObstacleAvoidanceType.MedQualityObstacleAvoidance;
@@ -57,7 +56,7 @@ namespace ScallywagNights.Arena
         // Back in the fight after dying: full health, fresh magazine, standing at a spawn.
         public void Respawn(Vector3 at, float yaw)
         {
-            actor.Setup(slot.character, actor.faction, ArenaSetup.GodTier(slot.character) ? 300 : 100); actor.invincible = false; actor.ragdolled = false;
+            actor.Setup(slot.character, actor.faction, 100); actor.ragdolled = false;
             foreach (var rb in GetComponentsInChildren<Rigidbody>()) Destroy(rb);
             var model = anim ? anim.transform : null;
             if (model) { model.localPosition = Vector3.zero; model.localRotation = Quaternion.identity; }

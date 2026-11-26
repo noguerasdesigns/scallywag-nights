@@ -22,7 +22,8 @@ namespace ScallywagNights.Game
             if ((!isPlayer || Arena.ArenaMatch.Active) && !dead && blast <= 0 && IsHeadshot(point))
             {
                 LastHeadshot = Time.time;
-                if (!Factions.Invincible(characterId)) { invincible = false; amount = Mathf.Max(amount, health + 1); }
+                if (Factions.HeadshotProof(characterId, faction)) amount *= 3;   // Scallywags (and elite Proph) take a headshot, they are not killed by one
+                else if (!Factions.Invincible(characterId)) { invincible = false; amount = Mathf.Max(amount, health + 1); }
             }
             Damage(amount, from);
         }
@@ -46,7 +47,7 @@ namespace ScallywagNights.Game
         void OnDisable() { All.Remove(this); }
 
         public static bool TestGodPlayer;   // test hook (Diagnostics.God): survives scene reloads
-        public void Setup(string id, string fac, float hp) { characterId = id; faction = fac; maxHealth = health = hp; dead = false; NextClassAbility = ClassShieldUntil = 0; invincible = Factions.Invincible(id); lastAttacker = null; if (ragdolled || GetComponent<Ragdoll>()) Ragdoll.Restore(gameObject); ragdolled = false; bleeds = -1; }
+        public void Setup(string id, string fac, float hp) { characterId = id; faction = fac; maxHealth = health = hp * Factions.Toughness(id, fac); dead = false; NextClassAbility = ClassShieldUntil = 0; invincible = Factions.Invincible(id); lastAttacker = null; if (ragdolled || GetComponent<Ragdoll>()) Ragdoll.Restore(gameObject); ragdolled = false; bleeds = -1; }
 
         // Who may not hurt whom (arena teammates). Returns true to ignore the damage.
         public static System.Func<Actor, Actor, bool> Shield;
