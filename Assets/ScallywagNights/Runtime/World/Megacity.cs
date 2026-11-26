@@ -138,7 +138,7 @@ namespace ScallywagNights.World
             var windows = new WindowInstances();
             foreach (var t in list)
             {
-                BuildTower(t, assets, high, low, section, collisions, windows);
+                if (!(t.landmark && t.id == "scallywag-empire")) BuildTower(t, assets, high, low, section, collisions, windows);   // the HQ is built by ScallywagEstate
                 SkyCity.Build(t, section, assets, high, low, collisions);
                 bounds.Encapsulate(t.At(t.top + 20));
                 if (t.id == SkyportTower.Site)

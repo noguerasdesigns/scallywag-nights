@@ -49,6 +49,7 @@ namespace ScallywagNights
             new GameObject("NDBuilds Sign").AddComponent<NDBuildsSign>();
             new GameObject("Police").AddComponent<Police>();
             new GameObject("Safe Havens").AddComponent<SafeHavens>();
+            new GameObject("Scallywag Towers").AddComponent<ScallywagEstate>();
             new GameObject("Uzer").AddComponent<Uzer>();
             new GameObject("Player Vehicle").AddComponent<PlayerVehicle>();
             gameObject.AddComponent<GameUI>();

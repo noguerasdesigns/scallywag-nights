@@ -40,18 +40,9 @@ namespace ScallywagNights.World
             zones.Clear();
             zones.Add(new Zone { name = "The Sovereign", centre = HotelCentre, radius = 62 });
             BuildHotel();
-            // Scallywag Towers: wait for the tower to be placed, then take its whole footprint (and the Skydeck above it)
-            for (int i = 0; i < 300 && (Landmarks.Instance == null || Landmarks.Instance.Tower == null); i++) yield return null;
-            var tower = Landmarks.Instance ? Landmarks.Instance.Tower : null;
-            if (tower)
-            {
-                var rs = tower.GetComponentsInChildren<Renderer>(); if (rs.Length > 0)
-                {
-                    var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
-                    b.Expand(new Vector3(24, 0, 24)); zones.Add(new Zone { name = "Scallywag Towers", box = b });
-                }
-            }
-            else zones.Add(new Zone { name = "Scallywag Towers", centre = new Vector2(3125.9f, 545f), radius = 95 });
+            // Scallywag Towers: the estate (podium, forecourt, porte-cochere), both towers and the Skydeck, at every height
+            zones.Add(new Zone { name = "Scallywag Towers", box = new Bounds(new Vector3(3122, 300, 548), new Vector3(156, 800, 84)) });
+            yield break;
         }
 
         void Update()

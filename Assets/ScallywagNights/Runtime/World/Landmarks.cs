@@ -42,6 +42,7 @@ namespace ScallywagNights.World
         readonly CityFinishes deckFinishes = new();
         Material poolSurface, deckFronds;
         Texture2D deckFrondTexture;
+        Transform mothership;
 
         void Awake() { Instance = this; }
 
@@ -61,6 +62,7 @@ namespace ScallywagNights.World
         void Start()
         {
             var w = WorldData.Load(); var a = WorldAssets.Instance;
+            if (a && a.cube && a.metalDark && a.neonCyan && a.neonPink) BuildMothership(w.bounds, a);   // the Black Slab: random abductions
             if (a && a.tower && w.tower != null)
             {
                 // tower.glb is modelled in the old grid frame with the tower centre at (156, 0); the original moves
@@ -99,7 +101,11 @@ namespace ScallywagNights.World
                 if (sd != null && sd.bar != null) { Staff("blondie", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1]); Staff("coco", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1] - 3.2f); }
                 else { Staff("blondie", 156 - 11, 156 - 0, -14); Staff("coco", 156, 156, -19); }
                 gameObject.AddComponent<Skydeck>().Build(this);
-                gameObject.AddComponent<SkydeckDestinations>().Build(this, a);
+                var destinations = gameObject.AddComponent<SkydeckDestinations>();
+                destinations.Build(this, mothership ? mothership.position : Vector3.zero, a);
+                if (mothership)
+                    gameObject.AddComponent<MothershipAbductions>().Build(mothership, destinations.ArrivalChamber, w.bounds,
+                        mothership.position.y + KeelCenterY - KeelHeight * .5f, a);
                 if (raisedTower) gameObject.AddComponent<TwinTowers>().Build(this, Megacity.Data.Empire);
             }
         }
@@ -185,6 +191,144 @@ namespace ScallywagNights.World
             mesh.RecalculateBounds();
             filter.sharedMesh = mesh;
             towerMeshes.Add(mesh);
+        }
+
+        void BuildMothership(float[] bounds, WorldAssets art)
+        {
+            if (bounds == null || bounds.Length != 4) return;
+
+            const float HullWidth = 660f, HullDepth = 252f;
+            var ship = new GameObject("Black Slab Mothership").transform;
+            mothership = ship;
+            ship.SetParent(transform, false);
+            // The underside clears the city's 585 m flight ceiling.
+            ship.position = new Vector3((bounds[0] + bounds[2]) * .5f, 900f, (bounds[1] + bounds[3]) * .5f);
+            ship.localScale = new Vector3((bounds[2] - bounds[0]) / HullWidth, 1f, (bounds[3] - bounds[1]) / HullDepth);
+
+            mothershipHull = new Material(art.metalDark) { name = "Mothership black hull" };
+            mothershipHull.SetColor("_BaseColor", new Color(.017f, .018f, .023f));
+            mothershipHull.SetFloat("_Metallic", .45f);
+
+            mothershipRibs = new Material(mothershipHull) { name = "Mothership graphite armor" };
+            mothershipRibs.SetColor("_BaseColor", new Color(.026f, .032f, .043f));
+            mothershipRibs.SetFloat("_Smoothness", .36f);
+
+            void Panel(string name, Vector3 position, Vector3 size, Material material)
+            {
+                var panel = new GameObject(name);
+                panel.transform.SetParent(ship, false);
+                panel.transform.localPosition = position;
+                panel.transform.localScale = size;
+                panel.AddComponent<MeshFilter>().sharedMesh = art.cube;
+                var renderer = panel.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = material;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+
+            Panel("Slab hull", Vector3.zero, new Vector3(HullWidth, 34f, HullDepth), mothershipHull);
+            Panel("Inset keel", new Vector3(0, KeelCenterY, 0), new Vector3(548f, KeelHeight, 184f), mothershipHull);
+
+            // Separate faces make a closed exterior without blocking the rooms inside it.
+            void HullSurface(Vector3 center, Vector3 size)
+            {
+                var collider = ship.gameObject.AddComponent<BoxCollider>();
+                collider.center = center;
+                collider.size = size;
+            }
+            for (int side = -1; side <= 1; side += 2)
+            {
+                HullSurface(new Vector3(0, side * 16.5f, 0), new Vector3(HullWidth, 1f, HullDepth));
+                HullSurface(new Vector3(side * (HullWidth * .5f - .14f), 0, 0), new Vector3(.28f, 34f, HullDepth));
+                HullSurface(new Vector3(0, 0, side * (HullDepth * .5f - .14f)), new Vector3(HullWidth, 34f, .28f));
+            }
+            HullSurface(new Vector3(0, KeelCenterY, 0), new Vector3(548f, KeelHeight, 184f));
+
+            // Low-profile armor gives the city-scale slab a readable underside without moving its silhouette.
+            for (int bay = -3; bay <= 3; bay++)
+                Panel("Crosswise armor rib", new Vector3(bay * 83f + 28f, -19f, 0),
+                    new Vector3(7f, 5f, 232f), mothershipRibs);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Panel("Recessed belly shoulder", new Vector3(0, -19.5f, side * 98f),
+                    new Vector3(616f, 6f, 16f), mothershipRibs);
+                Panel("Keel edge armor", new Vector3(0, -24f, side * 79f),
+                    new Vector3(526f, 2f, 10f), mothershipRibs);
+            }
+
+            // Interior running lights keep the underside legible from streets far from the perimeter.
+            for (int bay = -3; bay <= 3; bay++)
+                Panel("Cyan belly light", new Vector3(bay * 83f, -24.35f, 0),
+                    new Vector3(48f, .8f, 2f), art.neonCyan);
+
+            foreach (int edge in new[] { -1, 1 })
+            {
+                float side = edge * 126f;
+                Panel("Cyan side rail", new Vector3(0, -10f, side), new Vector3(612f, 1.7f, 1.6f), art.neonCyan);
+                Panel("Cyan end cap", new Vector3(edge * 330f, -10f, 0), new Vector3(1.6f, 1.7f, 217f), art.neonCyan);
+                Panel("Magenta underside rail", new Vector3(0, -17.3f, edge * 111f),
+                    new Vector3(584f, .7f, 2.8f), art.neonPink);
+                for (int bay = -4; bay <= 4; bay++)
+                    Panel("Keel running light", new Vector3(bay * 56f, -24.4f, edge * 53f),
+                        new Vector3(12f, 1f, 4f), bay % 2 == 0 ? art.neonCyan : art.neonPink);
+            }
+            BuildClouds(ship.position, bounds, art.neonCyan);
+        }
+
+        void BuildClouds(Vector3 center, float[] bounds, Material unlit)
+        {
+            const int Resolution = 256;
+            cloudTexture = new Texture2D(Resolution, Resolution, TextureFormat.RGBA32, true, true)
+            {
+                name = "Thin cloud cover",
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Trilinear
+            };
+            var pixels = new Color32[Resolution * Resolution];
+            for (int y = 0; y < Resolution; y++)
+            for (int x = 0; x < Resolution; x++)
+            {
+                float u = (float)x / (Resolution - 1), v = (float)y / (Resolution - 1);
+                float noise = Mathf.PerlinNoise(19f + u * 14f, 8f + v * 12f) * .58f
+                    + Mathf.PerlinNoise(4f + u * 32f, 15f + v * 29f) * .29f
+                    + Mathf.PerlinNoise(7f + u * 68f, 23f + v * 61f) * .13f;
+                float edge = Mathf.Min(Mathf.Min(u, 1f - u), Mathf.Min(v, 1f - v));
+                float density = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.43f, .7f, noise));
+                float fade = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(edge * 9f));
+                pixels[y * Resolution + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(density * fade * 255f));
+            }
+            cloudTexture.SetPixels32(pixels);
+            cloudTexture.Apply(true, true);
+
+            cloudMaterial = new Material(unlit) { name = "Translucent cloud haze" };
+            cloudMaterial.SetFloat("_SurfaceType", 1f);
+            cloudMaterial.SetFloat("_BlendMode", 0f);
+            cloudMaterial.SetFloat("_DoubleSidedEnable", 1f);
+            cloudMaterial.SetFloat("_TransparentZWrite", 0f);
+            cloudMaterial.SetTexture("_UnlitColorMap", cloudTexture);
+            cloudMaterial.SetColor("_UnlitColor", new Color(.60f, .66f, .78f, .36f));
+            HDMaterial.ValidateMaterial(cloudMaterial);
+
+            cloudMesh = new Mesh { name = "Cloud sheet" };
+            cloudMesh.vertices = new[] { new Vector3(-.5f, 0f, -.5f), new Vector3(-.5f, 0f, .5f),
+                new Vector3(.5f, 0f, .5f), new Vector3(.5f, 0f, -.5f) };
+            cloudMesh.uv = new[] { Vector2.zero, Vector2.up, Vector2.one, Vector2.right };
+            cloudMesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+            cloudMesh.RecalculateNormals();
+            cloudMesh.RecalculateBounds();
+
+            for (int layer = 0; layer < 2; layer++)
+            {
+                var sheet = new GameObject($"Mothership cloud layer {layer + 1}");
+                sheet.transform.SetParent(transform, false);
+                sheet.transform.position = new Vector3(center.x + layer * 360f, 690f + layer * 76f, center.z);
+                sheet.transform.rotation = Quaternion.Euler(0f, layer * 24f, 0f);
+                sheet.transform.localScale = new Vector3((bounds[2] - bounds[0]) * 1.28f, 1f,
+                    (bounds[3] - bounds[1]) * 1.28f);
+                sheet.AddComponent<MeshFilter>().sharedMesh = cloudMesh;
+                var renderer = sheet.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = cloudMaterial;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
         }
 
         void OnDestroy()

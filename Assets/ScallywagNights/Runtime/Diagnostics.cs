@@ -389,6 +389,16 @@ namespace ScallywagNights
         }
         static System.Collections.IEnumerator FreezeLater(float s) { yield return new WaitForSecondsRealtime(s); Time.timeScale = 0; }
         public static string Resume() { Time.timeScale = 1; foreach (var fx in Object.FindObjectsByType<Game.ExplosionFx>(FindObjectsSortMode.None)) Object.Destroy(fx.gameObject); return "running"; }
+        public static string TowerParts(float minHeight)
+        {
+            var lm = World.Landmarks.Instance; if (!lm || !lm.Tower) return "no tower"; var sb = new System.Text.StringBuilder();
+            var all = lm.Tower.GetComponentsInChildren<Renderer>(); var tb = all[0].bounds; foreach (var r in all) tb.Encapsulate(r.bounds);
+            sb.Append($"tower bounds {tb.min} {tb.max} parts {all.Length}\n");
+            foreach (var r in all) if (r.bounds.size.y >= minHeight) sb.Append($"{r.name} mat {r.sharedMaterial?.name} {r.bounds.min.ToString("F0")}..{r.bounds.max.ToString("F0")}\n");
+            return sb.ToString();
+        }
+        public static string Estate() => World.ScallywagEstate.Instance ? World.ScallywagEstate.Instance.Status : "no estate";
+        public static string Abduct() { var m = World.MothershipAbductions.Instance; if (!m) return "no mothership"; m.SweepNow(); return $"sweeping · lifting {m.Lifting} delivered {m.Delivered}"; }
         public static string ArenaEnd() { if (Arena.ArenaMatch.Instance) Arena.ArenaMatch.Instance.TestEnd(); return ArenaStatus(); }
         public static string FireAt(int weapon, float seconds) { var gb = GameBootstrap.Instance; var w = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); if (w == null) return "no weapons"; w.Select(weapon); gb.StartCoroutine(AimLoop(seconds)); return "firing " + w.Def.name; }
         public static string SkydeckMusic() => "now playing: " + (World.Skydeck.NowPlaying ?? "nothing");

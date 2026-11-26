@@ -8,10 +8,11 @@ namespace ScallywagNights.World
 {
     internal sealed class SkydeckDestinations : MonoBehaviour
     {
-        Transform office;
+        Transform office, chamber;
+        internal Transform ArrivalChamber => chamber;
         SkydeckOfficeGathering gathering;
         static readonly Vector3 PreviousTrack = new(3.1f, 0, -4.35f), NextTrack = new(6.5f, 0, -4.35f);
-        Vector3 officeLobby;
+        Vector3 officeLobby, portalLobby;
         string ownPrompt;
         float nextTransfer;
         readonly System.Collections.Generic.List<Material> officeMaterials = new();
@@ -31,9 +32,10 @@ namespace ScallywagNights.World
             foreach (var material in officeMaterials) Destroy(material);
         }
 
-        internal void Build(Landmarks landmark, WorldAssets assets)
+        internal void Build(Landmarks landmark, Vector3 ship, WorldAssets assets)
         {
             officeLobby = landmark.TowerLocal(151, 110.1f, 18f);
+            portalLobby = landmark.TowerLocal(170, 110.1f, 14f);
             office = BuildRoom("Scallywag Executive Office", landmark.TowerLocal(174, 119f, 2f), 21, 16, 5.8f, assets, true);
             gathering = office.gameObject.AddComponent<SkydeckOfficeGathering>();
             gathering.Build(assets);
@@ -41,6 +43,13 @@ namespace ScallywagNights.World
             Box(office, "Previous track light", PreviousTrack + Vector3.up * .98f, new(.31f, .05f, .32f), assets.neonPink, assets, false);
             Box(office, "Next track console", NextTrack + Vector3.up * .48f, new(.85f, .96f, .57f), assets.metalDark, assets);
             Box(office, "Next track light", NextTrack + Vector3.up * .98f, new(.31f, .05f, .32f), assets.neonCyan, assets, false);
+            if (ship != Vector3.zero)
+            {   // the Black Slab's arrival chamber, where abductees are taken (its laboratory is MothershipLaboratory)
+                chamber = BuildRoom("Black Slab · Arrival Chamber", ship + Vector3.up * 3f, 28, 22, 7f, assets, false);
+                chamber.gameObject.AddComponent<MothershipLaboratory>().Build(assets);
+                Terminal(transform, portalLobby, assets.neonCyan, assets, "Mothership portal");
+                Terminal(chamber, chamber.position + new Vector3(0, .06f, -8.5f), assets.neonCyan, assets, "Skydeck return portal");
+            }
             Terminal(transform, officeLobby, assets.storeTrim, assets, "Executive lift");
             Terminal(office, office.position + new Vector3(0, .06f, -6.3f), assets.storeTrim, assets, "Skydeck lift return");
         }
@@ -203,6 +212,8 @@ namespace ScallywagNights.World
                 }
                 Offer(player, "Executive office", officeReturn + Vector3.forward * 3f, 0);
             }
+            else if (chamber && Near(at, portalLobby)) Offer(player, "Enter the Black Slab mothership", chamber.position + new Vector3(0, .06f, -8.5f) + Vector3.forward * 3f, 0);
+            else if (chamber && Near(at, chamber.position + new Vector3(0, .06f, -8.5f))) Offer(player, "Return to the Skydeck", portalLobby + Vector3.left * 2.5f, 270);
             else if (Near(at, officeReturn)) Offer(player, "Return to the Skydeck", officeLobby + Vector3.right * 2.5f, 90);
             else if (gathering && ExecutiveAccess(player.GetComponent<Actor>()))
             {

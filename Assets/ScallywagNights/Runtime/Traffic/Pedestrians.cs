@@ -179,6 +179,7 @@ namespace ScallywagNights.Traffic
                 w.s += w.dir * target * dt;
                 if (w.s < 0 || w.s > len) { w.dir = -w.dir; w.s = Mathf.Clamp(w.s, 0, len); }
                 w.pos = At(w.path, w.s, out var f);
+                if (World.ScallywagEstate.Footprint(w.pos)) { w.dir = -w.dir; w.s = Mathf.Clamp(w.s + w.dir * 1.5f, 0, len); w.pos = At(w.path, w.s, out f); }   // the estate's podium stands on this walk
                 { var right = Vector3.Cross(Vector3.up, f * w.dir); right.y = 0; if (right.sqrMagnitude > 0.0001f) w.pos += right.normalized * w.side; }
                 var face = f * w.dir;
                 w.go.transform.SetPositionAndRotation(w.pos, face.sqrMagnitude > 0.001f ? Quaternion.Slerp(w.go.transform.rotation, Quaternion.LookRotation(face), 1 - Mathf.Exp(-6 * dt)) : w.go.transform.rotation);
@@ -240,7 +241,7 @@ namespace ScallywagNights.Traffic
             int pi = near[rnd.Next(near.Count)]; var p = paths[pi]; if (p.Length < 2) return;
             float len = cums[pi][cums[pi].Length - 1]; if (len < 10) return;
             float s = (float)rnd.NextDouble() * len; var pos = At(pi, s, out _);
-            float d = (pos - focus).magnitude; if (d > radius || d < 30) return;
+            float d = (pos - focus).magnitude; if (d > radius || d < 30 || World.ScallywagEstate.Footprint(pos)) return;
             if (CityStreamer.Instance && !CityStreamer.Instance.HasGroundNear(pos)) return;
             int district = District(pos);
             if (lateNight && (district == 0 || district == 3 || district == 5) && rnd.NextDouble() < .6) return;

@@ -58,6 +58,7 @@ namespace ScallywagNights.World
         // a palm planted where a shop has been built would stand in the middle of its aisles
         static bool InStore(WorldData w, Vector3 p)
         {
+            if (ScallywagEstate.Footprint(p, 6)) return true;   // nothing street-side grows through the Scallywag Towers podium or forecourt
             if (w.stores == null) return false;
             foreach (var d in w.stores)
             {
