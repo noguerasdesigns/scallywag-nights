@@ -7,8 +7,8 @@ namespace ScallywagNights.Game
     // Presentation only. The world-space rig remains the authority for all muzzle and impact checks.
     internal sealed class FirstPersonWeapon
     {
-        static readonly string[] Art = { "", "EW01", "EW02", "EW05", "EW03", "EW05", "EW02", "EW06" };
-        static readonly float[] Length = { 0, .24f, .43f, .57f, .60f, .66f, .53f, .72f };
+        static readonly string[] Art = { "", "EW01", "EW02", "EW05", "EW03", "EW05", "EW02", "EW06", "RPG", "KNIFE", "MACHETE" };
+        static readonly float[] Length = { 0, .24f, .43f, .57f, .60f, .66f, .53f, .72f, 1.2f, .3f, .6f };
         internal static string ArtFor(int s) => s > 0 && s < Art.Length ? Art[s] : null;
         internal static float LengthFor(int s) => s > 0 && s < Length.Length ? Length[s] : .5f;
         Transform[] rightHands, leftHands, muzzles; WeaponGrip.Sleeve rSleeve, lSleeve;
@@ -86,7 +86,7 @@ namespace ScallywagNights.Game
             rSleeve = new WeaponGrip.Sleeve(root.transform); lSleeve = new WeaponGrip.Sleeve(root.transform);
             for (int i = 1; i < Art.Length; i++)
             {
-                var source = kit.transform.Find(Art[i]);
+                var source = kit.transform.Find(Art[i]); if (!source) source = ProceduralWeapons.Template(Art[i]);
                 if (!source) continue;
                 var pivot = new GameObject("Weapon view " + i).transform;
                 pivot.SetParent(root.transform, false);

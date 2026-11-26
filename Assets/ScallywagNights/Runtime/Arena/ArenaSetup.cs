@@ -13,12 +13,22 @@ namespace ScallywagNights.Arena
     public enum ArenaFormat { OneVsOne = 1, TwoVsTwo = 2, FourVsFour = 4 }
     public enum BotSkill { Easy, Normal, Hard }
 
+    public enum ArenaMode { Territory, TeamDeathmatch }
+
+    // An arena is a whole district: its territory polygon from the city data is the boundary.
     public sealed class ArenaSite
     {
-        public string id, name, blurb; public Vector2 centre;
-        public ArenaSite(string id, string name, string blurb, float x, float z) { this.id = id; this.name = name; this.blurb = blurb; centre = new Vector2(x, z); }
-        // Fight radius grows with the number of players so small matches stay close.
-        public float Radius(ArenaFormat f) => f == ArenaFormat.OneVsOne ? 85f : f == ArenaFormat.TwoVsTwo ? 115f : 150f;
+        public string id, name, blurb; public int zone;
+        public ArenaSite(string id, string name, string blurb, int zone) { this.id = id; this.name = name; this.blurb = blurb; this.zone = zone; }
+        public float[] Ring { get { var w = World.WorldData.Load(); if (w.territories != null) foreach (var t in w.territories) if (t.zone == zone) return t.ring; return null; } }
+    }
+
+    // A class is a loadout: a main weapon, a sidearm, a blade, grenades. Slots index PlayerWeapons.Defs:
+    // 1 pistol, 2 Uzi, 3 M4, 4 AK, 5 SAW, 6 AA-12, 7 Barrett, 8 RPG, 9 knife, 10 machete.
+    public sealed class ArenaClass
+    {
+        public string id, name, blurb; public int primary, secondary, melee, grenades, rockets; public float health = 1, bladeDamage = 1;
+        public int[] Weapons => new[] { primary, secondary, melee };
     }
 
     // One side of the match. Faction != null: the faction's own members. Otherwise the listed characters (or random ones).
@@ -36,6 +46,8 @@ namespace ScallywagNights.Arena
         public int team, index; public SeatKind kind; public string character;
         public Actor actor; public ArenaBot bot;
         public int kills, deaths; public float respawnAt = -1, shieldUntil;
+        public int objective = -1;   // Territory: the flag a bot is working on
+        public ArenaClass cls;
         public string Name => CharacterCatalog.Instance?.Get(character)?.displayName ?? character;
     }
 
@@ -43,8 +55,8 @@ namespace ScallywagNights.Arena
     {
         public static readonly ArenaSite[] Sites =
         {
-            new ArenaSite("brickell", "Brickell", "Brickell Avenue & SE 10th Street · glass towers, the bayfront, the Scallywag Tower overhead", 2840f, -166f),
-            new ArenaSite("downtown", "Downtown", "Flagler Street & Miami Avenue · old Miami's main street under the Downtown skyline", 2601f, 935f),
+            new ArenaSite("brickell", "Brickell", "All of Brickell · glass towers, the bayfront, the Scallywag Tower overhead", 1),
+            new ArenaSite("downtown", "Downtown", "All of Downtown · Flagler Street, Bayfront Park and the Downtown skyline", 2),
         };
 
         // Factions that can field a team, in menu order.
@@ -56,8 +68,26 @@ namespace ScallywagNights.Arena
         public static BotSkill Skill = BotSkill.Normal;
         public static bool Unrestricted;               // God Tier (Bully, Papo, Bob) may be picked and fielded
         public static TeamPick Home = new TeamPick(), Away = new TeamPick();
+        public static readonly ArenaClass[] Classes =
+        {
+            new ArenaClass { id = "assault", name = "Assault", blurb = "M4 carbine, pistol, knife, 2 frags. Good at every range.", primary = 3, secondary = 1, melee = 9, grenades = 2 },
+            new ArenaClass { id = "enforcer", name = "Enforcer", blurb = "AK-47, pistol, machete, 2 frags. Hits hard, kicks hard.", primary = 4, secondary = 1, melee = 10, grenades = 2 },
+            new ArenaClass { id = "breacher", name = "Breacher", blurb = "AA-12 shotgun, Uzi, machete, 3 frags. Clears rooms and corners.", primary = 6, secondary = 2, melee = 10, grenades = 3 },
+            new ArenaClass { id = "gunner", name = "Gunner", blurb = "M249 SAW, pistol, knife, 1 frag. A hundred rounds to hold a flag.", primary = 5, secondary = 1, melee = 9, grenades = 1, health = 1.15f },
+            new ArenaClass { id = "marksman", name = "Marksman", blurb = "Barrett M82, pistol, knife, 1 frag. Owns the long streets.", primary = 7, secondary = 1, melee = 9, grenades = 1 },
+            new ArenaClass { id = "demolition", name = "Demolition", blurb = "RPG with 5 rockets, Uzi, knife, 3 frags. Blasts groups off a flag.", primary = 8, secondary = 2, melee = 9, grenades = 3, rockets = 5 },
+            new ArenaClass { id = "blade", name = "Blade", blurb = "Machete, knife, pistol, 2 frags. Blades cut 50% deeper; 25% tougher.", primary = 10, secondary = 1, melee = 9, grenades = 2, health = 1.25f, bladeDamage = 1.5f },
+        };
+        public static ArenaClass PlayerClass = Classes[0];
+        public static ArenaClass RandomClass(System.Random r) => Classes[r.Next(Classes.Length)];
+
+        public static ArenaMode Mode = ArenaMode.Territory;
+        public static int FlagCount => Format == ArenaFormat.OneVsOne ? 3 : Format == ArenaFormat.TwoVsTwo ? 4 : 5;
+        public const float HoldTarget = 10 * 60f;      // Territory: first team to ten minutes of control wins
+        public const float TerritoryCap = 30 * 60f;    // ...or whoever has more when the half hour runs out
+        public static string ModeName => Mode == ArenaMode.Territory ? "Territory" : "Team deathmatch";
         public static int ScoreLimit => Format == ArenaFormat.OneVsOne ? 10 : Format == ArenaFormat.TwoVsTwo ? 15 : 25;
-        public const float TimeLimit = 8 * 60f;
+        public const float TimeLimit = 12 * 60f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset() { Pending = false; }   // a fresh Play never jumps straight into an old match

@@ -194,7 +194,7 @@ namespace ScallywagNights.Game
             }
             if (GameInput.Pause.WasPressedThisFrame()) Open(panel == Panel.None ? Panel.Pause : Panel.None);
             if (GameInput.Phone.WasPressedThisFrame() && panel != Panel.Pause) Open(panel == Panel.Phone ? Panel.None : Panel.Phone);
-            if (GameInput.Map.WasPressedThisFrame() && panel != Panel.Pause && (panel != Panel.Map || !atlasSearchFocused)) Open(panel == Panel.Map ? Panel.None : Panel.Map);
+            if (GameInput.Map.WasPressedThisFrame() && !Arena.ArenaMatch.Active && panel != Panel.Pause && (panel != Panel.Map || !atlasSearchFocused)) Open(panel == Panel.Map ? Panel.None : Panel.Map);
             if(panel==Panel.Map&&Mouse.current!=null)
             {
                 var mouse = Mouse.current;
@@ -300,9 +300,10 @@ namespace ScallywagNights.Game
             if (!arena) GUI.Label(new Rect(270, H - 52, 200, 30), "$" + GameState.Cash, big);
             if (wp)
             {
-                var d = wp.Def; string ammo = wp.Current == 0 ? "" : wp.Reloading ? "RELOADING" : $"{wp.ammo[wp.Current]} / {wp.reserve[wp.Current]}";
+                var d = wp.Def; string ammo = wp.Current == 0 || d.melee ? "" : wp.Reloading ? "RELOADING" : $"{wp.ammo[wp.Current]} / {wp.reserve[wp.Current]}";
                 GUI.Label(new Rect(W - 330, H - 78, 310, 30), d.name, new GUIStyle(big) { alignment = TextAnchor.MiddleRight });
                 GUI.Label(new Rect(W - 330, H - 48, 310, 26), ammo, new GUIStyle(mid) { alignment = TextAnchor.MiddleRight });
+                if (arena || wp.grenades > 0) GUI.Label(new Rect(W - 330, H - 104, 310, 24), $"FRAGS  {new string('●', Mathf.Min(wp.grenades, 6))}{new string('○', Mathf.Max(0, 3 - wp.grenades))}   G", new GUIStyle(small) { alignment = TextAnchor.MiddleRight });
                 if (wp.Current > 0 && panel == Panel.None && !pc.InputLocked && !pc.Frozen &&
                     Cursor.lockState == CursorLockMode.Locked && !PlayerVehicle.Driving && actor && !actor.dead)
                 {

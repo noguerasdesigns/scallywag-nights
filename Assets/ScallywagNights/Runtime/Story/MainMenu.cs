@@ -136,10 +136,15 @@ namespace ScallywagNights.Story
             Row(y, "ARENA");
             for (int i = 0; i < ArenaSetup.Sites.Length; i++) if (Chip(new Rect(x + i * 170, y - 4, 160, 32), ArenaSetup.Sites[i].name.ToUpper(), ArenaSetup.Site == ArenaSetup.Sites[i])) ArenaSetup.Site = ArenaSetup.Sites[i];
             GUI.Label(new Rect(x + 350, y, 560, 24), ArenaSetup.Site.blurb, small);
+            y += 46; Row(y, "MODE");
+            if (Chip(new Rect(x, y - 4, 160, 32), "TERRITORY", ArenaSetup.Mode == ArenaMode.Territory)) ArenaSetup.Mode = ArenaMode.Territory;
+            if (Chip(new Rect(x + 170, y - 4, 200, 32), "TEAM DEATHMATCH", ArenaSetup.Mode == ArenaMode.TeamDeathmatch)) ArenaSetup.Mode = ArenaMode.TeamDeathmatch;
             y += 46; Row(y, "FORMAT");
             var formats = new[] { ArenaFormat.OneVsOne, ArenaFormat.TwoVsTwo, ArenaFormat.FourVsFour }; var fl = new[] { "1 v 1", "2 v 2", "4 v 4" };
             for (int i = 0; i < 3; i++) if (Chip(new Rect(x + i * 120, y - 4, 110, 32), fl[i], ArenaSetup.Format == formats[i])) ArenaSetup.Format = formats[i];
-            GUI.Label(new Rect(x + 380, y, 520, 24), $"Team deathmatch · first to {ArenaSetup.ScoreLimit} · {ArenaSetup.TimeLimit / 60:0} min", small);
+            GUI.Label(new Rect(x + 380, y, 620, 24), ArenaSetup.Mode == ArenaMode.Territory
+                ? $"{ArenaSetup.FlagCount} random flags · first to {ArenaSetup.HoldTarget / 60:0}:00 of control · more flags, faster clock"
+                : $"Team deathmatch · first to {ArenaSetup.ScoreLimit} · {ArenaSetup.TimeLimit / 60:0} min", small);
 
             y += 46; Row(y, "YOUR SIDE");
             var sides = ArenaSetup.TeamFactions.Where(f => ArenaSetup.Roster(f, true).Count > 0).ToList();
@@ -199,12 +204,22 @@ namespace ScallywagNights.Story
             var sum = new Rect(1000, 140, 580, 300); NeonMenu.Fill(sum, new Color(.01f, .03f, .05f, .85f));
             string theirSide = opposition == "random" ? "a random gang" : opposition == "free" ? "free agents" : ArenaSetup.FactionName(opposition);
             GUI.Label(new Rect(sum.x + 20, sum.y + 16, sum.width - 40, 280),
-                $"<size=26><b>{ArenaSetup.Site.name} · {fl[System.Array.IndexOf(formats, ArenaSetup.Format)]}</b></size>\n\n" +
+                $"<size=26><b>{ArenaSetup.Site.name} · {ArenaSetup.ModeName} · {fl[System.Array.IndexOf(formats, ArenaSetup.Format)]}</b></size>\n\n" +
                 $"You: <b>{(me != null ? me.displayName : "pick a character")}</b>" + (ArenaSetup.Home.Mixed ? " with free agents" : $" with the {ArenaSetup.FactionName(ArenaSetup.Home.faction)}") +
-                $"\nAgainst: <b>{theirSide}</b>\nBots: {ArenaSetup.Skill}   ·   {(ArenaSetup.Unrestricted ? "Unrestricted" : "Standard")} rules\n\n" +
-                "<color=#9fdcf0>Tab shows the scoreboard. P pauses.</color>", body);
+                $" as <b>{ArenaSetup.PlayerClass.name}</b>\nAgainst: <b>{theirSide}</b>\nBots: {ArenaSetup.Skill}   ·   {(ArenaSetup.Unrestricted ? "Unrestricted" : "Standard")} rules\n\n" +
+                "<color=#9fdcf0>Tab scoreboard · M district map · H snitch · P pause.</color>", body);
             if (Chip(new Rect(1000, 470, 580, 64), "START MATCH", true, new Color(1f, .2f, .6f), me != null)) StartMatch();
             if (NeonMenu.Link(new Rect(1000, 560, 200, 27), "BACK")) page = Page.Main;
+
+            // class: the loadout you spawn with
+            GUI.Label(new Rect(1000, 610, 300, 24), "YOUR CLASS", head);
+            for (int i = 0; i < ArenaSetup.Classes.Length; i++)
+            {
+                var c = ArenaSetup.Classes[i];
+                if (Chip(new Rect(1000 + (i % 4) * 146, 642 + (i / 4) * 40, 140, 32), c.name.ToUpper(), ArenaSetup.PlayerClass == c)) ArenaSetup.PlayerClass = c;
+            }
+            GUI.Label(new Rect(1000, 730, 580, 44), ArenaSetup.PlayerClass.blurb, small);
+            GUI.Label(new Rect(1000, 772, 580, 80), "Q gun ↔ blade · G or middle mouse throws a frag · 0 rocket launcher (if you carry one).\nWalk over a fallen fighter's gear to take their weapons, ammo and frags.", small);
         }
     }
 }

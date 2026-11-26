@@ -22,6 +22,10 @@ namespace ScallywagNights.Game
             ["EW03"] = new Spec { muzzle = new Vector2(-.617f, .035f), grip = new Vector2(.004f, -.058f), rake = 17, gripR = .016f, support = new Vector2(-.26f, .03f), supportR = .036f },
             ["EW05"] = new Spec { muzzle = new Vector2(-.582f, .045f), grip = new Vector2(.004f, -.058f), rake = 17, gripR = .016f, support = new Vector2(-.36f, .022f), supportR = .045f },
             ["EW06"] = new Spec { muzzle = new Vector2(-.727f, .035f), grip = new Vector2(.004f, -.058f), rake = 17, gripR = .016f, support = new Vector2(-.30f, .03f), supportR = .036f },
+            // procedural (ProceduralWeapons): the launcher is shouldered like a long gun; blades are held in a fist, handle along the blade
+            ["RPG"] = new Spec { muzzle = new Vector2(-.84f, 0), grip = new Vector2(.06f, -.1f), rake = 15, gripR = .018f, support = new Vector2(-.2f, -.09f), supportR = .03f },
+            ["KNIFE"] = new Spec { muzzle = new Vector2(-.18f, 0), grip = new Vector2(.06f, 0), rake = 80, gripR = .014f, support = new Vector2(.06f, -.03f), supportR = .03f, pistol = true },
+            ["MACHETE"] = new Spec { muzzle = new Vector2(-.45f, 0), grip = new Vector2(.07f, 0), rake = 80, gripR = .015f, support = new Vector2(.07f, -.03f), supportR = .03f, pistol = true },
         };
         internal static bool TryGet(string art, out Spec s) => Specs.TryGetValue(art ?? "", out s);
         internal static Vector3 Local(Vector2 g) => new Vector3(-g.x, g.y, 0);
@@ -358,7 +362,7 @@ namespace ScallywagNights.Game
             internal bool BuildArt(string name, float length, int s = -2)
             {
                 if (!kit) { kit = Resources.Load<GameObject>("FirstPersonWeaponKit"); if (!kit) return false; }
-                var src = kit.transform.Find(name); if (!src) return false;
+                var src = kit.transform.Find(name); if (!src) src = ProceduralWeapons.Template(name); if (!src) return false;
                 if (!root) { root = new GameObject("Held weapon"); if (preview) root.hideFlags = HideFlags.HideAndDontSave; }
                 if (model) Kill(model.gameObject);
                 model = Object.Instantiate(src, root.transform, false); art = name; slot = s; fpShadow = false; equipStart = Time.time;

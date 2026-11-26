@@ -33,6 +33,27 @@ namespace ScallywagNights.World
         StreetScars streetScars;
         public int LoadedCells { get; private set; }
         public bool InitialAreaReady { get; private set; }
+
+        // A pinned area (an arena district): every cell touching it stays loaded with its colliders, wherever the focus is.
+        // Pin(x, z) says whether a ground point is in the area; the cells it touches are found by sampling.
+        public static System.Func<float, float, bool> Pin { get => pin; set { pin = value; pinnedKeys = null; } }
+        static System.Func<float, float, bool> pin; static HashSet<string> pinnedKeys;
+        public int PinnedTotal => pinnedKeys?.Count ?? 0;
+        public int PinnedReady { get { if (pinnedKeys == null) return 0; int n = 0; foreach (var k in pinnedKeys) if (cells.TryGetValue(k, out var c) && c.root != null && (c.colliders == null || c.hasColliders)) n++; return n; } }
+        bool Pinned(string key) => pinnedKeys != null && pinnedKeys.Contains(key);
+        void FindPinned()
+        {
+            if (pin == null) { pinnedKeys = null; return; }
+            if (pinnedKeys != null) return;
+            pinnedKeys = new HashSet<string>(); float cs = world.cellSize;
+            foreach (var info in world.cells)
+            {
+                bool hit = false;
+                for (int i = 0; i <= 4 && !hit; i++) for (int j = 0; j <= 4 && !hit; j++)
+                    hit = pin(info.x * cs + cs * i / 4f, -(info.z + 1) * cs + cs * j / 4f);
+                if (hit) pinnedKeys.Add(info.key);
+            }
+        }
         float nextScan;
 
         void Awake() { Instance = this; world = WorldData.Load(); mats = CityMaterials.Instance; Megacity.Load(); FloodDefenses.Load(world); streetScars = new StreetScars(world); }
@@ -57,12 +78,13 @@ namespace ScallywagNights.World
         void Scan()
         {
             var f = FocusPosition; float cs = world.cellSize;
-            int pending = 0, near = 0;
+            int pending = 0, near = 0; FindPinned();
             foreach (var info in world.cells)
             {
                 // Cell (x, z) covers Unity x in [x*cs, (x+1)*cs] and Unity z in [-(z+1)*cs, -z*cs].
                 float cx = (info.x + 0.5f) * cs, cz = -(info.z + 0.5f) * cs;
                 float d = Mathf.Max(0, Mathf.Max(Mathf.Abs(f.x - cx), Mathf.Abs(f.z - cz)) - cs * 0.5f);
+                if (Pinned(info.key)) d = Mathf.Min(d, loadRadius - 1);   // pinned cells stay loaded
                 cells.TryGetValue(info.key, out var cell);
                 if (d < loadRadius)
                 {
@@ -261,7 +283,7 @@ namespace ScallywagNights.World
             foreach (var c in cells.Values)
             {
                 if (c.root == null || c.colliders == null) continue;
-                bool want = c.bounds.SqrDistance(new Vector3(f.x, c.bounds.center.y, f.z)) < colliderRadius * colliderRadius;
+                bool want = Pinned(c.key) || c.bounds.SqrDistance(new Vector3(f.x, c.bounds.center.y, f.z)) < colliderRadius * colliderRadius;
                 if (want == c.hasColliders) continue;
                 if (want && cooked++ > 1) continue;
                 foreach (var mc in c.colliders) { if (want && mc.sharedMesh == null) mc.sharedMesh = mc.GetComponent<MeshFilter>().sharedMesh; mc.enabled = want; }

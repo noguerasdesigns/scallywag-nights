@@ -370,6 +370,25 @@ namespace ScallywagNights
         public static string Snitch() { var gb = GameBootstrap.Instance; return gb ? Game.Police.Snitch(gb.Player.GetComponent<Game.Actor>()) : "no player"; }
         public static string PoliceUnits() => Game.Police.Status();
         public static string HealthOf(string id) { foreach (var a in Game.Actor.All) if (a && a.characterId == id) return $"{id} hp {a.health:F0}/{a.maxHealth:F0} invincible {a.invincible} dead {a.dead}"; return "none " + id; }
+        public static string ArenaMode(string mode) { Arena.ArenaSetup.Mode = mode == "tdm" ? Arena.ArenaMode.TeamDeathmatch : Arena.ArenaMode.Territory; return Arena.ArenaSetup.ModeName; }
+        public static string ArenaGoFlag(int i) => Arena.ArenaMatch.Instance ? Arena.ArenaMatch.Instance.TestGoFlag(i) : "no match";
+        public static string ArenaControl(int team, float seconds) { if (Arena.ArenaMatch.Instance) Arena.ArenaMatch.Instance.TestControl(team, seconds); return ArenaStatus(); }
+        public static string ArenaClass(string id) { var c = System.Array.Find(Arena.ArenaSetup.Classes, k => k.id == id); if (c != null) Arena.ArenaSetup.PlayerClass = c; return Arena.ArenaSetup.PlayerClass.name; }
+        public static string Frag() { var gb = GameBootstrap.Instance; var w = gb ? gb.Player.GetComponent<Game.PlayerWeapons>() : null; return w ? w.TestThrow() : "no player"; }
+        public static string Equip(int slot) { var gb = GameBootstrap.Instance; var w = gb ? gb.Player.GetComponent<Game.PlayerWeapons>() : null; return w ? w.TestEquip(slot) : "no player"; }
+        public static string Loot() { var sb = new System.Text.StringBuilder($"{Arena.LootBag.All.Count} bags: "); foreach (var b in Arena.LootBag.All) if (b) sb.Append($"[{b.owner} @ {b.transform.position.x:0},{b.transform.position.z:0}: {b.Summary}] "); return sb.ToString(); }
+        public static string GoLoot() { var gb = GameBootstrap.Instance; var b = Arena.LootBag.All.Count > 0 ? Arena.LootBag.All[0] : null; if (!b || !gb) return "no bag"; gb.Player.Teleport(b.transform.position + Vector3.up * .3f, 0); return "at " + b.owner + "'s gear"; }
+        public static string Gear() { var gb = GameBootstrap.Instance; var w = gb ? gb.Player.GetComponent<Game.PlayerWeapons>() : null; if (!w) return "no player"; var sb = new System.Text.StringBuilder($"holding {w.Def.name}, frags {w.grenades}: "); for (int i = 1; i < Game.PlayerWeapons.Defs.Length; i++) if (w.owned[i]) sb.Append($"{Game.PlayerWeapons.Defs[i].name} {w.ammo[i]}/{w.reserve[i]}; "); return sb.ToString(); }
+        // Test: a blast `ahead` m in front of the camera, then the game freezes `freezeAfter` s later so a screenshot catches it (Resume to go on).
+        public static string Boom(float ahead, float freezeAfter)
+        {
+            var gb = GameBootstrap.Instance; var cam = Camera.main; if (!gb || !cam) return "no player";
+            var f = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized; var at = gb.Player.transform.position + f * ahead + Vector3.up * .3f;
+            Game.Explosives.Explode(at, Game.Explosives.RocketRadius, 0, null);
+            if (freezeAfter > 0) { Time.timeScale = 0; Game.ExplosionFx.Last.hold = freezeAfter; Game.ExplosionFx.Last.Pose(freezeAfter); } return "boom at " + at;
+        }
+        static System.Collections.IEnumerator FreezeLater(float s) { yield return new WaitForSecondsRealtime(s); Time.timeScale = 0; }
+        public static string Resume() { Time.timeScale = 1; foreach (var fx in Object.FindObjectsByType<Game.ExplosionFx>(FindObjectsSortMode.None)) Object.Destroy(fx.gameObject); return "running"; }
         public static string ArenaEnd() { if (Arena.ArenaMatch.Instance) Arena.ArenaMatch.Instance.TestEnd(); return ArenaStatus(); }
         public static string FireAt(int weapon, float seconds) { var gb = GameBootstrap.Instance; var w = gb.Player.GetComponent<ScallywagNights.Game.PlayerWeapons>(); if (w == null) return "no weapons"; w.Select(weapon); gb.StartCoroutine(AimLoop(seconds)); return "firing " + w.Def.name; }
         public static string SkydeckMusic() => "now playing: " + (World.Skydeck.NowPlaying ?? "nothing");

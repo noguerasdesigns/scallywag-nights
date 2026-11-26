@@ -30,7 +30,7 @@ namespace ScallywagNights.Game
         void Update()
         {
             if (!an || gunLayer < 0) return;
-            bool armed = wp.Current > 0 && !me.dead && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && !pc.Flying;
+            bool armed = wp.Current > 0 && !wp.Def.melee && !me.dead && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && !pc.Flying;
             bool pistol = armed && WeaponGrip.TryGet(FirstPersonWeapon.ArtFor(wp.Current), out var spec) && spec.pistol;
             an.SetBool(Armed, armed); an.SetBool(Pistol, pistol); an.SetBool(Firing, armed && Time.time - lastShot < .22f);
             // a pistol at the low ready is just carried (the idle arms); raised to aim or fire, the two-handed stance takes over
