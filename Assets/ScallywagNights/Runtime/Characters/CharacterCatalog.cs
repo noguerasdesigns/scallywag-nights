@@ -51,6 +51,8 @@ namespace ScallywagNights.Characters
             if (e == null || e.prefab == null) { Debug.LogWarning("[cast] missing character " + id); return null; }
             var go = Instantiate(e.prefab, position, rotation, parent);
             go.name = e.displayName;
+            if (RigFacing.IsBackward(e, this)) RigFacing.Fix(go);   // models rigged facing away from their skeleton
+            if (RigFacing.HasPosedArms(e, this)) go.AddComponent<RigNotes>().posedArms = true;
             var custom = CustomCharacters.Find(id);
             if (custom != null)
             {

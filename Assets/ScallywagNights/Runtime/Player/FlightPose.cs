@@ -51,6 +51,9 @@ namespace ScallywagNights.Player
                     for (int k = 1; k <= 3; k++) list.Add((M($"{side} {f} {k} Stretched"), f == "Thumb" ? -.2f : -.9f, false));
             }
             reach = list.FindAll(x => x.Item1 >= 0).ToArray();
+            // a model whose arm bones aren't inside its arms keeps the clip's arms (raising them tears the skin)
+            var notes = a.GetComponentInParent<Characters.RigNotes>();
+            if (notes && notes.posedArms) reach = new (int, float, bool)[0];
             var legs = new System.Collections.Generic.List<(int, float, bool)>
             {
                 (M("Left Upper Leg Front-Back"), -.08f, true), (M("Right Upper Leg Front-Back"), 0f, true),
@@ -59,40 +62,6 @@ namespace ScallywagNights.Player
             };
             legsOut = legs.FindAll(x => x.Item1 >= 0).ToArray();
             headNod = M("Head Nod Down-Up"); neckNod = M("Neck Nod Down-Up");
-            // Some auto-rigged bodies face the other way from their own skeleton (the mesh's toes point back along the
-            // bones' forward). Everything "front" is then mirrored: find out from the bind pose and flip to suit.
-            mirrored = MeshFacesBack(a);
-        }
-        bool mirrored;
-        /// <summary>True when the character's mesh faces the opposite way to its skeleton: for tests.</summary>
-        public bool Mirrored => mirrored;
-
-        // True when the mesh faces the opposite way to the skeleton's front (bind pose, mesh space). The skeleton's front
-        // comes from its hips (right hip to the right of the left, as the humanoid mapping names them).
-        static bool MeshFacesBack(Animator a)
-        {
-            var lHip = a.GetBoneTransform(HumanBodyBones.LeftUpperLeg); var rHip = a.GetBoneTransform(HumanBodyBones.RightUpperLeg);
-            var hips = a.GetBoneTransform(HumanBodyBones.Hips); var head = a.GetBoneTransform(HumanBodyBones.Head);
-            foreach (var r in a.GetComponentsInChildren<SkinnedMeshRenderer>(true))
-            {
-                var m = r.sharedMesh; if (!m || !m.isReadable || r.bones == null) continue;
-                int li = System.Array.IndexOf(r.bones, lHip), ri = System.Array.IndexOf(r.bones, rHip), hi = System.Array.IndexOf(r.bones, hips), di = System.Array.IndexOf(r.bones, head);
-                if (li < 0 || ri < 0 || hi < 0 || di < 0) continue;
-                var bp = m.bindposes; Vector3 J(int i) => bp[i].inverse.MultiplyPoint3x4(Vector3.zero);
-                // the mesh's own axes may not be Y-up: take up and across from the bones
-                var up = (J(di) - J(hi)).normalized; var across = Vector3.ProjectOnPlane(J(ri) - J(li), up).normalized;
-                var boneFwd = Vector3.Cross(across, up);
-                // the seat: skin weighted mainly to the hips bulges behind the hip joint (the buttocks) on a body that
-                // faces the way its skeleton does
-                var v = m.vertices; var bw = m.boneWeights; Vector3 sum = Vector3.zero; int n = 0;
-                for (int k = 0; k < v.Length && k < bw.Length; k++) if (bw[k].boneIndex0 == hi && bw[k].weight0 > .6f) { sum += v[k] - J(hi); n++; }
-                if (n < 20) continue;
-                var seat = Vector3.ProjectOnPlane(sum / n, up);
-                bool back = Vector3.Dot(seat, boneFwd) > 0;
-                if (back) Debug.Log($"[flight] {a.name}: the mesh faces away from its skeleton; the flight posture is mirrored to suit");
-                return back;
-            }
-            return false;
         }
 
         void LateUpdate()
@@ -117,18 +86,18 @@ namespace ScallywagNights.Player
 
             handler.GetHumanPose(ref pose);
             // body: set it (in the rig's own space) so the head leads, `pitch` from upright, and the face toward the
-            // ground ahead; for a mirrored rig the skeleton's front is the mesh's back
+            // ground ahead
             var headward = Quaternion.AngleAxis(pitch, Vector3.right) * Vector3.up;
             var belly = Quaternion.AngleAxis(pitch, Vector3.right) * Vector3.forward;
-            var target = Quaternion.LookRotation(mirrored ? -belly : belly, headward);
+            var target = Quaternion.LookRotation(belly, headward);
             pose.bodyRotation = Quaternion.Slerp(pose.bodyRotation, target, active);
             // limbs
-            foreach (var (i, val, fb) in reach) pose.muscles[i] = Mathf.Lerp(pose.muscles[i], fb && mirrored ? -val : val, w);
-            foreach (var (i, val, fb) in legsOut) pose.muscles[i] = Mathf.Lerp(pose.muscles[i], fb && mirrored ? -val : val, w);
+            foreach (var (i, val, fb) in reach) pose.muscles[i] = Mathf.Lerp(pose.muscles[i], val, w);
+            foreach (var (i, val, fb) in legsOut) pose.muscles[i] = Mathf.Lerp(pose.muscles[i], val, w);
             // head up along the flight: more lift the more level the body
             float lift = Mathf.Clamp01(pitch / 80f) * active;
-            if (headNod >= 0) pose.muscles[headNod] = Mathf.Lerp(pose.muscles[headNod], mirrored ? -1f : 1f, lift);
-            if (neckNod >= 0) pose.muscles[neckNod] = Mathf.Lerp(pose.muscles[neckNod], mirrored ? -.8f : .8f, lift);
+            if (headNod >= 0) pose.muscles[headNod] = Mathf.Lerp(pose.muscles[headNod], 1f, lift);
+            if (neckNod >= 0) pose.muscles[neckNod] = Mathf.Lerp(pose.muscles[neckNod], .8f, lift);
             handler.SetHumanPose(ref pose);
         }
     }

@@ -404,7 +404,7 @@ namespace ScallywagNights
         public static string Optic(int slot, int type) { var p = Game.FirstPersonPreset.For(slot); p.optic = (Game.OpticType)type; PlayerPrefs.SetInt("fp.optic" + slot, type); return Game.FirstPersonPreset.OpticName(p.optic); }
         public static string AimFor(float seconds) { var gb = GameBootstrap.Instance; if (!gb) return "no player"; Player.PlayerController.TestAimUntil = Time.time + seconds; return "aiming"; }
         public static string Letters() => World.Lettering.Dump(System.IO.Path.Combine(Application.dataPath, "../Bridge/atlas.png"));
-        public static string FlightPose() { var gb = GameBootstrap.Instance; var f = gb ? gb.Player.GetComponent<Player.FlightPose>() : null; return f ? $"flying {gb.Player.Flying} reach {f.Weight:0.00} pitch {f.Pitch:0} mirrored {f.Mirrored}" : "no pose"; }
+        public static string FlightPose() { var gb = GameBootstrap.Instance; var f = gb ? gb.Player.GetComponent<Player.FlightPose>() : null; return f ? $"flying {gb.Player.Flying} reach {f.Weight:0.00} pitch {f.Pitch:0}" : "no pose"; }
         public static string Stick(float x, float y, float seconds) { Player.PlayerController.TestMove = new Vector2(x, y); Player.PlayerController.TestMoveUntil = Time.time + seconds; return "stick"; }
         // Follows the player with a camera from the side (yaw offset in degrees, metres away): for poses in motion.
         public static string SideView(float offset, float metres) => SideViewUp(offset, metres, .15f);
@@ -457,6 +457,27 @@ namespace ScallywagNights
             yield return new WaitForEndOfFrame();
             var t = ScreenCapture.CaptureScreenshotAsTexture();
             System.IO.File.WriteAllBytes(System.IO.Path.Combine(Application.dataPath, "../Bridge/" + file), t.EncodeToPNG()); Object.Destroy(t);
+        }
+        // Character lineup for facing checks: spawns catalogue characters (page of 8) in a row in front of the camera,
+        // each turned to face it, and points the camera at them.
+        static GameObject lineup;
+        public static string Lineup(int page)
+        {
+            var gb = GameBootstrap.Instance; var cat = Characters.CharacterCatalog.Instance; if (!gb || !cat) return "no game";
+            if (lineup) Object.Destroy(lineup); lineup = new GameObject("Lineup");
+            var list = cat.characters.FindAll(c => c != null && c.prefab);
+            var t = gb.Player.transform; var basePos = t.position + t.forward * 5.5f; var across = t.right; var ids = new System.Text.StringBuilder();
+            int from = page * 8, n = Mathf.Min(8, list.Count - from);
+            for (int i = 0; i < n; i++)
+            {
+                var e = list[from + i]; var pos = basePos + across * ((i - (n - 1) / 2f) * 1.05f);
+                var go = cat.Spawn(e.id, pos, Quaternion.LookRotation(-t.forward), lineup.transform); ids.Append(i).Append(':').Append(e.id).Append(' ');
+                if (go) foreach (var c in go.GetComponentsInChildren<Collider>()) c.enabled = false;
+            }
+            var brain = Camera.main.GetComponent<Unity.Cinemachine.CinemachineBrain>(); if (brain) brain.enabled = false;
+            var side = Camera.main.GetComponent<SideCam>(); if (side) Object.Destroy(side);
+            var eye = t.position + Vector3.up * 1.2f + t.forward * .8f; Camera.main.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(basePos + Vector3.up * .9f - eye));
+            return $"{list.Count} characters; page {page}: {ids}";
         }
         public static string Where() { var gb = GameBootstrap.Instance; if (!gb) return "no player"; var c = Camera.main; return $"player {gb.Player.transform.position} yaw {gb.Player.Yaw:0} cam {(c ? c.transform.position + " fwd " + c.transform.forward : "none")}"; }
         public static string HitPlayer(float amount, float yawFrom) { var gb = GameBootstrap.Instance; if (!gb) return "no"; var me = gb.Player.GetComponent<Game.Actor>(); var src = new GameObject("Test attacker").AddComponent<Game.Actor>(); src.transform.position = me.transform.position + Quaternion.Euler(0, yawFrom, 0) * Vector3.forward * 6; me.Damage(amount, src); Object.Destroy(src.gameObject, .1f); return $"hp {me.health:0} armor {me.armor:0}"; }
