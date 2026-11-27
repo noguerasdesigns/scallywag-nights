@@ -404,6 +404,60 @@ namespace ScallywagNights
         public static string Optic(int slot, int type) { var p = Game.FirstPersonPreset.For(slot); p.optic = (Game.OpticType)type; PlayerPrefs.SetInt("fp.optic" + slot, type); return Game.FirstPersonPreset.OpticName(p.optic); }
         public static string AimFor(float seconds) { var gb = GameBootstrap.Instance; if (!gb) return "no player"; Player.PlayerController.TestAimUntil = Time.time + seconds; return "aiming"; }
         public static string Letters() => World.Lettering.Dump(System.IO.Path.Combine(Application.dataPath, "../Bridge/atlas.png"));
+        public static string FlightPose() { var gb = GameBootstrap.Instance; var f = gb ? gb.Player.GetComponent<Player.FlightPose>() : null; return f ? $"flying {gb.Player.Flying} reach {f.Weight:0.00} pitch {f.Pitch:0} mirrored {f.Mirrored}" : "no pose"; }
+        public static string Stick(float x, float y, float seconds) { Player.PlayerController.TestMove = new Vector2(x, y); Player.PlayerController.TestMoveUntil = Time.time + seconds; return "stick"; }
+        // Follows the player with a camera from the side (yaw offset in degrees, metres away): for poses in motion.
+        public static string SideView(float offset, float metres) => SideViewUp(offset, metres, .15f);
+        public static string SideViewUp(float offset, float metres, float height)
+        {
+            var gb = GameBootstrap.Instance; if (!gb) return "no player";
+            foreach (var v in Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsSortMode.None))
+                if (v.profile && v.profile.TryGet<UnityEngine.Rendering.HighDefinition.DepthOfField>(out var dof)) dof.active = false;   // sharp close-ups
+            var brain = Camera.main.GetComponent<Unity.Cinemachine.CinemachineBrain>(); if (brain) brain.enabled = false;
+            var f = Camera.main.GetComponent<SideCam>() ?? Camera.main.gameObject.AddComponent<SideCam>(); f.target = gb.Player.transform; f.offset = offset; f.metres = metres; f.height = height;
+            return "following";
+        }
+        [DefaultExecutionOrder(20000)]
+        sealed class SideCam : MonoBehaviour
+        {
+            internal Transform target; internal float offset, metres, height;
+            void LateUpdate()
+            {
+                if (!target) return; var an = target.GetComponentInChildren<Animator>(); var hip = an && an.isHuman ? an.GetBoneTransform(HumanBodyBones.Hips) : null;
+                var c = hip ? hip.position + target.forward * .3f : target.position + Vector3.up * 1.0f;   // level with the body
+                var eye = c + Quaternion.Euler(0, target.eulerAngles.y + offset, 0) * Vector3.forward * metres + Vector3.up * height;
+                transform.SetPositionAndRotation(eye, Quaternion.LookRotation(c - eye, Mathf.Abs(height) > metres * 2 ? target.forward : Vector3.up));
+            }
+        }
+        public static string FlyHold(int on) { Player.FlightPose.TestHold = on != 0; return "hold " + (on != 0); }
+        // Bone positions in the player's frame (x right, y up, z forward), metres from the feet: for pose checks.
+        public static string Bones()
+        {
+            var gb = GameBootstrap.Instance; var a = gb ? gb.Player.animator : null; if (!a || !a.isHuman) return "no rig";
+            var t = gb.Player.transform; var sb = new System.Text.StringBuilder($"anim local {a.transform.localEulerAngles} scale {a.transform.lossyScale} hipsFwd {t.InverseTransformDirection(a.GetBoneTransform(HumanBodyBones.Hips).forward)} bodyFwd {t.InverseTransformDirection(a.bodyRotation * Vector3.forward)} ");
+            foreach (var b in new[] { HumanBodyBones.Hips, HumanBodyBones.Head, HumanBodyBones.LeftHand, HumanBodyBones.RightHand, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot, HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.Chest })
+            { var x = a.GetBoneTransform(b); if (x) { var l = t.InverseTransformPoint(x.position); sb.Append($"{b} ({l.x:0.00},{l.y:0.00},{l.z:0.00}) "); } }
+            return sb.ToString();
+        }
+        public static string Rigs()
+        {
+            var gb = GameBootstrap.Instance; if (!gb) return "no player"; var sb = new System.Text.StringBuilder($"pc.animator {(gb.Player.animator ? gb.Player.animator.name : "none")} | ");
+            foreach (var an in gb.Player.GetComponentsInChildren<Animator>(true)) sb.Append($"anim {an.name} human {an.isHuman} enabled {an.enabled} active {an.gameObject.activeInHierarchy} | ");
+            foreach (var r in gb.Player.GetComponentsInChildren<SkinnedMeshRenderer>(true)) sb.Append($"smr {r.name} root {(r.rootBone ? r.rootBone.name + "<" + r.rootBone.parent?.name : "-")} on {r.enabled && r.gameObject.activeInHierarchy} | ");
+            return sb.ToString();
+        }
+        public static string FlightPoseOff(int on) { Player.FlightPose.TestOff = on != 0; return "pose off " + (on != 0); }
+        // Captures the real game frame at the end of a frame (what the player sees, HUD included).
+        public static string Capture(string file)
+        {
+            var gb = GameBootstrap.Instance; if (!gb) return "no game"; gb.StartCoroutine(CaptureAtEnd(file)); return "capturing";
+        }
+        static System.Collections.IEnumerator CaptureAtEnd(string file)
+        {
+            yield return new WaitForEndOfFrame();
+            var t = ScreenCapture.CaptureScreenshotAsTexture();
+            System.IO.File.WriteAllBytes(System.IO.Path.Combine(Application.dataPath, "../Bridge/" + file), t.EncodeToPNG()); Object.Destroy(t);
+        }
         public static string Where() { var gb = GameBootstrap.Instance; if (!gb) return "no player"; var c = Camera.main; return $"player {gb.Player.transform.position} yaw {gb.Player.Yaw:0} cam {(c ? c.transform.position + " fwd " + c.transform.forward : "none")}"; }
         public static string HitPlayer(float amount, float yawFrom) { var gb = GameBootstrap.Instance; if (!gb) return "no"; var me = gb.Player.GetComponent<Game.Actor>(); var src = new GameObject("Test attacker").AddComponent<Game.Actor>(); src.transform.position = me.transform.position + Quaternion.Euler(0, yawFrom, 0) * Vector3.forward * 6; me.Damage(amount, src); Object.Destroy(src.gameObject, .1f); return $"hp {me.health:0} armor {me.armor:0}"; }
         public static string ArenaEnd() { if (Arena.ArenaMatch.Instance) Arena.ArenaMatch.Instance.TestEnd(); return ArenaStatus(); }

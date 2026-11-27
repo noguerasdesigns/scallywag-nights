@@ -103,7 +103,7 @@ namespace ScallywagNights.Game
         }
 
         bool CanUseWeapons => !World.SafeHavens.Contains(transform.position) && !pc.InputLocked && !pc.Frozen && !me.dead &&
-            (Cursor.lockState == CursorLockMode.Locked || Time.time < TestFireUntil || Time.time < PlayerController.TestAimUntil) && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon;
+            (Cursor.lockState == CursorLockMode.Locked || Time.time < TestFireUntil || Time.time < PlayerController.TestAimUntil) && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && !FlightPose.Reaching;
 
         void Update()
         {
@@ -156,9 +156,9 @@ namespace ScallywagNights.Game
             poseRecoil = Mathf.MoveTowards(poseRecoil, 0, Time.deltaTime * 48f);
             bloom = Mathf.MoveTowards(bloom, 0, Time.deltaTime * (Def.auto ? 1.6f : 2.4f));
             // The gun stays in the hands whenever one is selected (not only while the mouse is captured); firing still needs `armed`.
-            bool bladeOut = Current > 0 && Def.melee && !me.dead && !pc.Frozen && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && (!rig || !rig.Override) && camera && !(rig && rig.FirstPerson);
+            bool bladeOut = Current > 0 && Def.melee && !me.dead && !pc.Frozen && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && !FlightPose.Reaching && (!rig || !rig.Override) && camera && !(rig && rig.FirstPerson);
             if (bladeOut) blade.Show(pc.animator, Current); else blade.Hide();
-            bool show = Current > 0 && !Def.melee && !me.dead && !pc.Frozen && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && (!rig || !rig.Override) && camera;
+            bool show = Current > 0 && !Def.melee && !me.dead && !pc.Frozen && !PlayerVehicle.Driving && !PlayerActions.HidesWeapon && !FlightPose.Reaching && (!rig || !rig.Override) && camera;
             held.reload = Reloading ? 1 - (reloadUntil - Time.time) / Def.reload : 0; held.trigger = fire || Time.time - lastShotAt < .25f ? 1 : 0;
             bool holding = show && held.Hold(pc.animator, transform, camera.transform.forward, Current, fire ? 1f : Mathf.Max(poseWeight, .25f), gun, rig && rig.FirstPerson);
             if (!show) held.Hide();

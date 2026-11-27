@@ -22,8 +22,8 @@ namespace ScallywagNights.Player
         public bool Crouching { get; private set; }
         public void SetCrouching(bool on) { Crouching = on && !Flying; }
         public bool Aiming { get; private set; }
-        public static float TestAimUntil;   // test hook (Diagnostics.Arm): hold the aim button until this time
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetTestHooks() { TestAimUntil = 0; }   // never carried into the next Play session
+        public static float TestAimUntil, TestMoveUntil; public static Vector2 TestMove;   // TestMove: stick input until TestMoveUntil   // test hook (Diagnostics.Arm): hold the aim button until this time
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetTestHooks() { TestAimUntil = 0; TestMoveUntil = 0; }   // never carried into the next Play session
         public bool InputLocked { get; set; }
         public bool LookLocked { get; set; }
         public bool Frozen { get; set; }
@@ -43,6 +43,7 @@ namespace ScallywagNights.Player
         void Awake()
         {
             cc = GetComponent<CharacterController>();
+            if (!GetComponent<FlightPose>()) gameObject.AddComponent<FlightPose>();
             GameInput.Ensure();
             Yaw = transform.eulerAngles.y;
         }
@@ -60,6 +61,7 @@ namespace ScallywagNights.Player
                 if (!LuxuryMarina.OnVessel(transform.position) && CityStreamer.Instance != null && !CityStreamer.Instance.HasGroundNear(transform.position)) return;
             }
             Vector2 move = InputLocked ? Vector2.zero : GameInput.Move.ReadValue<Vector2>();
+            if (Time.time < TestMoveUntil) move = TestMove;   // test hook (Diagnostics.Stick)
             if (!InputLocked && GameInput.Fly.WasPressedThisFrame()) SetFlying(!Flying);
             if (!InputLocked && GameInput.Crouch.WasPressedThisFrame() && !Flying) Crouching = !Crouching;
             bool sprintHeld = !InputLocked && GameInput.Sprint.IsPressed();
@@ -122,9 +124,10 @@ namespace ScallywagNights.Player
 
             if (animator)
             {
-                // Lean into flight like the original: upright when hovering, nearly level at full boost.
+                // Flight posture (pitch, arms, legs, head) is FlightPose's: the fly clip already lays some rigs level, so a
+                // lean of the whole model here would tip them head-down. Only the bank into turns stays.
                 var local = transform.InverseTransformDirection(horizontal);
-                float lean = Flying ? Mathf.Clamp(local.z / flyBoost, -1f, 1f) * 62f + Mathf.Clamp(-velocity.y, -10, 10) : 0;
+                float lean = 0;
                 float bank = Flying ? Mathf.Clamp(-local.x / flySpeed, -1f, 1f) * 18f : 0;
                 var mt = animator.transform;
                 mt.localRotation = Quaternion.Slerp(mt.localRotation, Quaternion.Euler(lean, 0, bank), 1 - Mathf.Exp(-6 * dt));
