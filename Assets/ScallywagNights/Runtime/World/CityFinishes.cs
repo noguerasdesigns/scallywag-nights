@@ -111,13 +111,13 @@ namespace ScallywagNights.World
                     {
                         float stones = Mathf.Pow(Noise(x, y, 3, size, 91), 3f);                     // light aggregate chips
                         float puddleField = Fbm(x, y, size / 4, 4, 404);
-                        float puddle = Mathf.SmoothStep(.60f, .66f, puddleField);                    // standing water
-                        float damp = Mathf.SmoothStep(.46f, .62f, puddleField);                      // wet halo round it
+                        float puddle = Edge(.70f, .74f, puddleField);                    // standing water (a few, in the dips)
+                        float damp = Edge(.62f, .72f, puddleField);                      // wet halo round it
                         float crackField = Fbm(x, y, size / 8, 3, 515);
-                        float crack = Mathf.Clamp01(1f - Mathf.Abs(crackField - .5f) / .006f) * Mathf.SmoothStep(.45f, .7f, Fbm(x, y, size / 4, 2, 77));
-                        float oil = Mathf.SmoothStep(.70f, .78f, Fbm(x, y, size / 16, 3, 616));
-                        float patch = Mathf.SmoothStep(.72f, .74f, Noise(x, y, size / 8, size, 818));  // patched repair squares
-                        tint = .085f + grit * .06f + stones * .09f + broad * .05f + patch * .025f;
+                        float crack = Mathf.Clamp01(1f - Mathf.Abs(crackField - .5f) / .006f) * Edge(.45f, .7f, Fbm(x, y, size / 4, 2, 77));
+                        float oil = Edge(.70f, .78f, Fbm(x, y, size / 16, 3, 616));
+                        float patch = Edge(.72f, .74f, Noise(x, y, size / 8, size, 818));  // patched repair squares
+                        tint = .24f + grit * .07f + stones * .10f + broad * .06f + patch * .03f;   // aged asphalt reads mid-grey in daylight
                         tint *= 1f - .45f * damp - .25f * oil; tint *= 1f - .65f * crack;
                         roughness = Mathf.Lerp(.78f - broad * .12f, .32f, damp);
                         roughness = Mathf.Lerp(roughness, .03f, puddle); roughness = Mathf.Lerp(roughness, .25f, oil * (1 - puddle)); roughness = Mathf.Max(roughness, crack * .9f);
@@ -154,11 +154,13 @@ namespace ScallywagNights.World
                     case Finish.Turf:
                     {
                         float blades = Noise(x, y, 1, size, 141) * .5f + Noise(x, y, 2, size, 151) * .5f;
-                        float bare = Mathf.SmoothStep(.62f, .74f, Fbm(x, y, size / 8, 3, 161));      // worn, muddy patches
-                        tint = .12f + broad * .07f + blades * .09f;
-                        roughness = Mathf.Lerp(.86f, .55f, bare * .6f);
+                        float bare = Edge(.74f, .84f, Fbm(x, y, size / 8, 3, 161));      // the odd worn patch
+                        float stripe = Mathf.Repeat(u * 12f, 1f) < .5f ? 1.025f : .975f;             // faint mowing stripes, ~1.2 m
+                        tint = (.86f + broad * .18f + blades * .16f) * stripe;
+                        roughness = Mathf.Lerp(.82f, .7f, bare);
                         heights[i] = blades * .3f + pores * .1f;
-                        r = Mathf.Lerp(.62f, 1.25f, bare); g = Mathf.Lerp(1f, .95f, bare); b = Mathf.Lerp(.45f, .78f, bare);
+                        // kept St Augustine lawn ~ sRGB (.22 .33 .12); bare earth (.46 .41 .32)
+                        r = Mathf.Lerp(.22f, .46f, bare); g = Mathf.Lerp(.33f, .41f, bare); b = Mathf.Lerp(.12f, .32f, bare);
                         break;
                     }
                     case Finish.Sidewalk:
@@ -166,11 +168,11 @@ namespace ScallywagNights.World
                         const int slabs = 4;                                                     // 4 x 4 flags per tile (1 m flags at 4 m tiling)
                         float fu = u * slabs, fv = v * slabs; int su = (int)fu, sv = (int)fv;
                         float du = Mathf.Min(fu - su, 1 - (fu - su)), dv = Mathf.Min(fv - sv, 1 - (fv - sv));
-                        float joint = 1f - Mathf.SmoothStep(.008f, .022f, Mathf.Min(du, dv));
+                        float joint = 1f - Edge(.008f, .022f, Mathf.Min(du, dv));
                         float slab = Noise(su * 7, sv * 13, 1, 4096, 222);                      // each flag its own pour
                         float gum = Mathf.Pow(Noise(x, y, 2, size, 333), 14f) > .35f ? 1f : 0f;
-                        float damp = Mathf.SmoothStep(.6f, .7f, Fbm(x, y, size / 4, 3, 444));
-                        tint = (.40f + slab * .09f + broad * .10f + grit * .06f) * (1f - joint * .45f) * (1f - gum * .35f) * (1f - damp * .3f);
+                        float damp = Edge(.6f, .7f, Fbm(x, y, size / 4, 3, 444));
+                        tint = (.56f + slab * .08f + broad * .07f + grit * .05f) * (1f - joint * .4f) * (1f - gum * .3f) * (1f - damp * .25f);
                         roughness = Mathf.Lerp(.78f + grit * .1f, .4f, damp); roughness = Mathf.Max(roughness, joint * .9f);
                         heights[i] = grit * .12f + pores * .1f - joint * .5f + gum * .1f;
                         b = 1.02f;
@@ -179,7 +181,7 @@ namespace ScallywagNights.World
                     case Finish.Apron:
                     {
                         float wear = Noise(x, y, 16, size, 207) * .6f + broad * .4f;
-                        tint = .30f + wear * .24f + grit * .07f; roughness = .68f + wear * .16f; heights[i] = grit * .13f + pores * .08f;
+                        tint = .42f + wear * .2f + grit * .06f; roughness = .68f + wear * .16f; heights[i] = grit * .13f + pores * .08f;
                         break;
                     }
                     default:
@@ -207,6 +209,11 @@ namespace ScallywagNights.World
             }
             return new Maps(Upload("color", colors, false), Upload("normal", normals, true), Upload("mask", masks, true));
         }
+
+        // A soft threshold, as the shader smoothstep(e0, e1, x): 0 below e0, 1 above e1. (Mathf.SmoothStep(a, b, t) is an
+        // interpolation from a to b, not a threshold: used as one, every mask here came out a near-constant, so lawns were
+        // all bare earth and every street and flag was uniformly wet and dark.)
+        static float Edge(float e0, float e1, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(e0, e1, x));
 
         static float Noise(int x, int y, int step, int size, uint seed)
         {

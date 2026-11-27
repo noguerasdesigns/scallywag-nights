@@ -170,9 +170,27 @@ namespace ScallywagNights.World
 
         void Update()
         {
+            Cloak();
             if (!poolSurface) return;
             float time = Time.time;
             poolSurface.SetTextureOffset("_BaseColorMap", new Vector2(Mathf.Repeat(time * .014f, 1), Mathf.Repeat(time * .009f, 1)));
+        }
+
+        // The mothership spans the whole city at 900 m: seen all the time it is a black lid over every street and its
+        // running lights hang in the sky. It stays cloaked (still there, still solid) and only shows itself while it
+        // is taking someone, for a while after, and to anyone up near it.
+        readonly System.Collections.Generic.List<Renderer> shipRenderers = new();
+        bool shipShown = true; float decloakUntil;
+        void Cloak()
+        {
+            if (shipRenderers.Count == 0) return;
+            var abductions = MothershipAbductions.Instance;
+            if (abductions && abductions.Lifting) decloakUntil = Time.time + 5f;   // seen during a lift and just after
+            var player = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null;
+            bool show = Time.time < decloakUntil || player && player.transform.position.y > 450f;
+            if (show == shipShown) return;
+            shipShown = show;
+            foreach (var r in shipRenderers) if (r) r.enabled = show;
         }
 
         void RaiseShaft(MeshFilter filter)
@@ -272,6 +290,7 @@ namespace ScallywagNights.World
                         new Vector3(12f, 1f, 4f), bay % 2 == 0 ? art.neonCyan : art.neonPink);
             }
             BuildClouds(ship.position, bounds, art.neonCyan);
+            shipRenderers.AddRange(ship.GetComponentsInChildren<Renderer>(true));
         }
 
         void BuildClouds(Vector3 center, float[] bounds, Material unlit)
@@ -328,6 +347,7 @@ namespace ScallywagNights.World
                 var renderer = sheet.AddComponent<MeshRenderer>();
                 renderer.sharedMaterial = cloudMaterial;
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                shipRenderers.Add(renderer);   // the haze belongs to the ship (cloaked with it)
             }
         }
 

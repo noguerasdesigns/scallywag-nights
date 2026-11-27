@@ -479,6 +479,50 @@ namespace ScallywagNights
             var eye = t.position + Vector3.up * 1.2f + t.forward * .8f; Camera.main.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(basePos + Vector3.up * .9f - eye));
             return $"{list.Count} characters; page {page}: {ids}";
         }
+        // The lighting as it stands: lights, exposure, sky and every active volume's weight.
+        public static string LightReport()
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
+                if (l.type == LightType.Directional) sb.Append($"[{l.name} on {l.isActiveAndEnabled} {l.intensity:0} {l.lightUnit} useT {l.useColorTemperature} T {l.colorTemperature:0} col {l.color} dimmer {(l.GetComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>() is var hd && hd ? hd.lightDimmer : -1)}] ");
+            foreach (var vol in Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsSortMode.None))
+            {
+                var prof = vol.HasInstantiatedProfile() ? vol.profile : vol.sharedProfile; if (!prof) continue;
+                sb.Append($"<{vol.name}: ");
+                foreach (var c in prof.components)
+                {
+                    if (!c.active) continue;
+                    sb.Append(c.GetType().Name);
+                    if (c is UnityEngine.Rendering.HighDefinition.Exposure ex) sb.Append($"({ex.mode.value} {ex.fixedExposure.value:0.0} c{ex.compensation.value:0.0} {(ex.mode.overrideState ? "ov" : "")})");
+                    if (c is UnityEngine.Rendering.HighDefinition.GradientSky gs) sb.Append($"(top {gs.top.value} mid {gs.middle.value} exp {gs.exposure.value:0.0})");
+                    if (c is UnityEngine.Rendering.HighDefinition.VisualEnvironment ve) sb.Append($"(sky {ve.skyType.value})");
+                    if (c is UnityEngine.Rendering.HighDefinition.PhysicallyBasedSky) sb.Append("(pbsky)");
+                    if (c is UnityEngine.Rendering.HighDefinition.HDRISky hs) sb.Append($"(hdri exp {hs.exposure.value:0.0})");
+                    if (c is UnityEngine.Rendering.HighDefinition.ColorAdjustments ca) sb.Append($"(post {ca.postExposure.value:0.00}{(ca.postExposure.overrideState?"*":"")} con {ca.contrast.value:0}{(ca.contrast.overrideState?"*":"")} sat {ca.saturation.value:0}{(ca.saturation.overrideState?"*":"")} hue {ca.hueShift.value:0}{(ca.hueShift.overrideState?"*":"")} filter {ca.colorFilter.value}{(ca.colorFilter.overrideState?"*":"")})");
+                    if (c is UnityEngine.Rendering.HighDefinition.Tonemapping tm) sb.Append($"({tm.mode.value})");
+                    if (c is UnityEngine.Rendering.HighDefinition.WhiteBalance wb) sb.Append($"(t {wb.temperature.value} tint {wb.tint.value})");
+                    if (c is UnityEngine.Rendering.HighDefinition.IndirectLightingController il) sb.Append($"(ind {il.indirectDiffuseLightingMultiplier.value:0.00} refl {il.reflectionLightingMultiplier.value:0.00})");
+                    sb.Append(' ');
+                }
+                sb.Append("> ");
+            }
+            foreach (var v in Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsSortMode.None))
+                sb.Append($"vol {v.name} p{v.priority} w{v.weight:0.00} {(v.sharedProfile ? v.sharedProfile.name : "-")}; ");
+            return sb.ToString();
+        }
+        // What the ground under (x, z) is drawn with.
+        public static string GroundAt(float x, float z)
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || !r.bounds.Contains(new Vector3(x, r.bounds.center.y, z)) || r.bounds.size.y > 3 || r.bounds.max.y > 3 || r.bounds.max.y < -2) continue;
+                var m = r.sharedMaterial; if (!m) continue;
+                var t = m.HasProperty("_BaseColorMap") ? m.GetTexture("_BaseColorMap") : null;
+                sb.Append($"[{r.name} y{r.bounds.max.y:0.0} mat {m.name} base {(m.HasProperty("_BaseColor") ? m.GetColor("_BaseColor").ToString() : "-")} tex {(t ? t.name : "-")} st {(m.HasProperty("_BaseColorMap") ? m.GetTextureScale("_BaseColorMap").ToString() : "")} uvb {(m.HasProperty("_UVBase") ? m.GetFloat("_UVBase") : -1)}] ");
+            }
+            return sb.ToString();
+        }
         public static string Where() { var gb = GameBootstrap.Instance; if (!gb) return "no player"; var c = Camera.main; return $"player {gb.Player.transform.position} yaw {gb.Player.Yaw:0} cam {(c ? c.transform.position + " fwd " + c.transform.forward : "none")}"; }
         public static string HitPlayer(float amount, float yawFrom) { var gb = GameBootstrap.Instance; if (!gb) return "no"; var me = gb.Player.GetComponent<Game.Actor>(); var src = new GameObject("Test attacker").AddComponent<Game.Actor>(); src.transform.position = me.transform.position + Quaternion.Euler(0, yawFrom, 0) * Vector3.forward * 6; me.Damage(amount, src); Object.Destroy(src.gameObject, .1f); return $"hp {me.health:0} armor {me.armor:0}"; }
         public static string ArenaEnd() { if (Arena.ArenaMatch.Instance) Arena.ArenaMatch.Instance.TestEnd(); return ArenaStatus(); }

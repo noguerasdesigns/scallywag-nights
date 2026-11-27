@@ -170,6 +170,7 @@ namespace ScallywagNights.World
                         material = new Material(pair.Key) { name = pair.Key.name + " · skyline instances", enableInstancing = true };
                         instancedMaterials.Add(pair.Key, material);
                     }
+                    if (TowerFacades.IsRoom(pair.Key, out var lit)) { var c = lit * TowerFacades.RoomGain; c.a = 1; material.SetColor("_UnlitColor", c); }
                     var render = new RenderParams(material) { worldBounds = group.bounds, shadowCastingMode = ShadowCastingMode.Off };
                     for (int i = 0; i < pair.Value.Count; i += 1023)
                         Graphics.RenderMeshInstanced(render, mesh, 0, pair.Value, Mathf.Min(1023, pair.Value.Count - i), i);
@@ -213,8 +214,13 @@ namespace ScallywagNights.World
             Vector3 AtSite(Vector3 local) => t.At(t.baseY) + rotationAtSite * local;
             float height = t.top - t.baseY;
             float w = t.hw * 2f, d = t.hd * 2f;
-            var stone = t.zone == 6 ? a.portWall : t.zone is 3 or 5 ? a.concrete : a.metalDark;
-            var glass = t.zone == 6 ? a.metalDark : t.zone is 3 or 5 ? a.towerGlass : a.glassOpaque;
+            var look = TowerFacades.For(t, a);   // real curtain walls and cladding (Brickell, Downtown, Miami, Edgewater)
+            var stone = look != null ? look.cladding : t.zone == 6 ? a.portWall : t.zone is 3 or 5 ? a.concrete : a.metalDark;
+            var glass = look != null ? look.curtain : t.zone == 6 ? a.metalDark : t.zone is 3 or 5 ? a.towerGlass : a.glassOpaque;
+            var basis = t.At(t.baseY);
+            float alongX = Vector3.Dot(basis, rotationAtSite * Vector3.right), alongZ = Vector3.Dot(basis, rotationAtSite * Vector3.forward);
+            int roomsPlaced = 0;
+            float litShare = look != null ? look.litShare * (.7f + .6f * (float)rng.NextDouble()) : 0;
             var glow = Accent(t, a);
 
             void Box(Vector3 at, Vector3 size, Material material, bool solid = false, bool detail = false, float pitch = 0f)
@@ -268,6 +274,40 @@ namespace ScallywagNights.World
                     for (int side = -1; side <= 1; side += 2)
                         Box(new Vector3(x, bottom + span * 0.5f, side * depth * 0.5f),
                             new Vector3(t.style == 1 ? 0.6f : 0.3f, span, 0.24f), stone, detail: true);
+                }
+                if (look != null)
+                {
+                    // lit rooms on the curtain wall's own grid: floors at world multiples of the floor height, rooms
+                    // every `bay` along each face (aligned with the mullions, since the facade's U is world-based)
+                    float vis = look.floor - look.spandrel;
+                    int k0 = Mathf.CeilToInt((t.baseY + bottom) / look.floor), k1 = Mathf.FloorToInt((t.baseY + top - look.floor) / look.floor);
+                    void Face(float half, float s0, bool sides)
+                    {
+                        float lo = (sides ? -depth * .5f : offset - width * .5f) + look.bay * .5f, hi = (sides ? depth * .5f : offset + width * .5f) - look.bay * .5f;
+                        int j0 = Mathf.CeilToInt((lo + s0) / look.bay - .5f), j1 = Mathf.FloorToInt((hi + s0) / look.bay - .5f);
+                        for (int k = k0; k <= k1 && roomsPlaced < 5000; k++)
+                        {
+                            float y = k * look.floor + look.spandrel + vis * .5f - t.baseY;
+                            if (SkyCity.Applies(t) && y > SkyCity.Bottom - 1 && y < SkyCity.Top + 1) continue;
+                            bool floorDark = rng.NextDouble() < .12;                     // vacant or unlit floors
+                            for (int j = j0; j <= j1; j++)
+                            {
+                                if (floorDark || rng.NextDouble() > litShare) continue;
+                                float c = (j + .5f) * look.bay - s0;
+                                for (int side = -1; side <= 1; side += 2)
+                                {
+                                    if (side == 1 && rng.NextDouble() > litShare * 1.6f) continue;   // the two faces aren't lit alike
+                                    var room = TowerFacades.Room(a, rng);
+                                    if (!sides) windows?.Add(room, AtSite(new Vector3(c, y, side * (half + .025f))), rotationAtSite, new Vector3(look.bay * .9f, vis * .86f, .04f));
+                                    else windows?.Add(room, AtSite(new Vector3(offset + side * (half + .025f), y, c)), rotationAtSite, new Vector3(.04f, vis * .86f, look.bay * .9f));
+                                    roomsPlaced++;
+                                }
+                            }
+                        }
+                    }
+                    Face(depth * .5f, alongX, false);
+                    Face(width * .5f, alongZ, true);
+                    return;
                 }
                 int rows = Mathf.Clamp(Mathf.FloorToInt(span / 7), 1, 42);
                 for (int row = 0; row < rows; row++)
@@ -433,7 +473,7 @@ namespace ScallywagNights.World
             sealed class Buffer
             {
                 public readonly List<Vector3> vertices = new(), normals = new();
-                public readonly List<Vector2> uv = new();
+                public readonly List<Vector2> uv = new(), metric = new();   // metric: UV1 in metres (U along the face, V = height)
                 public readonly List<int> indices = new();
             }
 
@@ -466,6 +506,7 @@ namespace ScallywagNights.World
                         b.vertices.Add(reflect == null ? vertex - parent.position : reflect(vertex));
                         b.normals.Add(reflect == null ? direction : new Vector3(-direction.x, direction.y, direction.z));
                         b.uv.Add(new Vector2(u * 0.5f + 0.5f, v * 0.5f + 0.5f));
+                        b.metric.Add(new Vector2(Vector3.Dot(vertex, rotation * horizontal), normal.y == 0 ? vertex.y : Vector3.Dot(vertex, rotation * vertical)));
                     }
                     b.indices.Add(start); b.indices.Add(start + (reflect == null ? 1 : 2)); b.indices.Add(start + (reflect == null ? 2 : 1));
                     b.indices.Add(start); b.indices.Add(start + (reflect == null ? 2 : 3)); b.indices.Add(start + (reflect == null ? 3 : 2));
@@ -483,6 +524,7 @@ namespace ScallywagNights.World
                     mesh.SetVertices(b.vertices);
                     mesh.SetNormals(b.normals);
                     mesh.SetUVs(0, b.uv);
+                    mesh.SetUVs(1, b.metric);
                     mesh.SetTriangles(b.indices, 0);
                     mesh.RecalculateBounds();
                     // Streamed colliders own their own box shapes. These buffers are render-only.

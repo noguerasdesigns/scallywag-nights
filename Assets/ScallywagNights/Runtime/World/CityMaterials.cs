@@ -24,18 +24,47 @@ namespace ScallywagNights.World
             Material m = null;
             switch (kind)
             {
-                case 0: m = bayWater; break;
-                case 1: m = riverWater; break;
+                case 0: m = Water(bayWater); break;
+                case 1: m = Water(riverWater); break;
                 case 2: m = Pick(land, sub); break;
                 case 3: m = Pick(roads, sub); break;
                 case 4: m = Pick(sidewalks, sub); break;
                 case 5: m = markings; break;
-                case 6: m = Pick(walls, sub); break;
+                case 6: m = Realistic(Pick(walls, sub), sub); break;
                 case 7: m = Pick(roofs, sub); break;
                 case 8: m = Pick(neon, sub); break;
                 case 9: m = Pick(groundFloors, sub); break;
             }
             return m != null ? m : fallback;
+        }
+
+        // The dark-glass facade (style 1) was authored as a dark metal for a night-only city: by day it mirrors its own
+        // near-black colour. Real curtain-wall glass is a dielectric (4% reflectance, much more at a glance), with a
+        // little of the interior showing through: a runtime copy fixes that, the asset stays as generated.
+        readonly System.Collections.Generic.Dictionary<Material, Material> realistic = new();
+        Material Realistic(Material m, int sub)
+        {
+            if (!m || sub / 16 != 1) return m;
+            if (realistic.TryGetValue(m, out var r) && r) return r;
+            r = new Material(m) { name = m.name + " · dielectric glass" };
+            if (r.HasProperty("_MetallicRemapMax")) r.SetFloat("_MetallicRemapMax", .08f);
+            if (r.HasProperty("_Metallic")) r.SetFloat("_Metallic", 0);
+            r.SetColor("_BaseColor", r.GetColor("_BaseColor") * 2.4f);
+            UnityEngine.Rendering.HighDefinition.HDMaterial.ValidateMaterial(r);
+            return realistic[m] = r;
+        }
+
+        // Biscayne Bay and the river: the authored water was a dark metal (near-black even at noon). Water is a dielectric
+        // whose body colour is a deep teal; the sky does the rest through its reflections.
+        Material Water(Material m)
+        {
+            if (!m) return m;
+            if (realistic.TryGetValue(m, out var r) && r) return r;
+            r = new Material(m) { name = m.name + " · teal" };
+            r.SetColor("_BaseColor", m == bayWater ? new Color(.035f, .11f, .12f) : new Color(.03f, .085f, .075f));
+            if (r.HasProperty("_Metallic")) r.SetFloat("_Metallic", 0);
+            UnityEngine.Rendering.HighDefinition.HDMaterial.ValidateMaterial(r);
+            return realistic[m] = r;
         }
 
         static Material Pick(Material[] a, int i) => a != null && a.Length > 0 ? a[Mathf.Clamp(i, 0, a.Length - 1)] : null;
