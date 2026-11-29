@@ -27,6 +27,7 @@ namespace ScallywagNights.Game
             var w = WorldData.Load();
             for (int z = 1; z <= 6; z++) Places.Add(new Place { name = w.districts[z], pos = w.ZoneCentre(z) });
             Places.Add(new Place { name = "Scallywag Tower", pos = new Vector3(w.tower.x, 0, w.tower.z) });
+            Places.RemoveAll(p => !OpenRoam.Allows(p.pos));   // Open Roam: only Brickell and Downtown
         }
 
         public bool Free => GameBootstrap.Instance && GameBootstrap.Instance.CharacterId == "proph";

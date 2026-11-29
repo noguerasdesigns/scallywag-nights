@@ -135,10 +135,10 @@ namespace ScallywagNights.World
                 {
                     ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio = true; yield return req.SendWebRequest();
                     if (req.result != UnityWebRequest.Result.Success) { yield return new WaitForSeconds(1); continue; }
-                    var old = music.clip; music.clip = DownloadHandlerAudioClip.GetContent(req); music.loop = false; music.volume = 0.8f * GameState.Volume; music.Play();
+                    var old = music.clip; music.clip = DownloadHandlerAudioClip.GetContent(req); music.loop = false; music.volume = (SkydeckDestinations.InOffice(GameBootstrap.Instance && GameBootstrap.Instance.Player ? GameBootstrap.Instance.Player.transform.position : Vector3.zero) ? 0 : 0.8f) * GameState.Volume; music.Play();
                     if (old) Destroy(old);
                 }
-                while (this && music && (music.isPlaying || AudioListener.pause)) { music.volume = 0.8f * GameState.Volume; yield return new WaitForSeconds(0.5f); }
+                while (this && music && (music.isPlaying || AudioListener.pause)) { music.volume = (SkydeckDestinations.InOffice(GameBootstrap.Instance && GameBootstrap.Instance.Player ? GameBootstrap.Instance.Player.transform.position : Vector3.zero) ? 0 : 0.8f) * GameState.Volume; yield return new WaitForSeconds(0.5f); }
             }
         }
         public static string NowPlaying { get; private set; }

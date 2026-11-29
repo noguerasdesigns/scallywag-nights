@@ -177,6 +177,9 @@ namespace ScallywagNights.Game
             GameState.ShowBanner("W/S forward & reverse · X / D-pad Down fly · Space brake · F get out", 5);
         }
 
+        /// <summary>Gets the player out of the car where it is (Open Roam's boundary).</summary>
+        public void ForceExit() { if (Driving) Exit(); }
+
         void Exit(bool sank = false)
         {
             var pc = GameBootstrap.Instance.Player;

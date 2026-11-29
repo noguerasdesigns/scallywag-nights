@@ -10,7 +10,7 @@ namespace ScallywagNights.Game
         static readonly Color Ink = new(.0014f,.0032f,.006f);
         static Texture2D art, plate, outline, activeOutline;
         static GUIStyle action, link, heading;
-        readonly Rect[] rows = { new(106,340,443,72), new(106,448,443,72), new(106,557,443,72), new(106,665,443,72), new(106,773,443,72) };
+        readonly Rect[] rows = { new(106,330,443,66), new(106,420,443,66), new(106,510,443,66), new(106,600,443,66), new(106,690,443,66), new(106,780,443,66) };
 
         internal void Draw()
         {
@@ -26,7 +26,7 @@ namespace ScallywagNights.Game
             if (!plate) plate = Mask(128,96,(x,y) =>
                 Mathf.SmoothStep(0,1,Mathf.Min(x/2f,Mathf.Min(y/2f,(95-y)/2f))) *
                 (1-Mathf.SmoothStep(0,1,(x-108)/19f)));
-            DrawMask(new Rect(61,302,618,478),plate,Ink);
+            DrawMask(new Rect(61,300,618,560),plate,Ink);
         }
 
         internal static void BeginArtwork(Texture2D background)

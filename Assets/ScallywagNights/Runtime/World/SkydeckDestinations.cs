@@ -11,7 +11,6 @@ namespace ScallywagNights.World
         Transform office, chamber;
         internal Transform ArrivalChamber => chamber;
         SkydeckOfficeGathering gathering;
-        static readonly Vector3 PreviousTrack = new(3.1f, 0, -4.35f), NextTrack = new(6.5f, 0, -4.35f);
         Vector3 officeLobby, portalLobby;
         string ownPrompt;
         float nextTransfer;
@@ -37,12 +36,9 @@ namespace ScallywagNights.World
             officeLobby = landmark.TowerLocal(151, 110.1f, 18f);
             portalLobby = landmark.TowerLocal(170, 110.1f, 14f);
             office = BuildRoom("Scallywag Executive Office", landmark.TowerLocal(174, 119f, 2f), 21, 16, 5.8f, assets, true);
+            Office = office;
             gathering = office.gameObject.AddComponent<SkydeckOfficeGathering>();
             gathering.Build(assets);
-            Box(office, "Previous track console", PreviousTrack + Vector3.up * .48f, new(.85f, .96f, .57f), assets.metalDark, assets);
-            Box(office, "Previous track light", PreviousTrack + Vector3.up * .98f, new(.31f, .05f, .32f), assets.neonPink, assets, false);
-            Box(office, "Next track console", NextTrack + Vector3.up * .48f, new(.85f, .96f, .57f), assets.metalDark, assets);
-            Box(office, "Next track light", NextTrack + Vector3.up * .98f, new(.31f, .05f, .32f), assets.neonCyan, assets, false);
             if (ship != Vector3.zero)
             {   // the Black Slab's arrival chamber, where abductees are taken (its laboratory is MothershipLaboratory)
                 chamber = BuildRoom("Black Slab · Arrival Chamber", ship + Vector3.up * 3f, 28, 22, 7f, assets, false);
@@ -184,6 +180,25 @@ namespace ScallywagNights.World
             return room;
         }
 
+        /// <summary>The Scallywag executive (VIP) office in the tower, once built: Open Roam starts the player here.</summary>
+        internal static Transform Office { get; private set; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetOffice() { Office = null; }
+
+        /// <summary>Where a player starts in the office: by the conference table, facing the lounge.</summary>
+        internal static bool OfficeSpawn(out Vector3 at, out float yaw)
+        {
+            at = default; yaw = 0; if (!Office) return false;
+            at = Office.TransformPoint(new Vector3(1.6f, .1f, -3.4f)); yaw = Office.eulerAngles.y + 70f;
+            return true;
+        }
+
+        /// <summary>True when p is inside the executive office.</summary>
+        internal static bool InOffice(Vector3 p)
+        {
+            if (!Office) return false; var at = Office.InverseTransformPoint(p);
+            return Mathf.Abs(at.x) < 10.45f && Mathf.Abs(at.z) < 7.95f && at.y >= -.25f && at.y < 5.8f;
+        }
+
         internal static bool ExecutiveAccess(Actor actor)
         {
             if (!actor || actor.dead || actor.faction != Factions.Scallywags) return false;
@@ -215,19 +230,6 @@ namespace ScallywagNights.World
             else if (chamber && Near(at, portalLobby)) Offer(player, "Enter the Black Slab mothership", chamber.position + new Vector3(0, .06f, -8.5f) + Vector3.forward * 3f, 0);
             else if (chamber && Near(at, chamber.position + new Vector3(0, .06f, -8.5f))) Offer(player, "Return to the Skydeck", portalLobby + Vector3.left * 2.5f, 270);
             else if (Near(at, officeReturn)) Offer(player, "Return to the Skydeck", officeLobby + Vector3.right * 2.5f, 90);
-            else if (gathering && ExecutiveAccess(player.GetComponent<Actor>()))
-            {
-                if (Near(at, office.TransformPoint(PreviousTrack)) || Near(at, office.TransformPoint(NextTrack)))
-                {
-                    bool previous = (at - office.TransformPoint(PreviousTrack)).sqrMagnitude <
-                        (at - office.TransformPoint(NextTrack)).sqrMagnitude;
-                    if (gathering.TrackCount == 0) { ShowPrompt("Office music library is empty"); return; }
-                    ShowPrompt("E / Y · " + (previous ? "Previous track" : "Next track") +
-                        (string.IsNullOrEmpty(gathering.NowPlaying) ? "" : " · " + gathering.NowPlaying));
-                    if (GameInput.Interact.WasPressedThisFrame()) gathering.ChangeTrack(previous ? -1 : 1);
-                    return;
-                }
-            }
         }
 
         static bool Near(Vector3 a, Vector3 b) => (a - b).sqrMagnitude < 2.2f * 2.2f;

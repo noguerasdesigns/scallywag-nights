@@ -1,5 +1,5 @@
 // Entry point of the Miami 2099 scene: streams Brickell and Downtown, spawns the chosen character, builds the camera
-// rig and the HUD, and starts an arena match when one was set up in the main menu.
+// rig and the HUD, and starts what the main menu chose: an arena match, the shooting range or Open Roam.
 using UnityEngine;
 using ScallywagNights.Characters;
 using ScallywagNights.Player;
@@ -60,6 +60,7 @@ namespace ScallywagNights
             Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
             if (Session.Started && Arena.ArenaSetup.Pending) new GameObject("Arena Match").AddComponent<Arena.ArenaMatch>();
             else if (Session.Started && Arena.ShootingRange.Pending) new GameObject("Shooting Range").AddComponent<Arena.ShootingRange>();
+            else if (Session.Started && OpenRoam.Pending) new GameObject("Open Roam").AddComponent<OpenRoam>();
         }
 
 
@@ -80,7 +81,8 @@ namespace ScallywagNights
         {
             yield return new WaitForSeconds(4);
             var a = Player.GetComponent<Actor>(); a.Setup(CharacterId, a.faction, 100); a.isPlayer = true; Police.Clear(); GameState.Cash -= GameState.Cash / 10;
-            if (Player.animator) Player.animator.enabled = true; Player.InputLocked = false; Player.Teleport(WorldData.Load().StreetSpawn + Vector3.up * 0.3f, 180);
+            if (Player.animator) Player.animator.enabled = true; Player.InputLocked = false;
+            if (!(OpenRoam.Active && OpenRoam.SpawnInOffice())) Player.Teleport(WorldData.Load().StreetSpawn + Vector3.up * 0.3f, 180);   // Open Roam: back in the office
             GameState.ShowBanner("Patched up · the clinic kept 10%");
         }
 

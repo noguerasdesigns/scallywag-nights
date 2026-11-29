@@ -1,9 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
-using UnityEngine.Networking;
 using ScallywagNights.Characters;
 using ScallywagNights.Game;
 
@@ -11,14 +9,8 @@ namespace ScallywagNights.World
 {
     internal sealed class SkydeckOfficeGathering : MonoBehaviour
     {
-        readonly List<string> playlist = new();
-        AudioSource audioSource;
-        Coroutine loading;
-        int trackIndex = -1, failures;
-        bool ready;
+        // The founders' private lounge: no music (removed on request); the Skydeck's deck music is hushed in here too.
         Material tobacco;
-        internal string NowPlaying { get; private set; }
-        internal int TrackCount => playlist.Count;
 
         internal void Build(WorldAssets assets)
         {
@@ -27,13 +19,15 @@ namespace ScallywagNights.World
             if (catalog)
             {
                 var sofas = GetComponentsInChildren<Seat>();
-                string[] guests = { "bully", "bob", "proph", "bobbybeyond" };
-                for (int i = 0; i < guests.Length && i / 2 < sofas.Length; i++)
+                // the founders and their inner circle, three to a sofa: Bully (Omar), Bob, Proph | Bobby, Robert
+                string[] guests = { "bully", "bob", "proph", "bobbybeyond", "joshua" };
+                for (int i = 0; i < guests.Length && i / 3 < sofas.Length; i++)
                 {
                     string id = guests[i];
                     if (active == id) continue;
-                    var seat = sofas[i / 2];
-                    int slot = i % 2 * 2;
+                    var seat = sofas[i / 3];
+                    int slot = i % 3;
+                    if (slot >= seat.Capacity) continue;
                     Vector3 cushion = seat.Position(slot);
                     var floor = new Vector3(cushion.x, transform.position.y, cushion.z);
                     var model = catalog.Spawn(id, floor, seat.Heading, transform);
@@ -55,19 +49,6 @@ namespace ScallywagNights.World
                 Dance(catalog, "coco", new(7.0f, .04f, 5.25f), 195, 1);
             }
 
-            playlist.AddRange(Skydeck.PlaylistFiles());
-            playlist.Sort(StringComparer.OrdinalIgnoreCase);
-            var audioObject = new GameObject("Private Skydeck office music");
-            audioObject.transform.SetParent(transform, false);
-            audioObject.transform.localPosition = new Vector3(5f, 1.1f, -.4f);
-            audioSource = audioObject.AddComponent<AudioSource>();
-            audioSource.playOnAwake = false;
-            audioSource.spatialBlend = .6f;
-            audioSource.minDistance = 3;
-            audioSource.maxDistance = 18;
-            audioSource.dopplerLevel = 0;
-            audioSource.mute = true;
-            ready = true;
         }
 
         void Dance(CharacterCatalog catalog, string id, Vector3 local, float yaw, float style)
@@ -114,48 +95,8 @@ namespace ScallywagNights.World
             return cigar;
         }
 
-        void Update()
-        {
-            if (!ready || !audioSource) return;
-            var player = GameBootstrap.Instance?.Player;
-            Vector3 at = player ? transform.InverseTransformPoint(player.transform.position) : Vector3.one * 100;
-            bool inside = Mathf.Abs(at.x) < 10.45f && Mathf.Abs(at.z) < 7.95f && at.y >= -.25f && at.y < 5.8f
-                && SkydeckDestinations.ExecutiveAccess(player ? player.GetComponent<Actor>() : null);
-            audioSource.mute = !inside;
-            audioSource.volume = .72f * GameState.Volume;
-            if (inside && loading == null && !audioSource.isPlaying && !AudioListener.pause && failures < playlist.Count)
-                ChangeTrack(1);
-        }
-
-        internal void ChangeTrack(int direction)
-        {
-            if (!ready || playlist.Count == 0) return;
-            if (loading != null) StopCoroutine(loading);
-            trackIndex = (trackIndex + direction + playlist.Count) % playlist.Count;
-            loading = StartCoroutine(LoadTrack(playlist[trackIndex]));
-        }
-
-        IEnumerator LoadTrack(string path)
-        {
-            using var request = UnityWebRequestMultimedia.GetAudioClip(new Uri(path).AbsoluteUri, AudioType.MPEG);
-            ((DownloadHandlerAudioClip)request.downloadHandler).streamAudio = true;
-            yield return request.SendWebRequest();
-            if (request.result == UnityWebRequest.Result.Success)
-            {
-                failures = 0;
-                var old = audioSource.clip;
-                audioSource.clip = DownloadHandlerAudioClip.GetContent(request);
-                NowPlaying = Path.GetFileNameWithoutExtension(path);
-                audioSource.Play();
-                if (old) Destroy(old);
-            }
-            else failures++;
-            loading = null;
-        }
-
         void OnDestroy()
         {
-            if (audioSource && audioSource.clip) Destroy(audioSource.clip);
             if (tobacco) Destroy(tobacco);
         }
     }

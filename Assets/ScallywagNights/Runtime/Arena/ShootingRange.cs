@@ -33,7 +33,7 @@ namespace ScallywagNights.Arena
         public static void Launch(string character)
         {
             PlayerPrefs.SetString("playAs", character); PlayerPrefs.Save();
-            Pending = true; ArenaSetup.Pending = false; Session.Started = true; Session.Pending = null; Time.timeScale = 1;
+            Pending = true; ArenaSetup.Pending = false; Game.OpenRoam.Pending = false; Session.Started = true; Session.Pending = null; Time.timeScale = 1;
             UnityEngine.SceneManagement.SceneManager.LoadScene(0);
         }
 

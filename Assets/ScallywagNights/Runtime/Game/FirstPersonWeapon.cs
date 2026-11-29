@@ -70,8 +70,12 @@ namespace ScallywagNights.Game
             float adsFov = zoom > 1 ? Mathf.Min(preset.adsFov, 2 * Mathf.Atan(Mathf.Tan(CombatSettings.FieldOfView * .5f * Mathf.Deg2Rad) / zoom) * Mathf.Rad2Deg) : preset.adsFov;
             ViewFov = Mathf.Lerp(CombatSettings.FieldOfView, adsFov, a);
 
-            // walking bob: a figure-eight, almost gone when aiming
-            float moving = Mathf.Clamp01(speed / 4.5f);
+            // walking bob: a figure-eight, almost gone when aiming; only on foot (flying or in the air there are no steps,
+            // just a slow drift)
+            var body = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null;
+            var feet = body ? body.GetComponent<CharacterController>() : null;
+            bool airborne = body && (body.Flying || feet && !feet.isGrounded);
+            float moving = airborne ? 0 : Mathf.Clamp01(speed / 4.5f);
             bobWeight = Mathf.MoveTowards(bobWeight, CombatSettings.WeaponBob ? moving : 0, dt * 3);
             stride += dt * (3.2f + Mathf.Min(speed, 8f) * .9f);
             var bob = new Vector3(Mathf.Sin(stride) * .006f, -Mathf.Abs(Mathf.Cos(stride)) * .007f, 0) * bobWeight * preset.bob * (1 - a * .88f);
@@ -85,7 +89,7 @@ namespace ScallywagNights.Game
             }
             lastEuler = e; haveEuler = true;
             // sprinting: carried low and canted
-            sprintBlend = Mathf.MoveTowards(sprintBlend, speed > 5.6f && !aim ? 1 : 0, dt * 4);
+            sprintBlend = Mathf.MoveTowards(sprintBlend, speed > 5.6f && !aim && !airborne ? 1 : 0, dt * 4);
             float reloadDip = Mathf.Sin(Mathf.PI * Mathf.Clamp01(reloadPhase));
             float kick = Mathf.Clamp01(recoil / 12) * (CombatSettings.CameraShake ? 1 : .6f);
 
@@ -96,6 +100,7 @@ namespace ScallywagNights.Game
             var line = preset.optic == OpticType.IronSights ? (f - r).normalized : Vector3.forward;
             var adsRot = Quaternion.FromToRotation(line, Vector3.forward);
             var adsPos = new Vector3(0, 0, preset.eyeRelief) + preset.adsNudge - adsRot * r;
+            if (body && body.Flying) bob += new Vector3(Mathf.Sin(Time.time * .9f) * .002f, Mathf.Sin(Time.time * 1.3f) * .0025f, 0) * (1 - a * .9f);   // hover drift
             var pos = Vector3.Lerp(hipPos, adsPos, a) + bob;
             var rot = Quaternion.Slerp(hipRot, adsRot, a);
 

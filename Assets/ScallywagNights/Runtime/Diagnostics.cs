@@ -399,6 +399,8 @@ namespace ScallywagNights
         }
         public static string Estate() => World.ScallywagEstate.Instance ? World.ScallywagEstate.Instance.Status : "no estate";
         public static string Abduct() { var m = World.MothershipAbductions.Instance; if (!m) return "no mothership"; m.SweepNow(); return $"sweeping · lifting {m.Lifting} delivered {m.Delivered}"; }
+        public static string RoamStart(string character) { Game.OpenRoam.Launch(character); return "loading open roam"; }
+        public static string Roam() { var gb = GameBootstrap.Instance; return Game.OpenRoam.Active ? $"roam · inside {Game.OpenRoam.Allows(gb.Player.transform.position)} prompt '{Game.GameState.Prompt}' cabs {string.Join(", ", Game.Uzer.Instance ? Game.Uzer.Instance.Places.ConvertAll(p => p.name) : new System.Collections.Generic.List<string>())} arena {Arena.ArenaMatch.Active}" : "not roaming"; }
         public static string RangeStart(string character) { Arena.ShootingRange.Launch(character); return "loading range"; }
         public static string Range() => Arena.ShootingRange.Instance ? Arena.ShootingRange.Instance.Status : "no range";
         public static string Optic(int slot, int type) { var p = Game.FirstPersonPreset.For(slot); p.optic = (Game.OpticType)type; PlayerPrefs.SetInt("fp.optic" + slot, type); return Game.FirstPersonPreset.OpticName(p.optic); }
