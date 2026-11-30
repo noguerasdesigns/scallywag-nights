@@ -89,6 +89,10 @@ namespace ScallywagNights.World
         internal static Material Bronze => ArchKit.Bronze;
         internal static Material DarkBronze => ArchKit.DarkBronze;
         internal static Material Marble => Lit("Office Nero marble", Color.white, 1, 0, MarbleTex(), new Vector2(2.4f, 2.4f), MarbleMask(), null);
+        // The skyline window is one-way glass: a light grey tint seen from inside (low gloss, so the room doesn't mirror back),
+        // and a single-sided dark mirror skin facing out (back faces are culled, so it is invisible from inside).
+        internal static Material TintInside => Transparent("Tinted glazing, inside", new Color(.16f, .17f, .18f, .12f), .97f);
+        internal static Material MirrorTint => Lit("One-way mirror tint", new Color(.025f, .03f, .035f), .97f, .85f);
         internal static Material Clear => Transparent("Bronze-tinted glazing", new Color(.28f, .22f, .16f, .38f), .97f);
         internal static Material BottleGlass => Transparent("Bottle glass", new Color(.7f, .72f, .7f, .2f), .95f);
         internal static Material GreenGlass => Transparent("Green bottle glass", new Color(.08f, .2f, .1f, .55f), .95f);

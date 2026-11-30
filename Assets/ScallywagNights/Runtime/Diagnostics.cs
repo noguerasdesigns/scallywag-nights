@@ -32,6 +32,14 @@ namespace ScallywagNights
 
 
 
+        // Shift+J: into the VIP office, by the window
+        public static string VipOffice()
+        {
+            var gb = GameBootstrap.Instance; if (!gb || !gb.Player) return "not playing";
+            if (!World.SkydeckDestinations.OfficeSpawn(out var at, out var yaw)) { ScallywagNights.Game.GameState.ShowBanner("VIP office not built yet"); return "no office"; }
+            if (ScallywagNights.Game.PlayerVehicle.Driving) ScallywagNights.Game.PlayerVehicle.Instance.ForceExit();
+            gb.Player.Teleport(at, yaw); gb.Player.Yaw = yaw; ScallywagNights.Game.GameState.ShowBanner("Scallywag VIP office", 2.5f); return "ok " + at;
+        }
         public static string Skydeck()
         {
             var gb = GameBootstrap.Instance; var lm = World.Landmarks.Instance; if (gb == null || lm == null) return "not ready";

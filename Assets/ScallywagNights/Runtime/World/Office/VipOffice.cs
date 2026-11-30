@@ -171,7 +171,11 @@ namespace ScallywagNights.World
         {
             var w = Group("Skyline window", Vector3.zero);
             int bays = 10; float bay = W / bays;
-            for (int i = 0; i < bays; i++) B(w, "Glass", new(-W / 2 + bay * (i + .5f), H / 2, D / 2 + .01f), new(bay - .06f, H, .024f), OfficeKit.Clear, 0, true, 0, null, false);
+            for (int i = 0; i < bays; i++)
+            {
+                B(w, "Glass", new(-W / 2 + bay * (i + .5f), H / 2, D / 2 + .01f), new(bay - .06f, H, .024f), OfficeKit.TintInside, 0, true, 0, null, false);
+                S(w, "One-way skin", OfficeKit.Quad(bay - .06f, H), OfficeKit.MirrorTint, new(-W / 2 + bay * (i + .5f), H / 2, D / 2 + .035f), Quaternion.Euler(0, 180, 0), null, false);   // faces out only
+            }
             for (int i = 0; i <= bays; i++) B(w, "Mullion", new(-W / 2 + bay * i, H / 2, D / 2), new(.07f, H, .2f), OfficeKit.DarkBronze, .008f);
             B(w, "Sill", new(0, .05f, D / 2 - .14f), new(W, .1f, .3f), OfficeKit.Marble, .01f, true);
             // drapes hang from a track in the soffit, gathered at the ends and between the bays

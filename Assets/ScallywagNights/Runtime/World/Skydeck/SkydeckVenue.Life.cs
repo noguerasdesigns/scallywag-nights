@@ -137,11 +137,11 @@ namespace ScallywagNights.World
             }
             Seat SeatAt(Vector3 worldNear) { Seat best = null; float bd = 2.5f; foreach (var s in root.GetComponentsInChildren<Seat>()) { float d = (s.transform.position - worldNear).magnitude; if (d < bd) { bd = d; best = s; } } return best; }
             // behind the bar
-            string[] staff = { "blondie", Civ(), Civ() };
+            string[] staff = { Civ(), Civ(), Civ() };   // Blondie now tends the VIP office bar
             for (int i = 0; i < bartenderSpots.Count; i++)
             {
                 var at = World(bartenderSpots[i]); var go = Person(staff[i], at, Quaternion.LookRotation(new Vector3(at.x - World(new Vector3(PavC.x, 0, PavC.y)).x, 0, at.z - World(new Vector3(PavC.x, 0, PavC.y)).z)).eulerAngles.y);
-                if (go) { var p = go.AddComponent<HumanPoser>(); p.wipe = true; p.wipeAt = at + go.transform.forward * .75f + Vector3.up * 1.12f; if (i == 0) go.name = "Blondie (Skydeck bar)"; }
+                if (go) { var p = go.AddComponent<HumanPoser>(); p.wipe = true; p.wipeAt = at + go.transform.forward * .75f + Vector3.up * 1.12f; }
                 yield return null;
             }
             // the DJ at the decks

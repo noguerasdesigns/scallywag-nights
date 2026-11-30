@@ -99,7 +99,7 @@ namespace ScallywagNights.World
                 new GameObject("Slice of Life (Proph's mega yacht)").AddComponent<ProphYacht>().Build();
                 // Blondie and Coco work the Skydeck and stay there (they never walk around town).
                 var sd = WorldData.Load().skydeck;
-                if (raisedTower) SkydeckVenue.Build(this);   // the rebuilt Skydeck (Blondie tends its bar, Coco dances there)
+                if (raisedTower) SkydeckVenue.Build(this);   // the rebuilt Skydeck (Coco dances there; Blondie tends the VIP office bar)
                 else if (sd != null && sd.bar != null) { Staff("blondie", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1]); Staff("coco", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1] - 3.2f); }
                 else { Staff("blondie", 156 - 11, 156 - 0, -14); Staff("coco", 156, 156, -19); }
                 gameObject.AddComponent<Skydeck>().Build(this);

@@ -128,7 +128,7 @@ namespace ScallywagNights.Game
                 // G throws a frag (unless G is offered for something else here); the middle mouse button always does
                 bool lob = kb.gKey.wasPressedThisFrame && string.IsNullOrEmpty(GameState.Prompt) || Mouse.current != null && Mouse.current.middleButton.wasPressedThisFrame;
                 if (lob && grenades > 0 && Time.time >= nextThrow) ThrowGrenade();
-                if (kb.jKey.wasPressedThisFrame && Time.time >= nextShot) { nextShot = Time.time + Defs[0].rate; Melee(Defs[0]); }
+                if (kb.jKey.wasPressedThisFrame && !kb.shiftKey.isPressed && Time.time >= nextShot) { nextShot = Time.time + Defs[0].rate; Melee(Defs[0]); }
                 if (kb.kKey.wasPressedThisFrame && Time.time >= nextShot) { nextShot = Time.time + 0.7f; Melee(Defs[0], true); }
             }
             if (GameInput.NextWeapon.WasPressedThisFrame()) Step(1);

@@ -257,7 +257,7 @@ namespace ScallywagNights.World
             foreach (var r in GetComponentsInChildren<Renderer>(true)) foreach (var m in r.sharedMaterials)
                     if (m && m.HasProperty("_UnlitColor") && m.shader.name == "HDRP/Unlit") { if (!baseGlow.ContainsKey(m)) baseGlow[m] = m.GetColor("_UnlitColor"); m.SetColor("_UnlitColor", baseGlow[m] * Brightness); }
         }
-        internal static float DayEV = 7.6f, NightEV = 4.8f, DayAmbient = .01f, NightAmbient = .35f, DayReflections = .3f;
+        internal static float DayEV = 10f, NightEV = 4.8f, DayAmbient = .01f, NightAmbient = .35f, DayReflections = .3f;
         void UpdateLook()
         {
             ApplyBrightness();

@@ -45,7 +45,19 @@ namespace ScallywagNights.World
                     pose.drinkEvery = 12 + i * 3;
                     pose.glass = Cigar(model.transform, assets);
                 }
-                // Blondie and Coco stay on the Skydeck (they are not in the office)
+                // Blondie tends the office bar (between the back bar and the counter, facing the room), polishing glasses
+                if (active != "blondie")
+                {
+                    var at = transform.TransformPoint(new Vector3(-6.7f, 0, -7.8f));
+                    var blondie = catalog.Spawn("blondie", at, transform.rotation, transform);
+                    if (blondie)
+                    {
+                        blondie.name = "Blondie (VIP office bar)";
+                        if (blondie.GetComponentInChildren<Animator>() is { } an) { an.SetBool("Grounded", true); an.cullingMode = AnimatorCullingMode.CullUpdateTransforms; }
+                        var pose = blondie.AddComponent<HumanPoser>(); pose.wipe = true; pose.wipeAt = at + transform.forward * .7f + Vector3.up * 1.1f;
+                    }
+                }
+                // Coco stays on the Skydeck
             }
 
         }
