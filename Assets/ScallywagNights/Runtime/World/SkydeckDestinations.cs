@@ -20,7 +20,7 @@ namespace ScallywagNights.World
             officeLobby = venue ? venue.ExecLiftSpot + Vector3.up * .1f : landmark.TowerLocal(151, 110.1f, 18f);
             portalLobby = venue ? venue.PortalSpot + Vector3.up * .1f : landmark.TowerLocal(170, 110.1f, 14f);
             // the executive office crowns the Skydeck pavilion (on the old deck it floated clear of the canopy and palms)
-            office = VipOffice.Build(transform, venue ? venue.OfficeOrigin : landmark.TowerLocal(174, 133f, 2f));
+            office = VipOffice.Build(transform, ScallywagEstate.NewTowers ? ScallywagEstate.VipBridgeOrigin : venue ? venue.OfficeOrigin : landmark.TowerLocal(174, 133f, 2f));   // the rebuilt towers: the office is the floor 50 skybridge
             Office = office;
             gathering = office.gameObject.AddComponent<SkydeckOfficeGathering>();
             gathering.Build(assets);

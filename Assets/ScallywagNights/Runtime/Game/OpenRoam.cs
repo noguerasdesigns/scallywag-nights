@@ -59,7 +59,7 @@ namespace ScallywagNights.Game
 
         // Where Open Roam starts and respawns: the place being worked on (set by the developer as work moves on).
         internal enum Site { Office, Skydeck, TattooShop }
-        internal static Site WorkSite = Site.TattooShop;
+        internal static Site WorkSite = Site.Office;
 
         /// <summary>Puts the player at the current work site (start and respawn). False if it isn't built.</summary>
         public static bool SpawnAtWork()

@@ -106,7 +106,8 @@ namespace ScallywagNights.World
                     else if (n >= 46 && n <= 48) Penthouse(n - 45);
                     break;
             }
-            if (n != 12) RingLounges(n);
+            if (n != 12 && n != 50) RingLounges(n);
+            if (n == 50) SkyLobby();
             O.Combine(floorRoot, tr => { for (var x = tr; x && x != floorRoot; x = x.parent) if (x.name.StartsWith("Lettering")) return true; return false; });
             Debug.Log($"[tower1] floor {n} ({Tower1Name(n)}) built in {(Time.realtimeSinceStartup - t0) * 1000:0} ms");
             return floorRoot;
@@ -201,6 +202,18 @@ namespace ScallywagNights.World
                 }
                 Plant(At(26.5f, 26.5f), 1.2f);
             }
+        }
+
+        // Floor 50: the sky lobby, the way through to the skybridge (the door in the facing wall, south of the core)
+        void SkyLobby()
+        {
+            float door = ftower == 1 ? 1 : -1, wallX = 5 + door * (TowerHalf - .3f);
+            Rug(P(5 + door * 14, 0, -13.4f), 26, 3.0f);
+            Sign(floorRoot, ftower == 1 ? "SKYBRIDGE · VIP OFFICE · TOWER 2" : "SKYBRIDGE · VIP OFFICE · TOWER 1", .2f, P(5 + door * 22, 3.6f, -11.0f), 180, K.Gold, K.Glow("sky halo", new Color(1f, .8f, .5f) * 1.2f));
+            for (int i = 0; i < 4; i++) Plant(P(5 + door * (12 + i * 5), 0, -16.4f), 1.3f);
+            VipOffice.Chesterfield(floorRoot, "Sky lobby sofa", P(5 - door * 16, 0, -20f), 0, O.BlackTuft, O.BlackHide, 3.0f, 3);
+            VipOffice.Chesterfield(floorRoot, "Sky lobby sofa", P(5 - door * 16, 0, 20f), 180, O.BlackTuft, O.BlackHide, 3.0f, 3);
+            Chandelier(floorRoot, P(5 + door * 20, fclear, -13.4f), 1.8f, .6f, 1600);
         }
 
         // ---------------------------------------------------------------- props

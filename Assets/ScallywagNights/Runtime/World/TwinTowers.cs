@@ -6,6 +6,9 @@ namespace ScallywagNights.World
     internal sealed class TwinTowers : MonoBehaviour
     {
         internal static TwinTowers Instance { get; private set; }
+        readonly System.Collections.Generic.List<GameObject> roots = new();
+        // The rebuilt Scallywag Towers replace this geometry. This component lives on the Landmarks object itself, so hide only what it built.
+        internal void Hide() { foreach (var r in roots) if (r) r.SetActive(false); }
         internal Megacity.Tower PlaygroundGarage { get; private set; }
         WorldAssets art;
 
@@ -17,7 +20,7 @@ namespace ScallywagNights.World
             var deck = landmark.SkydeckCentre;
             float y = deck.y;
             var hall = new GameObject("Tower · scallywag-playground").transform;
-            hall.SetParent(transform, false);
+            hall.SetParent(transform, false); roots.Add(hall.gameObject);
             hall.position = new Vector3(deck.x - 27.8f, y, deck.z - 18f);
             PlaygroundGarage = new Megacity.Tower
             {
@@ -73,7 +76,7 @@ namespace ScallywagNights.World
         void Bridge(Vector3 center, float span, string label)
         {
             var root = new GameObject(label).transform;
-            root.SetParent(transform, false);
+            root.SetParent(transform, false); roots.Add(root.gameObject);
             root.position = center;
             Part(root, "Walkable bridge floor", Vector3.down * 0.14f, new Vector3(span, 0.28f, 3.6f), art.metalDark);
             Part(root, "Bridge canopy", Vector3.up * 3.33f, new Vector3(span, 0.25f, 3.6f), art.metalDark);

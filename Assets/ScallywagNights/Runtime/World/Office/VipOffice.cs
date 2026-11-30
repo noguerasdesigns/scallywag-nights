@@ -124,7 +124,7 @@ namespace ScallywagNights.World
             {
                 Q(new(lo.x, lo.y, lo.z), new(lo.x, hi.y, lo.z), new(lo.x, hi.y, hi.z), new(lo.x, lo.y, hi.z), Vector3.left);
                 Q(new(hi.x, lo.y, lo.z), new(hi.x, hi.y, lo.z), new(hi.x, hi.y, hi.z), new(hi.x, lo.y, hi.z), Vector3.right);
-                Q(new(lo.x, lo.y, lo.z), new(hi.x, lo.y, lo.z), new(hi.x, hi.y, lo.z), new(lo.x, hi.y, lo.z), Vector3.back);
+                if (!ScallywagEstate.NewTowers) Q(new(lo.x, lo.y, lo.z), new(hi.x, lo.y, lo.z), new(hi.x, hi.y, lo.z), new(lo.x, hi.y, lo.z), Vector3.back);   // on the skybridge the residents' corridor closes that side
             }
             var m = new Mesh { name = sides ? "Office shell sides" : "Office shell caps" }; m.SetVertices(v); m.SetUVs(0, uv); m.SetTriangles(t, 0); m.RecalculateNormals(); m.RecalculateTangents(); m.RecalculateBounds(); return m;
         }
@@ -231,15 +231,28 @@ namespace ScallywagNights.World
             var v = Group("Lift vestibule", Vector3.zero);
             B(v, "Vestibule west wall", new(-3.15f, 2.3f, -11.3f), new(.3f, 4.6f, 4.3f), OfficeKit.Marble, 0, true);
             B(v, "Vestibule east wall", new(3.15f, 2.3f, -11.8f), new(.3f, 4.6f, 5.3f), OfficeKit.Marble, 0, true);
-            B(v, "Vestibule back wall", new(0, 2.3f, -13.45f), new(6.6f, 4.6f, .3f), OfficeKit.Marble, 0, true);
+            if (!ScallywagEstate.NewTowers) B(v, "Vestibule back wall", new(0, 2.3f, -13.45f), new(6.6f, 4.6f, .3f), OfficeKit.Marble, 0, true);
+            else
+            {   // on the skybridge the back wall opens on the residents' corridor: marble either side of glass doors in the bronze portal
+                foreach (var s in new[] { -1, 1 }) B(v, "Vestibule back wall", new(s * 2.15f, 2.3f, -13.45f), new(2.3f, 4.6f, .3f), OfficeKit.Marble, 0, true);
+                B(v, "Vestibule back wall head", new(0, 3.85f, -13.45f), new(2.0f, 1.5f, .3f), OfficeKit.Marble, 0, true);
+            }
             B(v, "Vestibule ceiling", new(0, 4.75f, -11.3f), new(6.6f, .3f, 4.3f), OfficeKit.Ceiling, 0, true);
             B(v, "Vestibule cove", new(0, 4.58f, -11.3f), new(5.4f, .04f, 3.2f), OfficeKit.Lacquer, .01f);
             B(v, "Vestibule cove glow", new(0, 4.595f, -11.3f), new(5.2f, .01f, 3.0f), OfficeKit.Cove, 0, false, 0, null, false);
             // lift: bronze doors in a marble portal
             float z = -13.29f;
-            B(v, "Lift portal", new(0, 1.55f, z + .02f), new(2.0f, 3.1f, .04f), OfficeKit.DarkBronze, .01f);
+            if (!ScallywagEstate.NewTowers) B(v, "Lift portal", new(0, 1.55f, z + .02f), new(2.0f, 3.1f, .04f), OfficeKit.DarkBronze, .01f);
+            else foreach (var (at, size) in new[] { (new Vector3(-1.0f, 1.55f, z), new Vector3(.08f, 3.1f, .32f)), (new Vector3(1.0f, 1.55f, z), new Vector3(.08f, 3.1f, .32f)), (new Vector3(0, 3.1f, z), new Vector3(2.08f, .08f, .32f)) })
+                    B(v, "Door portal", at, size, OfficeKit.DarkBronze, .01f);
             for (int s = -1; s <= 1; s += 2)
             {
+                if (ScallywagEstate.NewTowers)
+                {   // sliding smoked-glass doors to the corridor (they open for whoever walks up)
+                    var leaf = B(v, "Corridor door", new(s * .45f, 1.4f, z - .1f), new(.88f, 2.7f, .03f), OfficeKit.Smoked, .006f, true);
+                    leaf.gameObject.AddComponent<SlideDoor>().travel = s * .86f;
+                    continue;
+                }
                 B(v, "Lift door", new(s * .45f, 1.4f, z + .05f), new(.88f, 2.7f, .03f), OfficeKit.Bronze, .006f);
                 B(v, "Lift door seam", new(s * .005f, 1.4f, z + .066f), new(.004f, 2.7f, .004f), OfficeKit.Lacquer, 0);
             }

@@ -49,8 +49,8 @@ namespace ScallywagNights.World
         bool AtKeypad(Vector3 world, out int floor)
         {
             floor = PlayerFloor(world); var l = world - estate.ShopWorld(Vector3.zero); int t = PlayerTower(world);
-            if (t == 2) { if (loadedTower != 2 || loadedFloor != floor) return false; l.x -= ScallywagEstate.Tower2DX; }
-            else { if (floor != 1 && (floor < 4 || floor > 49)) return false; if (floor >= 4 && (loadedFloor != floor || loadedTower != 1)) return false; }
+            if (t == 2) { if (floor != 50 && (loadedTower != 2 || loadedFloor != floor)) return false; l.x -= ScallywagEstate.Tower2DX; }
+            else { if (floor != 1 && (floor < 4 || floor > 50)) return false; if (floor >= 4 && floor <= 49 && (loadedFloor != floor || loadedTower != 1)) return false; }
             return l.x > 1.2f && l.x < 8.8f && l.z > 5.6f && l.z < 7.4f;
         }
 
@@ -127,7 +127,7 @@ namespace ScallywagNights.World
             else if (to == 1) at = estate.ShopWorld(new Vector3(5, 1.25f, 7.4f));
             else if (to == 2) { at = estate.ShopWorld(new Vector3(-15.5f, 7.25f, 2.5f)); yaw = 90; }
             else if (to == 3) { at = estate.ShopSpawn; yaw = ScallywagEstate.ShopSpawnYaw; }
-            else if (to == 50) { if (!SkydeckDestinations.OfficeSpawn(out at, out yaw)) at = pc.transform.position; }
+            else if (to == 50) at = estate.FloorArrival(t, 50);   // the sky lobby: walk across the bridge to the VIP office
             else at = estate.FloorArrival(to);
             if (PlayerVehicle.Driving) PlayerVehicle.Instance.ForceExit();
             pc.Teleport(at, yaw); pc.Yaw = yaw;

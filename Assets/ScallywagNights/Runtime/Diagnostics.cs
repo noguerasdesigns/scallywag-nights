@@ -23,6 +23,7 @@ namespace ScallywagNights
         }
 
         // Moves the player (and so the streaming focus) to a Unity-space point.
+        public static string TeleportXYZ(float x, float y, float z, float yaw) { var gb = GameBootstrap.Instance; if (!gb) return "not playing"; gb.Player.Teleport(new Vector3(x, y, z), yaw); gb.Player.Yaw = yaw; return "ok"; }
         public static string Teleport(float x, float z, float yaw)
         {
             var gb = GameBootstrap.Instance; if (gb == null) return "not playing";
@@ -33,6 +34,15 @@ namespace ScallywagNights
 
 
         // Shift+J: into the VIP office, by the window
+        public static string Ray(float x, float y, float z)
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var h in Physics.RaycastAll(new Vector3(x, y, z), Vector3.down, 40f, ~0, QueryTriggerInteraction.Ignore))
+            { var t = h.collider.transform; string path = t.name; for (var q = t.parent; q && path.Length < 120; q = q.parent) path = q.name + "/" + path; sb.Append($"{h.point.y:0.00} L{t.gameObject.layer} {path}; "); }
+            var o = World.SkydeckDestinations.Office; sb.Append(o ? $" office {o.position} active {o.gameObject.activeInHierarchy}" : " no office");
+            int n = 0, off = 0; if (o) foreach (var c in o.GetComponentsInChildren<Collider>(true)) { n++; if (!c.enabled || !c.gameObject.activeInHierarchy) off++; }
+            return sb.Append($" colliders {n} off {off}").ToString();
+        }
         public static string VipOffice()
         {
             var gb = GameBootstrap.Instance; if (!gb || !gb.Player) return "not playing";
