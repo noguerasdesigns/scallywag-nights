@@ -187,7 +187,7 @@ namespace ScallywagNights.World
             var abductions = MothershipAbductions.Instance;
             if (abductions && abductions.Lifting) decloakUntil = Time.time + 5f;   // seen during a lift and just after
             var player = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null;
-            bool show = Time.time < decloakUntil || player && player.transform.position.y > 450f;
+            bool show = Time.time < decloakUntil || player && player.transform.position.y > 450f && !SkydeckDestinations.InOffice(player.transform.position);   // not from the executive office's window
             if (show == shipShown) return;
             shipShown = show;
             foreach (var r in shipRenderers) if (r) r.enabled = show;

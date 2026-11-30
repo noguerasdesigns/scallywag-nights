@@ -18,7 +18,7 @@ namespace ScallywagNights.World
             string active = GameBootstrap.Instance.CharacterId;
             if (catalog)
             {
-                var sofas = GetComponentsInChildren<Seat>();
+                var sofas = System.Array.FindAll(GetComponentsInChildren<Seat>(), s => s.Capacity >= 3);   // the lounge Chesterfields
                 // the founders and their inner circle, three to a sofa: Bully (Omar), Bob, Proph | Bobby, Robert
                 string[] guests = { "bully", "bob", "proph", "bobbybeyond", "joshua" };
                 for (int i = 0; i < guests.Length && i / 3 < sofas.Length; i++)
@@ -45,36 +45,18 @@ namespace ScallywagNights.World
                     pose.drinkEvery = 12 + i * 3;
                     pose.glass = Cigar(model.transform, assets);
                 }
-                Dance(catalog, "blondie", new(4.0f, .04f, 5.2f), 150, 0);
-                Dance(catalog, "coco", new(7.0f, .04f, 5.25f), 195, 1);
+                // Blondie and Coco stay on the Skydeck (they are not in the office)
             }
 
-        }
-
-        void Dance(CharacterCatalog catalog, string id, Vector3 local, float yaw, float style)
-        {
-            var model = catalog.Spawn(id, transform.TransformPoint(local), transform.rotation * Quaternion.Euler(0, yaw, 0), transform);
-            if (!model) return;
-            model.name = "Executive lounge dancer · " + id;
-            if (model.GetComponentInChildren<Animator>() is not { } animator) return;
-            animator.SetBool("Grounded", true);
-            animator.SetBool("Dance", true);
-            animator.SetFloat("DanceStyle", style);
-            animator.speed = .92f + style * .10f;
-            animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
         }
 
         GameObject Cigar(Transform owner, WorldAssets assets)
         {
-            if (!tobacco)
-            {
-                tobacco = new Material(assets.concrete) { name = "Dark tobacco wrapper" };
-                tobacco.SetColor("_BaseColor", new Color(.24f, .087f, .037f));
-            }
             var cigar = new GameObject("Lit cigar");
             cigar.transform.SetParent(owner, false);
-            SkydeckDestinations.Box(cigar.transform, "Tobacco", new(0, .054f, .050f), new(.018f, .018f, .13f), tobacco, assets, false);
-            SkydeckDestinations.Box(cigar.transform, "Ember", new(0, .054f, .12f), new(.019f, .019f, .01f), assets.storeTrim, assets, false);
+            var body = OfficeKit.Put(cigar.transform, "Tobacco", OfficeKit.Tube("held cigar", new List<Vector3> { new(0, 0, -.015f), new(0, 0, .115f) }, .0095f, 10), OfficeKit.Tobacco, new(0, .054f, 0), null, null, false, false);
+            OfficeKit.Put(cigar.transform, "Band", OfficeKit.Tube("held cigar band", new List<Vector3> { new(0, 0, -.006f), new(0, 0, .006f) }, .01f, 10), OfficeKit.Brass, new(0, .054f, .005f), null, null, false, false);
+            OfficeKit.Put(cigar.transform, "Ember", OfficeKit.Tube("held cigar ember", new List<Vector3> { new(0, 0, .115f), new(0, 0, .125f) }, .0092f, 10), OfficeKit.Ember, new(0, .054f, 0), null, null, false, false);
             var smoke = new GameObject("Cigar smoke");
             smoke.transform.SetParent(cigar.transform, false);
             smoke.transform.localPosition = new Vector3(0, .054f, .128f);

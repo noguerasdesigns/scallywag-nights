@@ -14,40 +14,23 @@ namespace ScallywagNights.World
         Vector3 officeLobby, portalLobby;
         string ownPrompt;
         float nextTransfer;
-        readonly System.Collections.Generic.List<Material> officeMaterials = new();
-
-        Material OfficeMaterial(Material source, string name, Color color, float metal, float smoothness)
-        {
-            var material = new Material(source) { name = name };
-            material.SetColor("_BaseColor", color);
-            material.SetFloat("_Metallic", metal);
-            material.SetFloat("_Smoothness", smoothness);
-            officeMaterials.Add(material);
-            return material;
-        }
-
-        void OnDestroy()
-        {
-            foreach (var material in officeMaterials) Destroy(material);
-        }
-
         internal void Build(Landmarks landmark, Vector3 ship, WorldAssets assets)
         {
             officeLobby = landmark.TowerLocal(151, 110.1f, 18f);
             portalLobby = landmark.TowerLocal(170, 110.1f, 14f);
-            office = BuildRoom("Scallywag Executive Office", landmark.TowerLocal(174, 119f, 2f), 21, 16, 5.8f, assets, true);
+            // the executive office floats over the Skydeck, clear of the deck's canopies and palms (all below y 531)
+            office = VipOffice.Build(transform, landmark.TowerLocal(174, 133f, 2f));
             Office = office;
             gathering = office.gameObject.AddComponent<SkydeckOfficeGathering>();
             gathering.Build(assets);
             if (ship != Vector3.zero)
             {   // the Black Slab's arrival chamber, where abductees are taken (its laboratory is MothershipLaboratory)
-                chamber = BuildRoom("Black Slab · Arrival Chamber", ship + Vector3.up * 3f, 28, 22, 7f, assets, false);
+                chamber = BuildRoom("Black Slab · Arrival Chamber", ship + Vector3.up * 3f, 28, 22, 7f, assets);
                 chamber.gameObject.AddComponent<MothershipLaboratory>().Build(assets);
                 Terminal(transform, portalLobby, assets.neonCyan, assets, "Mothership portal");
                 Terminal(chamber, chamber.position + new Vector3(0, .06f, -8.5f), assets.neonCyan, assets, "Skydeck return portal");
             }
             Terminal(transform, officeLobby, assets.storeTrim, assets, "Executive lift");
-            Terminal(office, office.position + new Vector3(0, .06f, -6.3f), assets.storeTrim, assets, "Skydeck lift return");
         }
 
         internal static void Box(Transform parent, string label, Vector3 at, Vector3 size, Material material, WorldAssets assets, bool solid = true)
@@ -78,48 +61,35 @@ namespace ScallywagNights.World
             Box(root, "Header light", new(0, 2.78f, -.15f), new(2.65f, .08f, .15f), accent, assets, false);
         }
 
-        Transform BuildRoom(string name, Vector3 origin, float width, float depth, float height, WorldAssets a, bool vip)
+        // The Black Slab's arrival chamber (the executive office is VipOffice).
+        Transform BuildRoom(string name, Vector3 origin, float width, float depth, float height, WorldAssets a)
         {
             var room = new GameObject(name).transform;
             room.SetParent(transform, true);
             room.position = origin;
-            var trim = vip ? OfficeMaterial(a.concrete, "Brushed champagne brass", new(.55f, .38f, .21f), .76f, .54f) : a.neonCyan;
-            var wall = vip ? OfficeMaterial(a.concrete, "Dark walnut", new(.16f, .077f, .038f), 0, .37f) : a.metalDark;
-            Material glazing = vip ? OfficeMaterial(a.storeGlass, "Clear panoramic skyline glazing",
-                new Color(.93f, .98f, 1f, .075f), 0, .92f) : a.storeGlass;
+            var trim = a.neonCyan; var wall = a.metalDark;
             void Part(string label, Vector3 at, Vector3 size, Material material, bool solid = true) =>
                 Box(room, label, at, size, material, a, solid);
             Part("Floor", new(0, -.18f, 0), new(width, .36f, depth), a.storeFloor);
             Part("Ceiling", new(0, height, 0), new(width, .28f, depth), wall);
             Part("Entrance wall", new(0, height / 2f, -depth / 2f), new(width, height, .32f), wall);
-            if (vip) Part("Far wall", new(0, height / 2f, depth / 2f), new(width, height, .12f), glazing);
-            else
-            {
-                float shoulder = (width - 6f) / 2f;
-                for (int side = -1; side <= 1; side += 2)
-                    Part("Gallery entry wall", new(side * (3f + shoulder / 2f), height / 2f, depth / 2f),
-                        new(shoulder, height, .32f), wall);
-                Part("Gallery entry lintel", new(0, 5.5f, depth / 2f), new(6f, 3f, .32f), wall);
-            }
+            float shoulder = (width - 6f) / 2f;
+            for (int side = -1; side <= 1; side += 2)
+                Part("Gallery entry wall", new(side * (3f + shoulder / 2f), height / 2f, depth / 2f), new(shoulder, height, .32f), wall);
+            Part("Gallery entry lintel", new(0, 5.5f, depth / 2f), new(6f, 3f, .32f), wall);
             for (int side = -1; side <= 1; side += 2)
             {
-                if (vip || side > 0)
-                    Part("Side wall", new(side * width / 2f, height / 2f, 0), new(.24f, height, depth),
-                        vip ? glazing : wall);
+                if (side > 0) Part("Side wall", new(side * width / 2f, height / 2f, 0), new(.24f, height, depth), wall);
                 else
                 {
                     float section = (depth - 6f) / 2f;
                     for (int edge = -1; edge <= 1; edge += 2)
-                        Part("Laboratory entrance wall", new(-width / 2f, height / 2f, edge * (3f + section / 2f)),
-                            new(.24f, height, section), wall);
-                    Part("Laboratory entrance header", new(-width / 2f, 5.3f, 0),
-                        new(.24f, 3.4f, 6f), wall);
+                        Part("Laboratory entrance wall", new(-width / 2f, height / 2f, edge * (3f + section / 2f)), new(.24f, height, section), wall);
+                    Part("Laboratory entrance header", new(-width / 2f, 5.3f, 0), new(.24f, 3.4f, 6f), wall);
                 }
-                Part("Ceiling inlay", new(side * (width / 2f - .7f), height - .18f, 0),
-                    new(.12f, .11f, depth - 1), trim, false);
+                Part("Ceiling inlay", new(side * (width / 2f - .7f), height - .18f, 0), new(.12f, .11f, depth - 1), trim, false);
                 for (int bay = -2; bay <= 2; bay++)
-                    Part("Window mullion", new(side * (width / 2f - .18f), height / 2f, bay * depth / 5f),
-                        new(.18f, height, .16f), trim, false);
+                    Part("Window mullion", new(side * (width / 2f - .18f), height / 2f, bay * depth / 5f), new(.18f, height, .16f), trim, false);
             }
             for (int bay = -1; bay <= 1; bay++)
             {
@@ -127,56 +97,14 @@ namespace ScallywagNights.World
                 lamp.transform.SetParent(room, false);
                 lamp.transform.localPosition = new Vector3(bay * width * .28f, height - .6f, 0);
                 var light = lamp.AddComponent<Light>();
-                light.type = LightType.Point;
-                light.range = 14;
-                light.color = vip ? new Color(1f, .77f, .47f) : new Color(.37f, .8f, 1f);
-                light.lightUnit = LightUnit.Lumen;
-                light.intensity = vip ? 1140 : 1600;
-                if (vip) Part("Recessed luminaire", new(bay * width * .28f, height - .165f, 0),
-                    new(.44f, .045f, .44f), a.storePanel, false);
-                light.shadows = LightShadows.None;
+                light.type = LightType.Point; light.range = 14; light.color = new Color(.37f, .8f, 1f);
+                light.lightUnit = LightUnit.Lumen; light.intensity = 1600; light.shadows = LightShadows.None;
                 lamp.AddComponent<HDAdditionalLightData>();
             }
-            if (vip)
-            {
-                var upholstery = OfficeMaterial(a.concrete, "Cognac leather", new(.38f, .18f, .091f), 0, .32f);
-                var rug = OfficeMaterial(a.concrete, "Midnight wool", new(.104f, .125f, .144f), 0, .09f);
-                Part("Lounge rug", new(6f, .009f, 0), new(6.6f, .018f, 6.4f), rug, false);
-                Part("Walnut wall panelling", new(0, 1.05f, -depth / 2f + .20f),
-                    new(width - 1.2f, .14f, .10f), trim, false);
-                for (int bay = -2; bay <= 2; bay++)
-                    Part("Horizon window upright", new(bay * width / 5f, height * .5f, depth / 2f - .20f),
-                        new(.12f, height, .15f), trim, false);
-                Part("Executive desk", new(0, .42f, 4.2f), new(4.4f, .84f, 1.35f), wall);
-                Part("Brass desk edge", new(0, .86f, 4.2f), new(4.65f, .08f, 1.5f), trim);
-                Part("Conference table", new(-5.6f, .45f, -.8f), new(3.8f, .9f, 2.2f), wall);
-                Part("Conference inlay", new(-5.6f, .92f, -.8f), new(4.05f, .08f, 2.4f), trim);
-                for (int side = -1; side <= 1; side += 2)
-                {
-                    Part("Lounge sofa", new(6f, .32f, side * 2f), new(4f, .64f, 1.35f), wall);
-                    for (int seat = -1; seat <= 1; seat++)
-                        Part("Leather seat cushion", new(6f + seat * 1.22f, .675f, side * 1.94f),
-                            new(1.16f, .105f, 1.08f), upholstery, false);
-                    for (int end = -1; end <= 1; end += 2)
-                        Part("Leather sofa arm", new(6f + end * 1.92f, .8f, side * 2f),
-                            new(.28f, .35f, 1.20f), upholstery, false);
-                    Part("Upholstered back", new(6f, .81f, side * 2.56f), new(4f, .62f, .25f), upholstery);
-                    var anchor = new GameObject("Executive shared sofa seats").transform;
-                    anchor.SetParent(room, false);
-                    var seating = anchor.gameObject.AddComponent<Seat>();seating.pose=SeatPose.Sofa;
-                    seating.facing=side>0?180:0;
-                    seating.positions=new[]{new Vector3(4.78f,.7275f,side*1.55f),new Vector3(6,.7275f,side*1.55f),new Vector3(7.22f,.7275f,side*1.55f)};
-                    seating.entry=seating.exit=new Vector3(6,0,side*.9f);
-                }
-                Part("Lounge table", new(6f, .32f, 0), new(2.1f, .64f, 1f), trim);
-            }
-            else
-            {
-                Part("Arrival console", new(-5.5f, .65f, 5f), new(3.5f, 1.3f, 1.6f), wall);
-                Part("Console display", new(-5.5f, 1.32f, 5f), new(3.2f, .06f, 1.35f), a.neonCyan, false);
-                for (int side = -1; side <= 1; side += 2)
-                    Part("Power bank", new(side * 9f, 1.6f, 5f), new(2.2f, 3.2f, 4f), wall);
-            }
+            Part("Arrival console", new(-5.5f, .65f, 5f), new(3.5f, 1.3f, 1.6f), wall);
+            Part("Console display", new(-5.5f, 1.32f, 5f), new(3.2f, .06f, 1.35f), a.neonCyan, false);
+            for (int side = -1; side <= 1; side += 2)
+                Part("Power bank", new(side * 9f, 1.6f, 5f), new(2.2f, 3.2f, 4f), wall);
             return room;
         }
 
@@ -184,19 +112,22 @@ namespace ScallywagNights.World
         internal static Transform Office { get; private set; }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetOffice() { Office = null; }
 
-        /// <summary>Where a player starts in the office: by the conference table, facing the lounge.</summary>
+        /// <summary>Where a player starts in the office: inside the doors, looking across to the lounge and the skyline.</summary>
         internal static bool OfficeSpawn(out Vector3 at, out float yaw)
         {
             at = default; yaw = 0; if (!Office) return false;
-            at = Office.TransformPoint(new Vector3(1.6f, .1f, -3.4f)); yaw = Office.eulerAngles.y + 70f;
+            at = Office.TransformPoint(new Vector3(2.2f, .1f, -5.2f)); yaw = Office.eulerAngles.y - 58f;
             return true;
         }
 
-        /// <summary>True when p is inside the executive office.</summary>
+        /// <summary>True when p is inside the executive office (its lift vestibule and command centre included).</summary>
         internal static bool InOffice(Vector3 p)
         {
             if (!Office) return false; var at = Office.InverseTransformPoint(p);
-            return Mathf.Abs(at.x) < 10.45f && Mathf.Abs(at.z) < 7.95f && at.y >= -.25f && at.y < 5.8f;
+            if (at.y < -.3f || at.y >= VipOffice.H + .3f) return false;
+            if (Mathf.Abs(at.x) < VipOffice.W / 2 + .2f && at.z > -9.3f && at.z < VipOffice.D / 2 + .1f) return true;   // the office
+            if (Mathf.Abs(at.x) < 3.1f && at.z > -13.4f && at.z <= -9.3f) return true;                                   // lift vestibule
+            return at.x > 3.1f && at.x < 12.8f && at.z > -14.1f && at.z <= -9.3f;                                         // command centre
         }
 
         internal static bool ExecutiveAccess(Actor actor)
@@ -217,7 +148,7 @@ namespace ScallywagNights.World
                 Cursor.lockState != CursorLockMode.Locked || Time.time < nextTransfer) return;
 
             var at = player.transform.position;
-            var officeReturn = office.position + new Vector3(0, .06f, -6.3f);
+            var officeReturn = office.TransformPoint(VipOffice.LiftLocal);
             if (Near(at, officeLobby))
             {
                 if (!ExecutiveAccess(player.GetComponent<Actor>()))
@@ -225,7 +156,7 @@ namespace ScallywagNights.World
                     ShowPrompt("Scallywag executives only");
                     return;
                 }
-                Offer(player, "Executive office", officeReturn + Vector3.forward * 3f, 0);
+                Offer(player, "Executive office", office.TransformPoint(VipOffice.ArrivalLocal), office.eulerAngles.y);
             }
             else if (chamber && Near(at, portalLobby)) Offer(player, "Enter the Black Slab mothership", chamber.position + new Vector3(0, .06f, -8.5f) + Vector3.forward * 3f, 0);
             else if (chamber && Near(at, chamber.position + new Vector3(0, .06f, -8.5f))) Offer(player, "Return to the Skydeck", portalLobby + Vector3.left * 2.5f, 270);

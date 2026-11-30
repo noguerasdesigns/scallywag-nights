@@ -525,6 +525,53 @@ namespace ScallywagNights
             }
             return sb.ToString();
         }
+        // Every renderer whose bounds overlap a world box (centre x,y,z; half extents hx,hy,hz): what a room would collide with.
+        public static string Around(float x, float y, float z, float hx, float hy, float hz)
+        {
+            var box = new Bounds(new Vector3(x, y, z), new Vector3(hx, hy, hz) * 2); var sb = new System.Text.StringBuilder(); int n = 0;
+            foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || !r.gameObject.activeInHierarchy || !r.bounds.Intersects(box)) continue; if (++n > 60) continue;
+                var b = r.bounds; sb.Append($"[{r.name}<{(r.transform.parent ? r.transform.parent.name : "-")} min {b.min.x:0},{b.min.y:0},{b.min.z:0} max {b.max.x:0},{b.max.y:0},{b.max.z:0}] ");
+            }
+            return n + " renderers: " + sb;
+        }
+        // A fixed camera (world position, yaw, pitch, vertical fov) until Look(0,0,0,0,0,0) hands it back to the player camera.
+        public static string Look(float x, float y, float z, float yaw, float pitch, float fov)
+        {
+            var pc = Object.FindAnyObjectByType<Player.PlayerCamera>(); var cam = Camera.main; if (!cam) return "no camera";
+            if (fov <= 0) { if (pc) pc.Override = false; return "camera returned"; }
+            if (pc) pc.Override = true; var side = cam.GetComponent<SideCam>(); if (side) Object.Destroy(side);
+            cam.transform.SetPositionAndRotation(new Vector3(x, y, z), Quaternion.Euler(pitch, yaw, 0)); cam.fieldOfView = fov; return "looking";
+        }
+        // Sits the player in the nearest free seat (as pressing E beside it would); SitNearest(0) stands up.
+        public static string SitNearest(int on)
+        {
+            var gb = GameBootstrap.Instance; if (!gb) return "no game"; var pc = gb.Player;
+            var inst = typeof(World.SeatInteraction).GetField("instance", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null) as World.SeatInteraction;
+            if (!inst) return "no seating";
+            if (on == 0) return "stood " + inst.Leave(true);
+            World.Seat best = null; int slot = -1; float bd = float.MaxValue;
+            foreach (var seat in World.Seat.Active) for (int i = 0; i < seat.Capacity; i++)
+            { if (seat.Occupant(i)) continue; float d = (seat.Position(i) - pc.transform.position).sqrMagnitude; if (d < bd) { bd = d; best = seat; slot = i; } }
+            if (!best) return "no free seat";
+            return $"sit {best.transform.parent.name} slot {slot} at {Mathf.Sqrt(bd):0.0} m: " + inst.Sit(pc, best, slot);
+        }
+        public static string CommandDoor(int open) { var o = World.VipOffice.Instance; if (!o) return "no office"; o.TestCommandDoor(open != 0); return "command door " + (open != 0); }
+        public static string OfficeTeleport(float x, float z, float yaw) { var o = World.SkydeckDestinations.Office; var gb = GameBootstrap.Instance; if (!o || !gb) return "no office"; gb.Player.Teleport(o.TransformPoint(new Vector3(x, .1f, z)), o.eulerAngles.y + yaw); gb.Player.Yaw = o.eulerAngles.y + yaw; return "ok"; }
+        // Live tuning of the executive office's exposure and sky ambient (day/night).
+        public static string OfficeBrightness(float k) { World.VipOffice.Brightness = k; return "office brightness " + k; }
+        public static string OfficeExposure(float dayEV, float nightEV, float dayAmbient, float nightAmbient)
+        {
+            World.VipOffice.DayEV = dayEV; World.VipOffice.NightEV = nightEV; World.VipOffice.DayAmbient = dayAmbient; World.VipOffice.NightAmbient = nightAmbient;
+            return $"office EV day {dayEV} night {nightEV} ambient {dayAmbient}/{nightAmbient} night weight {World.WorldTimeManager.NightWeight:0.00}";
+        }
+        // Office-local camera: like Look, but in the executive office's frame.
+        public static string OfficeLook(float x, float y, float z, float yaw, float pitch, float fov)
+        {
+            var o = World.SkydeckDestinations.Office; if (!o) return "no office"; var p = o.TransformPoint(new Vector3(x, y, z));
+            return Look(p.x, p.y, p.z, o.eulerAngles.y + yaw, pitch, fov);
+        }
         public static string Where() { var gb = GameBootstrap.Instance; if (!gb) return "no player"; var c = Camera.main; return $"player {gb.Player.transform.position} yaw {gb.Player.Yaw:0} cam {(c ? c.transform.position + " fwd " + c.transform.forward : "none")}"; }
         public static string HitPlayer(float amount, float yawFrom) { var gb = GameBootstrap.Instance; if (!gb) return "no"; var me = gb.Player.GetComponent<Game.Actor>(); var src = new GameObject("Test attacker").AddComponent<Game.Actor>(); src.transform.position = me.transform.position + Quaternion.Euler(0, yawFrom, 0) * Vector3.forward * 6; me.Damage(amount, src); Object.Destroy(src.gameObject, .1f); return $"hp {me.health:0} armor {me.armor:0}"; }
         public static string ArenaEnd() { if (Arena.ArenaMatch.Instance) Arena.ArenaMatch.Instance.TestEnd(); return ArenaStatus(); }
