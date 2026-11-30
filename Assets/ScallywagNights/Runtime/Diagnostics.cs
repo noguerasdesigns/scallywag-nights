@@ -577,6 +577,8 @@ namespace ScallywagNights
         public static string ShopStation(int i) { var l = World.TattooShopLife.Instance; return l ? l.Teleport(i) : "no shop"; }
         public static string ShopChair(int i) { var l = World.TattooShopLife.Instance; return l ? l.SitPlayer(i) : "no shop"; }
         public static string ShopEV(float ev) { var e = World.ScallywagEstate.Instance; if (!e) return "no estate"; e.SetShopEV(ev); return "ev " + ev; }
+        public static string TowerGo(int floor) { var t = World.TowerElevators.Instance; return t ? t.Go(floor) : "no elevators"; }
+        public static string TowerReport() { var t = World.TowerElevators.Instance; return t ? t.Report() : "no elevators"; }
         public static string ShopInkReport() { var l = World.TattooShopLife.Instance; return l ? l.InkReport() : "no shop"; }
         public static string ShopInk(int design) { var gb = GameBootstrap.Instance; if (!gb) return "no"; PlayerPrefs.SetInt(World.TattooShopLife.InkKey(gb.CharacterId), design); var l = World.TattooShopLife.Instance; if (l) l.ApplyPlayerInk(); return "ink " + design; }
         public static string DeckTeleport(float x, float y, float z, float yaw) { var v = World.SkydeckVenue.Instance; var gb = GameBootstrap.Instance; if (!v || !gb) return "no venue"; gb.Player.Teleport(v.World(new Vector3(x, y, z)), yaw); gb.Player.Yaw = yaw; return "ok " + v.World(new Vector3(x, y, z)); }

@@ -59,6 +59,7 @@ namespace ScallywagNights.World
             Try(Staff, "staff");
             Try(Music, "music");
             ShopReady = shop != null;
+            if (!GetComponent<TowerElevators>()) gameObject.AddComponent<TowerElevators>();   // Tower 1 keypads and floor streaming
             Status = $"built in {Time.realtimeSinceStartup - t0:0.0}s · {root.GetComponentsInChildren<Renderer>().Length} renderers · {root.GetComponentsInChildren<Light>().Length} lights · {people.Count} people";
             Debug.Log("[estate] " + Status);
         }
