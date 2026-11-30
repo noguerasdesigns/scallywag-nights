@@ -20,6 +20,9 @@ namespace ScallywagNights.World
         internal const float FloorH = 4.5f, FloorClear = 4.2f;
         const float FX0 = -5.3f, FX1 = 15.3f, FZ0 = -10.7f, FZ1 = 10.7f, CX0 = -.5f, CX1 = 10.5f, CZ0 = -5.5f, CZ1 = 5.5f;
         internal static float FloorY(int n) => ROOF + (n - 4) * FloorH;
+        internal const float Tower2DX = 52.5f;   // Tower 2's plate: the same plan, 52.5 m east (inside the Skydeck tower)
+        internal static float FloorY(int tower, int n) => tower == 2 && n <= 3 ? FL + (n - 1) * 5.2f : FloorY(n);
+        internal static string TowerFloorName(int tower, int n) => tower == 2 ? Tower2Name(n) : Tower1Name(n);
 
         internal static string Tower1Name(int n)
         {
@@ -72,11 +75,12 @@ namespace ScallywagNights.World
 
         // ---------------------------------------------------------------- one floor
         System.Random fr;
-        Transform floorRoot; float fy;
+        Transform floorRoot; float fy, fdx; int ftower = 1;
+        internal Transform BuildTowerFloor(int tower, int n) => tower == 2 ? BuildTower2Floor(n) : BuildTower1Floor(n);
         internal Transform BuildTower1Floor(int n)
         {
             OpenShaft();
-            fr = new System.Random(n * 7919 + 13); fy = FloorY(n);
+            fr = new System.Random(n * 7919 + 13); fy = FloorY(n); fdx = 0; ftower = 1;
             floorRoot = new GameObject($"Tower 1 · Floor {n} · {Tower1Name(n)}").transform; floorRoot.SetParent(root, false);
             var t0 = Time.realtimeSinceStartup;
             FloorShell(n);
@@ -106,8 +110,9 @@ namespace ScallywagNights.World
             return floorRoot;
         }
         internal Vector3 FloorArrival(int n) => ShopWorld(new Vector3(5, FloorY(n) + .05f, 7.2f));
+        internal Vector3 FloorArrival(int tower, int n) => ShopWorld(new Vector3(5 + (tower == 2 ? Tower2DX : 0), FloorY(tower, n) + .05f, 7.2f));
 
-        Vector3 P(float x, float y, float z) => new Vector3(x, fy + y, z);
+        Vector3 P(float x, float y, float z) => new Vector3(x + fdx, fy + y, z);
         Transform F(string n, Vector3 c, Vector3 s, Material m, bool solid = false, float yaw = 0) => K.Block(floorRoot, n, c, s, m, .01f, false, yaw == 0 ? null : Quaternion.Euler(0, yaw, 0)).Also(solid ? s : Vector3.zero);
         void FSolid(Vector3 c, Vector3 s, float yaw = 0) => Solid(floorRoot, c, s, yaw);
         T Pick<T>(params T[] options) => options[fr.Next(options.Length)];
@@ -139,8 +144,8 @@ namespace ScallywagNights.World
                 F("Call panel", P(x + 1.1f, 1.2f, CZ1 + .19f), new Vector3(.18f, .32f, .02f), K.Gold);
             }
             Sign(floorRoot, $"{n}", .55f, P(5, 3.05f, CZ1 + .2f), 0, K.Gold, K.Glow("floor halo", new Color(1f, .8f, .5f) * 1.2f));
-            Sign(floorRoot, Tower1Name(n).ToUpper(), .13f, P(5, 2.55f, CZ1 + .2f), 0, K.Gold, null);
-            Sign(floorRoot, "SCALLYWAG TOWER 1", .07f, P(5, 2.33f, CZ1 + .2f), 0, K.Gold, null);
+            Sign(floorRoot, TowerFloorName(ftower, n).ToUpper(), .13f, P(5, 2.55f, CZ1 + .2f), 0, K.Gold, null);
+            Sign(floorRoot, "SCALLYWAG TOWER " + ftower, .07f, P(5, 2.33f, CZ1 + .2f), 0, K.Gold, null);
             // the landing: a rug and two consoles with lamps
             F("Landing rug", P(5, .008f, 7.3f), new Vector3(6.2f, .012f, 2.8f), RedRug(6.2f, 2.8f));
             VipOffice.Console(floorRoot, P(.9f, 0, 6.0f), 0); VipOffice.TableLamp(floorRoot, P(.9f, .82f, 6.0f), .9f);

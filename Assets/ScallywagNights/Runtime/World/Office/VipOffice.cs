@@ -273,16 +273,19 @@ namespace ScallywagNights.World
             B(f, "Marble cladding", new(0, 2.75f, .03f), new(5.0f, 5.5f, .06f), OfficeKit.Marble, .005f, true);
             foreach (var (at, size) in new[] { (new Vector3(-2.52f, 2.75f, .04f), new Vector3(.04f, 5.5f, .08f)), (new Vector3(2.52f, 2.75f, .04f), new Vector3(.04f, 5.5f, .08f)), (new Vector3(0, 5.5f, .04f), new Vector3(5.08f, .04f, .08f)) })
                 B(f, "Bronze reveal", at, size, OfficeKit.Bronze, .004f);
-            ArtFrame(f, "Map of New Miami", new(0, 2.55f, .07f), 0, 3.4f, 2.1f, MapArt(), .09f);
+            // behind the desk: a large framed portrait of Omar (Bully) beside his brother, the user's photograph (Resources/omar-portrait)
+            var portrait = Resources.Load<Texture2D>("omar-portrait");
+            if (portrait) ArtFrame(f, "Portrait of Omar", new(0, 2.72f, .07f), 0, 2.8f, 2.8f * 1117f / 886f, OfficeKit.Lit("Omar portrait", Color.white, .25f, 0, portrait), .1f);   // the photo is 886 x 1117 (the import may square the texture)
+            else ArtFrame(f, "Map of New Miami", new(0, 2.55f, .07f), 0, 3.4f, 2.1f, MapArt(), .09f);
             // a bronze crest above the map, lit from behind
-            var halo2 = S(f, "Crest halo", OfficeKit.Quad(.95f, .95f), OfficeKit.Glow("crest halo small", new Color(1f, .62f, .3f) * 1.1f), new(0, 4.55f, .075f), Yaw(180), null, false);
+            var halo2 = S(f, "Crest halo", OfficeKit.Quad(.8f, .8f), OfficeKit.Glow("crest halo small", new Color(1f, .62f, .3f) * 1.1f), new(0, 5.05f, .075f), Yaw(180), null, false);
             halo2.GetComponent<MeshRenderer>().sharedMaterial.SetTexture("_UnlitColorMap", HaloTex());
-            S(f, "Crest", OfficeKit.Quad(.72f, .72f), ArchKit.Crest, new(0, 4.55f, .09f), Yaw(180), null, false);
+            S(f, "Crest", OfficeKit.Quad(.5f, .5f), ArchKit.Crest, new(0, 5.05f, .09f), Yaw(180), null, false);
             Credenza(f, new(0, 0, .3f), 4.4f);
             Bookcase(f, "Bookcase south", new(-5.6f, 0, 0), 5.8f, 5, 101);
             Bookcase(f, "Bookcase north", new(5.6f, 0, 0), 5.8f, 5, 202);
             // picture light over the map
-            PictureLight(f, new(0, 3.75f, .16f), 1.6f);
+            PictureLight(f, new(0, portrait ? 4.58f : 3.75f, .16f), portrait ? 2.3f : 1.6f);
         }
 
         // West: a lit bookcase beside the window, panelling with a large painting over a sideboard.
