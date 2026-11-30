@@ -82,7 +82,7 @@ namespace ScallywagNights
             yield return new WaitForSeconds(4);
             var a = Player.GetComponent<Actor>(); a.Setup(CharacterId, a.faction, 100); a.isPlayer = true; Police.Clear(); GameState.Cash -= GameState.Cash / 10;
             if (Player.animator) Player.animator.enabled = true; Player.InputLocked = false;
-            if (!(OpenRoam.Active && OpenRoam.SpawnInOffice())) Player.Teleport(WorldData.Load().StreetSpawn + Vector3.up * 0.3f, 180);   // Open Roam: back in the office
+            if (!(OpenRoam.Active && OpenRoam.SpawnAtWork())) Player.Teleport(WorldData.Load().StreetSpawn + Vector3.up * 0.3f, 180);   // Open Roam: back at the work site
             GameState.ShowBanner("Patched up · the clinic kept 10%");
         }
 

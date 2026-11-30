@@ -50,20 +50,28 @@ namespace ScallywagNights.Game
         System.Collections.IEnumerator Start()
         {
             GameState.ShowBanner("OPEN ROAM · Brickell & Downtown", 4);
-            // the office is built with the Skydeck: wait for it, then move in
+            // the office and the Skydeck are built together: wait for them, then move in
             for (float t = 0; t < 20 && !SkydeckDestinations.Office; t += .25f) yield return new WaitForSeconds(.25f);
             yield return null;
-            SpawnInOffice();
+            SpawnAtWork();
         }
 
-        /// <summary>Puts the player in the executive office (start and respawn). False if it isn't built.</summary>
-        public static bool SpawnInOffice()
+        // Where Open Roam starts and respawns: the place being worked on (set by the developer as work moves on).
+        internal enum Site { Office, Skydeck }
+        internal static Site WorkSite = Site.Skydeck;
+
+        /// <summary>Puts the player at the current work site (start and respawn). False if it isn't built.</summary>
+        public static bool SpawnAtWork()
         {
-            var gb = GameBootstrap.Instance; if (!gb || !gb.Player || !SkydeckDestinations.OfficeSpawn(out var at, out var yaw)) return false;
+            var gb = GameBootstrap.Instance; if (!gb || !gb.Player) return false;
+            Vector3 at; float yaw;
+            if (WorkSite == Site.Skydeck && SkydeckVenue.Instance) { at = SkydeckVenue.Instance.SpawnSpot; yaw = SkydeckVenue.Instance.SpawnYaw; }
+            else if (!SkydeckDestinations.OfficeSpawn(out at, out yaw)) return false;
             if (PlayerVehicle.Driving) PlayerVehicle.Instance.ForceExit();
             gb.Player.Teleport(at, yaw);
             return true;
         }
+        public static bool SpawnInOffice() => SpawnAtWork();
 
         bool Inside(float x, float z)
         {

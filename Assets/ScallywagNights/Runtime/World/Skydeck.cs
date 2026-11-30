@@ -19,7 +19,8 @@ namespace ScallywagNights.World
     {
         public static Skydeck Instance { get; private set; }
         Landmarks lm; SkydeckData d; readonly List<Light> disco = new List<Light>(); AudioSource music;
-        public int Residents { get; private set; }
+        int residents;
+        public int Residents { get => SkydeckVenue.Instance ? SkydeckVenue.Instance.Residents : residents; private set => residents = value; }
         Vector3 lobby, lift;
         public Vector3 LobbyDoor => lobby; public static bool TestRide;   // test hook: one press of G at the elevator   // street-level elevator door (missions point here when the target is up on the deck)
 
@@ -30,6 +31,14 @@ namespace ScallywagNights.World
             lm = landmarks; d = WorldData.Load().skydeck; if (d == null || d.spots == null) return;
             float Y = d.deck;
             Vector3 P(float x, float z, float up = 0) => lm.TowerLocal(x, Y + up, z);
+            var venue = SkydeckVenue.Instance;
+            if (venue)
+            {   // the rebuilt Skydeck brings its own lights and people; the helicopter, the lift and the music stay here
+                Helicopter();
+                lobby = lm.TowerLocal(d.lobbyDoor[0] - 2.2f, 0.3f, d.lobbyDoor[1]); lift = venue.LiftSpot + Vector3.up * .4f;
+                StartCoroutine(LoadMusic(venue.MusicSpot));
+                return;
+            }
             // ---- lighting ----
             Lamp(P(d.bar[0] + 1.5f, d.bar[1], 3.2f), new Color(1f, 0.84f, 0.67f), 12, 1050);
             Lamp(P(d.bar[0] + 1.5f, d.bar[1] - 5, 3.0f), new Color(1f, 0.62f, 0.74f), 10, 280); Lamp(P(d.bar[0] + 1.5f, d.bar[1] + 5, 3.0f), new Color(0.50f, 0.81f, 1f), 10, 330);
@@ -87,7 +96,14 @@ namespace ScallywagNights.World
                 Person("scallywag", a, b, true); Person(placed % 2 == 0 ? "scallywag" : "twerker", b, a, placed % 3 != 0); placed++;
             }
             for (int i = 0; i < 3; i++) Person(i == 1 ? "twerker" : "scallywag", P(dx - 3 + i * 3, dz + (i % 2) * 1.5f), P(dx, dz - 6), true);
-            // ---- helicopter on the pad ----
+            Helicopter();
+            lobby = lm.TowerLocal(d.lobbyDoor[0] - 2.2f, 0.3f, d.lobbyDoor[1]); lift = P(d.elevator[0] + 1.5f, d.elevator[1], 0.4f);
+            StartCoroutine(LoadMusic(P(dx, dz, 3)));
+        }
+
+        // ---- helicopter on the pad ----
+        void Helicopter()
+        {
             var wa = WorldAssets.Instance;
             if (wa && wa.helicopter)
             {
@@ -97,8 +113,6 @@ namespace ScallywagNights.World
                 h.transform.position += new Vector3(pad.x - b.center.x, pad.y - b.min.y, pad.z - b.center.z);
                 var bc = h.AddComponent<BoxCollider>(); bc.center = h.transform.InverseTransformPoint(Bounds(h).center); var sz = Bounds(h).size; var ls = h.transform.lossyScale; bc.size = new Vector3(sz.x / ls.x, sz.y / ls.y, sz.z / ls.z);
             }
-            lobby = lm.TowerLocal(d.lobbyDoor[0] - 2.2f, 0.3f, d.lobbyDoor[1]); lift = P(d.elevator[0] + 1.5f, d.elevator[1], 0.4f);
-            StartCoroutine(LoadMusic(P(dx, dz, 3)));
         }
 
         static Bounds Bounds(GameObject g) { var b = new Bounds(g.transform.position, Vector3.zero); bool any = false; foreach (var r in g.GetComponentsInChildren<Renderer>()) { if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds); } return b; }
@@ -142,8 +156,9 @@ namespace ScallywagNights.World
             }
         }
         public static string NowPlaying { get; private set; }
+        internal AudioSource Music => music;
 
-        public bool OnDeck(Vector3 p) => lm != null && d != null && Mathf.Abs(p.y - lm.SkydeckCentre.y) < 6 && (p - lm.SkydeckCentre).sqrMagnitude < 45 * 45;
+        public bool OnDeck(Vector3 p) => SkydeckVenue.Instance ? SkydeckVenue.Instance.OnDeck(p) : lm != null && d != null && Mathf.Abs(p.y - lm.SkydeckCentre.y) < 6 && (p - lm.SkydeckCentre).sqrMagnitude < 45 * 45;
 
         void Update()
         {

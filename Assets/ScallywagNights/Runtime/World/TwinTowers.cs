@@ -36,12 +36,15 @@ namespace ScallywagNights.World
             }
             Part(hall, "Hangar rear service column", new Vector3(4.85f, 3.4f, 3.7f),
                 new Vector3(4.9f, 6.6f, 0.4f), stone);
-            Part(hall, "Playground promenade", new Vector3(14.5f, -0.12f, 5f),
-                new Vector3(11f, 0.44f, 4.2f), stone);
-            Part(hall, "Promenade railing", new Vector3(14.5f, 0.65f, 2.95f),
-                new Vector3(11f, 1.1f, 0.1f), art.storeTrim);
-            Part(hall, "Promenade railing", new Vector3(14.5f, 0.65f, 7.05f),
-                new Vector3(11f, 1.1f, 0.1f), art.storeTrim);
+            if (!SkydeckVenue.Instance)
+            {   // the old walkway across the deck (the rebuilt Skydeck has its own landing and lobby)
+                Part(hall, "Playground promenade", new Vector3(14.5f, -0.12f, 5f),
+                    new Vector3(11f, 0.44f, 4.2f), stone);
+                Part(hall, "Promenade railing", new Vector3(14.5f, 0.65f, 2.95f),
+                    new Vector3(11f, 1.1f, 0.1f), art.storeTrim);
+                Part(hall, "Promenade railing", new Vector3(14.5f, 0.65f, 7.05f),
+                    new Vector3(11f, 1.1f, 0.1f), art.storeTrim);
+            }
 
             float west = empire.x + 13f;
             float east = hall.position.x - 0.8f;

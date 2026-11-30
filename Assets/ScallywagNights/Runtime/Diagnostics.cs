@@ -35,7 +35,8 @@ namespace ScallywagNights
         public static string Skydeck()
         {
             var gb = GameBootstrap.Instance; var lm = World.Landmarks.Instance; if (gb == null || lm == null) return "not ready";
-            gb.Player.Teleport(lm.TowerLocal(146.5f, 110.6f, 4), 200); return "ok " + lm.SkydeckCentre + " residents " + (World.Skydeck.Instance ? World.Skydeck.Instance.Residents : 0);
+            var venue = World.SkydeckVenue.Instance;
+            if (venue) gb.Player.Teleport(venue.ArrivalSpot, 90); else gb.Player.Teleport(lm.TowerLocal(146.5f, 110.6f, 4), 200); return "ok " + lm.SkydeckCentre + " residents " + (World.Skydeck.Instance ? World.Skydeck.Instance.Residents : 0);
         }
 
 
@@ -559,6 +560,9 @@ namespace ScallywagNights
         }
         public static string CommandDoor(int open) { var o = World.VipOffice.Instance; if (!o) return "no office"; o.TestCommandDoor(open != 0); return "command door " + (open != 0); }
         public static string OfficeTeleport(float x, float z, float yaw) { var o = World.SkydeckDestinations.Office; var gb = GameBootstrap.Instance; if (!o || !gb) return "no office"; gb.Player.Teleport(o.TransformPoint(new Vector3(x, .1f, z)), o.eulerAngles.y + yaw); gb.Player.Yaw = o.eulerAngles.y + yaw; return "ok"; }
+        // Teleports the player to a point in the Skydeck venue's frame (x east, z north, y up from the deck).
+        public static string DeckTeleport(float x, float y, float z, float yaw) { var v = World.SkydeckVenue.Instance; var gb = GameBootstrap.Instance; if (!v || !gb) return "no venue"; gb.Player.Teleport(v.World(new Vector3(x, y, z)), yaw); gb.Player.Yaw = yaw; return "ok " + v.World(new Vector3(x, y, z)); }
+        public static string DeckLook(float x, float y, float z, float yaw, float pitch, float fov) { var v = World.SkydeckVenue.Instance; if (!v) return "no venue"; var p = v.World(new Vector3(x, y, z)); return Look(p.x, p.y, p.z, yaw, pitch, fov); }
         // Live tuning of the executive office's exposure and sky ambient (day/night).
         public static string OfficeBrightness(float k) { World.VipOffice.Brightness = k; return "office brightness " + k; }
         public static string OfficeExposure(float dayEV, float nightEV, float dayAmbient, float nightAmbient)

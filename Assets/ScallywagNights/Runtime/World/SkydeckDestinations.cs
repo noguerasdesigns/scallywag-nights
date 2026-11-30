@@ -16,10 +16,11 @@ namespace ScallywagNights.World
         float nextTransfer;
         internal void Build(Landmarks landmark, Vector3 ship, WorldAssets assets)
         {
-            officeLobby = landmark.TowerLocal(151, 110.1f, 18f);
-            portalLobby = landmark.TowerLocal(170, 110.1f, 14f);
-            // the executive office floats over the Skydeck, clear of the deck's canopies and palms (all below y 531)
-            office = VipOffice.Build(transform, landmark.TowerLocal(174, 133f, 2f));
+            var venue = SkydeckVenue.Instance;
+            officeLobby = venue ? venue.ExecLiftSpot + Vector3.up * .1f : landmark.TowerLocal(151, 110.1f, 18f);
+            portalLobby = venue ? venue.PortalSpot + Vector3.up * .1f : landmark.TowerLocal(170, 110.1f, 14f);
+            // the executive office crowns the Skydeck pavilion (on the old deck it floated clear of the canopy and palms)
+            office = VipOffice.Build(transform, venue ? venue.OfficeOrigin : landmark.TowerLocal(174, 133f, 2f));
             Office = office;
             gathering = office.gameObject.AddComponent<SkydeckOfficeGathering>();
             gathering.Build(assets);
@@ -30,7 +31,7 @@ namespace ScallywagNights.World
                 Terminal(transform, portalLobby, assets.neonCyan, assets, "Mothership portal");
                 Terminal(chamber, chamber.position + new Vector3(0, .06f, -8.5f), assets.neonCyan, assets, "Skydeck return portal");
             }
-            Terminal(transform, officeLobby, assets.storeTrim, assets, "Executive lift");
+            if (!venue) Terminal(transform, officeLobby, assets.storeTrim, assets, "Executive lift");   // the venue has its own lift doors
         }
 
         internal static void Box(Transform parent, string label, Vector3 at, Vector3 size, Material material, WorldAssets assets, bool solid = true)

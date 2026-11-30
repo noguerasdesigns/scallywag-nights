@@ -19,6 +19,7 @@ namespace ScallywagNights.Player
         public float Yaw { get; set; }
         public float Pitch { get; set; }
         public bool Flying { get; private set; }
+        public bool Swimming { get; set; }   // set by a pool (World.PoolSwim): slower, and the legs leave the walk cycle to the swim pose
         public bool Crouching { get; private set; }
         public void SetCrouching(bool on) { Crouching = on && !Flying; }
         public bool Aiming { get; private set; }
@@ -76,6 +77,7 @@ namespace ScallywagNights.Player
             if (wish.sqrMagnitude > 1) wish.Normalize();
             if (AutoTarget.HasValue) { var to = AutoTarget.Value - transform.position; to.y = 0; if (to.magnitude < 0.5f) AutoTarget = null; else { wish = to.normalized * 0.5f; move = new Vector2(0, 0.5f); Flying = false; } }
             float target = Flying ? (sprint ? flyBoost : flySpeed) : Crouching ? crouchSpeed : sprint ? sprintSpeed : move.magnitude > 0.6f ? runSpeed : walkSpeed * 1.4f;
+            if (Swimming && !Flying) target *= .42f;
             var previousHorizontal = new Vector3(velocity.x, 0, velocity.z);
             var desiredHorizontal = wish * target;
             bool releasing = wish.sqrMagnitude <= .0001f;
@@ -132,7 +134,7 @@ namespace ScallywagNights.Player
                 var mt = animator.transform;
                 mt.localRotation = Quaternion.Slerp(mt.localRotation, Quaternion.Euler(lean, 0, bank), 1 - Mathf.Exp(-6 * dt));
                 var displacement = transform.position - beforeMove;
-                float animationSpeed = TestSpeed >= 0 ? TestSpeed : Flying ? 0 :
+                float animationSpeed = TestSpeed >= 0 ? TestSpeed : Flying || Swimming ? 0 :
                     Mathf.Min(horizontal.magnitude, new Vector2(displacement.x, displacement.z).magnitude / Mathf.Max(dt, 0.001f));
                 // A residual walk blend can still move the feet after the body stops.
                 if (animationSpeed < 0.025f) animator.SetFloat(SpeedId, 0);

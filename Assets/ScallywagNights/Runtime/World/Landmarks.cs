@@ -83,6 +83,7 @@ namespace ScallywagNights.World
                     if (raisedTower && n != "TW_HULL" && n != "TW_YGLASS" && n != "NEON_ff3355" &&
                         n != "TW_QUAY" && n != "TW_WOOD" && n != "BAY_WATER")
                         RaiseShaft(mf);
+                    if (raisedTower) SkydeckVenue.Clip(mf, root.y + TowerHeight(DeckY));   // the old deck furniture, pool, dome and rails go
                     // The tower's curtain wall is dark reflective glass (the kit's flat coloured-squares texture reads as a toy).
                     if (n.StartsWith("TW_GLASS") && a.towerGlass) mf.GetComponent<Renderer>().sharedMaterial = a.towerGlass;
                     var surface = deckFinishes.Deck(n, a);
@@ -92,13 +93,14 @@ namespace ScallywagNights.World
                     mf.gameObject.AddComponent<MeshCollider>().sharedMesh = collisionMesh ? collisionMesh : mf.sharedMesh;
                 }
                 Tower = go.transform;
-                RefineDeckPalms(a);
+                if (!raisedTower) RefineDeckPalms(a);
                 // Proph's mega yacht replaces the model's small one (which sat half on the quay).
                 ProphYacht.HideGlbYacht(go.transform);
                 new GameObject("Slice of Life (Proph's mega yacht)").AddComponent<ProphYacht>().Build();
                 // Blondie and Coco work the Skydeck and stay there (they never walk around town).
                 var sd = WorldData.Load().skydeck;
-                if (sd != null && sd.bar != null) { Staff("blondie", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1]); Staff("coco", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1] - 3.2f); }
+                if (raisedTower) SkydeckVenue.Build(this);   // the rebuilt Skydeck (Blondie tends its bar, Coco dances there)
+                else if (sd != null && sd.bar != null) { Staff("blondie", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1]); Staff("coco", sd.bar[0] + 1.2f, sd.bar[0] + 6, sd.bar[1] - 3.2f); }
                 else { Staff("blondie", 156 - 11, 156 - 0, -14); Staff("coco", 156, 156, -19); }
                 gameObject.AddComponent<Skydeck>().Build(this);
                 var destinations = gameObject.AddComponent<SkydeckDestinations>();
@@ -187,7 +189,8 @@ namespace ScallywagNights.World
             var abductions = MothershipAbductions.Instance;
             if (abductions && abductions.Lifting) decloakUntil = Time.time + 5f;   // seen during a lift and just after
             var player = GameBootstrap.Instance ? GameBootstrap.Instance.Player : null;
-            bool show = Time.time < decloakUntil || player && player.transform.position.y > 450f && !SkydeckDestinations.InOffice(player.transform.position);   // not from the executive office's window
+            bool show = Time.time < decloakUntil || player && player.transform.position.y > 450f && !SkydeckDestinations.InOffice(player.transform.position)
+                && !(SkydeckVenue.Instance && SkydeckVenue.Instance.OnDeck(player.transform.position));   // not over the Skydeck or from the office
             if (show == shipShown) return;
             shipShown = show;
             foreach (var r in shipRenderers) if (r) r.enabled = show;

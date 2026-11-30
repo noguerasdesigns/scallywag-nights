@@ -9,13 +9,14 @@ namespace ScallywagNights.World
     internal sealed partial class VipOffice
     {
         static Vector2 P(float r, float y) => new(r, y);
-        static Mesh Ball(float r) => OfficeKit.Turned($"ball {r:0.####}", Arc(r, 10), 14);
+        static Transform G(string n, Vector3 at, float yaw, Transform p) { var g = new GameObject(n).transform; g.SetParent(p, false); g.localPosition = at; g.localRotation = Quaternion.Euler(0, yaw, 0); return g; }
+        internal static Mesh Ball(float r) => OfficeKit.Turned($"ball {r:0.####}", Arc(r, 10), 14);
         static Vector2[] Arc(float r, int n) { var p = new Vector2[n + 1]; for (int i = 0; i <= n; i++) { float t = i / (float)n * Mathf.PI; p[i] = new Vector2(Mathf.Sin(t) * r, -Mathf.Cos(t) * r); } return p; }
 
         // ------------------------------------------------------------------ seating
-        Transform Chesterfield(Transform p, string name, Vector3 at, float yaw, Material tuft, Material plain, float L = 2.5f, int slots = 3)
+        internal static Transform Chesterfield(Transform p, string name, Vector3 at, float yaw, Material tuft, Material plain, float L = 2.5f, int slots = 3)
         {
-            var g = Group(name, at, yaw, p); const float D = .98f;
+            var g = G(name, at, yaw, p); const float D = .98f;
             var foot = OfficeKit.Turned("bun", new[] { P(0, 0), P(.04f, 0), P(.055f, .025f), P(.05f, .06f), P(.035f, .075f), P(0, .08f) }, 18);
             foreach (float x in new[] { -L / 2 + .12f, 0, L / 2 - .12f }) foreach (float z in new[] { -D / 2 + .12f, D / 2 - .12f }) S(g, "Bun foot", foot, OfficeKit.Ebony, new(x, 0, z));
             B(g, "Base", new(0, .24f, 0), new(L, .32f, D - .04f), plain, .06f);
@@ -38,19 +39,19 @@ namespace ScallywagNights.World
             }
             S(g, "Nailhead trim", OfficeKit.Tube($"nail {L}", new List<Vector3> { new(-L / 2 + .03f, 0, 0), new(L / 2 - .03f, 0, 0) }, .007f, 6), OfficeKit.Brass, new(0, .11f, D / 2 - .03f));
             Solid(g, new(0, .45f, -.05f), new(L, .9f, D));
-            var seat = Group("Sofa seats", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Sofa; seat.facing = 0;
+            var seat = G("Sofa seats", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Sofa; seat.facing = 0;
             seat.positions = positions; seat.entry = seat.exit = new(0, 0, D / 2 + .62f);
             return g;
         }
 
-        Transform Wingback(Transform p, string name, Vector3 at, float yaw, Material tuft, Material plain, bool wings = true)
+        internal static Transform Wingback(Transform p, string name, Vector3 at, float yaw, Material tuft, Material plain, bool wings = true)
         {
-            var g = Group(name, at, yaw, p);
+            var g = G(name, at, yaw, p);
             var leg = OfficeKit.Turned("chair leg", new[] { P(0, 0), P(.016f, 0), P(.024f, .13f), P(0, .13f) }, 14);
             foreach (int sx in new[] { -1, 1 }) foreach (int sz in new[] { -1, 1 }) S(g, "Leg", leg, OfficeKit.Ebony, new(sx * .33f, 0, sz * .32f));
             B(g, "Seat frame", new(0, .23f, 0), new(.84f, .2f, .8f), plain, .045f);
             B(g, "Seat cushion", new(0, .39f, .06f), new(.6f, .13f, .66f), plain, .05f, false, .022f);
-            var back = Group("Back", new(0, .33f, -.31f), 0, g); back.localRotation = Quaternion.Euler(-9, 0, 0);
+            var back = G("Back", new(0, .33f, -.31f), 0, g); back.localRotation = Quaternion.Euler(-9, 0, 0);
             float bh = wings ? .92f : .78f;
             B(back, "Back", new(0, bh / 2, 0), new(.72f, bh, .19f), tuft, .075f, false, .03f);
             if (wings) for (int s = -1; s <= 1; s += 2)
@@ -62,14 +63,14 @@ namespace ScallywagNights.World
                 S(g, "Arm scroll", OfficeKit.Turned("chair scroll", new[] { P(0, 0), P(.072f, 0), P(.072f, .008f), P(0, .01f) }, 20), plain, new(s * .38f, .6f, .385f), Quaternion.Euler(90, 0, 0));
             }
             Solid(g, new(0, .55f, -.02f), new(.9f, 1.1f, .86f));
-            var seat = Group("Chair seat", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Chair; seat.facing = 0;
+            var seat = G("Chair seat", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Chair; seat.facing = 0;
             seat.positions = new[] { new Vector3(0, .47f, .06f) }; seat.entry = seat.exit = new(0, 0, .92f);
             return g;
         }
 
-        Transform ExecChair(Transform p, string name, Vector3 at, float yaw, Material tuft, Material plain, float backH = .82f, bool entryBehind = true)
+        internal static Transform ExecChair(Transform p, string name, Vector3 at, float yaw, Material tuft, Material plain, float backH = .82f, bool entryBehind = true)
         {
-            var g = Group(name, at, yaw, p);
+            var g = G(name, at, yaw, p);
             var spoke = OfficeKit.Tube("spoke", new List<Vector3> { new(0, .1f, 0), new(.3f, .065f, 0) }, .018f, 8);
             var caster = OfficeKit.Turned("caster", new[] { P(0, 0), P(.022f, 0), P(.028f, .022f), P(.022f, .045f), P(0, .045f) }, 12);
             for (int i = 0; i < 5; i++) { var q = Yaw(i * 72 + 18); S(g, "Spoke", spoke, OfficeKit.Iron, Vector3.zero, q); S(g, "Caster", caster, OfficeKit.Iron, q * new Vector3(.3f, 0, 0)); }
@@ -77,7 +78,7 @@ namespace ScallywagNights.World
             S(g, "Gas column", OfficeKit.Turned("column", new[] { P(0, .13f), P(.026f, .13f), P(.026f, .41f), P(0, .41f) }, 14), OfficeKit.Bronze, Vector3.zero);
             B(g, "Mechanism", new(0, .42f, 0), new(.26f, .04f, .26f), OfficeKit.Iron, .01f);
             B(g, "Seat", new(0, .475f, .02f), new(.56f, .11f, .54f), plain, .045f, false, .022f);
-            var back = Group("Back", new(0, .54f, -.25f), 0, g); back.localRotation = Quaternion.Euler(-10, 0, 0);
+            var back = G("Back", new(0, .54f, -.25f), 0, g); back.localRotation = Quaternion.Euler(-10, 0, 0);
             B(back, "Back", new(0, backH / 2 + .03f, 0), new(.54f, backH, .11f), tuft, .05f, false, .03f);
             if (backH > .7f) B(back, "Head cushion", new(0, backH + .02f, .05f), new(.44f, .14f, .07f), plain, .035f, false, .012f);
             S(g, "Back spine", OfficeKit.Tube("spine", new List<Vector3> { new(0, .43f, -.08f), new(0, .5f, -.24f), new(0, .62f, -.3f) }, .022f, 8), OfficeKit.Iron, Vector3.zero);
@@ -88,14 +89,14 @@ namespace ScallywagNights.World
                 B(g, "Arm pad", new(s * .31f, .68f, 0), new(.07f, .03f, .34f), plain, .012f);
             }
             Solid(g, new(0, .6f, -.04f), new(.62f, 1.2f, .62f));
-            var seat = Group("Chair seat", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Chair; seat.facing = 0;
+            var seat = G("Chair seat", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Chair; seat.facing = 0;
             seat.positions = new[] { new Vector3(0, .52f, .03f) }; seat.entry = seat.exit = entryBehind ? new Vector3(0, 0, -.86f) : new Vector3(0, 0, .82f);
             return g;
         }
 
-        Transform Ottoman(Transform p, string name, Vector3 at, float yaw, Material tuft, Vector3 size)
+        internal static Transform Ottoman(Transform p, string name, Vector3 at, float yaw, Material tuft, Vector3 size)
         {
-            var g = Group(name, at, yaw, p); float hx = size.x / 2 - .03f, hz = size.z / 2 - .03f;
+            var g = G(name, at, yaw, p); float hx = size.x / 2 - .03f, hz = size.z / 2 - .03f;
             var leg = OfficeKit.Tube("ottoman leg", new List<Vector3> { new(0, 0, 0), new(0, .3f, 0) }, .011f, 8);
             foreach (int sx in new[] { -1, 1 }) foreach (int sz in new[] { -1, 1 }) S(g, "Leg", leg, OfficeKit.Iron, new(sx * hx, 0, sz * hz));
             var rect = new List<Vector3> { new(-hx, 0, -hz), new(-hx, 0, hz), new(hx, 0, hz), new(hx, 0, -hz) };
@@ -103,14 +104,14 @@ namespace ScallywagNights.World
             S(g, "Frame", OfficeKit.Tube($"ott rect {hx:0.##} {hz:0.##}", rect, .009f, 8, true), OfficeKit.Iron, new(0, .3f, 0));
             B(g, "Cushion", new(0, .3f + size.y / 2, 0), size, tuft, .05f, false, .03f);
             Solid(g, new(0, .26f, 0), new(size.x, .52f, size.z));
-            var seat = Group("Ottoman seat", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Bench; seat.facing = 0;
+            var seat = G("Ottoman seat", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Bench; seat.facing = 0;
             seat.positions = new[] { new Vector3(0, .3f + size.y + .01f, 0) }; seat.entry = seat.exit = new(0, 0, size.z / 2 + .55f);
             return g;
         }
 
-        Transform Stool(Transform p, string name, Vector3 at, float yaw)
+        internal static Transform Stool(Transform p, string name, Vector3 at, float yaw)
         {
-            var g = Group(name, at, yaw, p);
+            var g = G(name, at, yaw, p);
             S(g, "Base", OfficeKit.Turned("stool base", new[] { P(0, 0), P(.22f, 0), P(.22f, .014f), P(.07f, .04f), P(0, .045f) }, 28), OfficeKit.Iron, Vector3.zero);
             S(g, "Column", OfficeKit.Turned("stool column", new[] { P(0, .03f), P(.028f, .03f), P(.024f, .66f), P(0, .66f) }, 14), OfficeKit.Brass, Vector3.zero);
             S(g, "Foot ring", OfficeKit.Ring(.2f, .011f, 36, 8), OfficeKit.Brass, new(0, .3f, 0));
@@ -121,15 +122,15 @@ namespace ScallywagNights.World
             foreach (int s in new[] { -1, 1 }) S(g, "Back post", OfficeKit.Tube("stool post", new List<Vector3> { new(0, 0, 0), new(0, .2f, -.01f) }, .01f, 6), OfficeKit.Brass, new(s * .1f, .8f, -.17f));
             B(g, "Back pad", new(0, 1.0f, -.2f), new(.3f, .09f, .035f), OfficeKit.BlackHide, .015f, false, 0, null);
             Solid(g, new(0, .5f, 0), new(.44f, 1.0f, .44f));
-            var seat = Group("Stool seat", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Stool; seat.facing = 0;
+            var seat = G("Stool seat", Vector3.zero, 0, g).gameObject.AddComponent<Seat>(); seat.pose = SeatPose.Stool; seat.facing = 0;
             seat.positions = new[] { new Vector3(0, .8f, 0) }; seat.entry = seat.exit = new(0, 0, -.75f);
             return g;
         }
 
         // ------------------------------------------------------------------ tables and cabinets
-        void CoffeeTable(Transform p, Vector3 at)
+        internal static void CoffeeTable(Transform p, Vector3 at)
         {
-            var g = Group("Coffee table", at, 0, p);
+            var g = G("Coffee table", at, 0, p);
             B(g, "Marble top", new(0, .42f, 0), new(1.7f, .05f, .95f), OfficeKit.Marble, .014f);
             var rect = new List<Vector3> { new(-.78f, 0, -.41f), new(-.78f, 0, .41f), new(.78f, 0, .41f), new(.78f, 0, -.41f) };
             S(g, "Brass frame", OfficeKit.Tube("coffee rect", rect, .014f, 10, true), OfficeKit.Brass, new(0, .385f, 0));
@@ -138,15 +139,15 @@ namespace ScallywagNights.World
             B(g, "Lower shelf", new(0, .08f, 0), new(1.5f, .025f, .76f), OfficeKit.Ebony, .006f);
             Solid(g, new(0, .22f, 0), new(1.7f, .44f, .95f));
             // a crystal decanter and two glasses on a tray, an ashtray with a resting cigar, books, a small bronze
-            var tray = Group("Tray", new(-.4f, .445f, .05f), 15, g);
+            var tray = G("Tray", new(-.4f, .445f, .05f), 15, g);
             B(tray, "Tray", new(0, .008f, 0), new(.46f, .016f, .3f), OfficeKit.Bronze, .006f);
             Decanter(tray, new(-.1f, .016f, 0)); Tumbler(tray, new(.09f, .016f, -.07f), true); Tumbler(tray, new(.13f, .016f, .07f), false);
             Ashtray(g, new(.25f, .445f, -.18f)); Books(g, new(.45f, .445f, .2f), 3, 7);
             Sculpture(g, new(.62f, .445f, -.22f), .22f);
         }
-        void SideTable(Transform p, Vector3 at, bool lamp)
+        internal static void SideTable(Transform p, Vector3 at, bool lamp)
         {
-            var g = Group("Side table", at, 0, p);
+            var g = G("Side table", at, 0, p);
             S(g, "Marble top", OfficeKit.Turned("side top", new[] { P(0, .54f), P(.27f, .54f), P(.28f, .55f), P(.28f, .565f), P(.27f, .575f), P(0, .575f) }, 36), OfficeKit.Marble, Vector3.zero);
             S(g, "Ring", OfficeKit.Ring(.25f, .009f, 36, 8), OfficeKit.Iron, new(0, .53f, 0));
             S(g, "Low ring", OfficeKit.Ring(.22f, .008f, 36, 8), OfficeKit.Iron, new(0, .1f, 0));
@@ -154,9 +155,9 @@ namespace ScallywagNights.World
             Solid(g, new(0, .29f, 0), new(.56f, .58f, .56f));
             if (lamp) TableLamp(g, new(0, .575f, 0), .8f); else { Vase(g, new(.05f, .575f, 0), 1, .7f); Books(g, new(-.08f, .575f, .05f), 2, 3); }
         }
-        void Credenza(Transform p, Vector3 at, float L)
+        internal static void Credenza(Transform p, Vector3 at, float L)
         {
-            var g = Group("Credenza", at, 0, p);
+            var g = G("Credenza", at, 0, p);
             B(g, "Plinth", new(0, .05f, -.02f), new(L - .1f, .1f, .44f), OfficeKit.Lacquer, .005f);
             B(g, "Body", new(0, .45f, 0), new(L, .7f, .5f), OfficeKit.Ebony, .012f, true);
             int doors = 4; float dw = (L - .06f) / doors;
@@ -172,9 +173,9 @@ namespace ScallywagNights.World
             B(g, "Cigar box", new(.95f, .885f, .05f), new(.3f, .09f, .22f), OfficeKit.Ebony, .01f);
             B(g, "Cigar box lid inlay", new(.95f, .931f, .05f), new(.2f, .003f, .13f), OfficeKit.Brass, .001f);
         }
-        void Sideboard(Transform p, Vector3 at, float L)
+        internal static void Sideboard(Transform p, Vector3 at, float L)
         {
-            var g = Group("Sideboard", at, 0, p);
+            var g = G("Sideboard", at, 0, p);
             var leg = OfficeKit.Turned("sideboard leg", new[] { P(0, 0), P(.018f, 0), P(.026f, .16f), P(0, .16f) }, 12);
             foreach (int sx in new[] { -1, 1 }) foreach (int sz in new[] { -1, 1 }) S(g, "Leg", leg, OfficeKit.Brass, new(sx * (L / 2 - .1f), 0, sz * .16f));
             B(g, "Body", new(0, .5f, 0), new(L, .68f, .48f), OfficeKit.Lacquer, .012f, true);
@@ -188,9 +189,9 @@ namespace ScallywagNights.World
             B(g, "Marble top", new(0, .86f, 0), new(L + .03f, .04f, .51f), OfficeKit.Marble, .01f);
             Vase(g, new(-.95f, .88f, 0), 0, 1.6f); Vase(g, new(-.72f, .88f, .08f), 1, .9f); Sculpture(g, new(.85f, .88f, 0), .5f); Books(g, new(.1f, .88f, .02f), 4, 23);
         }
-        void Console(Transform p, Vector3 at, float yaw)
+        internal static void Console(Transform p, Vector3 at, float yaw)
         {
-            var g = Group("Console", at, yaw, p);
+            var g = G("Console", at, yaw, p);
             B(g, "Marble top", new(0, .84f, 0), new(1.5f, .04f, .36f), OfficeKit.Marble, .01f, true);
             var frame = new List<Vector3> { new(-.7f, 0, -.15f), new(-.7f, .82f, -.15f), new(.7f, .82f, -.15f), new(.7f, 0, -.15f) };
             S(g, "Frame back", OfficeKit.Tube("console frame", frame, .012f, 8), OfficeKit.Bronze, Vector3.zero);
@@ -199,26 +200,26 @@ namespace ScallywagNights.World
         }
 
         // ------------------------------------------------------------------ objects
-        static void Decanter(Transform p, Vector3 at)
+        internal static void Decanter(Transform p, Vector3 at)
         {
             var glass = OfficeKit.Turned("decanter", new[] { P(0, 0), P(.055f, 0), P(.06f, .01f), P(.062f, .12f), P(.04f, .17f), P(.02f, .19f), P(.02f, .23f), P(.026f, .235f), P(0, .24f) }, 24);
             S(p, "Decanter", glass, OfficeKit.Crystal, at);
             S(p, "Spirit", OfficeKit.Turned("decanter spirit", new[] { P(0, .008f), P(.05f, .008f), P(.055f, .1f), P(0, .1f) }, 20), OfficeKit.Whisky, at);
             S(p, "Stopper", Ball(.028f), OfficeKit.Crystal, at + new Vector3(0, .26f, 0));
         }
-        static void Tumbler(Transform p, Vector3 at, bool poured)
+        internal static void Tumbler(Transform p, Vector3 at, bool poured)
         {
             S(p, "Tumbler", OfficeKit.Turned("tumbler", new[] { P(0, 0), P(.038f, 0), P(.04f, .09f), P(.036f, .09f), P(.034f, .012f), P(0, .012f) }, 20), OfficeKit.Crystal, at);
             if (poured) S(p, "Whisky", OfficeKit.Turned("tumbler pour", new[] { P(0, .012f), P(.034f, .012f), P(.035f, .04f), P(0, .04f) }, 16), OfficeKit.Whisky, at);
         }
-        static void Ashtray(Transform p, Vector3 at)
+        internal static void Ashtray(Transform p, Vector3 at)
         {
             S(p, "Ashtray", OfficeKit.Turned("ashtray", new[] { P(0, 0), P(.09f, 0), P(.1f, .03f), P(.085f, .035f), P(.07f, .015f), P(0, .015f) }, 28), OfficeKit.Crystal, at);
             var cigar = S(p, "Resting cigar", OfficeKit.Tube("cigar", new List<Vector3> { new(0, 0, -.07f), new(0, 0, .07f) }, .009f, 10), OfficeKit.Tobacco, at + new Vector3(.03f, .04f, 0), Yaw(70));
             S(cigar, "Band", OfficeKit.Tube("cigar band", new List<Vector3> { new(0, 0, -.006f), new(0, 0, .006f) }, .0095f, 10), OfficeKit.Brass, new(0, 0, -.04f));
             S(cigar, "Ash", OfficeKit.Tube("cigar ash", new List<Vector3> { new(0, 0, .07f), new(0, 0, .085f) }, .0088f, 10), OfficeKit.Glow("ash", new Color(.25f, .24f, .23f)), Vector3.zero);
         }
-        static void Books(Transform p, Vector3 at, int count, int seed)
+        internal static void Books(Transform p, Vector3 at, int count, int seed)
         {
             var rng = new System.Random(seed); float y = 0;
             for (int i = 0; i < count; i++)
@@ -231,7 +232,7 @@ namespace ScallywagNights.World
                 y += t;
             }
         }
-        static void Vase(Transform p, Vector3 at, int kind, float scale)
+        internal static void Vase(Transform p, Vector3 at, int kind, float scale)
         {
             Vector2[] prof = kind switch
             {
@@ -243,33 +244,33 @@ namespace ScallywagNights.World
             S(p, "Vase", OfficeKit.Turned("vase " + kind, prof, 28), m, at, null, Vector3.one * scale);
         }
         // An abstract bronze: a trefoil knot on a black marble plinth.
-        static void Sculpture(Transform p, Vector3 at, float size)
+        internal static void Sculpture(Transform p, Vector3 at, float size)
         {
             var path = new List<Vector3>();
             for (int i = 0; i < 96; i++) { float t = i / 96f * Mathf.PI * 2; path.Add(new Vector3(Mathf.Sin(t) + 2 * Mathf.Sin(2 * t), Mathf.Cos(t) - 2 * Mathf.Cos(2 * t), -Mathf.Sin(3 * t)) * .1f); }
             B(p, "Plinth", at + new Vector3(0, size * .12f, 0), new Vector3(size * .45f, size * .24f, size * .45f), OfficeKit.Marble, .006f);
             S(p, "Bronze knot", OfficeKit.Tube("trefoil", path, .055f, 12, true), OfficeKit.Bronze, at + new Vector3(0, size * .24f + size * .36f, 0), Quaternion.Euler(0, 25, 0), Vector3.one * size * 1.2f);
         }
-        void TableLamp(Transform p, Vector3 at, float scale = 1)
+        internal static void TableLamp(Transform p, Vector3 at, float scale = 1)
         {
-            var g = Group("Table lamp", at, 0, p); g.localScale = Vector3.one * scale;
+            var g = G("Table lamp", at, 0, p); g.localScale = Vector3.one * scale;
             S(g, "Base", OfficeKit.Turned("lamp base", new[] { P(0, 0), P(.075f, 0), P(.078f, .014f), P(.035f, .03f), P(.016f, .07f), P(.012f, .4f), P(.02f, .41f), P(0, .415f) }, 24), OfficeKit.Brass, Vector3.zero);
             S(g, "Shade", OfficeKit.Turned("drum shade", new[] { P(0, .36f), P(.18f, .36f), P(.15f, .6f), P(0, .6f) }, 32), OfficeKit.Shade, Vector3.zero, null, null, false);
             S(g, "Finial", Ball(.016f), OfficeKit.Brass, new(0, .62f, 0));
             OfficeKit.Lamp(g, new(0, .44f, 0), 240 * scale, 3.2f, OfficeKit.Candle);
         }
-        void FloorLamp(Transform p, Vector3 at)
+        internal static void FloorLamp(Transform p, Vector3 at)
         {
-            var g = Group("Floor lamp", at, 0, p);
+            var g = G("Floor lamp", at, 0, p);
             S(g, "Base", OfficeKit.Turned("floor lamp base", new[] { P(0, 0), P(.16f, 0), P(.16f, .02f), P(.03f, .04f), P(0, .04f) }, 28), OfficeKit.Iron, Vector3.zero);
             S(g, "Pole", OfficeKit.Tube("floor pole", new List<Vector3> { new(0, 0, 0), new(0, 1.42f, 0) }, .011f, 8), OfficeKit.Iron, Vector3.zero);
             S(g, "Shade", OfficeKit.Turned("floor shade", new[] { P(0, 1.3f), P(.22f, 1.3f), P(.18f, 1.6f), P(0, 1.6f) }, 32), OfficeKit.Shade, Vector3.zero, null, null, false);
             OfficeKit.Lamp(g, new(0, 1.4f, 0), 320, 4.5f, OfficeKit.Candle);
             Solid(g, new(0, .8f, 0), new(.3f, 1.6f, .3f));
         }
-        void Sconce(Transform p, Vector3 at, float yaw, bool light = false)
+        internal static void Sconce(Transform p, Vector3 at, float yaw, bool light = false)
         {
-            var g = Group("Sconce", at, yaw, p);
+            var g = G("Sconce", at, yaw, p);
             B(g, "Backplate", new(0, 0, .01f), new(.11f, .26f, .02f), OfficeKit.Brass, .008f);
             for (int s = -1; s <= 1; s += 2)
             {
@@ -278,18 +279,18 @@ namespace ScallywagNights.World
             }
             if (light) OfficeKit.Lamp(g, new(0, .05f, .25f), 160, 3.5f, OfficeKit.Candle);
         }
-        void PictureLight(Transform p, Vector3 at, float width)
+        internal static void PictureLight(Transform p, Vector3 at, float width)
         {
-            var g = Group("Picture light", at, 0, p);
+            var g = G("Picture light", at, 0, p);
             S(g, "Hood", OfficeKit.Tube($"pl hood {width}", new List<Vector3> { new(-width / 2, 0, 0), new(width / 2, 0, 0) }, .03f, 12), OfficeKit.Brass, Vector3.zero);
             B(g, "Glow", new(0, -.03f, 0), new(width - .06f, .006f, .03f), OfficeKit.Cream, 0, false, 0, null, false);
             S(g, "Arm", OfficeKit.Tube("pl arm", new List<Vector3> { new(0, 0, 0), new(0, .06f, -.06f), new(0, .06f, -.1f) }, .009f, 6), OfficeKit.Brass, Vector3.zero);
             OfficeKit.Lamp(g, new(0, -.06f, .06f), 520, 4.5f, OfficeKit.Warm, LightType.Spot, new Vector3(0, -1, -.5f), 80);
         }
         // A framed picture: canvas facing local +z, a moulded frame, a dark backing board.
-        Transform ArtFrame(Transform p, string name, Vector3 at, float yaw, float w, float h, Material canvas, float depth = .07f, Material frame = null)
+        internal static Transform ArtFrame(Transform p, string name, Vector3 at, float yaw, float w, float h, Material canvas, float depth = .07f, Material frame = null)
         {
-            var g = Group(name, at, yaw, p);
+            var g = G(name, at, yaw, p);
             B(g, "Backing", new(0, 0, .012f), new(w, h, .024f), OfficeKit.Lacquer, .004f);
             S(g, "Canvas", OfficeKit.Quad(w, h), canvas, new(0, 0, .026f), Yaw(180), null, false);
             var path = new List<Vector3> { new(-w / 2, -h / 2, 0), new(-w / 2, h / 2, 0), new(w / 2, h / 2, 0), new(w / 2, -h / 2, 0) };
@@ -297,9 +298,9 @@ namespace ScallywagNights.World
             S(g, "Frame", OfficeKit.Sweep($"frame {w:0.##} {h:0.##} {depth:0.##}", path, prof, Vector3.forward, true), frame ?? OfficeKit.Brass, Vector3.zero);
             return g;
         }
-        void Chandelier(Transform p, Vector3 ceiling, float drop, float R, int arms, float lumen, bool shadows)
+        internal static void Chandelier(Transform p, Vector3 ceiling, float drop, float R, int arms, float lumen, bool shadows)
         {
-            var g = Group("Chandelier", ceiling, 0, p); float y0 = -drop;
+            var g = G("Chandelier", ceiling, 0, p); float y0 = -drop;
             S(g, "Canopy", OfficeKit.Turned("canopy", new[] { P(0, -.09f), P(.1f, -.09f), P(.15f, -.03f), P(.15f, 0), P(0, 0) }, 24), OfficeKit.Iron, Vector3.zero);
             S(g, "Chain", OfficeKit.Tube($"chain {drop}", new List<Vector3> { new(0, -.09f, 0), new(0, y0 + .02f, 0) }, .012f, 8), OfficeKit.Iron, Vector3.zero);
             S(g, "Stem", OfficeKit.Turned($"stem {drop}", new[] { P(0, y0 - 1.05f), P(.03f, y0 - 1.05f), P(.07f, y0 - .98f), P(.035f, y0 - .9f), P(.03f, y0 - .62f), P(.055f, y0 - .57f), P(.028f, y0 - .5f), P(.024f, y0 - .12f), P(.045f, y0 - .06f), P(.02f, y0), P(0, y0) }, 20), OfficeKit.Iron, Vector3.zero);
@@ -341,7 +342,7 @@ namespace ScallywagNights.World
         // makes that bay a door leaf that swings out on a hinge at its +x edge.
         Transform Bookcase(Transform p, string name, Vector3 at, float length, int bays, int seed, int hiddenBay = -1)
         {
-            var g = Group(name, at, 0, p); const float depth = .42f, height = 5.4f, baseH = .95f; float bw = length / bays;
+            var g = G(name, at, 0, p); const float depth = .42f, height = 5.4f, baseH = .95f; float bw = length / bays;
             var rng = new System.Random(seed);
             for (int i = 0; i <= bays; i++) B(g, "Upright", new(-length / 2 + i * bw, height / 2, depth / 2 + .01f), new(.05f, height, depth + .02f), OfficeKit.Lacquer, .006f, true);
             B(g, "Top", new(0, height - .03f, depth / 2), new(length + .04f, .06f, depth + .04f), OfficeKit.Lacquer, .008f);
@@ -355,7 +356,7 @@ namespace ScallywagNights.World
                 Transform bay = g;
                 if (i == hiddenBay)
                 {   // the hinge sits at the bay's front +x corner; contents are built here, then handed to the hinge
-                    bay = Group("Hidden bay build", Vector3.zero, 0, g);
+                    bay = G("Hidden bay build", Vector3.zero, 0, g);
                 }
                 B(bay, "Back panel", new(xc, (baseH + height) / 2, .015f), new(bw - .04f, height - baseH, .03f), OfficeKit.Lacquer, .002f, i == hiddenBay);
                 B(bay, "Cabinet", new(xc, baseH / 2, depth / 2 + .03f), new(bw - .05f, baseH, depth + .06f), OfficeKit.Lacquer, .006f, true);
@@ -439,7 +440,7 @@ namespace ScallywagNights.World
                 default: Bottle(p, at, rng.Next(4), rng); break;
             }
         }
-        static void Globe(Transform p, Vector3 at, float s)
+        internal static void Globe(Transform p, Vector3 at, float s)
         {
             S(p, "Globe stand", OfficeKit.Turned("globe stand", new[] { P(0, 0), P(.06f, 0), P(.06f, .015f), P(.015f, .04f), P(.012f, .1f), P(0, .1f) }, 18), OfficeKit.Bronze, at, null, Vector3.one * s);
             S(p, "Globe", Ball(.1f), OfficeKit.Lit("Antique globe", new Color(.32f, .24f, .14f), .5f, 0), at + new Vector3(0, .2f * s, 0), null, Vector3.one * s);
@@ -447,11 +448,11 @@ namespace ScallywagNights.World
         }
         void Photo(Transform p, Vector3 at, int seed)
         {
-            var g = Group("Photo", at + new Vector3(0, .11f, 0), 180 + (seed % 30) - 15, p); g.localRotation *= Quaternion.Euler(-8, 0, 0);
+            var g = G("Photo", at + new Vector3(0, .11f, 0), 180 + (seed % 30) - 15, p); g.localRotation *= Quaternion.Euler(-8, 0, 0);
             B(g, "Frame", Vector3.zero, new(.17f, .22f, .015f), OfficeKit.Brass, .004f);
             S(g, "Print", OfficeKit.Quad(.13f, .18f), ArchKit.Painting(seed), new(0, 0, -.009f), null, null, false);
         }
-        static void Bottle(Transform p, Vector3 at, int kind, System.Random rng)
+        internal static void Bottle(Transform p, Vector3 at, int kind, System.Random rng)
         {
             float s = .9f + (float)rng.NextDouble() * .25f;
             switch (kind)
