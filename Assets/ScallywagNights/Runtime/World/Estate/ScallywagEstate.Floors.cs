@@ -17,7 +17,8 @@ namespace ScallywagNights.World
 {
     public sealed partial class ScallywagEstate
     {
-        internal const float FloorH = 4.5f, FloorClear = 4.2f;
+        internal const float FloorH = 9f;   // 50 floors that out-top the city (the Skyport crown is 420 m): double-height storeys
+        float fclear = 6f;                  // this floor's clear height (Tower 2's floors 1-3 are lower)
         const float FX0 = -5.3f, FX1 = 15.3f, FZ0 = -10.7f, FZ1 = 10.7f, CX0 = -.5f, CX1 = 10.5f, CZ0 = -5.5f, CZ1 = 5.5f;
         internal static float FloorY(int n) => ROOF + (n - 4) * FloorH;
         internal const float Tower2DX = 52.5f;   // Tower 2's plate: the same plan, 52.5 m east (inside the Skydeck tower)
@@ -80,7 +81,7 @@ namespace ScallywagNights.World
         internal Transform BuildTower1Floor(int n)
         {
             OpenShaft();
-            fr = new System.Random(n * 7919 + 13); fy = FloorY(n); fdx = 0; ftower = 1;
+            fr = new System.Random(n * 7919 + 13); fy = FloorY(n); fdx = 0; ftower = 1; fclear = 6f;
             floorRoot = new GameObject($"Tower 1 · Floor {n} · {Tower1Name(n)}").transform; floorRoot.SetParent(root, false);
             var t0 = Time.realtimeSinceStartup;
             FloorShell(n);
@@ -123,18 +124,19 @@ namespace ScallywagNights.World
         void FloorShell(int n)
         {
             // slab, finish, ceiling with a cove, the core with its two elevator doors, window mullions and sills
-            K.Block(floorRoot, "Floor slab", P(5, -.16f, 0), new Vector3(21.2f, .3f, 22), K.BlackStone, .01f, true);
+            const float ph = TowerHalf - .3f;   // the plate reaches the curtain wall
+            K.Shape(floorRoot, "Floor slab", RoundedSlab(ph, ph, TowerR - .3f, -.31f, -.01f), Vector3.zero, K.BlackStone).localPosition = P(5, 0, 0);
+            var sc = new GameObject("Slab collider"); sc.transform.SetParent(floorRoot, false); sc.transform.localPosition = P(5, -.16f, 0); sc.AddComponent<BoxCollider>().size = new Vector3(ph * 2, .3f, ph * 2);
             floorMat = n >= 46 ? Pick(K.Ivory, O.Marble) : n >= 16 ? Pick(O.Planks, K.WalnutPlain, K.Ivory, O.Marble) : Pick(O.Planks, K.DecoFloor, O.Marble);
             wallMat = Pick(K.Walnut, O.Panelling, K.Plaster);
             accentMat = Pick(K.Gold, K.Bronze);
-            F("Floor finish", P(5, -.005f, 0), new Vector3(21.1f, .01f, 21.9f), floorMat);
-            F("Ceiling", P(5, FloorClear + .05f, 0), new Vector3(21.2f, .1f, 22), n >= 16 ? K.Plaster : O.Ceiling);
-            F("Cove light N", P(5, FloorClear - .05f, FZ1 - .15f), new Vector3(20.4f, .03f, .05f), O.Cove);
-            F("Cove light S", P(5, FloorClear - .05f, FZ0 + .15f), new Vector3(20.4f, .03f, .05f), O.Cove);
+            K.Shape(floorRoot, "Floor finish", RoundedSlab(ph - .02f, ph - .02f, TowerR - .32f, -.01f, 0), Vector3.zero, floorMat).localPosition = P(5, 0, 0);
+            K.Shape(floorRoot, "Ceiling", RoundedSlab(ph, ph, TowerR - .3f, fclear, fclear + .1f), Vector3.zero, ftower == 2 && n > 4 && n < 44 ? O.Ceiling : n >= 16 ? K.Plaster : O.Ceiling).localPosition = P(5, 0, 0);
+            K.Shape(floorRoot, "Cove light", RoundedTube(ph - .25f, ph - .25f, TowerR - .55f, fclear - .08f, fclear - .05f), Vector3.zero, O.Cove).localPosition = P(5, 0, 0);
             // core walls
-            foreach (var (c, s) in new[] { (P(5, FloorClear / 2, CZ0), new Vector3(11, FloorClear, .3f)), (P(CX0, FloorClear / 2, 0), new Vector3(.3f, FloorClear, 11)), (P(CX1, FloorClear / 2, 0), new Vector3(.3f, FloorClear, 11)) })
+            foreach (var (c, s) in new[] { (P(5, fclear / 2, CZ0), new Vector3(11, fclear, .3f)), (P(CX0, fclear / 2, 0), new Vector3(.3f, fclear, 11)), (P(CX1, fclear / 2, 0), new Vector3(.3f, fclear, 11)) })
                 K.Block(floorRoot, "Core wall", c, s, wallMat, .01f, true);
-            K.Block(floorRoot, "Core wall N", P(5, FloorClear / 2, CZ1), new Vector3(11, FloorClear, .3f), K.BlackStone, .01f, true);
+            K.Block(floorRoot, "Core wall N", P(5, fclear / 2, CZ1), new Vector3(11, fclear, .3f), K.BlackStone, .01f, true);
             foreach (var x in new[] { 2.5f, 7.5f })
             {
                 F("Elevator frame", P(x, 1.4f, CZ1 + .17f), new Vector3(1.9f, 2.9f, .04f), K.Gold);
@@ -151,15 +153,16 @@ namespace ScallywagNights.World
             VipOffice.Console(floorRoot, P(.9f, 0, 6.0f), 0); VipOffice.TableLamp(floorRoot, P(.9f, .82f, 6.0f), .9f);
             VipOffice.Console(floorRoot, P(9.1f, 0, 6.0f), 0); VipOffice.TableLamp(floorRoot, P(9.1f, .82f, 6.0f), .9f);
             // the glass line: bronze mullions every 3 m and a black marble sill
-            for (float x = -5.5f; x <= 15.6f; x += 3) foreach (var z in new[] { -10.95f, 10.95f }) F("Mullion", P(x, FloorClear / 2, z), new Vector3(.08f, FloorClear, .1f), K.DarkBronze);
-            for (float z = -11f; z <= 11.1f; z += 3) foreach (var x in new[] { -5.45f, 15.45f }) F("Mullion", P(x, FloorClear / 2, z), new Vector3(.1f, FloorClear, .08f), K.DarkBronze);
-            foreach (var z in new[] { -10.9f, 10.9f }) F("Sill", P(5, .06f, z), new Vector3(21, .12f, .25f), K.BlackStone);
-            foreach (var x in new[] { -5.4f, 15.4f }) F("Sill", P(x, .06f, 0), new Vector3(.25f, .12f, 22), K.BlackStone);
+            // the glass line from inside: bronze mullions every 1.5 m on the straight runs, a black marble sill all round
+            for (float a = -(TowerHalf - TowerR); a <= TowerHalf - TowerR + .01f; a += 1.5f)
+                foreach (var (dx2, dz2, sx, sz) in new[] { (a, ph, .08f, .1f), (a, -ph, .08f, .1f), (ph, a, .1f, .08f), (-ph, a, .1f, .08f) })
+                    F("Mullion", P(5 + dx2, fclear / 2, dz2), new Vector3(sx, fclear, sz), K.DarkBronze);
+            K.Shape(floorRoot, "Sill", RoundedTube(ph, ph, TowerR - .3f, 0, .12f), Vector3.zero, K.BlackStone).localPosition = P(5, 0, 0);
             // light: a warm grid and the landing
-            foreach (var (x, z) in new[] { (-3f, -8f), (5f, -8f), (13f, -8f), (-3f, 0f), (13f, 0f), (-3f, 8.5f), (13f, 8.5f) }) K.Lamp(floorRoot, P(x, FloorClear - .4f, z), 900, 10, K.Warm);
-            K.Lamp(floorRoot, P(5, FloorClear - .4f, 7.6f), 700, 8, K.Warm);
-            var look = new GameObject("Floor look"); look.transform.SetParent(floorRoot, false); look.transform.localPosition = P(5, FloorClear / 2, 0);
-            var box = look.AddComponent<BoxCollider>(); box.isTrigger = true; box.size = new Vector3(21, FloorClear, 22);
+            foreach (var (x, z) in new[] { (-3f, -8f), (5f, -8f), (13f, -8f), (-3f, 0f), (13f, 0f), (-3f, 8.5f), (13f, 8.5f) }) K.Lamp(floorRoot, P(x, fclear - .4f, z), 900, 10, K.Warm);
+            K.Lamp(floorRoot, P(5, fclear - .4f, 7.6f), 700, 8, K.Warm);
+            var look = new GameObject("Floor look"); look.transform.SetParent(floorRoot, false); look.transform.localPosition = P(5, fclear / 2, 0);
+            var box = look.AddComponent<BoxCollider>(); box.isTrigger = true; box.size = new Vector3(TowerHalf * 2, fclear, TowerHalf * 2);
             var v = look.AddComponent<Volume>(); v.isGlobal = false; v.priority = 50; v.blendDistance = .4f;
             var prof = ScriptableObject.CreateInstance<VolumeProfile>(); prof.name = "Tower floor look";
             var ex = prof.Add<Exposure>(true); ex.mode.Override(ExposureMode.Fixed); ex.fixedExposure.Override(5);
@@ -203,15 +206,15 @@ namespace ScallywagNights.World
             void Piece(float p, float q)
             {
                 if (q - p < .05f) return; float c = (p + q) / 2;
-                var at = alongX ? P(c, FloorClear / 2, fixedC) : P(fixedC, FloorClear / 2, c); var s = alongX ? new Vector3(q - p, FloorClear, .14f) : new Vector3(.14f, FloorClear, q - p);
+                var at = alongX ? P(c, fclear / 2, fixedC) : P(fixedC, fclear / 2, c); var s = alongX ? new Vector3(q - p, fclear, .14f) : new Vector3(.14f, fclear, q - p);
                 K.Block(floorRoot, "Partition", at, s, m, .01f, true);
             }
             if (float.IsNaN(doorAt)) Piece(Mathf.Min(a, b), Mathf.Max(a, b));
             else
             {
                 Piece(Mathf.Min(a, b), doorAt - doorW / 2); Piece(doorAt + doorW / 2, Mathf.Max(a, b));
-                var head = alongX ? P(doorAt, 2.5f + (FloorClear - 2.5f) / 2, fixedC) : P(fixedC, 2.5f + (FloorClear - 2.5f) / 2, doorAt);
-                K.Block(floorRoot, "Door head", head, alongX ? new Vector3(doorW, FloorClear - 2.5f, .14f) : new Vector3(.14f, FloorClear - 2.5f, doorW), m, .01f, false);
+                var head = alongX ? P(doorAt, 2.5f + (fclear - 2.5f) / 2, fixedC) : P(fixedC, 2.5f + (fclear - 2.5f) / 2, doorAt);
+                K.Block(floorRoot, "Door head", head, alongX ? new Vector3(doorW, fclear - 2.5f, .14f) : new Vector3(.14f, fclear - 2.5f, doorW), m, .01f, false);
             }
         }
         void Art(Vector3 at, float yaw, float w, float h) => VipOffice.ArtFrame(floorRoot, "Art", at, yaw, w, h, K.Painting(fr.Next(1000)), .06f, accentMat);
@@ -283,7 +286,7 @@ namespace ScallywagNights.World
                     }
                     VipOffice.Wingback(floorRoot, "Client chair", P(cx - 1, 0, -6.4f), 180, O.Cognac, O.CognacPlain);
                 }
-                K.Lamp(floorRoot, P(cx, FloorClear - .4f, -8.2f), 600, 6, K.Warm, LightType.Spot, Vector3.down, 100);
+                K.Lamp(floorRoot, P(cx, fclear - .4f, -8.2f), 600, 6, K.Warm, LightType.Spot, Vector3.down, 100);
             }
             // fitting rooms and lounge in the side bands
             for (int i = 0; i < 4; i++) Partition(FX0, -4f + i * 1.8f, -2.4f, -4f + i * 1.8f, K.Walnut);
@@ -300,7 +303,7 @@ namespace ScallywagNights.World
             {
                 Counter(P(11.6f, 0, 9.8f), P(15f, 0, 9.8f), 1.05f, O.Ebony, O.Marble);
                 Shelves(P(13.3f, 0, 10.5f), 180, 3.2f, 2.4f, 4, (at, q) => VipOffice.Bottle(floorRoot, at, fr.Next(3), fr));
-                foreach (var x in new[] { -3f, 13f }) Chandelier(floorRoot, P(x, FloorClear, -8.6f), 1.6f, .45f, 1400);
+                foreach (var x in new[] { -3f, 13f }) Chandelier(floorRoot, P(x, fclear, -8.6f), 1.6f, .45f, 1400);
             }
             else
             {
@@ -378,8 +381,8 @@ namespace ScallywagNights.World
                 F("Tier", P(5, rise / 2, z), new Vector3(20, rise + .01f, 1.0f), O.Wool, true);
                 for (int i = 0; i < 7; i++) VipOffice.Wingback(floorRoot, "Recliner", P(-1f + i * 2f, rise, z), 180, O.BlackTuft, O.BlackHide, false);
             }
-            foreach (var x in new[] { -5f, 15f }) F("Acoustic wall", P(x, FloorClear / 2, -8.2f), new Vector3(.12f, FloorClear, 5), O.Velvet);
-            K.Lamp(floorRoot, P(5, FloorClear - .3f, -7.5f), 200, 9, new Color(.4f, .5f, .9f));
+            foreach (var x in new[] { -5f, 15f }) F("Acoustic wall", P(x, fclear / 2, -8.2f), new Vector3(.12f, fclear, 5), O.Velvet);
+            K.Lamp(floorRoot, P(5, fclear - .3f, -7.5f), 200, 9, new Color(.4f, .5f, .9f));
             Counter(P(-4.6f, 0, 2f), P(-4.6f, 0, -2f), 1.0f, O.Lacquer, O.Marble);   // the concession
             Sign(floorRoot, "SCREENING ROOM", .22f, P(5, 3.7f, CZ0 - .3f), 180, K.Gold, null);
             VipOffice.Chesterfield(floorRoot, "Lobby sofa", P(13.2f, 0, 0), -90, O.Espresso, O.EspressoPlain, 2.6f, 3);
@@ -559,7 +562,7 @@ namespace ScallywagNights.World
             K.Shape(floorRoot, "Grand piano", K.Lathe("piano body", new[] { new Vector2(.75f, 0), new Vector2(.75f, .3f), new Vector2(0, .3f) }, 30), P(12.6f, .7f, 3.4f), O.Lacquer, null, new Vector3(1, 1, 1.4f));
             F("Piano legs", P(12.6f, .35f, 3.4f), new Vector3(1.1f, .7f, 1.5f), O.Lacquer, true);
             RoundTable(P(12.5f, 0, 8.3f), .7f, O.Marble, 6, O.CognacPlain);
-            Chandelier(floorRoot, P(12.5f, FloorClear, 8.3f), 1.6f, .5f, 1400);
+            Chandelier(floorRoot, P(12.5f, fclear, 8.3f), 1.6f, .5f, 1400);
             Sign(floorRoot, tier == 3 ? "LEADERSHIP PENTHOUSE" : tier == 2 ? "SCALLYWAG PENTHOUSE" : "SCALLYWAG RESIDENCES", .16f, P(5, 3.65f, CZ1 + .2f), 0, K.Gold, null);
         }
         void LeadershipLounge()
@@ -573,7 +576,7 @@ namespace ScallywagNights.World
             F("Fire glow", P(-4.74f, .5f, 0), new Vector3(.02f, .4f, 2.2f), K.Ember);
             Counter(P(13.4f, 0, -3.5f), P(13.4f, 0, 3.5f), 1.05f, O.Ebony, O.Marble);
             Shelves(P(15f, 0, 0), -90, 5f, 2.6f, 5, (at, q) => VipOffice.Bottle(floorRoot, at, fr.Next(3), fr));
-            Chandelier(floorRoot, P(5, FloorClear, -8), 1.8f, .55f, 1800);
+            Chandelier(floorRoot, P(5, fclear, -8), 1.8f, .55f, 1800);
             Sign(floorRoot, "LEADERSHIP ONLY", .18f, P(5, 3.65f, CZ1 + .2f), 0, K.Gold, null);
         }
     }
@@ -594,7 +597,7 @@ namespace ScallywagNights.World
         void Update()
         {
             if (Time.time < next || !profile) return; next = Time.time + 1;
-            if (profile.TryGet<Exposure>(out var ex)) ex.fixedExposure.Override(Mathf.Lerp(10f, 3.2f, WorldTimeManager.NightWeight));
+            if (profile.TryGet<Exposure>(out var ex)) ex.fixedExposure.Override(Mathf.Lerp(10f, 3.4f, WorldTimeManager.NightWeight));
         }
     }
 }

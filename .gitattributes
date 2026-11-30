@@ -3,3 +3,7 @@
 *.png filter=lfs diff=lfs merge=lfs -text
 *.bytes filter=lfs diff=lfs merge=lfs -text
 *.mp3 filter=lfs diff=lfs merge=lfs -text
+
+# the approved architectural reference is kept as a plain blob (LFS uploads are unavailable from the build agent)
+Assets/ScallywagNights/Reference/*.png -filter -diff -merge
+Assets/ScallywagNights/Reference/**/*.png -filter -diff -merge

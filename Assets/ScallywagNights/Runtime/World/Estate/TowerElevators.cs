@@ -37,7 +37,7 @@ namespace ScallywagNights.World
             if (l.x > 30)
             {   // Tower 2
                 for (int n = 1; n <= 49; n++) { float y = ScallywagEstate.FloorY(2, n); if (l.y > y - .5f && l.y < y + ScallywagEstate.FloorH - .5f) return n; }
-                return l.y > 200 ? 50 : 1;
+                return l.y > 420 ? 50 : 1;
             }
             if (l.y < 5) return 1;
             if (ScallywagEstate.InShop(world)) return 3;

@@ -29,7 +29,7 @@ namespace ScallywagNights.World
 
         internal Transform BuildTower2Floor(int n)
         {
-            fr = new System.Random(n * 104729 + 7); fy = FloorY(2, n); fdx = Tower2DX; ftower = 2;
+            fr = new System.Random(n * 104729 + 7); fy = FloorY(2, n); fdx = Tower2DX; ftower = 2; fclear = n <= 3 ? 4.6f : 6f;
             floorRoot = new GameObject($"Tower 2 · Floor {n} · {Tower2Name(n)}").transform; floorRoot.SetParent(root, false);
             var t0 = Time.realtimeSinceStartup;
             FloorShell(n);

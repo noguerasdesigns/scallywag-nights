@@ -56,6 +56,7 @@ namespace ScallywagNights.World
             Try(ScenicElevator, "scenic elevator");
             for (int i = 0; i < 300 && TwinTowers.Instance == null; i++) yield return null;
             Try(RestyleSkybridges, "skybridges");
+            Try(BuildTowers, "twin towers");
             Try(Staff, "staff");
             Try(Music, "music");
             ShopReady = shop != null;
@@ -385,16 +386,17 @@ namespace ScallywagNights.World
             var bridgeZ = (deck.z - 18f) + 7.8f;   // TwinTowers' skybridge line
             var lower = new Vector3(Origin.x + 17, FL, bridgeZ - 3.7f);
             float travel = deck.y - FL;
-            VerticalLift.CreateStops(lobby, lower, new[] { 0f, SF - FL, travel }, Quaternion.Euler(0, 180, 0), new[] { "Grand lobby", "Floor 3 · Scallywag Tattoo Co.", "Skydeck skybridge" });
+            if (NewTowers) VerticalLift.CreateStops(lobby, lower, new[] { 0f, SF - FL }, Quaternion.Euler(0, 180, 0), new[] { "Grand lobby", "Floor 3 · Scallywag Tattoo Co." });   // the tower elevators serve the rest
+            else VerticalLift.CreateStops(lobby, lower, new[] { 0f, SF - FL, travel }, Quaternion.Euler(0, 180, 0), new[] { "Grand lobby", "Floor 3 · Scallywag Tattoo Co.", "Skydeck skybridge" });
             foreach (var l in lobby.GetComponentsInChildren<VerticalLift>()) ShopLift = l;
             // the glass-and-bronze car housing in the lobby and the glazed shaft up the face of the HQ tower
             var local = lower - Origin;
             foreach (var sx in new[] { -1, 1 }) foreach (var sz in new[] { -1, 1 })
-                B(outside, "Elevator shaft post", new Vector3(local.x + sx * 1.55f, (FL + deck.y) / 2, local.z + sz * 1.75f), new Vector3(.16f, deck.y - FL, .16f), K.Bronze, .03f, false);
+                B(outside, "Elevator shaft post", new Vector3(local.x + sx * 1.55f, (FL + (NewTowers ? CEIL : deck.y)) / 2, local.z + sz * 1.75f), new Vector3(.16f, (NewTowers ? CEIL : deck.y) - FL, .16f), K.Bronze, .03f, false);
             B(outside, "Elevator glazing", new Vector3(local.x + 1.58f, (ROOF + deck.y) / 2, local.z), new Vector3(.03f, deck.y - ROOF, 3.4f), K.SmokedGlass, 0, false);
             for (float y = ROOF + 4; y < deck.y; y += 8)
                 B(outside, "Shaft ring", new Vector3(local.x, y, local.z), new Vector3(3.3f, .14f, 3.7f), K.Bronze, .03f, false);
-            var sign = Lettering.Build("SKYDECK", .32f, K.Gold, K.Glow("letter halo", new Color(1f, .8f, .5f) * 1.6f));
+            var sign = Lettering.Build(NewTowers ? "FLOOR 3 · TATTOO" : "SKYDECK", .32f, K.Gold, K.Glow("letter halo", new Color(1f, .8f, .5f) * 1.6f));
             sign.SetParent(lobby, false); sign.localPosition = new Vector3(local.x, FL + 3.4f, local.z + 1.9f);
         }
 

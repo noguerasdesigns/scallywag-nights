@@ -31,7 +31,7 @@ namespace ScallywagNights.World
         }
         public static Landmarks Instance { get; private set; }
         const float TowerCentreX = 156f, DeckY = 110f;
-        public const float PlaygroundLift = 403f;
+        public const float PlaygroundLift = 329.8f;   // the Skydeck sits on Tower 2's roof (ScallywagEstate.RoofY 439.8 = DeckY 110 + 329.8); was 403
         bool raisedTower;
         const float KeelCenterY = -20f, KeelHeight = 8f;
         Material mothershipHull, mothershipRibs, cloudMaterial;
