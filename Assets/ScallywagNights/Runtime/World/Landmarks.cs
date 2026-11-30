@@ -49,7 +49,9 @@ namespace ScallywagNights.World
         // A point in the original tower frame (TOWER data in index.html) → Unity world.
         float TowerHeight(float y) => raisedTower ? y + PlaygroundLift * Mathf.InverseLerp(8f, 108f, y) : y;
         public Vector3 TowerLocal(float lx, float ly, float lz) => root + new Vector3(lx, TowerHeight(ly), -lz);
-        public Vector3 SkydeckCentre => TowerLocal(TowerCentreX, DeckY, 0);
+        // the Skydeck rides on Tower 2 of the rebuilt Twin Towers: everything placed on the deck shifts with it
+        public Vector3 VenueShift => ScallywagEstate.NewTowers ? new Vector3(ScallywagEstate.T2World.x - (root.x + TowerCentreX), 0, ScallywagEstate.T2World.z - root.z) : Vector3.zero;
+        public Vector3 SkydeckCentre => TowerLocal(TowerCentreX, DeckY, 0) + VenueShift;
 
         void Staff(string id, float lx, float lookX, float lz)
         {

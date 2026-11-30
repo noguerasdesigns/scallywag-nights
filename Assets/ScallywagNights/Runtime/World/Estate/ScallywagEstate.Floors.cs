@@ -21,7 +21,7 @@ namespace ScallywagNights.World
         float fclear = 6f;                  // this floor's clear height (Tower 2's floors 1-3 are lower)
         const float FX0 = -5.3f, FX1 = 15.3f, FZ0 = -10.7f, FZ1 = 10.7f, CX0 = -.5f, CX1 = 10.5f, CZ0 = -5.5f, CZ1 = 5.5f;
         internal static float FloorY(int n) => ROOF + (n - 4) * FloorH;
-        internal const float Tower2DX = 52.5f;   // Tower 2's plate: the same plan, 52.5 m east (inside the Skydeck tower)
+        internal const float Tower2DX = 86f;   // Tower 2: the same plan 86 m east (60 m towers, the 26 m VIP office bridge between)
         internal static float FloorY(int tower, int n) => tower == 2 && n <= 3 ? FL + (n - 1) * 5.2f : FloorY(n);
         internal static string TowerFloorName(int tower, int n) => tower == 2 ? Tower2Name(n) : Tower1Name(n);
 
@@ -106,6 +106,7 @@ namespace ScallywagNights.World
                     else if (n >= 46 && n <= 48) Penthouse(n - 45);
                     break;
             }
+            if (n != 12) RingLounges(n);
             O.Combine(floorRoot, tr => { for (var x = tr; x && x != floorRoot; x = x.parent) if (x.name.StartsWith("Lettering")) return true; return false; });
             Debug.Log($"[tower1] floor {n} ({Tower1Name(n)}) built in {(Time.realtimeSinceStartup - t0) * 1000:0} ms");
             return floorRoot;
@@ -161,6 +162,7 @@ namespace ScallywagNights.World
             // light: a warm grid and the landing
             foreach (var (x, z) in new[] { (-3f, -8f), (5f, -8f), (13f, -8f), (-3f, 0f), (13f, 0f), (-3f, 8.5f), (13f, 8.5f) }) K.Lamp(floorRoot, P(x, fclear - .4f, z), 900, 10, K.Warm);
             K.Lamp(floorRoot, P(5, fclear - .4f, 7.6f), 700, 8, K.Warm);
+            foreach (var (x, z) in new[] { (-15f, -20f), (5f, -20f), (25f, -20f), (-15f, 20f), (5f, 20f), (25f, 20f), (-18f, 0f), (28f, 0f) }) K.Lamp(floorRoot, P(x, fclear - .5f, z), 1400, 14, K.Warm);
             var look = new GameObject("Floor look"); look.transform.SetParent(floorRoot, false); look.transform.localPosition = P(5, fclear / 2, 0);
             var box = look.AddComponent<BoxCollider>(); box.isTrigger = true; box.size = new Vector3(TowerHalf * 2, fclear, TowerHalf * 2);
             var v = look.AddComponent<Volume>(); v.isGlobal = false; v.priority = 50; v.blendDistance = .4f;
@@ -168,6 +170,37 @@ namespace ScallywagNights.World
             var ex = prof.Add<Exposure>(true); ex.mode.Override(ExposureMode.Fixed); ex.fixedExposure.Override(5);
             var ind = prof.Add<IndirectLightingController>(true); ind.indirectDiffuseLightingMultiplier.Override(.3f);
             v.sharedProfile = prof; look.AddComponent<FloorLook>().profile = prof;
+        }
+
+        // The plate's outer ring (between the core layout and the glass on the 60 m towers): window lounges every 7 m
+        // along each face, alternating sofas, dining tables and reading corners, with palms at the corners.
+        void RingLounges(int n)
+        {
+            var tuft = Pick(O.Cognac, O.BlackTuft, O.Espresso); var plain = tuft == O.Cognac ? O.CognacPlain : tuft == O.Espresso ? O.EspressoPlain : O.BlackHide;
+            var c = P(5, 0, 0);
+            for (int side = 0; side < 4; side++)
+            {
+                var q = Quaternion.Euler(0, side * 90, 0); float yawOut = side * 90;   // side 0 faces +z
+                Vector3 At(float a, float d) => c + q * new Vector3(a, 0, d);
+                for (int i = -3; i <= 3; i++)
+                {
+                    float along = i * 7f; int kind = (i + side + n + 9) % 3;
+                    if (kind == 0)
+                    {
+                        Rug(At(along, 25.6f), 4.4f, 3.4f, n % 2 == 0);
+                        VipOffice.Chesterfield(floorRoot, "Window sofa", At(along, 24.4f), yawOut, tuft, plain, 2.6f, 3);
+                        VipOffice.CoffeeTable(floorRoot, At(along, 26.2f));
+                    }
+                    else if (kind == 1) RoundTable(At(along, 25.6f), .55f, Pick(O.Marble, K.WalnutPlain), 4, plain);
+                    else
+                    {
+                        VipOffice.Wingback(floorRoot, "Window chair", At(along - .8f, 26.4f), yawOut + 200, O.Cognac, O.CognacPlain);
+                        VipOffice.Wingback(floorRoot, "Window chair", At(along + .8f, 26.4f), yawOut + 160, O.Cognac, O.CognacPlain);
+                        VipOffice.FloorLamp(floorRoot, At(along + 1.8f, 25.2f));
+                    }
+                }
+                Plant(At(26.5f, 26.5f), 1.2f);
+            }
         }
 
         // ---------------------------------------------------------------- props

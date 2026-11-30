@@ -91,8 +91,14 @@ namespace ScallywagNights.World
             : n <= 37 ? new Color(1f, .5f, .2f) : n <= 43 ? new Color(1f, .2f, .15f) : new Color(1f, .75f, .4f);
 
         // the usable spots round the core: two rows in the south band, a column in each side band, the north corners
-        IEnumerable<(Vector3 at, float yaw)> Spots(float px, bool sides = true, bool corners = true, bool south = true)
+        IEnumerable<(Vector3 at, float yaw)> Spots(float px, bool sides = true, bool corners = true, bool south = true, bool ring = true)
         {
+            // the outer ring of the 60 m plate: two rows along the north and south glass, two columns along east and west
+            if (ring)
+            {
+                for (float x = -19f; x <= 29.1f; x += Mathf.Max(px, 1.8f)) foreach (var (z, yaw) in new[] { (-24.5f, 0f), (-18.5f, 180f), (18.5f, 0f), (24.5f, 180f) }) yield return (P(x, 0, z), yaw);
+                for (float z = -13f; z <= 13.1f; z += Mathf.Max(px, 1.8f)) foreach (var (x, yaw) in new[] { (-19.5f, 90f), (-13f, -90f), (23f, 90f), (29.5f, -90f) }) yield return (P(x, 0, z), yaw);
+            }
             if (south) for (float x = -3.8f; x <= 13.9f; x += px) { yield return (P(x, 0, -9.3f), 0); yield return (P(x, 0, -7.0f), 180); }
             if (sides) for (float z = -3.6f; z <= 3.7f; z += px) { yield return (P(-3.0f, 0, z), 90); yield return (P(13.0f, 0, z), -90); }
             if (corners) foreach (var x in new[] { -3.2f, 13.2f }) yield return (P(x, 0, 8.7f), 180);

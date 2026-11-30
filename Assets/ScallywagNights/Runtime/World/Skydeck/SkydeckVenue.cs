@@ -79,7 +79,7 @@ namespace ScallywagNights.World
         {
             var go = new GameObject("Scallywag Skydeck");
             go.transform.SetParent(lm.transform, true);
-            go.transform.SetPositionAndRotation(lm.TowerLocal(157.7f, 110f, 0), Quaternion.identity);
+            go.transform.SetPositionAndRotation(lm.TowerLocal(157.7f, 110f, 0) + lm.VenueShift, Quaternion.identity);
             var v = go.AddComponent<SkydeckVenue>(); Instance = v; v.root = go.transform;
             v.statics = new GameObject("Architecture").transform; v.statics.SetParent(v.root, false);
             v.moving = new GameObject("Animated").transform; v.moving.SetParent(v.root, false);

@@ -15,9 +15,10 @@ namespace ScallywagNights.World
 {
     public sealed partial class ScallywagEstate
     {
-        internal const float TowerHalf = 13.5f, TowerR = 3.5f;
+        internal const float TowerHalf = 30f, TowerR = 7f;   // 60 x 60 m (the user chose ~60 m for the reference's stocky proportions)
         internal static float RoofY => FloorY(50) + FloorH;            // 439.8 m
         internal static readonly Vector3 T1Centre = new Vector3(5, 0, 0), T2Centre = new Vector3(5 + Tower2DX, 0, 0);
+        internal static Vector3 T2World => Origin + T2Centre;
         internal static bool NewTowers = true;
 
         void BuildTowers()
@@ -157,6 +158,7 @@ namespace ScallywagNights.World
             { var w = new GameObject("Wall collider"); w.transform.SetParent(g, false); w.transform.localPosition = cc + Vector3.up * (y0 + top) / 2; w.AddComponent<BoxCollider>().size = new Vector3(s.x, top - y0, s.z); }
             // the base: a black marble plinth (Tower 2 stands on the street; Tower 1 rises from the podium roof)
             float baseH = n == 2 ? 6.5f : 1.2f;
+            if (n == 1) K.Shape(g, "Soffit", RoundedSlab(hx, hx, r, y0 - .6f, y0), Vector3.zero, K.BlackStone);   // where the tower overhangs the podium
             K.Shape(g, "Marble base", RoundedTube(hx + .25f, hx + .25f, r + .25f, y0, y0 + baseH), Vector3.zero, K.BlackStone);
             K.Shape(g, "Base gold line", RoundedTube(hx + .3f, hx + .3f, r + .3f, y0 + baseH, y0 + baseH + .12f), Vector3.zero, gold);
             // the gold light lines: at every corner's tangent points and in pairs on each face, base to roof
@@ -177,29 +179,29 @@ namespace ScallywagNights.World
             if (n == 1)
             {
                 float cy = top;
-                foreach (var (h, half, rr) in new[] { (7f, 9.5f, 2.6f), (6f, 6.5f, 1.8f), (5f, 3.6f, 1.0f) })
+                foreach (var (h, half, rr) in new[] { (12f, 22f, 5.5f), (10f, 14f, 3.6f), (8f, 7.5f, 2f) })
                 {
                     K.Shape(g, "Crown tier", RoundedTube(half, half, rr, cy, cy + h), Vector3.zero, Facade);
                     K.Shape(g, "Crown cap", RoundedSlab(half, half, rr, cy + h - .3f, cy + h), Vector3.zero, K.BlackStone);
                     K.Shape(g, "Crown gold", RoundedTube(half + .05f, half + .05f, rr + .05f, cy + h - .3f, cy + h - .1f), Vector3.zero, gold);
                     cy += h;
                 }
-                Antenna(g, new Vector3(0, cy, 0), 26);
+                Antenna(g, new Vector3(0, cy, 0), 34);
             }
             // the logo and the tower's name, on the front (north) and back, near the top
             foreach (var face in new[] { 0f, 180f })
             {
                 var q = Quaternion.Euler(0, face, 0); var outN = q * Vector3.forward;
-                var panel = q * new Vector3(0, top - 34, hx + .3f);
-                K.Block(g, "Logo panel", panel, new Vector3(12, 20, .5f), K.BlackStone, .05f, false, q);
-                K.Block(g, "Logo panel frame", panel + outN * .27f + Vector3.up * 10, new Vector3(12.2f, .18f, .05f), gold, 0, false, q);
-                K.Block(g, "Logo panel frame", panel + outN * .27f - Vector3.up * 10, new Vector3(12.2f, .18f, .05f), gold, 0, false, q);
+                var panel = q * new Vector3(0, top - 48, hx + .3f);
+                K.Block(g, "Logo panel", panel, new Vector3(26, 42, .6f), K.BlackStone, .05f, false, q);
+                K.Block(g, "Logo panel frame", panel + outN * .32f + Vector3.up * 21, new Vector3(26.4f, .3f, .05f), gold, 0, false, q);
+                K.Block(g, "Logo panel frame", panel + outN * .32f - Vector3.up * 21, new Vector3(26.4f, .3f, .05f), gold, 0, false, q);
                 var glow = K.Glow("logo halo", new Color(1f, .75f, .4f) * 2.5f);
-                Sign(g, "S", 8f, panel + outN * .3f + Vector3.up * 4.2f, face, K.Gold, glow);
-                Sign(g, "SCALLYWAG", 1.5f, panel + outN * .3f - Vector3.up * 2.2f, face, K.Gold, glow);
-                Sign(g, $"TOWER {n}", 1.25f, panel + outN * .3f - Vector3.up * 4.4f, face, K.Gold, glow);
-                Sign(g, n == 1 ? "RESIDENCES" : "INDUSTRIES", .95f, panel + outN * .3f - Vector3.up * 6.3f, face, K.Glow("logo sub", new Color(1f, .82f, .55f) * 2f), null);
-                K.Lamp(g, panel + outN * 4 + Vector3.up * 2, 9000, 26, K.Warm, LightType.Spot, -outN, 60);
+                Sign(g, "S", 17f, panel + outN * .35f + Vector3.up * 9f, face, K.Gold, glow);
+                Sign(g, "SCALLYWAG", 3.2f, panel + outN * .35f - Vector3.up * 4.6f, face, K.Gold, glow);
+                Sign(g, $"TOWER {n}", 2.6f, panel + outN * .35f - Vector3.up * 9.2f, face, K.Gold, glow);
+                Sign(g, n == 1 ? "RESIDENCES" : "INDUSTRIES", 2f, panel + outN * .35f - Vector3.up * 13.2f, face, K.Glow("logo sub", new Color(1f, .82f, .55f) * 2f), null);
+                K.Lamp(g, panel + outN * 8 + Vector3.up * 4, 30000, 50, K.Warm, LightType.Spot, -outN, 60);
             }
         }
         void Antenna(Transform g, Vector3 at, float h)
