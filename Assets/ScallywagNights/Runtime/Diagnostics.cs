@@ -43,6 +43,16 @@ namespace ScallywagNights
             int n = 0, off = 0; if (o) foreach (var c in o.GetComponentsInChildren<Collider>(true)) { n++; if (!c.enabled || !c.gameObject.activeInHierarchy) off++; }
             return sb.Append($" colliders {n} off {off}").ToString();
         }
+        // simulate one key tap (down and up queued for the next input update), e.g. Press O, Press O LeftShift
+        public static string Press(string key, string mod)
+        {
+            var kb = UnityEngine.InputSystem.Keyboard.current; if (kb == null) return "no keyboard";
+            if (!System.Enum.TryParse<UnityEngine.InputSystem.Key>(key, true, out var k)) return "bad key";
+            var down = string.IsNullOrEmpty(mod) || !System.Enum.TryParse<UnityEngine.InputSystem.Key>(mod, true, out var m) ? new UnityEngine.InputSystem.LowLevel.KeyboardState(k) : new UnityEngine.InputSystem.LowLevel.KeyboardState(k, m);
+            UnityEngine.InputSystem.InputSystem.QueueStateEvent(kb, down);
+            UnityEngine.InputSystem.InputSystem.QueueStateEvent(kb, new UnityEngine.InputSystem.LowLevel.KeyboardState());
+            return "pressed " + k;
+        }
         public static string VipOffice()
         {
             var gb = GameBootstrap.Instance; if (!gb || !gb.Player) return "not playing";

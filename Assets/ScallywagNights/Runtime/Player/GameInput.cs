@@ -1,5 +1,5 @@
 // Keys follow the original game: X fly, B phone, P or Esc pause, 1 / 3 first / third person, Q draw or holster,
-// 2 and 4-9 guns, R reload, J punch, K kick, G use, T leave a ride, O Skydeck, M map.
+// 2 and 4-9 guns, R reload, J punch, K kick, G use, T leave a ride, O VIP office (Shift+O Skydeck), M map.
 // All player input through the Input System: keyboard + mouse and gamepad, rebindable at runtime.
 // Bindings are saved to PlayerPrefs ("bindings") as JSON overrides, so the Settings menu can change them.
 using UnityEngine;

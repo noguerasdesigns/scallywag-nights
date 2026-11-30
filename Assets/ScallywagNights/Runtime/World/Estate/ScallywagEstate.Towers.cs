@@ -18,6 +18,7 @@ namespace ScallywagNights.World
         internal const float TowerHalf = 30f, TowerR = 7f;   // 60 x 60 m (the user chose ~60 m for the reference's stocky proportions)
         internal static float RoofY => FloorY(50) + FloorH;            // 439.8 m
         internal static readonly Vector3 T1Centre = new Vector3(5, 0, 0), T2Centre = new Vector3(5 + Tower2DX, 0, 0);
+        internal static float VipBridgeZ1 => 2.75f + 9f;   // the office is 18 m deep about z 2.75
         internal static Vector3 T2World => Origin + T2Centre;
         internal static bool NewTowers = true;
         // the floor 50 skybridge: the VIP office (26 x 18 m, ScallywagEstate places it in the 26 m gap) with the residents'
@@ -238,6 +239,14 @@ namespace ScallywagNights.World
                 {
                     var at = q * new Vector3(a, (y0 + top) / 2, hx + .18f);
                     if (doorFace && at.z > BridgeZ0 - .4f && at.z < BridgeZ1 + .4f) continue;
+                    // where the skybridge (corridor and VIP office) meets this face the fins stop above and below it, never through the rooms
+                    float b0 = dy0 - .4f, b1 = dy0 + 6.6f;
+                    if (doorFace && at.z > BridgeCorrZ0 - .4f && at.z < VipBridgeZ1 + .4f)
+                    {
+                        K.Block(fins, "Fin", new Vector3(at.x, (y0 + b0) / 2, at.z), new Vector3(.1f, b0 - y0, .36f), K.DarkBronze, 0, false, q, false);
+                        K.Block(fins, "Fin", new Vector3(at.x, (b1 + top) / 2, at.z), new Vector3(.1f, top - b1, .36f), K.DarkBronze, 0, false, q, false);
+                        continue;
+                    }
                     K.Block(fins, "Fin", at, new Vector3(.1f, top - y0, .36f), K.DarkBronze, 0, false, q, false);
                 }
             }

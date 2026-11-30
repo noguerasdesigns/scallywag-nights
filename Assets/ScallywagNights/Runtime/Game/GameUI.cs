@@ -225,7 +225,7 @@ namespace ScallywagNights.Game
                 nextRouteCheck = Time.unscaledTime + .7f;
                 RefreshRoute(pc.transform.position, pc.Flying || PlayerVehicle.Driving || Traffic.HoverTour.Riding);
             }
-            var kb0 = Keyboard.current; if (kb0 != null && kb0.oKey.wasPressedThisFrame && panel == Panel.None && !riding && !Traffic.HoverTour.Riding) Diagnostics.Skydeck();
+            var kb0 = Keyboard.current; if (kb0 != null && kb0.oKey.wasPressedThisFrame && panel == Panel.None && !riding && !Traffic.HoverTour.Riding) { if (kb0.shiftKey.isPressed) Diagnostics.Skydeck(); else Diagnostics.VipOffice(); }   // O: the VIP office (Shift+O: the Skydeck)
             if (kb0 != null && kb0.jKey.wasPressedThisFrame && kb0.shiftKey.isPressed && panel == Panel.None && !riding && !Traffic.HoverTour.Riding) Diagnostics.VipOffice();   // Shift+J: straight into the VIP office
             if (kb0 != null && kb0.f1Key.wasPressedThisFrame) { help = !help; helpTouched = true; }
             if (!helpTouched && help && Time.timeSinceLevelLoad > 45f) help = false;   // the controls card gets out of the way once you are playing (F1 brings it back)
@@ -347,7 +347,7 @@ namespace ScallywagNights.Game
             if (help && panel == Panel.None)
             {
                 GUI.color = new Color(0, 0, 0, 0.5f); GUI.DrawTexture(new Rect(W - 300, 70, 284, 250), white); GUI.color = Color.white;
-                GUI.Label(new Rect(W - 290, 74, 270, 228), "CONTROLS  (F1 hides)\nWASD move · Shift sprint · Space jump\nX fly (Space up, Ctrl down)\nB phone: Uzer taxi, travel, play as\nQ draw / holster · 2, 4-9 guns\nLeft click fire · Right click aim · R reload\nJ punch · K kick · C crouch · N dance · V class ability\n1 first person · 3 third person\nE talk / use · G elevator · T leave ride\nH snitch (calls a police raid on your rivals)\nTab scoreboard · O Skydeck · Shift+J VIP office · M map · P / Esc pause", small);
+                GUI.Label(new Rect(W - 290, 74, 270, 228), "CONTROLS  (F1 hides)\nWASD move · Shift sprint · Space jump\nX fly (Space up, Ctrl down)\nB phone: Uzer taxi, travel, play as\nQ draw / holster · 2, 4-9 guns\nLeft click fire · Right click aim · R reload\nJ punch · K kick · C crouch · N dance · V class ability\n1 first person · 3 third person\nE talk / use · G elevator · T leave ride\nH snitch (calls a police raid on your rivals)\nTab scoreboard · O VIP office · Shift+O Skydeck · M map · P / Esc pause", small);
             }
             string banner = GameState.CurrentBanner;
             if (banner != "")
