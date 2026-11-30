@@ -157,7 +157,7 @@ namespace ScallywagNights.World
             // the holographic directory between the elevators
             Panel(L, "Directory glass", new Vector3(5, FL + 1.6f, 5.58f), 1.1f, 1.6f, 0, K.Glow("holo panel", new Color(.12f, .35f, .45f) * .5f));
             float ly = FL + 2.2f;
-            foreach (var line in new[] { "DIRECTORY", "MEMBERS ROOM  W", "THAIKY  E", "SKYDECK LIFT  SE", "EXECUTIVE  UPPER" })
+            foreach (var line in new[] { "DIRECTORY", "MEMBERS ROOM  W", "TATTOO CO.  3", "SKYDECK LIFT  SE", "EXECUTIVE  UPPER" })
             {
                 var t = Lettering.Build(line, .07f, K.Holo, null); t.SetParent(L, false); t.localPosition = new Vector3(5, ly, 5.6f); ly -= .22f;
             }
@@ -165,7 +165,8 @@ namespace ScallywagNights.World
             Wall(L, "Members' Room wall", false, -18, -PZ, PZ, FL, FL + 6, .4f, K.Walnut, (-1.6f, 1.6f, FL, FL + 3.4f, false));
             B(L, "Upper wall W", new Vector3(-18, (FL + 6 + CEIL) / 2, 0), new Vector3(.4f, CEIL - FL - 6, PZ * 2), K.Plaster, .02f);
             Wall(L, "Studio wall", false, 20, -PZ, PZ, FL, FL + 6, .4f, K.Walnut, (2, 10, FL, FL + 4.2f, false));
-            B(L, "Upper wall E", new Vector3(20, (FL + 6 + CEIL) / 2, 0), new Vector3(.4f, CEIL - FL - 6, PZ * 2), K.Plaster, .02f);
+            B(L, "Upper wall E", new Vector3(20, (FL + 6 + SF - .4f) / 2, 0), new Vector3(.4f, SF - .4f - FL - 6, PZ * 2), K.Walnut, .02f);
+            B(L, "Gilt line E", new Vector3(19.78f, SF - .45f, 0), new Vector3(.06f, .08f, PZ * 2), K.Gold, .01f, false);
             // inner lining of the outer walls (walnut to 6 m) and a gilt line at 6 m all round
             B(L, "Lining S", new Vector3(1, FL + 3, -PZ + .4f), new Vector3(38, 6, .1f), K.Walnut, .01f, false);
             B(L, "Gilt line N", new Vector3(1, FL + 6, PZ - .38f), new Vector3(38, .1f, .06f), K.Gold, .01f, false);
@@ -355,8 +356,8 @@ namespace ScallywagNights.World
             foreach (var z in new[] { 2f, 5f, 7f, 10f }) B(S, "Shopfront mullion", new Vector3(20, FL + 2.1f, z), new Vector3(.18f, 4.2f, .1f), K.Gold, .02f, false);
             foreach (var s in new[] { -1, 1 }) { var leaf = B(S, "Studio door", new Vector3(20, FL + 1.5f, 6 + s * .5f), new Vector3(1f, 3f, .05f), K.SmokedGlass, .01f, true, 90); leaf.gameObject.AddComponent<SlideDoor>().travel = -s * .95f; }
             B(S, "Door head", new Vector3(20, FL + 3.6f, 6), new Vector3(.2f, 1.2f, 2), K.WalnutPlain, .02f);
-            var sign = Lettering.Build("THAIKY", .55f, K.Gold, K.Glow("letter halo", new Color(1f, .8f, .5f) * 2f)); sign.SetParent(S, false); sign.localPosition = new Vector3(19.75f, FL + 5.1f, 6); sign.localRotation = Quaternion.Euler(0, -90, 0);
-            var sub = Lettering.Build("TATTOO  ·  BY APPOINTMENT", .12f, K.Gold, null); sub.SetParent(S, false); sub.localPosition = new Vector3(19.75f, FL + 4.6f, 6); sub.localRotation = Quaternion.Euler(0, -90, 0);
+            var sign = Lettering.Build("SCALLYWAG TATTOO CO.", .36f, K.Gold, K.Glow("letter halo", new Color(1f, .8f, .5f) * 2f)); sign.SetParent(S, false); sign.localPosition = new Vector3(19.75f, FL + 5.1f, 6); sign.localRotation = Quaternion.Euler(0, -90, 0);
+            var sub = Lettering.Build("THE SHOP IS ON FLOOR 3  ·  SCENIC ELEVATOR", .12f, K.Gold, null); sub.SetParent(S, false); sub.localPosition = new Vector3(19.75f, FL + 4.6f, 6); sub.localRotation = Quaternion.Euler(0, -90, 0);
             // partitions: waiting room (z 2..10) / studio (z -10..2) / consultation (z 10..23) / office (z -23..-10)
             Wall(S, "Studio partition", true, 10, 20.2f, 31.6f, FL, FL + h, .2f, K.Walnut, (24, 25.6f, FL, FL + 2.5f, false));
             Wall(S, "Studio partition", true, 2, 20.2f, 31.6f, FL, FL + h, .2f, K.Walnut, (24.5f, 27.5f, FL, FL + 3, false));
@@ -427,10 +428,7 @@ namespace ScallywagNights.World
         {
             var S = lobby;
             // ThaiKy at his first station, a client in the chair, one waiting; the studio's apprentice in the office
-            var tk = Spawn(S, "thaiky", new Vector3(26.7f, FL, -2.3f), -90, "ThaiKy");
-            if (tk) tk.AddComponent<SafeIdle>();
-            Spawn(S, Civilian(11), new Vector3(25.5f, FL, -2.4f), 0, "Client in the chair", .68f);
-            Spawn(S, Civilian(12), new Vector3(30.4f, FL, 6.4f), -90, "Waiting client", .45f);
+            // ThaiKy now works upstairs in the Scallywag Tattoo Shop (floor 3, TattooShopLife)
             // the Members' Room: a bartender, guests by the fire and in the booths, two Scallywags at the bar, a pianist
             Spawn(S, Civilian(13), new Vector3(-25, FL, -21.3f), 0, "Bartender");
             Spawn(S, Civilian(14), new Vector3(-28.8f, FL, -1.9f), -60, "Member by the fire", .44f);

@@ -30,6 +30,7 @@ namespace ScallywagNights.World
         static readonly Vector3 ShaftAt = new Vector3(5, 0, 0); const float ShaftHX = 10.6f, ShaftHZ = 11f;
         float top = 548.64f;
         Transform root, outside, lobby;
+        internal VerticalLift ShopLift { get; private set; }
         readonly List<GameObject> people = new();
         public string Status = "not built";
 
@@ -50,12 +51,14 @@ namespace ScallywagNights.World
             Try(BuildLobby, "lobby"); yield return null;
             Try(BuildLounge, "members' room"); yield return null;
             Try(BuildStudio, "ThaiKy's studio"); yield return null;
+            Try(BuildTattooShop, "tattoo shop"); yield return null;
             Try(SkyArrivals, "sky arrivals");
             Try(ScenicElevator, "scenic elevator");
             for (int i = 0; i < 300 && TwinTowers.Instance == null; i++) yield return null;
             Try(RestyleSkybridges, "skybridges");
             Try(Staff, "staff");
             Try(Music, "music");
+            ShopReady = shop != null;
             Status = $"built in {Time.realtimeSinceStartup - t0:0.0}s · {root.GetComponentsInChildren<Renderer>().Length} renderers · {root.GetComponentsInChildren<Light>().Length} lights · {people.Count} people";
             Debug.Log("[estate] " + Status);
         }
@@ -381,7 +384,8 @@ namespace ScallywagNights.World
             var bridgeZ = (deck.z - 18f) + 7.8f;   // TwinTowers' skybridge line
             var lower = new Vector3(Origin.x + 17, FL, bridgeZ - 3.7f);
             float travel = deck.y - FL;
-            VerticalLift.CreateStops(lobby, lower, new[] { 0f, travel }, Quaternion.Euler(0, 180, 0), new[] { "Grand lobby", "Skydeck skybridge" });
+            VerticalLift.CreateStops(lobby, lower, new[] { 0f, SF - FL, travel }, Quaternion.Euler(0, 180, 0), new[] { "Grand lobby", "Floor 3 · Scallywag Tattoo Co.", "Skydeck skybridge" });
+            foreach (var l in lobby.GetComponentsInChildren<VerticalLift>()) ShopLift = l;
             // the glass-and-bronze car housing in the lobby and the glazed shaft up the face of the HQ tower
             var local = lower - Origin;
             foreach (var sx in new[] { -1, 1 }) foreach (var sz in new[] { -1, 1 })

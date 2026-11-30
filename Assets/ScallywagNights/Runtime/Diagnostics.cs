@@ -561,6 +561,16 @@ namespace ScallywagNights
         public static string CommandDoor(int open) { var o = World.VipOffice.Instance; if (!o) return "no office"; o.TestCommandDoor(open != 0); return "command door " + (open != 0); }
         public static string OfficeTeleport(float x, float z, float yaw) { var o = World.SkydeckDestinations.Office; var gb = GameBootstrap.Instance; if (!o || !gb) return "no office"; gb.Player.Teleport(o.TransformPoint(new Vector3(x, .1f, z)), o.eulerAngles.y + yaw); gb.Player.Yaw = o.eulerAngles.y + yaw; return "ok"; }
         // Teleports the player to a point in the Skydeck venue's frame (x east, z north, y up from the deck).
+        // the tattoo shop (Tower 1, floor 3): podium-local x/z on the shop floor
+        public static string ShopTeleport(float x, float z, float yaw) { var e = World.ScallywagEstate.Instance; var gb = GameBootstrap.Instance; if (!e || !gb) return "no estate"; var at = e.ShopWorld(new Vector3(x, World.ScallywagEstate.SF + .1f, z)); gb.Player.Teleport(at, yaw); gb.Player.Yaw = yaw; return "ok " + at; }
+        public static string ShopWorld(float x, float y, float z) { var e = World.ScallywagEstate.Instance; return e ? e.ShopWorld(new Vector3(x, y, z)).ToString("F2") : "no estate"; }
+        public static string Shop() { var l = World.TattooShopLife.Instance; var e = World.ScallywagEstate.Instance; return (e ? e.Status + " · " : "") + (l ? l.Report() : "no shop life"); }
+        public static string ShopBook(int design) { var l = World.TattooShopLife.Instance; return l ? l.Book(design) : "no shop"; }
+        public static string ShopStation(int i) { var l = World.TattooShopLife.Instance; return l ? l.Teleport(i) : "no shop"; }
+        public static string ShopChair(int i) { var l = World.TattooShopLife.Instance; return l ? l.SitPlayer(i) : "no shop"; }
+        public static string ShopEV(float ev) { var e = World.ScallywagEstate.Instance; if (!e) return "no estate"; e.SetShopEV(ev); return "ev " + ev; }
+        public static string ShopInkReport() { var l = World.TattooShopLife.Instance; return l ? l.InkReport() : "no shop"; }
+        public static string ShopInk(int design) { var gb = GameBootstrap.Instance; if (!gb) return "no"; PlayerPrefs.SetInt(World.TattooShopLife.InkKey(gb.CharacterId), design); var l = World.TattooShopLife.Instance; if (l) l.ApplyPlayerInk(); return "ink " + design; }
         public static string DeckTeleport(float x, float y, float z, float yaw) { var v = World.SkydeckVenue.Instance; var gb = GameBootstrap.Instance; if (!v || !gb) return "no venue"; gb.Player.Teleport(v.World(new Vector3(x, y, z)), yaw); gb.Player.Yaw = yaw; return "ok " + v.World(new Vector3(x, y, z)); }
         public static string DeckLook(float x, float y, float z, float yaw, float pitch, float fov) { var v = World.SkydeckVenue.Instance; if (!v) return "no venue"; var p = v.World(new Vector3(x, y, z)); return Look(p.x, p.y, p.z, yaw, pitch, fov); }
         // Live tuning of the executive office's exposure and sky ambient (day/night).
