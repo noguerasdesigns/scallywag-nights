@@ -3,7 +3,7 @@
 Read this first if you are resuming. Keep it current after every major task.
 
 ## Current phase
-Phase 4/5 groundwork: update engine done and tested; release tool, launcher, website and Unity Release Manager in progress.
+All components built and tested offline. Waiting on Bob for the accounts and the first real build (see "Needs Bob"). Then: first real release, a test update, the Windows test pass.
 
 ## Decisions (from Bob, 2026-12-03)
 - Game file hosting: **Cloudflare R2** (free tier: 10 GB storage, no egress fees). Bob must create the bucket and API token himself (card on file for R2, stays $0 at this size). Do not activate anything paid.
@@ -38,15 +38,19 @@ verifies SHA-256 of every file -> atomic switch of state.json -> keeps previous 
 ## Components and status
 | Component | Path | Status |
 |---|---|---|
-| Update core (chunker, manifests, signing, R2 SigV4 client, publish/rollback/prune, installer with resume/repair/rollback) | `Distribution/updater-core` | **Done, 4 tests passing** (`npm test`) |
-| Release tool CLI | `Distribution/release-tool` | Next |
-| Launcher (Electron) | `Distribution/launcher` | Not started |
-| Website + API + Supabase migration | ndbuilds repo, branch `scallywag-nights` | Not started |
-| Unity Release Manager + build profiles | `Assets/ScallywagNights/Editor/Release/` | Not started |
+| Update core (chunker, manifests, signing, R2 SigV4 client, publish/rollback/prune, installer with resume/repair/rollback) | `Distribution/updater-core` | Done, 4 tests pass (`npm test`) |
+| Release tool CLI (keygen, status, prepare, publish, rollback, prune, launcher, diff) | `Distribution/release-tool` to `Tools/ReleaseTool/release-tool.cjs` | Done, smoke test passes (`npm test`) |
+| Launcher (Electron): login, install/update/pause/resume, verify+repair, local rollback, uninstall, change location, graphics options, news, notes, gallery, bug reports, opt-in usage, self-update | `Distribution/launcher` | Done, e2e test passes under Xvfb (`xvfb-run node test/e2e.cjs`) |
+| Launcher installers | `.github/workflows/launcher.yml` (Windows NSIS + macOS universal DMG/ZIP; tag `launcher-vX.Y.Z` publishes to R2) | macOS CI build passed (unsigned). Windows CI fixed (build.mjs path), re-running |
+| Website + APIs + admin + Supabase migration | ndbuilds branch `scallywag-nights`, draft PR https://github.com/noguerasdesigns/ndbuilds/pull/78 | Done; tsc + eslint clean; dev-server smoke test passed; not merged |
+| Unity Release Manager (Scallywag > Release Manager) + Mac signing/notarization + launcher args | `Assets/ScallywagNights/Editor/Release/ReleaseManager.cs`, `Distribution/mac/game.entitlements`, `Runtime/Game/LauncherArgs.cs` | Written, copied to the device; **not compiled yet (Unity closed)** |
 
 ## Test results
 - 2026-12-03 updater-core: full release cycle test passes: install 31.8 MB, incremental update 2.1 MB (6.7%), interrupted download resumed, corrupt + missing file repaired (only damaged files' chunks fetched), publisher rollback switches to the kept version with no download, tampered and foreign-key-signed channel rejected, revoked access refused without touching the installed game, uninstall. Pause/resume test passes.
-- Not yet tested: anything on real R2, real Unity builds, Windows, the launcher UI, the website.
+- 2026-12-03 release-tool smoke: keygen, prepare/publish 0.1.0, 0.2.0 update = 28 bytes for a 1-file change, status, rollback.
+- 2026-12-03 launcher e2e (Linux/Xvfb, mock site): wrong password rejected, consent prompt, install 30 MB, Play starts the game with display args, update 0.2.0 found by Check for updates and installed automatically (2 chunk downloads, 200 KB of 30 MB), damaged file repaired, bug report and telemetry sent. Screenshots in the session.
+- 2026-12-03 website: tsc/eslint clean; dev server: page renders, unauthenticated files=401, download redirects to sign in, admin redirects to /login, admin API 401.
+- Not yet tested: real R2, real Unity builds, Windows hardware, macOS launcher run, signing/notarization, website against real Supabase.
 
 ## Needs Bob (only these)
 1. Open Unity (needed for compiling and building).
@@ -54,6 +58,9 @@ verifies SHA-256 of every file -> atomic switch of state.json -> keeps previous 
 3. Apple: `xcrun notarytool store-credentials scallywag-notary` (he types the app-specific password), Developer ID Application certificate in the login keychain.
 4. Windows test pass with the checklist.
 5. Review and merge the website PR; run the Supabase migration.
+
+## Next required action
+Bob: open Unity, then Scallywag > Release Manager > "Set up release key"; R2 bucket + token; Apple notary profile; Windows module; run the migration and set the Zeabur env on the PR branch. Claude then: compile + fix the Release Manager, commit release-key.pub.pem, tag launcher-v1.0.0, Build and Test 0.2.0, publish, small test update, report sizes.
 
 ## Known issues
 - Game-side (separate work): menu/Proph default + Christmas decorations deployed to the device but uncompiled (Unity closed).
