@@ -34,6 +34,7 @@ export interface Manifest {
 export const chunkKey = (hash: string) => `chunks/${hash.slice(0, 2)}/${hash}.gz`;
 export const manifestKey = (platform: Platform, version: string) => `releases/${platform}/${version}/manifest.json`;
 export const channelKey = (platform: Platform) => `channels/${platform}/latest.json`;
+export const channelArchiveKey = (platform: Platform, version: string) => `channels/${platform}/archive/${version}.json`;
 export const historyKey = "releases/history.json";
 
 const SKIP = (name: string) => name === ".DS_Store" || name.startsWith("._") || name === "Thumbs.db";

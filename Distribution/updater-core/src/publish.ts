@@ -8,7 +8,7 @@
 //   launcher/...                              launcher installers and their update feeds
 import * as crypto from "crypto";
 import * as zlib from "zlib";
-import { Manifest, Platform, scanBuild, diffManifests, chunkKey, manifestKey, channelKey, historyKey } from "./manifest";
+import { Manifest, Platform, scanBuild, diffManifests, chunkKey, manifestKey, channelKey, channelArchiveKey, historyKey } from "./manifest";
 import { sign, verify, SignedDocument, KeyPairPem } from "./signing";
 import { Store } from "./store";
 
@@ -112,7 +112,11 @@ export async function publishRelease(o: {
   history.releases.unshift(entry); history.updatedAt = now;
   await o.remote.put(historyKey, json(sign(history, o.keys.privateKeyPem, o.keys.publicKeyPem)));
   const channel = channelFrom(entry);
-  await o.remote.put(channelKey(o.platform), json(sign(channel, o.keys.privateKeyPem, o.keys.publicKeyPem)));
+  const signedChannel = json(sign(channel, o.keys.privateKeyPem, o.keys.publicKeyPem));
+  // every signed pointer is archived, so the website can roll launchers back to an older release by serving its
+  // archived pointer, without the signing key ever leaving the release machine
+  await o.remote.put(channelArchiveKey(o.platform, o.version), signedChannel);
+  await o.remote.put(channelKey(o.platform), signedChannel);
   return { channel, uploadedChunks: todo.length, uploadedBytes: bytes };
 }
 

@@ -127,6 +127,10 @@ test("full release cycle: install, incremental update, resume, repair, rollback,
     await inst.installOrUpdate(); assert.equal((await inst.state()).current, "0.1.0");
     assert.ok(srv.stats.bytes < 10000, "rollback to the version kept on disk needs no game download");
 
+    // the archived pointer for 0.2.0 is a valid signed document (the website serves these for an emergency rollback)
+    const arch = JSON.parse(fs.readFileSync(path.join(bucketDir, "channels/mac/archive/0.2.0.json"), "utf8"));
+    assert.equal(arch.payload.version, "0.2.0");
+
     // a tampered channel pointer is rejected
     const chRaw = JSON.parse(fs.readFileSync(path.join(bucketDir, channelKey("mac")), "utf8")); chRaw.payload.version = "9.9.9";
     fs.writeFileSync(path.join(bucketDir, channelKey("mac")), JSON.stringify(chRaw));
