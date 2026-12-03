@@ -1322,10 +1322,18 @@ async function main() {
       if (!o.version || !o.file) throw new Error("launcher needs --version and --file");
       const r = remote(o);
       const name = path4.basename(o.file);
-      await r.put(`launcher/${platform}/${o.version}/${name}`, fs5.readFileSync(o.file));
-      if (o.feed) await r.put(`launcher/${platform}/${path4.basename(o.feed)}`, fs5.readFileSync(o.feed));
-      await r.put(`launcher/${platform}/latest.json`, Buffer.from(JSON.stringify({ platform, version: o.version, file: `launcher/${platform}/${o.version}/${name}`, size: fs5.statSync(o.file).size, publishedAt: (/* @__PURE__ */ new Date()).toISOString() })));
-      out({ event: "result", key: `launcher/${platform}/${o.version}/${name}` });
+      const fileKey = `launcher/${platform}/${o.version}/${name}`;
+      await r.put(fileKey, fs5.readFileSync(o.file));
+      const feed = [];
+      if (o["feed-dir"]) for (const f of fs5.readdirSync(o["feed-dir"]).sort((a, b) => Number(a.endsWith(".yml")) - Number(b.endsWith(".yml")))) {
+        if (!/\.(yml|zip|exe|blockmap|dmg)$/.test(f) || f.startsWith("builder-")) continue;
+        if (f.endsWith(".yml") && !/^latest(-mac)?\.yml$/.test(f)) continue;
+        await r.put(`launcher/${platform}/feed/${f}`, fs5.readFileSync(path4.join(o["feed-dir"], f)));
+        feed.push(f);
+        out({ event: "progress", stage: "upload", done: feed.length, total: 0, file: f });
+      }
+      await r.put(`launcher/${platform}/latest.json`, Buffer.from(JSON.stringify({ platform, version: o.version, file: fileKey, size: fs5.statSync(o.file).size, publishedAt: (/* @__PURE__ */ new Date()).toISOString() })));
+      out({ event: "result", key: fileKey, feed });
       return;
     }
     case "diff": {

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Scallywag Nights</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg"><img src="assets/hero.jpg" alt=""><div class="bg-shade"></div><div class="scan"></div></div>
+
+  <header class="top">
+    <div class="brand">
+      <img src="assets/crest.png" alt="" class="crest">
+      <div><b>SCALLYWAG NIGHTS</b><span>MIAMI 2099</span></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="home" class="on">Home</button>
+      <button data-tab="gallery">Gallery</button>
+      <button data-tab="updates">Updates</button>
+      <button data-tab="settings">Settings</button>
+      <button data-tab="support">Support</button>
+    </nav>
+    <div class="account" id="account"></div>
+  </header>
+
+  <main id="views">
+    <section class="view on" data-view="home">
+      <div class="home-grid">
+        <div class="hero-copy">
+          <p class="kicker">Private playtest</p>
+          <h1>Scallywag<br>Nights</h1>
+          <p class="sub">MIAMI 2099</p>
+          <p class="lede">The Scallywags own Brickell from the top of the tallest towers in New Miami. Everyone else wants them gone.</p>
+          <div class="versions" id="versions"></div>
+        </div>
+        <aside class="news">
+          <h2>From the studio</h2>
+          <div id="news" class="cards"><p class="muted">Loading news…</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" data-view="gallery">
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="view" data-view="updates">
+      <div class="panel wide">
+        <div class="row-between"><h2>Release notes</h2><button class="btn" id="btn-check">Check for updates</button></div>
+        <div id="notes" class="cards"><p class="muted">Loading…</p></div>
+      </div>
+    </section>
+
+    <section class="view" data-view="settings">
+      <div class="settings-grid">
+        <div class="panel">
+          <h2>Installation</h2>
+          <label class="field">Install location
+            <div class="path-row"><code id="install-dir"></code><button class="btn small" id="btn-dir">Change</button></div>
+          </label>
+          <p class="muted small" id="space"></p>
+          <label class="toggle"><input type="checkbox" id="auto-update"><span><b>Automatic updates</b><small>Download and install new versions as soon as they are published.</small></span></label>
+          <label class="toggle"><input type="checkbox" id="close-on-play"><span><b>Hide the launcher while playing</b><small>It comes back when you quit the game.</small></span></label>
+          <label class="toggle"><input type="checkbox" id="telemetry"><span><b>Share anonymous usage</b><small>Tells Bob which version you have installed and when an install or update finished. A random install ID, platform, versions and OS name. Nothing else.</small></span></label>
+        </div>
+        <div class="panel">
+          <h2>Graphics</h2>
+          <label class="field">Display mode
+            <select id="g-mode"><option value="fullscreen">Fullscreen</option><option value="borderless">Borderless window</option><option value="windowed">Windowed</option></select>
+          </label>
+          <label class="field">Resolution
+            <select id="g-res"><option value="0x0">Native (recommended)</option><option value="1280x720">1280 × 720</option><option value="1600x900">1600 × 900</option><option value="1920x1080">1920 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="3840x2160">3840 × 2160</option></select>
+          </label>
+          <label class="field">Quality
+            <select id="g-quality"><option value="Auto">Use in-game setting</option><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select>
+          </label>
+          <label class="field">Monitor
+            <select id="g-monitor"><option value="0">Main display</option><option value="1">Display 1</option><option value="2">Display 2</option><option value="3">Display 3</option></select>
+          </label>
+          <p class="muted small">Applied the next time you press Play. You can still change everything in the game's own settings.</p>
+        </div>
+        <div class="panel">
+          <h2>Maintenance</h2>
+          <div class="stack">
+            <button class="btn" id="btn-verify">Verify game files</button>
+            <button class="btn" id="btn-rollback">Go back to the previous version</button>
+            <button class="btn" id="btn-folder">Show game folder</button>
+            <button class="btn danger" id="btn-uninstall">Uninstall game</button>
+          </div>
+          <p class="muted small" id="maint-msg"></p>
+        </div>
+        <div class="panel">
+          <h2>About</h2>
+          <p class="muted small" id="about"></p>
+          <button class="btn small" id="btn-signout">Sign out</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="support">
+      <div class="panel wide">
+        <h2>Report a bug or send feedback</h2>
+        <form id="feedback" class="form">
+          <div class="seg"><label><input type="radio" name="kind" value="bug" checked><span>Bug</span></label><label><input type="radio" name="kind" value="suggestion"><span>Suggestion</span></label></div>
+          <label class="field">Title<input name="title" minlength="3" maxlength="140" required></label>
+          <label class="field">Details<textarea name="body" rows="7" minlength="3" maxlength="8000" required placeholder="What happened, where you were in the city, and what you expected."></textarea></label>
+          <label class="toggle"><input type="checkbox" name="system" checked><span><b>Include system info</b><small>OS, processor, memory and launcher version.</small></span></label>
+          <div class="row-between"><button class="btn gold">Send</button><span class="muted small" id="fb-msg"></span></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bar">
+    <div class="status">
+      <div class="status-line"><span id="status-title">Starting…</span><span id="status-detail" class="muted"></span></div>
+      <div class="progress" id="progress"><i id="progress-fill"></i></div>
+      <div class="status-meta muted small"><span id="speed"></span><span id="eta"></span></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="btn-pause" hidden>Pause</button>
+      <button class="btn gold big" id="btn-main" disabled>…</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <div class="overlay" id="login" hidden>
+    <form class="login-card" id="login-form">
+      <img src="assets/crest.png" alt="" class="crest big">
+      <h1>Scallywag Nights</h1>
+      <p class="muted">Sign in with your playtester account.</p>
+      <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+      <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <label class="check"><input type="checkbox" name="remember" checked> Remember me on this computer</label>
+      <button class="btn gold big" id="login-btn">Sign in</button>
+      <p class="error" id="login-error"></p>
+      <p class="muted small">No account yet? <a href="#" id="link-join">Join with your invite code at nd-builds.com</a></p>
+    </form>
+  </div>
+
+  <div class="overlay" id="consent" hidden>
+    <div class="login-card">
+      <h2>Help Bob improve the playtest?</h2>
+      <p class="muted">If you agree, the launcher reports which game version is installed and when an install or update finishes: a random install ID, platform, versions and OS name. No personal files, no gameplay data. You can change this any time in Settings.</p>
+      <div class="row-between"><button class="btn" id="consent-no">No thanks</button><button class="btn gold" id="consent-yes">Share anonymous usage</button></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="lightbox" hidden><img alt=""></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

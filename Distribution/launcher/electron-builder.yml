@@ -1,0 +1,55 @@
+# Scallywag Nights Launcher packaging (electron-builder).
+# macOS: universal (Apple silicon + Intel) DMG for first install, ZIP for self-updates; Developer ID signed and
+#        notarized when the signing identity and notarization credentials are available (see README).
+# Windows: x64 NSIS installer (per-user, no admin rights needed); signed when WIN_CSC_LINK is provided.
+appId: com.noguerasdesigns.scallywagnights.launcher
+productName: Scallywag Nights
+copyright: Copyright 2026 Nogueras Designs
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**
+  - assets/icon.png
+  - package.json
+asar: true
+mac:
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+  category: public.app-category.games
+  icon: assets/icon.png
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  notarize: true
+  artifactName: Scallywag-Nights-Launcher-${version}-mac.${ext}
+  publish:
+    provider: generic
+    url: https://nd-builds.com/api/scallywag/launcher/feed/mac
+dmg:
+  title: Scallywag Nights
+  backgroundColor: "#050506"
+  window: { width: 540, height: 380 }
+  contents:
+    - { x: 140, y: 190 }
+    - { x: 400, y: 190, type: link, path: /Applications }
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/icon.png
+  artifactName: Scallywag-Nights-Launcher-${version}-windows.${ext}
+  publish:
+    provider: generic
+    url: https://nd-builds.com/api/scallywag/launcher/feed/windows
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Scallywag Nights
+  uninstallDisplayName: Scallywag Nights Launcher
+  deleteAppDataOnUninstall: false

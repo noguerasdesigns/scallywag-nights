@@ -129,12 +129,22 @@ async function main() {
       return;
     }
     case "launcher": {
+      // --file: the installer people download from the website (DMG / setup EXE)
+      // --feed-dir: electron-builder's output folder; its latest*.yml, update ZIP/EXE and blockmaps feed self-updates
       const platform = platformOf(o); if (!o.version || !o.file) throw new Error("launcher needs --version and --file");
       const r = remote(o); const name = path.basename(o.file);
-      await r.put(`launcher/${platform}/${o.version}/${name}`, fs.readFileSync(o.file));
-      if (o.feed) await r.put(`launcher/${platform}/${path.basename(o.feed)}`, fs.readFileSync(o.feed));
-      await r.put(`launcher/${platform}/latest.json`, Buffer.from(JSON.stringify({ platform, version: o.version, file: `launcher/${platform}/${o.version}/${name}`, size: fs.statSync(o.file).size, publishedAt: new Date().toISOString() })));
-      out({ event: "result", key: `launcher/${platform}/${o.version}/${name}` });
+      const fileKey = `launcher/${platform}/${o.version}/${name}`;
+      await r.put(fileKey, fs.readFileSync(o.file));
+      const feed: string[] = [];
+      if (o["feed-dir"]) for (const f of fs.readdirSync(o["feed-dir"]).sort((a, b) => Number(a.endsWith(".yml")) - Number(b.endsWith(".yml")))) {
+        if (!/\.(yml|zip|exe|blockmap|dmg)$/.test(f) || f.startsWith("builder-")) continue;
+        if (f.endsWith(".yml") && !/^latest(-mac)?\.yml$/.test(f)) continue;
+        await r.put(`launcher/${platform}/feed/${f}`, fs.readFileSync(path.join(o["feed-dir"], f))); feed.push(f);
+        out({ event: "progress", stage: "upload", done: feed.length, total: 0, file: f });
+      }
+      // the feed's yml goes last so launchers never see an update whose files are not there yet
+      await r.put(`launcher/${platform}/latest.json`, Buffer.from(JSON.stringify({ platform, version: o.version, file: fileKey, size: fs.statSync(o.file).size, publishedAt: new Date().toISOString() })));
+      out({ event: "result", key: fileKey, feed });
       return;
     }
     case "diff": {   // compare two local builds without touching anything (handy for checking what an update would cost)

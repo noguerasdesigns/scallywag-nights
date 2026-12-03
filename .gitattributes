@@ -7,3 +7,4 @@
 # the approved architectural reference is kept as a plain blob (LFS uploads are unavailable from the build agent)
 Assets/ScallywagNights/Reference/*.png -filter -diff -merge
 Assets/ScallywagNights/Reference/**/*.png -filter -diff -merge
+Distribution/**/*.png -filter -diff -merge
