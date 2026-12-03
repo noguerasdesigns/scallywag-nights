@@ -29,6 +29,8 @@ export interface Manifest {
   links: ManifestLink[];
   dirs: string[];                    // empty directories to recreate
   chunks: Record<string, ChunkEntry>;
+  /** Packed stores (GitHub Releases): where each chunk lives, as [store key of the pack asset, byte offset]. */
+  locations?: Record<string, [string, number]>;
 }
 
 export const chunkKey = (hash: string) => `chunks/${hash.slice(0, 2)}/${hash}.gz`;

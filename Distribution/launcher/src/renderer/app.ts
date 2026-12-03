@@ -4,6 +4,7 @@ type Check = { action: "install" | "update" | "play"; installed: string | null; 
 type State = {
   signedIn: boolean; playtester: { displayName: string; email: string; status: string } | null; platform: "mac" | "windows"; launcherVersion: string; site: string;
   settings: { installDir: string; autoUpdate: boolean; telemetry: boolean | null; closeOnPlay: boolean; graphics: { mode: string; width: number; height: number; quality: string; monitor: number } };
+  backend?: "github" | "site";
   installed: string | null; previous: string | null; freeSpace: number; busy: string | null; gameRunning: boolean; lastCheck: Check | null; keysConfigured: boolean;
 };
 type Result<T> = { ok: true; value: T } | { ok: false; error: string; status?: number };
@@ -45,7 +46,9 @@ $("#lightbox").addEventListener("click", () => ($("#lightbox").hidden = true));
 function render() {
   if (!state) return;
   $("#login").hidden = state.signedIn;
-  $("#consent").hidden = !(state.signedIn && state.settings.telemetry === null);
+  const gh = state.backend === "github";
+  $("#gh-login").hidden = !gh; $("#login-form").hidden = gh; $("#telemetry-row").hidden = gh;
+  $("#consent").hidden = gh || !(state.signedIn && state.settings.telemetry === null);
   $("#account").innerHTML = state.signedIn && state.playtester
     ? `<span>Signed in as <b>${esc(state.playtester.displayName)}</b></span><div class="avatar">${esc(state.playtester.displayName.slice(0, 1).toUpperCase())}</div>` : "";
 
@@ -142,6 +145,16 @@ $("#login-form").addEventListener("submit", async e => {
   if (!r.ok) { $("#login-error").textContent = r.error; return; }
   state = r.value; render(); loadNews();
 });
+let ghUri = "https://github.com/login/device";
+$("#gh-btn").addEventListener("click", async () => {
+  $("#gh-error").textContent = ""; ($("#gh-btn") as HTMLButtonElement).disabled = true;
+  const r = await sn.githubLogin();
+  ($("#gh-btn") as HTMLButtonElement).disabled = false;
+  if (!r.ok) { $("#gh-error").textContent = r.error; return; }
+  ghUri = r.value.verificationUri; $("#gh-code").textContent = r.value.userCode; $("#gh-code-box").hidden = false; $("#gh-btn").hidden = true;
+});
+$("#gh-reopen").addEventListener("click", () => window.open(ghUri));
+(sn as any).onGithubLoginError((m: string) => { $("#gh-error").textContent = m; $("#gh-code-box").hidden = true; $("#gh-btn").hidden = false; });
 $("#link-join").addEventListener("click", e => { e.preventDefault(); void sn.openSite("/scallywag-nights#access"); });
 $("#consent-yes").addEventListener("click", async () => { await saveSetting({ telemetry: true }); });
 $("#consent-no").addEventListener("click", async () => { await saveSetting({ telemetry: false }); });
@@ -208,7 +221,7 @@ sn.onProgress(p => {
   if (p.phase === "done") { paused = false; if (state) state.busy = null; }
   renderBar();
 });
-sn.onState(s => { state = s; if (s.lastCheck?.action === "play") paused = false; render(); });
+sn.onState(s => { if (s.signedIn) { $("#gh-code-box").hidden = true; $("#gh-btn").hidden = false; } state = s; if (s.lastCheck?.action === "play") paused = false; render(); });
 sn.onCheck(c => { if (state) { state.lastCheck = c; render(); } });
 sn.onLauncherUpdate(u => toast(`Launcher ${u.version} is ready.`, { label: "Restart", onClick: () => sn.restartToUpdate() }));
 

@@ -130,3 +130,5 @@ main { position: relative; z-index: 1; height: calc(100% - 64px - 104px); overfl
 ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-thumb { background: #2a2d33; border-radius: 5px; }
 @media (max-width: 1150px) { .home-grid { grid-template-columns: 1fr; } .news { display: none; } .hero-copy h1 { font-size: 58px; } }
 @media (prefers-reduced-motion: reduce) { .bg img, .btn.gold.pulse { animation: none; } .view { transition: none; } }
+.gh-code { font: 800 34px "Orbitron"; letter-spacing: .25em; text-align: center; color: var(--gold-hi); padding: 14px; margin: 8px 0 12px; border: 1px dashed var(--gold); border-radius: 4px; user-select: text; }
+#gh-code-box { text-align: center; margin-bottom: 14px; }

@@ -21,7 +21,9 @@ import * as path from "path";
 import {
   generateKeyPair, keyIdOf, KeyPairPem, LocalStore, S3Store, S3Client, r2Config, Store, Platform, Manifest, History, Channel,
   prepareRelease, publishRelease, rollbackRelease, pruneReleases, knownChunks, readSigned, historyKey, channelKey, manifestKey, diffManifests,
+  GitHubStore, pruneGitHub, sign,
 } from "../../updater-core/src";
+import { execFileSync } from "child_process";
 
 const out = (o: Record<string, unknown>) => process.stdout.write(JSON.stringify(o) + "\n");
 const log = (message: string) => out({ event: "log", message });
@@ -47,8 +49,25 @@ function readEnv(file: string): Record<string, string> {
   return env;
 }
 
+/** A GitHub token: GITHUB_TOKEN (env or github.env), else the GitHub CLI's own sign-in (`gh auth token`). */
+function githubToken(o: Record<string, string>): string {
+  const env = { ...readEnv(path.join(home(o), "github.env")), ...process.env } as Record<string, string>;
+  if (env.GITHUB_TOKEN) return env.GITHUB_TOKEN;
+  for (const gh of ["gh", "/opt/homebrew/bin/gh", "/usr/local/bin/gh"]) {
+    try { const t = execFileSync(gh, ["auth", "token"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); if (t) return t; } catch { }
+  }
+  throw new Error("No GitHub token: sign in with the GitHub CLI (gh auth login) or put GITHUB_TOKEN in " + path.join(home(o), "github.env"));
+}
+
+function githubRepo(o: Record<string, string>): string | null {
+  const env = { ...readEnv(path.join(home(o), "github.env")), ...process.env } as Record<string, string>;
+  return o.github ?? env.GITHUB_REPO ?? null;
+}
+
 function remote(o: Record<string, string>): Store {
   if (o.remote) return new LocalStore(o.remote);
+  const gh = githubRepo(o);
+  if (gh && o.r2 !== "true") { const [owner, repo] = gh.split("/"); return new GitHubStore({ owner, repo }, githubToken(o)); }
   const env = { ...readEnv(path.join(home(o), "r2.env")), ...process.env } as Record<string, string>;
   const need = ["R2_ACCOUNT_ID", "R2_BUCKET", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"].filter(k => !env[k]);
   if (need.length) throw new Error(`R2 is not configured: ${need.join(", ")} missing in ${path.join(home(o), "r2.env")}`);
@@ -120,8 +139,17 @@ async function main() {
       out({ event: "result", channel: ch });
       return;
     }
+    case "news": {
+      // --file news.json: { "items": [ { "title", "body", "date" } ] }; signed so launchers trust it
+      const keys = loadKeys(dir); const items = JSON.parse(fs.readFileSync(o.file, "utf8"));
+      await remote(o).put("news.json", Buffer.from(JSON.stringify(sign(items, keys.privateKeyPem, keys.publicKeyPem), null, 1)));
+      out({ event: "result", items: items.items?.length ?? 0 });
+      return;
+    }
     case "prune": {
       const keys = loadKeys(dir);
+      const r0 = remote(o);
+      if (r0 instanceof GitHubStore) { out({ event: "result", ...(await pruneGitHub({ remote: r0, keys, trusted: [keys.publicKeyPem], keepArchived: Number(o["keep-archived"] ?? 0), dryRun: o["dry-run"] === "true" })) }); return; }
       const res = await pruneReleases({ remote: remote(o), keys, trusted: [keys.publicKeyPem], keepArchived: Number(o["keep-archived"] ?? 0), dryRun: o["dry-run"] === "true" });
       // staged chunks already in the bucket are no longer needed locally
       if (o["dry-run"] !== "true") fs.rmSync(path.join(dir, "staging", "chunks"), { recursive: true, force: true });

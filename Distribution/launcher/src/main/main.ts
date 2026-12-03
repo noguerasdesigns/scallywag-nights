@@ -4,17 +4,26 @@ import { autoUpdater } from "electron-updater";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
-import { Installer, Progress, UpdateError, Platform } from "../../../updater-core/src/installer";
+import { Installer, Progress, UpdateError } from "../../../updater-core/src/installer";
+import type { Platform } from "../../../updater-core/src/manifest";
 import { SITE, SiteClient, SiteError } from "./site";
+import { GitHubAuth, GitHubConfig } from "./github-auth";
+import { GitHubSource } from "../../../updater-core/src/github";
+import { verify } from "../../../updater-core/src/signing";
 import { loadSettings, saveSettings, platform, Settings } from "./settings";
 import { gameArgs, launch } from "./game";
 
 declare const __SN_RELEASE_KEYS__: string[];
+declare const __SN_GITHUB__: GitHubConfig | null;
+// Where releases come from: GitHub Releases of the private distribution repo (default), or nd-builds.com + R2.
+const GITHUB: GitHubConfig | null = typeof __SN_GITHUB__ !== "undefined" ? __SN_GITHUB__ : null;
 const TRUSTED_KEYS: string[] = typeof __SN_RELEASE_KEYS__ !== "undefined" ? __SN_RELEASE_KEYS__ : [];
 
 let win: BrowserWindow | null = null;
 let settings: Settings;
 const site = new SiteClient();
+const github = GITHUB ? new GitHubAuth(GITHUB) : null;
+const signedIn = () => (github ? github.signedIn : site.signedIn);
 let installer: Installer;
 let busy: null | "install" | "verify" | "repair" | "uninstall" | "move" = null;
 let gameRunning = false;
@@ -26,7 +35,14 @@ app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(
 function send(channel: string, payload: unknown) { win?.webContents.send(channel, payload); }
 
 function makeInstaller() {
-  installer = new Installer(settings.installDir, platform as Platform, TRUSTED_KEYS, {
+  const ghSource = github ? new GitHubSource({ owner: github.cfg.owner, repo: github.cfg.repo }, async () => github.token ?? "") : null;
+  installer = new Installer(settings.installDir, platform as Platform, TRUSTED_KEYS, ghSource ? {
+    urlTtlMs: ghSource.urlTtlMs,
+    resolve: async (keys: string[]) => {
+      try { return await ghSource.resolve(keys); }
+      catch (e: any) { throw new UpdateError(e.message, e.status === 401 || e.status === 403 ? "forbidden" : "network"); }
+    },
+  } : {
     resolve: async (keys: string[]) => {
       try { return (await site.files(platform, keys)).urls; }
       catch (e: any) { throw new UpdateError(e.message, e.status === 401 || e.status === 403 ? "forbidden" : "network"); }
@@ -45,7 +61,7 @@ function createWindow() {
   win.loadFile(path.join(__dirname, "renderer", "index.html"));
   win.once("ready-to-show", () => win?.show());
   // links open in the player's browser, and only to our own site
-  win.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith(SITE + "/") || url === SITE) void shell.openExternal(url); return { action: "deny" }; });
+  win.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith(SITE + "/") || url === SITE || url.startsWith("https://github.com/")) void shell.openExternal(url); return { action: "deny" }; });
   win.webContents.on("will-navigate", e => e.preventDefault());
 }
 
@@ -53,14 +69,15 @@ async function state() {
   const s = await installer.state();
   const free = await installer.freeSpace().catch(() => 0);
   return {
-    signedIn: site.signedIn, playtester: site.playtester, platform, launcherVersion: app.getVersion(), site: SITE,
+    signedIn: signedIn(), playtester: github ? (github.user ? { displayName: github.user.name || github.user.login, email: "@" + github.user.login, status: "approved" } : null) : site.playtester, platform,
+    backend: github ? "github" : "site", launcherVersion: app.getVersion(), site: SITE,
     settings, installed: s.current ?? null, previous: s.previous ?? null, freeSpace: free, busy, gameRunning, lastCheck,
     keysConfigured: TRUSTED_KEYS.length > 0,
   };
 }
 
 async function check() {
-  if (!site.signedIn) return null;
+  if (!signedIn()) return null;
   try {
     const c = await installer.check();
     lastCheck = { action: c.action, installed: c.installed, latest: c.latest };
@@ -76,7 +93,7 @@ async function install() {
   const before = (await installer.state()).current ?? null;
   try {
     const v = await installer.installOrUpdate();
-    if (settings.telemetry) void site.telemetry({ installId: settings.installId, platform, gameVersion: v, launcherVersion: app.getVersion(), os: `${os.platform()} ${os.release()}`, event: before ? "update_complete" : "install_complete", bytes: lastCheck?.latest?.fullDownloadSize });
+    if (settings.telemetry && !github) void site.telemetry({ installId: settings.installId, platform, gameVersion: v, launcherVersion: app.getVersion(), os: `${os.platform()} ${os.release()}`, event: before ? "update_complete" : "install_complete", bytes: lastCheck?.latest?.fullDownloadSize });
     lastCheck = { action: "play", installed: v, latest: lastCheck?.latest };
   } catch (e: any) {
     if (!(e instanceof UpdateError && e.code === "paused")) send("progress", { phase: "error", message: e.message, doneBytes: 0, totalBytes: 0, bytesPerSecond: 0, etaSeconds: null });
@@ -97,7 +114,16 @@ app.whenReady().then(async () => {
 
   ipcMain.handle("state", guard(state));
   ipcMain.handle("login", guard(async (email: string, password: string, remember: boolean) => { await site.login(email, password, remember); void check(); return state(); }));
-  ipcMain.handle("logout", guard(async () => { site.logout(); lastCheck = null; return state(); }));
+  ipcMain.handle("logout", guard(async () => { if (github) github.logout(); else site.logout(); lastCheck = null; return state(); }));
+  // GitHub sign-in: show the code, open github.com/login/device, finish when the player approves
+  ipcMain.handle("github-login", guard(async () => {
+    if (!github) throw new Error("This launcher signs in with nd-builds.com.");
+    if (!github.cfg.clientId) throw new Error("GitHub sign-in is not configured in this build yet.");
+    const { code, done } = await github.start();
+    done.then(async () => { send("state", await state()); void check(); }, async (e: Error) => { send("github-login-error", e.message); send("state", await state()); });
+    return code;
+  }));
+  ipcMain.handle("github-cancel", guard(async () => { github?.cancel(); return true; }));
   ipcMain.handle("check", guard(check));
   ipcMain.handle("install", guard(async () => { void install(); return true; }));
   ipcMain.handle("pause", guard(async () => { installer.pause(); return true; }));
@@ -147,14 +173,30 @@ app.whenReady().then(async () => {
     const target = await installer.launchTarget(); if (!target) throw new Error("The game is not installed.");
     gameRunning = true; send("state", await state());
     launch(target, gameArgs(settings.graphics), async () => { gameRunning = false; send("state", await state()); if (settings.closeOnPlay) win?.show(); void check(); });
-    if (settings.telemetry) void site.telemetry({ installId: settings.installId, platform, gameVersion: (await installer.state()).current ?? null, launcherVersion: app.getVersion(), os: `${os.platform()} ${os.release()}`, event: "heartbeat" });
+    if (settings.telemetry && !github) void site.telemetry({ installId: settings.installId, platform, gameVersion: (await installer.state()).current ?? null, launcherVersion: app.getVersion(), os: `${os.platform()} ${os.release()}`, event: "heartbeat" });
     if (settings.closeOnPlay) win?.hide();
     return true;
   }));
-  ipcMain.handle("news", guard(() => site.releases()));
+  ipcMain.handle("news", guard(async () => {
+    if (!github) return site.releases();
+    // signed news and release history straight from the channels release
+    const get = async (key: string) => {
+      const url = (await installer.source.resolve([key]))[key]; if (!url) return null;
+      const r = await fetch(url); return r.ok ? verify<any>(await r.json() as any, TRUSTED_KEYS) : null;
+    };
+    const [news, history] = await Promise.all([get("news.json").catch(() => null), get("releases/history.json").catch(() => null)]);
+    return {
+      announcements: (news?.items ?? []).map((n: any) => ({ title: n.title, body: n.body, created_at: n.date })),
+      notes: (history?.releases ?? []).filter((r: any) => r.status !== "withdrawn").map((r: any) => ({ platform: r.platform, version: r.version, title: r.title ?? null, notes: r.notes ?? null, publishedAt: r.publishedAt })),
+    };
+  }));
   ipcMain.handle("feedback", guard(async (f: { kind: string; title: string; body: string; includeSystem: boolean }) => {
     const s = await installer.state();
     const system = f.includeSystem ? { os: `${os.type()} ${os.release()}`, arch: os.arch(), cpu: os.cpus()[0]?.model ?? "?", cores: os.cpus().length, memoryGB: Math.round(os.totalmem() / 1e9), launcher: app.getVersion() } : undefined;
+    if (github) {
+      const lines = [f.body, "", `Platform: ${platform}`, `Game version: ${s.current ?? "not installed"}`, ...(system ? Object.entries(system).map(([k, v]) => `${k}: ${v}`) : [])];
+      return github.createIssue(f.title, lines.join("\n"), [f.kind === "bug" ? "bug" : "enhancement", `platform:${platform}`]);
+    }
     return site.feedback({ kind: f.kind, title: f.title, body: f.body, platform, gameVersion: s.current ?? undefined, system });
   }));
   ipcMain.handle("open-site", guard(async (p: string) => { await shell.openExternal(SITE + (p.startsWith("/") ? p : "/scallywag-nights")); return true; }));
@@ -162,13 +204,16 @@ app.whenReady().then(async () => {
   ipcMain.handle("restart-to-update", guard(async () => { autoUpdater.quitAndInstall(); return true; }));
 
   // remembered sign-in, then a first check; afterwards check every 30 minutes
-  if (await site.restore()) void check();
+  if (github ? await github.restore() : await site.restore()) void check();
   send("state", await state());
   setInterval(() => { if (!busy && !gameRunning) void check(); }, 30 * 60 * 1000);
 
   // the launcher updates itself from nd-builds.com (electron-updater generic feed)
   if (app.isPackaged) {
-    autoUpdater.setFeedURL({ provider: "generic", url: `${SITE}/api/scallywag/launcher/feed/${platform}` });
+    // GitHub: the newest normal (non-prerelease) release of the distribution repo is the launcher; game releases are
+    // prereleases, so they never look like launcher updates. The player's own token reads it.
+    if (github) autoUpdater.setFeedURL({ provider: "github", owner: github.cfg.owner, repo: github.cfg.repo, private: true, token: github.token ?? undefined } as any);
+    else autoUpdater.setFeedURL({ provider: "generic", url: `${SITE}/api/scallywag/launcher/feed/${platform}` });
     autoUpdater.autoDownload = true; autoUpdater.autoInstallOnAppQuit = true;
     autoUpdater.on("update-downloaded", info => send("launcher-update", { version: info.version }));
     autoUpdater.on("error", () => undefined);

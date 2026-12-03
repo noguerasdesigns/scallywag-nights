@@ -18,7 +18,7 @@ import { verify, SignedDocument } from "./signing";
 import type { Channel } from "./publish";
 
 /** Where files come from: something that turns bucket keys into URLs (the website's signed-URL API, or a test server). */
-export interface Source { resolve(keys: string[]): Promise<Record<string, string>>; headers?(): Record<string, string> }
+export interface Source { resolve(keys: string[]): Promise<Record<string, string>>; headers?(): Record<string, string>; /** how long resolved URLs stay valid */ urlTtlMs?: number }
 
 export interface Progress {
   phase: "checking" | "planning" | "downloading" | "assembling" | "verifying" | "finalizing" | "repairing" | "done" | "paused" | "error";
@@ -186,13 +186,17 @@ export class Installer {
       if (now - lastT > 500) { const inst = (done - lastDone) / ((now - lastT) / 1000); speed = speed ? speed * .7 + inst * .3 : inst; lastT = now; lastDone = done; }
       this.emit({ phase: "downloading", version, doneBytes: done, totalBytes: total, bytesPerSecond: speed, etaSeconds: speed > 0 ? (total - done) / speed : null });
     };
-    const queue = [...hashes].sort((a, b) => m.chunks[b].stored - m.chunks[a].stored);
-    const BATCH = 100; let urls: Record<string, string> = {}; let resolvedAt = 0;
-    const urlFor = async (h: string) => {
-      const key = chunkKey(h);
-      if (!urls[key] || Date.now() - resolvedAt > 20 * 60 * 1000) {
-        const batch = [h, ...queue.slice(0, BATCH - 1)].map(chunkKey);
-        urls = { ...(Date.now() - resolvedAt > 20 * 60 * 1000 ? {} : urls), ...(await this.source.resolve(batch)) }; resolvedAt = Date.now();
+    // packed stores keep many chunks in one asset: fetch them in pack order so neighbouring ranges come together
+    const loc = (h: string) => m.locations?.[h];
+    const keyFor = (h: string) => loc(h)?.[0] ?? chunkKey(h);
+    const queue = [...hashes].sort((a, b) => m.locations ? (keyFor(a) < keyFor(b) ? -1 : keyFor(a) > keyFor(b) ? 1 : loc(a)![1] - loc(b)![1]) : m.chunks[b].stored - m.chunks[a].stored);
+    const BATCH = 100, TTL = this.source.urlTtlMs ?? 20 * 60 * 1000; let urls: Record<string, string> = {}; let resolvedAt = 0;
+    const urlFor = async (h: string, fresh = false) => {
+      const key = keyFor(h);
+      if (fresh || Date.now() - resolvedAt > TTL) urls = {};
+      if (!urls[key]) {
+        const batch = [...new Set([key, ...queue.slice(0, BATCH - 1).map(keyFor)])];
+        urls = { ...urls, ...(await this.source.resolve(batch)) }; resolvedAt = Date.now();
       }
       const u = urls[key]; if (!u) throw new UpdateError("no access to " + key, "forbidden"); return u;
     };
@@ -200,11 +204,12 @@ export class Installer {
       for (let h = queue.shift(); h; h = queue.shift()) {
         if (signal.aborted) return;
         for (let attempt = 0; ; attempt++) {
-          try { await this.fetchChunk(h, m.chunks[h].size, await urlFor(h), signal, tick); break; }
+          try { await this.fetchChunk(h, m.chunks[h].size, m.chunks[h].stored, loc(h)?.[1], await urlFor(h, attempt > 0), signal, tick); break; }
           catch (e: any) {
             if (signal.aborted || e instanceof UpdateError && e.code === "forbidden") throw e;
-            if (attempt >= 5) throw new UpdateError(`Download failed (${e.message})`, "network");
-            if (e instanceof UpdateError && e.code === "expired") urls = {};
+            if (attempt >= 6) throw new UpdateError(`Download failed (${e.message})`, "network");
+            // an expired signed URL is normal on long downloads: get a fresh one and carry on from the same byte
+            if (e instanceof UpdateError && e.code === "expired") { urls = {}; continue; }
             await new Promise(r => setTimeout(r, 500 * 2 ** attempt));
           }
         }
@@ -216,14 +221,19 @@ export class Installer {
   }
 
   /** Downloads one gzip'd chunk, resuming a partial file with a Range request, then unpacks and verifies it into the cache. */
-  private async fetchChunk(hash: string, size: number, url: string, signal: AbortSignal, tick: (n: number) => void) {
+  private async fetchChunk(hash: string, size: number, stored: number, offset: number | undefined, url: string, signal: AbortSignal, tick: (n: number) => void) {
     const part = path.join(this.cacheDir, hash + ".part"), out = path.join(this.cacheDir, hash);
     let have = 0; try { have = (await fs.promises.stat(part)).size; } catch { }
-    const headers: Record<string, string> = { ...(this.source.headers?.() ?? {}) }; if (have > 0) headers.range = `bytes=${have}-`;
+    if (offset !== undefined && have >= stored) { have = 0; await fs.promises.rm(part, { force: true }); }
+    const headers: Record<string, string> = { ...(this.source.headers?.() ?? {}) };
+    // packed: the chunk is bytes [offset, offset + stored) of its pack; resume from where the partial file ends
+    if (offset !== undefined) headers.range = `bytes=${offset + have}-${offset + stored - 1}`;
+    else if (have > 0) headers.range = `bytes=${have}-`;
     const res = await fetch(url, { headers, signal });
     if (res.status === 403 || res.status === 401) throw new UpdateError("download link expired or access revoked", res.status === 403 ? "expired" : "forbidden");
     if (res.status === 416) { have = 0; await fs.promises.rm(part, { force: true }); throw new Error("range not satisfiable"); }
     if (!res.ok || !res.body) throw new Error("HTTP " + res.status);
+    if (offset !== undefined && res.status !== 206) throw new Error("server ignored the byte range");
     if (have > 0 && res.status !== 206) { have = 0; await fs.promises.rm(part, { force: true }); }   // server ignored the range: start over
     const counter = new Transform({ transform(c, _e, cb) { tick(c.length); cb(null, c); } });
     await pipeline(Readable.fromWeb(res.body as any), counter, fs.createWriteStream(part, { flags: have > 0 ? "a" : "w" }), { signal });

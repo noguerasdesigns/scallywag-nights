@@ -62,7 +62,7 @@
           <p class="muted small" id="space"></p>
           <label class="toggle"><input type="checkbox" id="auto-update"><span><b>Automatic updates</b><small>Download and install new versions as soon as they are published.</small></span></label>
           <label class="toggle"><input type="checkbox" id="close-on-play"><span><b>Hide the launcher while playing</b><small>It comes back when you quit the game.</small></span></label>
-          <label class="toggle"><input type="checkbox" id="telemetry"><span><b>Share anonymous usage</b><small>Tells Bob which version you have installed and when an install or update finished. A random install ID, platform, versions and OS name. Nothing else.</small></span></label>
+          <label class="toggle" id="telemetry-row"><input type="checkbox" id="telemetry"><span><b>Share anonymous usage</b><small>Tells Bob which version you have installed and when an install or update finished. A random install ID, platform, versions and OS name. Nothing else.</small></span></label>
         </div>
         <div class="panel">
           <h2>Graphics</h2>
@@ -127,6 +127,20 @@
   <div class="toast" id="toast" hidden></div>
 
   <div class="overlay" id="login" hidden>
+    <div class="login-card" id="gh-login" hidden>
+      <img src="assets/crest.png" alt="" class="crest big">
+      <h1>Scallywag Nights</h1>
+      <p class="muted">Sign in with the GitHub account Bob added to the playtest.</p>
+      <div id="gh-code-box" hidden>
+        <p class="small muted">On the GitHub page that just opened, enter this code:</p>
+        <div class="gh-code" id="gh-code"></div>
+        <p class="small muted">Waiting for you to approve it on GitHub…</p>
+        <button class="btn small" id="gh-reopen" type="button">Open the GitHub page again</button>
+      </div>
+      <button class="btn gold big" id="gh-btn" type="button">Sign in with GitHub</button>
+      <p class="error" id="gh-error"></p>
+      <p class="muted small">No GitHub account? Create one free at github.com, then send Bob your username.</p>
+    </div>
     <form class="login-card" id="login-form">
       <img src="assets/crest.png" alt="" class="crest big">
       <h1>Scallywag Nights</h1>

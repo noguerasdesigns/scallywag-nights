@@ -11,6 +11,10 @@ import * as zlib from "zlib";
 import { Manifest, Platform, scanBuild, diffManifests, chunkKey, manifestKey, channelKey, channelArchiveKey, historyKey } from "./manifest";
 import { sign, verify, SignedDocument, KeyPairPem } from "./signing";
 import { Store } from "./store";
+import { GitHubStore, gameTag, packKey } from "./github";
+import * as fs from "fs";
+import * as os from "os";
+import * as path from "path";
 
 export interface Channel {
   product: "scallywag-nights"; platform: Platform; version: string; title?: string; notes?: string;
@@ -82,19 +86,27 @@ export async function publishRelease(o: {
   progress?: (done: number, total: number, what: string) => void;
 }): Promise<{ channel: Channel; uploadedChunks: number; uploadedBytes: number }> {
   const mKey = manifestKey(o.platform, o.version);
-  const signedManifest = await o.staging.get(mKey); if (!signedManifest) throw new Error("release not prepared: " + mKey);
+  let signedManifest = await o.staging.get(mKey); if (!signedManifest) throw new Error("release not prepared: " + mKey);
   const manifest = verify<Manifest>(JSON.parse(signedManifest.toString("utf8")), o.trusted);
-  const remoteChunks = new Set((await o.remote.list("chunks/")).map(e => e.key));
-  const todo = Object.keys(manifest.chunks).map(chunkKey).filter(k => !remoteChunks.has(k));
-  let done = 0, bytes = 0;
-  const queue = [...todo];
-  const worker = async () => {
-    for (let k = queue.shift(); k; k = queue.shift()) {
-      const data = await o.staging.get(k); if (!data) throw new Error("staged chunk missing: " + k);
-      await o.remote.put(k, data); bytes += data.length; done++; o.progress?.(done, todo.length, k);
-    }
-  };
-  await Promise.all(Array.from({ length: 8 }, worker));
+  let done = 0, bytes = 0, uploaded = 0;
+  if (o.remote instanceof GitHubStore) {
+    // GitHub Releases: new chunks are packed into a few large assets; the manifest records where every chunk lives
+    const r = await packAndUpload(o.remote, o.staging, manifest, o.platform, o.version, o.trusted, o.progress);
+    manifest.locations = r.locations; bytes = r.bytes; uploaded = r.chunks;
+    signedManifest = json(sign(manifest, o.keys.privateKeyPem, o.keys.publicKeyPem));
+  } else {
+    const remoteChunks = new Set((await o.remote.list("chunks/")).map(e => e.key));
+    const todo = Object.keys(manifest.chunks).map(chunkKey).filter(k => !remoteChunks.has(k));
+    const queue = [...todo];
+    const worker = async () => {
+      for (let k = queue.shift(); k; k = queue.shift()) {
+        const data = await o.staging.get(k); if (!data) throw new Error("staged chunk missing: " + k);
+        await o.remote.put(k, data); bytes += data.length; done++; o.progress?.(done, todo.length, k);
+      }
+    };
+    await Promise.all(Array.from({ length: 8 }, worker));
+    uploaded = todo.length;
+  }
   await o.remote.put(mKey, signedManifest);
 
   const history = (await readSigned<History>(o.remote, historyKey, o.trusted))?.payload ?? { product: "scallywag-nights", updatedAt: "", releases: [] };
@@ -117,7 +129,7 @@ export async function publishRelease(o: {
   // archived pointer, without the signing key ever leaving the release machine
   await o.remote.put(channelArchiveKey(o.platform, o.version), signedChannel);
   await o.remote.put(channelKey(o.platform), signedChannel);
-  return { channel, uploadedChunks: todo.length, uploadedBytes: bytes };
+  return { channel, uploadedChunks: uploaded, uploadedBytes: bytes };
 }
 
 const channelFrom = (e: HistoryEntry): Channel => ({
@@ -170,4 +182,66 @@ export async function pruneReleases(o: { remote: Store; keys: KeyPairPem; truste
     await o.remote.put(historyKey, json(sign(history, o.keys.privateKeyPem, o.keys.publicKeyPem)));
   }
   return { deletedReleases: drop.map(r => `${r.platform} ${r.version}`), deletedChunks: n, freedBytes: freed };
+}
+
+/** Largest pack asset: GitHub allows 2 GiB per asset; stay well below it. */
+export const MAX_PACK_BYTES = 1536 * 1024 * 1024;
+
+/**
+ * Finds every chunk already published (in any kept release's packs) and packs the rest, in file order, into
+ * pack-<platform>-<n>.bin assets of the new game-<version> release.
+ */
+export async function packAndUpload(remote: GitHubStore, staging: Store, manifest: Manifest, platform: Platform, version: string, trusted: string[],
+  progress?: (done: number, total: number, what: string) => void, maxPack = MAX_PACK_BYTES) {
+  const known = new Map<string, [string, number]>();
+  const history = (await readSigned<History>(remote, historyKey, trusted))?.payload;
+  for (const r of history?.releases ?? []) {
+    const m = (await readSigned<Manifest>(remote, r.manifestKey, trusted).catch(() => null))?.payload;
+    for (const [h, l] of Object.entries(m?.locations ?? {})) if (!known.has(h)) known.set(h, l);
+  }
+  const order: string[] = []; const seen = new Set<string>();
+  for (const f of manifest.files) for (const h of f.chunks) if (!seen.has(h)) { seen.add(h); order.push(h); }
+  const locations: Record<string, [string, number]> = {}; const missing: string[] = [];
+  for (const h of order) { const l = known.get(h); if (l) locations[h] = l; else missing.push(h); }
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sn-packs-")); const packs: { key: string; file: string; size: number }[] = [];
+  try {
+    let fd = -1, offset = 0, n = 0, file = "";
+    const open = () => { n++; file = path.join(tmp, `pack-${platform}-${n}.bin`); fd = fs.openSync(file, "w"); offset = 0; packs.push({ key: packKey(gameTag(version), path.basename(file)), file, size: 0 }); };
+    for (const h of missing) {
+      const data = await staging.get(chunkKey(h)); if (!data) throw new Error("staged chunk missing: " + h);
+      if (fd < 0 || offset + data.length > maxPack) { if (fd >= 0) fs.closeSync(fd); open(); }
+      fs.writeSync(fd, data); locations[h] = [packs[packs.length - 1].key, offset]; offset += data.length; packs[packs.length - 1].size = offset;
+    }
+    if (fd >= 0) fs.closeSync(fd);
+    let bytes = 0, i = 0;
+    for (const p of packs) { progress?.(i, packs.length, path.basename(p.file)); await remote.putFile(p.key, p.file); bytes += p.size; progress?.(++i, packs.length, path.basename(p.file)); }
+    return { locations, bytes, chunks: missing.length, packs: packs.map(p => p.key) };
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+/** GitHub pruning: keeps live + previous (+ keepArchived) releases and every game release whose packs they still use. */
+export async function pruneGitHub(o: { remote: GitHubStore; keys: KeyPairPem; trusted: string[]; keepArchived?: number; dryRun?: boolean }): Promise<{ deletedReleases: string[] }> {
+  const history = (await readSigned<History>(o.remote, historyKey, o.trusted))?.payload; if (!history) return { deletedReleases: [] };
+  const keep: HistoryEntry[] = [], drop: HistoryEntry[] = [];
+  for (const p of ["mac", "windows"] as Platform[]) {
+    let archived = 0;
+    for (const r of history.releases.filter(x => x.platform === p))
+      (r.status === "live" || r.status === "previous" || (r.status === "archived" && archived++ < (o.keepArchived ?? 0)) ? keep : drop).push(r);
+  }
+  const neededTags = new Set<string>();
+  for (const r of keep) {
+    neededTags.add(gameTag(r.version));
+    const m = (await readSigned<Manifest>(o.remote, r.manifestKey, o.trusted))?.payload;
+    for (const l of Object.values(m?.locations ?? {})) neededTags.add(l[0].split("/")[1]);
+  }
+  const deleted: string[] = [];
+  for (const tag of await o.remote.tags()) if (tag.startsWith("game-") && !neededTags.has(tag)) { deleted.push(tag); if (!o.dryRun) await o.remote.deleteRelease(tag); }
+  if (!o.dryRun) {
+    // manifests of dropped releases that live in kept game releases (the other platform still uses that tag)
+    for (const r of drop) if (neededTags.has(gameTag(r.version))) await o.remote.delete(r.manifestKey);
+    history.releases = history.releases.filter(r => !drop.includes(r)); history.updatedAt = new Date().toISOString();
+    await o.remote.put(historyKey, json(sign(history, o.keys.privateKeyPem, o.keys.publicKeyPem)));
+  }
+  return { deletedReleases: deleted };
 }

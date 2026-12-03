@@ -5,3 +5,4 @@ export * from "./s3";
 export * from "./store";
 export * from "./publish";
 export * from "./installer";
+export * from "./github";

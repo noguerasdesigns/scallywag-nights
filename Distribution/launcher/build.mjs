@@ -15,7 +15,12 @@ const keyFile = process.env.SN_RELEASE_PUBKEY_FILE || path.join(root, "release-k
 const keys = fs.existsSync(keyFile) ? [fs.readFileSync(keyFile, "utf8")] : [];
 if (!keys.length) console.warn("WARNING: no release-key.pub.pem: this launcher will not trust any release (development build).");
 
-const common = { bundle: true, sourcemap: false, logLevel: "info", define: { __SN_RELEASE_KEYS__: JSON.stringify(keys) } };
+// Release source: distribution.json { "github": { "owner", "repo", "clientId" } } (GitHub Releases), or no "github" key
+// for nd-builds.com + R2. SN_DISTRIBUTION_FILE overrides it for tests.
+const distFile = process.env.SN_DISTRIBUTION_FILE || path.join(root, "distribution.json");
+const dist0 = fs.existsSync(distFile) ? JSON.parse(fs.readFileSync(distFile, "utf8")) : {};
+const githubCfg = dist0.github ?? null;
+const common = { bundle: true, sourcemap: false, logLevel: "info", define: { __SN_RELEASE_KEYS__: JSON.stringify(keys), __SN_GITHUB__: JSON.stringify(githubCfg) } };
 await esbuild.build({ ...common, entryPoints: [path.join(root, "src/main/main.ts")], outfile: path.join(dist, "main.js"), platform: "node", target: "node20", format: "cjs", external: ["electron", "electron-updater"] });
 await esbuild.build({ ...common, entryPoints: [path.join(root, "src/main/preload.ts")], outfile: path.join(dist, "preload.js"), platform: "node", target: "node20", format: "cjs", external: ["electron"] });
 await esbuild.build({ ...common, entryPoints: [path.join(root, "src/renderer/app.ts")], outfile: path.join(dist, "renderer", "app.js"), platform: "browser", target: "chrome120", format: "iife" });
