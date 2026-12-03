@@ -91,8 +91,15 @@ namespace ScallywagNights.EditorTools.Release
                 GUI.enabled = true;
             }
             releaseHome = EditorGUILayout.TextField("Release settings folder", releaseHome);
-            if (!File.Exists(Path.Combine(releaseHome, "r2.env")))
-                EditorGUILayout.HelpBox("R2 is not configured yet. Create r2.env in the settings folder with R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY (one per line, NAME=value).", MessageType.Warning);
+            var ghEnv = Path.Combine(releaseHome, "github.env");
+            if (!File.Exists(ghEnv) && !File.Exists(Path.Combine(releaseHome, "r2.env")))
+            {
+                // default: publish to GitHub Releases of the private distribution repo
+                try { Directory.CreateDirectory(releaseHome); File.WriteAllText(ghEnv, "GITHUB_REPO=noguerasdesigns/scallywag-nights-releases\n"); } catch { }
+            }
+            EditorGUILayout.HelpBox(File.Exists(ghEnv)
+                ? "Publishing to GitHub Releases: noguerasdesigns/scallywag-nights-releases (private). The GitHub CLI's sign-in (gh auth login) or GITHUB_TOKEN in github.env is used to upload."
+                : "Publishing to Cloudflare R2 (r2.env).", MessageType.None);
 
             EditorGUILayout.Space();
             GUILayout.Label("New release", h);

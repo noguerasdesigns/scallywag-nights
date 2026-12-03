@@ -25,7 +25,8 @@ namespace ScallywagNights.EditorTools.Release
             var nvm = Path.Combine(home, ".nvm", "versions", "node");
             var node = new[] { "/opt/homebrew/bin/node", "/usr/local/bin/node" }.Concat(Directory.Exists(nvm) ? Directory.GetDirectories(nvm).Select(d => Path.Combine(d, "bin", "node")) : new string[0]).FirstOrDefault(File.Exists);
             var hub = "/Applications/Unity Hub.app/Contents/MacOS/Unity Hub";
-            return $"unity {Application.unityVersion} windowsSupport={win} macSupport={mac} activeTarget={EditorUserBuildSettings.activeBuildTarget} node={node ?? "none"} hub={File.Exists(hub)} version={PlayerSettings.bundleVersion}";
+            var gh = new[] { "/opt/homebrew/bin/gh", "/usr/local/bin/gh" }.FirstOrDefault(File.Exists);
+            return $"gh={gh ?? "none"} unity {Application.unityVersion} windowsSupport={win} macSupport={mac} activeTarget={EditorUserBuildSettings.activeBuildTarget} node={node ?? "none"} hub={File.Exists(hub)} version={PlayerSettings.bundleVersion}";
         }
 
         /// Asks Unity Hub to add Windows Build Support (Mono) to this editor version, in the background.
