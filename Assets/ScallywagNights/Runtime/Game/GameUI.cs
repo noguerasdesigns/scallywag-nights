@@ -426,13 +426,7 @@ namespace ScallywagNights.Game
             if (pauseMenu.Button(1,"SAVE / LOAD")) pausePage = PausePage.Saves;
             if (pauseMenu.Button(2,"SETTINGS")) pausePage = PausePage.Settings;
             if (pauseMenu.Button(3,"QUIT",danger:true)) { GameState.SaveSettings(); Application.Quit(); }
-            if (NeonMenu.Link(new Rect(106,785,218,27),"CHARACTER CREATOR"))
-            {
-                creator ??= gameObject.AddComponent<CharacterCreator>();
-                creator.Begin();
-                Open(Panel.Creator);
-            }
-            if (NeonMenu.Link(new Rect(330,785,218,27),"MAIN MENU")) Story.MainMenu.BackToMenu();
+            if (NeonMenu.Link(new Rect(106,785,442,27),"MAIN MENU")) Story.MainMenu.BackToMenu();   // (the character creator link is gone: you play as Proph)
         }
 
         void MapPip(Vector2 point, Color color, float size)

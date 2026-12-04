@@ -88,11 +88,11 @@ namespace ScallywagNights.Story
             if (page == Page.Main)
             {
                 if (neon.Button(0, "PLAY ARENA", primary: true)) { page = Page.Setup; Sfx.Ui(); }
-                if (neon.Button(1, "OPEN ROAM")) { Sfx.Ui(); OpenRoam.Launch(ArenaSetup.Home.character ?? PlayerPrefs.GetString("playAs", "coco")); }
-                if (neon.Button(2, "SHOOTING RANGE")) { Sfx.Ui(); ShootingRange.Launch(ArenaSetup.Home.character ?? PlayerPrefs.GetString("playAs", "coco")); }
-                if (neon.Button(3, "CHARACTER CREATOR")) OpenCreator();
-                if (neon.Button(4, "SETTINGS")) { page = Page.Settings; Sfx.Ui(); }
-                if (neon.Button(5, "QUIT", danger: true)) { GameState.SaveSettings(); Application.Quit(); }
+                // you play as Proph (the character creator is no longer on the menu)
+                if (neon.Button(1, "OPEN ROAM")) { Sfx.Ui(); OpenRoam.Launch(GameBootstrap.PlayerCharacter); }
+                if (neon.Button(2, "SHOOTING RANGE")) { Sfx.Ui(); ShootingRange.Launch(GameBootstrap.PlayerCharacter); }
+                if (neon.Button(3, "SETTINGS")) { page = Page.Settings; Sfx.Ui(); }
+                if (neon.Button(4, "QUIT", danger: true)) { GameState.SaveSettings(); Application.Quit(); }
                 return;
             }
             if (page == Page.Settings)

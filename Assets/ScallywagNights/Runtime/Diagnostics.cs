@@ -53,6 +53,12 @@ namespace ScallywagNights
             UnityEngine.InputSystem.InputSystem.QueueStateEvent(kb, new UnityEngine.InputSystem.LowLevel.KeyboardState());
             return "pressed " + k;
         }
+        // Seasonal decorations: -1 follows the calendar, 0 forces off, 1 forces Christmas on
+        public static string Season(int force)
+        {
+            World.SeasonalDecorationManager.Force = force; var m = World.SeasonalDecorationManager.Office;
+            if (!m) return "no office"; m.Check(); return m.Status();
+        }
         public static string VipOffice()
         {
             var gb = GameBootstrap.Instance; if (!gb || !gb.Player) return "not playing";

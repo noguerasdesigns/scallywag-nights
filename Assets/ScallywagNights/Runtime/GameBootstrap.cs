@@ -12,7 +12,8 @@ namespace ScallywagNights
 {
     public class GameBootstrap : MonoBehaviour
     {
-        public string defaultCharacter = "alien_worker";   // the Mothership alien is the default character for now (was "proph")
+        public string defaultCharacter = PlayerCharacter;   // Proph is the character you play with
+        public const string PlayerCharacter = "proph";
         public static GameBootstrap Instance { get; private set; }
         public PlayerController Player { get; private set; }
         public CityStreamer City { get; private set; }
@@ -29,6 +30,8 @@ namespace ScallywagNights
             CharacterId = PlayerPrefs.GetString("playAs", defaultCharacter);
             if (!PlayerPrefs.HasKey("bobDefaultApplied")) { PlayerPrefs.SetInt("bobDefaultApplied", 1); CharacterId = "bob_tripo"; PlayerPrefs.SetString("playAs", CharacterId); }   // Bob (the new rigged model) is the default for now
             if (!PlayerPrefs.HasKey("alienDefaultApplied")) { PlayerPrefs.SetInt("alienDefaultApplied", 1); CharacterId = "alien_worker"; PlayerPrefs.SetString("playAs", CharacterId); }   // switch existing installs to the alien once; picking another character afterwards sticks
+            // once: forget whichever character an earlier build (or the old character creator) left as the choice, so Proph is the default
+            if (PlayerPrefs.GetInt("playAsProphDefault", 0) == 0) { PlayerPrefs.SetString("playAs", PlayerCharacter); PlayerPrefs.SetInt("playAsProphDefault", 1); PlayerPrefs.Save(); CharacterId = PlayerCharacter; }
             { var e = CharacterCatalog.Instance?.Get(CharacterId); if (CustomCharacters.Find(CharacterId) == null && (e == null || !e.playable || !Factions.Playable(e.faction))) { CharacterId = defaultCharacter; PlayerPrefs.SetString("playAs", CharacterId); } }   // only the playable sides; everyone else is a pedestrian
             Player = SpawnPlayer(CharacterId, world.StreetSpawn, 180f);
             City.focus = Player.transform;

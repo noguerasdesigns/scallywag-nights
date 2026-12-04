@@ -67,7 +67,7 @@ namespace ScallywagNights.Arena
         public static ArenaFormat Format = ArenaFormat.TwoVsTwo;
         public static BotSkill Skill = BotSkill.Normal;
         public static bool Unrestricted;               // God Tier (Bully, Papo, Bob) may be picked and fielded
-        public static TeamPick Home = new TeamPick(), Away = new TeamPick();
+        public static TeamPick Home = new TeamPick { character = GameBootstrap.PlayerCharacter }, Away = new TeamPick();
         public static readonly ArenaClass[] Classes =
         {
             new ArenaClass { id = "assault", name = "Assault", blurb = "M4 carbine, pistol, knife, 2 frags. Good at every range.", primary = 3, secondary = 1, melee = 9, grenades = 2 },

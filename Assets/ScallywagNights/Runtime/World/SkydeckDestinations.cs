@@ -22,6 +22,7 @@ namespace ScallywagNights.World
             // the executive office crowns the Skydeck pavilion (on the old deck it floated clear of the canopy and palms)
             office = VipOffice.Build(transform, ScallywagEstate.NewTowers ? ScallywagEstate.VipBridgeOrigin : venue ? venue.OfficeOrigin : landmark.TowerLocal(174, 133f, 2f));   // the rebuilt towers: the office is the floor 50 skybridge
             Office = office;
+            SeasonalDecorationManager.AttachToOffice(office);   // Christmas, Dec 1 – Jan 7 (Eastern time)
             gathering = office.gameObject.AddComponent<SkydeckOfficeGathering>();
             gathering.Build(assets);
             if (ship != Vector3.zero)
