@@ -1,5 +1,6 @@
 // Scallywag Nights Launcher: main process.
-import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
+import { app, BrowserWindow, clipboard, dialog, ipcMain, shell } from "electron";
+import { openInBrowser } from "./open-link";
 import { autoUpdater } from "electron-updater";
 import * as fs from "fs";
 import * as os from "os";
@@ -7,7 +8,7 @@ import * as path from "path";
 import { Installer, Progress, UpdateError } from "../../../updater-core/src/installer";
 import type { Platform } from "../../../updater-core/src/manifest";
 import { SITE, SiteClient, SiteError } from "./site";
-import { GitHubAuth, GitHubConfig } from "./github-auth";
+import { DeviceCode, GitHubAuth, GitHubConfig } from "./github-auth";
 import { GitHubSource } from "../../../updater-core/src/github";
 import { verify } from "../../../updater-core/src/signing";
 import { loadSettings, saveSettings, platform, Settings } from "./settings";
@@ -23,6 +24,7 @@ let win: BrowserWindow | null = null;
 let settings: Settings;
 const site = new SiteClient();
 const github = GITHUB ? new GitHubAuth(GITHUB) : null;
+let ghCode: DeviceCode | null = null;   // the code being shown, for "Copy code and open GitHub"
 const signedIn = () => (github ? github.signedIn : site.signedIn);
 let installer: Installer;
 let busy: null | "install" | "verify" | "repair" | "uninstall" | "move" = null;
@@ -61,7 +63,7 @@ function createWindow() {
   win.loadFile(path.join(__dirname, "renderer", "index.html"));
   win.once("ready-to-show", () => win?.show());
   // links open in the player's browser, and only to our own site
-  win.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith(SITE + "/") || url === SITE || url.startsWith("https://github.com/")) void shell.openExternal(url); return { action: "deny" }; });
+  win.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith(SITE + "/") || url === SITE || url.startsWith("https://github.com/")) void openInBrowser(url).catch(() => undefined); return { action: "deny" }; });
   win.webContents.on("will-navigate", e => e.preventDefault());
 }
 
@@ -119,9 +121,16 @@ app.whenReady().then(async () => {
   ipcMain.handle("github-login", guard(async () => {
     if (!github) throw new Error("This launcher signs in with nd-builds.com.");
     if (!github.cfg.clientId) throw new Error("GitHub sign-in is not configured in this build yet.");
-    const { code, done } = await github.start();
+    const { code, done } = await github.start(); ghCode = code;
     done.then(async () => { send("state", await state()); void check(); }, async (e: Error) => { send("github-login-error", e.message); send("state", await state()); });
     return code;
+  }));
+  // copies the code and opens GitHub's device page in a real browser (never automatically)
+  ipcMain.handle("github-open", guard(async () => {
+    if (!ghCode) throw new Error("Start sign-in first.");
+    clipboard.writeText(ghCode.userCode);
+    await openInBrowser(ghCode.verificationUri.startsWith("https://github.com/") ? ghCode.verificationUri : "https://github.com/login/device");
+    return true;
   }));
   ipcMain.handle("github-cancel", guard(async () => { github?.cancel(); return true; }));
   ipcMain.handle("check", guard(check));
@@ -199,7 +208,7 @@ app.whenReady().then(async () => {
     }
     return site.feedback({ kind: f.kind, title: f.title, body: f.body, platform, gameVersion: s.current ?? undefined, system });
   }));
-  ipcMain.handle("open-site", guard(async (p: string) => { await shell.openExternal(SITE + (p.startsWith("/") ? p : "/scallywag-nights")); return true; }));
+  ipcMain.handle("open-site", guard(async (p: string) => { await openInBrowser(SITE + (p.startsWith("/") ? p : "/scallywag-nights")); return true; }));
   ipcMain.handle("show-folder", guard(async () => { const t = await installer.launchTarget(); if (t) shell.showItemInFolder(t); else await shell.openPath(settings.installDir); return true; }));
   ipcMain.handle("restart-to-update", guard(async () => { autoUpdater.quitAndInstall(); return true; }));
 

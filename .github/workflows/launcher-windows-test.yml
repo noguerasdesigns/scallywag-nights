@@ -1,7 +1,9 @@
 # Tests the Scallywag Nights Launcher on a real Windows machine (GitHub's windows-latest runner):
 # 1. update core tests on NTFS: install, incremental update, resume across expired GitHub URLs, repair, rollback
 # 2. the real NSIS installer: file type, silent install, shortcuts, the installed app starts and shows its window
-#    (screenshot), it reaches GitHub's device sign-in, silent uninstall
+#    (screenshot), the installed launcher gets a real GitHub sign-in code, opens nothing by itself, and its "Copy code
+#    and open GitHub" button copies the code and opens the page in a web browser (never Outlook or another app),
+#    silent uninstall
 # 3. the launcher end to end against a local test server: install, play (a real Windows game stand-in records its
 #    launch arguments), automatic update, verify + repair, bug report
 # What it cannot test (needs a playtester's PC): signing in with a real GitHub account, downloading the real game from
@@ -43,7 +45,7 @@ jobs:
           npm run dist:win
           ls -la release
 
-      - name: Installer, install, launch, uninstall
+      - name: Installer, install, launch
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
@@ -75,12 +77,30 @@ jobs:
           Start-Sleep 12; Shot "installed-launcher"
           $alive = Get-Process "Scallywag Nights" -ErrorAction SilentlyContinue; if (!$alive) { throw "the launcher closed by itself" }
           Get-Process "Scallywag Nights" | Stop-Process -Force; Start-Sleep 2
+          "LAUNCHER_EXE=$($app.FullName)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          Write-Host "INSTALLER TEST OK"
 
+      - name: Installed launcher, GitHub sign-in screen and opening the browser
+        working-directory: Distribution/launcher
+        shell: bash
+        env:
+          SHOTS: ${{ runner.temp }}\shots
+        run: |
+          npm i --no-save playwright-core@1
+          node test/installed-github.cjs "$LAUNCHER_EXE"
+
+      - name: Uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $app = Get-Item $env:LAUNCHER_EXE
+          $startMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Scallywag Nights.lnk"
+          Get-Process "Scallywag Nights" -ErrorAction SilentlyContinue | Stop-Process -Force
           $un = Get-ChildItem $app.DirectoryName -Filter "Uninstall*.exe" | Select-Object -First 1
           Start-Process $un.FullName -ArgumentList "/S" -Wait; Start-Sleep 5
           if (Test-Path $app.FullName) { throw "uninstall left the launcher behind" }
           if (Test-Path $startMenu) { throw "uninstall left the Start menu shortcut" }
-          Write-Host "INSTALLER TEST OK"
+          Write-Host "UNINSTALL OK"
 
       - name: Launcher end to end (local test server)
         working-directory: Distribution/launcher
@@ -88,7 +108,6 @@ jobs:
         env:
           SHOTS: ${{ runner.temp }}\shots
         run: |
-          npm i --no-save playwright-core@1
           echo '{}' > "$RUNNER_TEMP/sitemode.json"
           SN_DISTRIBUTION_FILE="$RUNNER_TEMP/sitemode.json" node test/e2e.cjs
 

@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld("sn", {
   logout: () => call("logout"),
   githubLogin: () => call("github-login"),
   githubCancel: () => call("github-cancel"),
+  githubOpen: () => call("github-open"),
   onGithubLoginError: (fn: (m: string) => void) => on("github-login-error", fn),
   check: () => call("check"),
   install: () => call("install"),

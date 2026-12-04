@@ -2,7 +2,7 @@
 // The app's client ID is public; there is no client secret in the launcher. The user token it yields can do only what
 // the app is allowed to (read release files, open issues) and only on repos the app is installed on, which is just
 // the private distribution repo. The token is kept encrypted with the OS keychain (Electron safeStorage).
-import { app, safeStorage, shell } from "electron";
+import { app, safeStorage } from "electron";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -24,7 +24,7 @@ export class GitHubAuth {
     const j = await res.json() as any;
     if (!res.ok || !j.device_code) throw new Error(j.error_description ?? "GitHub sign-in is not available right now.");
     const code: DeviceCode = { userCode: j.user_code, verificationUri: j.verification_uri, expiresIn: j.expires_in };
-    void shell.openExternal(j.verification_uri);
+    // nothing is opened automatically: the player chooses "Copy code and open GitHub" (see openInBrowser)
     this.polling = true;
     const done = (async () => {
       let interval = (j.interval ?? 5) * 1000; const until = Date.now() + j.expires_in * 1000;

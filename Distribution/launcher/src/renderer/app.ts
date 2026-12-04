@@ -145,15 +145,18 @@ $("#login-form").addEventListener("submit", async e => {
   if (!r.ok) { $("#login-error").textContent = r.error; return; }
   state = r.value; render(); loadNews();
 });
-let ghUri = "https://github.com/login/device";
 $("#gh-btn").addEventListener("click", async () => {
   $("#gh-error").textContent = ""; ($("#gh-btn") as HTMLButtonElement).disabled = true;
   const r = await sn.githubLogin();
   ($("#gh-btn") as HTMLButtonElement).disabled = false;
   if (!r.ok) { $("#gh-error").textContent = r.error; return; }
-  ghUri = r.value.verificationUri; $("#gh-code").textContent = r.value.userCode; $("#gh-code-box").hidden = false; $("#gh-btn").hidden = true;
+  $("#gh-code").textContent = r.value.userCode; $("#gh-code-box").hidden = false; $("#gh-btn").hidden = true;
 });
-$("#gh-reopen").addEventListener("click", () => window.open(ghUri));
+$("#gh-reopen").addEventListener("click", async () => {
+  const r = await (sn as any).githubOpen();
+  $("#gh-error").textContent = r.ok ? "" : r.error;
+  if (r.ok) toast("Code copied. Paste it on the GitHub page.");
+});
 (sn as any).onGithubLoginError((m: string) => { $("#gh-error").textContent = m; $("#gh-code-box").hidden = true; $("#gh-btn").hidden = false; });
 $("#link-join").addEventListener("click", e => { e.preventDefault(); void sn.openSite("/scallywag-nights#access"); });
 $("#consent-yes").addEventListener("click", async () => { await saveSetting({ telemetry: true }); });
