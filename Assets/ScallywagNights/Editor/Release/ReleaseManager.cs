@@ -46,6 +46,8 @@ namespace ScallywagNights.EditorTools.Release
         List<Dictionary<string, object>> history = new();
 
         static string ProjectRoot => Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        /// The private distribution repository (release files only; the Unity source stays in noguerasdesigns/scallywag-nights).
+        public const string DistributionRepo = "ndbuilds/scallywag-nights-releases";
         static string ToolPath => Path.Combine(ProjectRoot, "Tools", "ReleaseTool", "release-tool.cjs");
         static string LauncherKeyPath => Path.Combine(ProjectRoot, "Distribution", "launcher", "release-key.pub.pem");
 
@@ -94,10 +96,15 @@ namespace ScallywagNights.EditorTools.Release
             if (!File.Exists(ghEnv) && !File.Exists(Path.Combine(releaseHome, "r2.env")))
             {
                 // default: publish to GitHub Releases of the private distribution repo
-                try { Directory.CreateDirectory(releaseHome); File.WriteAllText(ghEnv, "GITHUB_REPO=noguerasdesigns/scallywag-nights-releases\n"); } catch { }
+                try { Directory.CreateDirectory(releaseHome); File.WriteAllText(ghEnv, $"GITHUB_REPO={DistributionRepo}\n"); } catch { }
+            }
+            else if (File.Exists(ghEnv))
+            {
+                // the distribution repo moved from the personal account to the ndbuilds organization (2026-12-03)
+                try { var t = File.ReadAllText(ghEnv); if (t.Contains("noguerasdesigns/scallywag-nights-releases")) File.WriteAllText(ghEnv, t.Replace("noguerasdesigns/scallywag-nights-releases", DistributionRepo)); } catch { }
             }
             EditorGUILayout.HelpBox(File.Exists(ghEnv)
-                ? "Publishing to GitHub Releases: noguerasdesigns/scallywag-nights-releases (private). The GitHub CLI's sign-in (gh auth login) or GITHUB_TOKEN in github.env is used to upload."
+                ? $"Publishing to GitHub Releases: {DistributionRepo} (private). The GitHub CLI's sign-in (gh auth login) or GITHUB_TOKEN in github.env is used to upload."
                 : "Publishing to Cloudflare R2 (r2.env).", MessageType.None);
 
             EditorGUILayout.Space();

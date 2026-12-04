@@ -2,7 +2,7 @@
 # Publishes a standalone alpha zip as a private prerelease on the releases repo. Usage: publish-alpha.sh <project> <version> <platform>
 set -u
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-SRC="$1"; VER="$2"; PLAT="$3"; REPO=noguerasdesigns/scallywag-nights-releases
+SRC="$1"; VER="$2"; PLAT="$3"; REPO=ndbuilds/scallywag-nights-releases
 ZIP="$SRC/Builds/Release/ScallywagNights-$VER-$PLAT.zip"; TAG="alpha-$VER-$PLAT"
 echo "[$(date +%T)] publishing $ZIP as $TAG"
 gh auth status 2>&1 | head -4

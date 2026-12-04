@@ -490,7 +490,7 @@ async function gh(r, token, path6, init = {}) {
     return res;
   }
 }
-var fs4, api, uploads, CHANNELS_TAG, gameTag, packKey, keyOf, GitHubStore, GitHubSource;
+var fs4, api, uploads, CHANNELS_TAG, gameTag, packKey, keyOf, isApi, GitHubStore, GitHubSource;
 var init_github = __esm({
   "../updater-core/src/github.ts"() {
     "use strict";
@@ -515,6 +515,14 @@ var init_github = __esm({
         return packKey(tag, asset);
       }
       return null;
+    };
+    isApi = (u) => {
+      try {
+        const h = new URL(u ?? "").host;
+        return h === "api.github.com" || h.startsWith("localhost") || h.startsWith("127.0.0.1");
+      } catch {
+        return false;
+      }
     };
     GitHubStore = class {
       constructor(repo, token) {
@@ -689,7 +697,9 @@ var init_github = __esm({
             if (attempt > 0) this.releases.delete(tag);
             const a = (await this.assets(tag)).find((x) => x.name === asset);
             if (!a) continue;
-            const res = await gh(this.repo, t, `/repos/${this.repo.owner}/${this.repo.repo}/releases/assets/${a.id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
+            let res = await gh(this.repo, t, a.url || `/repos/${this.repo.owner}/${this.repo.repo}/releases/assets/${a.id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
+            for (let hop = 0; hop < 3 && [301, 307, 308].includes(res.status) && isApi(res.headers.get("location")); hop++)
+              res = await gh(this.repo, t, res.headers.get("location"), { headers: { accept: "application/octet-stream" }, redirect: "manual" });
             const loc = res.headers.get("location");
             if (loc) out2[key] = loc;
             else if (res.status === 401 || res.status === 403) throw Object.assign(new Error("This GitHub account does not have playtest access."), { status: 403 });

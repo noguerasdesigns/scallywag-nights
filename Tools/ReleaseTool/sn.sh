@@ -9,12 +9,14 @@
 #   label-launcher <version>                     clear labels on a launcher release, drop optional blockmaps, mark it a
 #                                                test pre-release (use promote-launcher once it is verified on Windows)
 #   promote-launcher <version>                   mark a verified launcher release as the stable latest release
+#   list-releases                                every release asset (tag, prerelease, name, size, id), for audits
+#   collaborator <user> <pull|push>              set a playtester's access to the releases repo (pull = read-only)
 #   tag-launcher <version> <commit>              tag launcher-v<version> on the game repo, which starts the installer CI
 #   publish-launcher <version>                   download the CI installers for tag launcher-v<version> and publish them
 set -u
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 SRC="$1"; CMD="$2"; shift 2
-REPO=noguerasdesigns/scallywag-nights-releases; GAME_REPO=$(cd "$SRC" && git remote get-url origin 2>/dev/null | sed -E 's#.*github.com[:/]##; s#\.git$##')
+REPO=ndbuilds/scallywag-nights-releases; GAME_REPO=$(cd "$SRC" && git remote get-url origin 2>/dev/null | sed -E 's#.*github.com[:/]##; s#\.git$##')
 HOMEDIR="/Volumes/ND Mobile/.scallywag-release"
 TOOL=(node "$SRC/Tools/ReleaseTool/release-tool.cjs")
 say() { echo "[$(date +%T)] $*"; }
@@ -31,7 +33,8 @@ case "$CMD" in
     if [ -n "$NOTES" ]; then "${TOOL[@]}" publish --github "$REPO" --platform windows --version "$VER" --notes "$NOTES" || fail publish
     else "${TOOL[@]}" publish --github "$REPO" --platform windows --version "$VER" || fail publish; fi ;;
   install-test)
-    T=$(gh auth token) node "$SRC/Tools/ReleaseTool/install-test.cjs" /Volumes/SNBuild/install-test || fail install-test ;;
+    # optional: install-test <platform> <owner> <probe>  (owner noguerasdesigns = how launchers before 1.0.2 address the repo)
+    T=$(gh auth token) SN_PLATFORM="${1:-windows}" SN_OWNER="${2:-ndbuilds}" SN_MODE="${3:-}" node "$SRC/Tools/ReleaseTool/install-test.cjs" "/Volumes/SNBuild/install-test${1:+-$1}" || fail install-test ;;
   label-launcher|promote-launcher)
     VER="$1"; TAG="launcher-v$VER"
     if [ "$CMD" = promote-launcher ]; then
@@ -48,6 +51,12 @@ case "$CMD" in
         gh api -X PATCH "repos/$REPO/releases/assets/$ID" -f label="$L" --jq .label || fail "label $NAME"
       done
     fi ;;
+  list-releases)
+    gh api "repos/$REPO/releases?per_page=100" --paginate --jq '.[] | .tag_name as $t | .prerelease as $p | .assets[] | [$t, $p, .name, .size, .id] | @tsv' | sort || fail list
+    gh api "repos/$REPO" --jq '"repo: \(.full_name) private=\(.private) size=\(.size)KB"' || fail repo ;;
+  collaborator)
+    gh api -X PUT "repos/$REPO/collaborators/$1" -f permission="$2" --silent || fail "set $1 to $2"
+    gh api "repos/$REPO/collaborators/$1/permission" --jq '"\(.user.login): \(.permission) (role \(.role_name))"' || fail "read $1" ;;
   tag-launcher)
     gh api "repos/$GAME_REPO/git/refs" -f ref="refs/tags/launcher-v$1" -f sha="$2" --jq .ref || fail "tag launcher-v$1" ;;
   publish-launcher)

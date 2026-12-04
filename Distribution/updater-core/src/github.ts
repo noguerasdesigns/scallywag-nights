@@ -62,6 +62,8 @@ const keyOf = (tag: string, asset: string): string | null => {
 type Asset = { id: number; name: string; size: number; url: string };
 type Release = { id: number; tag_name: string; upload_url: string; assets: Asset[]; prerelease: boolean; draft: boolean };
 
+const isApi = (u: string | null) => { try { const h = new URL(u ?? "").host; return h === "api.github.com" || h.startsWith("localhost") || h.startsWith("127.0.0.1"); } catch { return false; } };
+
 async function gh(r: GitHubRepo, token: string, path: string, init: RequestInit = {}): Promise<Response> {
   const url = path.startsWith("http") ? path : api(r) + path;
   for (let attempt = 0; ; attempt++) {
@@ -220,7 +222,11 @@ export class GitHubSource implements Source {
         if (attempt > 0) this.releases.delete(tag);
         const a = (await this.assets(tag)).find(x => x.name === asset);
         if (!a) continue;
-        const res = await gh(this.repo, t, `/repos/${this.repo.owner}/${this.repo.repo}/releases/assets/${a.id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
+        // the asset's own API url follows the repo wherever it lives; if the repo was moved (transferred or renamed) the
+        // API first answers 301/307 to its new address: follow those (with the token) until the signed download URL
+        let res = await gh(this.repo, t, a.url || `/repos/${this.repo.owner}/${this.repo.repo}/releases/assets/${a.id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
+        for (let hop = 0; hop < 3 && [301, 307, 308].includes(res.status) && isApi(res.headers.get("location")); hop++)
+          res = await gh(this.repo, t, res.headers.get("location")!, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
         const loc = res.headers.get("location");
         if (loc) out[key] = loc;
         else if (res.status === 401 || res.status === 403) throw Object.assign(new Error("This GitHub account does not have playtest access."), { status: 403 });

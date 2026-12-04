@@ -42,6 +42,8 @@ function fakeGitHub(opts: { urlLifetimeMs: number; dropAfterBytes: number; bytes
       };
       return tick();
     }
+    // the repo was transferred from owner "old" to "o": GitHub answers the old API paths with a 301 to the new one
+    if (u.pathname.startsWith("/repos/old/dist/")) { res.writeHead(301, { location: `http://${req.headers.host}${u.pathname.replace("/repos/old/dist/", "/repos/o/dist/")}${u.search}` }); return res.end(); }
     if (!auth.startsWith("Bearer ")) return json(401, { message: "Requires authentication" });
     const writer = auth === "Bearer publisher-token";
     const isWrite = req.method !== "GET";
@@ -119,6 +121,14 @@ test("GitHub Releases: packed publish, install across expiring URLs and dropped 
     assert.deepEqual(fs.readFileSync(path.join(installDir, "versions/0.2.0/ScallywagNights_Data/data.unity3d")), big2);
     console.log(`full install ${fullBytes} B, update ${gh.stats.servedBytes} B; predicted ${p2.diff.downloadBytes} B`);
     assert.ok(gh.stats.servedBytes < fullBytes / 4);
+
+    // a launcher built before the repo moved (owner "old") still finds and downloads the release through the redirects
+    const moved = new GitHubSource({ owner: "old", repo: "dist", apiBase: gh.base, uploadBase: gh.base }, async () => "player-token");
+    const movedInst = new Installer(fs.mkdtempSync(path.join(os.tmpdir(), "ghmoved-")), "windows", trusted, moved, () => {}, 3);
+    assert.equal((await movedInst.check()).latest.version, "0.2.0");
+    await movedInst.installOrUpdate();
+    assert.equal((await movedInst.state()).current, "0.2.0");
+    assert.deepEqual(fs.readFileSync(path.join(movedInst.root, "versions/0.2.0/ScallywagNights_Data/data.unity3d")), big2);
 
     // rollback, then prune keeps both releases (live + previous)
     await rollbackRelease({ remote, platform: "windows", keys, trusted });
