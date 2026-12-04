@@ -41,6 +41,7 @@ jobs:
         shell: bash
         run: |
           npm ci
+          npm test   # self-update verification: tampered, foreign-key and wrong-version updates are rejected
           export CSC_IDENTITY_AUTO_DISCOVERY=false
           npm run dist:win
           ls -la release

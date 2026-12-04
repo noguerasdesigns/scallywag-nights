@@ -10,7 +10,8 @@
     "build": "node build.mjs",
     "start": "node build.mjs && electron .",
     "dist:mac": "node build.mjs && electron-builder --mac --universal --publish never",
-    "dist:win": "node build.mjs && electron-builder --win --x64 --publish never"
+    "dist:win": "node build.mjs && electron-builder --win --x64 --publish never",
+    "test": "node test/run-unit.mjs"
   },
   "dependencies": {
     "electron-updater": "^6.3.9"

@@ -2,7 +2,6 @@
 import { app, BrowserWindow, clipboard, dialog, ipcMain, shell } from "electron";
 import { openInBrowser } from "./open-link";
 import { autoUpdater } from "electron-updater";
-import * as crypto from "crypto";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
@@ -12,6 +11,7 @@ import { SITE, SiteClient, SiteError } from "./site";
 import { DeviceCode, GitHubAuth, GitHubConfig } from "./github-auth";
 import { GitHubSource } from "../../../updater-core/src/github";
 import { verify } from "../../../updater-core/src/signing";
+import { checkLauncherUpdate } from "./update-verify";
 import { loadSettings, saveSettings, platform, Settings } from "./settings";
 import { gameArgs, launch } from "./game";
 
@@ -248,17 +248,16 @@ let verifiedLauncherUpdate: string | null = null;
  *  every launcher file of that version. The downloaded update must be one of them. nd-builds.com feeds are not checked. */
 async function verifyLauncherUpdate(info: { version: string; downloadedFile?: string }): Promise<boolean> {
   if (!github) return true;
+  let record: unknown = null;
   try {
-    if (!info.downloadedFile || !TRUSTED_KEYS.length) return false;
     const src = new GitHubSource({ owner: github.cfg.owner, repo: github.cfg.repo }, async () => github.token ?? "");
     const key = `launcher/${platform}/latest.json`;
-    const url = (await src.resolve([key]))[key]; if (!url) return false;
-    const res = await fetch(url); if (!res.ok) return false;
-    const doc = verify<{ version: string; files?: { name: string; sha512: string }[] }>(await res.json() as never, TRUSTED_KEYS);
-    if (doc.version !== info.version || !doc.files?.length) return false;
-    const sha = crypto.createHash("sha512").update(await fs.promises.readFile(info.downloadedFile)).digest("base64");
-    return doc.files.some(f => f.sha512 === sha);
-  } catch { return false; }
+    const url = (await src.resolve([key]))[key];
+    if (url) { const res = await fetch(url); if (res.ok) record = await res.json(); }
+  } catch { record = null; }
+  const r = await checkLauncherUpdate({ record, trustedKeys: TRUSTED_KEYS, platform, version: info.version, downloadedFile: info.downloadedFile ?? "" });
+  if (!r.ok) console.warn("launcher update rejected: " + r.reason);
+  return r.ok;
 }
 
 app.on("window-all-closed", () => { if (!gameRunning) app.quit(); });
