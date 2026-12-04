@@ -37,7 +37,7 @@ case "$CMD" in
     if [ "$CMD" = promote-launcher ]; then
       gh release edit "$TAG" -R "$REPO" --prerelease=false --latest --title "Scallywag Nights Launcher $VER" || fail promote
     else
-      gh release edit "$TAG" -R "$REPO" --prerelease --latest=false --title "Scallywag Nights Launcher $VER (test build, not yet verified on Windows)" --notes-file "$SRC/Tools/ReleaseTool/launcher-notes.md" || fail edit
+      gh release edit "$TAG" -R "$REPO" --prerelease --latest=false --title "Scallywag Nights Launcher $VER (test build, not yet verified on Windows)" --notes-file <(sed "s/{{VER}}/$VER/g" "$SRC/Tools/ReleaseTool/launcher-notes.md") || fail edit
       for a in $(gh release view "$TAG" -R "$REPO" --json assets --jq '.assets[].name' | grep '\.blockmap$'); do gh release delete-asset "$TAG" "$a" -R "$REPO" -y || fail "delete $a"; done
       gh api "repos/$REPO/releases/tags/$TAG" --jq '.assets[] | "\(.id) \(.name)"' | while read -r ID NAME; do
         case "$NAME" in

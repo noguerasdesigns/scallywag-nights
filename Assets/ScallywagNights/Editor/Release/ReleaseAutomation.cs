@@ -1,5 +1,5 @@
-// Scripted entry points for the release pipeline (used by the Claude bridge and CI-style automation). Long jobs run on
-// the editor's next update and write their progress to Builds/Release/automation.log so nothing blocks the caller.
+// Scripted entry points for the release pipeline (used by the Release Manager window, the Claude bridge and batch mode).
+// Builds and release jobs run in background processes and write their progress to logs in Builds/Release.
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -50,27 +50,120 @@ namespace ScallywagNights.EditorTools.Release
             return $"removed {n} AppleDouble files under {relative}";
         }
 
-        static void CopyDir(string from, string to)
-        {
-            Directory.CreateDirectory(to);
-            foreach (var f in Directory.GetFiles(from)) if (!Path.GetFileName(f).StartsWith("._")) File.Copy(f, Path.Combine(to, Path.GetFileName(f)), true);
-            foreach (var d in Directory.GetDirectories(from)) CopyDir(d, Path.Combine(to, Path.GetFileName(d)));
-        }
+        // ------------------------------------------------------------ builds
+        // ND Mobile is exFAT: macOS litters it with "._" AppleDouble files and Unity's player build fails on them (Burst,
+        // Bee and plugin copies). Release builds therefore run in a copy of the project inside an APFS disk image on
+        // ND Mobile (Tools/ReleaseTool/apfs-build.sh), in a batch-mode Unity, while this editor stays usable.
+        public const string ApfsProject = "/Volumes/SNBuild/proj";
+        public static string ApfsLog => Path.Combine(Root, "Builds", "Release", "apfs.log");
+        public static string ApfsBuildDir(string version, string platform) => Path.Combine(ApfsProject, "Builds", "Release", version, platform);
+        public static string LaunchName(string platform) => platform == "mac" ? "Scallywag Nights.app" : "ScallywagNights.exe";
 
-        /// Batch-mode entry used by Tools/ReleaseTool/apfs-build.sh (version from SN_VERSION). Exits non-zero on failure.
-        public static void BuildWindowsCli()
+        /// Batch-mode entry for apfs-build.sh: SN_VERSION, SN_PLATFORMS ("windows", "mac" or "windows,mac"). Exits 0 only if every platform built.
+        public static void BuildCli()
         {
             var v = Environment.GetEnvironmentVariable("SN_VERSION") ?? PlayerSettings.bundleVersion;
-            BuildWindows(v);
-            EditorApplication.Exit(File.Exists(Path.Combine(Root, "Builds", "Release", v, "windows", "ScallywagNights.exe")) ? 0 : 1);
+            var platforms = (Environment.GetEnvironmentVariable("SN_PLATFORMS") ?? "windows").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            Directory.CreateDirectory(Path.GetDirectoryName(LogPath)); File.WriteAllText(LogPath, "");
+            bool all = true; foreach (var p in platforms) all &= BuildPlatform(p.Trim(), v);
+            EditorApplication.Exit(all ? 0 : 1);
+        }
+        public static void BuildWindowsCli() { Environment.SetEnvironmentVariable("SN_PLATFORMS", "windows"); BuildCli(); }
+
+        /// Builds one platform into Builds/Release/<version>/<platform> of this project and validates it; Mac builds are
+        /// signed (Developer ID + notarization when set up, ad-hoc otherwise). Run it in the APFS copy (BuildApfs).
+        public static bool BuildPlatform(string platform, string version)
+        {
+            try
+            {
+                var target = platform == "mac" ? BuildTarget.StandaloneOSX : BuildTarget.StandaloneWindows64;
+                if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target)) { Log($"BUILD {platform} {version} FAILED: build support is not installed"); return false; }
+                PlayerSettings.bundleVersion = version;
+                if (platform == "mac") UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.x64ARM64;
+                var dir = Path.Combine(Root, "Builds", "Release", version, platform);
+                if (Directory.Exists(dir)) Directory.Delete(dir, true);
+                Directory.CreateDirectory(dir);
+                var launch = Path.Combine(dir, LaunchName(platform));
+                var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+                Log($"BUILD {platform} {version} start ({scenes.Length} scenes) in {dir}");
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = scenes, locationPathName = launch, target = target, options = BuildOptions.None });
+                var s = report.summary;
+                foreach (var junk in Directory.GetDirectories(dir, "*DoNotShip").Concat(Directory.GetDirectories(dir, "*DontShipItWithYourGame"))) Directory.Delete(junk, true);
+                bool ok = s.result == BuildResult.Succeeded && (platform == "mac"
+                    ? Directory.Exists(Path.Combine(launch, "Contents", "MacOS")) && Directory.Exists(Path.Combine(launch, "Contents", "Resources", "Data"))
+                    : File.Exists(launch) && Directory.Exists(Path.Combine(dir, "ScallywagNights_Data")));
+                foreach (var m in report.steps.SelectMany(st => st.messages).Where(m => m.type == LogType.Error || m.type == LogType.Exception).Take(20)) Log("error: " + m.content);
+                if (ok && platform == "mac") Log(SignMacApp(launch));
+                long size = Directory.GetFiles(dir, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length);
+                if (ok) EditorPrefs.SetString("SN.Release.lastSize." + platform, size.ToString());
+                Log($"BUILD {platform} {version} {(ok ? "OK" : "FAILED")} result={s.result} minutes={s.totalTime.TotalMinutes:F1} size={size} errors={s.totalErrors} warnings={s.totalWarnings} dir={dir}");
+                return ok;
+            }
+            catch (Exception e) { Log($"BUILD {platform} {version} FAILED {e}"); return false; }
         }
 
+        /// Signs a Mac build. With a "Developer ID Application" certificate in the keychain: hardened runtime with the
+        /// JIT entitlements Unity's Mono needs, then notarization (keychain profile "scallywag-notary") and stapling.
+        /// Without one: an ad-hoc signature, so Apple silicon Macs run it (an unsigned app is reported as damaged).
+        public static string SignMacApp(string app)
+        {
+            if (Application.platform != RuntimePlatform.OSXEditor) return "mac: not on a Mac, not signed";
+            var entitlements = Path.Combine(Root, "Distribution", "mac", "game.entitlements");
+            var ids = Sh("/usr/bin/security", "find-identity -v -p codesigning");
+            var line = ids.Split('\n').FirstOrDefault(l => l.Contains("Developer ID Application"));
+            if (line == null)
+            {
+                var r0 = Sh("/usr/bin/codesign", $"--force --deep --sign - \"{app}\"");
+                var v0 = Sh("/usr/bin/codesign", $"--verify --deep --strict \"{app}\"");
+                return "mac: no Developer ID certificate in the keychain, ad-hoc signed" + (r0.Trim().Length > 0 ? ": " + r0.Trim() : "") + (v0.Trim().Length > 0 ? " verify: " + v0.Trim() : " (verified)");
+            }
+            var identity = line.Substring(line.IndexOf('"') + 1).TrimEnd('"', ' ', '\r');
+            var outp = new System.Text.StringBuilder("mac: signing with " + identity + "\n");
+            outp.AppendLine(Sh("/usr/bin/codesign", $"--force --deep --timestamp --options runtime --entitlements \"{entitlements}\" --sign \"{identity}\" \"{app}\"").Trim());
+            var zip = app + ".notarize.zip";
+            Sh("/usr/bin/ditto", $"-c -k --keepParent \"{app}\" \"{zip}\"");
+            var n = Sh("/usr/bin/xcrun", $"notarytool submit \"{zip}\" --keychain-profile scallywag-notary --wait", 1800);
+            try { File.Delete(zip); } catch { }
+            outp.AppendLine(n.Trim());
+            if (n.Contains("status: Accepted")) outp.AppendLine(Sh("/usr/bin/xcrun", $"stapler staple \"{app}\"").Trim());
+            else outp.AppendLine("mac: not notarized. Run once: xcrun notarytool store-credentials scallywag-notary. The build is signed.");
+            return outp.ToString().Trim();
+        }
+
+        static string Sh(string exe, string args, int timeoutSeconds = 600)
+        {
+            try
+            {
+                var p = Process.Start(new ProcessStartInfo(exe, args) { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true });
+                var o = p.StandardOutput.ReadToEndAsync(); var e = p.StandardError.ReadToEndAsync();
+                p.WaitForExit(timeoutSeconds * 1000);
+                return o.Result + e.Result;
+            }
+            catch (Exception ex) { return ex.Message; }
+        }
+
+        /// Starts a release build of `platforms` ("windows", "mac" or "windows,mac") in the APFS copy, in the background.
+        /// apfs.log ends with "DONE" or "FAILED"; each platform reports "RESULT <platform> OK|FAILED <dir>".
+        /// zip: also make Builds/Release/ScallywagNights-<version>-windows.zip (standalone alpha for testers without the launcher).
+        public static string BuildApfs(string version, string platforms, bool zip)
+        {
+            var script = Path.Combine(Root, "Tools", "ReleaseTool", "apfs-build.sh");
+            var unity = Path.Combine(EditorApplication.applicationPath, "Contents", "MacOS", "Unity");
+            Directory.CreateDirectory(Path.GetDirectoryName(ApfsLog));
+            File.WriteAllText(ApfsLog, "");
+            var psi = new ProcessStartInfo("/bin/bash", $"-c \"nohup /bin/bash '{script}' '{Root}' '{version}' '{unity}' '{platforms}' '{(zip ? "zip" : "nozip")}' > '{ApfsLog}' 2>&1 &\"") { UseShellExecute = false };
+            Process.Start(psi);
+            return "started; log " + ApfsLog;
+        }
+        public static string BuildWindowsApfs(string version) => BuildApfs(version, "windows", true);
+        public static string BuildMacApfs(string version) => BuildApfs(version, "mac", false);
+
         /// Runs Tools/ReleaseTool/sn.sh in the background (args separated by spaces: "keygen", "status",
-        /// "publish-game 0.1.0 /path/to/build", "publish-launcher 1.0.0"). Log: Builds/Release/sn.log
+        /// "publish-game 0.1.0 /path/to/build", "publish-launcher 1.0.0"). Log: Builds/Release/sn-<command>.log
         public static string Sn(string args)
         {
             var script = Path.Combine(Root, "Tools", "ReleaseTool", "sn.sh");
-            var log = Path.Combine(Root, "Builds", "Release", "sn.log");
+            var log = Path.Combine(Root, "Builds", "Release", "sn-" + args.Split(' ')[0] + ".log");
             Directory.CreateDirectory(Path.GetDirectoryName(log));
             var quoted = string.Join(" ", args.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(a => "'" + a.Replace("'", "") + "'"));
             var psi = new System.Diagnostics.ProcessStartInfo("/bin/bash", $"-c \"nohup /bin/bash '{script}' '{Root}' {quoted} > '{log}' 2>&1 &\"") { UseShellExecute = false };
@@ -88,72 +181,7 @@ namespace ScallywagNights.EditorTools.Release
             return "started; log " + log;
         }
 
-        /// Starts the APFS-image build in the background (ND Mobile is exFAT, which breaks Unity's build). Log: Builds/Release/apfs.log
-        public static string BuildWindowsApfs(string version)
-        {
-            var script = Path.Combine(Root, "Tools", "ReleaseTool", "apfs-build.sh");
-            var unity = Path.Combine(EditorApplication.applicationPath, "Contents", "MacOS", "Unity");
-            var log = Path.Combine(Root, "Builds", "Release", "apfs.log");
-            Directory.CreateDirectory(Path.GetDirectoryName(log));
-            var psi = new System.Diagnostics.ProcessStartInfo("/bin/bash", $"-c \"nohup /bin/bash '{script}' '{Root}' '{version}' '{unity}' > '{log}' 2>&1 &\"") { UseShellExecute = false };
-            System.Diagnostics.Process.Start(psi);
-            return "started; log " + log;
-        }
-
-        /// Builds the Windows player for `version` into Builds/Release/<version>/windows (runs on the next editor update).
-        public static string BuildWindows(string version)
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(LogPath)); File.WriteAllText(LogPath, "");
-            // runs right away on the caller's (main) thread: delayCall does not tick while the editor is in the background
-            Action job = () =>
-            {
-                try
-                {
-                    PlayerSettings.bundleVersion = version;
-                    Log(CleanAppleDouble("Library/PackageCache"));
-                    var dir = Path.Combine(Root, "Builds", "Release", version, "windows");
-                    if (Directory.Exists(dir)) Directory.Delete(dir, true);
-                    // build on the Mac's own disk: macOS adds "._" files when Unity copies onto ND Mobile (exFAT),
-                    // and Unity's own second copy of those files then fails. The finished build is copied over after.
-                    var work = Path.Combine(Path.GetTempPath(), "scallywag-build", version, "windows");
-                    if (Directory.Exists(work)) Directory.Delete(work, true);
-                    Directory.CreateDirectory(work);
-                    var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-                    Log($"BUILD windows {version} start ({scenes.Length} scenes) in {work}");
-                    // macOS also drops "._" files into Library/Bee while the build writes there (ND Mobile is exFAT), and Burst
-                    // then tries to load "._Assembly-CSharp" as an assembly. Clear them first and keep clearing during the build.
-                    Log(CleanAppleDouble("Library/Bee")); Log(CleanAppleDouble("Library/ScriptAssemblies"));
-                    var bee = Path.Combine(Root, "Library", "Bee", "artifacts");
-                    var burst = Path.Combine(Root, "Temp", "BurstOutput");
-                    int busy = 0, swept = 0;
-                    using var sweeper = new System.Threading.Timer(_ =>
-                    {
-                        if (System.Threading.Interlocked.Exchange(ref busy, 1) == 1) return;
-                        try { foreach (var d in Directory.GetDirectories(bee, "*Player*").Append(burst).Where(Directory.Exists)) foreach (var f in Directory.EnumerateFiles(d, "._*", SearchOption.AllDirectories)) { try { File.Delete(f); swept++; } catch { } } }
-                        catch { }
-                        finally { busy = 0; }
-                    }, null, 0, 40);
-                    var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = scenes, locationPathName = Path.Combine(work, "ScallywagNights.exe"), target = BuildTarget.StandaloneWindows64, options = BuildOptions.None });
-                    sweeper.Change(System.Threading.Timeout.Infinite, System.Threading.Timeout.Infinite);
-                    Log($"swept {swept} AppleDouble files during the build");
-                    var s = report.summary;
-                    if (s.result == BuildResult.Succeeded)
-                    {
-                        foreach (var junk in Directory.GetDirectories(work, "*DoNotShip").Concat(Directory.GetDirectories(work, "*DontShipItWithYourGame"))) Directory.Delete(junk, true);
-                        CopyDir(work, dir); Directory.Delete(work, true);
-                    }
-                    if (Directory.Exists(dir)) Log(CleanAppleDouble(Path.Combine("Builds", "Release", version, "windows")));
-                    if (Directory.Exists(dir)) foreach (var junk in Directory.GetDirectories(dir, "*DoNotShip").Concat(Directory.GetDirectories(dir, "*DontShipItWithYourGame"))) Directory.Delete(junk, true);
-                    long size = Directory.Exists(dir) ? Directory.GetFiles(dir, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length) : 0;
-                    bool ok = s.result == BuildResult.Succeeded && File.Exists(Path.Combine(dir, "ScallywagNights.exe")) && Directory.Exists(Path.Combine(dir, "ScallywagNights_Data"));
-                    if (ok) EditorPrefs.SetString("SN.Release.lastSize.windows", size.ToString());
-                    foreach (var m in report.steps.SelectMany(st => st.messages).Where(m => m.type == LogType.Error || m.type == LogType.Exception).Take(20)) Log("error: " + m.content);
-                    Log($"BUILD windows {version} {(ok ? "OK" : "FAILED")} result={s.result} minutes={s.totalTime.TotalMinutes:F1} size={size} errors={s.totalErrors} warnings={s.totalWarnings} dir={dir}");
-                }
-                catch (Exception e) { Log("BUILD windows FAILED " + e); }
-            };
-            job();
-            return File.ReadAllText(LogPath);
-        }
+        /// Builds Windows in this editor (only works when the project is not on ND Mobile). Prefer BuildWindowsApfs.
+        public static string BuildWindows(string version) { Directory.CreateDirectory(Path.GetDirectoryName(LogPath)); File.WriteAllText(LogPath, ""); BuildPlatform("windows", version); return File.ReadAllText(LogPath); }
     }
 }

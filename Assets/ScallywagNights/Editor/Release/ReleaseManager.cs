@@ -48,7 +48,6 @@ namespace ScallywagNights.EditorTools.Release
         static string ProjectRoot => Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
         static string ToolPath => Path.Combine(ProjectRoot, "Tools", "ReleaseTool", "release-tool.cjs");
         static string LauncherKeyPath => Path.Combine(ProjectRoot, "Distribution", "launcher", "release-key.pub.pem");
-        static string EntitlementsPath => Path.Combine(ProjectRoot, "Distribution", "mac", "game.entitlements");
 
         void OnEnable()
         {
@@ -112,6 +111,8 @@ namespace ScallywagNights.EditorTools.Release
                 buildWindows = EditorGUILayout.ToggleLeft("Windows x64", buildWindows, GUILayout.Width(130));
                 buildMac = EditorGUILayout.ToggleLeft("macOS (Apple silicon + Intel)", buildMac);
             }
+            makeAlphaZip = EditorGUILayout.ToggleLeft("Also make the standalone Windows zip (Builds/Release, for testers without the launcher)", makeAlphaZip);
+            EditorGUILayout.HelpBox("Builds run in the background in a copy of the project on the SNBuild disk image (ND Mobile's exFAT format breaks Unity's player build), so Unity stays usable. Mac builds are signed: Developer ID + notarization when the certificate and the scallywag-notary profile are set up, otherwise ad-hoc.", MessageType.None);
             if (buildWindows && !BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64))
                 EditorGUILayout.HelpBox("Windows Build Support is not installed. Unity Hub > Installs > 6000.6.9f1 > Add modules > Windows Build Support (Mono).", MessageType.Error);
             var last = LastBuildSizes();
@@ -270,90 +271,78 @@ namespace ScallywagNights.EditorTools.Release
         // ------------------------------------------------------------ build and test
         void BuildAndTest()
         {
-            if (!EditorUtility.DisplayDialog("Build and Test", $"Build version {version} for {(buildWindows ? "Windows " : "")}{(buildMac ? "macOS" : "")}?\nUnity will be busy for a while. Nothing is uploaded.", "Build", "Cancel")) return;
+            if (!Confirm("Build and Test", $"Build version {version} for {(buildWindows ? "Windows " : "")}{(buildMac ? "macOS" : "")}?\nThe build runs in the background in a copy of the project; Unity stays usable. Nothing is uploaded.", "Build")) return;
             tested.Clear(); log.Clear();
             PlayerSettings.bundleVersion = version;
             var platforms = new List<string>(); if (buildWindows) platforms.Add("windows"); if (buildMac) platforms.Add("mac");
-            var built = new List<(string platform, string dir, string launch)>();
-            var original = EditorUserBuildSettings.activeBuildTarget;
-            try
+            if (Application.platform == RuntimePlatform.OSXEditor)
             {
-                foreach (var p in platforms)
-                {
-                    var b = BuildPlatform(p);
-                    if (b == null) { status = "Build failed: see the log"; return; }
-                    built.Add(b.Value);
-                }
+                // ND Mobile is exFAT and Unity's player build fails there: build in the APFS copy (ReleaseAutomation.BuildApfs)
+                Log(ReleaseAutomation.BuildApfs(version, string.Join(",", platforms), buildWindows && makeAlphaZip));
+                apfsLines = 0; nextPoll = 0; working = true; progress = 0;
+                status = "Building in the background (copy of the project on the SNBuild disk image)…";
+                EditorApplication.update -= PollApfs; EditorApplication.update += PollApfs;
+                return;
             }
-            finally
+            var built = new List<(string platform, string dir, string launch)>();
+            foreach (var p in platforms)
             {
-                if (EditorUserBuildSettings.activeBuildTarget != original && EditorUtility.DisplayDialog("Build target", $"Switch the editor back to {original}?", "Switch back", "Keep"))
-                    EditorUserBuildSettings.SwitchActiveBuildTarget(BuildPipeline.GetBuildTargetGroup(original), original);
+                if (!ReleaseAutomation.BuildPlatform(p, version)) { status = "Build failed: see Builds/Release/automation.log"; return; }
+                built.Add((p, Path.Combine(ProjectRoot, "Builds", "Release", version, p), ReleaseAutomation.LaunchName(p)));
             }
             PrepareNext(built, 0);
         }
 
-        (string platform, string dir, string launch)? BuildPlatform(string platform)
+        int apfsLines; double nextPoll;
+        void PollApfs()
         {
-            var target = platform == "mac" ? BuildTarget.StandaloneOSX : BuildTarget.StandaloneWindows64;
-            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target)) { Log($"{platform}: build support is not installed in Unity Hub."); return null; }
-            var dir = Path.Combine(ProjectRoot, "Builds", "Release", version, platform);
-            if (Directory.Exists(dir)) Directory.Delete(dir, true);
-            Directory.CreateDirectory(dir);
-            var launch = platform == "mac" ? "Scallywag Nights.app" : "ScallywagNights.exe";
-            if (platform == "mac") UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.x64ARM64;
-            var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-            Log($"Building {platform} {version} ({scenes.Length} scene(s))…");
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = scenes, locationPathName = Path.Combine(dir, launch), target = target, options = BuildOptions.None });
-            var s = report.summary;
-            Log($"{platform}: {s.result} in {s.totalTime.TotalMinutes:F1} min, {Size((long)s.totalSize)}, {s.totalErrors} errors, {s.totalWarnings} warnings");
-            if (s.result != BuildResult.Succeeded) return null;
-
-            // validate: the player exists, has its data, and nothing from the editor leaked in
-            var launchPath = Path.Combine(dir, launch);
-            bool ok = platform == "mac" ? Directory.Exists(Path.Combine(launchPath, "Contents", "MacOS")) && Directory.Exists(Path.Combine(launchPath, "Contents", "Resources", "Data"))
-                                        : File.Exists(launchPath) && Directory.Exists(Path.Combine(dir, "ScallywagNights_Data"));
-            if (!ok) { Log($"{platform}: the build is incomplete."); return null; }
-            foreach (var junk in Directory.GetDirectories(dir, "*_BurstDebugInformation_DoNotShip").Concat(Directory.GetDirectories(dir, "*_BackUpThisFolder_ButDontShipItWithYourGame")))
-            { Log("Removing " + Path.GetFileName(junk)); Directory.Delete(junk, true); }
-            long size = Directory.GetFiles(dir, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length);
-            EditorPrefs.SetString("SN.Release.lastSize." + platform, size.ToString());
-            if (platform == "mac") SignMac(launchPath);
-            return (platform, dir, launch);
+            if (EditorApplication.timeSinceStartup < nextPoll) return;
+            nextPoll = EditorApplication.timeSinceStartup + 2;
+            string[] all; try { all = File.ReadAllLines(ReleaseAutomation.ApfsLog); } catch { return; }
+            for (; apfsLines < all.Length; apfsLines++)
+            {
+                var l = all[apfsLines]; if (l.StartsWith("/dev/") || l.Contains("is deprecated") || l.Trim().Length == 0) continue;
+                Log(l); status = l.Length > 120 ? l.Substring(0, 120) : l;
+            }
+            var last = all.LastOrDefault(l => l.Trim().Length > 0) ?? "";
+            bool done = last.EndsWith("] DONE"), failed = last.Contains("] FAILED");
+            if (!done && !failed) { progress = Mathf.Min(0.95f, progress + 0.002f); Repaint(); return; }
+            EditorApplication.update -= PollApfs; working = false; progress = 1;
+            if (failed) { status = "Build failed: see the log and Builds/Release/apfs-unity.log"; Repaint(); return; }
+            var built = all.Where(l => l.StartsWith("RESULT ") && l.Split(' ')[2] == "OK").Select(l => l.Split(' ')[1])
+                .Select(p => (p, ReleaseAutomation.ApfsBuildDir(version, p), ReleaseAutomation.LaunchName(p))).ToList();
+            PrepareNext(built, 0);
         }
 
-        /// Developer ID signing (hardened runtime with the JIT entitlements Unity's Mono needs) and notarization, when the
-        /// identity is in the keychain and a notarytool keychain profile named "scallywag-notary" exists.
-        void SignMac(string app)
-        {
-            if (Application.platform != RuntimePlatform.OSXEditor) { Log("mac: not on a Mac, skipping signing."); return; }
-            var ids = Sh("/usr/bin/security", "find-identity -v -p codesigning");
-            var line = ids.Split('\n').FirstOrDefault(l => l.Contains("Developer ID Application"));
-            if (line == null) { Log("mac: no Developer ID Application certificate in the keychain; the Mac build is unsigned (launcher-installed games still run)."); return; }
-            var identity = line.Substring(line.IndexOf('"') + 1).TrimEnd('"', ' ', '\r');
-            Log("mac: signing with " + identity);
-            var r = Sh("/usr/bin/codesign", $"--force --deep --timestamp --options runtime --entitlements \"{EntitlementsPath}\" --sign \"{identity}\" \"{app}\"");
-            Log(r.Trim().Length > 0 ? r.Trim() : "mac: signed");
-            var zip = app + ".notarize.zip";
-            Sh("/usr/bin/ditto", $"-c -k --keepParent \"{app}\" \"{zip}\"");
-            Log("mac: submitting to Apple for notarization (a few minutes)…");
-            var n = Sh("/usr/bin/xcrun", $"notarytool submit \"{zip}\" --keychain-profile scallywag-notary --wait", 1800);
-            Log(n.Trim());
-            File.Delete(zip);
-            if (n.Contains("status: Accepted")) Log(Sh("/usr/bin/xcrun", $"stapler staple \"{app}\"").Trim());
-            else Log("mac: notarization did not complete. Run: xcrun notarytool store-credentials scallywag-notary (once) and build again. The build is still signed.");
-        }
+        // ------------------------------------------------------------ scripted use (Claude bridge, tests)
+        static bool autoConfirm;
+        bool makeAlphaZip;
+        bool Confirm(string t, string m, string ok) => autoConfirm || EditorUtility.DisplayDialog(t, m, ok, "Cancel");
 
-        static string Sh(string exe, string args, int timeoutSeconds = 600)
+        /// Drives the window's own actions without dialogs: "refresh", "build <version> <windows|mac|windows,mac> [title...]",
+        /// "publish [notes...]", "rollback <platform>", "report" (status, tested releases and the log).
+        public static string Run(string command)
         {
+            var w = GetWindow<ReleaseManager>("Release Manager");
+            var a = command.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            autoConfirm = true;
             try
             {
-                var p = Process.Start(new ProcessStartInfo(exe, args) { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true });
-                var o = p.StandardOutput.ReadToEndAsync(); var e = p.StandardError.ReadToEndAsync();
-                p.WaitForExit(timeoutSeconds * 1000);
-                return o.Result + e.Result;
+                switch (a.Length > 0 ? a[0] : "report")
+                {
+                    case "refresh": w.Refresh(); break;
+                    case "build":
+                        if (w.working) return "busy: " + w.status;
+                        w.version = a[1]; var p = a.Length > 2 ? a[2] : "windows,mac";
+                        w.buildWindows = p.Contains("windows"); w.buildMac = p.Contains("mac");
+                        if (a.Length > 3) w.title = string.Join(" ", a.Skip(3));
+                        w.BuildAndTest(); break;
+                    case "publish": if (a.Length > 1) w.notes = string.Join(" ", a.Skip(1)); w.Publish(); break;
+                    case "rollback": w.Rollback(a[1]); break;
+                }
             }
-            catch (Exception ex) { return ex.Message; }
+            finally { autoConfirm = false; }
+            return $"status: {w.status}\nworking: {w.working}\nlive: {w.liveSummary}\ntested: {string.Join("; ", w.tested.Select(t => $"{t.platform} {t.version} ready={t.ready} files={t.fileCount} update={t.updateDownloadBytes} full={t.fullDownloadBytes} modified={t.modified} added={t.added} removed={t.removed}"))}\nlog:\n{w.log}";
         }
 
         void PrepareNext(List<(string platform, string dir, string launch)> built, int i)
@@ -378,7 +367,7 @@ namespace ScallywagNights.EditorTools.Release
         void Publish()
         {
             var summary = string.Join("\n", tested.Select(t => $"{t.platform} {t.version}: players download {Size(t.updateDownloadBytes)}"));
-            if (!EditorUtility.DisplayDialog("Publish Update", $"Publish this release to every playtester?\n\n{summary}\n\nTitle: {title}\n\nLaunchers pick it up on their next check.", "Publish", "Cancel")) return;
+            if (!Confirm("Publish Update", $"Publish this release to every playtester?\n\n{summary}\n\nTitle: {title}\n\nLaunchers pick it up on their next check.", "Publish")) return;
             var notesFile = Path.Combine(releaseHome, "staging", $"notes-{version}.txt");
             Directory.CreateDirectory(Path.GetDirectoryName(notesFile)); File.WriteAllText(notesFile, notes ?? "");
             PublishNext(0, notesFile);
@@ -399,7 +388,7 @@ namespace ScallywagNights.EditorTools.Release
 
         void Rollback(string platform)
         {
-            if (!EditorUtility.DisplayDialog("Rollback", $"Withdraw the live {platform} release and send every {platform} launcher back to the previous version?", "Roll back", "Cancel")) return;
+            if (!Confirm("Rollback", $"Withdraw the live {platform} release and send every {platform} launcher back to the previous version?", "Roll back")) return;
             RunTool($"rollback --platform {platform}", r => { var ch = r["channel"] as Dictionary<string, object>; Log($"{platform} rolled back to {Get(ch, "version")}."); }, Refresh);
         }
     }
