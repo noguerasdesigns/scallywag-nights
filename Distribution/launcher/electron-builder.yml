@@ -8,6 +8,7 @@ copyright: Copyright 2026 Nogueras Designs
 directories:
   output: release
   buildResources: assets
+afterPack: scripts/adhoc-sign.cjs
 files:
   - dist/**
   - assets/icon.png

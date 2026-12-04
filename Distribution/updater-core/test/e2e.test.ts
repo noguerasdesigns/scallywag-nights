@@ -79,7 +79,7 @@ test("full release cycle: install, incremental update, resume, repair, rollback,
     const fullBytes = srv.stats.bytes;
     assert.equal((await inst.state()).current, "0.1.0");
     const exe = path.join(installDir, "versions/0.1.0/Game.app/Contents/MacOS/Game");
-    assert.ok((fs.statSync(exe).mode & 0o111) !== 0, "exec bit kept");
+    if (process.platform !== "win32") assert.ok((fs.statSync(exe).mode & 0o111) !== 0, "exec bit kept");   // Windows has no exec bit
     assert.equal(fs.readlinkSync(path.join(installDir, "versions/0.1.0/Game.app/Contents/Current")), "MacOS/Game");
     assert.equal(await inst.launchTarget(), path.join(installDir, "versions/0.1.0/Game.app"));
     assert.equal((await inst.check()).action, "play");
