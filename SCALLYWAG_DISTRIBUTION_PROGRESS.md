@@ -5,7 +5,7 @@ Read this first if you are resuming. Keep it current after every major task.
 ## Current phase
 Windows and Mac editions live on GitHub Releases (2026-12-03): game 0.1.1 for both platforms, launcher 1.0.2 (test
 pre-release, signed self-updates), standalone Windows alpha zip. Releases repo moved to the free **ndbuilds**
-organization (playtesters get the Read role). Download page merged into ndbuilds main (Railway deploy pending check).
+organization (playtesters get the Read role). Download page live at https://nd-builds.com/scallywag-nights.
 Next: geezy360 tests launcher 1.0.2 on his Windows PC. **Launcher 1.0.2 stays a test pre-release until he confirms he
 can sign in, download and play the Windows game**; only then `SN promote-launcher 1.0.2` (section 10, step 7).
 
@@ -16,11 +16,13 @@ can sign in, download and play the Windows game**; only then `SN promote-launche
   account 2026-12-03 so playtesters can have the Read role; org base permission Read). Add a playtester with
   `sn.sh collaborator <user> pull`. geezy360: read. The Unity source stays private in noguerasdesigns/scallywag-nights.
 - GitHub App "Scallywag Nights Launcher" now owned by ndbuilds (same client id), installed on ndbuilds for the
-  releases repo only (installation 188864528). The old installation on the personal account has no repos left. and signs in to the launcher
-  with the **GitHub App "Scallywag Nights Launcher"** (client id `Iv23liZmjvX8r8jjaK9y`, app id 6049536, device flow,
-  contents read + issues write + metadata read, installed only on the releases repo). No personal token, signing key or
-  admin credential is ever embedded in the launcher.
-- Website PR #78 (ndbuilds branch `scallywag-nights`) is optional now; still a draft, do not merge or deploy without Bob.
+  releases repo only (installation 188864528). The old installation on the personal account has no repos left.
+  Client id `Iv23liZmjvX8r8jjaK9y`, app id 6049536, device flow, contents read + issues write + metadata read. No
+  personal token, signing key or admin credential is ever embedded in the launcher.
+- Launcher self-updates are accepted only if they match `launcher/<platform>/latest.json`, signed with the release key.
+- Website: static page `/scallywag-nights` in the ndbuilds app (Railway), links only; merged from PR #78 (f50b36b).
+  The earlier full version (accounts, R2 APIs, admin) is kept on ndbuilds branch `scallywag-nights-full`, unused.
+- Never mark a launcher stable before a real Windows player confirms sign-in, download and play.
 - Mac signing: Bob has an Apple Developer account; he enters credentials himself (`xcrun notarytool store-credentials scallywag-notary`).
 - Never publish unfinished development changes without Bob's approval. Never commit from the device shell.
 
@@ -29,9 +31,10 @@ can sign in, download and play the Windows game**; only then `SN promote-launche
   Support (Mono) installed. Single scene `Assets/ScallywagNights/Scenes/Miami2099.unity`.
 - **exFAT breaks Unity's player build** (macOS "._" AppleDouble files in Library/Bee and Temp/BurstOutput). Builds run
   from a copy inside an APFS sparse image on ND Mobile: `/Volumes/ND Mobile/.sn-build.sparsebundle`, mounted at
-  `/Volumes/SNBuild` (project copy at `/Volumes/SNBuild/proj`). `ReleaseAutomation.BuildWindowsApfs <version>` rsyncs
-  the project in, runs Unity in batch mode (`BuildWindowsCli`), and zips to `Builds/Release/ScallywagNights-<v>-windows.zip`.
-  Log: `Builds/Release/apfs.log`.
+  `/Volumes/SNBuild` (project copy at `/Volumes/SNBuild/proj`). The Release Manager's Build and Test (or
+  `ReleaseAutomation.BuildApfs <version> <windows,mac> <zip>`) rsyncs the project in, runs Unity in batch mode
+  (`ReleaseAutomation.BuildCli`) and leaves builds in `/Volumes/SNBuild/proj/Builds/Release/<v>/<platform>`.
+  Log: `Builds/Release/apfs.log` (+ `apfs-unity.log`).
 - Git: game repo `noguerasdesigns/scallywag-nights`. Game work on `arena`; distribution work on **`distribution`**.
   Backup branch `backup/pre-distribution-2026-12-03`.
 - This cloud session cannot create GitHub releases or push tags. Release steps that need that run on the Mac with the
@@ -45,12 +48,14 @@ can sign in, download and play the Windows game**; only then `SN promote-launche
 releases repo (private)
   release "channels" (prerelease)      latest-<plat>.json, archive-<plat>-<v>.json, history.json, news.json (all signed)
   release "game-<v>" (prerelease)      manifest-<plat>.json (signed) + pack-<plat>-<n>.bin (gzip'd chunks, <= 1.5 GiB each)
-  release "launcher-v<v>" (latest)     installers + electron-updater feed (latest.yml, latest-mac.yml, blockmaps)
+  release "launcher-v<v>"              installers + electron-updater feed; a pre-release until promoted to "latest"
+  channels: launcher-<plat>.json       signed launcher record (SHA-512 of every launcher file) for self-update checks
   release "alpha-<v>-<plat>"           standalone zip builds for testers without the launcher
 ```
 - Launcher: GitHub device-flow sign-in -> reads signed channel -> downloads only missing chunks as byte ranges of packs
   through short-lived signed URLs (re-resolved when they expire) -> verifies every file's SHA-256 -> atomic switch ->
-  keeps the previous version for rollback. Self-update: electron-updater private GitHub provider (latest release).
+  keeps the previous version for rollback. Self-update: electron-updater private GitHub provider (latest release),
+  installed only after the downloaded file matches the signed launcher record.
 - Chunking: FastCDC (min 512 KB, avg 2 MB, max 8 MB), SHA-256, gzip. Signing: Ed25519 over canonical JSON.
 
 ## Operations manual
@@ -233,7 +238,14 @@ as its own pre-release with `bash Tools/ReleaseTool/publish-alpha.sh "$PWD" <ver
   installed in 337 s, 786 files verified, 0 bad.
 - 2026-12-03 fake-GitHub tests: install with expired-URL recovery, incremental update about 2.5 MB of 21 MB, rollback,
   prune, read-only token cannot write.
-- Not yet tested: launcher installers on Windows hardware, GitHub sign-in with a playtester account, real update size.
+- 2026-12-03 update 0.1.0 to 0.1.1 from GitHub: 176 KB download, 786 files verified, 0 bad.
+- 2026-12-03 Mac 0.1.1 from GitHub: 1.53 GB download, 3.20 GB installed in 395 s, 787 files verified, 0 bad.
+- 2026-12-03 Windows runner (real Windows): installer, shortcuts, launch, GitHub device code, "Copy code and open
+  GitHub" opens Edge (not Outlook), uninstall, launcher e2e (install, play, update, repair), 7 update-verification tests.
+- 2026-12-03 published launcher 1.0.2 records: genuine Windows installer and Mac zip accepted, tampered copies and a
+  wrong version rejected. Old-owner address (noguerasdesigns) works through GitHub's redirect with 1.0.2+ code.
+- Not yet tested (needs geezy360's PC or a Mac): sign-in with a real playtester account, the real game download through
+  the launcher, the Unity game running on real hardware, the Mac launcher DMG.
 
 ## Needs Bob
 1. geezy360: install launcher 1.0.2 on Windows, sign in with GitHub, install and play. Then promote 1.0.2 to stable.
