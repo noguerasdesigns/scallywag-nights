@@ -85,6 +85,11 @@ async function main() {
     case "keygen": {
       fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
       const priv = path.join(dir, "release-key.pem"), pub = path.join(dir, "release-key.pub.pem");
+      // never replace a lost key silently: launchers only trust the existing public key, so a new key would make every
+      // future release unusable for them. If the public key is here but the private key is not, restore the backup.
+      if (!fs.existsSync(priv) && fs.existsSync(pub) && o.new !== "true")
+        throw new Error(`The release signing key ${priv} is missing but its public key is still in ${dir}. Restore release-key.pem from your backup (see SCALLYWAG_DISTRIBUTION_PROGRESS.md). Only if the key is truly lost, run keygen --new and ship a new launcher.`);
+      if (!fs.existsSync(priv) && fs.existsSync(pub)) fs.renameSync(pub, pub + ".replaced-" + Date.now());
       if (!fs.existsSync(priv)) {
         const k = generateKeyPair(); fs.writeFileSync(priv, k.privateKeyPem, { mode: 0o600 }); fs.writeFileSync(pub, k.publicKeyPem);
         log("Created a new release signing key. Back up " + priv + ": without it you cannot publish updates existing launchers trust.");

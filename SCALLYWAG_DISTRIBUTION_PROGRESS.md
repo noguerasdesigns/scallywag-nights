@@ -6,7 +6,8 @@ Read this first if you are resuming. Keep it current after every major task.
 Windows and Mac editions live on GitHub Releases (2026-12-03): game 0.1.1 for both platforms, launcher 1.0.2 (test
 pre-release, signed self-updates), standalone Windows alpha zip. Releases repo moved to the free **ndbuilds**
 organization (playtesters get the Read role). Download page merged into ndbuilds main (Railway deploy pending check).
-Next: geezy360 tests launcher 1.0.2 on his Windows PC; then promote 1.0.2 to stable (sn.sh promote-launcher 1.0.2).
+Next: geezy360 tests launcher 1.0.2 on his Windows PC. **Launcher 1.0.2 stays a test pre-release until he confirms he
+can sign in, download and play the Windows game**; only then `SN promote-launcher 1.0.2` (section 10, step 7).
 
 ## Decisions (from Bob)
 - **Hosting: GitHub Releases** on the private repo `ndbuilds/scallywag-nights-releases` (release files only, never
@@ -52,10 +53,165 @@ releases repo (private)
   keeps the previous version for rollback. Self-update: electron-updater private GitHub provider (latest release).
 - Chunking: FastCDC (min 512 KB, avg 2 MB, max 8 MB), SHA-256, gzip. Signing: Ed25519 over canonical JSON.
 
-## Release commands (Mac, via `ReleaseAutomation.Sn`)
-- `keygen` (done), `status`, `publish-game <v> <build dir> [notes]`, `install-test`, `tag-launcher <v> <commit>`,
-  `publish-launcher <v>` (downloads the CI artifacts of tag launcher-v<v> and uploads them).
-- Known limit: Sn splits its argument on spaces, so notes are one word. Use the Release Manager window for real notes.
+## Operations manual
+
+Everything below runs on the Mac with ND Mobile plugged in. The game and launcher files live only on GitHub Releases
+(`ndbuilds/scallywag-nights-releases`); the website only links there, so no game or update download ever goes through
+Railway. Keep it that way: never upload a build, zip or installer to the website or any other server.
+
+Terminal shortcuts used below (run from the project folder):
+```
+cd "/Volumes/ND Mobile/scallywag-nights-unity"
+SN() { bash Tools/ReleaseTool/sn.sh "$PWD" "$@"; }          # release script (uses the GitHub CLI's own sign-in)
+RT() { node Tools/ReleaseTool/release-tool.cjs "$@"; }       # release tool (reads github.env in the settings folder)
+```
+
+### 1. Before every release (2 minutes)
+1. ND Mobile is plugged in and Unity is open on the project.
+2. `gh auth status` says you are signed in as noguerasdesigns. If not: `gh auth login` (you type your own credentials).
+3. `SN key-check` prints `"keyId":"2680d59e1c2fcae1"` and `matches the key compiled into the launcher`.
+   If it says the key is missing, restore it (section 6) before doing anything else.
+4. Optional: `SN list-releases` shows what is on GitHub.
+
+### 2. Publish a Windows and/or Mac game update with the Release Manager
+1. Unity: **Scallywag > Release Manager**. Press **Refresh**: the summary at the top shows the live Windows and macOS versions
+   and `github:ndbuilds/scallywag-nights-releases`.
+2. **Version**: already filled with the next patch number (e.g. 0.1.2). It must be higher than the live version.
+3. **Title** (short) and **Release notes** (shown in the launcher).
+4. Tick **Windows x64** and/or **macOS (Apple silicon + Intel)**. Tick "Also make the standalone Windows zip" only if
+   you also want a new zip for testers without the launcher (section 9).
+5. **Build and Test**. The build runs in the background in a copy of the project on the SNBuild disk image (ND Mobile's
+   exFAT format breaks Unity's own player build), so Unity stays usable. Expect 15 to 40 minutes. Progress shows in the
+   window and in `Builds/Release/apfs.log`. Mac builds are signed automatically (ad-hoc until a Developer ID is set up).
+   Nothing is uploaded at this stage.
+6. When it says **"Tested. Review the sizes, then Publish Update."**, check each platform's line: files changed and how
+   much players will download (a small fix should be MB, not GB).
+7. **Publish Update** and confirm. New data is uploaded first; the launchers' "live" pointer moves last, so players
+   never see a half-uploaded release. The log ends with "All platforms published".
+8. Check it (section 3).
+
+Do not close Unity, recompile scripts or quit between Build and Test and Publish: the window forgets the tested build
+(the staged files stay on ND Mobile; see section 5 if that happens).
+
+### 3. Check an update after publishing
+- Release Manager **Refresh**: the new version is live for each platform you published.
+- `SN install-test windows` (or `mac`): installs/updates a test copy on the SNBuild image from GitHub with the launcher's
+  own code and verifies every file (`verify bad 0`).
+- On a PC with the launcher: **Release notes > Check for updates**. Launchers also check on start and every 30 minutes.
+
+### 4. Roll back a bad game update
+- **Release Manager > Roll back Windows** (or **Roll back macOS**). The live release is marked "withdrawn" and every
+  launcher goes back to the previous release on its next check, downloading only the parts that differ. Saves are not
+  touched. Terminal equivalent: `RT rollback --platform windows`.
+- To a specific older version: `RT rollback --platform windows --to 0.1.0` (any version that was not withdrawn and is
+  still on GitHub).
+- To fix forward instead: publish a new, higher version with the fix (section 2). A withdrawn version number cannot be
+  reused.
+- A single player can also go back on their own PC: launcher **Settings > Go back to the previous version** (turns off
+  automatic updates for them until they update again).
+- Housekeeping (only when nothing needs rolling back): `RT prune --dry-run` lists old game releases that are no longer
+  needed (it always keeps the live and previous release per platform); run `RT prune` to delete them.
+
+### 5. Recover from a failed publication
+| What happened | Effect on players | What to do |
+|---|---|---|
+| Build and Test failed | none, nothing uploaded | Read the Release Manager log and `Builds/Release/apfs-unity.log` (compile errors appear there). Fix, then Build and Test again. If the SNBuild disk is missing: `hdiutil attach "/Volumes/ND Mobile/.sn-build.sparsebundle"` |
+| "Prepare failed" | none | Usually GitHub sign-in (`gh auth status`) or the key (`SN key-check`). Fix and press Build and Test again |
+| "already the published version" | none | Choose a higher version number |
+| Publish failed part-way (network, Mac asleep) | none: the live pointer only moves at the very end | Press **Publish Update** again. It re-uploads what is missing and replaces any half-uploaded file |
+| Unity was restarted before publishing finished | none | The build is still staged on ND Mobile. In Terminal: `RT publish --platform windows --version 0.1.2 --notes-file "/Volumes/ND Mobile/.scallywag-release/staging/notes-0.1.2.txt"` (repeat with `--platform mac`). Or simply Build and Test again |
+| Published, but the game is broken | players get it on their next check | Roll back (section 4), then fix forward |
+| Not sure what is live | | Release Manager Refresh, `SN list-releases`, `RT status` |
+
+GitHub keeps every release asset until you delete it, and every published version stays installable until pruned.
+
+### 6. Back up the release signing key
+The key is two files in `/Volumes/ND Mobile/.scallywag-release/`:
+- `release-key.pem`: the PRIVATE key (key id 2680d59e1c2fcae1). It signs every game release and launcher update.
+  Whoever has it can publish updates every launcher trusts. Never put it in git, chat, email or cloud storage
+  unencrypted, and never on the website.
+- `release-key.pub.pem`: the public key (also committed at `Distribution/launcher/release-key.pub.pem`).
+
+Make an encrypted backup (you choose the password and keep it in your password manager):
+```
+hdiutil create -size 20m -fs APFS -encryption AES-256 -volname "SN Release Key" ~/Desktop/sn-release-key-backup.dmg
+hdiutil attach ~/Desktop/sn-release-key-backup.dmg
+cp "/Volumes/ND Mobile/.scallywag-release/release-key.pem" "/Volumes/ND Mobile/.scallywag-release/release-key.pub.pem" "/Volumes/SN Release Key/"
+diff "/Volumes/ND Mobile/.scallywag-release/release-key.pem" "/Volumes/SN Release Key/release-key.pem" && echo "backup OK"
+hdiutil detach "/Volumes/SN Release Key"
+```
+Keep two copies of `sn-release-key-backup.dmg` in different places (for example a USB stick in a drawer and your
+iCloud Drive; the file is encrypted). Check once in a while that it still opens.
+
+### 7. Restore the release signing key (new Mac, wiped or replaced ND Mobile)
+```
+hdiutil attach /path/to/sn-release-key-backup.dmg            # asks for the backup password
+mkdir -p "/Volumes/ND Mobile/.scallywag-release"
+cp "/Volumes/SN Release Key/release-key.pem" "/Volumes/SN Release Key/release-key.pub.pem" "/Volumes/ND Mobile/.scallywag-release/"
+chmod 600 "/Volumes/ND Mobile/.scallywag-release/release-key.pem"
+hdiutil detach "/Volumes/SN Release Key"
+SN set-repo                                                   # recreates github.env for ndbuilds/scallywag-nights-releases
+SN key-check                                                  # must print 2680d59e1c2fcae1 and "matches"
+```
+Then `gh auth login` if this Mac is new, and Refresh in the Release Manager.
+The release tool refuses to create a new key while the old public key is still in the folder, so pressing
+"Set up release key" with a missing private key can no longer replace it by accident: restore the backup instead.
+
+### 8. If the private key is truly lost (no backup)
+Installed launchers only trust key 2680d59e1c2fcae1, so they will reject every release signed with a new key and will
+not update themselves. Recovery:
+1. `RT keygen --new` (the old public key is kept as `release-key.pub.pem.replaced-<time>`), then Release Manager
+   **Set up release key** to write the new public key into `Distribution/launcher/release-key.pub.pem`. Commit it.
+2. Build a new launcher version with the new key (section 10, steps 1 to 6) and give every playtester the new
+   installer link: they must install it by hand.
+3. Publish the game again as a new version for each platform (section 2) so it is signed with the new key.
+This is why the backup in section 6 matters.
+
+### 9. Standalone Windows zip (testers without the launcher)
+Tick "Also make the standalone Windows zip" in Build and Test. The zip lands in `Builds/Release/` and can be published
+as its own pre-release with `bash Tools/ReleaseTool/publish-alpha.sh "$PWD" <version> windows` (edit
+`Builds/Release/alpha-notes.md` first). The existing `alpha-0.1.0-windows` release stays as it is.
+
+### 10. Publish a new launcher version
+1. Change the launcher on the `distribution` branch and raise `Distribution/launcher/package.json` "version".
+2. Push. Wait until both GitHub Actions workflows on that commit are green: **Launcher** (Windows and Mac installers)
+   and **Launcher Windows test** (unit tests, real install, GitHub sign-in screen, browser opening, uninstall, full
+   install/play/update/repair test).
+3. `SN tag-launcher <version> <full 40-character commit id>`: starts the installer build for the tag.
+4. When the tagged **Launcher** run is green: `SN publish-launcher <version>`. It uploads the installers, the update
+   files and the **signed launcher record**, and leaves the release as a labeled **test pre-release** (installed
+   launchers do not update to pre-releases).
+5. `SN verify-launcher <version>`: must print `LAUNCHER RECORDS OK` (the genuine files verify; tampered ones are rejected).
+6. Give testers the direct link
+   `https://github.com/ndbuilds/scallywag-nights-releases/releases/download/launcher-v<version>/Scallywag-Nights-Launcher-<version>-windows.exe`
+   (Mac: `...-mac.dmg`).
+7. Only after a real Windows player (geezy360) confirms sign-in, game download and play (and a Mac check for Mac
+   changes): `SN promote-launcher <version>`. It becomes the stable release and installed launchers update to it,
+   after checking its SHA-512 against the record signed with the release key.
+8. Website: set `SN_LAUNCHER_VERSION` (and `SN_LAUNCHER_IS_TEST`) in `lib/scallywag-downloads.ts` in the ndbuilds repo,
+   build, merge. The page only links to GitHub.
+
+### 11. Playtesters
+- Add: they send their GitHub username, then `SN collaborator <username> pull` (read-only: download and update, never
+  change or delete releases). They accept the email invitation.
+- Remove: GitHub > ndbuilds/scallywag-nights-releases > Settings > Collaborators and teams > Remove.
+- They sign in to the launcher with GitHub (device code); the "Scallywag Nights Launcher" GitHub App can only read
+  this one repository and open bug-report issues in it.
+
+### 12. Command reference
+| Command | What it does |
+|---|---|
+| `SN key-check` | signing key present and matching the launchers |
+| `SN set-repo` | point the release settings at ndbuilds/scallywag-nights-releases |
+| `SN status` / `RT status` | live versions, history, storage |
+| `SN list-releases` | every release file on GitHub (audit) |
+| `SN install-test <windows\|mac>` | install/update a test copy from GitHub and verify every file |
+| `RT rollback --platform <p> [--to <v>]` | emergency game rollback |
+| `RT prune --dry-run` | which old game releases could be deleted |
+| `SN collaborator <user> pull` | add or change a playtester to read-only |
+| `SN tag-launcher <v> <commit>` / `SN publish-launcher <v>` / `SN verify-launcher <v>` / `SN promote-launcher <v>` | launcher releases |
+| `SN label-launcher <v>` | (re)label a launcher release and make it a test pre-release again (demote) |
+
 
 ## Status
 | Component | Status |

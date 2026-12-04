@@ -4,7 +4,14 @@ const tool = path.join(__dirname, "../../../Tools/ReleaseTool/release-tool.cjs")
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "rt-home-")), bucket = fs.mkdtempSync(path.join(os.tmpdir(), "rt-bucket-")), build = fs.mkdtempSync(path.join(os.tmpdir(), "rt-build-"));
 const run = (...a) => { const lines = execFileSync("node", [tool, ...a, "--config", home, "--remote", bucket], { encoding: "utf8" }).trim().split("\n").map(l => JSON.parse(l)); const r = lines.find(l => l.event === "result"); if (!r) throw new Error(JSON.stringify(lines)); return r; };
 fs.mkdirSync(path.join(build, "Data")); fs.writeFileSync(path.join(build, "Game.exe"), Buffer.alloc(3e6, 7)); fs.writeFileSync(path.join(build, "Data/a.bin"), require("crypto").randomBytes(5e6));
-console.log("keygen", run("keygen").keyId);
+const firstKey = run("keygen").keyId; console.log("keygen", firstKey);
+if (run("keygen").keyId !== firstKey) throw new Error("keygen must keep the existing key");
+// a missing private key is never replaced silently
+fs.renameSync(path.join(home, "release-key.pem"), path.join(home, "release-key.pem.bak"));
+let refused = false; try { run("keygen"); } catch { refused = true; }
+if (!refused) throw new Error("keygen replaced a missing key without --new");
+fs.renameSync(path.join(home, "release-key.pem.bak"), path.join(home, "release-key.pem"));
+if (run("keygen").keyId !== firstKey) throw new Error("restored key has another id");
 const p1 = run("prepare", "--platform", "windows", "--version", "0.1.0", "--build", build, "--launch", "Game.exe", "--title", "First"); console.log("prepare 0.1.0", p1.installSize, p1.updateDownloadBytes);
 console.log("publish", run("publish", "--platform", "windows", "--version", "0.1.0", "--notes", "hi").uploadedChunks);
 fs.writeFileSync(path.join(build, "Data/b.txt"), "new file");

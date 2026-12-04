@@ -9,7 +9,9 @@
 //   release "game-<version>" (prerelease):
 //       manifest-<platform>.json        signed manifest; every chunk has a location [asset key, byte offset]
 //       pack-<platform>-<n>.bin         new chunks of this release, gzip'd and concatenated (each well under 2 GiB)
-//   release "launcher-v<version>" (a normal release, so it is the repo's "latest"): launcher installers + update feed
+//   release "launcher-v<version>": launcher installers + update feed. Created as a pre-release (test build); once
+//                                  verified on real PCs, sn.sh promote-launcher makes it the repo's "latest" release,
+//                                  which is what installed launchers update to
 //
 // Downloads: the GitHub API answers an authenticated asset request with a redirect to a short-lived signed URL that
 // supports Range requests. The launcher downloads each chunk as a byte range of its pack, and resolves a new URL
@@ -91,7 +93,7 @@ export class GitHubStore implements Store {
     if (!rel && create) {
       const title = tag === CHANNELS_TAG ? "Release channels (managed by the Release Manager)" : tag.startsWith("game-") ? `Game ${tag.slice(5)}` : tag;
       res = await gh(this.repo, this.token, `/repos/${this.repo.owner}/${this.repo.repo}/releases`, { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ tag_name: tag, name: title, prerelease: !tag.startsWith("launcher-v"), body: tag === CHANNELS_TAG ? "Signed pointers the Scallywag Nights Launcher reads. Do not edit by hand." : "" }) });
+        body: JSON.stringify({ tag_name: tag, name: title, prerelease: true /* launcher-v* too: a launcher becomes the stable "latest" release only via sn.sh promote-launcher */, body: tag === CHANNELS_TAG ? "Signed pointers the Scallywag Nights Launcher reads. Do not edit by hand." : "" }) });
       if (!res.ok) throw new Error(`GitHub create release ${tag}: ${res.status} ${await res.text()}`);
       rel = await res.json() as Release;
     }

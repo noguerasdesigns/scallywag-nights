@@ -3,6 +3,7 @@
 # sign-in (never a token stored in the project). Usage: sn.sh <project> <command> [args]
 #   keygen                                    create the signing key once; copies the PUBLIC key to Builds/Release
 #   status                                    published game releases
+#   key-check                                 the signing key is present and its id matches the launchers (2680d59e1c2fcae1)
 #   publish-game <version> <build dir> [notes]   prepare + publish a Windows game release to the launcher channel
 #   install-test                                 install/update the live Windows release with the launcher's own code
 #                                                (into the APFS build image, no proxy: like a player's PC)
@@ -29,6 +30,9 @@ case "$CMD" in
     "${TOOL[@]}" keygen || fail keygen
     cp "$HOMEDIR/release-key.pub.pem" "$SRC/Builds/Release/release-key.pub.pem" || fail copy ;;
   status) "${TOOL[@]}" status --github "$REPO" || fail status ;;
+  key-check)
+    "${TOOL[@]}" keygen | grep -o '"keyId":"[0-9a-f]*"' || fail "no signing key (restore release-key.pem from the backup)"
+    grep -q "$(sed -n 2p "$HOMEDIR/release-key.pub.pem")" "$SRC/Distribution/launcher/release-key.pub.pem" && echo "matches the key compiled into the launcher" || fail "the key does not match Distribution/launcher/release-key.pub.pem" ;;
   publish-game)
     VER="$1"; BUILD="$2"; NOTES="${3:-}"
     "${TOOL[@]}" prepare --github "$REPO" --platform windows --version "$VER" --build "$BUILD" --launch ScallywagNights.exe --title "Scallywag Nights" || fail prepare
@@ -79,7 +83,8 @@ case "$CMD" in
     EXE=$(ls "$W"/launcher-windows/*.exe | grep -iv uninstall | head -1); DMG=$(ls "$W"/launcher-mac/*.dmg | head -1)
     "${TOOL[@]}" launcher --github "$REPO" --platform windows --version "$VER" --file "$EXE" --feed-dir "$W/launcher-windows" || fail "launcher windows"
     "${TOOL[@]}" launcher --github "$REPO" --platform mac --version "$VER" --file "$DMG" --feed-dir "$W/launcher-mac" || fail "launcher mac"
-    gh release edit "launcher-v$VER" -R "$REPO" --title "Scallywag Nights Launcher $VER" --latest || true ;;
+    # stays a labeled test pre-release: installed launchers only update to it after promote-launcher
+    bash "$0" "$SRC" label-launcher "$VER" || fail "label launcher-v$VER" ;;
   *) fail "unknown command $CMD" ;;
 esac
 say DONE

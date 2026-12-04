@@ -544,7 +544,7 @@ var init_github = __esm({
           res = await gh(this.repo, this.token, `/repos/${this.repo.owner}/${this.repo.repo}/releases`, {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ tag_name: tag, name: title, prerelease: !tag.startsWith("launcher-v"), body: tag === CHANNELS_TAG ? "Signed pointers the Scallywag Nights Launcher reads. Do not edit by hand." : "" })
+            body: JSON.stringify({ tag_name: tag, name: title, prerelease: true, body: tag === CHANNELS_TAG ? "Signed pointers the Scallywag Nights Launcher reads. Do not edit by hand." : "" })
           });
           if (!res.ok) throw new Error(`GitHub create release ${tag}: ${res.status} ${await res.text()}`);
           rel = await res.json();
@@ -1601,6 +1601,9 @@ async function main() {
     case "keygen": {
       fs7.mkdirSync(dir, { recursive: true, mode: 448 });
       const priv = path5.join(dir, "release-key.pem"), pub = path5.join(dir, "release-key.pub.pem");
+      if (!fs7.existsSync(priv) && fs7.existsSync(pub) && o.new !== "true")
+        throw new Error(`The release signing key ${priv} is missing but its public key is still in ${dir}. Restore release-key.pem from your backup (see SCALLYWAG_DISTRIBUTION_PROGRESS.md). Only if the key is truly lost, run keygen --new and ship a new launcher.`);
+      if (!fs7.existsSync(priv) && fs7.existsSync(pub)) fs7.renameSync(pub, pub + ".replaced-" + Date.now());
       if (!fs7.existsSync(priv)) {
         const k = generateKeyPair();
         fs7.writeFileSync(priv, k.privateKeyPem, { mode: 384 });
