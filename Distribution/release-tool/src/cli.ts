@@ -162,12 +162,17 @@ async function main() {
       const platform = platformOf(o); if (!o.version || !o.file) throw new Error("launcher needs --version and --file");
       const r = remote(o); const name = path.basename(o.file);
       const fileKey = `launcher/${platform}/${o.version}/${name}`;
-      await r.put(fileKey, fs.readFileSync(o.file));
+      if (r instanceof GitHubStore) await (r as GitHubStore).putFile(fileKey, o.file); else await r.put(fileKey, fs.readFileSync(o.file));
       const feed: string[] = [];
       if (o["feed-dir"]) for (const f of fs.readdirSync(o["feed-dir"]).sort((a, b) => Number(a.endsWith(".yml")) - Number(b.endsWith(".yml")))) {
         if (!/\.(yml|zip|exe|blockmap|dmg)$/.test(f) || f.startsWith("builder-")) continue;
         if (f.endsWith(".yml") && !/^latest(-mac)?\.yml$/.test(f)) continue;
-        await r.put(`launcher/${platform}/feed/${f}`, fs.readFileSync(path.join(o["feed-dir"], f))); feed.push(f);
+        // on GitHub the feed lives in the launcher-v<version> release itself (electron-updater reads the latest release)
+        const feedKey = r instanceof GitHubStore ? `launcher/${platform}/${o.version}/${f}` : `launcher/${platform}/feed/${f}`;
+        if (feedKey === fileKey) continue;
+        if (r instanceof GitHubStore) await (r as GitHubStore).putFile(feedKey, path.join(o["feed-dir"], f));
+        else await r.put(feedKey, fs.readFileSync(path.join(o["feed-dir"], f)));
+        feed.push(f);
         out({ event: "progress", stage: "upload", done: feed.length, total: 0, file: f });
       }
       // the feed's yml goes last so launchers never see an update whose files are not there yet

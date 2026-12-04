@@ -468,7 +468,8 @@ function tagAsset(key) {
   if (key === "news.json") return { tag: CHANNELS_TAG, asset: "news.json" };
   if (m = /^releases\/(mac|windows)\/([^/]+)\/manifest\.json$/.exec(key)) return { tag: gameTag(m[2]), asset: `manifest-${m[1]}.json` };
   if (m = /^packs\/([^/]+)\/([^/]+)$/.exec(key)) return { tag: m[1], asset: m[2] };
-  if (m = /^launcher\/(mac|windows)\/(.+)$/.exec(key)) return { tag: "launcher", asset: `${m[1]}-${m[2].replace(/\//g, "-")}` };
+  if (m = /^launcher\/(mac|windows)\/latest\.json$/.exec(key)) return { tag: CHANNELS_TAG, asset: `launcher-${m[1]}.json` };
+  if (m = /^launcher\/(mac|windows)\/(\d[^/]*)\/([^/]+)$/.exec(key)) return { tag: `launcher-v${m[2]}`, asset: m[3] };
   throw new Error("no GitHub location for key " + key);
 }
 async function gh(r, token, path6, init = {}) {
@@ -506,6 +507,7 @@ var init_github = __esm({
         if (m = /^archive-(mac|windows)-(.+)\.json$/.exec(asset)) return `channels/${m[1]}/archive/${m[2]}.json`;
         if (asset === "history.json") return "releases/history.json";
         if (asset === "news.json") return "news.json";
+        if (m = /^launcher-(mac|windows)\.json$/.exec(asset)) return `launcher/${m[1]}/latest.json`;
         return null;
       }
       if (tag.startsWith("game-")) {
@@ -1718,12 +1720,16 @@ async function main() {
       const r = remote(o);
       const name = path5.basename(o.file);
       const fileKey = `launcher/${platform}/${o.version}/${name}`;
-      await r.put(fileKey, fs7.readFileSync(o.file));
+      if (r instanceof GitHubStore) await r.putFile(fileKey, o.file);
+      else await r.put(fileKey, fs7.readFileSync(o.file));
       const feed = [];
       if (o["feed-dir"]) for (const f of fs7.readdirSync(o["feed-dir"]).sort((a, b) => Number(a.endsWith(".yml")) - Number(b.endsWith(".yml")))) {
         if (!/\.(yml|zip|exe|blockmap|dmg)$/.test(f) || f.startsWith("builder-")) continue;
         if (f.endsWith(".yml") && !/^latest(-mac)?\.yml$/.test(f)) continue;
-        await r.put(`launcher/${platform}/feed/${f}`, fs7.readFileSync(path5.join(o["feed-dir"], f)));
+        const feedKey = r instanceof GitHubStore ? `launcher/${platform}/${o.version}/${f}` : `launcher/${platform}/feed/${f}`;
+        if (feedKey === fileKey) continue;
+        if (r instanceof GitHubStore) await r.putFile(feedKey, path5.join(o["feed-dir"], f));
+        else await r.put(feedKey, fs7.readFileSync(path5.join(o["feed-dir"], f)));
         feed.push(f);
         out({ event: "progress", stage: "upload", done: feed.length, total: 0, file: f });
       }

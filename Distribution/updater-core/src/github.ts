@@ -35,7 +35,11 @@ export function tagAsset(key: string): { tag: string; asset: string } {
   if (key === "news.json") return { tag: CHANNELS_TAG, asset: "news.json" };
   if ((m = /^releases\/(mac|windows)\/([^/]+)\/manifest\.json$/.exec(key))) return { tag: gameTag(m[2]), asset: `manifest-${m[1]}.json` };
   if ((m = /^packs\/([^/]+)\/([^/]+)$/.exec(key))) return { tag: m[1], asset: m[2] };
-  if ((m = /^launcher\/(mac|windows)\/(.+)$/.exec(key))) return { tag: "launcher", asset: `${m[1]}-${m[2].replace(/\//g, "-")}` };
+  // launcher builds: every file of launcher <version> (both platforms' installers, update ZIP/EXE, blockmaps and
+  // electron-builder's latest*.yml) goes into the normal release "launcher-v<version>" under its own name, which is
+  // what electron-updater's private GitHub provider reads from the repo's latest release
+  if ((m = /^launcher\/(mac|windows)\/latest\.json$/.exec(key))) return { tag: CHANNELS_TAG, asset: `launcher-${m[1]}.json` };
+  if ((m = /^launcher\/(mac|windows)\/(\d[^/]*)\/([^/]+)$/.exec(key))) return { tag: `launcher-v${m[2]}`, asset: m[3] };
   throw new Error("no GitHub location for key " + key);
 }
 const keyOf = (tag: string, asset: string): string | null => {
@@ -45,6 +49,7 @@ const keyOf = (tag: string, asset: string): string | null => {
     if ((m = /^archive-(mac|windows)-(.+)\.json$/.exec(asset))) return `channels/${m[1]}/archive/${m[2]}.json`;
     if (asset === "history.json") return "releases/history.json";
     if (asset === "news.json") return "news.json";
+    if ((m = /^launcher-(mac|windows)\.json$/.exec(asset))) return `launcher/${m[1]}/latest.json`;
     return null;
   }
   if (tag.startsWith("game-")) {

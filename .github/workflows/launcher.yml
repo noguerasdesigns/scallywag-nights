@@ -1,9 +1,10 @@
 # Builds the Scallywag Nights Launcher installers on GitHub's Windows and macOS runners.
 # - Every push to the distribution branch that touches the launcher or update core: build and keep the installers as
 #   workflow artifacts (unsigned unless signing secrets exist).
-# - A tag launcher-vX.Y.Z: build, sign if possible, and publish to R2 (website download + self-update feed).
+# - A tag launcher-vX.Y.Z: the same, signed if possible. Publishing is done from the Mac afterwards
+#   (Tools/ReleaseTool/publish-launcher.sh downloads these artifacts with the gh CLI and the release tool uploads them
+#   to the launcher-vX.Y.Z release of the private distribution repo), so no publishing token lives in this repo.
 # Secrets (all optional, add in GitHub > Settings > Secrets > Actions):
-#   R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY   publish to the bucket
 #   MAC_CSC_LINK, MAC_CSC_KEY_PASSWORD                                  Developer ID Application certificate (.p12, base64)
 #   APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID                notarization
 #   WIN_CSC_LINK, WIN_CSC_KEY_PASSWORD                                  Windows code-signing certificate (optional)
@@ -74,15 +75,3 @@ jobs:
             Distribution/launcher/release/*.blockmap
             Distribution/launcher/release/latest*.yml
           if-no-files-found: error
-      - name: Publish to R2
-        if: startsWith(github.ref, 'refs/tags/launcher-v')
-        shell: bash
-        env:
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          FILE=$(ls release/*.exe release/*.dmg 2>/dev/null | grep -v blockmap | head -1)
-          node ../../Tools/ReleaseTool/release-tool.cjs launcher --platform ${{ matrix.platform }} --version "$VERSION" --file "$FILE" --feed-dir release --config "$RUNNER_TEMP"
