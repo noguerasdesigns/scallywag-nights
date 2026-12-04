@@ -3,14 +3,19 @@
 Read this first if you are resuming. Keep it current after every major task.
 
 ## Current phase
-GitHub Releases pipeline is live and tested on real builds (2026-12-03): game 0.1.0 and Launcher 1.0.0 published, a
-full install from GitHub verified on the Mac. Next: publish 0.1.1 and measure the update, a Windows hardware test of the
-launcher, then the Mac game build (signing + notarization).
+Windows and Mac editions live on GitHub Releases (2026-12-03): game 0.1.1 for both platforms, launcher 1.0.2 (test
+pre-release, signed self-updates), standalone Windows alpha zip. Releases repo moved to the free **ndbuilds**
+organization (playtesters get the Read role). Download page merged into ndbuilds main (Railway deploy pending check).
+Next: geezy360 tests launcher 1.0.2 on his Windows PC; then promote 1.0.2 to stable (sn.sh promote-launcher 1.0.2).
 
 ## Decisions (from Bob)
-- **Hosting: GitHub Releases** on the private repo `noguerasdesigns/scallywag-nights-releases` (release files only, never
+- **Hosting: GitHub Releases** on the private repo `ndbuilds/scallywag-nights-releases` (release files only, never
   source). Replaces Cloudflare R2 / Railway. The R2 code path stays in the tool but is unused.
-- Playtester access: each playtester is a **read-only collaborator** on the releases repo and signs in to the launcher
+- Playtester access: the releases repo lives in the free GitHub organization **ndbuilds** (moved from the personal
+  account 2026-12-03 so playtesters can have the Read role; org base permission Read). Add a playtester with
+  `sn.sh collaborator <user> pull`. geezy360: read. The Unity source stays private in noguerasdesigns/scallywag-nights.
+- GitHub App "Scallywag Nights Launcher" now owned by ndbuilds (same client id), installed on ndbuilds for the
+  releases repo only (installation 188864528). The old installation on the personal account has no repos left. and signs in to the launcher
   with the **GitHub App "Scallywag Nights Launcher"** (client id `Iv23liZmjvX8r8jjaK9y`, app id 6049536, device flow,
   contents read + issues write + metadata read, installed only on the releases repo). No personal token, signing key or
   admin credential is ever embedded in the launcher.
@@ -55,13 +60,17 @@ releases repo (private)
 ## Status
 | Component | Status |
 |---|---|
-| Update core + GitHub store/source | Done; 5 tests pass, incl. resume across expired signed URLs (fake GitHub, 0.4 s URL lifetime) |
-| Release tool | Done; smoke test passes; GitHub launcher feed mapping fixed 2026-12-03 |
-| Launcher CI (`.github/workflows/launcher.yml`) | Windows + Mac build on every push; tags build installers kept as artifacts (unsigned) |
-| Launcher 1.0.0 | Published: https://github.com/noguerasdesigns/scallywag-nights-releases/releases/tag/launcher-v1.0.0 |
-| Game 0.1.0 (Windows) | Published to the channel (1 pack, 1.52 GB of 3.16 GB) |
-| Windows alpha zip 0.1.0 | https://github.com/noguerasdesigns/scallywag-nights-releases/releases/tag/alpha-0.1.0-windows |
-| Mac game build, signing, notarization | Not started |
+| Update core + GitHub store/source | Done; tests pass on Linux and on a Windows runner; follows repo-move redirects |
+| Release tool | Done; smoke test passes, incl. signed launcher records |
+| Launcher CI (`launcher.yml`) | Windows NSIS + Mac universal DMG/ZIP on every push; Mac app ad-hoc signed (no Developer ID yet) |
+| Launcher Windows test (`launcher-windows-test.yml`) | Real Windows runner: unit tests (update verification), installer, install, shortcuts, launch, real GitHub sign-in code, browser opening, uninstall, full e2e. Passing on 513dafc |
+| Launcher 1.0.0 / 1.0.1 | Test pre-releases, superseded. They address the repo by its old owner and cannot download after the move: reinstall 1.0.2 |
+| Launcher 1.0.2 | Test pre-release: https://github.com/ndbuilds/scallywag-nights-releases/releases/download/launcher-v1.0.2/Scallywag-Nights-Launcher-1.0.2-windows.exe (Mac: ...-mac.dmg). Self-updates verified against signed records (tested on the published files: genuine accepted, tampered and wrong-version rejected) |
+| Game Windows 0.1.1 | Live; full 1.52 GB, update from 0.1.0 = 176 KB; install + update verified from GitHub on the Mac |
+| Game Mac 0.1.1 | Live; built and published through the Release Manager; 63.8 MB new upload (shares chunks with Windows); full 1.53 GB; install verified (787 files, 0 bad) |
+| Windows alpha zip 0.1.0 | https://github.com/ndbuilds/scallywag-nights-releases/releases/tag/alpha-0.1.0-windows (keep) |
+| Release Manager | Verified: Refresh, Build and Test (APFS image, Mac), Publish (mac 0.1.1). Scriptable with ReleaseManager.Run |
+| Website | ndbuilds PR #78 merged (f50b36b): static /scallywag-nights page, all links to GitHub assets, no Railway bandwidth |
 
 ## Test results
 - 2026-12-03 real install from GitHub on the Mac (no proxy), launcher install code: 0.1.0, 1.52 GB download, 3.16 GB
@@ -71,7 +80,8 @@ releases repo (private)
 - Not yet tested: launcher installers on Windows hardware, GitHub sign-in with a playtester account, real update size.
 
 ## Needs Bob
-1. GitHub usernames of playtesters (added as read collaborators on the releases repo).
-2. Windows test pass of the launcher installer.
-3. Mac: Developer ID certificate + `xcrun notarytool store-credentials scallywag-notary` before the Mac release.
+1. geezy360: install launcher 1.0.2 on Windows, sign in with GitHub, install and play. Then promote 1.0.2 to stable.
+2. Mac: test the 1.0.2 DMG and the game on a Mac (right-click > Open the first time; ad-hoc signed).
+3. Mac notarization (optional, removes the warning): Developer ID Application certificate in the keychain and
+   `xcrun notarytool store-credentials scallywag-notary`; the Release Manager then signs and notarizes Mac builds.
 4. Back up `/Volumes/ND Mobile/.scallywag-release/release-key.pem` somewhere safe and private.

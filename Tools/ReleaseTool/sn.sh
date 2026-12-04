@@ -9,6 +9,8 @@
 #   label-launcher <version>                     clear labels on a launcher release, drop optional blockmaps, mark it a
 #                                                test pre-release (use promote-launcher once it is verified on Windows)
 #   promote-launcher <version>                   mark a verified launcher release as the stable latest release
+#   set-repo                                     point the release settings (github.env) at the distribution repo
+#   verify-launcher <version>                    check the published launcher update records (genuine accepted, tampered rejected)
 #   list-releases                                every release asset (tag, prerelease, name, size, id), for audits
 #   collaborator <user> <pull|push>              set a playtester's access to the releases repo (pull = read-only)
 #   tag-launcher <version> <commit>              tag launcher-v<version> on the game repo, which starts the installer CI
@@ -51,6 +53,14 @@ case "$CMD" in
         gh api -X PATCH "repos/$REPO/releases/assets/$ID" -f label="$L" --jq .label || fail "label $NAME"
       done
     fi ;;
+  set-repo)
+    mkdir -p "$HOMEDIR"
+    if [ -f "$HOMEDIR/github.env" ] && grep -q '^GITHUB_REPO=' "$HOMEDIR/github.env"; then
+      sed -i '' "s#^GITHUB_REPO=.*#GITHUB_REPO=$REPO#" "$HOMEDIR/github.env" || fail set-repo
+    else echo "GITHUB_REPO=$REPO" >> "$HOMEDIR/github.env" || fail set-repo; fi
+    grep '^GITHUB_REPO=' "$HOMEDIR/github.env" ;;
+  verify-launcher)
+    T=$(gh auth token) node "$SRC/Tools/ReleaseTool/verify-launcher.cjs" "$1" || fail verify-launcher ;;
   list-releases)
     gh api "repos/$REPO/releases?per_page=100" --paginate --jq '.[] | .tag_name as $t | .prerelease as $p | .assets[] | [$t, $p, .name, .size, .id] | @tsv' | sort || fail list
     gh api "repos/$REPO" --jq '"repo: \(.full_name) private=\(.private) size=\(.size)KB"' || fail repo ;;
