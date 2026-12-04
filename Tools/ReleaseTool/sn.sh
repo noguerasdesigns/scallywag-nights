@@ -4,6 +4,9 @@
 #   keygen                                    create the signing key once; copies the PUBLIC key to Builds/Release
 #   status                                    published game releases
 #   publish-game <version> <build dir> [notes]   prepare + publish a Windows game release to the launcher channel
+#   install-test                                 install/update the live Windows release with the launcher's own code
+#                                                (into the APFS build image, no proxy: like a player's PC)
+#   tag-launcher <version> <commit>              tag launcher-v<version> on the game repo, which starts the installer CI
 #   publish-launcher <version>                   download the CI installers for tag launcher-v<version> and publish them
 set -u
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -24,6 +27,10 @@ case "$CMD" in
     "${TOOL[@]}" prepare --github "$REPO" --platform windows --version "$VER" --build "$BUILD" --launch ScallywagNights.exe --title "Scallywag Nights" || fail prepare
     if [ -n "$NOTES" ]; then "${TOOL[@]}" publish --github "$REPO" --platform windows --version "$VER" --notes "$NOTES" || fail publish
     else "${TOOL[@]}" publish --github "$REPO" --platform windows --version "$VER" || fail publish; fi ;;
+  install-test)
+    T=$(gh auth token) node "$SRC/Tools/ReleaseTool/install-test.cjs" /Volumes/SNBuild/install-test || fail install-test ;;
+  tag-launcher)
+    gh api "repos/$GAME_REPO/git/refs" -f ref="refs/tags/launcher-v$1" -f sha="$2" --jq .ref || fail "tag launcher-v$1" ;;
   publish-launcher)
     VER="$1"; W="$SRC/Builds/Release/launcher-$VER"; rm -rf "$W"; mkdir -p "$W"
     RUN=$(gh run list -R "$GAME_REPO" --workflow launcher.yml --branch "launcher-v$VER" --status success --limit 1 --json databaseId --jq '.[0].databaseId')

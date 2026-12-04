@@ -3,64 +3,75 @@
 Read this first if you are resuming. Keep it current after every major task.
 
 ## Current phase
-All components built and tested offline. Waiting on Bob for the accounts and the first real build (see "Needs Bob"). Then: first real release, a test update, the Windows test pass.
+GitHub Releases pipeline is live and tested on real builds (2026-12-03): game 0.1.0 and Launcher 1.0.0 published, a
+full install from GitHub verified on the Mac. Next: publish 0.1.1 and measure the update, a Windows hardware test of the
+launcher, then the Mac game build (signing + notarization).
 
-## Decisions (from Bob, 2026-12-03)
-- Game file hosting: **Cloudflare R2** (free tier: 10 GB storage, no egress fees). Bob must create the bucket and API token himself (card on file for R2, stays $0 at this size). Do not activate anything paid.
-- Mac signing: Bob **has an Apple Developer account**; set up Developer ID signing + notarization. Bob enters credentials himself (keychain profile via `xcrun notarytool store-credentials`); never type them for him.
-- Windows testing: Bob **has a Windows PC** to test on. Give him a checklist; do not claim Windows tests passed until he reports.
-- Website: work on a **branch of `noguerasdesigns/ndbuilds`** (the nd-builds.com Next.js 16 app, hosted on Zeabur, Supabase auth/DB, Upstash, Resend, Stripe). Open a PR; **do not merge or deploy** until Bob reviews. Do not touch other pages, client sites, demos or Stripe.
+## Decisions (from Bob)
+- **Hosting: GitHub Releases** on the private repo `noguerasdesigns/scallywag-nights-releases` (release files only, never
+  source). Replaces Cloudflare R2 / Railway. The R2 code path stays in the tool but is unused.
+- Playtester access: each playtester is a **read-only collaborator** on the releases repo and signs in to the launcher
+  with the **GitHub App "Scallywag Nights Launcher"** (client id `Iv23liZmjvX8r8jjaK9y`, app id 6049536, device flow,
+  contents read + issues write + metadata read, installed only on the releases repo). No personal token, signing key or
+  admin credential is ever embedded in the launcher.
+- Website PR #78 (ndbuilds branch `scallywag-nights`) is optional now; still a draft, do not merge or deploy without Bob.
+- Mac signing: Bob has an Apple Developer account; he enters credentials himself (`xcrun notarytool store-credentials scallywag-notary`).
+- Never publish unfinished development changes without Bob's approval. Never commit from the device shell.
 
 ## Environment facts
-- Unity 6000.6.9f1 (HDRP), project on ND Mobile: `/Volumes/ND Mobile/scallywag-nights-unity`. Installed build modules: **MacStandaloneSupport, WebGLSupport only**. Windows Build Support (Mono) must be added (Unity Hub > Installs > 6000.6.9f1 > Add modules, or Hub CLI `install-modules -m windows-mono`).
-- Existing Mac build: `Builds/macOS/Scallywag Nights.app`, 1.6 GB (Nov 12). Bundle id is still the template default `com.Unity-Technologies.com.unity.template.hdrp-blank`; product "Scallywag Nights", company "Nogueras Designs", version 0.1.0. Change the bundle id to something like `com.noguerasdesigns.scallywagnights` before signing (changing it moves PlayerPrefs/saves to a new folder: handle migration).
-- Single scene: `Assets/ScallywagNights/Scenes/Miami2099.unity`. 3.5 GB Assets, 651 MB StreamingAssets. Addressables not installed.
-- Git: game repo `noguerasdesigns/scallywag-nights`. Work branch for the game is `arena` (pushed as `wip/arena-cut`). Distribution work is on branch **`distribution`**. Backup branch `backup/pre-distribution-2026-12-03` = 00b9533.
-- Never commit from the device shell; commit from the cloud container clone.
+- Unity 6000.6.9f1 (HDRP), project on ND Mobile (exFAT): `/Volumes/ND Mobile/scallywag-nights-unity`. Windows Build
+  Support (Mono) installed. Single scene `Assets/ScallywagNights/Scenes/Miami2099.unity`.
+- **exFAT breaks Unity's player build** (macOS "._" AppleDouble files in Library/Bee and Temp/BurstOutput). Builds run
+  from a copy inside an APFS sparse image on ND Mobile: `/Volumes/ND Mobile/.sn-build.sparsebundle`, mounted at
+  `/Volumes/SNBuild` (project copy at `/Volumes/SNBuild/proj`). `ReleaseAutomation.BuildWindowsApfs <version>` rsyncs
+  the project in, runs Unity in batch mode (`BuildWindowsCli`), and zips to `Builds/Release/ScallywagNights-<v>-windows.zip`.
+  Log: `Builds/Release/apfs.log`.
+- Git: game repo `noguerasdesigns/scallywag-nights`. Game work on `arena`; distribution work on **`distribution`**.
+  Backup branch `backup/pre-distribution-2026-12-03`.
+- This cloud session cannot create GitHub releases or push tags. Release steps that need that run on the Mac with the
+  gh CLI's own sign-in via `ReleaseAutomation.Sn "<command>"` -> `Tools/ReleaseTool/sn.sh` (log `Builds/Release/sn-<command>.log`).
+- Release settings folder (Mac only): `/Volumes/ND Mobile/.scallywag-release` (`release-key.pem` private signing key:
+  **back it up**; `release-key.pub.pem`; `staging/`). Key id `2680d59e1c2fcae1`; public key committed at
+  `Distribution/launcher/release-key.pub.pem`.
 
-## Architecture
+## Architecture (GitHub)
 ```
-Unity (Mac)                      Cloudflare R2 (private bucket)             nd-builds.com (Next.js, Zeabur)
-Scallywag > Release Manager      chunks/<aa>/<sha256>.gz (immutable)        /scallywag-nights           public page
-  build Win + Mac                releases/<plat>/<ver>/manifest.json (sig)  /scallywag-nights/admin     admin dashboard
-  release-tool prepare  ───────► releases/history.json (signed)             /api/scallywag/*            auth, signed URLs,
-  (staging on ND Mobile)         channels/<plat>/latest.json (signed)          stats, feedback, releases
-  release-tool publish           launcher/<plat>/... installers + feed     Supabase: sn_* tables (playtesters,
-                                                                              invites, downloads, installs, feedback)
-Launcher (Electron, Win + Mac): login (Supabase auth, same account as site) -> asks the site for short-lived presigned
-R2 URLs -> verifies Ed25519 signatures -> downloads only missing chunks -> assembles new version in .staging ->
-verifies SHA-256 of every file -> atomic switch of state.json -> keeps previous version for rollback.
+releases repo (private)
+  release "channels" (prerelease)      latest-<plat>.json, archive-<plat>-<v>.json, history.json, news.json (all signed)
+  release "game-<v>" (prerelease)      manifest-<plat>.json (signed) + pack-<plat>-<n>.bin (gzip'd chunks, <= 1.5 GiB each)
+  release "launcher-v<v>" (latest)     installers + electron-updater feed (latest.yml, latest-mac.yml, blockmaps)
+  release "alpha-<v>-<plat>"           standalone zip builds for testers without the launcher
 ```
-- **Chunking**: FastCDC content-defined chunks (min 512 KB, avg 2 MB, max 8 MB), gzip'd, content-addressed and shared across releases and platforms. A 5 KB edit inside a 24 MB data file -> 2.1 MB download (test).
-- **Signing**: Ed25519 over canonical JSON (sorted keys). Private key lives only on ND Mobile at `/Volumes/ND Mobile/.scallywag-release/release-key.pem` (to be generated by the Release Manager; back it up). Public key compiled into the launcher.
-- **Install folder**: `state.json`, `versions/<v>/`, `versions/<v>.manifest.json`, `.staging/`, `.cache/`. Saves and settings are in Unity's per-user locations (Application.persistentDataPath / PlayerPrefs), never in the install folder.
+- Launcher: GitHub device-flow sign-in -> reads signed channel -> downloads only missing chunks as byte ranges of packs
+  through short-lived signed URLs (re-resolved when they expire) -> verifies every file's SHA-256 -> atomic switch ->
+  keeps the previous version for rollback. Self-update: electron-updater private GitHub provider (latest release).
+- Chunking: FastCDC (min 512 KB, avg 2 MB, max 8 MB), SHA-256, gzip. Signing: Ed25519 over canonical JSON.
 
-## Components and status
-| Component | Path | Status |
-|---|---|---|
-| Update core (chunker, manifests, signing, R2 SigV4 client, publish/rollback/prune, installer with resume/repair/rollback) | `Distribution/updater-core` | Done, 4 tests pass (`npm test`) |
-| Release tool CLI (keygen, status, prepare, publish, rollback, prune, launcher, diff) | `Distribution/release-tool` to `Tools/ReleaseTool/release-tool.cjs` | Done, smoke test passes (`npm test`) |
-| Launcher (Electron): login, install/update/pause/resume, verify+repair, local rollback, uninstall, change location, graphics options, news, notes, gallery, bug reports, opt-in usage, self-update | `Distribution/launcher` | Done, e2e test passes under Xvfb (`xvfb-run node test/e2e.cjs`) |
-| Launcher installers | `.github/workflows/launcher.yml` (Windows NSIS + macOS universal DMG/ZIP; tag `launcher-vX.Y.Z` publishes to R2) | macOS CI build passed (unsigned). Windows CI fixed (build.mjs path), re-running |
-| Website + APIs + admin + Supabase migration | ndbuilds branch `scallywag-nights`, draft PR https://github.com/noguerasdesigns/ndbuilds/pull/78 | Done; tsc + eslint clean; dev-server smoke test passed; not merged |
-| Unity Release Manager (Scallywag > Release Manager) + Mac signing/notarization + launcher args | `Assets/ScallywagNights/Editor/Release/ReleaseManager.cs`, `Distribution/mac/game.entitlements`, `Runtime/Game/LauncherArgs.cs` | Written, copied to the device; **not compiled yet (Unity closed)** |
+## Release commands (Mac, via `ReleaseAutomation.Sn`)
+- `keygen` (done), `status`, `publish-game <v> <build dir> [notes]`, `install-test`, `tag-launcher <v> <commit>`,
+  `publish-launcher <v>` (downloads the CI artifacts of tag launcher-v<v> and uploads them).
+- Known limit: Sn splits its argument on spaces, so notes are one word. Use the Release Manager window for real notes.
+
+## Status
+| Component | Status |
+|---|---|
+| Update core + GitHub store/source | Done; 5 tests pass, incl. resume across expired signed URLs (fake GitHub, 0.4 s URL lifetime) |
+| Release tool | Done; smoke test passes; GitHub launcher feed mapping fixed 2026-12-03 |
+| Launcher CI (`.github/workflows/launcher.yml`) | Windows + Mac build on every push; tags build installers kept as artifacts (unsigned) |
+| Launcher 1.0.0 | Published: https://github.com/noguerasdesigns/scallywag-nights-releases/releases/tag/launcher-v1.0.0 |
+| Game 0.1.0 (Windows) | Published to the channel (1 pack, 1.52 GB of 3.16 GB) |
+| Windows alpha zip 0.1.0 | https://github.com/noguerasdesigns/scallywag-nights-releases/releases/tag/alpha-0.1.0-windows |
+| Mac game build, signing, notarization | Not started |
 
 ## Test results
-- 2026-12-03 updater-core: full release cycle test passes: install 31.8 MB, incremental update 2.1 MB (6.7%), interrupted download resumed, corrupt + missing file repaired (only damaged files' chunks fetched), publisher rollback switches to the kept version with no download, tampered and foreign-key-signed channel rejected, revoked access refused without touching the installed game, uninstall. Pause/resume test passes.
-- 2026-12-03 release-tool smoke: keygen, prepare/publish 0.1.0, 0.2.0 update = 28 bytes for a 1-file change, status, rollback.
-- 2026-12-03 launcher e2e (Linux/Xvfb, mock site): wrong password rejected, consent prompt, install 30 MB, Play starts the game with display args, update 0.2.0 found by Check for updates and installed automatically (2 chunk downloads, 200 KB of 30 MB), damaged file repaired, bug report and telemetry sent. Screenshots in the session.
-- 2026-12-03 website: tsc/eslint clean; dev server: page renders, unauthenticated files=401, download redirects to sign in, admin redirects to /login, admin API 401.
-- Not yet tested: real R2, real Unity builds, Windows hardware, macOS launcher run, signing/notarization, website against real Supabase.
+- 2026-12-03 real install from GitHub on the Mac (no proxy), launcher install code: 0.1.0, 1.52 GB download, 3.16 GB
+  installed in 337 s, 786 files verified, 0 bad.
+- 2026-12-03 fake-GitHub tests: install with expired-URL recovery, incremental update about 2.5 MB of 21 MB, rollback,
+  prune, read-only token cannot write.
+- Not yet tested: launcher installers on Windows hardware, GitHub sign-in with a playtester account, real update size.
 
-## Needs Bob (only these)
-1. Open Unity (needed for compiling and building).
-2. Cloudflare: create R2 bucket `scallywag-nights` + an R2 API token (Object Read & Write, that bucket only). Put the 4 values in the Zeabur env and in `/Volumes/ND Mobile/.scallywag-release/r2.env` (instructions in the Release Manager).
-3. Apple: `xcrun notarytool store-credentials scallywag-notary` (he types the app-specific password), Developer ID Application certificate in the login keychain.
-4. Windows test pass with the checklist.
-5. Review and merge the website PR; run the Supabase migration.
-
-## Next required action
-Bob: open Unity, then Scallywag > Release Manager > "Set up release key"; R2 bucket + token; Apple notary profile; Windows module; run the migration and set the Zeabur env on the PR branch. Claude then: compile + fix the Release Manager, commit release-key.pub.pem, tag launcher-v1.0.0, Build and Test 0.2.0, publish, small test update, report sizes.
-
-## Known issues
-- Game-side (separate work): menu/Proph default + Christmas decorations deployed to the device but uncompiled (Unity closed).
+## Needs Bob
+1. GitHub usernames of playtesters (added as read collaborators on the releases repo).
+2. Windows test pass of the launcher installer.
+3. Mac: Developer ID certificate + `xcrun notarytool store-credentials scallywag-notary` before the Mac release.
+4. Back up `/Volumes/ND Mobile/.scallywag-release/release-key.pem` somewhere safe and private.
