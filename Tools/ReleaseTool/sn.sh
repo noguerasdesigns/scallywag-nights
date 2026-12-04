@@ -6,6 +6,9 @@
 #   publish-game <version> <build dir> [notes]   prepare + publish a Windows game release to the launcher channel
 #   install-test                                 install/update the live Windows release with the launcher's own code
 #                                                (into the APFS build image, no proxy: like a player's PC)
+#   label-launcher <version>                     clear labels on a launcher release, drop optional blockmaps, mark it a
+#                                                test pre-release (use promote-launcher once it is verified on Windows)
+#   promote-launcher <version>                   mark a verified launcher release as the stable latest release
 #   tag-launcher <version> <commit>              tag launcher-v<version> on the game repo, which starts the installer CI
 #   publish-launcher <version>                   download the CI installers for tag launcher-v<version> and publish them
 set -u
@@ -29,6 +32,22 @@ case "$CMD" in
     else "${TOOL[@]}" publish --github "$REPO" --platform windows --version "$VER" || fail publish; fi ;;
   install-test)
     T=$(gh auth token) node "$SRC/Tools/ReleaseTool/install-test.cjs" /Volumes/SNBuild/install-test || fail install-test ;;
+  label-launcher|promote-launcher)
+    VER="$1"; TAG="launcher-v$VER"
+    if [ "$CMD" = promote-launcher ]; then
+      gh release edit "$TAG" -R "$REPO" --prerelease=false --latest --title "Scallywag Nights Launcher $VER" || fail promote
+    else
+      gh release edit "$TAG" -R "$REPO" --prerelease --latest=false --title "Scallywag Nights Launcher $VER (test build, not yet verified on Windows)" --notes-file "$SRC/Tools/ReleaseTool/launcher-notes.md" || fail edit
+      for a in $(gh release view "$TAG" -R "$REPO" --json assets --jq '.assets[].name' | grep '\.blockmap$'); do gh release delete-asset "$TAG" "$a" -R "$REPO" -y || fail "delete $a"; done
+      gh api "repos/$REPO/releases/tags/$TAG" --jq '.assets[] | "\(.id) \(.name)"' | while read -r ID NAME; do
+        case "$NAME" in
+          *-windows.exe) L="WINDOWS INSTALLER - $NAME" ;;
+          *-mac.dmg) L="MAC INSTALLER - $NAME" ;;
+          *) L="update data, do not download - $NAME" ;;
+        esac
+        gh api -X PATCH "repos/$REPO/releases/assets/$ID" -f label="$L" --jq .label || fail "label $NAME"
+      done
+    fi ;;
   tag-launcher)
     gh api "repos/$GAME_REPO/git/refs" -f ref="refs/tags/launcher-v$1" -f sha="$2" --jq .ref || fail "tag launcher-v$1" ;;
   publish-launcher)

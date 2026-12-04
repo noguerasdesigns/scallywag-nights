@@ -4,14 +4,19 @@ const { execFileSync } = require("child_process"); const fs = require("fs"); con
 const mockSite = require("./mock-site.cjs");
 const root = path.join(__dirname, ".."); const tool = path.join(root, "../../Tools/ReleaseTool/release-tool.cjs");
 const tmp = n => fs.mkdtempSync(path.join(os.tmpdir(), "lt-" + n + "-"));
-const shots = process.env.SHOTS || "/tmp/launcher-shots"; fs.mkdirSync(shots, { recursive: true });
+const shots = process.env.SHOTS || path.join(os.tmpdir(), "launcher-shots"); fs.mkdirSync(shots, { recursive: true });
 const cfg = tmp("cfg"), bucket = tmp("bucket"), build = tmp("build"), home = tmp("home");
 const rt = (...a) => JSON.parse(execFileSync("node", [tool, ...a, "--config", cfg, "--remote", bucket], { encoding: "utf8" }).trim().split("\n").pop());
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
   rt("keygen");
-  fs.writeFileSync(path.join(build, "Game.exe"), `#!/bin/sh\necho "$@" > "${home}/played.txt"\nsleep 3\n`, { mode: 0o755 });
+  if (process.platform === "win32") {
+    // a real Windows game stand-in: records the arguments it was started with, like the shell script below
+    const cs = path.join(build, "..", "Game.cs");
+    fs.writeFileSync(cs, 'using System; using System.IO; class G { static void Main(string[] a) { File.WriteAllText(Environment.GetEnvironmentVariable("SN_PLAYED"), string.Join(" ", a)); System.Threading.Thread.Sleep(3000); } }');
+    execFileSync(path.join(process.env.WINDIR, "Microsoft.NET", "Framework64", "v4.0.30319", "csc.exe"), ["/nologo", "/target:winexe", "/out:" + path.join(build, "Game.exe"), cs], { stdio: "inherit" });
+  } else fs.writeFileSync(path.join(build, "Game.exe"), `#!/bin/sh\necho "$@" > "${home}/played.txt"\nsleep 3\n`, { mode: 0o755 });
   fs.mkdirSync(path.join(build, "Game_Data")); const big = crypto.randomBytes(30e6); fs.writeFileSync(path.join(build, "Game_Data/data.unity3d"), big);
   fs.writeFileSync(path.join(build, "Game_Data/boot.config"), "v1");
   rt("prepare", "--platform", "windows", "--version", "0.1.0", "--build", build, "--launch", "Game.exe", "--title", "First playtest");
@@ -19,7 +24,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   execFileSync("node", [path.join(root, "build.mjs")], { env: { ...process.env, SN_RELEASE_PUBKEY_FILE: path.join(cfg, "release-key.pub.pem") }, stdio: "inherit" });
   const site = await mockSite(bucket);
-  const app = await electron.launch({ executablePath: require(path.join(root, "node_modules/electron")), args: ["--no-sandbox", root], env: { ...process.env, SN_SITE: site.url, HOME: home, XDG_CONFIG_HOME: path.join(home, ".config") } });
+  const app = await electron.launch({ executablePath: require(path.join(root, "node_modules/electron")), args: ["--no-sandbox", root], env: { ...process.env, SN_SITE: site.url, HOME: home, XDG_CONFIG_HOME: path.join(home, ".config"), SN_PLAYED: path.join(home, "played.txt") } });
   const page = await app.firstWindow(); await page.setViewportSize?.({ width: 1280, height: 760 }).catch(() => {});
   page.on("console", m => { if (m.type() === "error") console.log("console:", m.text()); });
   await page.waitForSelector("#login:not([hidden])"); await sleep(800);
@@ -58,7 +63,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await page.click("#tabs button[data-tab=home]"); await sleep(600); await page.screenshot({ path: `${shots}/7-home-updated.png` });
 
   // damage a file, verify + repair from Settings
-  const inst = path.join(home, "Games/Scallywag Nights/versions/0.2.0/Game_Data/data.unity3d"); const d = fs.readFileSync(inst); d[5] ^= 1; fs.writeFileSync(inst, d);
+  const installRoot = process.platform === "win32" ? path.join(process.env.LOCALAPPDATA, "Scallywag Nights", "Game") : path.join(home, "Games/Scallywag Nights");
+  const inst = path.join(installRoot, "versions/0.2.0/Game_Data/data.unity3d"); const d = fs.readFileSync(inst); d[5] ^= 1; fs.writeFileSync(inst, d);
   await page.click("#tabs button[data-tab=settings]"); await sleep(400);
   await page.click("#btn-verify");
   await page.waitForFunction(() => /Repaired|intact/.test(document.querySelector("#maint-msg").textContent), null, { timeout: 60000 });

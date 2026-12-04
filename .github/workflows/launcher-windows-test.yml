@@ -1,0 +1,99 @@
+# Tests the Scallywag Nights Launcher on a real Windows machine (GitHub's windows-latest runner):
+# 1. update core tests on NTFS: install, incremental update, resume across expired GitHub URLs, repair, rollback
+# 2. the real NSIS installer: file type, silent install, shortcuts, the installed app starts and shows its window
+#    (screenshot), it reaches GitHub's device sign-in, silent uninstall
+# 3. the launcher end to end against a local test server: install, play (a real Windows game stand-in records its
+#    launch arguments), automatic update, verify + repair, bug report
+# What it cannot test (needs a playtester's PC): signing in with a real GitHub account, downloading the real game from
+# the private repo, and running the real Unity game on a GPU.
+name: Launcher Windows test
+on:
+  push:
+    branches: [distribution]
+    paths: ["Distribution/launcher/**", "Distribution/updater-core/**", ".github/workflows/launcher-windows-test.yml"]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          sparse-checkout: |
+            Distribution
+            Tools/ReleaseTool
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Update core tests (Windows file system)
+        working-directory: Distribution/updater-core
+        run: |
+          npm ci
+          npm test
+
+      - name: Build the installer
+        working-directory: Distribution/launcher
+        shell: bash
+        run: |
+          npm ci
+          export CSC_IDENTITY_AUTO_DISCOVERY=false
+          npm run dist:win
+          ls -la release
+
+      - name: Installer, install, launch, uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $shots = "$env:RUNNER_TEMP\shots"; New-Item -ItemType Directory -Force $shots | Out-Null
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          function Shot($name) { $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bmp.Save("$shots\$name.png"); $g.Dispose(); $bmp.Dispose() }
+
+          $setup = Get-ChildItem Distribution/launcher/release -Filter *.exe | Where-Object { $_.Name -notlike "*uninstall*" } | Select-Object -First 1
+          Write-Host "installer: $($setup.Name) ($([math]::Round($setup.Length / 1MB, 1)) MB)"
+          if ($setup.Extension -ne ".exe") { throw "installer is not an .exe" }
+          $head = [System.IO.File]::ReadAllBytes($setup.FullName)[0..1]; if ([System.Text.Encoding]::ASCII.GetString($head) -ne "MZ") { throw "installer is not a Windows executable" }
+          $assoc = cmd /c assoc .exe; Write-Host "association: $assoc"
+
+          $p = Start-Process $setup.FullName -ArgumentList "/S" -PassThru -Wait
+          Write-Host "installer exit code $($p.ExitCode)"; if ($p.ExitCode -ne 0) { throw "installer failed" }
+          $app = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter "Scallywag Nights.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$app) { throw "Scallywag Nights.exe was not installed under $env:LOCALAPPDATA\Programs" }
+          Write-Host "installed: $($app.FullName)"
+          $startMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Scallywag Nights.lnk"
+          $desktop = Join-Path ([Environment]::GetFolderPath("Desktop")) "Scallywag Nights.lnk"
+          foreach ($l in @($startMenu, $desktop)) { if (!(Test-Path $l)) { throw "missing shortcut $l" } ; $t = (New-Object -ComObject WScript.Shell).CreateShortcut($l).TargetPath; Write-Host "shortcut $l -> $t"; if ($t -ne $app.FullName) { throw "shortcut points to $t" } }
+
+          # start it exactly as a double-click on the shortcut would
+          Start-Process $startMenu
+          $win = $null
+          for ($i = 0; $i -lt 60 -and !$win; $i++) { Start-Sleep 1; $win = Get-Process "Scallywag Nights" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle } | Select-Object -First 1 }
+          if (!$win) { Shot "launch-failed"; throw "the launcher window never appeared" }
+          Write-Host "window: '$($win.MainWindowTitle)'"
+          Start-Sleep 12; Shot "installed-launcher"
+          $alive = Get-Process "Scallywag Nights" -ErrorAction SilentlyContinue; if (!$alive) { throw "the launcher closed by itself" }
+          Get-Process "Scallywag Nights" | Stop-Process -Force; Start-Sleep 2
+
+          $un = Get-ChildItem $app.DirectoryName -Filter "Uninstall*.exe" | Select-Object -First 1
+          Start-Process $un.FullName -ArgumentList "/S" -Wait; Start-Sleep 5
+          if (Test-Path $app.FullName) { throw "uninstall left the launcher behind" }
+          if (Test-Path $startMenu) { throw "uninstall left the Start menu shortcut" }
+          Write-Host "INSTALLER TEST OK"
+
+      - name: Launcher end to end (local test server)
+        working-directory: Distribution/launcher
+        shell: bash
+        env:
+          SHOTS: ${{ runner.temp }}\shots
+        run: |
+          npm i --no-save playwright-core@1
+          echo '{}' > "$RUNNER_TEMP/sitemode.json"
+          SN_DISTRIBUTION_FILE="$RUNNER_TEMP/sitemode.json" node test/e2e.cjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-test-screenshots
+          path: ${{ runner.temp }}\shots
