@@ -2,6 +2,7 @@
 import { app, BrowserWindow, clipboard, dialog, ipcMain, shell } from "electron";
 import { openInBrowser } from "./open-link";
 import { autoUpdater } from "electron-updater";
+import * as crypto from "crypto";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
@@ -210,7 +211,10 @@ app.whenReady().then(async () => {
   }));
   ipcMain.handle("open-site", guard(async (p: string) => { await openInBrowser(SITE + (p.startsWith("/") ? p : "/scallywag-nights")); return true; }));
   ipcMain.handle("show-folder", guard(async () => { const t = await installer.launchTarget(); if (t) shell.showItemInFolder(t); else await shell.openPath(settings.installDir); return true; }));
-  ipcMain.handle("restart-to-update", guard(async () => { autoUpdater.quitAndInstall(); return true; }));
+  ipcMain.handle("restart-to-update", guard(async () => {
+    if (!verifiedLauncherUpdate) throw new Error("This launcher update could not be verified, so it was not installed.");
+    autoUpdater.quitAndInstall(); return true;
+  }));
 
   // remembered sign-in, then a first check; afterwards check every 30 minutes
   if (github ? await github.restore() : await site.restore()) void check();
@@ -223,13 +227,39 @@ app.whenReady().then(async () => {
     // prereleases, so they never look like launcher updates. The player's own token reads it.
     if (github) autoUpdater.setFeedURL({ provider: "github", owner: github.cfg.owner, repo: github.cfg.repo, private: true, token: github.token ?? undefined } as any);
     else autoUpdater.setFeedURL({ provider: "generic", url: `${SITE}/api/scallywag/launcher/feed/${platform}` });
-    autoUpdater.autoDownload = true; autoUpdater.autoInstallOnAppQuit = true;
-    autoUpdater.on("update-downloaded", info => send("launcher-update", { version: info.version }));
+    // a downloaded launcher update is installed only after it matches the record signed with the release key
+    // (verifyLauncherUpdate): anyone who can edit the GitHub release cannot get other players to install their file
+    autoUpdater.autoDownload = true; autoUpdater.autoInstallOnAppQuit = false;
+    autoUpdater.on("update-downloaded", async info => {
+      if (await verifyLauncherUpdate(info as { version: string; downloadedFile?: string })) {
+        verifiedLauncherUpdate = info.version; autoUpdater.autoInstallOnAppQuit = true;
+        send("launcher-update", { version: info.version });
+      } else console.warn(`launcher update ${info.version} does not match the signed release record: not installing it`);
+    });
     autoUpdater.on("error", () => undefined);
     const tick = () => autoUpdater.checkForUpdates().catch(() => undefined);
     void tick(); setInterval(tick, 2 * 60 * 60 * 1000);
   }
 });
+
+// ------------------------------------------------------------------ launcher self-update verification
+let verifiedLauncherUpdate: string | null = null;
+/** The release tool publishes launcher/<platform>/latest.json, signed with the release key, listing the SHA-512 of
+ *  every launcher file of that version. The downloaded update must be one of them. nd-builds.com feeds are not checked. */
+async function verifyLauncherUpdate(info: { version: string; downloadedFile?: string }): Promise<boolean> {
+  if (!github) return true;
+  try {
+    if (!info.downloadedFile || !TRUSTED_KEYS.length) return false;
+    const src = new GitHubSource({ owner: github.cfg.owner, repo: github.cfg.repo }, async () => github.token ?? "");
+    const key = `launcher/${platform}/latest.json`;
+    const url = (await src.resolve([key]))[key]; if (!url) return false;
+    const res = await fetch(url); if (!res.ok) return false;
+    const doc = verify<{ version: string; files?: { name: string; sha512: string }[] }>(await res.json() as never, TRUSTED_KEYS);
+    if (doc.version !== info.version || !doc.files?.length) return false;
+    const sha = crypto.createHash("sha512").update(await fs.promises.readFile(info.downloadedFile)).digest("base64");
+    return doc.files.some(f => f.sha512 === sha);
+  } catch { return false; }
+}
 
 app.on("window-all-closed", () => { if (!gameRunning) app.quit(); });
 app.on("activate", () => { if (!win) createWindow(); });

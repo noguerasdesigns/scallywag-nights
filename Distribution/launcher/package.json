@@ -1,7 +1,7 @@
 {
   "name": "scallywag-nights-launcher",
   "productName": "Scallywag Nights Launcher",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Installs, updates and launches Scallywag Nights: Miami 2099.",
   "author": "Nogueras Designs",
   "private": true,

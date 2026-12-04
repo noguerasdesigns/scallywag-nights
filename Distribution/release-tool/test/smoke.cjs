@@ -13,4 +13,19 @@ if (p2.updateDownloadBytes > 1000) throw new Error("update should be tiny");
 run("publish", "--platform", "windows", "--version", "0.2.0");
 const st = run("status"); console.log("live", st.channels.windows.version, "history", st.history.releases.map(r => r.version + ":" + r.status).join(" "));
 console.log("rollback ->", run("rollback", "--platform", "windows").channel.version);
+// launcher: the signed record lists the SHA-512 of the installer and the update files (what launchers check before
+// installing a self-update); a record signed with another key, or a tampered file, does not verify
+const feed = fs.mkdtempSync(path.join(os.tmpdir(), "rt-feed-"));
+fs.writeFileSync(path.join(feed, "Launcher-1.2.0-windows.exe"), Buffer.alloc(4000, 3)); fs.writeFileSync(path.join(feed, "latest.yml"), "version: 1.2.0\n");
+run("launcher", "--platform", "windows", "--version", "1.2.0", "--file", path.join(feed, "Launcher-1.2.0-windows.exe"), "--feed-dir", feed);
+const rec = JSON.parse(fs.readFileSync(path.join(bucket, "launcher/windows/latest.json"), "utf8"));
+const { verify } = require("../../updater-core/build/src/signing.js");
+const pub = fs.readFileSync(path.join(home, "release-key.pub.pem"), "utf8");
+const doc = verify(rec, [pub]);
+const sha = require("crypto").createHash("sha512").update(fs.readFileSync(path.join(feed, "Launcher-1.2.0-windows.exe"))).digest("base64");
+if (doc.version !== "1.2.0" || !doc.files.some(f => f.sha512 === sha)) throw new Error("launcher record does not list the installer");
+const other = require("../../updater-core/build/src/signing.js").generateKeyPair();
+let rejected = false; try { verify(rec, [other.publicKeyPem]); } catch { rejected = true; }
+if (!rejected) throw new Error("record verified with a foreign key");
+console.log("launcher record signed, lists", doc.files.map(f => f.name).join(", "));
 console.log("OK");

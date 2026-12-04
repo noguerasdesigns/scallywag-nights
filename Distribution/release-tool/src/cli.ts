@@ -176,7 +176,13 @@ async function main() {
         out({ event: "progress", stage: "upload", done: feed.length, total: 0, file: f });
       }
       // the feed's yml goes last so launchers never see an update whose files are not there yet
-      await r.put(`launcher/${platform}/latest.json`, Buffer.from(JSON.stringify({ platform, version: o.version, file: fileKey, size: fs.statSync(o.file).size, publishedAt: new Date().toISOString() })));
+      // signed record of this launcher version: launchers install a self-update only if its SHA-512 is listed here
+      const keys = loadKeys(dir);
+      const sha512 = (f: string) => require("crypto").createHash("sha512").update(fs.readFileSync(f)).digest("base64") as string;
+      const files = [o.file, ...feed.filter(f => !f.endsWith(".yml") && !f.endsWith(".blockmap")).map(f => path.join(o["feed-dir"], f))]
+        .filter((f, i, a) => a.indexOf(f) === i).map(f => ({ name: path.basename(f), size: fs.statSync(f).size, sha512: sha512(f) }));
+      const record = { platform, version: o.version, file: fileKey, size: fs.statSync(o.file).size, files, publishedAt: new Date().toISOString() };
+      await r.put(`launcher/${platform}/latest.json`, Buffer.from(JSON.stringify(sign(record, keys.privateKeyPem, keys.publicKeyPem), null, 1)));
       out({ event: "result", key: fileKey, feed });
       return;
     }
