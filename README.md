@@ -1,3 +1,5 @@
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 SCALLYWAG NIGHTS - CALLE OCHO  (three.js, self-hosted build)
 
 Upload this whole folder to any static web host (Netlify, Vercel, Cloudflare Pages,
@@ -252,3 +254,14 @@ Proph arrived with a template skeleton dropped in at round-number positions: the
 - Bone names and hierarchy are unchanged, so the game needs no changes. Run it as `python3 tools/rerig-character.py -- in.glb out.glb` on a plain (not meshopt-compressed) GLB. It expects a model standing with its arms hanging clear of the body.
 
 The jump conversion now aligns only the limbs to the Mixamo clip; aligning the spine and collar bones as well rounded the back and dropped the shoulders.
+
+
+## License
+
+The original Scallywag Nights source code, tools and documentation are released under the
+[MIT License](LICENSE). Copyright (c) 2026 NDBUILDS.
+
+Third-party material in this repository is **not** covered by the MIT License and keeps its
+own license, including OpenStreetMap data (ODbL 1.0), MakeHuman and Sketchfab Character
+Creator assets (CC0 / CC-BY), the Mixamo jump animation, CMU motion-capture clips and the
+3D models in `models/`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
