@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node tools/play-server.mjs",
     "dev": "node tools/play-server.mjs",
-    "test": "node --test tools/play-server.test.mjs",
+    "test": "node --test tools/play-server.test.mjs tools/game-startup.test.mjs",
     "check:runtime": "node tools/check-browser-runtime.mjs"
   }
 }

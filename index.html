@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scallywag Nights - Calle Ocho</title>
+<title>Scallywag Nights: Miami 2099</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5556,7 +5556,37 @@ function clearWorld() {
   for (const e of enemies.slice()) if (!e.gang) removeEnemy(e);
   for (const k of pickups) scene.remove(k.g); pickups.length = 0;
 }
-function startRun() {
+let startingRun = false;
+async function startRun() {
+  if (startingRun) return;
+  startingRun = true;
+  const button = document.getElementById('playBtn');
+  const label = button ? button.textContent : 'EXPLORE';
+  if (button) { button.disabled = true; button.textContent = 'LOADING CITY…'; button.setAttribute('aria-busy','true'); }
+  SFX.init();
+  try {
+    const deadline = performance.now() + 120000;
+    while (!CYBER.city || !CYBER.street || !TW.root) {
+      if (performance.now() > deadline) throw new Error('City assets are taking too long. Check your connection and try Explore again.');
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    if (geographicWorldActive()) {
+      if (button) button.textContent = 'PREPARING MIAMI…';
+      await buildGeographicBrickell();
+    }
+    startRunReady();
+  } catch (error) {
+    console.error('Unable to start Scallywag Nights:', error);
+    if (button) button.textContent = 'RETRY EXPLORE';
+    let status = document.getElementById('startupStatus');
+    if (!status && button) { status = document.createElement('p'); status.id = 'startupStatus'; status.setAttribute('role','alert'); button.after(status); }
+    if (status) status.textContent = error.message || 'Unable to load the city. Please try again.';
+  } finally {
+    startingRun = false;
+    if (button) { button.disabled = false; button.removeAttribute('aria-busy'); if (game.state !== 'menu') button.textContent = label; }
+  }
+}
+function startRunReady() {
   SFX.init(); SFX.click(); SFX.stopMusic(); SFX.setLevel(1); SFX.startMusic();
   clearWorld(); resetPlayer();
   game.score = 0; game.wave = 0; game.queue = []; game.waveActive = false; game.clearT = 0; game.nextWaveT = game.mode === 'roam' ? 0 : 1.4; game.newBest = false;

@@ -43,3 +43,7 @@ Run and visually verify the preserved Three.js game, then inventory the latest U
 ## Verification of the first browser checkpoint
 
 GitHub Actions run 50469471166 passed: server integration tests, parsing all classic inline game scripts, existing idle-pose regression and city-loading queue regression. In the real browser, Explore entered the geographic world; the Skydeck, pool, characters and HUD rendered; W moved the player; Menu paused the game; Character Creator opened its roster and controls, then closed back to play. The first cold asset load showed water temporarily before the world loaded. One existing Three.js RGB-render-target warning was observed. No full-city, vehicle, combat or Unity parity acceptance follows from these checks.
+
+## Cold-start correction
+
+Explore now waits for core city assets and geographic-world construction before resetting/spawning the player. Duplicate starts are suppressed and a failed load leaves a retryable menu instead of dropping the player into an unloaded world. Focused tests cover deferred readiness, duplicate clicks and failure recovery.
