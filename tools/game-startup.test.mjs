@@ -11,7 +11,7 @@ test('does not start or reset gameplay before assets and geography are ready', a
  const button={textContent:'EXPLORE',disabled:false,setAttribute(){},removeAttribute(){}};
  const ctx=vm.createContext({document:{getElementById:()=>button},SFX:{init(){}},
   CYBER:{city:{},street:{}},TW:{root:{}},performance:{now:()=>0},setTimeout,
-  geographicWorldActive:()=>true,buildGeographicBrickell:()=>{geoCalls++;return new Promise(r=>release=r);},
+  geographicLayoutRequested:()=>true,buildGeographicBrickell:()=>{geoCalls++;return new Promise(r=>release=r);},
   startRunReady:()=>{starts++;ctx.game.state='playing';},game:{state:'menu'},console});
  vm.runInContext(guard,ctx);
  const first=ctx.startRun(); await Promise.resolve();
@@ -25,7 +25,7 @@ test('asset errors leave menu recoverable without starting a broken world',async
  const status={textContent:''};
  const ctx=vm.createContext({document:{getElementById:id=>id==='playBtn'?button:status},SFX:{init(){}},
   CYBER:{city:{},street:{}},TW:{root:{}},performance:{now:()=>0},setTimeout,
-  geographicWorldActive:()=>true,buildGeographicBrickell:()=>Promise.reject(new Error('offline')),
+  geographicLayoutRequested:()=>true,buildGeographicBrickell:()=>Promise.reject(new Error('offline')),
   startRunReady:()=>starts++,game:{state:'menu'},console:{error:(_,e)=>{reported=e.message;}}});
  vm.runInContext(guard,ctx);await ctx.startRun();
  assert.equal(starts,0);assert.equal(button.disabled,false);assert.equal(button.textContent,'RETRY EXPLORE');

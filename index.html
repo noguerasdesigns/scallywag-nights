@@ -5570,7 +5570,7 @@ async function startRun() {
       if (performance.now() > deadline) throw new Error('City assets are taking too long. Check your connection and try Explore again.');
       await new Promise(resolve => setTimeout(resolve, 100));
     }
-    if (geographicWorldActive()) {
+    if (geographicLayoutRequested()) {
       if (button) button.textContent = 'PREPARING MIAMI…';
       await buildGeographicBrickell();
     }
