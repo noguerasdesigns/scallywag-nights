@@ -1,0 +1,1187 @@
+{
+  "capturedUtc": "2026-12-19",
+  "purpose": "Latest local Unity text source preserved for porting. Reference only; C# does not execute in Three.js.",
+  "files": [
+    {
+      "source": "Assets/ScallywagNights/Editor/BeachTextureImport.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/BeachTextureImport.cs",
+      "characters": 552
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/Bridge/ClaudeBridge.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/Bridge/ClaudeBridge.cs",
+      "characters": 10562
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/BuildScript.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/BuildScript.cs",
+      "characters": 1598
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/CharacterBuilder.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/CharacterBuilder.cs",
+      "characters": 40857
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/CityMaterialBuilder.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/CityMaterialBuilder.cs",
+      "characters": 37680
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/FirstPersonCombatEditor.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/FirstPersonCombatEditor.cs",
+      "characters": 9194
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/HandRigAudit.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/HandRigAudit.cs",
+      "characters": 6485
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/HandRigRemap.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/HandRigRemap.cs",
+      "characters": 7714
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/HousingTextureImport.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/HousingTextureImport.cs",
+      "characters": 556
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/PlayerCombatAnimSetup.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/PlayerCombatAnimSetup.cs",
+      "characters": 8683
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/Release/ReleaseAutomation.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/Release/ReleaseAutomation.cs",
+      "characters": 14171
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/Release/ReleaseManager.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/Release/ReleaseManager.cs",
+      "characters": 28622
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/SceneBuilder.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/SceneBuilder.cs",
+      "characters": 5414
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/WeaponAlignmentEditor.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/WeaponAlignmentEditor.cs",
+      "characters": 36421
+    },
+    {
+      "source": "Assets/ScallywagNights/Editor/WeaponHandPreview.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Editor/WeaponHandPreview.cs",
+      "characters": 17424
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Activities/Fishing.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Activities/Fishing.cs",
+      "characters": 25625
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Activities/Graffiti.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Activities/Graffiti.cs",
+      "characters": 9092
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Arena/ArenaBot.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Arena/ArenaBot.cs",
+      "characters": 20268
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Arena/ArenaMatch.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Arena/ArenaMatch.cs",
+      "characters": 50386
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Arena/ArenaSetup.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Arena/ArenaSetup.cs",
+      "characters": 9531
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Arena/LootBag.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Arena/LootBag.cs",
+      "characters": 3585
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Arena/ShootingRange.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Arena/ShootingRange.cs",
+      "characters": 13657
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/AssemblyInfo.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/AssemblyInfo.cs",
+      "characters": 96
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Characters/CharacterCatalog.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Characters/CharacterCatalog.cs",
+      "characters": 3927
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Characters/CharacterCreator.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Characters/CharacterCreator.cs",
+      "characters": 18147
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Characters/CrewAndSwim.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Characters/CrewAndSwim.cs",
+      "characters": 6841
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Characters/CustomCharacters.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Characters/CustomCharacters.cs",
+      "characters": 4565
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Characters/FootGrounder.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Characters/FootGrounder.cs",
+      "characters": 3225
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Characters/RigFacing.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Characters/RigFacing.cs",
+      "characters": 6913
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Diagnostics.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Diagnostics.cs",
+      "characters": 71479
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/Actor.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/Actor.cs",
+      "characters": 6889
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/BuildingDamage.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/BuildingDamage.cs",
+      "characters": 2960
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/CharacterClass.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/CharacterClass.cs",
+      "characters": 3771
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/CombatHud.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/CombatHud.cs",
+      "characters": 24802
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/CombatSettings.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/CombatSettings.cs",
+      "characters": 5475
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/Explosives.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/Explosives.cs",
+      "characters": 15344
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/Factions.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/Factions.cs",
+      "characters": 4787
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/FirstPersonPreset.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/FirstPersonPreset.cs",
+      "characters": 4387
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/FirstPersonWeapon.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/FirstPersonWeapon.cs",
+      "characters": 18067
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/GameState.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/GameState.cs",
+      "characters": 11783
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/GameUI.AtlasDetail.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/GameUI.AtlasDetail.cs",
+      "characters": 7812
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/GameUI.AtlasImagery.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/GameUI.AtlasImagery.cs",
+      "characters": 3174
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/GameUI.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/GameUI.cs",
+      "characters": 46025
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/Gore.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/Gore.cs",
+      "characters": 11557
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/HoverMotorcycle.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/HoverMotorcycle.cs",
+      "characters": 3936
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/LauncherArgs.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/LauncherArgs.cs",
+      "characters": 1455
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/MeleeBlade.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/MeleeBlade.cs",
+      "characters": 2402
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/NeonMenu.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/NeonMenu.cs",
+      "characters": 8489
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/OpenRoam.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/OpenRoam.cs",
+      "characters": 6142
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/Optics.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/Optics.cs",
+      "characters": 12546
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/PlayerActions.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/PlayerActions.cs",
+      "characters": 27471
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/PlayerCombatAnimator.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/PlayerCombatAnimator.cs",
+      "characters": 3542
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/PlayerVehicle.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/PlayerVehicle.cs",
+      "characters": 30645
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/PlayerWeapons.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/PlayerWeapons.cs",
+      "characters": 24461
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/Police.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/Police.cs",
+      "characters": 30119
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/ProceduralWeapons.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/ProceduralWeapons.cs",
+      "characters": 6053
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/Ragdoll.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/Ragdoll.cs",
+      "characters": 12965
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/Sfx.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/Sfx.cs",
+      "characters": 2435
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/Uzer.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/Uzer.cs",
+      "characters": 12104
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/WeaponAlignmentPreset.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/WeaponAlignmentPreset.cs",
+      "characters": 1663
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/WeaponGrip.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/WeaponGrip.cs",
+      "characters": 39890
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Game/WeaponHandPresets.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Game/WeaponHandPresets.cs",
+      "characters": 8961
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/GameBootstrap.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/GameBootstrap.cs",
+      "characters": 9342
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/HUD.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/HUD.cs",
+      "characters": 30
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Player/CameraClipHide.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Player/CameraClipHide.cs",
+      "characters": 2383
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Player/CameraObstruction.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Player/CameraObstruction.cs",
+      "characters": 4688
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Player/FlightPose.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Player/FlightPose.cs",
+      "characters": 7031
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Player/GameInput.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Player/GameInput.cs",
+      "characters": 4664
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Player/PlayerCamera.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Player/PlayerCamera.cs",
+      "characters": 9366
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Player/PlayerController.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Player/PlayerController.cs",
+      "characters": 13216
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Player/PlayerCrouchPose.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Player/PlayerCrouchPose.cs",
+      "characters": 4218
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Story/Anchors.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Story/Anchors.cs",
+      "characters": 2439
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Story/Canon.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Story/Canon.cs",
+      "characters": 3010
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Story/MainMenu.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Story/MainMenu.cs",
+      "characters": 15109
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Story/MissionProps.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Story/MissionProps.cs",
+      "characters": 14614
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Traffic/AerialTraffic.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Traffic/AerialTraffic.cs",
+      "characters": 60323
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Traffic/HoverTour.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Traffic/HoverTour.cs",
+      "characters": 23925
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Traffic/Pedestrians.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Traffic/Pedestrians.cs",
+      "characters": 27058
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Traffic/RetroCoupeVisual.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Traffic/RetroCoupeVisual.cs",
+      "characters": 9978
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Traffic/RetroFleetLod.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Traffic/RetroFleetLod.cs",
+      "characters": 4115
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/Traffic/Traffic.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/Traffic/Traffic.cs",
+      "characters": 55754
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/BodegaInterior.Club.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/BodegaInterior.Club.cs",
+      "characters": 46894
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/BodegaInterior.Shops.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/BodegaInterior.Shops.cs",
+      "characters": 52246
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/BodegaInterior.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/BodegaInterior.cs",
+      "characters": 50365
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/BullyMonument.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/BullyMonument.cs",
+      "characters": 7807
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/BusinessSignage.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/BusinessSignage.cs",
+      "characters": 17907
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/ChartRoadIndex.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/ChartRoadIndex.cs",
+      "characters": 1935
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/CityFinishes.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/CityFinishes.cs",
+      "characters": 14943
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/CityMaterials.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/CityMaterials.cs",
+      "characters": 3903
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/CityStreamer.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/CityStreamer.cs",
+      "characters": 19698
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Clubs.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Clubs.cs",
+      "characters": 23542
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Estate/ArchKit.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Estate/ArchKit.cs",
+      "characters": 27489
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.Floors.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.Floors.cs",
+      "characters": 50253
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.Interiors.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.Interiors.cs",
+      "characters": 44574
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.TattooShop.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.TattooShop.cs",
+      "characters": 52254
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.Tower2.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.Tower2.cs",
+      "characters": 36947
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.Towers.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.Towers.cs",
+      "characters": 29338
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Estate/ScallywagEstate.cs",
+      "characters": 39087
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Estate/TattooShopLife.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Estate/TattooShopLife.cs",
+      "characters": 42642
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Estate/TowerElevators.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Estate/TowerElevators.cs",
+      "characters": 14538
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/FloodDefenses.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/FloodDefenses.cs",
+      "characters": 20346
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/FootwayNavigation.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/FootwayNavigation.cs",
+      "characters": 4447
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/HologramNetwork.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/HologramNetwork.cs",
+      "characters": 9314
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/LandmarkReferences.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/LandmarkReferences.cs",
+      "characters": 1295
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Landmarks.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Landmarks.cs",
+      "characters": 22289
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/LuxuryMarina.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/LuxuryMarina.cs",
+      "characters": 10516
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MarinaAccessLift.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MarinaAccessLift.cs",
+      "characters": 4340
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MarinaElevator.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MarinaElevator.cs",
+      "characters": 4447
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MarinaFlagship.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MarinaFlagship.cs",
+      "characters": 16009
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MarinaFurnishings.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MarinaFurnishings.cs",
+      "characters": 13899
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MarinaGeometry.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MarinaGeometry.cs",
+      "characters": 4259
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MarinaPhantom.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MarinaPhantom.cs",
+      "characters": 4453
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MarinaQuayLife.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MarinaQuayLife.cs",
+      "characters": 3876
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MarinaYacht.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MarinaYacht.cs",
+      "characters": 38735
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Megacity.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Megacity.cs",
+      "characters": 31250
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MiamiNoir.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MiamiNoir.cs",
+      "characters": 2236
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MothershipAbductions.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MothershipAbductions.cs",
+      "characters": 8025
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/MothershipLaboratory.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/MothershipLaboratory.cs",
+      "characters": 11321
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/NDBuildsSign.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/NDBuildsSign.cs",
+      "characters": 3607
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/OchoNightsLife.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/OchoNightsLife.cs",
+      "characters": 56768
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Office/OfficeKit.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Office/OfficeKit.cs",
+      "characters": 39070
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Office/VipOffice.Furniture.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Office/VipOffice.Furniture.cs",
+      "characters": 40004
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Office/VipOffice.Tech.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Office/VipOffice.Tech.cs",
+      "characters": 27957
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Office/VipOffice.Zones.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Office/VipOffice.Zones.cs",
+      "characters": 22782
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Office/VipOffice.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Office/VipOffice.cs",
+      "characters": 27872
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/PixelFont.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/PixelFont.cs",
+      "characters": 5215
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/ProphYacht.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/ProphYacht.cs",
+      "characters": 35597
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Realism.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Realism.cs",
+      "characters": 5305
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/SafeHavens.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/SafeHavens.cs",
+      "characters": 17976
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Seasonal/ChristmasDecorations.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Seasonal/ChristmasDecorations.cs",
+      "characters": 42967
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Seasonal/SeasonalDecorationManager.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Seasonal/SeasonalDecorationManager.cs",
+      "characters": 5062
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Seat.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Seat.cs",
+      "characters": 12228
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/SkyCity.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/SkyCity.cs",
+      "characters": 9795
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/SkyCityNavigation.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/SkyCityNavigation.cs",
+      "characters": 3385
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/SkyResidences.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/SkyResidences.cs",
+      "characters": 35363
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Skydeck/SkydeckVenue.Life.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Skydeck/SkydeckVenue.Life.cs",
+      "characters": 21476
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Skydeck/SkydeckVenue.Pool.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Skydeck/SkydeckVenue.Pool.cs",
+      "characters": 9421
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Skydeck/SkydeckVenue.Venues.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Skydeck/SkydeckVenue.Venues.cs",
+      "characters": 35950
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Skydeck/SkydeckVenue.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Skydeck/SkydeckVenue.cs",
+      "characters": 22993
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Skydeck/VenueKit.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Skydeck/VenueKit.cs",
+      "characters": 25263
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Skydeck.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Skydeck.cs",
+      "characters": 13029
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/SkydeckDestinations.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/SkydeckDestinations.cs",
+      "characters": 11973
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/SkydeckOfficeGathering.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/SkydeckOfficeGathering.cs",
+      "characters": 5096
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/SkyportTower.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/SkyportTower.cs",
+      "characters": 9278
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/StorefrontReplication.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/StorefrontReplication.cs",
+      "characters": 7317
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/Stores.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/Stores.cs",
+      "characters": 37271
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/StreetLights.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/StreetLights.cs",
+      "characters": 8908
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/StreetNames.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/StreetNames.cs",
+      "characters": 12832
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/StreetProps.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/StreetProps.cs",
+      "characters": 11644
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/StreetScars.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/StreetScars.cs",
+      "characters": 4808
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/TowerFacades.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/TowerFacades.cs",
+      "characters": 10762
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/TwinTowers.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/TwinTowers.cs",
+      "characters": 5915
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/VerifiedBusinesses.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/VerifiedBusinesses.cs",
+      "characters": 1821
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/VerticalLift.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/VerticalLift.cs",
+      "characters": 12383
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/WorldAssets.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/WorldAssets.cs",
+      "characters": 1450
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/WorldData.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/WorldData.cs",
+      "characters": 7345
+    },
+    {
+      "source": "Assets/ScallywagNights/Runtime/World/WorldTimeManager.cs",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Runtime/World/WorldTimeManager.cs",
+      "characters": 7594
+    },
+    {
+      "source": "Assets/ScallywagNights/Shaders/WindowGlow.shader",
+      "snapshot": "migration/unity-source/Assets/ScallywagNights/Shaders/WindowGlow.shader",
+      "characters": 7125
+    },
+    {
+      "source": "Converter/audit-beach-architecture.py",
+      "snapshot": "migration/unity-source/Converter/audit-beach-architecture.py",
+      "characters": 2708
+    },
+    {
+      "source": "Converter/audit-businesses.py",
+      "snapshot": "migration/unity-source/Converter/audit-businesses.py",
+      "characters": 5521
+    },
+    {
+      "source": "Converter/audit-coastal-network.py",
+      "snapshot": "migration/unity-source/Converter/audit-coastal-network.py",
+      "characters": 2777
+    },
+    {
+      "source": "Converter/audit-digital-twin.py",
+      "snapshot": "migration/unity-source/Converter/audit-digital-twin.py",
+      "characters": 7672
+    },
+    {
+      "source": "Converter/audit-miami-regions.py",
+      "snapshot": "migration/unity-source/Converter/audit-miami-regions.py",
+      "characters": 4820
+    },
+    {
+      "source": "Converter/audit-surface-beach.py",
+      "snapshot": "migration/unity-source/Converter/audit-surface-beach.py",
+      "characters": 1868
+    },
+    {
+      "source": "Converter/audit-transportation.py",
+      "snapshot": "migration/unity-source/Converter/audit-transportation.py",
+      "characters": 4702
+    },
+    {
+      "source": "Converter/build-beach-architecture.py",
+      "snapshot": "migration/unity-source/Converter/build-beach-architecture.py",
+      "characters": 7669
+    },
+    {
+      "source": "Converter/build-coastal-network.py",
+      "snapshot": "migration/unity-source/Converter/build-coastal-network.py",
+      "characters": 6990
+    },
+    {
+      "source": "Converter/build-coastal-road-overrides.py",
+      "snapshot": "migration/unity-source/Converter/build-coastal-road-overrides.py",
+      "characters": 14088
+    },
+    {
+      "source": "Converter/build-el-bosque-reference.py",
+      "snapshot": "migration/unity-source/Converter/build-el-bosque-reference.py",
+      "characters": 2134
+    },
+    {
+      "source": "Converter/build-landmark-reference.py",
+      "snapshot": "migration/unity-source/Converter/build-landmark-reference.py",
+      "characters": 2559
+    },
+    {
+      "source": "Converter/build-map-address-pilot.py",
+      "snapshot": "migration/unity-source/Converter/build-map-address-pilot.py",
+      "characters": 1979
+    },
+    {
+      "source": "Converter/build-miami-regions.py",
+      "snapshot": "migration/unity-source/Converter/build-miami-regions.py",
+      "characters": 12818
+    },
+    {
+      "source": "Converter/build-south-beach.py",
+      "snapshot": "migration/unity-source/Converter/build-south-beach.py",
+      "characters": 12604
+    },
+    {
+      "source": "Converter/build-surface-beach.py",
+      "snapshot": "migration/unity-source/Converter/build-surface-beach.py",
+      "characters": 6773
+    },
+    {
+      "source": "Converter/build-surveyed-envelopes.py",
+      "snapshot": "migration/unity-source/Converter/build-surveyed-envelopes.py",
+      "characters": 3288
+    },
+    {
+      "source": "Converter/build-verified-businesses.py",
+      "snapshot": "migration/unity-source/Converter/build-verified-businesses.py",
+      "characters": 2566
+    },
+    {
+      "source": "Converter/canon_source.py",
+      "snapshot": "migration/unity-source/Converter/canon_source.py",
+      "characters": 14605
+    },
+    {
+      "source": "Converter/convert-city.mjs",
+      "snapshot": "migration/unity-source/Converter/convert-city.mjs",
+      "characters": 18748
+    },
+    {
+      "source": "Converter/data/coastal-native-shoreline.json",
+      "snapshot": "migration/unity-source/Converter/data/coastal-native-shoreline.json",
+      "characters": 298309
+    },
+    {
+      "source": "Converter/data/south-beach-elevation.json",
+      "snapshot": "migration/unity-source/Converter/data/south-beach-elevation.json",
+      "characters": 114865
+    },
+    {
+      "source": "Converter/data/verified-business-footprints.json",
+      "snapshot": "migration/unity-source/Converter/data/verified-business-footprints.json",
+      "characters": 3529
+    },
+    {
+      "source": "Converter/data/verified-businesses.json",
+      "snapshot": "migration/unity-source/Converter/data/verified-businesses.json",
+      "characters": 724
+    },
+    {
+      "source": "Converter/measure-building-lidar.py",
+      "snapshot": "migration/unity-source/Converter/measure-building-lidar.py",
+      "characters": 6069
+    },
+    {
+      "source": "Converter/pack-miami-regions.py",
+      "snapshot": "migration/unity-source/Converter/pack-miami-regions.py",
+      "characters": 3209
+    },
+    {
+      "source": "Converter/pack.py",
+      "snapshot": "migration/unity-source/Converter/pack.py",
+      "characters": 2351
+    },
+    {
+      "source": "Converter/plan-flood-defenses.py",
+      "snapshot": "migration/unity-source/Converter/plan-flood-defenses.py",
+      "characters": 6100
+    },
+    {
+      "source": "Converter/plan-megacity.py",
+      "snapshot": "migration/unity-source/Converter/plan-megacity.py",
+      "characters": 10331
+    },
+    {
+      "source": "Converter/replicate-storefronts.py",
+      "snapshot": "migration/unity-source/Converter/replicate-storefronts.py",
+      "characters": 7094
+    },
+    {
+      "source": "Converter/story_arcs.py",
+      "snapshot": "migration/unity-source/Converter/story_arcs.py",
+      "characters": 54456
+    },
+    {
+      "source": "Converter/story_source.py",
+      "snapshot": "migration/unity-source/Converter/story_source.py",
+      "characters": 63693
+    },
+    {
+      "source": "Converter/terrain_elevation.py",
+      "snapshot": "migration/unity-source/Converter/terrain_elevation.py",
+      "characters": 1609
+    },
+    {
+      "source": "Converter/unpack.py",
+      "snapshot": "migration/unity-source/Converter/unpack.py",
+      "characters": 640
+    },
+    {
+      "source": "Packages/manifest.json",
+      "snapshot": "migration/unity-source/Packages/manifest.json",
+      "characters": 2175
+    },
+    {
+      "source": "Packages/packages-lock.json",
+      "snapshot": "migration/unity-source/Packages/packages-lock.json",
+      "characters": 15227
+    },
+    {
+      "source": "ProjectSettings/AudioManager.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/AudioManager.asset",
+      "characters": 413
+    },
+    {
+      "source": "ProjectSettings/ClusterInputManager.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/ClusterInputManager.asset",
+      "characters": 114
+    },
+    {
+      "source": "ProjectSettings/DynamicsManager.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/DynamicsManager.asset",
+      "characters": 1587
+    },
+    {
+      "source": "ProjectSettings/EditorBuildSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/EditorBuildSettings.asset",
+      "characters": 385
+    },
+    {
+      "source": "ProjectSettings/EditorSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/EditorSettings.asset",
+      "characters": 1673
+    },
+    {
+      "source": "ProjectSettings/GraphicsSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/GraphicsSettings.asset",
+      "characters": 3005
+    },
+    {
+      "source": "ProjectSettings/HDRPProjectSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/HDRPProjectSettings.asset",
+      "characters": 850
+    },
+    {
+      "source": "ProjectSettings/InputManager.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/InputManager.asset",
+      "characters": 9731
+    },
+    {
+      "source": "ProjectSettings/MemorySettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/MemorySettings.asset",
+      "characters": 1192
+    },
+    {
+      "source": "ProjectSettings/MultiplayerManager.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/MultiplayerManager.asset",
+      "characters": 157
+    },
+    {
+      "source": "ProjectSettings/NavMeshAreas.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/NavMeshAreas.asset",
+      "characters": 1308
+    },
+    {
+      "source": "ProjectSettings/PackageManagerSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/PackageManagerSettings.asset",
+      "characters": 1157
+    },
+    {
+      "source": "ProjectSettings/Packages/com.unity.testtools.codecoverage/Settings.json",
+      "snapshot": "migration/unity-source/ProjectSettings/Packages/com.unity.testtools.codecoverage/Settings.json",
+      "characters": 64
+    },
+    {
+      "source": "ProjectSettings/Physics2DSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/Physics2DSettings.asset",
+      "characters": 2028
+    },
+    {
+      "source": "ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+      "characters": 151
+    },
+    {
+      "source": "ProjectSettings/PresetManager.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/PresetManager.asset",
+      "characters": 146
+    },
+    {
+      "source": "ProjectSettings/ProjectAuditorSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/ProjectAuditorSettings.asset",
+      "characters": 1036
+    },
+    {
+      "source": "ProjectSettings/ProjectSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/ProjectSettings.asset",
+      "characters": 25981
+    },
+    {
+      "source": "ProjectSettings/QualitySettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/QualitySettings.asset",
+      "characters": 5264
+    },
+    {
+      "source": "ProjectSettings/SceneTemplateSettings.json",
+      "snapshot": "migration/unity-source/ProjectSettings/SceneTemplateSettings.json",
+      "characters": 3535
+    },
+    {
+      "source": "ProjectSettings/ShaderGraphSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/ShaderGraphSettings.asset",
+      "characters": 556
+    },
+    {
+      "source": "ProjectSettings/Switch2PlayerSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/Switch2PlayerSettings.asset",
+      "characters": 2116
+    },
+    {
+      "source": "ProjectSettings/TagManager.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/TagManager.asset",
+      "characters": 687
+    },
+    {
+      "source": "ProjectSettings/TimeManager.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/TimeManager.asset",
+      "characters": 202
+    },
+    {
+      "source": "ProjectSettings/UnityConnectSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/UnityConnectSettings.asset",
+      "characters": 1191
+    },
+    {
+      "source": "ProjectSettings/VFXManager.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/VFXManager.asset",
+      "characters": 1001
+    },
+    {
+      "source": "ProjectSettings/VersionControlSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/VersionControlSettings.asset",
+      "characters": 188
+    },
+    {
+      "source": "ProjectSettings/XRSettings.asset",
+      "snapshot": "migration/unity-source/ProjectSettings/XRSettings.asset",
+      "characters": 158
+    },
+    {
+      "source": "docs/CANON.md",
+      "snapshot": "migration/unity-source/docs/CANON.md",
+      "characters": 31864
+    },
+    {
+      "source": "docs/COASTAL_GEOGRAPHY.md",
+      "snapshot": "migration/unity-source/docs/COASTAL_GEOGRAPHY.md",
+      "characters": 11153
+    },
+    {
+      "source": "docs/COASTAL_MARINE_CLEARANCE.md",
+      "snapshot": "migration/unity-source/docs/COASTAL_MARINE_CLEARANCE.md",
+      "characters": 3950
+    },
+    {
+      "source": "docs/FIRST_PERSON_GAMEPLAY.md",
+      "snapshot": "migration/unity-source/docs/FIRST_PERSON_GAMEPLAY.md",
+      "characters": 1759
+    },
+    {
+      "source": "docs/MASTER_DIRECTIVE.md",
+      "snapshot": "migration/unity-source/docs/MASTER_DIRECTIVE.md",
+      "characters": 37058
+    },
+    {
+      "source": "docs/MIAMI_DIGITAL_TWIN.md",
+      "snapshot": "migration/unity-source/docs/MIAMI_DIGITAL_TWIN.md",
+      "characters": 4655
+    },
+    {
+      "source": "docs/MIAMI_NOIR.md",
+      "snapshot": "migration/unity-source/docs/MIAMI_NOIR.md",
+      "characters": 2479
+    },
+    {
+      "source": "docs/MIAMI_RECONSTRUCTION_PROGRESS.json",
+      "snapshot": "migration/unity-source/docs/MIAMI_RECONSTRUCTION_PROGRESS.json",
+      "characters": 726
+    },
+    {
+      "source": "docs/MIAMI_REGIONS.md",
+      "snapshot": "migration/unity-source/docs/MIAMI_REGIONS.md",
+      "characters": 1788
+    },
+    {
+      "source": "docs/SEADWELLER_CITIES.md",
+      "snapshot": "migration/unity-source/docs/SEADWELLER_CITIES.md",
+      "characters": 6493
+    },
+    {
+      "source": "docs/SOUTH_BEACH_DATA.md",
+      "snapshot": "migration/unity-source/docs/SOUTH_BEACH_DATA.md",
+      "characters": 2132
+    },
+    {
+      "source": "docs/UNDERGROUND_AND_VEYR.md",
+      "snapshot": "migration/unity-source/docs/UNDERGROUND_AND_VEYR.md",
+      "characters": 7865
+    },
+    {
+      "source": "docs/VERTICAL_CITY_STATUS.md",
+      "snapshot": "migration/unity-source/docs/VERTICAL_CITY_STATUS.md",
+      "characters": 7374
+    }
+  ],
+  "excluded": [
+    "Binary models, textures, audio, video and scenes",
+    "Unity .meta files",
+    "Files at least 1 MB",
+    "Library, Temp, Logs, generated builds and other directories outside the selected source roots"
+  ]
+}

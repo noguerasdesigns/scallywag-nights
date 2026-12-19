@@ -1,0 +1,48 @@
+{
+  "accuracyCounts": {
+    "B": 1182,
+    "C": 283515
+  },
+  "buildingsBySource": [
+    [
+      "authored-city",
+      "B",
+      1
+    ],
+    [
+      "authored-city",
+      "C",
+      4556
+    ],
+    [
+      "county-atlas",
+      "B",
+      1
+    ],
+    [
+      "county-atlas",
+      "C",
+      277765
+    ],
+    [
+      "south-beach",
+      "B",
+      1180
+    ],
+    [
+      "south-beach",
+      "C",
+      1194
+    ]
+  ],
+  "businessesByDesignation": {
+    "existing game location": 1654,
+    "present-day": 3
+  },
+  "regionalCells": 8628,
+  "scope": "Installed map records. Inventory rows do not certify finished exteriors or interiors.",
+  "levelA": 0,
+  "appliedSurveyedEnvelopes": [
+    "mdc-building/159463/0"
+  ]
+}
