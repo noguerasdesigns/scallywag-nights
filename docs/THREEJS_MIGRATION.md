@@ -46,4 +46,4 @@ GitHub Actions run 50469471166 passed: server integration tests, parsing all cla
 
 ## Cold-start correction
 
-Explore now waits for core city assets and geographic-world construction before resetting/spawning the player. Duplicate starts are suppressed and a failed load leaves a retryable menu instead of dropping the player into an unloaded world. Focused tests cover deferred readiness, duplicate clicks and failure recovery.
+Explore now waits for core city assets before resetting/spawning the player. Existing geographic streaming continues after play begins; awaiting the entire geographic build from the menu was removed after a real-browser loading stall. Duplicate starts are suppressed and a failed load leaves a retryable menu instead of dropping the player into an unloaded world. Focused tests cover deferred core-asset readiness, duplicate clicks, timeout and retry.
