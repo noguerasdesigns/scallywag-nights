@@ -1,0 +1,17 @@
+{
+  "name": "Scallywag Nights — Three.js",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "Scallywag Nights playable preview",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "nohup env HOST=0.0.0.0 npm run dev > /tmp/scallywag-preview.log 2>&1 &",
+  "remoteEnv": {
+    "HOST": "0.0.0.0"
+  }
+}

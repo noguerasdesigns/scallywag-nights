@@ -1,0 +1,15 @@
+{
+  "name": "scallywag-nights",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scallywag Nights: Miami 2099 — Three.js game",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/play-server.mjs",
+    "dev": "node tools/play-server.mjs",
+    "test": "node --test tools/play-server.test.mjs",
+    "check:runtime": "node tools/check-browser-runtime.mjs"
+  }
+}

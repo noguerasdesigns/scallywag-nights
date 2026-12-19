@@ -1,0 +1,21 @@
+name: Three.js checks
+on:
+  push:
+    branches: [main, threejs]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run check:runtime
+      - name: Existing focused gameplay regressions
+        run: |
+          node tools/test-idle-pose.cjs
+          node tools/test-city-loading.cjs

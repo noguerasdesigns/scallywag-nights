@@ -1,3 +1,42 @@
+# Scallywag Nights: Miami 2099 — Three.js
+
+Active development is moving from Unity to Three.js in this same repository.
+The existing browser game is the runnable starting point; this is **not yet feature parity with the newer Unity game**.
+
+## Play without public website hosting
+
+Use Node.js 22 or newer. No npm dependencies are required for the local game server:
+
+```sh
+npm start
+```
+
+Open **http://127.0.0.1:3000/?layout=geographic** for the geographic Miami world.
+The original grid layout remains available at `/?layout=legacy`.
+The game needs HTTP; double-clicking `index.html` is insufficient.
+Existing libraries, fonts and some media load from third-party URLs, so this is not a fully offline package.
+
+## Work and preview entirely from the repository
+
+Open this repository in **GitHub Codespaces** using Code → Codespaces → Create codespace on main.
+The included dev container starts the game on port 3000 and opens its preview.
+Keep the forwarded port **private**. This is a development preview, not a deployed public website.
+Codespaces is subject to your GitHub quota and billing; no Codespace or paid service is provisioned by this change.
+Commit and push every finished change. A Codespace filesystem alone is not a GitHub commit.
+
+`npm test` checks the game server; `npm run check:runtime` parses the inline game scripts.
+GitHub Actions runs those checks on repository changes. Browser gameplay still requires visual validation.
+
+## Unity preservation and migration
+
+The `unity` branch remains the Unity project and rollback source. Do not delete or rewrite it.
+See [Three.js migration status](docs/THREEJS_MIGRATION.md) for known gaps and source checkpoints.
+Existing local Unity work is preserved; unpushed work is not automatically included in the remote branch.
+
+---
+
+## Historical browser-game documentation
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 SCALLYWAG NIGHTS - CALLE OCHO  (three.js, self-hosted build)
